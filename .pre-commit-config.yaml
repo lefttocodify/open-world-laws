@@ -96,3 +96,9 @@ repos:
         language: python
         stages: [commit-msg]
   # END style kit 1
+
+  # Hooks for this repository only.
+  - repo: https://github.com/python-jsonschema/check-jsonschema
+    rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
+    hooks:
+      - id: check-citation-file-format
