@@ -93,7 +93,8 @@ class TestSchemas(unittest.TestCase):
 
     def test_the_contracts_are_all_here(self) -> None:
         self.assertLessEqual(
-            {"texts-pin", "jurisdiction", "cell-toml", "board", "cell", "matrix"}, set(self.schemas)
+            {"texts-pin", "jurisdiction", "cell-toml", "board", "cell", "matrix", "ledger"},
+            set(self.schemas),
         )
 
     def test_each_names_itself_the_same_way(self) -> None:
