@@ -404,6 +404,95 @@ class Lint(Runner):
         self.assertIn("so nothing is built", printed)
 
 
+class Image(Runner):
+    """The build image: main's published one, when built from the same files, or a new build."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.root = self.place / "laws"
+        write(self.root / "Dockerfile", "FROM scratch\n")
+        write(self.root / "lean-toolchain", "leanprover/lean4:v4.36.0\n")
+        self.published = f"ghcr.io/{REPOSITORY}-build:main"
+        self.commands: list[list[str]] = []
+        self.pulls = True
+        self.label: str | None = None
+
+    def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
+        """Stand in for docker: a pull works when told to, everything else works."""
+        self.assertEqual(extra, {})
+        self.commands.append(list(command))
+        return 0 if self.pulls or list(command[:2]) != ["docker", "pull"] else 1
+
+    def reader(self, command: Sequence[str]) -> str | None:
+        """Stand in for docker image inspect: print the label it was given."""
+        self.commands.append(list(command))
+        return self.label
+
+    def image(self) -> tuple[int, str]:
+        arguments = argparse.Namespace(root=self.root, tag="owl-build")
+        return quietly(
+            jobs.command_image, arguments, self.environ(), runner=self.runner, reader=self.reader
+        )
+
+    def built(self) -> bool:
+        return ["docker", "build", "--tag", "owl-build", str(self.root)] in self.commands
+
+    def test_an_image_main_published_from_the_same_files_is_pulled(self) -> None:
+        self.label = f"{jobs.image_inputs(self.root)}\n"
+        status, printed = self.image()
+        self.assertEqual(status, 0)
+        self.assertEqual(self.commands[0], ["docker", "pull", "--quiet", self.published])
+        self.assertEqual(self.commands[-1], ["docker", "tag", self.published, "owl-build"])
+        self.assertFalse(self.built())
+        self.assertIn("Pulled", printed)
+
+    def test_the_pull_holds_no_credential(self) -> None:
+        self.label = jobs.image_inputs(self.root)
+        self.image()
+        self.assertFalse(any("login" in command for command in self.commands))
+
+    def test_an_image_that_cannot_be_pulled_is_built(self) -> None:
+        self.pulls = False
+        status, printed = self.image()
+        self.assertEqual(status, 0)
+        self.assertTrue(self.built())
+        self.assertIn("could not be pulled without a credential", printed)
+
+    def test_an_image_built_from_other_files_is_built_again(self) -> None:
+        for label in ("0" * 64, "<no value>", None):
+            with self.subTest(label=label):
+                self.commands, self.label = [], label
+                status, _ = self.image()
+                self.assertEqual(status, 0)
+                self.assertTrue(self.built())
+                self.assertNotIn(["docker", "tag", self.published, "owl-build"], self.commands)
+
+    def test_each_file_the_image_is_built_from_changes_the_digest(self) -> None:
+        before = jobs.image_inputs(self.root)
+        write(self.root / "lean-toolchain", "leanprover/lean4:v4.37.0\n")
+        after_toolchain = jobs.image_inputs(self.root)
+        write(self.root / "Dockerfile", "FROM scratch\nRUN true\n")
+        self.assertEqual(len({before, after_toolchain, jobs.image_inputs(self.root)}), 3)
+
+    def test_a_failed_build_fails(self) -> None:
+        self.pulls = False
+        arguments = argparse.Namespace(root=self.root, tag="owl-build")
+        status, _ = quietly(
+            jobs.command_image,
+            arguments,
+            self.environ(),
+            runner=lambda command, extra: 1,
+            reader=self.reader,
+        )
+        self.assertEqual(status, jobs.FAILED)
+
+    def test_the_label_the_image_workflow_writes(self) -> None:
+        arguments = argparse.Namespace(root=self.root)
+        status, printed = quietly(jobs.command_image_label, arguments, self.environ())
+        self.assertEqual(status, 0)
+        self.assertEqual(printed, f"owl.build-inputs={jobs.image_inputs(self.root)}\n")
+
+
 class Stage(Runner):
     def test_a_pull_request_is_staged_over_main(self) -> None:
         root = owl_testing.init(self.place / "laws")
