@@ -36,6 +36,16 @@ theorem presumption_rests_on_case_law :
     humanPoints (cell.standard day2026).2 = [] := by
   decide +kernel
 
+/-- The Act's first day in force is covered, by the one branch the rule has. -/
+theorem first_day_of_the_act :
+    (cell.standard { year := 2008, month := 9, day := 1 }).1 = "youth-justice-act" := by
+  decide
+
+/-- Nothing has changed since: the answer on the Act's first day is the answer in 2026. -/
+theorem same_answer_since_2008 :
+    (cell.standard { year := 2008, month := 9, day := 1 }).2 = (cell.standard day2026).2 := by
+  decide +kernel
+
 /-- The day before the Act came into force is a gap. -/
 theorem day_before_the_act_is_a_gap :
     (cell.standard { year := 2008, month := 8, day := 31 }).1 = "outside-coverage" := by

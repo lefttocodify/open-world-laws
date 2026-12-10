@@ -35,6 +35,16 @@ theorem not_the_same_as_unconditional_soil :
         [s2, s3]) = false := by
   decide +kernel
 
+/-- The Act's first day in force is covered, by the one branch the rule has. -/
+theorem first_day_of_the_act :
+    (cell.standard { year := 1999, month := 10, day := 1 }).1 = "nationality-act" := by
+  decide
+
+/-- Every part of the answer is settled by the Act: nothing is left open or to a person. -/
+theorem nothing_left_open :
+    blockersOf (cell.standard day2026).2 = [] := by
+  decide +kernel
+
 /-- The day before the Act came into force is a gap. -/
 theorem day_before_the_act_is_a_gap :
     (cell.standard { year := 1999, month := 9, day := 30 }).1 = "outside-coverage" := by
