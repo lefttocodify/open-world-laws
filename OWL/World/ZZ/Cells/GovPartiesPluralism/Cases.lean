@@ -39,9 +39,11 @@ theorem emergency_law_suspends :
     conditions .emergencySuspension = .found .suspends [e12] := by
   decide +kernel
 
-/-- Every kind on the checklist is accounted for, found or searched for. -/
+/-- Every kind on the checklist is accounted for, found or searched for, in its order. -/
 theorem every_kind_is_accounted_for :
-    ((cell.standard day2026).2.value?.map (·.accounted.length)) = some 7 := by
+    ((cell.standard day2026).2.value?.map (·.accounted.map (·.1))) =
+      some [.requiredIdeology, .leadingParty, .bannedKinds, .compulsoryFront,
+        .registrationThreshold, .dissolutionGrounds, .emergencySuspension] := by
   decide
 
 /-- The day before the Political Parties Act came into force is a gap. -/
