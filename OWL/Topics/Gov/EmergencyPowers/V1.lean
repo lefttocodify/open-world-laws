@@ -13,8 +13,8 @@ The topic `gov.emergency-powers`.
   approved, in order, with any deadline for the approval as a `deadline` step. `lasts` is how
   long one declaration lasts at most, and `renew` the procedure that extends it. `longest` is how
   long an emergency may last in all, with every renewal, and `none` where renewals have no limit.
-  `rights` says which rights an emergency may suspend: `only` the rights listed, or `allBut` the
-  rights listed, as Core's `Right` names them.
+  `rights` says which rights an emergency may suspend, as Core's `Among` of its `Right`s: `only`
+  the rights listed, or `allBut` the rights listed.
 - Silence: where no text provides for a state of emergency, the whole answer is `noRule`, resting
   on the searches made. Where the text sets no length for one declaration, `lasts` is `noRule`.
   Where the text forbids renewal, `renew` is `notApplicable`, citing it, and `longest` is the
@@ -45,26 +45,6 @@ namespace OWL.Topics.Gov.EmergencyPowers.V1
 
 open OWL
 
-/-- Which rights an emergency may suspend. -/
-inductive Rights where
-  /-- Only these rights. -/
-  | only (rights : List Right)
-  /-- Every right but these. -/
-  | allBut (rights : List Right)
-  deriving DecidableEq, Repr
-
-/-- A list of rights holds no blocker. -/
-instance : HasBlockers Rights := HasBlockers.plain Rights
-
-/-- Whether two lists of rights mean the same: the same kind, with the rights in any order. -/
-def Rights.equal : Rights → Rights → Bool
-  | .only xs, .only ys => Same.sets xs ys
-  | .allBut xs, .allBut ys => Same.sets xs ys
-  | _, _ => false
-
-/-- Lists of rights mean the same as `Rights.equal` says. -/
-instance : Same Rights := ⟨Rights.equal⟩
-
 /-- Who declares an emergency, for how long, and what it may suspend. -/
 structure Answer where
   /-- The steps that declare the emergency and have it approved, in order. -/
@@ -77,7 +57,7 @@ structure Answer where
   limit. -/
   longest : Outcome (Option Duration)
   /-- Which rights an emergency may suspend. -/
-  rights : Outcome Rights
+  rights : Outcome (Among Right)
   deriving DecidableEq, Repr
 
 /-- The blockers of an answer are those of its five outcomes. -/
@@ -96,8 +76,8 @@ instance : Same Answer :=
 /-- Only the rights listed, and every right but those, are different answers even when the lists
 are the same. -/
 theorem only_is_not_all_but :
-    Same.same (Rights.only [.assembly, .movement]) (Rights.allBut [.movement, .assembly]) = false ∧
-    Same.same (Rights.only [.assembly, .movement]) (Rights.only [.movement, .assembly]) = true := by
+    Same.same (Among.only [Right.assembly, .movement]) (.allBut [.movement, .assembly]) = false ∧
+    Same.same (Among.only [Right.assembly, .movement]) (.only [.movement, .assembly]) = true := by
   decide
 
 /-- The topic `gov.emergency-powers`, version 1. -/
