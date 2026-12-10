@@ -1,0 +1,8 @@
+# Zedland's company-tax cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:tax.corporate-income-rate"
+topic = "tax.corporate-income-rate"
+topic_version = 1
+covers_from = "2015-01-01"
+languages = ["en"]
+needs = []
