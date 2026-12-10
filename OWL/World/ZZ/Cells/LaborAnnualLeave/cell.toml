@@ -1,0 +1,8 @@
+# Zedland's annual-leave cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:labor.annual-leave"
+topic = "labor.annual-leave"
+topic_version = 1
+covers_from = "2011-04-01"
+languages = ["en"]
+needs = []
