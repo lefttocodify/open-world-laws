@@ -1,0 +1,117 @@
+# Core
+
+Core is the set of shared types that every topic and every cell builds on. It lives in `OWL/Core/`, one idea per file, and `OWL/Core.lean` imports every module. Core imports only other Core modules and Lean's own prelude: never Lean's meta-programming library, which only the checks in `OWL/Audit/` may import.
+
+This is Core v0. Its names can still change, by proposal, until Core 1.0.
+
+## What each type is for
+
+| Module | Names | What it is for |
+| --- | --- | --- |
+| `Date` | `Date`, `Date.le`, `Date.lt`, `Date.follows` | One day of the Gregorian calendar, the date of the facts a rule is asked about. An impossible date does not type-check. |
+| `InForce` | `InForce`, `InForce.contains`, `InForce.chain` | A period of days, both ends included; a version of a rule, an interaction record and a cell's coverage each have one. `chain` checks that a cell's versions follow one another and cover it. |
+| `Cite` | `Cite` | One version of one provision in one language in the text mirror, and the exact words relied on. |
+| `Blocker` | `Unwritten`, `Blocker` | What stands between a question and its answer: a point left to a person, a fact not supplied, written law not encoded, or law that is not written. |
+| `Outcome` | `Target`, `Outcome`, `Outcome.value?`, `Outcome.map`, `Outcome.cite` | The answer to a legal question, in one of five cases: determined, undetermined, not applicable, no rule, delegated. |
+| `Combine` | `Outcome.not`, `Outcome.and`, `Outcome.or`, `Outcome.all`, `Outcome.any` | Yes-or-no outcomes combined in three-valued logic. |
+| `Gaps` | `HasBlockers`, `blockersOf`, `gapsOf`, `isPartial`, `humanPoints` | One way to ask any answer what still stands in its way, however deep its outcomes are nested. |
+| `Same` | `Same` | Comparison of answers by meaning, not by form. |
+| `Period` | `Period` | The unit a rate is paid per or a duration is counted in. |
+| `Money` | `Money`, `Rate`, `Rate.compare?` | An amount in the currency's minor unit, and an amount per period in the law's own unit. |
+| `Ratio` | `Ratio` | A share kept exact as a numerator and a denominator above zero. |
+| `Duration` | `Duration` | A length of time in the law's own unit. |
+| `Vote` | `VoteBase`, `Bound`, `VoteThreshold`, `VoteThreshold.passes` | The majority a decision needs: a share, what it is a share of, and whether it must be reached or passed. |
+| `Actor` | `Actor` | One list of the bodies the launch topics refer to, so comparisons can line them up. |
+| `Ident` | `Ident.kebab`, `Ident.topicId` | The spelling rules for branch names and topic ids, checked inside Lean. |
+| `Rule` | `Branch`, `Exception`, `Precedence`, `Rule`, `Rule.fire`, `Rule.branches` | One dated version of a cell's rule, as data: a general branch and named exceptions, each citing its text, with the precedence the text gives. |
+| `Topic` | `NoFacts`, `Topic` | The standard question, its facts, what silence means, and the shape of the answer. |
+| `Need` | `Need`, `Given`, `Given.missing` | An answer a cell takes from another cell, and the typed table of those answers. |
+| `Cell` | `Cell`, `Placed`, `Need.fill` | One jurisdiction's law on one topic, by date; a cell with its needs filled; the composition of cells. |
+| `Listed` | `Listed` | A type whose values can all be listed, such as a topic's narrowing checklist. |
+| `Narrowed` | `Effect`, `Accounted`, `Narrowed` | The answer for a topic whose headline other laws can narrow: the headline, every kind on the checklist accounted for, and the effective answer. |
+| `Interaction` | `Mode`, `Interaction`, `Mode.allows` | How a higher tier's rule binds a lower tier, recorded with its citation. |
+
+Each module's comment says what a later lint will rely on in that module.
+
+## The seven agreed changes
+
+The Core code printed in the plan was compiled before seven changes were agreed. Core v0 makes all seven.
+
+| Change | Where it landed |
+| --- | --- |
+| 1. Rules over time, and precedence between exceptions | A `Cell` holds `versions : List (Rule Local t.Answer)`, each `Rule` with its own `inForce`. The proof `Cell.timeline` (`InForce.chain`) makes the versions follow one another day after day and cover every day the cell covers. `Rule.precedence` lists `Precedence` entries, each citing the text that says which exception prevails; `Rule.fire` falls to the `conflict` gap only where none does. |
+| 2. Every branch cites its text | `Branch` has `basis`, with the proof `cited` that it is not empty, and `summary`, a plain-language summary for display. `Rule.named` proves every summary is written. Each module comment says which values the lint reads as literals. |
+| 3. Checklists that can be listed | The class `Listed`: `all`, with proofs that it is `complete` and `distinct`. `Narrowed` requires `[Listed Kind]`, and `Narrowed.accounted` walks the checklist in order. |
+| 4. Facts from other cells, typed | `Need` names the cell whose answer is taken; `Given needs` is the typed table of those answers, one `Outcome` per need with that topic's answer type. `Cell.fromStandard` reads it; `Placed` and `Need.fill` compose cells. A missing answer is the fact blocker `cell:<id>`. The cycle check is CI's, over the `needs` of every `cell.toml`. |
+| 5. Gaps and comparison | `HasBlockers` with `blockersOf`, `gapsOf`, `isPartial` and `humanPoints`, in `Gaps`; `Same` in `Same`. Core gives instances for Lean's types, lists, options, outcomes and its own vocabulary; a ratio, a duration and a vote threshold compare by value. |
+| 6. Invariants in the types | `Ratio.positive`, `InForce.ok` and the `cited` proof of `Outcome.determined`, as agreed, and more: see below. |
+| 7. Cells under `Cells/` | A cell's folder is `OWL/World/<jurisdiction>/Cells/<Topic>/`. Its modules are `OWL.World.<jurisdiction>.Cells.<Topic>.Local`, `.Encoding` and `.Cases`, and its namespace is `OWL.World.<jurisdiction>.Cells.<Topic>`. |
+
+### Invariants beyond the three agreed
+
+Each is a proof field filled by a tactic when the value is written out, so a cell never writes a proof by hand, and the export leaves proofs out.
+
+- `Date.ok`: the day exists.
+- `Outcome`: an undetermined answer lists a blocker; a not applicable or delegated answer cites a provision; a "no rule" answer lists a search.
+- `Accounted`: a found condition cites a provision; a search lists what was searched.
+- `Branch.cited`, `Precedence.cited`, `Interaction.cited`: each cites a provision.
+- `VoteThreshold.valid`: the share is above zero and not above one.
+- `Rule.named`: branch names are kebab-case, unique in the rule and not reserved; summaries are written; each precedence entry names two different exceptions of the rule and is not contradicted by one the other way round.
+- `Topic.ok`: the id is a topic id, the version is at least 1, and the title, question and statement of silence are written.
+- `Cell.distinct`: a cell's needs do not name the cell itself and do not repeat.
+
+## Decisions made in Core v0
+
+Where the plan's sketch did not compile as needed, or two requirements pulled against each other, these are the choices made.
+
+- **Exceptions and the general branch.** The plan's `Branch` had an `applies` condition, which the general branch ignored. Here a `Branch` has none, and an `Exception` extends `Branch` with `applies`. The general branch fires when no exception applies.
+- **Reserved branch names.** Core itself answers with two branch names, `conflict` and `outside-coverage`, the values the cell contract allows beside a cell's own names. No rule may use them.
+- **Precedence is not chained.** Where several exceptions apply, the one that an entry says prevails over every other applying exception fires. If `a` prevails over `b` and `b` over `c`, `a` does not prevail over `c` unless an entry says so; otherwise the answer is the conflict gap. Core never infers an order the text does not state.
+- **Combining outcomes.** The plan asks both that a not applicable, "no rule" or delegated part be carried through with its citation, and that every blocker be kept. An outcome holds one case, so both cannot hold when such a part meets an undetermined one. The undetermined part wins and keeps every blocker, so an answer with an open blocker is never reported as finished; the other part is not shown. When no part is undetermined, the first such part is carried through as it is. A blocker that records the part not shown is left for a later version of Core, because it changes the cell contract. `all` and `any` take a list that is not empty, because an empty conjunction would be a determined answer with nothing to cite.
+- **What partial means.** `isPartial` is true when a gap or a fact blocker remains, as the plan defines the partial flag. Human and outside blockers are finished answers.
+- **Comparing undetermined answers.** Two undetermined answers mean the same when they give the same kinds of reason: both leave a point to a person, both have gaps, both lack the same fact, or both rest on the same kind of unwritten law. Wording and citations are not compared.
+- **Vote thresholds have a bound.** "At least two thirds" and "more than half" differ in whether the share must be reached or passed, which decides real votes: with 100 votes cast, half is 50 and more than half is 51. `VoteThreshold` gains `bound`, `atLeast` or `moreThan`, with no default, so every threshold says which. The cell contract's example of a threshold gains a `bound` key.
+- **What a need receives.** A `Need` receives the other cell's answer to its own topic's standard question. A need that asks another cell a different question is left for a later version.
+- **Composition is outside cells.** No cell imports another. A cell reads the answers it needs from `Given`, and a case can give them directly in the cell's local facts. `Placed` and `Need.fill` compose cells, and a need is only ever filled from a cell of the jurisdiction it names.
+- **Topics say more.** A `Topic` has a title, the standard question in words, and what silence means, beside the plan's id, version, facts and answer, and brings instances of `HasBlockers` and `Same` for its answer type.
+- **Checks on strings run in the kernel.** The invariants that compare strings, `Rule.named`, `Topic.ok` and `Cell.distinct`, are proved by `decide +kernel`. The plain `decide` evaluates strings in the elaborator, which exhausts its recursion limit on a long summary or question. A case may use `decide +kernel` for the same reason; it adds no axiom.
+- **Needs are declared with `abbrev`.** Like a topic, a need is declared with `abbrev`, so that instance search sees through it to the answer type it carries.
+- **Coverage has an optional end.** `Cell.covers` is an `InForce` and so may have a stop. The `cell.toml` contract has only `covers_from`, so until it gains an end date, a cell's `covers` has none.
+- **Tiers below by id.** An interaction record whose `lower` is `"*"` reaches every jurisdiction whose id continues the upper tier's with `/` or `-`: `ZZ/harbour` under `ZZ`, `US-WA` under `US`. Membership of a union is not read from ids, so a union's records name each member.
+- **The axiom check.** `OWL/Audit/AxiomCheck.lean`, in the `Audit` library, which `lake build` builds by default, fails the build when any declaration under `OWL` rests on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, and prints the axioms of every documented theorem. It imports each library's modules by name until the registry of cells is generated.
+
+## Names that tools depend on
+
+### The lint
+
+The lint reads cells as syntax, without running them. It relies on these forms, which the module comments state:
+
+- A cell's files are `Local.lean`, `Encoding.lean` and `Cases.lean` in `OWL/World/<jurisdiction>/Cells/<Topic>/`, where `<Topic>` is the topic id in upper camel case, split at dots and hyphens: `gov.head-of-state.term-limit` is `GovHeadOfStateTermLimit`. A child jurisdiction's folder is its slug in upper camel case, under its parent's: `ZZ/harbour` is `OWL/World/ZZ/Harbour/`.
+- `Encoding.lean` defines `cell : Cell <topic>`, naming the topic by its full name, such as `OWL.Topics.Labor.MinimumWage.V1.topic`, as a literal structure instance whose `jurisdiction`, `covers` and `needs` match `cell.toml`.
+- Citations are literal `Cite` instances with five string literals, inline or as a definition of their own. A long quote may continue on the next line with a backslash, as Lean string literals allow, so the lint reads string literals as Lean does.
+- Amounts are literal `Money`, `Rate`, `Ratio`, `Duration` and `VoteThreshold` instances with numerals, and dates are literal `Date` instances with numerals.
+- Branches, exceptions and precedence entries are literal instances with string literals for names and summaries; `applies` and `outcome` are `fun` expressions.
+- A narrowed answer's `conditions` matches every kind with an arm of its own, never a wildcard.
+- Proofs in a cell are `decide` or `decide +kernel`; `native_decide`, `sorry` and new axioms never appear.
+- `Listed` instances and `instance` declarations belong in topic modules, not in cells.
+
+### The export
+
+The export runs the compiled definitions and reads values. It relies on:
+
+- `Topic`: `id`, `version`, `title`, `question`, `silence`, `Facts`, `standard`, `Answer`.
+- `Cell`: `jurisdiction`, `covers`, `needs`, `Local`, `fromStandard`, `versions`; `Cell.id`, `Cell.version?`, `Cell.fire`, `Cell.answer` and `Cell.standard`, which gives the branch that fired and the outcome.
+- `Rule`: `inForce`, `general`, `exceptions`, `precedence`, `Rule.branches`; `Branch`: `name`, `summary`, `basis`; `Precedence`: `prevails`, `over`, `basis`.
+- The constructors and field names of `Outcome`, `Blocker`, `Unwritten`, `Target`, `Effect` and `Accounted`, which become the `case` values and keys of the cell contract, and the fields of `Cite`, whose `source` is written as `jurisdiction`.
+- `blockersOf`, `gapsOf`, `isPartial` and `humanPoints` for flags and human points; `Same.same` for grouping equal answers.
+- `Listed.all` and `Narrowed.accounted` for a checklist, in order.
+- `Interaction`: `topic`, `upper`, `lower`, `mode`, `basis`, `inForce`; `Interaction.governs`, `Mode.allows`.
+- `Need.cell` and `Need.fact`, which is `cell:` and the cell id; `Placed` and `Need.fill` to compose cells.
+
+### The `owl` command
+
+`owl` reads files and does not run Lean. It relies on:
+
+- `cell.toml`: `id`, `topic`, `topic_version`, `covers_from` and `needs`. Its `covers_from` is the cell's `covers.start`, and its `needs` are the `Need.fact` of each need in the cell's `needs`, in the same order.
+- The folder rules above, to match a cell to its topic and jurisdiction.
+- The imports of `OWL/Audit/AxiomCheck.lean`, which list every module the axiom check reads until the registry is generated.
