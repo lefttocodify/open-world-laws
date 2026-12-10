@@ -87,9 +87,15 @@ def git(root: Path, *arguments: str, env: dict[str, str] | None = None) -> str:
 
 
 def init(root: Path) -> Path:
-    """Create an empty git repository at `root` and return it."""
+    """Create an empty git repository at `root` and return it.
+
+    After a commit, git starts its upkeep in the background, which can still be writing
+    to the repository while a test removes it. The test repositories turn it off.
+    """
     root.mkdir(parents=True, exist_ok=True)
     git(root, "init", "--quiet")
+    git(root, "config", "maintenance.auto", "false")
+    git(root, "config", "gc.auto", "0")
     return root
 
 
