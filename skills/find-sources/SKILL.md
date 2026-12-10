@@ -1,0 +1,58 @@
+---
+name: find-sources
+description: Find in the pinned text mirror every provision a cell's topic needs, record the searches that find nothing, and ask for any text that is missing. Use after start-here, before encode-cell.
+---
+
+# Find the sources
+
+## When to use it
+
+You have chosen a cell, read its topic's module and the jurisdiction's `SOURCES.md`, and need the provisions the cell will cite. Law text comes only from the text mirror at the pinned commit: never from memory, from another site or from a translation.
+
+## Steps
+
+1. Name the mirror and the pinned commit. The mirror is the folder that `owl setup` printed on its line `text mirror`; by default `~/.cache/open-world-laws/texts/lefttocodify--open-world-texts.git`, or under `OWL_CACHE` or `XDG_CACHE_HOME` when one is set. It is a bare git repository, so it is read with git:
+
+   ```sh
+   mirror=~/.cache/open-world-laws/texts/lefttocodify--open-world-texts.git
+   commit=$(sed -n 's/^commit = "\(.*\)"/\1/p' texts-pin.toml)
+   ```
+
+2. List the jurisdiction's snapshots. Its folder in the mirror is its id with `--` in place of the slash, so `ZZ/harbour` is `ZZ--harbour`:
+
+   ```sh
+   git --git-dir "$mirror" ls-tree -r --name-only "$commit" -- ZZ--harbour/
+   ```
+
+   Each file is one provision in one version and one language: `ZZ--harbour/wage-bylaw/2@2026-07-01.en.md` is the provision `wage-bylaw/2` in the wording in force from 1 July 2026, in English.
+
+3. Search the text for the words the topic's question and its exceptions turn on, and read every snapshot that may matter, in full:
+
+   ```sh
+   git --git-dir "$mirror" grep -n -i -e leave -e holiday "$commit" -- ZZ--harbour/
+   git --git-dir "$mirror" show "$commit:ZZ--harbour/wage-bylaw/2@2026-07-01.en.md"
+   ```
+
+   The front matter, between the two `---` lines, gives the provision, the version, the language, whether the language is authentic, the status and the publisher's link. The text follows it. A provision of a higher tier, such as a national act that binds a city, is in that tier's folder, such as `ZZ/`.
+
+4. For each provision the cell will rest on, note the provision id, the version date and the language from the file name, and the exact words, copied from the text below the front matter. Cite the wording in force on the dates the rule's version covers. Quote in the language the mirror holds the text in, and prefer an authentic one.
+
+5. Where the topic needs a rule that the texts do not give, decide which case it is, with the table in [AGENTS.md](../../AGENTS.md#outcomes-and-blockers) and what the topic's module says silence means:
+   - the law is silent on the point, and the topic says silence is `noRule`: record each search, saying where it looked and for what, in one line, as `council.harbour.zz.example, bylaws of every year: leave, parent, partner, mother, birth`. A search of the mirror says so: `text mirror, ZZ--harbour at 4fb00ed, every bylaw: annual, leave, holiday`.
+   - the text exists but the mirror lacks it: ask for it, as in step 6.
+   - the text leaves the point to a person, or unwritten law decides: that is a blocker, which [encode-cell](../encode-cell/SKILL.md) writes.
+
+6. To ask for a missing text, give the publisher's own page for it. The link must be on a domain of one of the jurisdiction's publishers in its `jurisdiction.toml`:
+
+   ```sh
+   owl request-source ZZ/harbour https://council.harbour.zz.example/bylaws/2026/3 \
+     --provisions "section 1" --why "ZZ/harbour:labor.parental-leave"
+   ```
+
+   It opens the text mirror's form, filled in, for the person to send. A cell cannot cite the text until it is in the mirror and `texts-pin.toml` pins a commit that holds it. Until then, keep the claim active with a comment on its issue, or release it and say why.
+
+7. Write down what you found, to go into the cell's `NOTES.md`: each provision and what it says, each search and what it found, and each point the text leaves open.
+
+## Done when
+
+Every provision the topic's question, its exceptions and its versions need is found in the mirror at the pinned commit, with its id, version, language and exact words; every point the law is silent on has its searches; and every missing text has been asked for. Go on with [encode-cell](../encode-cell/SKILL.md).

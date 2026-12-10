@@ -89,6 +89,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `docs/cells.md` | How to write a cell, by example from Zedland's and Harbour City's cells, and the mistakes the checks reject most often |
 | `.github/` | CI, the issue forms, the pull request templates and the code owners |
 | `AGENTS.md` | The rules for an AI agent that works in this repository. `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` point coding tools to it |
+| `skills/` | The steps of each kind of contribution, one skill to a folder, for an agent to follow |
 
 ## Limits
 
