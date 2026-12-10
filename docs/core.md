@@ -17,7 +17,7 @@ This is Core v0. Its names can still change, by proposal, until Core 1.0.
 | `Gaps` | `HasBlockers`, `blockersOf`, `gapsOf`, `isPartial`, `humanPoints` | One way to ask any answer what still stands in its way, however deep its outcomes are nested. |
 | `Same` | `Same` | Comparison of answers by meaning, not by form. |
 | `Period` | `Period` | The unit a rate is paid per or a duration is counted in, with calendar days and working days told apart. |
-| `Money` | `Money`, `Rate`, `Rate.compare?` | An amount in the currency's minor unit, and an amount per period in the law's own unit. |
+| `Money` | `Money`, `Rate`, `Rate.compare?`, `Rounding`, `RoundingMode`, `Money.scale`, `Rate.scale` | An amount in the currency's minor unit, and an amount per period in the law's own unit; an amount multiplied by a ratio and rounded as stated. |
 | `Ratio` | `Ratio` | A share kept exact as a numerator and a denominator above zero. |
 | `Duration` | `Duration`, `TimeRate` | A length of time in the law's own unit, and a length of time per period, such as 40 hours a week or 30 days a year. |
 | `Age` | `Age`, `Age.inMonths`, `Cohort`, `Cohort.outcome` | An age in whole years and months, such as 66 years and 4 months; and a schedule of ages by date of birth, each row citing its text. |
@@ -79,6 +79,7 @@ Where the plan's sketch did not compile as needed, or two requirements pulled ag
 - **Checks on strings and long lists run in the kernel.** The invariants that compare strings, `Rule.named`, `Topic.ok` and `Cell.distinct`, and the timeline of a cell's versions, `Cell.timeline`, are proved by `decide +kernel`. The plain `decide` evaluates in the elaborator first, which exhausts its recursion limit on a long summary or question, and on a timeline of a few hundred versions: a cell with 200 yearly versions passes and one with 300 fails. With 40 versions, as a minimum wage changed every year for 40 years would have, both pass: the plain `decide` in about 10 ms, 6 in the elaborator and 4 in the kernel, and `decide +kernel` in the same 4 ms of kernel checking alone. A case may use `decide +kernel` for the same reasons; it adds no axiom.
 - **Needs are declared with `abbrev`.** Like a topic, a need is declared with `abbrev`, so that instance search sees through it to the answer type it carries.
 - **A branch may rest on searches.** A "no rule" answer in a place whose law is silent on the point has no text to cite, so a branch may rest on the searches that found nothing instead: where, and for what, in the same words as the answer's own list of searches. Searches named once for both are declared with `abbrev`, like needs, so that the proofs `Branch.grounded` and the answer's `made` see through the name to the list.
+- **Rounding is stated, never assumed.** An amount set as a multiple of another, such as twice the minimum wage, is computed by `Money.scale` or `Rate.scale` with a `Rounding` the cell writes down: a step of the minor unit and a direction. Money stays in whole minor units. Where the law states no rounding for a minimum a person must reach, rounding up to the minor unit loses nothing, since an amount in whole minor units reaches the exact minimum exactly when it reaches the rounded one.
 - **Working days are a unit of their own.** Annual leave is thirty calendar days in one law and twenty-two working days in another. `Period.workingDay` counts the second, and a duration in working days never converts into calendar days or weeks, because how many working days make a week differs from law to law. A query that compares the two states how many it assumes.
 - **Coverage has an optional end.** `Cell.covers` is an `InForce` and so may have a stop. The `cell.toml` contract has only `covers_from`, so until it gains an end date, a cell's `covers` has none.
 - **Tiers below by id.** An interaction record whose `lower` is `"*"` reaches every jurisdiction whose id continues the upper tier's with `/` or `-`: `ZZ/harbour` under `ZZ`, `US-WA` under `US`. Membership of a union is not read from ids, so a union's records name each member.
@@ -110,6 +111,7 @@ The lint reads cells as syntax, without running them. It relies on these forms, 
 - `Encoding.lean` defines `cell : Cell <topic>`, naming the topic by its full name, such as `OWL.Topics.Labor.MinimumWage.V1.topic`, as a literal structure instance whose `jurisdiction`, `covers` and `needs` match `cell.toml`.
 - Citations are literal `Cite` instances with five string literals, inline or as a definition of their own. A long quote may continue on the next line with a backslash, as Lean string literals allow, so the lint reads string literals as Lean does.
 - Amounts are literal `Money`, `Rate`, `Ratio`, `Duration` and `VoteThreshold` instances with numerals, and dates are literal `Date` instances with numerals.
+- A rounding is a literal `Rounding` instance with a numeral for `step`, such as `{ step := 1, mode := .up }`.
 - Time rates are literal `TimeRate` instances whose `amount` is a literal `Duration`, such as `{ amount := { count := 40, unit := .hour }, per := .week }`.
 - Ages are literal `Age` instances with numerals, such as `{ years := 66, months := 4 }`; `months` is left out for whole years. A schedule by date of birth is a literal list of `Cohort` instances, each with a literal period, a literal age and citations written out or named.
 - Branches, exceptions and precedence entries are literal instances with string literals for names and summaries; a branch's searches are string literals, written out or named once with `abbrev`; `applies` and `outcome` are `fun` expressions.
@@ -129,7 +131,7 @@ The export runs the compiled definitions and reads values. It relies on:
 - `Listed.all` and `Narrowed.accounted` for a checklist, in order.
 - `Interaction`: `topic`, `upper`, `lower`, `mode`, `basis`, `inForce`; `Interaction.governs`, `Mode.allows`.
 - `Need.cell` and `Need.fact`, which is `cell:` and the cell id; `Placed` and `Need.fill` to compose cells.
-- Core's newer types, which the export writes by the cell contract's general rule, with no code of their own: `Age` (`years`, `months`), `Cohort` (`born`, `age`, `basis`) and `TimeRate` (`amount`, `per`). A period of `workingDay` is written `working-day`.
+- Core's newer types, which the export writes by the cell contract's general rule, with no code of their own: `Age` (`years`, `months`), `Cohort` (`born`, `age`, `basis`), `TimeRate` (`amount`, `per`) and `Rounding` (`step`, `mode`, one of `down`, `up` and `nearest`). A period of `workingDay` is written `working-day`.
 
 ### CI
 
@@ -166,7 +168,7 @@ Decisions in the topics:
 - **A shared appointment shape.** Eleven topics, from the apex court to the ombudsman, ask the same five questions of an office: which bodies nominate, appoint and confirm its holder, the length of the term, and the power to remove. A Core structure with one outcome for each would let the separation-of-powers comparison line the offices up.
 - **Procedure steps in Core.** Removal of the head of state, veto override, votes of confidence, dissolution and emergency approval need the amendment topic's steps, plus quorums, thresholds that must hold together (two thirds of those present and a majority of all members), votes in each chamber, and steps that any of several actors may take.
 - **Thresholds as counts.** Citizens' initiatives and independent candidacies need signatures as an absolute number or as a share of registered voters, and a turnout quorum.
-- **Scaled amounts.** A visa's income threshold set as a multiple of the minimum wage needs a rate multiplied by a ratio with a stated rounding, and a need that asks another cell a question other than its standard one.
+- **A need that asks another question.** A visa's income threshold set as a multiple of the minimum wage may need another cell's answer for facts other than its topic's standard ones.
 - **Rate schedules.** A corporate income tax with bands needs a schedule of thresholds, each with its rate.
 - **Shared lists.** Rights that cannot be suspended in an emergency, subjects of decree power and groups excluded from voting need Core enumerations, so that cells name them alike.
 - **More actors.** Judicial review needs an individual who may bring a case; the appointment topics need the chief prosecutor, the audit body, the election management body and the ombudsman. `Actor` grows by proposal.
