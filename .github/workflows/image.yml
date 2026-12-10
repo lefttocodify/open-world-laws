@@ -3,7 +3,9 @@
 # Pull requests and the merge queue build it and then build the package in it,
 # with no network and a read-only token; they never push. Only a push to main
 # publishes it, from a job that can write packages and therefore never compiles
-# any Lean.
+# any Lean. It labels the image with the digest of the Dockerfile and
+# lean-toolchain it was built from (jobs.py image-label): the other workflows
+# pull it, with no credential, only when that digest is their own.
 name: Image
 
 on:
@@ -57,6 +59,7 @@ jobs:
       - name: Build the image
         run: >-
           docker build --label "org.opencontainers.image.revision=$GITHUB_SHA"
+          --label "$(python3 tools/ci/jobs.py image-label)"
           --tag "$IMAGE:main" --tag "$IMAGE:$GITHUB_SHA" .
       - name: Sign in to the GitHub container registry
         env:

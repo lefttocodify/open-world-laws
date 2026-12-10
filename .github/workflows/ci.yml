@@ -66,8 +66,8 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - name: Build the image that holds the pinned toolchain
-        run: docker build --tag owl-build .
+      - name: Make the image that holds the pinned toolchain
+        run: python3 tools/ci/jobs.py image --tag owl-build
       # The lint reads every Lean file as text and builds none of them; only the
       # audit program it is part of is built first, with Core and the topics.
       - name: Read the Lean files with the lint before the build, with no network
@@ -116,8 +116,8 @@ jobs:
           enable-cache: false
       - name: Check every commit message
         run: uv run --python 3.12 --no-project python tools/lint/commit_msg.py --range "$BASE_SHA..$HEAD_SHA"
-      - name: Build the image that holds the pinned toolchain
-        run: docker build --tag owl-build .
+      - name: Make the image that holds the pinned toolchain
+        run: python3 tools/ci/jobs.py image --tag owl-build
       - name: Check each commit on its own
         run: >-
           uv run --python 3.12 --no-project python tools/ci/checks.py replay

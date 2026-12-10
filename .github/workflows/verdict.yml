@@ -69,8 +69,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - name: Build the image from main's Dockerfile
-        run: docker build --tag owl-build .
+      # Pulled with no credential when the image workflow published it from
+      # main's Dockerfile and lean-toolchain, which its label says; otherwise
+      # built from them.
+      - name: Make the build image from main's Dockerfile
+        run: python3 tools/ci/jobs.py image --tag owl-build
       - name: Build main's audit program, before any file of the pull request is present
         run: >-
           docker run --rm --network none --user "$(id -u):$(id -g)"

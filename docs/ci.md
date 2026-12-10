@@ -20,7 +20,7 @@ Every decision a workflow makes is made by Python in `tools/`, which has tests. 
 - `commits`: the commit-message lint, then the same checks on each commit of the pull request on its own (`tools/ci/checks.py replay`).
 - `check`: `owl check` for the kind of pull request that the description's first heading declares, with `tools/ci/checks.py pull`, and the lint's report from the `build` job. It waits for that job, and when there is no report, the checks that read it fail.
 
-`image.yml` builds the build image and the package in it. Only a push to `main` publishes the image.
+`image.yml` builds the build image and the package in it. Only a push to `main` publishes the image, with a label that says which `Dockerfile` and `lean-toolchain` it was built from. The other jobs that build Lean pull it when that label matches their own files, and build the image otherwise ([The build image](#the-build-image)).
 
 A pull request can change all of this: these jobs run from its own copy of the workflows and the tools. That is why they hold nothing worth taking, and why their results are advice for the author, not the verdict.
 
@@ -56,6 +56,12 @@ That code can still write the build folder, which holds the compiled audit and t
 The lint now runs first. It reads every Lean file of the pull request as text, with the syntax of `main`'s build, before anything of the pull request is compiled, and keeps each file to a syntax that runs no code while it builds: no command, attribute or modifier that adds syntax or runs code, and in a cell only the terms, names and proofs of its tables. A file it rejects is never built. So the build's result is as strong as the lint: a hole in the lint's tables is a way past it, and [`docs/lint.md`](lint.md) lists what is still open. The lint's report is kept before the build starts, from a folder the build never sees, so the build cannot change what the verdict reads.
 
 Every check that reads the report is built, so a cell that passes them all can merge on its own once `OWL_AUTOMERGE` is on. A flag from any of them keeps it for a person.
+
+### The build image
+
+Each job that builds Lean makes the build image with `jobs.py image`. It pulls `ghcr.io/lefttocodify/open-world-laws-build:main` with no credential and reads the label `owl.build-inputs`, which the image workflow writes on the image it publishes: the SHA-256 of the `Dockerfile` and `lean-toolchain` it was built from (`jobs.py image-label`). When the label is the digest of the job's own two files, the job uses that image. When the pull fails or the label differs, it builds the image from its own `Dockerfile`, as every job did before. Only a push to `main` publishes the image, so a pull request can change neither the image nor its label, and the verdict compares the label with `main`'s files. No job that builds Lean holds a credential for the registry or the `packages` permission.
+
+The package is private, so today the pull fails and every job builds the image; making it public is step 7 of [What to switch on](#what-to-switch-on). The time a job takes with the pulled image is not measured until then.
 
 ### A pull request that changes the build tooling
 
@@ -128,6 +134,7 @@ Every workflow here is harmless until the owner switches it on, and correct once
 4. **Branch protection on `main`.** Require the checks `lint`, `test`, `build`, `commits`, `check` and `image`, and the status `verdict` from GitHub Actions only. Require a linear history. Require no approval: the project has one maintainer, who cannot approve their own pull requests. A change outside cell folders never merges on its own anyway, since the verdict leaves it to a person. Do not require branches to be up to date: with many cell pull requests open, each merge would restart every other pull request's checks. That leaves a verdict free to go stale, the open point in [Who merges](#who-merges). Allow auto-merge in the repository's settings.
 5. **Repository variables.** `OWL_AUTOMERGE` = `on` lets pull requests that pass the verdict merge on their own. Do not switch it on before the open point on stale verdicts is closed. Any other value pauses automatic merge: the `merge` job no longer runs, so no further pull request is set to merge on its own. A pull request already set to merge keeps that setting until a maintainer turns it off with `gh pr merge <number> --disable-auto`. `OWL_DATA_BUCKET` = the R2 bucket's name starts the upload. `OWL_CLAIMS` = `on` opens claims (see `CONTRIBUTING.md`); `OWL_CLAIM_BOTS` names other accounts whose grant comments the claim job trusts, and is not needed while the job posts with the workflow's token.
 6. **The ledger branch.** Create `ledger` as a branch with no history, and protect it so that only the App can push. Then the job that writes it can be added to `publish.yml`.
+7. **The build image, public.** In the settings of the package `open-world-laws-build`, make it public. The jobs then pull the image `main` published instead of building it ([The build image](#the-build-image)). A job that cannot pull it, or finds it built from other files, builds it as before.
 
 The `merge` and `upload` jobs run only once their variables are set in step 5, so no run of theirs creates the environment before step 3 sets it up.
 

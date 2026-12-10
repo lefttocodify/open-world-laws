@@ -22,6 +22,15 @@
         the staged folder and reads everything again with their names, still with
         main's syntax, since its cells may use what they add. Nothing else is built.
 
+    python3 tools/ci/jobs.py image --tag TAG
+        Make the build image TAG: pull main's published image, with no
+        credential, when its label says it was built from this checkout's
+        Dockerfile and lean-toolchain; otherwise build it from them.
+
+    python3 tools/ci/jobs.py image-label
+        Print the label the image workflow writes on the image it publishes: the
+        digest of the Dockerfile and lean-toolchain it was built from.
+
     python3 tools/ci/jobs.py pending
         Set the commit status "verdict" on the head of the pull request in the
         event to pending, before anything is judged, so that a merge never rests
@@ -60,6 +69,7 @@ runs code from a pull request.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import subprocess
@@ -363,6 +373,11 @@ MAIN_LINT = "/main/.lake/build/bin/owl-audit"
 STAGED_LIBRARY = "/work/.lake/build/lib/lean"
 LIBRARY_PATHS = ("OWL/Core.lean", "OWL/Core/", "OWL/Topics/")
 TOOLING_MOUNTS = ("lakefile.toml", "lean-toolchain", "OWL/Audit")
+# The tag the image workflow publishes from main, the label it writes on the image,
+# and the files that label digests: those the image is built from.
+PUBLISHED_TAG = "main"
+INPUTS_LABEL = "owl.build-inputs"
+IMAGE_INPUTS = ("Dockerfile", "lean-toolchain")
 
 
 def library_files(root: Path) -> dict[str, bytes]:
@@ -460,6 +475,75 @@ def command_lint(
     return FAILED if status is None else status
 
 
+def published_image(environ: Mapping[str, str]) -> str | None:
+    """Return the image the image workflow publishes from main, for this repository."""
+    repository = environ.get("GITHUB_REPOSITORY", "").strip().lower()
+    return f"ghcr.io/{repository}-build:{PUBLISHED_TAG}" if repository else None
+
+
+def image_inputs(root: Path) -> str:
+    """Return the digest of the files the build image is built from, in a checkout."""
+    digest = hashlib.sha256()
+    for name in IMAGE_INPUTS:
+        data = (root / name).read_bytes()
+        digest.update(f"{name}\0{len(data)}\0".encode())
+        digest.update(data)
+    return digest.hexdigest()
+
+
+def read_output(command: Sequence[str]) -> str | None:
+    """Run a command and return what it prints, or None when it fails."""
+    result = subprocess.run(list(command), check=False, capture_output=True, text=True)
+    return result.stdout if result.returncode == 0 else None
+
+
+Reader = Callable[[Sequence[str]], str | None]
+
+
+def command_image(
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    runner: Runner = run,
+    reader: Reader = read_output,
+) -> int:
+    """Make the build image: pull main's published one if it was built from these files.
+
+    The pull holds no credential. The image workflow labels the image it publishes
+    with the digest of the Dockerfile and lean-toolchain it was built from, and only
+    a push to main publishes it, so a pull request can change neither the image nor
+    its label. When the pull fails, or the label is not this checkout's digest, the
+    image is built from this checkout's Dockerfile.
+    """
+    tag, root = arguments.tag, arguments.root
+    wanted = image_inputs(root)
+    published = published_image(environ)
+    if published is None:
+        print("No repository is named, so there is no published image to pull.")
+    elif runner(["docker", "pull", "--quiet", published], {}) != 0:
+        print(
+            f"::notice title=Image built::{published} could not be pulled without a credential, "
+            "so the image is built from the Dockerfile."
+        )
+    else:
+        label = f'{{{{ index .Config.Labels "{INPUTS_LABEL}" }}}}'
+        found = reader(["docker", "image", "inspect", "--format", label, published])
+        if found is not None and found.strip() == wanted:
+            print(f"Pulled {published}, built from this Dockerfile and lean-toolchain.")
+            return 0 if runner(["docker", "tag", published, tag], {}) == 0 else FAILED
+        print(
+            f"::notice title=Image built::{published} was built from another Dockerfile or "
+            "lean-toolchain, so the image is built from this one."
+        )
+    return 0 if runner(["docker", "build", "--tag", tag, str(root)], {}) == 0 else FAILED
+
+
+def command_image_label(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Print the label the image workflow writes on the image it publishes."""
+    del environ
+    print(f"{INPUTS_LABEL}={image_inputs(arguments.root)}")
+    return 0
+
+
 def report_files(folder: Path) -> exported.Report:
     """Check the data files in a folder against their contracts, and print what was found."""
     report = exported.check(folder)
@@ -536,6 +620,11 @@ def build_parser() -> argparse.ArgumentParser:
     lint.add_argument("--out", type=Path, required=True, help="where to write the report")
     lint.add_argument("--image", help="run in this image, with no network")
     lint.set_defaults(handler=command_lint)
+    image = jobs.add_parser("image", help="pull main's published build image, or build it")
+    image.add_argument("--tag", required=True, help="the name to give the image")
+    image.set_defaults(handler=command_image)
+    label = jobs.add_parser("image-label", help="print the label of the image main publishes")
+    label.set_defaults(handler=command_image_label)
     pending = jobs.add_parser("pending", help="mark the verdict pending before it is judged")
     pending.set_defaults(handler=command_pending)
     judge = jobs.add_parser("verdict", help="decide and report the verdict")
