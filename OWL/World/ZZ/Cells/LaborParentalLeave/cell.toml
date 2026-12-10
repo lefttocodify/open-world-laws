@@ -1,0 +1,8 @@
+# Zedland's parental-leave cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:labor.parental-leave"
+topic = "labor.parental-leave"
+topic_version = 1
+covers_from = "2016-04-01"
+languages = ["en"]
+needs = []
