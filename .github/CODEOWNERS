@@ -1,0 +1,22 @@
+# Code owners. The last pattern that matches a file decides its owners.
+#
+# Maintainers own everything except the jurisdictions' folders. Cells are checked by CI
+# and merge at L1 without a code owner. Stewards are not code owners, because GitHub
+# gives that role only to accounts with write access; the verdict stage checks a
+# steward's approval against the list of stewards on main.
+#
+# The maintainer: @KarlaS99
+
+*                               @KarlaS99
+
+# Named here as well, so that they stay owned if the line above ever changes.
+/OWL/Core.lean                  @KarlaS99
+/OWL/Core/                      @KarlaS99
+/OWL/Topics/                    @KarlaS99
+/OWL/Audit/                     @KarlaS99
+/tools/                         @KarlaS99
+/.github/                       @KarlaS99
+
+# Jurisdictions: no code owner, except each country's registry entry.
+/OWL/World/
+/OWL/World/*/jurisdiction.toml  @KarlaS99

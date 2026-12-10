@@ -102,6 +102,8 @@ repos:
     rev: d1da4c0f8c655437c971dd11256394e34b4dbedd  # frozen: 0.40.0
     hooks:
       - id: check-citation-file-format
+      - id: check-github-issue-forms
+      - id: check-github-issue-config
       - id: check-jsonschema
         name: Validate the text-mirror pin (contract texts-pin/1)
         files: ^(texts-pin\.toml|tools/schemas/examples/texts-pin[^/]*\.toml)$

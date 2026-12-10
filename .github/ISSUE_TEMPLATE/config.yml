@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability, or ask for a takedown
+    url: https://github.com/lefttocodify/open-world-laws/security/advisories/new
+    about: Privately, through GitHub. SECURITY.md says what belongs here.
+  - name: Ask for law text to be added to the text mirror
+    url: https://github.com/lefttocodify/open-world-texts/issues/new/choose
+    about: Missing or newer provisions are requested in the text mirror, not here.

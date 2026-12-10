@@ -1,0 +1,53 @@
+name: Dispute a cell
+description: Show a passage that you read differently from the encoding.
+title: "Dispute: "
+labels: [dispute]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A dispute shows a passage that you read differently from a cell's encoding.
+        A steward or maintainer first checks that it is specific and cites the text, and
+        then the cell is flagged as disputed. Stewards and maintainers rule only on
+        whether the text settles the point, never on which reading is better policy.
+        Put the cell id in the title, after "Dispute: ".
+  - type: input
+    id: cell
+    attributes:
+      label: Cell
+      description: The jurisdiction id, a colon and the topic id.
+      placeholder: ES:labor.minimum-wage
+    validations:
+      required: true
+  - type: textarea
+    id: passage
+    attributes:
+      label: The passage
+      description: >-
+        The provision id, the version date and the language, and the words you read
+        differently, quoted exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: encoding
+    attributes:
+      label: What the encoding says
+      description: The branch or the answer you dispute, and what it gives.
+    validations:
+      required: true
+  - type: textarea
+    id: reading
+    attributes:
+      label: How you read the text
+      description: What the passage says, and why its words support your reading.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: >-
+            This is about what the written text says, not about how it is applied or
+            whether it is good policy.
+          required: true
