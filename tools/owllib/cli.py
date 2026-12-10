@@ -16,7 +16,16 @@ from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 
-from owllib import checks, claiming, environment, mirror, pin, request, world
+from owllib import (
+    checks,
+    claiming,
+    environment,
+    mirror,
+    pin,
+    request,
+    scaffold,
+    world,
+)
 from owllib.checks import base as check_base
 from owllib.checks.scope import KINDS
 from owllib.gitdata import GitError, Repository
@@ -36,15 +45,6 @@ class Pending:
 
 
 PENDING: dict[str, Pending] = {
-    "new-guide": Pending(
-        "Create a source guide from the template, for a jurisdiction that has none",
-        "the template of a source guide, which follows the first guide, Spain's",
-    ),
-    "new-cell": Pending(
-        "Create a cell folder from the template",
-        "the template of a cell, which follows the worked example in OWL/World/ZZ/ "
-        "and the topics in OWL/Topics/",
-    ),
     "submit": Pending(
         "Open the pull request as a draft, with its template filled in",
         "the checks of owl check that are not built yet (lint, quote, number, "
@@ -238,6 +238,36 @@ def command_status(arguments: argparse.Namespace) -> int:
     return on_github(lambda: claiming.status(github(), datetime.now(UTC)), "status")
 
 
+def command_new_cell(arguments: argparse.Namespace) -> int:
+    """Write a new cell's five files from the template, ready for the law to be written in."""
+    try:
+        written = scaffold.new_cell(
+            arguments.root, arguments.cell, arguments.start, arguments.language or ()
+        )
+    except (scaffold.ScaffoldError, world.WorldError) as error:
+        print(f"owl new-cell: {error}")
+        return FAILED
+    print("\n".join(written))
+    print(
+        "Where the law goes, Encoding.lean names writeTheCitation and writeTheOutcome; "
+        "`lake exe owl-audit lint` reports each until it is written. Cases.lean holds no "
+        "case yet."
+    )
+    return 0
+
+
+def command_new_guide(arguments: argparse.Namespace) -> int:
+    """Write a jurisdiction's source guide from the template, from what the registry says."""
+    try:
+        written = scaffold.new_guide(arguments.root, arguments.jurisdiction)
+    except (scaffold.ScaffoldError, world.WorldError) as error:
+        print(f"owl new-guide: {error}")
+        return FAILED
+    print("\n".join(written))
+    print("Each line that starts with Write says what to write in its place.")
+    return 0
+
+
 def command_pending(arguments: argparse.Namespace) -> int:
     """Say that a command is not built yet, and what it waits for."""
     pending = PENDING[arguments.command]
@@ -245,7 +275,7 @@ def command_pending(arguments: argparse.Namespace) -> int:
     return NOT_BUILT
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement per argument)
     """Return the parser of owl's command line."""
     parser = argparse.ArgumentParser(
         prog="owl",
@@ -330,6 +360,35 @@ def build_parser() -> argparse.ArgumentParser:
         "status", help="show your claims and pull requests", description=command_status.__doc__
     )
     status.set_defaults(handler=command_status)
+
+    new_cell = commands.add_parser(
+        "new-cell",
+        help="write a new cell's five files from the template",
+        description=command_new_cell.__doc__,
+    )
+    new_cell.add_argument("cell", help="the cell id, such as ZZ/harbour:labor.annual-leave")
+    new_cell.add_argument(
+        "--from",
+        dest="start",
+        required=True,
+        metavar="YYYY-MM-DD",
+        help="the first day the cell covers",
+    )
+    new_cell.add_argument(
+        "--language",
+        action="append",
+        help="a language of the texts the cell cites, once for each "
+        "(default: the authentic languages in jurisdiction.toml)",
+    )
+    new_cell.set_defaults(handler=command_new_cell)
+
+    new_guide = commands.add_parser(
+        "new-guide",
+        help="write a jurisdiction's source guide from the template",
+        description=command_new_guide.__doc__,
+    )
+    new_guide.add_argument("jurisdiction", help="the jurisdiction id, such as US-WA/seattle")
+    new_guide.set_defaults(handler=command_new_guide)
 
     for name, pending in PENDING.items():
         command = commands.add_parser(

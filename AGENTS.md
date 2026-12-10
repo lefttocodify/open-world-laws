@@ -34,9 +34,11 @@ Some coding tools read a file of their own instead of this one: [CLAUDE.md](CLAU
 | `owl claim <cell id>`, `owl release <cell id> --reason "..."` | Opens a claim issue, or gives a claim up |
 | `owl status` | Shows your claims and pull requests |
 | `owl request-source <jurisdiction> <link>` | Opens the text mirror's form to ask for a text, filled in |
+| `owl new-cell <cell id> --from <first day>` | Writes a new cell's five files from the template, with the places for the law marked |
+| `owl new-guide <jurisdiction>` | Writes a jurisdiction's source guide from the template, with what the registry says |
 | `owl check --kind <kind>` | Runs CI's checks on the commits of your branch: scope, schema, signoff, hash, lint, quote, number, conformance and cases |
 
-`owl new-cell`, `owl new-guide`, `owl submit`, `owl review-next`, `owl review` and `owl refresh` are not built yet, and each says what it waits for. The skills give their steps by hand.
+`owl submit`, `owl review-next`, `owl review` and `owl refresh` are not built yet, and each says what it waits for. The skills give their steps by hand.
 
 ## The loop
 
