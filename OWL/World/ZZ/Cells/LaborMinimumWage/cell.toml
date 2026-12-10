@@ -1,0 +1,8 @@
+# Zedland's minimum-wage cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:labor.minimum-wage"
+topic = "labor.minimum-wage"
+topic_version = 1
+covers_from = "2026-01-01"
+languages = ["en", "fr"]
+needs = []
