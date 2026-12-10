@@ -1,0 +1,8 @@
+# Zedland's age-of-majority cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.age-of-majority"
+topic = "civic.age-of-majority"
+topic_version = 1
+covers_from = "2003-07-01"
+languages = ["en"]
+needs = []
