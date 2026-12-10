@@ -8,9 +8,11 @@ Core assumes no hierarchy between jurisdictions. A higher tier's rule binds a lo
 where an `Interaction` record in the higher tier's `Interactions.lean` says so, citing the
 provision that makes it so.
 
-- `displaces`: the higher rule replaces the lower one.
+- `displaces`: the higher rule replaces the lower one, as when the higher tier alone may
+  legislate on the topic.
 - `floor`: lower tiers may only go above the higher rule; `ceiling`: only below it.
-- `exclusive`: only the named tier may legislate.
+- `exclusive`: only the lower tier the record names may legislate on the topic, or every tier
+  below the higher one when `lower` is `"*"`.
 - `concurrent`: both apply, and the record cites the rule for a conflict.
 
 A record names its topic, the higher tier, and the lower tier or `"*"` for every tier below the
@@ -35,13 +37,16 @@ namespace OWL
 
 /-- How a higher tier's rule binds a lower tier. -/
 inductive Mode where
-  /-- The higher rule replaces the lower one. -/
+  /-- The higher rule replaces the lower one, as when the higher tier alone may legislate on the
+  topic. -/
   | displaces
   /-- Lower tiers may only go above the higher rule. -/
   | floor
   /-- Lower tiers may only go below the higher rule. -/
   | ceiling
-  /-- Only the named tier may legislate. -/
+  /-- Only the lower tier the record names may legislate on the topic, or every tier below the
+  higher one when the record's `lower` is `"*"`. A higher tier that alone may legislate is
+  `displaces`. -/
   | exclusive
   /-- Both apply; the record cites the rule for a conflict. -/
   | concurrent
