@@ -1,0 +1,8 @@
+# Zedland's voting-age cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.voting-age"
+topic = "civic.voting-age"
+topic_version = 1
+covers_from = "2005-07-01"
+languages = ["en"]
+needs = []
