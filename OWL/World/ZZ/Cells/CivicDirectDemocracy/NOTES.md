@@ -12,7 +12,7 @@ Zedland and its law are invented.
 ## Choices
 
 - The rule has two dated versions: the constitution alone from 1 January 2001, and the Referendums Act with it from 1 September 2012.
-- `mandatory` is an amendment to Part 1, citing article 92, in both versions. The texts in the mirror do not say what Part 1 holds, so the matter is `other`, with the constitution's own words.
+- `mandatory` is an amendment to Part 1, citing article 92, in both versions. The matter is the constitution with the extent `part`, named "Part 1" in the constitution's own words; the texts in the mirror do not say what Part 1 holds.
 - Section 2 is a `referendum`. Its period is 100 days, counted from the Act's publication. The vote that follows repeals the Act, so its threshold is the one for repeal: more than half of the votes cast. Taxes and the budget are the matters excluded, citing section 3.
 - Section 4 is an `agenda` device. The Act gives no time to gather the signatures, so `period` is `noRule`, resting on the searches and keeping section 4 as evidence. Its steps are a deadline of 6 months and the Assembly's vote. Section 4 puts a duty on the Assembly and states no consequence if it does not vote in time, so the cell records the deadline's lapse as `unstated`. Section 3 limits only section 2, so no matter is excluded.
 - The Assembly is the legislature and its only chamber, so its vote is by `legislature`.
