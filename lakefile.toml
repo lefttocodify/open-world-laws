@@ -1,13 +1,13 @@
 name = "OpenWorldLaws"
-defaultTargets = ["Core", "Topics", "World", "Audit"]
+defaultTargets = ["Core", "Topics", "World", "Queries", "Audit"]
 
 # Every variable is bound where it can be seen, in every module of the package.
 [leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# The library Queries and the owl-audit executable are added with their first
-# module: Lake fails on a target whose module does not exist yet.
+# The owl-audit executable is added with its first module: Lake fails on a
+# target whose module does not exist yet.
 [[lean_lib]]
 name = "Core"
 roots = ["OWL.Core"]
@@ -21,6 +21,11 @@ globs = ["OWL.Topics.+"]
 [[lean_lib]]
 name = "World"
 globs = ["OWL.World.+"]
+
+# Questions asked across jurisdictions.
+[[lean_lib]]
+name = "Queries"
+globs = ["OWL.Queries.+"]
 
 # The checks that read the other libraries. Its modules may import Lean's
 # meta-programming library; nothing else may.
