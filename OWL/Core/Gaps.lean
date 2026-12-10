@@ -49,6 +49,8 @@ instance : HasBlockers String := HasBlockers.plain String
 instance : HasBlockers Unit := HasBlockers.plain Unit
 /-- A date holds no blocker. -/
 instance : HasBlockers Date := HasBlockers.plain Date
+/-- An actor holds no blocker. -/
+instance : HasBlockers Actor := HasBlockers.plain Actor
 
 /-- The blockers of a list are those of its items, in order. -/
 instance {α : Type} [HasBlockers α] : HasBlockers (List α) where

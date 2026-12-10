@@ -12,7 +12,7 @@ Zedland and its law are invented.
 ## Choices
 
 - Every seat is elected the same way, so there is one part: 99 seats, `proportional .dHondt`, a magnitude of eleven. Nine constituencies of eleven members make the 99 seats of article 22, and the seats cite both.
-- The Electoral Commission fixes the threshold before each election, so the threshold is delegated to it, citing section 5. Its share would be counted in each constituency, on the valid votes. The bounds of 3 and 5 per cent are left out of version 1 of the topic, which records a threshold only as a share; the delegated answer cites the sentence that sets them.
+- The Electoral Commission fixes the threshold before each election, so the threshold is delegated to it, `.body .electionBody`, the body that runs national elections, citing section 5. Its share would be counted in each constituency, on the valid votes. The bounds of 3 and 5 per cent are left out of version 1 of the topic, which records a threshold only as a share; the delegated answer cites the sentence that sets them.
 - Section 6, on women and men on lists, is the gender-quota cell's question.
 
 ## Searches

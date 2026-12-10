@@ -13,7 +13,7 @@ Zedland and its law are invented. These notes show what a cell's notes hold.
 
 - The rule has two dated versions, one for 2026 and one from 2027. The standard worker, aged 30, is in neither exception.
 - An apprentice's rate is undetermined, with a human blocker on "reasonable": the Act allows a lower rate and sets none.
-- An agricultural worker's rate is delegated to the Agricultural Wages Board, a body of Zedland.
+- An agricultural worker's rate is delegated to the Agricultural Wages Board, a body of Zedland. Core's list of actors does not name it, and no text says it is independent of the other bodies, so it is `.body (.other "Agricultural Wages Board")`, with the name the text gives it.
 - Where a worker is both an apprentice and an agricultural worker, section 7 says which prevails, so the rule records it as precedence and cites the second sentence of section 7.
 - Section 6 lets a city set a higher minimum wage. That is not part of this cell's rule; it is Zedland's interaction record with the tiers below, in `Interactions.lean`.
 

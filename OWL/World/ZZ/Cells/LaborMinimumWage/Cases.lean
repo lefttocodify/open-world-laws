@@ -65,7 +65,7 @@ theorem apprentice_rate_is_one_human_point :
 /-- An agricultural worker's rate is delegated to the Agricultural Wages Board. -/
 theorem agricultural_worker_is_left_to_the_board :
     (cell.fire june2026 { apprentice := false, sector := .agriculture }).2 =
-      .delegated (.body "Agricultural Wages Board") [s7] := by
+      .delegated (.body (.other "Agricultural Wages Board")) [s7] := by
   decide +kernel
 
 /-- An agricultural apprentice falls under section 7, which the text says prevails. -/

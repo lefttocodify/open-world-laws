@@ -57,7 +57,7 @@ def since2001 : Rule Local Answer :=
                 [ { seats := .determined (.exactly 99) [a22, s3]
                     formula := .proportional .dHondt
                     magnitude := .determined (.exactly 11) [s3]
-                    threshold := .delegated (.body "Electoral Commission") [s5, s5bounds] } ]
+                    threshold := .delegated (.body .electionBody) [s5, s5bounds] } ]
                 [a22, s3, s4] }
             [a22, s3, s4, s5, s5bounds] } }
 

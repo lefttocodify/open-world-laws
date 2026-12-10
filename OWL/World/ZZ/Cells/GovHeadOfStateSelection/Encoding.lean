@@ -48,8 +48,8 @@ def beforeAct : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined
             { method := .determined .direct [a33]
-              nominate := .delegated (.body "Assembly") [a33act]
-              vetting := .delegated (.body "Assembly") [a33act] }
+              nominate := .delegated (.body .legislature) [a33act]
+              vetting := .delegated (.body .legislature) [a33act] }
             [a33, a33act] } }
 
 /-- Since the Elections Act: 5,000 voters nominate, and no body approves the candidates. -/

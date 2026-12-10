@@ -1,6 +1,3 @@
-import OWL.Core.Gaps
-import OWL.Core.Same
-
 /-!
 # Actors
 
@@ -15,6 +12,10 @@ a body that meets only to elect, the ordinary courts, political parties and any 
 themselves, such as a candidate who puts forward their own name. A body that is none of the named
 ones is an `independentBody`, such as a judicial appointments commission, or `other`, with its name
 as the text gives it. The list grows by proposal.
+
+An outcome delegated to a body names the body as an actor, so `Outcome` comes after this module,
+and an actor's instances of `HasBlockers` and `Same` are in `Gaps` and `Same`, with those of the
+other types `Outcome` needs.
 
 What a later lint relies on: an actor in a cell is one of the constructors, written out, with a
 string literal for a name.
@@ -70,10 +71,5 @@ inductive Actor where
   /-- Any other actor, as the text names it. -/
   | other (name : String)
   deriving DecidableEq, Repr
-
-/-- An actor holds no blocker. -/
-instance : HasBlockers Actor := HasBlockers.plain Actor
-/-- Actors mean the same when they are equal. -/
-instance : Same Actor := Same.byEq Actor
 
 end OWL

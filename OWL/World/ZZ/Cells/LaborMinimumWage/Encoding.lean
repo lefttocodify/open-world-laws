@@ -59,7 +59,7 @@ def agriculture : Exception Local Answer :=
     summary := "The worker works in agriculture."
     basis := [s7]
     applies := fun _ l => l.sector == .agriculture
-    outcome := fun _ _ => .delegated (.body "Agricultural Wages Board") [s7] }
+    outcome := fun _ _ => .delegated (.body (.other "Agricultural Wages Board")) [s7] }
 
 /-- Where both exceptions apply, section 7 says section 4 gives way. -/
 def agricultureFirst : Precedence :=

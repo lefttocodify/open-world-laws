@@ -1,4 +1,6 @@
 import OWL.Core.Actor
+import OWL.Core.Gaps
+import OWL.Core.Same
 
 /-!
 # Selection

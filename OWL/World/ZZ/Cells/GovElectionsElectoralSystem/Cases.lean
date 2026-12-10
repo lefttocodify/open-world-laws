@@ -18,7 +18,7 @@ def lists : Part :=
   { seats := .determined (.exactly 99) [a22, s3]
     formula := .proportional .dHondt
     magnitude := .determined (.exactly 11) [s3]
-    threshold := .delegated (.body "Electoral Commission") [s5, s5bounds] }
+    threshold := .delegated (.body .electionBody) [s5, s5bounds] }
 
 /-- One part: all 99 seats, by lists. -/
 theorem one_part_by_lists :
@@ -46,7 +46,7 @@ theorem not_sainte_lague :
 /-- The Electoral Commission fixes the threshold before each election, so it is delegated to the
 Commission and is not a share the cell can give. -/
 theorem the_commission_fixes_the_threshold :
-    Same.same lists.threshold (.delegated (.body "Electoral Commission") [s5]) = true ∧
+    Same.same lists.threshold (.delegated (.body .electionBody) [s5]) = true ∧
     lists.threshold.value? = none := by
   decide
 
