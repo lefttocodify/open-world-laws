@@ -1,0 +1,51 @@
+# The claim workflow: it grants or refuses claims, lets claims lapse after 7 days
+# without activity or 21 days in all, marks released claims, and closes pull
+# requests whose checks have failed for 7 days. Every decision is made by
+# tools/ci/jobs.py from main, with the code and tests in tools/owllib/; this file
+# only calls it.
+#
+# Runs go one at a time and are never cancelled. GitHub keeps only the newest of
+# the runs that wait, but each run decides everything that waits, so no claim is
+# lost; the daily run is the lease sweep. Until the repository variable OWL_CLAIMS
+# is "on", the job says what it would do and writes nothing.
+name: claims
+
+on:
+  issues:
+    types: [opened, edited, reopened, closed]
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: claims
+  cancel-in-progress: false
+
+jobs:
+  claims:
+    name: claims
+    # Issue events come for every issue; only a claim, by its title or by the
+    # claim form's label, needs the job.
+    if: >-
+      github.event_name != 'issues'
+      || startsWith(github.event.issue.title, 'Claim: ')
+      || contains(github.event.issue.labels.*.name, 'claim')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read # check out main
+      issues: write # comment on, label and close claims
+      pull-requests: write # comment on, label and close failing pull requests
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Run the claim job
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWL_CLAIMS: ${{ vars.OWL_CLAIMS }}
+        run: python3 tools/ci/jobs.py claims
