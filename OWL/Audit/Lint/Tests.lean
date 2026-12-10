@@ -1,0 +1,78 @@
+import OWL.Audit.Lint
+
+/-!
+# Tests of what the lint reads
+
+Each test lints the text of a cell's `Encoding.lean`, written out below, with the syntax and names
+this module imports, and logs the figures that the report gives each determined answer: the
+figures the number check looks for in the answer's quotes. `#guard_msgs` compares them with the
+figures written above the test, so the build fails when the lint reads other figures.
+
+The texts need not build, since the lint reads them as syntax. A test leaves out what the figures
+do not turn on, such as the cell's `Local` and `cell`, so the lint finds problems in each text; the
+tests do not look at those.
+-/
+
+namespace OWL.Audit.Lint.Tests
+
+open Lean Elab Command
+
+/-- An amount, as a test prints it. -/
+def shown : Amount → String
+  | .money minor currency => s!"money {minor} {currency}"
+  | .ratio num den => s!"ratio {num}/{den}"
+  | .duration count _ => s!"duration {count}"
+  | .age years months => s!"age {years} {months}"
+  | .number value => s!"number {value}"
+
+/-- Log the figures of each determined answer in the text of a cell's `Encoding.lean`, as the lint
+reads them: a line for each answer, in the order written. The text is read with this module's
+syntax and names, and with no words for field accesses, which only the checks use. -/
+def figures (text : String) : CommandElabM Unit := do
+  let env ← getEnv
+  let libs : Libraries := { grammar := env, names := env, words := {}, libraryWords := {} }
+  let ns := `OWL.World.ZZ.Cells.Test
+  let result ← lintText libs "OWL/World/ZZ/Cells/Test/Encoding.lean" text .encoding ns {}
+    (fun _ => none) [] []
+  let facts := factsOf result.definitions (ns ++ `cell) (fun _ => none)
+  let lines := facts.outcomes.filter (·.case == "determined") |>.map fun o =>
+    if o.amounts.isEmpty then "no figures" else
+      ", ".intercalate (o.amounts.toList.map fun i =>
+        (facts.amounts[i]?.map (shown ·.amount)).getD "nothing")
+  logInfo m!"{"\n".intercalate lines.toList}"
+
+-- The multiplier of a rounded amount is a figure; the rounding's step is not, written out or
+-- named, since a rounding is the cell's own statement of how it computes.
+/--
+info: ratio 320/1
+money 250000 ZZD, ratio 3/2
+-/
+#guard_msgs in
+#eval figures r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- Act 1, section 1. -/
+def s1 : Cite :=
+  { source := "ZZ", provision := "act/1", version := "2020-01-01", language := "en"
+    quote := "The sum is 320 times the monthly wage, or one and a half times 2,500.00." }
+
+/-- To the whole unit above. -/
+def upward : Rounding := { step := 100, mode := .up }
+
+/-- 320 times the wage, up to the cent. -/
+def times : Money → Outcome Money := fun wage =>
+  .determined (wage.scale { num := 320, den := 1 } { step := 1, mode := .up }) [s1]
+
+/-- One and a half times 2,500.00, up to the whole unit. -/
+def half : Outcome Money :=
+  .determined (Money.scale { minor := 250000, currency := "ZZD" } { num := 3, den := 2 } upward)
+    [s1]
+
+end OWL.World.ZZ.Cells.Test
+"#
+
+end OWL.Audit.Lint.Tests
