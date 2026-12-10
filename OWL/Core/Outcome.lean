@@ -86,6 +86,31 @@ def map (f : α → β) : Outcome α → Outcome β
   | .noRule s e h => .noRule s e h
   | .delegated t b h => .delegated t b h
 
+/-- The outcome of `f` on a determined value, with every other case kept as it is. For a need
+that takes one field of another cell's answer when that field is itself an outcome, as a
+prosecutor's term taken from a judge's: the term's own outcome, not applicable or "no rule"
+included, comes through whole, with its own citations and blockers. The citations of the
+determined value are dropped, since `f`'s outcome cites what it rests on and `cite` adds the
+provision that refers to it. An outcome that is not determined is kept with its blockers,
+citations, searches or target, and `f` is not applied, so the result never merges the blockers
+of the two. -/
+def bind (f : α → Outcome β) : Outcome α → Outcome β
+  | .determined v _ _ => f v
+  | .undetermined bs h => .undetermined bs h
+  | .notApplicable w b h => .notApplicable w b h
+  | .noRule s e h => .noRule s e h
+  | .delegated t b h => .delegated t b h
+
+/-- Chaining gives the second outcome when the first is determined, and keeps the first when it
+is not: a field taken from an answer that is not applicable stays not applicable. -/
+theorem bind_takes_the_second_or_keeps_the_first (c : Cite) :
+    (Outcome.determined [68] [c]).bind (fun ages => Outcome.determined ages.length [c]) =
+      Outcome.determined 1 [c] ∧
+    (Outcome.notApplicable "no such court" [c] : Outcome (List Nat)).bind
+        (fun ages => Outcome.determined ages.length [c]) =
+      Outcome.notApplicable "no such court" [c] :=
+  ⟨rfl, rfl⟩
+
 /-- The same outcome with `extra` citations in front of its basis, for an answer taken over from
 somewhere else through a provision that refers to it. Undetermined and "no rule" outcomes are
 kept as they are. -/
