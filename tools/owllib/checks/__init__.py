@@ -13,7 +13,17 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from owllib.checks import conformance, hashes, lint, number, quote, schema, scope, signoff
+from owllib.checks import (
+    cases,
+    conformance,
+    hashes,
+    lint,
+    number,
+    quote,
+    schema,
+    scope,
+    signoff,
+)
 from owllib.checks.base import NOT_BUILT, Context, Outcome, Spec, outcome
 from owllib.currencies import CurrencyError
 from owllib.gitdata import GitError
@@ -52,6 +62,11 @@ CHECKS: dict[str, Spec] = {
             "conformance",
             "each cell is the cell its folder and cell.toml say, of a topic version on main",
             conformance.check,
+        ),
+        Spec(
+            "cases",
+            "each cell has enough cases, and they exercise every branch with a determined answer",
+            cases.check,
         ),
     )
 }

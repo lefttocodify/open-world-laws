@@ -52,7 +52,17 @@ def event(**changes: Any) -> dict[str, Any]:  # noqa: ANN401
 
 def outcomes(*statuses: str) -> list[Outcome]:
     """Return one outcome per status, named after the checks."""
-    names = ("scope", "schema", "signoff", "hash", "lint", "quote", "number", "conformance")
+    names = (
+        "scope",
+        "schema",
+        "signoff",
+        "hash",
+        "lint",
+        "quote",
+        "number",
+        "conformance",
+        "cases",
+    )
     return [Outcome(name, status) for name, status in zip(names, statuses, strict=False)]
 
 
@@ -126,12 +136,12 @@ class HonestPullRequests(Repository):
             self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
         )
         missing = (f"there is no lint report at {verdict.MISSING_REPORT}",)
-        for name in ("lint", "quote", "number", "conformance"):
+        for name in ("lint", "quote", "number", "conformance", "cases"):
             item = next(item for item in found if item.name == name)
             self.assertEqual(item.status, FAILED)
             self.assertEqual(item.problems, missing)
         decided = verdict.judge(request, found, "success", merged=5)
-        self.assertEqual(decided.description(), "Failed: lint, quote, number, conformance")
+        self.assertEqual(decided.description(), "Failed: lint, quote, number, conformance, cases")
 
     def test_what_the_lint_rejected_fails_the_verdict(self) -> None:
         request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
