@@ -36,7 +36,7 @@ theorem four_sixths_is_two_thirds :
     Same.same (cell.standard day2026).2
       (.determined
         { steps := [.vote .legislature
-            { share := { num := 4, den := 6 }, base := .allMembers, bound := .atLeast }] }
+            [{ share := { num := 4, den := 6 }, base := .allMembers, bound := .atLeast }]] }
         [a91]) = true := by
   decide +kernel
 

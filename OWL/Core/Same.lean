@@ -62,6 +62,11 @@ def lists {α : Type} [Same α] : List α → List α → Bool
   | a :: as, b :: bs => Same.same a b && lists as bs
   | _, _ => false
 
+/-- Whether two lists hold the same values in any order: each item of one means the same as some
+item of the other. -/
+def sets {α : Type} [Same α] (xs ys : List α) : Bool :=
+  xs.all (fun x => ys.any (Same.same x)) && ys.all (fun y => xs.any (Same.same y))
+
 /-- Whether two lists of blockers give the same kinds of reason, each of one matched by one of
 the other. -/
 def reasons (xs ys : List Blocker) : Bool :=

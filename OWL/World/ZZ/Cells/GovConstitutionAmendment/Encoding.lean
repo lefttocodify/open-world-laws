@@ -41,11 +41,11 @@ def moreThanHalfOfVotesCast : VoteThreshold :=
 
 /-- The Assembly's vote. -/
 def assemblyVote : Step :=
-  .vote .legislature twoThirdsOfAllMembers
+  .vote .legislature [twoThirdsOfAllMembers]
 
 /-- The referendum. -/
 def referendum : Step :=
-  .vote .electorate moreThanHalfOfVotesCast
+  .vote .electorate [moreThanHalfOfVotesCast]
 
 /-- An amendment to Part 1 also needs a referendum. -/
 def partOne : Exception Local Answer :=
