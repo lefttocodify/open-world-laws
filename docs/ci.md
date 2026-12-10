@@ -1,0 +1,103 @@
+# CI
+
+CI runs in three stages. The check stage runs a pull request's own code and tells its author what fails, fast; nothing it says is trusted. The verdict, the trusted stage, repeats the checks with the code on `main` and decides whether the pull request passes and who merges it. The publish stage runs after each merge and builds the data files the site reads.
+
+| Stage | Workflow | Runs | Code it runs | Holds |
+| --- | --- | --- | --- | --- |
+| Check | `ci.yml`, `image.yml` | On every pull request and push | The pull request's | A read-only token, no secrets |
+| Verdict | `verdict.yml` | On every pull request against `main` | `main`'s | A token that can set commit statuses and labels; the GitHub App's secrets in one job, once switched on |
+| Publish | `publish.yml` | After each merge | `main`'s | A read-only token; the storage secrets in one job, once switched on |
+
+Every decision a workflow makes is made by Python in `tools/`, which has tests. Each workflow step runs one command.
+
+## The check stage
+
+`ci.yml` runs these jobs, each with a read-only token and no secrets:
+
+- `lint`: every linter, as `uvx --python 3.12 pre-commit run --all-files` does.
+- `test`: the unit tests of `tools/`.
+- `build`: `lake build --wfail` and then `lake exe owl-audit axioms`, in the build image with no network.
+- `commits`: the commit-message lint, then the same checks on each commit of the pull request on its own (`tools/ci/checks.py replay`).
+- `check`: `owl check` for the kind of pull request that the description's first heading declares, with `tools/ci/checks.py pull`.
+
+`image.yml` builds the build image and the package in it. Only a push to `main` publishes the image.
+
+A pull request can change all of this: these jobs run from its own copy of the workflows and the tools. That is why they hold nothing worth taking, and why their results are advice for the author, not the verdict.
+
+## The verdict
+
+`verdict.yml` is the one workflow that runs in the base repository's context. It runs on `pull_request_target`, for pull requests against `main`, so GitHub runs the copy of the workflow on `main` whatever the pull request changes. Every job checks out `main` and runs `main`'s code. The pull request's commits are fetched by their commit id as git objects, never checked out, and read with git's plumbing commands (`owllib.gitdata`), so no hook, filter or diff driver a commit could bring runs.
+
+It has three jobs.
+
+- `lean` writes `main`'s files to a new folder outside the checkout, with the pull request's changes under `OWL/` on top (`jobs.py stage`). `main`'s `lakefile.toml`, `lean-toolchain` and `OWL/Audit/` stay `main`'s, whatever the pull request holds, and are mounted read-only. It builds the folder with `lake build --wfail` and runs `main`'s axiom audit, `lake exe owl-audit axioms`, in the build image with no network. It holds no secret and its token has no permission.
+- `verdict` repeats every check of `owl check` on the commits, with `main`'s code and `main`'s schemas and pin (`jobs.py verdict`). It takes the `lean` job's result as one word. It gives the pull request the label of the kind it declares, such as `kind: cell`, and takes off any other kind's label: the claim job counts an account's merged cells and cross-reads by these labels. Last, it sets the commit status `verdict` on the pull request's head commit. Its token can set commit statuses and labels, and nothing else. It leaves a closed pull request alone, so that editing a description after the merge changes neither the label nor the status.
+- `merge` turns automatic merge on or off, as the verdict decided (`jobs.py merge`). It runs only once the repository variable `OWL_AUTOMERGE` is `on`, in the protected environment `trusted`, with a token of the project's GitHub App.
+
+### What a pull request cannot do
+
+- **Run code where a secret or a write token is.** The `verdict` and `merge` jobs run `main`'s Python and nothing else. They read the pull request as git objects and as fields of the event, which they check one by one: the head must be a full commit id, the base `main`, the number a positive integer, the draft flag true or false, and the state open or closed. The pull request's Lean is compiled only in the `lean` job, which holds no secret and no token that can write, inside a container with no network.
+- **Forge the result.** The status, the labels, the step outputs and every command the jobs run are built from fixed words and the names of checks. A kind is declared only by a first line that is exactly one of the templates' headings. A description that declares none makes the pull request maintenance, which a person merges. Text that a check reports from the pull request reaches only the run's summary, escaped.
+- **Change what the verdict runs.** GitHub takes the workflow from `main`. The checks take their rules from the checkout of `main`: a pull request that edits a schema, a check, a number table or the pin is checked by `main`'s.
+
+zizmor, which checks every workflow, reports any use of `pull_request_target`. That one finding is ignored on the trigger's line, with the reason.
+
+The tests in `tools/owllib/tests/test_owl_verdict.py` and `tools/ci/tests/test_jobs.py` try each of these. They send pull requests that change the checks, loosen a schema, bring a symbolic link or a hidden file, or put headings, output lines and commands in their description. They also try an account name that is a search query, a head that was not fetched, and an edit to a closed pull request.
+
+### Why the Lean job's result is evidence, not proof
+
+Compiling a Lean file runs code that the file brings: macros, elaborators and commands such as `#eval` run during the build. The `lean` job keeps that code from reaching anything of value: it holds no secret, its token has no permission, the container has no network, and the files it builds are a copy outside the checkout. Nothing it writes outlives the job except its result.
+
+That code can still write the build folder, which holds the compiled audit and the compiled files the audit reads, and Lean does not check a compiled file when it loads one. So a pull request written to deceive could make the job pass. The audit computes axioms from the declarations themselves, never from the lists a compiled file stores, so a compiled file that lies about its axioms is caught; code that runs inside the build can still change the audit's own compiled files.
+
+This is safe for now because nothing merges on its own while a check is not built, and the Lean lint is not built yet: every pull request is read by a person before it merges. The lint will read a cell's files as text, before anything is compiled, and keep them to a syntax that runs no code at build time. Once it does, the build's result is as strong as the lint.
+
+### Why a commit status
+
+A `pull_request_target` workflow reports its jobs on `main`'s commit, not on the pull request's, so branch protection cannot require them. The `verdict` job therefore sets a commit status named `verdict` on the pull request's head itself. Branch protection should require it from GitHub Actions only, so that no other app can set it. A fork's own workflows get a read-only token and cannot set statuses.
+
+### Who merges
+
+The verdict passes a pull request when no check failed and the `lean` job succeeded. The pull request merges with no person only when, in addition:
+
+- its description declares a kind that merges automatically: a cell, a review, a refresh or an amendment;
+- every check is built: a check that is not built yet keeps every pull request out of automatic merge;
+- it is not a draft;
+- its author has had at least 2 pull requests merged before.
+
+Otherwise a person merges it, and the status says why. The `merge` job then runs `gh pr merge --auto --rebase --match-head-commit` with the head commit the verdict judged, so a later push cannot ride on an earlier verdict, and turns automatic merge off when the verdict says no. It merges with the GitHub App's token, not the workflow's, so that the merge starts the publish stage: GitHub starts no workflow for a push made with a workflow's own token.
+
+The merge queue is not used. A merge group runs `ci.yml` from the group's own commit, which holds the pull request's changes, so the queue would add nothing the verdict trusts. Requiring branches to be up to date before merging gives the same guarantee.
+
+The verdict does not yet check a steward's approval against a list of stewards, as `GOVERNANCE.md` describes: no list of stewards is on `main` yet.
+
+## The publish stage
+
+`publish.yml` runs after each merge, with `main`'s code.
+
+- `data` runs the export, `lake exe owl-export`, in the build image with no network, and checks every file it wrote against its contract: `board/1`, `cell/1` or `matrix/1` (`jobs.py data`). A file must be at the path its contract fixes, valid against its schema, and not a made-up file. It holds a read-only token and no secret. Until `main`'s lakefile declares `owl-export`, it says the export is not built yet and builds nothing.
+- `upload` checks the files again, since it runs no Lean and trusts nothing it did not check, then uploads them to Cloudflare R2 (`jobs.py upload`). It runs in the environment `trusted`, only when there are files and the repository variable `OWL_DATA_BUCKET` names the bucket. It uploads nothing until the storage secrets exist, and says so.
+
+## The ledger
+
+The ledger holds what no contributor may write: each merged cell's level, revisions, the mirror commit it was checked against and when, and the credit for the work. It lives on its own branch, `ledger`, in the format of contract `ledger/1` (`tools/schemas/README.md`). The trusted stage writes it after a merge with `owllib.ledger`, which has tests. That code commits on top of the branch and does nothing while the branch does not exist.
+
+Nothing creates the branch yet, and no job calls the writer yet. That job needs the branch, the App to push to it, and the export to read it.
+
+## What to switch on
+
+Every workflow here is harmless until the owner switches it on, and correct once switched on. In order:
+
+1. **The GitHub App.** Create it with these repository permissions: Contents, read and write; Pull requests, read and write. Install it on this repository only. It merges pull requests, so that a merge starts the publish stage, and will push to the ledger.
+2. **The environment `trusted`.** Create it with deployment branches limited to `main`. Its secrets: `APP_ID` and `APP_PRIVATE_KEY`, the App's id and private key; `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`, for the upload. `CLOUDFLARE_API_TOKEN` belongs there too, for the site's deploy; no job in this repository reads it.
+3. **Branch protection on `main`.** Require the checks `lint`, `test`, `build`, `commits`, `check` and `image`, and the status `verdict` from GitHub Actions. Require branches to be up to date and a linear history, and require review from code owners, so that a change to `tools/` or `.github/` is always read by a maintainer. Allow auto-merge in the repository's settings.
+4. **Repository variables.** `OWL_AUTOMERGE` = `on` lets pull requests that pass the verdict merge on their own. Any other value pauses automatic merge: the `merge` job no longer runs, so no further pull request is set to merge on its own. A pull request already set to merge keeps that setting until a maintainer turns it off with `gh pr merge <number> --disable-auto`. `OWL_DATA_BUCKET` = the R2 bucket's name starts the upload. `OWL_CLAIMS` = `on` opens claims (see `CONTRIBUTING.md`); `OWL_CLAIM_BOTS` names other accounts whose grant comments the claim job trusts, and is not needed while the job posts with the workflow's token.
+5. **The ledger branch.** Create `ledger` as a branch with no history, and protect it so that only the App can push. Then the job that writes it can be added to `publish.yml`.
+
+The `merge` and `upload` jobs run only once their variables are set in step 4, so no run of theirs creates the environment before step 2 sets it up.
+
+## Run the stages yourself
+
+- `tools/owl check` runs the checks of the check stage's `check` job on your branch.
+- `uv run --python 3.12 --no-project python tools/ci/checks.py replay --range main..HEAD` checks each commit on its own, as the `commits` job does.
+- The verdict's jobs read the event file that GitHub writes. Their tests show each of them with a made-up event, a made-up GitHub and a small repository.

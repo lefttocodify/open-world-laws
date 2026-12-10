@@ -70,12 +70,13 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `OWL/Topics/`, `OWL/Queries/`, `OWL/Audit/` | The topics, one folder per topic and one module per version; the questions asked across jurisdictions; and `owl-audit`, the program that checks every declaration's axioms. The lint and the data export are not written yet |
 | `tools/schemas/` | The contracts between the project's parts, each with a made-up example |
 | `tools/registry/` | The tool that seeded the jurisdiction registry, and the data it read |
-| `tools/owl`, `tools/owllib/` | The `owl` command, and the code it shares with CI: the reader of the text mirror and the checks |
+| `tools/owl`, `tools/owllib/` | The `owl` command, and the code it shares with CI: the reader of the text mirror, the checks, the verdict and the ledger's writer |
 | `tools/numbers/` | How texts in English, French and Spanish write numbers in digits and in words, for the number check |
-| `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the scripts CI runs: `checks.py` for the checks, `jobs.py` for the claim job |
+| `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the scripts CI runs: `checks.py` for the checks, `jobs.py` for the jobs of the trusted workflows (claims, the verdict and the publish stage) |
 | `texts-pin.toml` | The commit of the text mirror that the checks read, and the SHA-256 of its manifest |
 | `site/` | The site: one static page for now, without the map |
 | `docs/style.md` | How code, documents and commits are written |
+| `docs/ci.md` | How CI runs: the check stage, the verdict and the publish stage, and what the owner switches on |
 | `.github/` | CI, the issue forms, the pull request templates and the code owners |
 
 ## Limits
