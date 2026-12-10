@@ -191,6 +191,7 @@ class Mentions(unittest.TestCase):
             "18 or over": [(Fraction(18), AT_LEAST)],
             "more than twice": [(Fraction(2), MORE_THAN)],
             "decided unanimously": [(Fraction(1), AT_LEAST)],
+            "may serve a single term": [(Fraction(1), "")],
             "two, thirds": [(Fraction(2), "")],
             "2.5 million": [(Fraction(2500000), "")],
         }
