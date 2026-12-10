@@ -120,7 +120,8 @@
             "language": "en",
             "quote": "The minimum wage is 12.50 per hour."
           }
-        ]
+        ],
+        "searched": []
       },
       "exceptions": [
         {
@@ -134,7 +135,8 @@
               "language": "en",
               "quote": "An apprentice may be paid a lower rate where reasonable."
             }
-          ]
+          ],
+          "searched": []
         }
       ],
       "precedence": []
@@ -156,49 +158,49 @@
   ],
   "cases": [
     {
-      "theorem": "OWL.World.ZZ.LaborMinimumWage.standard_worker_gets_statutory_rate",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.standard_worker_gets_statutory_rate",
       "doc": "The standard worker gets the statutory rate, and the case pins the amount.",
       "statement": "(cell.answer june standardWorker).value? = some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := Period.hour } }",
       "origin": "author",
       "review": null
     },
     {
-      "theorem": "OWL.World.ZZ.LaborMinimumWage.apprentice_needs_a_person",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.apprentice_needs_a_person",
       "doc": "The case names the branch it expects to fire.",
       "statement": "(cell.fire june { apprentice := true }).fst = \"apprentice\" ∧ (cell.fire june { apprentice := true }).snd.isDetermined = false",
       "origin": "author",
       "review": null
     },
     {
-      "theorem": "OWL.World.ZZ.LaborMinimumWage.before_coverage_is_a_gap",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.before_coverage_is_a_gap",
       "doc": "A date before the encoding's coverage is a gap, never a guess.",
       "statement": "(cell.answer { year := 2025, month := 6, day := 1 } standardWorker).isDetermined = false",
       "origin": "author",
       "review": null
     },
     {
-      "theorem": "OWL.World.ZZ.LaborMinimumWage.first_day_of_coverage_gets_statutory_rate",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.first_day_of_coverage_gets_statutory_rate",
       "doc": "The first day the encoding covers already has the statutory rate.",
       "statement": "(cell.answer { year := 2026, month := 1, day := 1 } standardWorker).value? = some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := Period.hour } }",
       "origin": "author",
       "review": null
     },
     {
-      "theorem": "OWL.World.ZZ.LaborMinimumWage.day_before_coverage_is_a_gap",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.day_before_coverage_is_a_gap",
       "doc": "The last day before coverage starts is still a gap.",
       "statement": "(cell.answer { year := 2025, month := 12, day := 31 } standardWorker).isDetermined = false",
       "origin": "author",
       "review": null
     },
     {
-      "theorem": "OWL.World.ZZ.LaborMinimumWage.Review1.adult_worker_in_march",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.Review1.adult_worker_in_march",
       "doc": "From section 3: an adult worker in March 2026 is owed 12.50 per hour.",
       "statement": "(cell.answer { year := 2026, month := 3, day := 15 } standardWorker).value? = some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := Period.hour } }",
       "origin": "review",
       "review": "2027-01-06-dual-model"
     },
     {
-      "theorem": "OWL.World.ZZ.LaborMinimumWage.Review1.apprentice_rate_is_left_to_a_person",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.Review1.apprentice_rate_is_left_to_a_person",
       "doc": "From section 4: an apprentice's rate is left to a person.",
       "statement": "(cell.fire { year := 2026, month := 3, day := 15 } { apprentice := true }).snd.isDetermined = false",
       "origin": "review",
