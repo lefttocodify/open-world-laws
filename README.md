@@ -1,3 +1,3 @@
 # Open World Laws
 
-Work in progress. See https://github.com/lefttocodify/open-world-laws.
+Work in progress. See [the repository](https://github.com/lefttocodify/open-world-laws).
