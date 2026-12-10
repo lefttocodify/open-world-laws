@@ -18,14 +18,14 @@ theorem five_matters_excluded :
     (cell.standard day2026).1 = "ordinary-times" ∧
     (cell.standard day2026).2.value?.map (·.make.value?) = some (some [.decision .cabinet]) ∧
     (cell.standard day2026).2.value?.map (·.matters.value?) =
-      some (some (.allBut [.constitution, .elections, .criminal, .tax, .budget])) := by
+      some (some (.allBut [.constitution .anyPart, .elections, .criminal, .tax, .budget])) := by
   decide +kernel
 
 /-- During a state of emergency a decree may also deal with the budget. -/
 theorem the_budget_in_an_emergency :
     (cell.fire day2026 { emergency := true }).1 = "emergency" ∧
     (cell.fire day2026 { emergency := true }).2.value?.map (·.matters.value?) =
-      some (some (.allBut [.constitution, .elections, .criminal, .tax])) := by
+      some (some (.allBut [.constitution .anyPart, .elections, .criminal, .tax])) := by
   decide +kernel
 
 /-- A decree lapses unless the Assembly approves it within 30 days by a majority of the votes

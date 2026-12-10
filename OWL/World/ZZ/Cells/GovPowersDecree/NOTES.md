@@ -9,7 +9,7 @@ Zedland and its law are invented.
 ## Choices
 
 - The Government makes a decree alone, so `make` is one decision of the cabinet.
-- The five matters excluded are Core's `constitution`, `elections`, `criminal`, `tax` and `budget`. "Criminal offences" is `criminal`, and "taxes" is `tax`.
+- The five matters excluded are Core's `constitution`, `elections`, `criminal`, `tax` and `budget`. Article 44 names this Constitution with no part, so its extent is `anyPart`: a decree may deal with no part of it. "Criminal offences" is `criminal`, and "taxes" is `tax`.
 - The standard question asks about ordinary times. The exception `emergency`, on the local fact that a state of emergency is in force, drops the budget from the matters excluded.
 - "A majority of the votes cast" is more than half of the votes cast. The 30 days run from publication; the deadline step records the period, not the event it runs from. A decree not approved in time lapses, so the deadline's lapse is `fails`.
 - "When a matter is urgent" is the condition for a decree. Version 1 of the topic does not ask for it.

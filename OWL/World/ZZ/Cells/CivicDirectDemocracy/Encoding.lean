@@ -75,7 +75,7 @@ def beforeReferendumsAct : Rule Local Answer :=
             { initiative := .noRule searches []
               referendum := .noRule searches []
               agenda := .noRule searches []
-              mandatory := .determined [.other "an amendment to Part 1 of the constitution"] [c92] }
+              mandatory := .determined [.constitution (.part "Part 1")] [c92] }
             [c92] } }
 
 /-- Since the Referendums Act came into force: a referendum on an Act, and a proposal the
@@ -115,7 +115,7 @@ def sinceReferendumsAct : Rule Local Answer :=
                         [r4proposal, r4passed]
                     excluded := .determined [] [r4proposal] }
                   [r4proposal, r4passed]
-              mandatory := .determined [.other "an amendment to Part 1 of the constitution"] [c92] }
+              mandatory := .determined [.constitution (.part "Part 1")] [c92] }
             [c92, r2petition, r2repeal, r3, r4proposal, r4passed] } }
 
 /-- Zedland's direct-democracy cell. -/

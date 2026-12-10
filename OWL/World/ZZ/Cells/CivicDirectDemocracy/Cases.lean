@@ -41,9 +41,9 @@ theorem no_way_before_2012 :
 /-- An amendment to Part 1 has gone to the voters since 2001. -/
 theorem part_one_goes_to_the_voters :
     ((cell.standard day2010).2.map (·.mandatory)).value? =
-      some (.determined [.other "an amendment to Part 1 of the constitution"] [c92]) ∧
+      some (.determined [.constitution (.part "Part 1")] [c92]) ∧
     ((cell.standard day2026).2.map (·.mandatory)).value? =
-      some (.determined [.other "an amendment to Part 1 of the constitution"] [c92]) := by
+      some (.determined [.constitution (.part "Part 1")] [c92]) := by
   decide +kernel
 
 /-- Since 2012, voters can force a referendum on an Act. -/

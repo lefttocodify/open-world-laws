@@ -60,7 +60,7 @@ def duringEmergency : Exception Local Answer :=
     outcome := fun _ _ =>
       .determined
         { make := made
-          matters := .determined (.allBut [.constitution, .elections, .criminal, .tax])
+          matters := .determined (.allBut [.constitution .anyPart, .elections, .criminal, .tax])
             [a44matters, a44emergency]
           approve := approval }
         [a44, a44matters, a44emergency, a44lapse] }
@@ -76,7 +76,8 @@ def since2001 : Rule Local Answer :=
           .determined
             { make := made
               matters := .determined
-                (.allBut [.constitution, .elections, .criminal, .tax, .budget]) [a44matters]
+                (.allBut [.constitution .anyPart, .elections, .criminal, .tax, .budget])
+                [a44matters]
               approve := approval }
             [a44, a44matters, a44lapse] }
     exceptions := [duringEmergency] }
