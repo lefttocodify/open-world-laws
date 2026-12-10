@@ -21,6 +21,9 @@ from owllib.gitdata import Change, Commit, Repository, Tree
 
 PASSED = "passed"
 FAILED = "failed"
+FLAGGED = "flagged"
+"""Nothing is wrong for certain, but a person must read what the check flags. A flag
+never fails a check; it keeps the pull request out of automatic merge."""
 NOT_BUILT = "not built"
 
 
@@ -32,6 +35,8 @@ class Outcome:
     status: str
     problems: tuple[str, ...] = ()
     notes: tuple[str, ...] = ()
+    flags: tuple[str, ...] = ()
+    """What a person must read, such as a figure no quote is seen to state."""
 
     @property
     def passed(self) -> bool:
@@ -44,9 +49,16 @@ def counted(count: int, singular: str, plural: str) -> str:
     return f"{count} {singular if count == 1 else plural}"
 
 
-def outcome(name: str, problems: Sequence[str], notes: Sequence[str] = ()) -> Outcome:
-    """Return a check's outcome: passed when there is no problem, failed otherwise."""
-    return Outcome(name, FAILED if problems else PASSED, tuple(problems), tuple(notes))
+def outcome(
+    name: str, problems: Sequence[str], notes: Sequence[str] = (), flags: Sequence[str] = ()
+) -> Outcome:
+    """Return a check's outcome: failed, flagged or passed.
+
+    It fails when there is a problem, is flagged when there is only something for a
+    person to read, and passes otherwise.
+    """
+    status = FAILED if problems else FLAGGED if flags else PASSED
+    return Outcome(name, status, tuple(problems), tuple(notes), tuple(flags))
 
 
 class Context:

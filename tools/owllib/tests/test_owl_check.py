@@ -12,7 +12,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import checks, cli
-from owllib.checks.base import FAILED, PASSED, Context
+from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome, outcome
 from owllib.gitdata import Repository
 from owllib.tests import owl_testing
 
@@ -43,6 +43,31 @@ class Registry(unittest.TestCase):
         for name in ("number", "conformance"):
             with self.subTest(check=name):
                 self.assertIsNone(checks.CHECKS[name].run)
+
+
+class Outcomes(unittest.TestCase):
+    def report(self, *outcomes: Outcome) -> tuple[int, str]:
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = cli.report(outcomes)
+        return status, output.getvalue()
+
+    def test_a_flag_is_shown_and_does_not_fail(self) -> None:
+        flagged = outcome("number", [], ["2 figures looked for"], ["Encoding.lean:78:45: 12.75"])
+        self.assertEqual(flagged.status, FLAGGED)
+        self.assertFalse(flagged.passed)
+        status, output = self.report(flagged, outcome("scope", []))
+        self.assertEqual(status, 0)
+        self.assertIn("flagged    number\n", output)
+        self.assertIn("flag: Encoding.lean:78:45: 12.75", output)
+        self.assertIn("1 passed, 1 flagged for a person, 0 failed, 0 not built yet", output)
+
+    def test_a_problem_fails_whatever_is_flagged(self) -> None:
+        both = outcome("number", ["a problem"], flags=["a flag"])
+        self.assertEqual(both.status, FAILED)
+        status, output = self.report(both)
+        self.assertEqual(status, cli.FAILED)
+        self.assertIn("0 passed, 0 flagged for a person, 1 failed", output)
 
 
 class CommandLine(unittest.TestCase):

@@ -18,7 +18,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import verdict
-from owllib.checks.base import FAILED, NOT_BUILT, PASSED, Outcome
+from owllib.checks.base import FAILED, FLAGGED, NOT_BUILT, PASSED, Outcome
 from owllib.tests import owl_testing
 from owllib.verdict import Request, VerdictError
 
@@ -373,6 +373,7 @@ class Decisions(unittest.TestCase):
         broken = {
             "a check failed": (self.request, outcomes(FAILED, *[PASSED] * 7), "success", 2),
             "a check not built": (self.request, outcomes(*[PASSED] * 7, NOT_BUILT), "success", 2),
+            "a check flagged": (self.request, outcomes(*[PASSED] * 7, FLAGGED), "success", 2),
             "Lean failed": (self.request, self.built, "failure", 2),
             "Lean skipped": (self.request, self.built, "skipped", 2),
             "Lean forged": (self.request, self.built, "success\nautomatic=yes", 2),
@@ -402,6 +403,15 @@ class Decisions(unittest.TestCase):
                 self.assertFalse(decided.automatic)
                 self.assertEqual(decided.outputs()["automatic"], "no")
                 self.assertLessEqual(len(decided.description()), verdict.DESCRIPTION_LIMIT)
+
+    def test_a_flag_passes_and_waits_for_a_person(self) -> None:
+        flag = "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean:78:45: no quote states 12.75"
+        found = [*self.built[:6], Outcome("number", FLAGGED, flags=(flag,)), self.built[7]]
+        decided = verdict.judge(self.request, found, "success", merged=9)
+        self.assertEqual(decided.state, verdict.SUCCESS)
+        self.assertFalse(decided.automatic)
+        self.assertEqual(decided.waiting, ("flagged for a person: number",))
+        self.assertIn(f"- number: flag: {flag}", decided.summary(7, "0" * 40))
 
     def test_a_change_to_the_build_tooling_leaves_the_lean_job_unjudged(self) -> None:
         tooling = ("OWL/Audit/Main.lean", "lakefile.toml")
