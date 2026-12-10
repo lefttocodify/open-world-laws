@@ -1,0 +1,8 @@
+# Zedland's working-hours cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:labor.working-hours"
+topic = "labor.working-hours"
+topic_version = 1
+covers_from = "2011-04-01"
+languages = ["en"]
+needs = []
