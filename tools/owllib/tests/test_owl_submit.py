@@ -1,0 +1,287 @@
+"""Tests for owl submit, against a fake of the GitHub CLI and a remote on disk."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from owllib import claims, lintreport, submission
+from owllib.checks import base as check_base
+from owllib.gitdata import Commit, Repository
+from owllib.tests import owl_cells, owl_testing
+from owllib.tests.owl_github import REPOSITORY, FakeGitHub
+
+TEMPLATES = owl_testing.TOOLS.parent / submission.TEMPLATES
+CELL = "ZZ:labor.minimum-wage"
+BRANCH = "cell/ZZ-labor.minimum-wage"
+SUBJECT = "feat(ZZ:labor.minimum-wage): encode the national rate"
+TRAILERS = "Assisted-by: Claude Opus 5.5\n\nSigned-off-by: Test Author <test@example.org>"
+NOTES = (
+    "# Zedland's minimum wage: reading notes\n\nZedland and its law are invented.\n\n"
+    "## Choices\n\n- None.\n\n## Left to a person\n\nWhat counts as an apprenticeship.\n"
+)
+PASSING = [
+    check_base.Outcome("scope", check_base.PASSED),
+    check_base.Outcome("signoff", check_base.PASSED),
+    check_base.Outcome("lint", check_base.PASSED),
+    check_base.Outcome("number", check_base.FLAGGED, flags=("a figure no quote is seen to state",)),
+]
+
+
+class GitHubWithPulls(FakeGitHub):
+    """The fake, with main's tree and the creation of pull requests."""
+
+    def __init__(self, tools: str) -> None:
+        super().__init__(login="ana")
+        self.tools = tools
+        self.created: list[dict[str, Any]] = []
+
+    def route(
+        self, method: str, path: str, values: Mapping[str, str], body: Mapping[str, Any]
+    ) -> Any:  # noqa: ANN401
+        prefix = f"repos/{REPOSITORY}/"
+        if path == f"{prefix}git/trees/main" and method == "GET":
+            return {"sha": "0" * 40, "tree": [{"path": "tools", "type": "tree", "sha": self.tools}]}
+        if path == f"{prefix}pulls" and method == "POST":
+            self.created.append(dict(body))
+            return {"number": 9, "html_url": f"https://github.com/{REPOSITORY}/pull/9"}
+        return super().route(method, path, values, body)
+
+
+class Submit(unittest.TestCase):
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        top = Path(self.folder.name)
+        self.repo = owl_testing.init(top / "laws")
+        self.remote = top / "fork.git"
+        owl_testing.git(top, "init", "--quiet", "--bare", str(self.remote))
+        owl_testing.git(
+            self.repo, "remote", "add", "origin", "https://github.com/ana/open-world-laws.git"
+        )
+        owl_testing.git(self.repo, "config", "remote.origin.pushurl", str(self.remote))
+        template = (TEMPLATES / "cell.md").read_text(encoding="utf-8")
+        self.base = owl_testing.commit(
+            self.repo,
+            {
+                **owl_cells.BASE,
+                f"{submission.TEMPLATES}/cell.md": template,
+                "tools/owl": "# the command\n",
+            },
+            "base",
+        )
+        owl_testing.git(self.repo, "switch", "--quiet", "-c", BRANCH)
+        self.report = top / "lint-report.json"
+        self.report.write_text(json.dumps(owl_cells.report()), encoding="utf-8")
+        tools = owl_testing.git(self.repo, "rev-parse", "HEAD:tools").strip()
+        self.fake = GitHubWithPulls(tools)
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def commit_cell(self, message: str = f"{SUBJECT}\n\n{TRAILERS}") -> None:
+        files = {**owl_cells.CELL, f"{owl_cells.FOLDER}/NOTES.md": NOTES}
+        owl_testing.write(self.repo, files)
+        owl_testing.git(self.repo, "add", "--all")
+        owl_testing.git(self.repo, "commit", "--quiet", "--no-verify", "-m", message)
+
+    def grant(self, author: str = "ana") -> int:
+        return self.fake.add_issue(
+            f"Claim: {CELL}", author=author, labels=[claims.CLAIM, claims.GRANTED]
+        )
+
+    def submit(
+        self,
+        outcomes: Sequence[check_base.Outcome] = PASSING,
+        *,
+        kind: str | None = None,
+        model: str | None = None,
+        title: str | None = None,
+        dry_run: bool = False,
+    ) -> tuple[int, str]:
+        repository = Repository(self.repo)
+        head = repository.resolve("HEAD")
+        context = check_base.Context(
+            self.repo, repository, self.base, head, lint_report=self.report
+        )
+        lines: list[str] = []
+        status = submission.submit(
+            context,
+            self.fake.github(),
+            kind=kind,
+            model=model,
+            title=title,
+            dry_run=dry_run,
+            run_checks=lambda _: list(outcomes),
+            write=lines.append,
+        )
+        return status, "\n".join(lines)
+
+    def pushed(self) -> str:
+        return owl_testing.git(self.remote, "branch", "--list").strip()
+
+    def test_opens_a_draft_with_the_template_filled_in(self) -> None:
+        self.commit_cell()
+        claim = self.grant()
+        status, output = self.submit()
+        self.assertEqual(status, 0, output)
+        self.assertIn(f"https://github.com/{REPOSITORY}/pull/9", output)
+        self.assertEqual(self.pushed(), BRANCH)
+        [created] = self.fake.created
+        self.assertEqual(
+            {key: created[key] for key in ("title", "head", "base", "draft")},
+            {"title": SUBJECT, "head": f"ana:{BRANCH}", "base": "main", "draft": True},
+        )
+        body = created["body"]
+        self.assertTrue(body.startswith("# Cell\n"))
+        for line in (
+            f"- Cell id: {CELL}",
+            "- Topic version: 1",
+            f"- Claim: #{claim}",
+            "## Model\n\n- Claude Opus 5.5\n\n## Outcomes",
+            "- `apprentice`, an exception in the versions from 2026-01-01 and 2027-01-01: "
+            "undetermined, with a `human` blocker. The worker is an apprentice.",
+            "- `agriculture`, an exception in the versions from 2026-01-01 and 2027-01-01: "
+            "delegated. The worker works in agriculture.",
+            "What counts as an apprenticeship.",
+            "- number: a figure no quote is seen to state",
+            "- [x] `tools/owl check` passes on this cell",
+            "- [x] This pull request changes only this cell's folder",
+            "- [x] Every commit carries the account owner's sign-off line",
+            "- [ ] I, the account owner, read this pull request before marking it ready",
+        ):
+            with self.subTest(line=line):
+                self.assertIn(line, body)
+        self.assertNotIn("statutory-rate", body)
+        self.assertNotIn("<!-- The agent", body)
+        methods = [call.method for call in self.fake.writes()]
+        self.assertEqual(methods, ["POST"])
+
+    def test_no_claim_no_pull_request(self) -> None:
+        self.commit_cell()
+        self.grant(author="ben")
+        status, output = self.submit()
+        self.assertEqual(status, 1)
+        self.assertIn("no granted claim on ZZ:labor.minimum-wage", output)
+        self.assertEqual(self.fake.writes(), [])
+        self.assertEqual(self.pushed(), "")
+
+    def test_a_dry_run_sends_nothing(self) -> None:
+        self.commit_cell()
+        status, output = self.submit(dry_run=True)
+        self.assertEqual(status, 0, output)
+        self.assertIn("no granted claim", output)
+        self.assertIn(f"head: ana:{BRANCH}", output)
+        self.assertIn("- Claim: <!-- the claim issue", output)
+        self.assertEqual(self.fake.writes(), [])
+        self.assertEqual(self.pushed(), "")
+
+    def test_refusals(self) -> None:
+        self.commit_cell()
+        self.grant()
+        failing = [*PASSING, check_base.Outcome("quote", check_base.FAILED, ("not found",))]
+        cases: list[tuple[str | None, Sequence[check_base.Outcome], str]] = [
+            (None, failing, "these checks failed: quote"),
+            ("maintenance", PASSING, "has no template"),
+        ]
+        for kind, outcomes, reason in cases:
+            with self.subTest(reason=reason):
+                status, output = self.submit(outcomes, kind=kind)
+                self.assertEqual(status, 1)
+                self.assertIn(reason, output)
+        self.fake.tools = "1" * 40
+        status, output = self.submit()
+        self.assertEqual(status, 1)
+        self.assertIn("rebase the branch onto main", output)
+        self.assertEqual(self.fake.created, [])
+
+    def test_uncommitted_changes_and_main(self) -> None:
+        self.commit_cell()
+        self.grant()
+        owl_testing.write(self.repo, {"scratch.txt": "notes\n"})
+        self.assertIn("commit your changes first", self.submit()[1])
+        (self.repo / "scratch.txt").unlink()
+        owl_testing.git(self.repo, "switch", "--quiet", "main")
+        self.assertIn("not on main", self.submit()[1])
+
+    def test_a_model_is_named(self) -> None:
+        self.commit_cell(f"{SUBJECT}\n\nSigned-off-by: Test Author <test@example.org>")
+        self.grant()
+        status, output = self.submit()
+        self.assertEqual(status, 1)
+        self.assertIn("--model", output)
+        status, output = self.submit(model="Some agent, some model", title="A title")
+        self.assertEqual(status, 0, output)
+        self.assertIn("## Model\n\n- Some agent, some model\n", self.fake.created[0]["body"])
+        self.assertEqual(self.fake.created[0]["title"], "A title")
+
+
+class Parts(unittest.TestCase):
+    def test_models(self) -> None:
+        commits = [
+            Commit("a", (), "A", "a@x", "s\n\nAssisted-by: Agent, Model 1\n"),
+            Commit("b", (), "A", "a@x", "s\n\nCo-Authored-By: Model 1 <noreply@x.example>\n"),
+            Commit("c", (), "A", "a@x", "s\n\nassisted-by: Agent, Model 1\n"),
+        ]
+        self.assertEqual(submission.models(commits), ["Agent, Model 1", "Model 1"])
+
+    def test_remote_head(self) -> None:
+        cases = {
+            "https://github.com/ana/open-world-laws.git": "ana:topic",
+            "git@github.com:ana/open-world-laws.git": "ana:topic",
+            f"https://github.com/{REPOSITORY}": "topic",
+        }
+        for url, head in cases.items():
+            with self.subTest(url=url):
+                self.assertEqual(submission.remote_head(url, REPOSITORY, "topic"), head)
+        with self.assertRaisesRegex(submission.SubmitError, "not a repository on GitHub"):
+            submission.remote_head("https://example.org/ana/fork.git", REPOSITORY, "topic")
+
+    def test_fill(self) -> None:
+        template = (
+            "# Cell\n\n## Cell\n\n- Cell id: <!-- such as JP:x.y -->\n- Claim:\n\n"
+            "## Model\n\n<!-- The agent. -->\n\n## Checks\n\n- [ ] `tools/owl check` passes\n"
+            "- [ ] I, the account owner, read it\n"
+        )
+        body = submission.fill(template, {"Cell id": "ZZ:a.b"}, {"Model": "- M"}, lambda text: True)
+        self.assertEqual(
+            body,
+            "# Cell\n\n## Cell\n\n- Cell id: ZZ:a.b\n- Claim:\n\n## Model\n\n- M\n\n"
+            "## Checks\n\n- [x] `tools/owl check` passes\n- [x] I, the account owner, read it\n",
+        )
+        ticked = submission.established(PASSING)
+        self.assertTrue(ticked("`tools/owl check` passes on this cell"))
+        self.assertFalse(ticked("I, the account owner, read this pull request"))
+        self.assertFalse(ticked("`lake build --wfail` passes"))
+
+    def test_outcome_lines(self) -> None:
+        data = owl_cells.report()
+        cell = owl_cells.cell_of(data)
+        part = dict(cell["outcomes"][3], case="no-rule", searched=["laws.zz.example: wage"])
+        cell["outcomes"].append(part)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "lint-report.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            found = lintreport.load(path).cell(owl_cells.FOLDER)
+        assert found is not None
+        lines = submission.outcome_lines([found])
+        self.assertEqual(len(lines), 3)
+        self.assertEqual(
+            lines[2],
+            "- `statutory-rate`, a branch in the version from 2026-01-01: determined and no "
+            "rule. Any worker no exception covers. Searched: laws.zz.example: wage.",
+        )
+
+    def test_section(self) -> None:
+        self.assertEqual(submission.section(NOTES, "Left to a person"), NOTES.split("\n")[-2])
+        self.assertEqual(submission.section(NOTES, "Searches"), "")
+
+
+if __name__ == "__main__":
+    unittest.main()

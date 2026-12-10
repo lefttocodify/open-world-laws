@@ -49,14 +49,14 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
 
 5. If [CONTRIBUTING.md](../../CONTRIBUTING.md) says that cells cannot be claimed yet, stop here: the cell is done on its branch. Tell the person what you made and what you could not check.
 
-6. Otherwise, open the pull request as a draft. `owl submit` is not built yet, so do it by hand. Copy `.github/PULL_REQUEST_TEMPLATE/cell.md` to a file outside the checkout, keep its first line, `# Cell`, and fill in every section: the cell id, the topic version and the claim issue; the agent and the model; each outcome that is not `determined`, and why; what could not be checked, with each point left to a person and each flag; and the checks. Then:
+6. Otherwise, open the pull request as a draft:
 
    ```sh
-   git push -u origin HEAD
-   gh pr create --repo lefttocodify/open-world-laws --draft \
-     --title "feat(ZZ/harbour:labor.annual-leave): encode the city's annual leave" \
-     --body-file <the filled-in template>
+   owl submit --dry-run   # prints the pull request, and sends nothing
+   owl submit
    ```
+
+   `owl submit` runs the checks again and refuses while one fails, while you hold no granted claim on the cell, and while `main`'s `tools/` differ from your branch's: then rebase onto `main` and check again. It pushes the branch to `origin` and opens the pull request on the project's repository as a draft, titled with your first commit's subject unless you give `--title`. It fills in the template `.github/PULL_REQUEST_TEMPLATE/cell.md`: the cell id, the topic version and the claim; the model, from each commit's `Assisted-by` or `Co-Authored-By` line; each branch whose outcome is not determined; and what could not be checked, from the section "Left to a person" of `NOTES.md` and each flag. Read the description it prints, add why each outcome is not determined and why each flag is right, and change it with `gh pr edit <number> --repo lefttocodify/open-world-laws --body-file <file>`.
 
    Never mark the pull request ready for review: that is the owner's confirmation that they have read it.
 

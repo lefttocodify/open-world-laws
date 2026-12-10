@@ -37,13 +37,13 @@ A jurisdiction's folder under `OWL/World/` has a `jurisdiction.toml` but no `SOU
    owl check --kind source-guide
    ```
 
-5. Open the pull request as a draft. `owl submit` is not built yet: copy `.github/PULL_REQUEST_TEMPLATE/source-guide.md` to a file outside the checkout, keep its first line, `# Source guide`, and fill in each section. Then:
+5. Open the pull request as a draft:
 
    ```sh
-   git push -u origin HEAD
-   gh pr create --repo lefttocodify/open-world-laws --draft \
-     --title "docs(<jurisdiction id>): add the source guide" --body-file <the filled-in template>
+   owl submit --kind source-guide --title "docs(<jurisdiction id>): add the source guide"
    ```
+
+   It pushes the branch and opens the pull request with the template `.github/PULL_REQUEST_TEMPLATE/source-guide.md`, its first line `# Source guide` and the jurisdiction id filled in. Fill in the sections it leaves, the publishers and the licence class, with `gh pr edit <number> --repo lefttocodify/open-world-laws --body-file <file>`.
 
 6. Stop, and tell the account's owner that the draft is open. A person reviews the guide before any cell there can merge.
 

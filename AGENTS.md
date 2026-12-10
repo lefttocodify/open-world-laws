@@ -37,8 +37,9 @@ Some coding tools read a file of their own instead of this one: [CLAUDE.md](CLAU
 | `owl new-cell <cell id> --from <first day>` | Writes a new cell's five files from the template, with the places for the law marked |
 | `owl new-guide <jurisdiction>` | Writes a jurisdiction's source guide from the template, with what the registry says |
 | `owl check --kind <kind>` | Runs CI's checks on the commits of your branch: scope, schema, signoff, hash, lint, quote, number, conformance and cases |
+| `owl submit` | Pushes the branch and opens its pull request as a draft, with the template filled in from the commits and the cell; `--dry-run` prints it and sends nothing |
 
-`owl submit`, `owl review-next`, `owl review` and `owl refresh` are not built yet, and each says what it waits for. The skills give their steps by hand.
+`owl review-next`, `owl review` and `owl refresh` are not built yet, and each says what it waits for. The skills give their steps by hand.
 
 ## The loop
 
