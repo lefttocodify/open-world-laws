@@ -10,11 +10,15 @@ because converting between periods needs assumptions about hours worked, and onl
 states them may make them.
 
 Laws count days in two ways: thirty calendar days of leave, or twenty-two working days. A working
-day is a day on which work is normally done, as the law that counts them defines it. How many of
-them make a week differs from one law to another, so a working day never converts into calendar
-days or weeks.
+day is a day on which work is normally done, as the law that counts them defines it, and how many
+of them make the law's week differs from one law to another: six where every day but Sundays and
+public holidays counts, five where only Monday to Friday do. A working day carries that number,
+written `.workingDay 6` or `.workingDay 5`, so a query can tell that twenty-four days of the one
+and twenty of the other are both four weeks. Which days of the week are working days is the law's
+own, so a working day never converts into calendar days.
 
-What a later lint relies on: a period in a cell is one of the six constructors, written out.
+What a later lint relies on: a period in a cell is one of the six constructors, written out, with
+a numeral for the working days in a week, such as `.year` or `.workingDay 6`.
 -/
 
 namespace OWL
@@ -25,8 +29,11 @@ inductive Period where
   | hour
   /-- A calendar day. -/
   | day
-  /-- A working day: a day on which work is normally done, as the law that counts it defines it. -/
-  | workingDay
+  /-- A working day: a day on which work is normally done, as the law that counts it defines it.
+  `perWeek` is how many of them the law's week has, from one to seven: six where every day but
+  Sundays and public holidays counts, five where only Monday to Friday do. `decide` finds the
+  proof for a numeral. -/
+  | workingDay (perWeek : Nat) (ok : 1 ≤ perWeek ∧ perWeek ≤ 7 := by decide)
   /-- A week. -/
   | week
   /-- A calendar month. -/
