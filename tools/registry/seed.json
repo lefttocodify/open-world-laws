@@ -1,0 +1,3267 @@
+{
+  "schema": "registry-seed/1",
+  "subtag_registry": {
+    "url": "https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry",
+    "file_date": "2026-11-30"
+  },
+  "wikidata": {
+    "url": "https://query.wikidata.org/sparql"
+  },
+  "retrieved": "2026-12-10T07:10:08Z",
+  "entries": [
+    {
+      "id": "AD",
+      "wikidata": "Q228",
+      "name": "Andorra",
+      "native_names": [
+        {
+          "language": "ca",
+          "name": "Andorra"
+        }
+      ]
+    },
+    {
+      "id": "AE",
+      "wikidata": "Q878",
+      "name": "United Arab Emirates",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "الإمارات العربية المتحدة"
+        }
+      ]
+    },
+    {
+      "id": "AF",
+      "wikidata": "Q889",
+      "name": "Afghanistan",
+      "native_names": [
+        {
+          "language": "ps",
+          "name": "افغانستان"
+        }
+      ]
+    },
+    {
+      "id": "AG",
+      "wikidata": "Q781",
+      "name": "Antigua and Barbuda",
+      "native_names": [
+        {
+          "language": "aig",
+          "name": "Aanteega an' Baabyuuda"
+        },
+        {
+          "language": "en",
+          "name": "Antigua and Barbuda"
+        }
+      ]
+    },
+    {
+      "id": "AI",
+      "wikidata": "Q25228",
+      "name": "Anguilla",
+      "native_names": [
+        {
+          "language": "aig",
+          "name": "Aangwila"
+        },
+        {
+          "language": "en",
+          "name": "Anguilla"
+        }
+      ]
+    },
+    {
+      "id": "AL",
+      "wikidata": "Q222",
+      "name": "Albania",
+      "native_names": [
+        {
+          "language": "sq",
+          "name": "Shqipëria"
+        }
+      ]
+    },
+    {
+      "id": "AM",
+      "wikidata": "Q399",
+      "name": "Armenia",
+      "native_names": [
+        {
+          "language": "hy",
+          "name": "Հայաստան"
+        }
+      ]
+    },
+    {
+      "id": "AO",
+      "wikidata": "Q916",
+      "name": "Angola",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Angola"
+        }
+      ]
+    },
+    {
+      "id": "AQ",
+      "wikidata": "Q51",
+      "name": "Antarctica",
+      "native_names": []
+    },
+    {
+      "id": "AR",
+      "wikidata": "Q414",
+      "name": "Argentina",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Argentina"
+        }
+      ]
+    },
+    {
+      "id": "AS",
+      "wikidata": "Q16641",
+      "name": "American Samoa",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "American Samoa"
+        },
+        {
+          "language": "sm",
+          "name": "Amerika Sāmoa"
+        }
+      ]
+    },
+    {
+      "id": "AT",
+      "wikidata": "Q40",
+      "name": "Austria",
+      "native_names": [
+        {
+          "language": "de",
+          "name": "Österreich"
+        }
+      ]
+    },
+    {
+      "id": "AU",
+      "wikidata": "Q408",
+      "name": "Australia",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Australia"
+        }
+      ]
+    },
+    {
+      "id": "AW",
+      "wikidata": "Q21203",
+      "name": "Aruba",
+      "native_names": [
+        {
+          "language": "nl",
+          "name": "Aruba"
+        },
+        {
+          "language": "pap",
+          "name": "Aruba"
+        }
+      ]
+    },
+    {
+      "id": "AX",
+      "wikidata": "Q5689",
+      "name": "Åland",
+      "native_names": [
+        {
+          "language": "sv",
+          "name": "Åland"
+        }
+      ]
+    },
+    {
+      "id": "AZ",
+      "wikidata": "Q227",
+      "name": "Azerbaijan",
+      "native_names": [
+        {
+          "language": "az",
+          "name": "Azərbaycan"
+        }
+      ]
+    },
+    {
+      "id": "BA",
+      "wikidata": "Q225",
+      "name": "Bosnia and Herzegovina",
+      "native_names": [
+        {
+          "language": "bs",
+          "name": "Bosna i Hercegovina"
+        },
+        {
+          "language": "sh",
+          "name": "Bosna i Hercegovina"
+        }
+      ]
+    },
+    {
+      "id": "BB",
+      "wikidata": "Q244",
+      "name": "Barbados",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Barbados"
+        }
+      ]
+    },
+    {
+      "id": "BD",
+      "wikidata": "Q902",
+      "name": "Bangladesh",
+      "native_names": [
+        {
+          "language": "bn",
+          "name": "বাংলাদেশ"
+        }
+      ]
+    },
+    {
+      "id": "BE",
+      "wikidata": "Q31",
+      "name": "Belgium",
+      "native_names": [
+        {
+          "language": "de",
+          "name": "Belgien"
+        },
+        {
+          "language": "fr",
+          "name": "Belgique"
+        },
+        {
+          "language": "nl",
+          "name": "België"
+        }
+      ]
+    },
+    {
+      "id": "BF",
+      "wikidata": "Q965",
+      "name": "Burkina Faso",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Burkina Faso"
+        }
+      ]
+    },
+    {
+      "id": "BG",
+      "wikidata": "Q219",
+      "name": "Bulgaria",
+      "native_names": [
+        {
+          "language": "bg",
+          "name": "България"
+        }
+      ]
+    },
+    {
+      "id": "BH",
+      "wikidata": "Q398",
+      "name": "Bahrain",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "البحرين"
+        }
+      ]
+    },
+    {
+      "id": "BI",
+      "wikidata": "Q967",
+      "name": "Burundi",
+      "native_names": [
+        {
+          "language": "rn",
+          "name": "Uburundi"
+        }
+      ]
+    },
+    {
+      "id": "BJ",
+      "wikidata": "Q962",
+      "name": "Benin",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Bénin"
+        }
+      ]
+    },
+    {
+      "id": "BL",
+      "wikidata": "Q25362",
+      "name": "Saint Barthélemy",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Saint-Barthélemy"
+        }
+      ]
+    },
+    {
+      "id": "BM",
+      "wikidata": "Q23635",
+      "name": "Bermuda",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Bermuda"
+        }
+      ]
+    },
+    {
+      "id": "BN",
+      "wikidata": "Q921",
+      "name": "Brunei",
+      "native_names": [
+        {
+          "language": "ms",
+          "name": "Brunei"
+        }
+      ]
+    },
+    {
+      "id": "BO",
+      "wikidata": "Q750",
+      "name": "Bolivia",
+      "native_names": [
+        {
+          "language": "ay",
+          "name": "Wuliwya"
+        },
+        {
+          "language": "es",
+          "name": "Bolivia"
+        },
+        {
+          "language": "gn",
+          "name": "Volívia"
+        },
+        {
+          "language": "qu",
+          "name": "Wuliwya"
+        }
+      ]
+    },
+    {
+      "id": "BQ",
+      "wikidata": "Q27561",
+      "name": "Caribbean Netherlands",
+      "native_names": [
+        {
+          "language": "nl",
+          "name": "Caribisch Nederland"
+        },
+        {
+          "language": "pap",
+          "name": "Hulanda Karibense"
+        }
+      ]
+    },
+    {
+      "id": "BR",
+      "wikidata": "Q155",
+      "name": "Brazil",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Brasil"
+        }
+      ]
+    },
+    {
+      "id": "BS",
+      "wikidata": "Q778",
+      "name": "The Bahamas",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "The Bahamas"
+        }
+      ]
+    },
+    {
+      "id": "BT",
+      "wikidata": "Q917",
+      "name": "Bhutan",
+      "native_names": [
+        {
+          "language": "dz",
+          "name": "འབྲུག་ཡུལ་"
+        }
+      ]
+    },
+    {
+      "id": "BV",
+      "wikidata": "Q23408",
+      "name": "Bouvet Island",
+      "native_names": [
+        {
+          "language": "lb",
+          "name": "Bouvetinsel"
+        },
+        {
+          "language": "nb",
+          "name": "Bouvetøya"
+        },
+        {
+          "language": "nn",
+          "name": "Bouvetøya"
+        }
+      ]
+    },
+    {
+      "id": "BW",
+      "wikidata": "Q963",
+      "name": "Botswana",
+      "native_names": [
+        {
+          "language": "af",
+          "name": "Botswana"
+        }
+      ]
+    },
+    {
+      "id": "BY",
+      "wikidata": "Q184",
+      "name": "Belarus",
+      "native_names": [
+        {
+          "language": "be",
+          "name": "Беларусь"
+        }
+      ]
+    },
+    {
+      "id": "BZ",
+      "wikidata": "Q242",
+      "name": "Belize",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Belize"
+        }
+      ]
+    },
+    {
+      "id": "CA",
+      "wikidata": "Q16",
+      "name": "Canada",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Canada"
+        },
+        {
+          "language": "fr",
+          "name": "Canada"
+        }
+      ]
+    },
+    {
+      "id": "CC",
+      "wikidata": "Q36004",
+      "name": "Cocos (Keeling) Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Cocos (Keeling) Islands"
+        }
+      ]
+    },
+    {
+      "id": "CD",
+      "wikidata": "Q974",
+      "name": "Democratic Republic of the Congo",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "République démocratique du Congo"
+        }
+      ]
+    },
+    {
+      "id": "CF",
+      "wikidata": "Q929",
+      "name": "Central African Republic",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "République centrafricaine"
+        },
+        {
+          "language": "sg",
+          "name": "Ködörösêse tî Bêafrîka"
+        }
+      ]
+    },
+    {
+      "id": "CG",
+      "wikidata": "Q971",
+      "name": "Republic of the Congo",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "République du Congo"
+        },
+        {
+          "language": "kg",
+          "name": "Repubilika ya Kongo"
+        },
+        {
+          "language": "ln",
+          "name": "Kongó-Brazzaville"
+        }
+      ]
+    },
+    {
+      "id": "CH",
+      "wikidata": "Q39",
+      "name": "Switzerland",
+      "native_names": [
+        {
+          "language": "de",
+          "name": "Schweiz"
+        },
+        {
+          "language": "fr",
+          "name": "Suisse"
+        },
+        {
+          "language": "it",
+          "name": "Svizzera"
+        },
+        {
+          "language": "rm",
+          "name": "Svizra"
+        }
+      ]
+    },
+    {
+      "id": "CI",
+      "wikidata": "Q1008",
+      "name": "Ivory Coast",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Côte d'Ivoire"
+        }
+      ]
+    },
+    {
+      "id": "CK",
+      "wikidata": "Q26988",
+      "name": "Cook Islands",
+      "native_names": []
+    },
+    {
+      "id": "CL",
+      "wikidata": "Q298",
+      "name": "Chile",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Chile"
+        }
+      ]
+    },
+    {
+      "id": "CM",
+      "wikidata": "Q1009",
+      "name": "Cameroon",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Cameroun"
+        }
+      ]
+    },
+    {
+      "id": "CN",
+      "wikidata": "Q148",
+      "name": "People's Republic of China",
+      "native_names": [
+        {
+          "language": "zh",
+          "name": "中华人民共和国"
+        }
+      ]
+    },
+    {
+      "id": "CO",
+      "wikidata": "Q739",
+      "name": "Colombia",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Colombia"
+        }
+      ]
+    },
+    {
+      "id": "CR",
+      "wikidata": "Q800",
+      "name": "Costa Rica",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Costa Rica"
+        }
+      ]
+    },
+    {
+      "id": "CU",
+      "wikidata": "Q241",
+      "name": "Cuba",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Cuba"
+        }
+      ]
+    },
+    {
+      "id": "CV",
+      "wikidata": "Q1011",
+      "name": "Cape Verde",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Cabo Verde"
+        }
+      ]
+    },
+    {
+      "id": "CW",
+      "wikidata": "Q25279",
+      "name": "Curaçao",
+      "native_names": [
+        {
+          "language": "nl",
+          "name": "Curaçao"
+        },
+        {
+          "language": "pap",
+          "name": "Kòrsou"
+        }
+      ]
+    },
+    {
+      "id": "CX",
+      "wikidata": "Q31063",
+      "name": "Christmas Island",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Christmas Island"
+        }
+      ]
+    },
+    {
+      "id": "CY",
+      "wikidata": "Q229",
+      "name": "Cyprus",
+      "native_names": [
+        {
+          "language": "el",
+          "name": "Κύπρος"
+        },
+        {
+          "language": "tr",
+          "name": "Kıbrıs"
+        }
+      ]
+    },
+    {
+      "id": "CZ",
+      "wikidata": "Q213",
+      "name": "Czech Republic",
+      "native_names": [
+        {
+          "language": "cs",
+          "name": "Česko"
+        }
+      ]
+    },
+    {
+      "id": "DE",
+      "wikidata": "Q183",
+      "name": "Germany",
+      "native_names": [
+        {
+          "language": "de",
+          "name": "Deutschland"
+        }
+      ]
+    },
+    {
+      "id": "DJ",
+      "wikidata": "Q977",
+      "name": "Djibouti",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "جيبوتي"
+        },
+        {
+          "language": "fr",
+          "name": "Djibouti"
+        },
+        {
+          "language": "so",
+          "name": "Jabuuti"
+        }
+      ]
+    },
+    {
+      "id": "DK",
+      "wikidata": "Q35",
+      "name": "Denmark",
+      "native_names": [
+        {
+          "language": "da",
+          "name": "Danmark"
+        }
+      ]
+    },
+    {
+      "id": "DM",
+      "wikidata": "Q784",
+      "name": "Dominica",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Dominica"
+        },
+        {
+          "language": "lb",
+          "name": "Dominica"
+        }
+      ]
+    },
+    {
+      "id": "DO",
+      "wikidata": "Q786",
+      "name": "Dominican Republic",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "República Dominicana"
+        }
+      ]
+    },
+    {
+      "id": "DZ",
+      "wikidata": "Q262",
+      "name": "Algeria",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "الجزائر"
+        }
+      ]
+    },
+    {
+      "id": "EC",
+      "wikidata": "Q736",
+      "name": "Ecuador",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Ecuador"
+        }
+      ]
+    },
+    {
+      "id": "EE",
+      "wikidata": "Q191",
+      "name": "Estonia",
+      "native_names": [
+        {
+          "language": "et",
+          "name": "Eesti"
+        }
+      ]
+    },
+    {
+      "id": "EG",
+      "wikidata": "Q79",
+      "name": "Egypt",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "مصر"
+        },
+        {
+          "language": "en",
+          "name": "Egypt"
+        },
+        {
+          "language": "ms",
+          "name": "Mesir"
+        }
+      ]
+    },
+    {
+      "id": "EH",
+      "wikidata": "Q6250",
+      "name": "Western Sahara",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "الصحراء الغربية"
+        }
+      ]
+    },
+    {
+      "id": "ER",
+      "wikidata": "Q986",
+      "name": "Eritrea",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "إرتريا"
+        },
+        {
+          "language": "ti",
+          "name": "ኤርትራ"
+        }
+      ]
+    },
+    {
+      "id": "ES",
+      "wikidata": "Q29",
+      "name": "Spain",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "España"
+        }
+      ]
+    },
+    {
+      "id": "ET",
+      "wikidata": "Q115",
+      "name": "Ethiopia",
+      "native_names": [
+        {
+          "language": "am",
+          "name": "ኢትዮጵያ"
+        },
+        {
+          "language": "om",
+          "name": "Itoophiyaa"
+        },
+        {
+          "language": "ti",
+          "name": "ኢትዮጵያ"
+        },
+        {
+          "language": "wal",
+          "name": "Toophphiya"
+        }
+      ]
+    },
+    {
+      "id": "FI",
+      "wikidata": "Q33",
+      "name": "Finland",
+      "native_names": [
+        {
+          "language": "fi",
+          "name": "Suomi"
+        },
+        {
+          "language": "sv",
+          "name": "Finland"
+        }
+      ]
+    },
+    {
+      "id": "FJ",
+      "wikidata": "Q712",
+      "name": "Fiji",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Fiji"
+        },
+        {
+          "language": "fj",
+          "name": "Viti"
+        },
+        {
+          "language": "hif",
+          "name": "Fiji"
+        }
+      ]
+    },
+    {
+      "id": "FK",
+      "wikidata": "Q9648",
+      "name": "Falkland Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Falkland Islands"
+        }
+      ]
+    },
+    {
+      "id": "FM",
+      "wikidata": "Q702",
+      "name": "Federated States of Micronesia",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Federated States of Micronesia"
+        }
+      ]
+    },
+    {
+      "id": "FO",
+      "wikidata": "Q4628",
+      "name": "Faroe Islands",
+      "native_names": [
+        {
+          "language": "fo",
+          "name": "Føroyar"
+        }
+      ]
+    },
+    {
+      "id": "FR",
+      "wikidata": "Q142",
+      "name": "France",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "France"
+        }
+      ]
+    },
+    {
+      "id": "GA",
+      "wikidata": "Q1000",
+      "name": "Gabon",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Gabon"
+        }
+      ]
+    },
+    {
+      "id": "GB",
+      "wikidata": "Q145",
+      "name": "United Kingdom",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "United Kingdom"
+        }
+      ]
+    },
+    {
+      "id": "GD",
+      "wikidata": "Q769",
+      "name": "Grenada",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Grenada"
+        }
+      ]
+    },
+    {
+      "id": "GE",
+      "wikidata": "Q230",
+      "name": "Georgia",
+      "native_names": [
+        {
+          "language": "ka",
+          "name": "საქართველო"
+        },
+        {
+          "language": "xmf",
+          "name": "საქორთუო"
+        }
+      ]
+    },
+    {
+      "id": "GF",
+      "wikidata": "Q3769",
+      "name": "French Guiana",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Guyane"
+        }
+      ]
+    },
+    {
+      "id": "GG",
+      "wikidata": "Q25230",
+      "name": "Guernsey",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Guernsey"
+        },
+        {
+          "language": "fr",
+          "name": "Guernesey"
+        }
+      ]
+    },
+    {
+      "id": "GH",
+      "wikidata": "Q117",
+      "name": "Ghana",
+      "native_names": [
+        {
+          "language": "dag",
+          "name": "Ghana"
+        },
+        {
+          "language": "tw",
+          "name": "Ghana"
+        }
+      ]
+    },
+    {
+      "id": "GI",
+      "wikidata": "Q1410",
+      "name": "Gibraltar",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Gibraltar"
+        },
+        {
+          "language": "es",
+          "name": "Gibraltar"
+        }
+      ]
+    },
+    {
+      "id": "GL",
+      "wikidata": "Q223",
+      "name": "Greenland",
+      "native_names": [
+        {
+          "language": "da",
+          "name": "Grønland"
+        },
+        {
+          "language": "kl",
+          "name": "Kalaallit Nunaat"
+        },
+        {
+          "language": "nb",
+          "name": "Grønland"
+        }
+      ]
+    },
+    {
+      "id": "GM",
+      "wikidata": "Q1005",
+      "name": "The Gambia",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "The Gambia"
+        }
+      ]
+    },
+    {
+      "id": "GN",
+      "wikidata": "Q1006",
+      "name": "Guinea",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Guinée"
+        }
+      ]
+    },
+    {
+      "id": "GP",
+      "wikidata": "Q17012",
+      "name": "Guadeloupe",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Guadeloupe"
+        }
+      ]
+    },
+    {
+      "id": "GQ",
+      "wikidata": "Q983",
+      "name": "Equatorial Guinea",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Guinea Ecuatorial"
+        },
+        {
+          "language": "fr",
+          "name": "Guinée équatoriale"
+        },
+        {
+          "language": "pt",
+          "name": "Guiné Equatorial"
+        }
+      ]
+    },
+    {
+      "id": "GR",
+      "wikidata": "Q41",
+      "name": "Greece",
+      "native_names": [
+        {
+          "language": "el",
+          "name": "Ελλάδα"
+        }
+      ]
+    },
+    {
+      "id": "GS",
+      "wikidata": "Q35086",
+      "name": "South Georgia and the South Sandwich Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "South Georgia and the South Sandwich Islands"
+        }
+      ]
+    },
+    {
+      "id": "GT",
+      "wikidata": "Q774",
+      "name": "Guatemala",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Guatemala"
+        }
+      ]
+    },
+    {
+      "id": "GU",
+      "wikidata": "Q16635",
+      "name": "Guam",
+      "native_names": [
+        {
+          "language": "ch",
+          "name": "Guåhan"
+        },
+        {
+          "language": "en",
+          "name": "Guam"
+        }
+      ]
+    },
+    {
+      "id": "GW",
+      "wikidata": "Q1007",
+      "name": "Guinea-Bissau",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Guiné-Bissau"
+        }
+      ]
+    },
+    {
+      "id": "GY",
+      "wikidata": "Q734",
+      "name": "Guyana",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Guyana"
+        }
+      ]
+    },
+    {
+      "id": "HK",
+      "wikidata": "Q8646",
+      "name": "Hong Kong",
+      "native_names": [
+        {
+          "language": "zh",
+          "name": "香港"
+        }
+      ]
+    },
+    {
+      "id": "HM",
+      "wikidata": "Q131198",
+      "name": "Heard Island and McDonald Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Heard Island and McDonald Islands"
+        }
+      ]
+    },
+    {
+      "id": "HN",
+      "wikidata": "Q783",
+      "name": "Honduras",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Honduras"
+        }
+      ]
+    },
+    {
+      "id": "HR",
+      "wikidata": "Q224",
+      "name": "Croatia",
+      "native_names": [
+        {
+          "language": "hr",
+          "name": "Hrvatska"
+        }
+      ]
+    },
+    {
+      "id": "HT",
+      "wikidata": "Q790",
+      "name": "Haiti",
+      "native_names": [
+        {
+          "language": "ht",
+          "name": "Ayiti"
+        }
+      ]
+    },
+    {
+      "id": "HU",
+      "wikidata": "Q28",
+      "name": "Hungary",
+      "native_names": [
+        {
+          "language": "hu",
+          "name": "Magyarország"
+        }
+      ]
+    },
+    {
+      "id": "ID",
+      "wikidata": "Q252",
+      "name": "Indonesia",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Indonesia"
+        },
+        {
+          "language": "id",
+          "name": "Indonesia"
+        },
+        {
+          "language": "ms",
+          "name": "Indonesia"
+        }
+      ]
+    },
+    {
+      "id": "IE",
+      "wikidata": "Q27",
+      "name": "Ireland",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Ireland"
+        },
+        {
+          "language": "ga",
+          "name": "Éire"
+        }
+      ]
+    },
+    {
+      "id": "IL",
+      "wikidata": "Q801",
+      "name": "Israel",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "إسرائيل"
+        },
+        {
+          "language": "he",
+          "name": "ישראל"
+        }
+      ]
+    },
+    {
+      "id": "IM",
+      "wikidata": "Q9676",
+      "name": "Isle of Man",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Isle of Man"
+        },
+        {
+          "language": "gv",
+          "name": "Mannin"
+        }
+      ]
+    },
+    {
+      "id": "IN",
+      "wikidata": "Q668",
+      "name": "India",
+      "native_names": [
+        {
+          "language": "as",
+          "name": "ভাৰত"
+        },
+        {
+          "language": "bn",
+          "name": "ভারত"
+        },
+        {
+          "language": "hi",
+          "name": "भारत"
+        },
+        {
+          "language": "mag",
+          "name": "भारत"
+        },
+        {
+          "language": "mr",
+          "name": "भारत"
+        },
+        {
+          "language": "pi",
+          "name": "भारत"
+        },
+        {
+          "language": "syl",
+          "name": "ꠄꠘ꠆ꠒꠤꠀ"
+        },
+        {
+          "language": "ta",
+          "name": "இந்தியா"
+        },
+        {
+          "language": "ur",
+          "name": "بھارت"
+        }
+      ]
+    },
+    {
+      "id": "IO",
+      "wikidata": "Q43448",
+      "name": "British Indian Ocean Territory",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "British Indian Ocean Territory"
+        }
+      ]
+    },
+    {
+      "id": "IQ",
+      "wikidata": "Q796",
+      "name": "Iraq",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "العراق"
+        },
+        {
+          "language": "en",
+          "name": "Iraq"
+        },
+        {
+          "language": "ms",
+          "name": "Iraq"
+        }
+      ]
+    },
+    {
+      "id": "IR",
+      "wikidata": "Q794",
+      "name": "Iran",
+      "native_names": [
+        {
+          "language": "fa",
+          "name": "ایران"
+        }
+      ]
+    },
+    {
+      "id": "IS",
+      "wikidata": "Q189",
+      "name": "Iceland",
+      "native_names": [
+        {
+          "language": "is",
+          "name": "Ísland"
+        }
+      ]
+    },
+    {
+      "id": "IT",
+      "wikidata": "Q38",
+      "name": "Italy",
+      "native_names": [
+        {
+          "language": "it",
+          "name": "Italia"
+        }
+      ]
+    },
+    {
+      "id": "JE",
+      "wikidata": "Q785",
+      "name": "Jersey",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Jersey"
+        },
+        {
+          "language": "nrf",
+          "name": "Jersey"
+        }
+      ]
+    },
+    {
+      "id": "JM",
+      "wikidata": "Q766",
+      "name": "Jamaica",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Jamaica"
+        },
+        {
+          "language": "jam",
+          "name": "Jumieka"
+        }
+      ]
+    },
+    {
+      "id": "JO",
+      "wikidata": "Q810",
+      "name": "Jordan",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "الأردن"
+        }
+      ]
+    },
+    {
+      "id": "JP",
+      "wikidata": "Q17",
+      "name": "Japan",
+      "native_names": [
+        {
+          "language": "ja",
+          "name": "日本"
+        }
+      ]
+    },
+    {
+      "id": "KE",
+      "wikidata": "Q114",
+      "name": "Kenya",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Kenya"
+        }
+      ]
+    },
+    {
+      "id": "KG",
+      "wikidata": "Q813",
+      "name": "Kyrgyzstan",
+      "native_names": [
+        {
+          "language": "ky",
+          "name": "Кыргызстан"
+        }
+      ]
+    },
+    {
+      "id": "KH",
+      "wikidata": "Q424",
+      "name": "Cambodia",
+      "native_names": [
+        {
+          "language": "km",
+          "name": "កម្ពុជា"
+        }
+      ]
+    },
+    {
+      "id": "KI",
+      "wikidata": "Q710",
+      "name": "Kiribati",
+      "native_names": []
+    },
+    {
+      "id": "KM",
+      "wikidata": "Q970",
+      "name": "Comoros",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "جزر القمر"
+        },
+        {
+          "language": "fr",
+          "name": "Comores"
+        }
+      ]
+    },
+    {
+      "id": "KN",
+      "wikidata": "Q763",
+      "name": "Saint Kitts and Nevis",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Saint Kitts and Nevis"
+        }
+      ]
+    },
+    {
+      "id": "KP",
+      "wikidata": "Q423",
+      "name": "North Korea",
+      "native_names": [
+        {
+          "language": "ko",
+          "name": "조선민주주의인민공화국"
+        }
+      ]
+    },
+    {
+      "id": "KR",
+      "wikidata": "Q884",
+      "name": "South Korea",
+      "native_names": [
+        {
+          "language": "ko",
+          "name": "대한민국"
+        }
+      ]
+    },
+    {
+      "id": "KW",
+      "wikidata": "Q817",
+      "name": "Kuwait",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "الكويت"
+        }
+      ]
+    },
+    {
+      "id": "KY",
+      "wikidata": "Q5785",
+      "name": "Cayman Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Cayman Islands"
+        }
+      ]
+    },
+    {
+      "id": "KZ",
+      "wikidata": "Q232",
+      "name": "Kazakhstan",
+      "native_names": [
+        {
+          "language": "kk",
+          "name": "Қазақстан"
+        }
+      ]
+    },
+    {
+      "id": "LA",
+      "wikidata": "Q819",
+      "name": "Laos",
+      "native_names": [
+        {
+          "language": "lo",
+          "name": "ປະເທດລາວ"
+        }
+      ]
+    },
+    {
+      "id": "LB",
+      "wikidata": "Q822",
+      "name": "Lebanon",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "لبنان"
+        },
+        {
+          "language": "en",
+          "name": "Lebanon"
+        },
+        {
+          "language": "ms",
+          "name": "Lubnan"
+        }
+      ]
+    },
+    {
+      "id": "LC",
+      "wikidata": "Q760",
+      "name": "Saint Lucia",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Saint Lucia"
+        }
+      ]
+    },
+    {
+      "id": "LI",
+      "wikidata": "Q347",
+      "name": "Liechtenstein",
+      "native_names": [
+        {
+          "language": "de",
+          "name": "Liechtenstein"
+        }
+      ]
+    },
+    {
+      "id": "LK",
+      "wikidata": "Q854",
+      "name": "Sri Lanka",
+      "native_names": [
+        {
+          "language": "si",
+          "name": "ශ්රී ලංකාව"
+        },
+        {
+          "language": "ta",
+          "name": "இலங்கை"
+        }
+      ]
+    },
+    {
+      "id": "LR",
+      "wikidata": "Q1014",
+      "name": "Liberia",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Liberia"
+        }
+      ]
+    },
+    {
+      "id": "LS",
+      "wikidata": "Q1013",
+      "name": "Lesotho",
+      "native_names": [
+        {
+          "language": "st",
+          "name": "Lesotho"
+        }
+      ]
+    },
+    {
+      "id": "LT",
+      "wikidata": "Q37",
+      "name": "Lithuania",
+      "native_names": [
+        {
+          "language": "lt",
+          "name": "Lietuva"
+        }
+      ]
+    },
+    {
+      "id": "LU",
+      "wikidata": "Q32",
+      "name": "Luxembourg",
+      "native_names": [
+        {
+          "language": "de",
+          "name": "Luxemburg"
+        },
+        {
+          "language": "fr",
+          "name": "Luxembourg"
+        },
+        {
+          "language": "lb",
+          "name": "Lëtzebuerg"
+        }
+      ]
+    },
+    {
+      "id": "LV",
+      "wikidata": "Q211",
+      "name": "Latvia",
+      "native_names": [
+        {
+          "language": "lv",
+          "name": "Latvija"
+        }
+      ]
+    },
+    {
+      "id": "LY",
+      "wikidata": "Q1016",
+      "name": "Libya",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "ليبيا"
+        }
+      ]
+    },
+    {
+      "id": "MA",
+      "wikidata": "Q1028",
+      "name": "Morocco",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "المغرب"
+        },
+        {
+          "language": "zgh",
+          "name": "ⵍⵎⵖⵔⵉⴱ"
+        }
+      ]
+    },
+    {
+      "id": "MC",
+      "wikidata": "Q235",
+      "name": "Monaco",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Monaco"
+        },
+        {
+          "language": "lij",
+          "name": "Principatu de Mu̍negu"
+        },
+        {
+          "language": "oc",
+          "name": "Mónegue"
+        }
+      ]
+    },
+    {
+      "id": "MD",
+      "wikidata": "Q217",
+      "name": "Moldova",
+      "native_names": [
+        {
+          "language": "ro",
+          "name": "Republica Moldova"
+        }
+      ]
+    },
+    {
+      "id": "ME",
+      "wikidata": "Q236",
+      "name": "Montenegro",
+      "native_names": []
+    },
+    {
+      "id": "MF",
+      "wikidata": "Q126125",
+      "name": "Saint-Martin",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Saint-Martin"
+        }
+      ]
+    },
+    {
+      "id": "MG",
+      "wikidata": "Q1019",
+      "name": "Madagascar",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Madagascar"
+        },
+        {
+          "language": "mg",
+          "name": "Madagasikara"
+        }
+      ]
+    },
+    {
+      "id": "MH",
+      "wikidata": "Q709",
+      "name": "Marshall Islands",
+      "native_names": [
+        {
+          "language": "mh",
+          "name": "M̧ajeļ"
+        }
+      ]
+    },
+    {
+      "id": "MK",
+      "wikidata": "Q221",
+      "name": "North Macedonia",
+      "native_names": [
+        {
+          "language": "mk",
+          "name": "Македонија"
+        }
+      ]
+    },
+    {
+      "id": "ML",
+      "wikidata": "Q912",
+      "name": "Mali",
+      "native_names": [
+        {
+          "language": "bm",
+          "name": "Mali"
+        }
+      ]
+    },
+    {
+      "id": "MM",
+      "wikidata": "Q836",
+      "name": "Myanmar",
+      "native_names": [
+        {
+          "language": "my",
+          "name": "မြန်မာ"
+        }
+      ]
+    },
+    {
+      "id": "MN",
+      "wikidata": "Q711",
+      "name": "Mongolia",
+      "native_names": [
+        {
+          "language": "mn",
+          "name": "Монгол Улс"
+        }
+      ]
+    },
+    {
+      "id": "MO",
+      "wikidata": "Q14773",
+      "name": "Macau",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Macau"
+        },
+        {
+          "language": "zh",
+          "name": "澳門"
+        }
+      ]
+    },
+    {
+      "id": "MP",
+      "wikidata": "Q16644",
+      "name": "Northern Mariana Islands",
+      "native_names": [
+        {
+          "language": "ch",
+          "name": "Notte Mariånas"
+        }
+      ]
+    },
+    {
+      "id": "MQ",
+      "wikidata": "Q17054",
+      "name": "Martinique",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Martinique"
+        }
+      ]
+    },
+    {
+      "id": "MR",
+      "wikidata": "Q1025",
+      "name": "Mauritania",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "موريتانيا"
+        },
+        {
+          "language": "ff",
+          "name": "Muritani"
+        },
+        {
+          "language": "fr",
+          "name": "Mauritanie"
+        },
+        {
+          "language": "wo",
+          "name": "Gànnaar"
+        }
+      ]
+    },
+    {
+      "id": "MS",
+      "wikidata": "Q13353",
+      "name": "Montserrat",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Montserrat"
+        }
+      ]
+    },
+    {
+      "id": "MT",
+      "wikidata": "Q233",
+      "name": "Malta",
+      "native_names": [
+        {
+          "language": "mt",
+          "name": "Malta"
+        }
+      ]
+    },
+    {
+      "id": "MU",
+      "wikidata": "Q1027",
+      "name": "Mauritius",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Maurice"
+        }
+      ]
+    },
+    {
+      "id": "MV",
+      "wikidata": "Q826",
+      "name": "Maldives",
+      "native_names": [
+        {
+          "language": "dv",
+          "name": "ދިވެހިރާއްޖެ"
+        }
+      ]
+    },
+    {
+      "id": "MW",
+      "wikidata": "Q1020",
+      "name": "Malawi",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Malawi"
+        },
+        {
+          "language": "tum",
+          "name": "Malaŵi"
+        }
+      ]
+    },
+    {
+      "id": "MX",
+      "wikidata": "Q96",
+      "name": "Mexico",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "México"
+        },
+        {
+          "language": "nah",
+          "name": "Mexko"
+        }
+      ]
+    },
+    {
+      "id": "MY",
+      "wikidata": "Q833",
+      "name": "Malaysia",
+      "native_names": [
+        {
+          "language": "ms",
+          "name": "Malaysia"
+        }
+      ]
+    },
+    {
+      "id": "MZ",
+      "wikidata": "Q1029",
+      "name": "Mozambique",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Moçambique"
+        },
+        {
+          "language": "sw",
+          "name": "Msumbiji"
+        }
+      ]
+    },
+    {
+      "id": "NA",
+      "wikidata": "Q1030",
+      "name": "Namibia",
+      "native_names": [
+        {
+          "language": "af",
+          "name": "Namibië"
+        },
+        {
+          "language": "de",
+          "name": "Namibia"
+        },
+        {
+          "language": "en",
+          "name": "Namibia"
+        }
+      ]
+    },
+    {
+      "id": "NC",
+      "wikidata": "Q33788",
+      "name": "New Caledonia",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Nouvelle-Calédonie"
+        }
+      ]
+    },
+    {
+      "id": "NE",
+      "wikidata": "Q1032",
+      "name": "Niger",
+      "native_names": [
+        {
+          "language": "ha",
+          "name": "Nijar"
+        }
+      ]
+    },
+    {
+      "id": "NF",
+      "wikidata": "Q31057",
+      "name": "Norfolk Island",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Norfolk Island"
+        }
+      ]
+    },
+    {
+      "id": "NG",
+      "wikidata": "Q1033",
+      "name": "Nigeria",
+      "native_names": [
+        {
+          "language": "ha",
+          "name": "Najeriya"
+        },
+        {
+          "language": "ig",
+          "name": "Naijiria"
+        },
+        {
+          "language": "yo",
+          "name": "Nàìjíríà"
+        }
+      ]
+    },
+    {
+      "id": "NI",
+      "wikidata": "Q811",
+      "name": "Nicaragua",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Nicaragua"
+        }
+      ]
+    },
+    {
+      "id": "NL",
+      "wikidata": "Q29999",
+      "name": "Kingdom of the Netherlands",
+      "native_names": [
+        {
+          "language": "nl",
+          "name": "Koninkrijk der Nederlanden"
+        }
+      ]
+    },
+    {
+      "id": "NO",
+      "wikidata": "Q20",
+      "name": "Norway",
+      "native_names": [
+        {
+          "language": "nb",
+          "name": "Norge"
+        },
+        {
+          "language": "nn",
+          "name": "Noreg"
+        }
+      ]
+    },
+    {
+      "id": "NP",
+      "wikidata": "Q837",
+      "name": "Nepal",
+      "native_names": [
+        {
+          "language": "ne",
+          "name": "नेपाल"
+        }
+      ]
+    },
+    {
+      "id": "NR",
+      "wikidata": "Q697",
+      "name": "Nauru",
+      "native_names": [
+        {
+          "language": "na",
+          "name": "Naoero"
+        }
+      ]
+    },
+    {
+      "id": "NU",
+      "wikidata": "Q34020",
+      "name": "Niue",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Niue"
+        }
+      ]
+    },
+    {
+      "id": "NZ",
+      "wikidata": "Q664",
+      "name": "New Zealand",
+      "native_names": [
+        {
+          "language": "mi",
+          "name": "Aotearoa"
+        }
+      ]
+    },
+    {
+      "id": "OM",
+      "wikidata": "Q842",
+      "name": "Oman",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "سلطنة عمان"
+        }
+      ]
+    },
+    {
+      "id": "PA",
+      "wikidata": "Q804",
+      "name": "Panama",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Panamá"
+        }
+      ]
+    },
+    {
+      "id": "PE",
+      "wikidata": "Q419",
+      "name": "Peru",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Perú"
+        }
+      ]
+    },
+    {
+      "id": "PF",
+      "wikidata": "Q30971",
+      "name": "French Polynesia",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Polynésie française"
+        },
+        {
+          "language": "ty",
+          "name": "Pōrīnetia farāni"
+        }
+      ]
+    },
+    {
+      "id": "PG",
+      "wikidata": "Q691",
+      "name": "Papua New Guinea",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Papua New Guinea"
+        },
+        {
+          "language": "tpi",
+          "name": "Papua Niugini"
+        }
+      ]
+    },
+    {
+      "id": "PH",
+      "wikidata": "Q928",
+      "name": "Philippines",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Philippines"
+        },
+        {
+          "language": "tl",
+          "name": "Pilipinas"
+        }
+      ]
+    },
+    {
+      "id": "PK",
+      "wikidata": "Q843",
+      "name": "Pakistan",
+      "native_names": [
+        {
+          "language": "brh",
+          "name": "Pákistán"
+        },
+        {
+          "language": "en",
+          "name": "Pakistan"
+        },
+        {
+          "language": "ks",
+          "name": "پٲکِستان"
+        },
+        {
+          "language": "pa",
+          "name": "ਪਾਕਿਸਤਾਨ"
+        },
+        {
+          "language": "ps",
+          "name": "پاکستان"
+        },
+        {
+          "language": "sd",
+          "name": "پاڪستان"
+        },
+        {
+          "language": "skr",
+          "name": "پاکستان"
+        },
+        {
+          "language": "ur",
+          "name": "پاکستان"
+        }
+      ]
+    },
+    {
+      "id": "PL",
+      "wikidata": "Q36",
+      "name": "Poland",
+      "native_names": [
+        {
+          "language": "pl",
+          "name": "Polska"
+        }
+      ]
+    },
+    {
+      "id": "PM",
+      "wikidata": "Q34617",
+      "name": "Saint Pierre and Miquelon",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Saint-Pierre-et-Miquelon"
+        }
+      ]
+    },
+    {
+      "id": "PN",
+      "wikidata": "Q35672",
+      "name": "Pitcairn Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Pitcairn Islands"
+        },
+        {
+          "language": "pih",
+          "name": "Pitkern Ailen"
+        }
+      ]
+    },
+    {
+      "id": "PR",
+      "wikidata": "Q1183",
+      "name": "Puerto Rico",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Puerto Rico"
+        }
+      ]
+    },
+    {
+      "id": "PS",
+      "wikidata": "Q219060",
+      "name": "Palestine",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "دولة فلسطين"
+        }
+      ]
+    },
+    {
+      "id": "PT",
+      "wikidata": "Q45",
+      "name": "Portugal",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Portugal"
+        }
+      ]
+    },
+    {
+      "id": "PW",
+      "wikidata": "Q695",
+      "name": "Palau",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Palau"
+        }
+      ]
+    },
+    {
+      "id": "PY",
+      "wikidata": "Q733",
+      "name": "Paraguay",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Paraguay"
+        },
+        {
+          "language": "gn",
+          "name": "Paraguái"
+        }
+      ]
+    },
+    {
+      "id": "QA",
+      "wikidata": "Q846",
+      "name": "Qatar",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "قطر"
+        }
+      ]
+    },
+    {
+      "id": "RE",
+      "wikidata": "Q17070",
+      "name": "Réunion",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "La Réunion"
+        }
+      ]
+    },
+    {
+      "id": "RO",
+      "wikidata": "Q218",
+      "name": "Romania",
+      "native_names": [
+        {
+          "language": "ro",
+          "name": "România"
+        }
+      ]
+    },
+    {
+      "id": "RS",
+      "wikidata": "Q403",
+      "name": "Serbia",
+      "native_names": [
+        {
+          "language": "sr",
+          "name": "Србија"
+        }
+      ]
+    },
+    {
+      "id": "RU",
+      "wikidata": "Q159",
+      "name": "Russia",
+      "native_names": [
+        {
+          "language": "ru",
+          "name": "Россия"
+        }
+      ]
+    },
+    {
+      "id": "RW",
+      "wikidata": "Q1037",
+      "name": "Rwanda",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Rwanda"
+        },
+        {
+          "language": "fr",
+          "name": "Rwanda"
+        },
+        {
+          "language": "rw",
+          "name": "Rwanda"
+        },
+        {
+          "language": "sw",
+          "name": "Rwanda"
+        }
+      ]
+    },
+    {
+      "id": "SA",
+      "wikidata": "Q851",
+      "name": "Saudi Arabia",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "السعودية"
+        },
+        {
+          "language": "en",
+          "name": "Saudi Arabia"
+        },
+        {
+          "language": "ms",
+          "name": "Arab Saudi"
+        }
+      ]
+    },
+    {
+      "id": "SB",
+      "wikidata": "Q685",
+      "name": "Solomon Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Solomon Islands"
+        }
+      ]
+    },
+    {
+      "id": "SC",
+      "wikidata": "Q1042",
+      "name": "Seychelles",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Seychelles"
+        }
+      ]
+    },
+    {
+      "id": "SD",
+      "wikidata": "Q1049",
+      "name": "Sudan",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "السودان"
+        }
+      ]
+    },
+    {
+      "id": "SE",
+      "wikidata": "Q34",
+      "name": "Sweden",
+      "native_names": [
+        {
+          "language": "sv",
+          "name": "Sverige"
+        }
+      ]
+    },
+    {
+      "id": "SG",
+      "wikidata": "Q334",
+      "name": "Singapore",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Singapore"
+        },
+        {
+          "language": "ms",
+          "name": "Singapura"
+        },
+        {
+          "language": "ta",
+          "name": "சிங்கப்பூர்"
+        },
+        {
+          "language": "zh",
+          "name": "新加坡"
+        }
+      ]
+    },
+    {
+      "id": "SH",
+      "wikidata": "Q192184",
+      "name": "Saint Helena, Ascension and Tristan da Cunha",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Saint Helena, Ascension and Tristan da Cunha"
+        }
+      ]
+    },
+    {
+      "id": "SI",
+      "wikidata": "Q215",
+      "name": "Slovenia",
+      "native_names": [
+        {
+          "language": "sl",
+          "name": "Slovenija"
+        }
+      ]
+    },
+    {
+      "id": "SJ",
+      "wikidata": "Q842829",
+      "name": "Svalbard and Jan Mayen",
+      "native_names": []
+    },
+    {
+      "id": "SK",
+      "wikidata": "Q214",
+      "name": "Slovakia",
+      "native_names": [
+        {
+          "language": "sk",
+          "name": "Slovensko"
+        }
+      ]
+    },
+    {
+      "id": "SL",
+      "wikidata": "Q1044",
+      "name": "Sierra Leone",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Sierra Leone"
+        }
+      ]
+    },
+    {
+      "id": "SM",
+      "wikidata": "Q238",
+      "name": "San Marino",
+      "native_names": [
+        {
+          "language": "it",
+          "name": "San Marino"
+        }
+      ]
+    },
+    {
+      "id": "SN",
+      "wikidata": "Q1041",
+      "name": "Senegal",
+      "native_names": [
+        {
+          "language": "wo",
+          "name": "Senegaal"
+        }
+      ]
+    },
+    {
+      "id": "SO",
+      "wikidata": "Q1045",
+      "name": "Somalia",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "الصومال"
+        },
+        {
+          "language": "so",
+          "name": "Soomaaliya"
+        }
+      ]
+    },
+    {
+      "id": "SR",
+      "wikidata": "Q730",
+      "name": "Suriname",
+      "native_names": [
+        {
+          "language": "nl",
+          "name": "Suriname"
+        },
+        {
+          "language": "srn",
+          "name": "Sranankondre"
+        }
+      ]
+    },
+    {
+      "id": "SS",
+      "wikidata": "Q958",
+      "name": "South Sudan",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "جنوب السودان"
+        },
+        {
+          "language": "en",
+          "name": "South Sudan"
+        }
+      ]
+    },
+    {
+      "id": "ST",
+      "wikidata": "Q1039",
+      "name": "São Tomé and Príncipe",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "São Tomé e Príncipe"
+        }
+      ]
+    },
+    {
+      "id": "SV",
+      "wikidata": "Q792",
+      "name": "El Salvador",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "El Salvador"
+        }
+      ]
+    },
+    {
+      "id": "SX",
+      "wikidata": "Q26273",
+      "name": "Sint Maarten",
+      "native_names": [
+        {
+          "language": "nl",
+          "name": "Sint Maarten"
+        }
+      ]
+    },
+    {
+      "id": "SY",
+      "wikidata": "Q858",
+      "name": "Syria",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "سوريا"
+        },
+        {
+          "language": "ku",
+          "name": "Sûrî"
+        }
+      ]
+    },
+    {
+      "id": "SZ",
+      "wikidata": "Q1050",
+      "name": "Eswatini",
+      "native_names": [
+        {
+          "language": "ss",
+          "name": "Umbuso weSwatini"
+        }
+      ]
+    },
+    {
+      "id": "TC",
+      "wikidata": "Q18221",
+      "name": "Turks and Caicos Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Turks and Caicos Islands"
+        }
+      ]
+    },
+    {
+      "id": "TD",
+      "wikidata": "Q657",
+      "name": "Chad",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "تشاد"
+        },
+        {
+          "language": "fr",
+          "name": "Tchad"
+        }
+      ]
+    },
+    {
+      "id": "TF",
+      "wikidata": "Q129003",
+      "name": "French Southern and Antarctic Lands",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Terres australes et antarctiques françaises"
+        }
+      ]
+    },
+    {
+      "id": "TG",
+      "wikidata": "Q945",
+      "name": "Togo",
+      "native_names": [
+        {
+          "language": "ee",
+          "name": "Togo"
+        }
+      ]
+    },
+    {
+      "id": "TH",
+      "wikidata": "Q869",
+      "name": "Thailand",
+      "native_names": [
+        {
+          "language": "th",
+          "name": "ประเทศไทย"
+        }
+      ]
+    },
+    {
+      "id": "TJ",
+      "wikidata": "Q863",
+      "name": "Tajikistan",
+      "native_names": [
+        {
+          "language": "tg",
+          "name": "Тоҷикистон"
+        }
+      ]
+    },
+    {
+      "id": "TK",
+      "wikidata": "Q36823",
+      "name": "Tokelau",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Tokelau"
+        }
+      ]
+    },
+    {
+      "id": "TL",
+      "wikidata": "Q574",
+      "name": "Timor-Leste",
+      "native_names": [
+        {
+          "language": "pt",
+          "name": "Timor-Leste"
+        },
+        {
+          "language": "tet",
+          "name": "Timor-Leste"
+        }
+      ]
+    },
+    {
+      "id": "TM",
+      "wikidata": "Q874",
+      "name": "Turkmenistan",
+      "native_names": [
+        {
+          "language": "tk",
+          "name": "Türkmenistan"
+        }
+      ]
+    },
+    {
+      "id": "TN",
+      "wikidata": "Q948",
+      "name": "Tunisia",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "تونس"
+        },
+        {
+          "language": "en",
+          "name": "Tunisia"
+        },
+        {
+          "language": "ms",
+          "name": "Tunisia"
+        }
+      ]
+    },
+    {
+      "id": "TO",
+      "wikidata": "Q678",
+      "name": "Tonga",
+      "native_names": [
+        {
+          "language": "to",
+          "name": "Tonga"
+        }
+      ]
+    },
+    {
+      "id": "TR",
+      "wikidata": "Q43",
+      "name": "Turkey",
+      "native_names": [
+        {
+          "language": "tr",
+          "name": "Türkiye"
+        }
+      ]
+    },
+    {
+      "id": "TT",
+      "wikidata": "Q754",
+      "name": "Trinidad and Tobago",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Trinidad and Tobago"
+        }
+      ]
+    },
+    {
+      "id": "TV",
+      "wikidata": "Q672",
+      "name": "Tuvalu",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Tuvalu"
+        }
+      ]
+    },
+    {
+      "id": "TW",
+      "wikidata": "Q865",
+      "name": "Taiwan",
+      "native_names": [
+        {
+          "language": "hak",
+          "name": "Chûng-fà Mìn-koet"
+        },
+        {
+          "language": "nan",
+          "name": "Tiong-hoâ Bîn-kok"
+        },
+        {
+          "language": "pwn",
+          "name": "Taiwan"
+        },
+        {
+          "language": "zh",
+          "name": "中華民國"
+        }
+      ]
+    },
+    {
+      "id": "TZ",
+      "wikidata": "Q924",
+      "name": "Tanzania",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Tanzania"
+        },
+        {
+          "language": "sw",
+          "name": "Tanzania"
+        }
+      ]
+    },
+    {
+      "id": "UA",
+      "wikidata": "Q212",
+      "name": "Ukraine",
+      "native_names": [
+        {
+          "language": "uk",
+          "name": "Україна"
+        }
+      ]
+    },
+    {
+      "id": "UG",
+      "wikidata": "Q1036",
+      "name": "Uganda",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Uganda"
+        },
+        {
+          "language": "sw",
+          "name": "Uganda"
+        }
+      ]
+    },
+    {
+      "id": "UM",
+      "wikidata": "Q16645",
+      "name": "United States Minor Outlying Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "United States Minor Outlying Islands"
+        }
+      ]
+    },
+    {
+      "id": "US",
+      "wikidata": "Q30",
+      "name": "United States",
+      "native_names": [
+        {
+          "language": "ch",
+          "name": "Estados Unidus"
+        },
+        {
+          "language": "chr",
+          "name": "ᏌᏊᎢᏳᎾᎵᏍᏔᏅᏍᎦᏚᎩ"
+        },
+        {
+          "language": "en",
+          "name": "United States"
+        },
+        {
+          "language": "es",
+          "name": "Estados Unidos"
+        },
+        {
+          "language": "haw",
+          "name": "‘Amelika Hui Pū ‘ia"
+        },
+        {
+          "language": "ik",
+          "name": "Tannapta Nunaat"
+        },
+        {
+          "language": "nv",
+          "name": "Wááshindoon Bikéyah Ałhidadiidzooígíí"
+        },
+        {
+          "language": "sm",
+          "name": "Iunaite Sitete o Amerika"
+        }
+      ]
+    },
+    {
+      "id": "UY",
+      "wikidata": "Q77",
+      "name": "Uruguay",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Uruguay"
+        }
+      ]
+    },
+    {
+      "id": "UZ",
+      "wikidata": "Q265",
+      "name": "Uzbekistan",
+      "native_names": [
+        {
+          "language": "uz",
+          "name": "Oʻzbekiston"
+        }
+      ]
+    },
+    {
+      "id": "VA",
+      "wikidata": "Q237",
+      "name": "Vatican City",
+      "native_names": [
+        {
+          "language": "la",
+          "name": "Civitas Vaticana"
+        }
+      ]
+    },
+    {
+      "id": "VC",
+      "wikidata": "Q757",
+      "name": "Saint Vincent and the Grenadines",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Saint Vincent and the Grenadines"
+        }
+      ]
+    },
+    {
+      "id": "VE",
+      "wikidata": "Q717",
+      "name": "Venezuela",
+      "native_names": [
+        {
+          "language": "es",
+          "name": "Venezuela"
+        }
+      ]
+    },
+    {
+      "id": "VG",
+      "wikidata": "Q25305",
+      "name": "British Virgin Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "British Virgin Islands"
+        }
+      ]
+    },
+    {
+      "id": "VI",
+      "wikidata": "Q11703",
+      "name": "United States Virgin Islands",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "United States Virgin Islands"
+        }
+      ]
+    },
+    {
+      "id": "VN",
+      "wikidata": "Q881",
+      "name": "Vietnam",
+      "native_names": [
+        {
+          "language": "vi",
+          "name": "Việt Nam"
+        }
+      ]
+    },
+    {
+      "id": "VU",
+      "wikidata": "Q686",
+      "name": "Vanuatu",
+      "native_names": [
+        {
+          "language": "bi",
+          "name": "Vanuatu"
+        },
+        {
+          "language": "en",
+          "name": "Vanuatu"
+        },
+        {
+          "language": "fr",
+          "name": "Vanuatu"
+        }
+      ]
+    },
+    {
+      "id": "WF",
+      "wikidata": "Q35555",
+      "name": "Wallis and Futuna",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Wallis-et-Futuna"
+        }
+      ]
+    },
+    {
+      "id": "WS",
+      "wikidata": "Q683",
+      "name": "Samoa",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Samoa"
+        },
+        {
+          "language": "sm",
+          "name": "Sāmoa"
+        }
+      ]
+    },
+    {
+      "id": "YE",
+      "wikidata": "Q805",
+      "name": "Yemen",
+      "native_names": [
+        {
+          "language": "ar",
+          "name": "اليمن"
+        }
+      ]
+    },
+    {
+      "id": "YT",
+      "wikidata": "Q17063",
+      "name": "Mayotte",
+      "native_names": [
+        {
+          "language": "fr",
+          "name": "Mayotte"
+        }
+      ]
+    },
+    {
+      "id": "ZA",
+      "wikidata": "Q258",
+      "name": "South Africa",
+      "native_names": [
+        {
+          "language": "af",
+          "name": "Suid-Afrika"
+        },
+        {
+          "language": "en",
+          "name": "South Africa"
+        },
+        {
+          "language": "nr",
+          "name": "Isewula Afrika"
+        },
+        {
+          "language": "nso",
+          "name": "Afrika Borwa"
+        },
+        {
+          "language": "ss",
+          "name": "IRiphabhulikhi yeNingizimu Afrika"
+        },
+        {
+          "language": "st",
+          "name": "Afrika Borwa"
+        },
+        {
+          "language": "tn",
+          "name": "Aferika Borwa"
+        },
+        {
+          "language": "ts",
+          "name": "Afrika-Dzonga"
+        },
+        {
+          "language": "ve",
+          "name": "Afurika Tshipembe"
+        },
+        {
+          "language": "xh",
+          "name": "UMzantsi Afrika"
+        },
+        {
+          "language": "zu",
+          "name": "IRiphabliki yaseNingizimu Afrika"
+        }
+      ]
+    },
+    {
+      "id": "ZM",
+      "wikidata": "Q953",
+      "name": "Zambia",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Zambia"
+        }
+      ]
+    },
+    {
+      "id": "ZW",
+      "wikidata": "Q954",
+      "name": "Zimbabwe",
+      "native_names": [
+        {
+          "language": "sn",
+          "name": "Zimbabwe"
+        }
+      ]
+    }
+  ]
+}
