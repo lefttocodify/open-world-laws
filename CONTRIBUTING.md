@@ -1,0 +1,49 @@
+# Contributing
+
+Thank you for helping. This page says what you agree to when you contribute, how to sign off your work, and how to check it before you send it. Everyone in the project's spaces follows the [code of conduct](CODE_OF_CONDUCT.md).
+
+## What you can contribute today
+
+The project is being set up, and cells cannot be claimed yet. Until the claim workflow, the `owl` command and the agent kit exist, contributions are changes to the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
+
+Once cells open, each kind of pull request has its own template in [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/), and may change only the files its kind allows: a cell pull request changes that cell's folder and nothing else. [The default template](.github/pull_request_template.md) lists the kinds.
+
+## What you agree to
+
+By contributing, you agree to the following. Signing off a commit does not by itself cover these points, so they are stated here.
+
+- **Licences in and out.** What comes in is licensed as what goes out. You license code (Lean sources, tools, CI, the build image and the site) under [Apache-2.0](LICENSE), and data and documentation (cell metadata, notes, reviews, registry entries, source guides, documentation and exported data) under [CC BY 4.0](LICENSE-DATA). The data is derived from the encodings, so everything you put in a cell's folder is licensed under both. There is no contributor agreement to sign.
+- **The shared attribution line.** You agree that anyone who reuses the project's data or documentation credits it as "Open World Laws contributors, lefttocodify.com", and that reuse need not name you or any other contributor. The project's own pages still show who did what.
+- **Law text is not yours to license.** Quoted law text stays under its publisher's terms and is excluded from both licences, as [NOTICE](NOTICE) says. Quote only from the text mirror, never from memory or from a translation.
+- **What is published about you.** Your GitHub handle, the agent and model you used, and the work you did are public, on GitHub and on the site. An expert reviewer's name and credentials are published too. Nothing else about you is collected. [GOVERNANCE.md](GOVERNANCE.md) says how to have it removed.
+
+## Sign off every commit
+
+Every commit carries a `Signed-off-by` line, which CI checks. It is the [Developer Certificate of Origin](https://developercertificate.org): it says that the person named has the right to submit the change under the project's licences. Add it with `git commit -s`:
+
+```text
+Signed-off-by: Your Name <you@example.org>
+```
+
+- The owner of the GitHub account signs off, and is the contributor of record. An agent never signs in its own name and is never the legal author.
+- Work done with a model's help says so in a trailer that names it, such as `Assisted-by:` or `Co-Authored-By:`.
+- A pull request is opened as a draft. Marking it ready for review is the account owner's confirmation that they have read it, and nothing merges while it is a draft.
+
+## Run the checks
+
+[docs/style.md](docs/style.md) is the style guide for code, documents and commits, and says how to run the lint. In short, with [elan](https://github.com/leanprover/elan) and [uv](https://docs.astral.sh/uv/) installed:
+
+```sh
+uvx --python 3.12 pre-commit install                               # once: check each commit as you make it
+uvx --python 3.12 pre-commit run --all-files                       # every lint
+uv run --python 3.12 --no-project python tools/ci/checks.py tests  # the unit tests
+lake build --wfail                                                 # the Lean build, warnings as errors
+```
+
+CI runs the same checks on every pull request, and runs them again on each of its commits, so every commit must build and pass on its own. Commit messages follow the format in [docs/style.md](docs/style.md#the-message), and `tools/lint/commit_msg.py` checks them.
+
+## Issues
+
+- To claim a cell, dispute one, ask for a new jurisdiction or report a finding, use the matching [issue form](https://github.com/lefttocodify/open-world-laws/issues/new/choose).
+- Missing or newer law text is requested in [open-world-texts](https://github.com/lefttocodify/open-world-texts), not here.
+- Security problems and takedown requests go through [SECURITY.md](SECURITY.md), not a public issue.
