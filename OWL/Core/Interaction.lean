@@ -1,5 +1,5 @@
-import OWL.Core.Cite
 import OWL.Core.InForce
+import OWL.Core.Outcome
 
 /-!
 # Interaction between tiers
@@ -22,6 +22,10 @@ own period in force.
 When two tiers both answer a topic and no record connects them, a place's effective answer is a
 gap. `Mode.allows` says whether a lower tier's value is allowed beside the higher tier's, so a
 query can prove that a city stays above a national floor, or show where it does not.
+
+An answer `delegated` to `.below` leaves a rule to every tier below by the same reading of ids,
+each for itself; `Target.reaches` says whether a delegated answer's target is a given
+jurisdiction.
 
 What a later lint relies on: `Interactions.lean` defines `interactions` as a literal list of
 records with string literals for the topic and the tiers, and citations written out or named.
@@ -76,6 +80,21 @@ def governs (i : Interaction) (topic upper lower : String) (d : Date) : Bool :=
   i.topic == topic && i.upper == upper && i.reaches lower && i.inForce.contains d
 
 end Interaction
+
+/-- Whether a rule that the jurisdiction `upper` leaves to `t` is set by the jurisdiction `place`:
+the tier named, or, for `below`, any jurisdiction below `upper` by id, read as `Interaction.below`
+reads them. A body is not a jurisdiction, so it reaches none. -/
+def Target.reaches (t : Target) (upper place : String) : Bool :=
+  match t with
+  | .tier jurisdiction => jurisdiction == place
+  | .body _ => false
+  | .below => Interaction.below upper place
+
+/-- A rule Zedland leaves to every tier below reaches Harbour City, and not Zedland itself. -/
+theorem below_reaches_harbour_city :
+    Target.below.reaches "ZZ" "ZZ/harbour" = true ∧ Target.below.reaches "ZZ" "ZZ" = false ∧
+    Target.below.reaches "ZZ" "ZZX" = false := by
+  decide
 
 /-- Whether a mode allows a lower tier's value that compares with the higher tier's as given. -/
 def Mode.allows : Mode → Ordering → Bool

@@ -14,8 +14,8 @@ something false.
 - `noRule`: there is no written rule on this at this tier. The outcome lists the official indexes
   searched and the terms used, and cites an authoritative statement that there is no rule where
   one exists.
-- `delegated`: another tier or another body sets the rule, and the answer cites the text that
-  leaves it to them.
+- `delegated`: another tier or another body sets the rule, or every tier below this one sets it
+  for itself, and the answer cites the text that leaves it to them.
 
 Each case carries a proof that what it must hold is there: a determined, not applicable or
 delegated answer cites at least one provision, an undetermined answer lists at least one blocker,
@@ -34,6 +34,10 @@ inductive Target where
   | tier (jurisdiction : String)
   /-- A body of this jurisdiction, such as a wage board, as the text names it. -/
   | body (name : String)
+  /-- Every jurisdiction below this one by id, each for itself, as a federation leaves the age of
+  majority to its states: from `ZZ`, every jurisdiction whose id continues `ZZ` with `/` or `-`,
+  such as `ZZ/harbour`. `Target.reaches` says which. -/
+  | below
   deriving DecidableEq, Repr
 
 /-- The answer to a legal question under an encoding. -/
