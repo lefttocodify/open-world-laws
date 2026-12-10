@@ -15,7 +15,7 @@ The world's written law, encoded in Lean 4 by people and their AI agents, one to
 
 ## Status
 
-The project is being set up, and no real jurisdiction is encoded yet. This repository holds Core v0, the shared types every cell builds on, and the first five topics. It also holds the worked example in `OWL/World/ZZ/`: Zedland, an invented jurisdiction, and its city Harbour City, whose cells answer those topics from invented texts. Beside them are the jurisdiction registry, the contracts between the project's parts, the checks that every change must pass with the stages of CI that run them, and the first commands of `owl`. The map, the count of cells left to codify, the rest of the `owl` command and the data export are not available yet.
+The project is being set up, and no real jurisdiction is encoded yet. This repository holds Core 0.10, the shared types every cell builds on, and all 43 topics of the launch, each defined in a module of its own. It also holds the worked example in `OWL/World/ZZ/`: Zedland, an invented jurisdiction, and its city Harbour City, with 47 cells that answer those topics from invented texts. Beside them are the jurisdiction registry, the contracts between the project's parts, the lint that reads every Lean file, the checks that every change must pass with the stages of CI that run them, and the claim workflow, switched off. The agent kit is in place too: [AGENTS.md](AGENTS.md), the [skills](skills/), the [templates](templates/) and the `owl` command, which sets up a checkout, makes a cell or a source guide from its template, runs the checks and opens the draft pull request. The map, the count of cells left to codify, the data export and the commands for cross-reads and refreshes are not available yet.
 
 ## What this is
 
@@ -51,7 +51,7 @@ An encoding never guesses. Where the law is vague on purpose, it says a person m
 
 ## Contribute
 
-Cells cannot be claimed yet. The claim workflow is in place, switched off: the first topics are defined, and claims open once the rest of the `owl` command and the agent kit are ready. Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
+Cells cannot be claimed yet. The claim workflow is in place, and switched off until the project opens claims ([docs/ci.md](docs/ci.md#what-to-switch-on)). Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
 
 ### With an AI agent
 
@@ -91,7 +91,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 
 | Path | Holds |
 | --- | --- |
-| `OWL/Core.lean`, `OWL/Core/` | Core v0: the shared types every topic and cell builds on, one idea per module. [docs/core.md](docs/core.md) says what each is for |
+| `OWL/Core.lean`, `OWL/Core/` | Core 0.10: the shared types every topic and cell builds on, one idea per module. [docs/core.md](docs/core.md) says what each is for |
 | `OWL/World/` | One folder per jurisdiction, each with its registry entry, `jurisdiction.toml`. Every ISO 3166-1 entry has its own folder at the top level. `OWL/World/ZZ/` is the worked example: Zedland and Harbour City, invented, with their cells |
 | `OWL/Topics/`, `OWL/Queries/`, `OWL/Audit/` | The topics, one folder per topic and one module per version; the questions asked across jurisdictions; and `owl-audit`, the program that reads every Lean file with the lint and checks every declaration's axioms. [docs/lint.md](docs/lint.md) says what the lint allows. The data export is not written yet |
 | `tools/schemas/` | The contracts between the project's parts, each with a made-up example |
