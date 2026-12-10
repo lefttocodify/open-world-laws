@@ -16,9 +16,10 @@ and so on. A value a cell builds from its facts at run time, such as a rate it t
 cell, has no literal to read, and the report says nothing about it.
 
 A name that refers to one of the cell's own definitions is followed, so the amounts of a determined
-answer that names a threshold defined above it are that threshold's. The name of a field in a
-structure instance, such as `term` in `{ term := t }`, is never followed, even when the cell has a
-definition of that name.
+answer that names a threshold defined above it are that threshold's. Each name is followed once, so
+a definition that names itself, which Lean rejects but the lint reads first, ends the reading. The
+name of a field in a structure instance, such as `term` in `{ term := t }`, is never followed, even
+when the cell has a definition of that name.
 -/
 
 namespace OWL.Audit.Lint
@@ -308,28 +309,35 @@ def definitionOf (d : Definition) (id : Name) : FactM (Option Definition) := do
   | [(n, [])] => return (← read).get? n
   | _ => return none
 
+/-- What a term is written as, with the definition it is written in: the term itself, out of its
+parentheses, or, when it names one of the cell's definitions, what that definition's value is
+written as. Each name is followed once: Lean rejects a definition that names itself, but the lint
+reads it first, and ends with `none`. -/
+partial def writtenOf (d : Definition) (stx : Syntax) (seen : NameSet := {}) :
+    FactM (Option (Definition × Syntax)) := do
+  if stx.getKind == ``Lean.Parser.Term.paren then return ← writtenOf d (unparen stx) seen
+  if stx.isIdent then
+    if let some target ← definitionOf d stx.getId then
+      if seen.contains target.name then return none
+      return ← writtenOf target target.value (seen.insert target.name)
+  return some (d, stx)
+
 /-- The constructor a constant names, such as `year` for `.year`, `Period.year` or a definition of
 the cell's own whose value is one of those; `none` for anything else. -/
-partial def constantOf (d : Definition) (stx : Syntax) : FactM (Option String) := do
+def constantOf (d : Definition) (stx : Syntax) : FactM (Option String) := do
+  let some (d, stx) ← writtenOf d stx | return none
   if stx.getKind == ``Lean.Parser.Term.dotIdent then return some (child stx 1).getId.toString
-  if stx.getKind == ``Lean.Parser.Term.paren then return ← constantOf d (unparen stx)
   unless stx.isIdent do return none
-  if let some target ← definitionOf d stx.getId then return ← constantOf target target.value
   match d.scope.resolve stx.getId with
   | [(.str _ last, [])] => return some last
   | _ => return none
 
 /-- The elements of a list literal, or of the list literal a name refers to, with the definition
 each is written in. -/
-partial def listOf (d : Definition) (stx : Syntax) : FactM (Array (Definition × Syntax)) := do
-  if stx.getKind == `«term[_]» then
-    return (parts (child stx 1)).filter (!·.isAtom) |>.map (d, ·)
-  if stx.getKind == ``Lean.Parser.Term.paren then
-    return ← listOf d (unparen stx)
-  if stx.isIdent then
-    if let some target ← definitionOf d stx.getId then
-      return ← listOf target target.value
-  return #[]
+def listOf (d : Definition) (stx : Syntax) : FactM (Array (Definition × Syntax)) := do
+  let some (d, stx) ← writtenOf d stx | return #[]
+  unless stx.getKind == `«term[_]» do return #[]
+  return (parts (child stx 1)).filter (!·.isAtom) |>.map (d, ·)
 
 /-- A problem in reading the facts. -/
 def factProblem (d : Definition) (stx : Syntax) (rule message : String) : FactM Unit := do
@@ -414,23 +422,13 @@ def literalsOf (d : Definition) : FactM Unit := do
   everyNode d.type (recordLiteral d false)
   everyNode d.value fun stx => recordLiteral d (stx == d.value) stx
 
-/-- The ratio a vote threshold's share is, written out or named, with the definition it is
-written in. -/
-partial def ratioOf (d : Definition) (stx : Syntax) : FactM (Option (Definition × Syntax)) := do
-  if stx.getKind == ``Lean.Parser.Term.paren then return ← ratioOf d (unparen stx)
-  if stx.isIdent then
-    match ← definitionOf d stx.getId with
-    | some target => return ← ratioOf target target.value
-    | none => return none
-  return some (d, stx)
-
 /-- Give each ratio that is a vote threshold's share the threshold's bound. -/
 def boundsOf (d : Definition) : FactM Unit := do
   let mark (stx : Syntax) : FactM Unit := do
     let some (form, fields) := instanceOf stx | return
     unless form.name == "vote-threshold" do return
     let some share := fields.lookup "share" | return
-    let some (owner, ratio) ← ratioOf d share | return
+    let some (owner, ratio) ← writtenOf d share | return
     let some i := (← get).amountAt.get? (keyOf owner ratio) | return
     let bound ← match fields.lookup "bound" with
       | some b => pure ((← constantOf d b) >>= fun c => bounds.lookup c)
@@ -562,12 +560,8 @@ def refersTo (d : Definition) (stx : Syntax) (named : FactState → Std.HashMap 
   return (at_ s).get? (keyOf d stx)
 
 /-- The first and last day of an in-force form, written out or named. -/
-partial def periodOf (d : Definition) (stx : Syntax) :
-    FactM (Option String × Option String) := do
-  if stx.getKind == ``Lean.Parser.Term.paren then return ← periodOf d (unparen stx)
-  if stx.isIdent then
-    if let some target ← definitionOf d stx.getId then
-      return ← periodOf target target.value
+def periodOf (d : Definition) (stx : Syntax) : FactM (Option String × Option String) := do
+  let (d, stx) := (← writtenOf d stx).getD (d, stx)
   let some (form, fields) := instanceOf stx | do
     factProblem d stx "literal" "a period is written out, `{ start := …, stop := some … }`, or \
       names one of the cell's own"
@@ -590,10 +584,7 @@ where
   /-- A date, written out or named; a problem when it is neither. A date form that is not a day of
   the calendar is reported where it is written. -/
   dayOf (d : Definition) (stx : Syntax) : FactM (Option String) := do
-    if stx.getKind == ``Lean.Parser.Term.paren then return ← dayOf d (unparen stx)
-    if stx.isIdent then
-      if let some target ← definitionOf d stx.getId then
-        return ← dayOf target target.value
+    let (d, stx) := (← writtenOf d stx).getD (d, stx)
     match instanceOf stx with
     | some (form, fields) =>
       if form.name == "date" then return dateText fields
