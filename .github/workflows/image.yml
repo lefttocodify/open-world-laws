@@ -1,0 +1,66 @@
+# The build image holds the pinned Lean toolchain and nothing else.
+#
+# Pull requests and the merge queue build it and then build the package in it,
+# with no network and a read-only token; they never push. Only a push to main
+# publishes it, from a job that can write packages and therefore never compiles
+# any Lean.
+name: Image
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  merge_group:
+
+permissions: {}
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  IMAGE: ghcr.io/lefttocodify/open-world-laws-build
+
+jobs:
+  image:
+    name: image
+    if: github.event_name != 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read # check out the repository
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: docker build --tag owl-build .
+      - name: Build the package in the image, with no network
+        run: >-
+          docker run --rm --network none --user "$(id -u):$(id -g)"
+          --volume "$PWD:/work" --workdir /work owl-build lake build --wfail
+
+  publish:
+    name: publish
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read # check out the repository
+      packages: write # push the image to the GitHub container registry
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image
+        run: >-
+          docker build --label "org.opencontainers.image.revision=$GITHUB_SHA"
+          --tag "$IMAGE:main" --tag "$IMAGE:$GITHUB_SHA" .
+      - name: Sign in to the GitHub container registry
+        env:
+          TOKEN: ${{ github.token }}
+        run: docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin <<< "$TOKEN"
+      - name: Push the image
+        run: docker push --all-tags "$IMAGE"
