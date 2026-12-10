@@ -24,7 +24,9 @@ jurisdictions line up.
   placed are chosen.
 - `lot`: a holder is drawn by lot, by the actor that holds the draw.
 - `wait`: a period that must pass before the next step.
-- `deadline`: the next step must come within a period, or the procedure fails.
+- `deadline`: the next step must come within a period. Its `Lapse` says what the text makes
+  follow when the period passes without it: the procedure fails, it goes on without that step,
+  or the text states no consequence.
 - `generalElection`: a general election of the legislature before the next step.
 
 A `Mover` is who may take an initiative: an actor, or a `Count` of the members of a body. The
@@ -50,6 +52,17 @@ inductive Mover where
   | members (body : Actor) (count : Count)
   deriving DecidableEq, Repr
 
+/-- What the text makes follow when a deadline passes without the next step. -/
+inductive Lapse where
+  /-- The procedure fails: what it was to make lapses or is lost. -/
+  | fails
+  /-- The procedure goes on without the next step: a chamber that stays silent is passed over, and
+  an opinion not given in time is done without. -/
+  | proceeds
+  /-- The text puts a duty to take the next step in time and states no consequence. -/
+  | unstated
+  deriving DecidableEq, Repr
+
 /-- One step of a procedure. -/
 inductive Step where
   /-- Any one of these may start the procedure: propose, move or refer. -/
@@ -71,8 +84,8 @@ inductive Step where
   | lot (actor : Actor)
   /-- A period that must pass before the next step. -/
   | wait (period : Duration)
-  /-- The next step must come within this period, or the procedure fails. -/
-  | deadline (period : Duration)
+  /-- The next step must come within this period; `lapse` is what follows when it does not. -/
+  | deadline (period : Duration) (lapse : Lapse)
   /-- A general election of the legislature before the next step. -/
   | generalElection
   deriving DecidableEq, Repr
@@ -89,8 +102,8 @@ instance : HasBlockers Mover := HasBlockers.plain Mover
 /-- Movers mean the same as `Mover.equal` says. -/
 instance : Same Mover := ⟨Mover.equal⟩
 
-/-- Whether two steps mean the same: movers and thresholds compared as sets, and thresholds,
-counts and periods by value. -/
+/-- Whether two steps mean the same: movers and thresholds compared as sets, thresholds, counts
+and periods by value, and a deadline with what follows it. -/
 def Step.equal : Step → Step → Bool
   | .initiative ms _, .initiative ns _ => Same.sets ms ns
   | .vote b p q _, .vote c r t _ => b == c && Same.sets p r && Same.sets q t
@@ -100,7 +113,7 @@ def Step.equal : Step → Step → Bool
   | .examination a, .examination b => a == b
   | .lot a, .lot b => a == b
   | .wait p, .wait q => p.equal q
-  | .deadline p, .deadline q => p.equal q
+  | .deadline p a, .deadline q b => p.equal q && a == b
   | .generalElection, .generalElection => true
   | _, _ => false
 
@@ -134,6 +147,15 @@ theorem a_quorum_matters :
       (Step.vote .electorate
         [ { share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan } ]) =
       false := by
+  decide
+
+/-- Six months to vote, after which the proposal fails, is not the same step as six months whose
+text states no consequence; a week is the same deadline as seven days. -/
+theorem what_follows_a_deadline_matters :
+    Same.same (Step.deadline { count := 6, unit := .month } .fails)
+      (Step.deadline { count := 6, unit := .month } .unstated) = false ∧
+    Same.same (Step.deadline { count := 1, unit := .week } .proceeds)
+      (Step.deadline { count := 7, unit := .day } .proceeds) = true := by
   decide
 
 end Step

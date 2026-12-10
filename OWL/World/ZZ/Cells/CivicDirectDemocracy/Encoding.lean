@@ -108,7 +108,7 @@ def sinceReferendumsAct : Rule Local Answer :=
                     period := .noRule proposalSearches [r4proposal]
                     steps :=
                       .determined
-                        [.deadline { count := 6, unit := .month },
+                        [.deadline { count := 6, unit := .month } .unstated,
                           .vote .legislature
                             [{ share := { num := 1, den := 2 }, base := .votesCast
                                bound := .moreThan }]]
