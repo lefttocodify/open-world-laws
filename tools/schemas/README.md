@@ -11,6 +11,7 @@ Each contract is a JSON Schema (draft 2020-12) in `<name>.schema.json`, with at 
 | `cell-toml/1` | `cell-toml.schema.json` | `examples/cell-toml.toml`, `examples/cell-toml-harbour.toml` | The author of a cell | `owl check`, the verdict, the export |
 | `lint-report/1` | `lint-report.schema.json` | `examples/lint-report.json`, `examples/lint-report-rejected.json` | The lint, `lake exe owl-audit lint`, built from `main` | The checks that read what a cell says, in `owl check` and the verdict |
 | `numbers/1` | `numbers.schema.json` | `examples/numbers.toml` | Maintainers, by proposal: `tools/numbers/<language>.toml` | The number check, in `owl check` and the verdict |
+| `currencies/1` | `currencies.schema.json` | `examples/currencies.toml` | Maintainers, by pull request: `tools/currencies.toml` | The number check, in `owl check` and the verdict; the export |
 | `ledger/1` | `ledger.schema.json` | `examples/ledger.json` | The trusted stage of CI, after a merge, on the `ledger` branch | The export |
 | `board/1` | `board.schema.json` | `examples/board.json` | The export, in the main repository | The site |
 | `cell/1` | `cell.schema.json` | `examples/cell.json` | The export | The site |
@@ -432,6 +433,18 @@ For each amount, against the quotes it rests on:
 - **Unverified** when a quote is in a language with no table, where the amount may be written in words, or when only another reading of ambiguous digits states it. A person reads the quote, and the cell is kept out of automatic merge.
 
 `examples/numbers.toml` is a short English table that shows the format. The number check reads cells' amounts from the export, which is not written yet; until it is, `owl check number` says it is not built.
+
+## `currencies/1`: the minor units of currencies
+
+Core keeps money in a currency's minor unit, as `{ minor := 1250, currency := "ZZD" }`, so turning it into the figure a text states needs the number of digits that unit has. `tools/currencies.toml` gives it for every currency in ISO 4217's list of those in use, and for Zedland's invented `ZZD`. The number check reads it from the tools that run it, never from the change it checks, and the export reads it for the `currencies` of each file it writes. A currency that a cell needs and the table lacks, such as one withdrawn before a law's later version, is added by pull request.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `schema` | `"currencies/1"` | The contract and its version. |
+| `minor_digits` | table | Each currency code, three capital letters, with how many digits its minor unit has, from 0 to 4: with 2, `minor = 1250` is 12.50. |
+| `fixture` | string | Only in a made-up file, such as the example here: says what is made up. The table itself never has it. |
+
+`examples/currencies.toml` is a short table that shows the format.
 
 ## `ledger/1`: what the trusted stage records about each cell
 

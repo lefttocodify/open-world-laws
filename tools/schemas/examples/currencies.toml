@@ -1,0 +1,11 @@
+# A made-up short table, to show the format. The table that the number check
+# and the export read is tools/currencies.toml.
+schema = "currencies/1"
+fixture = "Made up: four currencies of the real table, and Zedland's invented ZZD."
+
+[minor_digits]
+EUR = 2
+JPY = 0
+KWD = 3
+USD = 2
+ZZD = 2
