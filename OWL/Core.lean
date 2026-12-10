@@ -19,6 +19,7 @@ import OWL.Core.Need
 import OWL.Core.Cell
 import OWL.Core.Listed
 import OWL.Core.Narrowed
+import OWL.Core.Interaction
 
 /-!
 # Core
