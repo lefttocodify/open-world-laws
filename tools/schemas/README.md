@@ -244,7 +244,7 @@ A literal amount. `form` says which, and the other fields are that form's.
 
 Every form also has `at`.
 
-A rounding's step is not an amount: a rounding, such as `{ step := 1, mode := .up }`, is the cell's own statement of how it computes, which no text states as a figure, so neither the cell's `amounts` nor an outcome's or a case's hold it.
+A rounding's step is not an amount: a rounding, such as `{ step := 1, mode := .up }`, is the cell's own statement of how it computes, which no text states as a figure, so neither the cell's `amounts` nor an outcome's or a case's hold it. Nor do an outcome's or a case's `amounts` hold the zero a schedule's first band starts at, since Core requires it; it stays among the cell's `amounts`, as every literal amount does.
 
 ### `lint_unit`
 

@@ -438,17 +438,35 @@ def boundsOf (d : Definition) : FactM Unit := do
   everyNode d.type mark
   everyNode d.value mark
 
+/-- The amount a schedule's first band starts at, by index, when it is zero, written out or named.
+Core requires the first band of a schedule to start at zero, so no text states that zero. -/
+def firstStart (d : Definition) (fields : List (String × Syntax)) : FactM (Option Nat) := do
+  let some bands := fields.lookup "bands" | return none
+  let some (d, band) := (← listOf d bands)[0]? | return none
+  let some (d, band) ← writtenOf d band | return none
+  let some (bandForm, bandFields) := instanceOf band | return none
+  unless bandForm.name == "band" do return none
+  let some above := bandFields.lookup "above" | return none
+  let some (d, start) ← writtenOf d above | return none
+  let some (startForm, startFields) := instanceOf start | return none
+  unless startForm.name == "money" && (startFields.lookup "minor" >>= numberOf) == some 0 do
+    return none
+  return (← get).amountAt.get? (keyOf d start)
+
 /-- The amounts in a determined answer's value, by index: amount forms and numbers written on
 their own, in the value and in the cell's definitions it names. Dates and citations are not
-amounts, and nor is a rounding's step: a rounding is the cell's own statement of how it computes,
-which no text states as a figure. -/
+amounts. Nor are two figures that no text states: a rounding's step, since a rounding is the cell's
+own statement of how it computes, and the zero a schedule's first band starts at, which Core
+requires. A zero anywhere else is an amount. -/
 partial def amountsIn (d : Definition) (stx : Syntax) (seen : NameSet := {}) :
     FactM (Array Nat × NameSet) := do
   if isFieldName stx then return (#[], seen)
-  if let some (form, _) := instanceOf stx then
+  let mut first := none
+  if let some (form, fields) := instanceOf stx then
     if amountForms.contains form.name then
       return (((← get).amountAt.get? (keyOf d stx)).toArray, seen)
     if ["cite", "date", "rounding"].contains form.name then return (#[], seen)
+    if form.name == "schedule" then first ← firstStart d fields
   if let some n := numberOf stx then
     let key := keyOf d stx
     match (← get).amountAt.get? key with
@@ -471,7 +489,7 @@ partial def amountsIn (d : Definition) (stx : Syntax) (seen : NameSet := {}) :
     let (more, now) ← amountsIn d a seen
     found := found ++ more
     seen := now
-  return (found, seen)
+  return (found.filter (some · != first), seen)
 
 /-- The constructor an application applies, and its arguments, when it is one of `constructors`.
 -/
