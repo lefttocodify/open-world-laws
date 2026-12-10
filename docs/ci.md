@@ -78,6 +78,7 @@ The verdict passes a pull request when no check failed and the `lean` job succee
 - its description declares a kind that merges automatically: a cell, a review, a refresh or an amendment;
 - it does not change the build tooling;
 - every check is built: a check that is not built yet keeps every pull request out of automatic merge;
+- no check flags anything for a person: a check flags what may be right but needs a reader, such as a figure that no quote is seen to state, and a flag never fails a pull request;
 - it is not a draft;
 - its author has had at least 2 pull requests merged before.
 

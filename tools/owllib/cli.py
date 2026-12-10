@@ -107,15 +107,20 @@ def report(outcomes: Sequence[check_base.Outcome]) -> int:
             print(f"{item.status:<9}  {item.name}: {'; '.join(item.notes)}")
             continue
         print(f"{item.status:<9}  {item.name}")
-        for line in (*item.problems, *item.notes):
+        for line in (*item.problems, *(f"flag: {flag}" for flag in item.flags), *item.notes):
             print(f"{'':<9}    {line}")
     counts = {
         status: sum(item.status == status for item in outcomes)
-        for status in (check_base.PASSED, check_base.FAILED, check_base.NOT_BUILT)
+        for status in (
+            check_base.PASSED,
+            check_base.FLAGGED,
+            check_base.FAILED,
+            check_base.NOT_BUILT,
+        )
     }
     print(
-        f"{counts[check_base.PASSED]} passed, {counts[check_base.FAILED]} failed, "
-        f"{counts[check_base.NOT_BUILT]} not built yet"
+        f"{counts[check_base.PASSED]} passed, {counts[check_base.FLAGGED]} flagged for a person, "
+        f"{counts[check_base.FAILED]} failed, {counts[check_base.NOT_BUILT]} not built yet"
     )
     return FAILED if counts[check_base.FAILED] else 0
 

@@ -232,7 +232,7 @@ class Verdict:
         details = [
             f"- {item.name}: {plain(line)}"
             for item in self.outcomes
-            for line in (*item.problems, *item.notes)
+            for line in (*item.problems, *(f"flag: {flag}" for flag in item.flags), *item.notes)
         ]
         if details:
             lines += ["", "### Details", "", *details]
@@ -256,8 +256,8 @@ def judge(
 
     It passes when no check failed and the Lean job succeeded. It merges with no
     person only when it passed, declares a kind that merges automatically, every
-    check is built, it is not a draft, and its author has had at least two pull
-    requests merged before.
+    check is built and flags nothing for a person, it is not a draft, and its author
+    has had at least two pull requests merged before.
 
     A pull request that changes the build tooling, `tooling`, leaves the Lean job's
     result unjudged: the job built main's tooling with the pull request's other Lean
@@ -280,6 +280,9 @@ def judge(
     not_built = [item.name for item in outcomes if item.status == check_base.NOT_BUILT]
     if not_built:
         waiting.append(f"not built yet: {', '.join(not_built)}")
+    flagged = [item.name for item in outcomes if item.status == check_base.FLAGGED]
+    if flagged:
+        waiting.append(f"flagged for a person: {', '.join(flagged)}")
     if request.draft:
         waiting.append("it is a draft")
     if merged < MERGED_NEEDED:
