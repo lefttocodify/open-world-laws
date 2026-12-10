@@ -1,0 +1,8 @@
+# Zedland's gender-quota cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.legislature.gender-quota"
+topic = "gov.legislature.gender-quota"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = []
