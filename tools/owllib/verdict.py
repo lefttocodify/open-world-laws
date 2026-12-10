@@ -11,7 +11,10 @@ pull request is data:
   exactly one of the templates' headings declares a kind;
 - the Lean build and the axiom audit run in another job, which holds no secret and
   no write token, with main's lakefile and audit program over the pull request's
-  Lean files (see `stage`). Its result reaches the verdict as one word.
+  Lean files (see `stage`). Its result reaches the verdict as one word. A pull
+  request that changes that build tooling is built by the job on a mix of main's
+  tooling and its own Lean files, so the job's result is not judged: a person
+  merges it, whatever kind it declares.
 
 The verdict repeats the mechanical checks of owl check with main's code, and says
 whether the pull request passed and whether it may merge with no person, in words
@@ -57,12 +60,14 @@ MERGED_NEEDED = 2
 DESCRIPTION_LIMIT = 140
 OUTPUT_RE = re.compile(r"(?:state=(?:success|failure)|automatic=(?:yes|no)|kind=[a-z-]+)")
 # What the Lean job takes from main whatever the pull request holds: the package's
-# build files and the audit program. Everything else under OWL/ is the pull request's.
+# build files and the audit program, the build tooling. Everything else under OWL/ is
+# the pull request's.
 LEAN_FOLDER = "OWL/"
 TOOLING_FILES = frozenset(
     {"lakefile.toml", "lakefile.lean", "lake-manifest.json", "lean-toolchain"}
 )
 TOOLING_FOLDERS = ("OWL/Audit/",)
+TOOLING_REASON = "it changes the build tooling"
 
 
 class VerdictError(ValueError):
@@ -159,6 +164,8 @@ class Verdict:
     failed: tuple[str, ...]
     waiting: tuple[str, ...]
     """Why a person merges it, when it passed but is not automatic."""
+    tooling: tuple[str, ...] = ()
+    """The build tooling it changes. When there is any, the Lean job is not judged."""
 
     def description(self) -> str:
         """Return the commit status's description: fixed words and names of checks."""
@@ -199,6 +206,12 @@ class Verdict:
         stale = sorted(label for label in KIND_LABELS.values() if label in have and label != wanted)
         return ([] if wanted in have else [wanted]), stale
 
+    def lean_report(self) -> str:
+        """Return the Lean job's result as the summary reports it."""
+        if self.tooling:
+            return f"not judged, since {TOOLING_REASON} (the job's result: {self.lean})"
+        return self.lean
+
     def summary(self, number: int, head: str) -> str:
         """Return the run's summary in Markdown, with every text from a check escaped."""
         lines = [
@@ -207,7 +220,7 @@ class Verdict:
             f"**{self.description()}**",
             "",
             f"Kind: {self.kind}" + ("" if self.declared else " (no kind declared)"),
-            f"Lean build and axiom audit, with main's tooling: {self.lean}",
+            f"Lean build and axiom audit, with main's tooling: {self.lean_report()}",
             "",
             "| Check | Result |",
             "| --- | --- |",
@@ -220,6 +233,9 @@ class Verdict:
         ]
         if details:
             lines += ["", "### Details", "", *details]
+        if self.tooling:
+            lines += ["", "### Build tooling it changes", ""]
+            lines += [f"- {plain(path)}" for path in self.tooling]
         if self.waiting and self.state == SUCCESS:
             lines += ["", "### Why a person merges it", ""]
             lines += [f"- {reason}" for reason in self.waiting]
@@ -231,6 +247,7 @@ def judge(
     outcomes: Sequence[check_base.Outcome],
     lean: str,
     merged: int,
+    tooling: Sequence[str] = (),
 ) -> Verdict:
     """Decide the verdict from the checks' outcomes, the Lean job's result and the author.
 
@@ -238,17 +255,25 @@ def judge(
     person only when it passed, declares a kind that merges automatically, every
     check is built, it is not a draft, and its author has had at least two pull
     requests merged before.
+
+    A pull request that changes the build tooling, `tooling`, leaves the Lean job's
+    result unjudged: the job built main's tooling with the pull request's other Lean
+    files, a mix that need not build. Such a pull request passes or fails on the
+    other checks alone, and a person merges it, whatever kind it declares. The
+    untrusted build of the check stage builds its own tooling.
     """
     kind, declared = declared_kind(request.body)
     lean = lean_result(lean)
     failed = [item.name for item in outcomes if item.status == check_base.FAILED]
-    if lean != SUCCESS:
+    if lean != SUCCESS and not tooling:
         failed.append(f"Lean build or audit ({lean})")
     waiting: list[str] = []
     if not declared:
         waiting.append("it declares no kind")
     elif not KINDS[kind].automatic:
         waiting.append(f"a {kind} pull request is merged by a person")
+    if tooling:
+        waiting.append(TOOLING_REASON)
     not_built = [item.name for item in outcomes if item.status == check_base.NOT_BUILT]
     if not_built:
         waiting.append(f"not built yet: {', '.join(not_built)}")
@@ -265,6 +290,7 @@ def judge(
         outcomes=tuple(outcomes),
         failed=tuple(failed),
         waiting=tuple(waiting),
+        tooling=tuple(tooling),
     )
 
 
@@ -281,6 +307,32 @@ def head_of(repository: Repository, request: Request) -> str:
     if head != request.head:
         raise VerdictError(f"{request.head} names {head}, another commit")
     return head
+
+
+@dataclass(frozen=True)
+class Examined:
+    """What the verdict's checks found in a pull request, and the build tooling it changes."""
+
+    outcomes: tuple[check_base.Outcome, ...]
+    tooling: tuple[str, ...] = ()
+
+
+def examine(
+    root: Path,
+    request: Request,
+    *,
+    cache: Path | None = None,
+    mirror_folder: Path | None = None,
+    pinned: Pin | None = None,
+) -> Examined:
+    """Run every check on the pull request, and find the build tooling it changes.
+
+    Raises:
+        VerdictError: the head was not fetched.
+        GitError: git cannot read the commits.
+    """
+    outcomes = run_checks(root, request, cache=cache, mirror_folder=mirror_folder, pinned=pinned)
+    return Examined(tuple(outcomes), tooling_changes(root, request))
 
 
 def run_checks(
@@ -320,6 +372,23 @@ def run_checks(
 def is_tooling(path: str) -> bool:
     """Say whether a path is one the Lean job always takes from main."""
     return path in TOOLING_FILES or path.startswith(TOOLING_FOLDERS)
+
+
+def tooling_changes(root: Path, request: Request) -> tuple[str, ...]:
+    """Return the build tooling that the pull request changes, from where it left main.
+
+    A rename counts at both of its paths, and a change undone by a later commit
+    does not count.
+
+    Raises:
+        VerdictError: the head was not fetched.
+        GitError: git cannot read the commits.
+    """
+    repository = Repository(root)
+    head = head_of(repository, request)
+    base = repository.merge_base(repository.resolve("HEAD"), head)
+    paths = (change.path for change in repository.changes(base, head))
+    return tuple(sorted(path for path in paths if is_tooling(path)))
 
 
 def stage(root: Path, request: Request, target: Path) -> list[str]:

@@ -18,9 +18,10 @@
         Repeat the checks of owl check on the pull request in the event, with
         main's code and rules, take the Lean job's result from LEAN_RESULT, give
         the pull request the label of the kind it declares, and set the commit
-        status "verdict" on its head. It writes the step outputs state, automatic
-        and kind, each from a fixed list, and a summary. It leaves a closed pull
-        request alone.
+        status "verdict" on its head. The Lean job's result is not judged when
+        the pull request changes the build tooling, which a person then merges.
+        It writes the step outputs state, automatic and kind, each from a fixed
+        list, and a summary. It leaves a closed pull request alone.
 
     python3 tools/ci/jobs.py merge
         Have the pull request in the event merge on its own, by rebase and at the
@@ -57,7 +58,6 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from owllib import claimjob, environment, exported, verdict, world
-from owllib.checks.base import Outcome
 from owllib.gitdata import GitError
 from owllib.github import GitHub, GitHubError
 from owllib.verdict import Request, VerdictError
@@ -72,7 +72,7 @@ EXPORT_PROGRAM = "owl-export"
 UNDECIDED = {"state": verdict.FAILURE, "automatic": verdict.NO, "kind": verdict.MAINTENANCE}
 
 Runner = Callable[[Sequence[str], Mapping[str, str]], int]
-Checker = Callable[[Path, Request, Path], list[Outcome]]
+Checker = Callable[[Path, Request, Path], verdict.Examined]
 
 
 def run(command: Sequence[str], extra: Mapping[str, str]) -> int:
@@ -162,10 +162,14 @@ def command_stage(arguments: argparse.Namespace, environ: Mapping[str, str]) -> 
     return 0
 
 
-def check_pull(root: Path, request: Request, cache: Path) -> list[Outcome]:
-    """Fetch the pinned mirror, then run every check of owl check on the pull request."""
+def check_pull(root: Path, request: Request, cache: Path) -> verdict.Examined:
+    """Fetch the pinned mirror, then run every check of owl check on the pull request.
+
+    It also finds the build tooling the pull request changes, which leaves the Lean
+    job's result unjudged.
+    """
     print(environment.fetch_mirror(root, cache).detail)
-    return verdict.run_checks(root, request, cache=cache)
+    return verdict.examine(root, request, cache=cache)
 
 
 def command_verdict(
@@ -197,10 +201,16 @@ def command_verdict(
         f"/actions/runs/{environ.get('GITHUB_RUN_ID', '')}"
     )
     try:
-        outcomes = checker(arguments.root, request, Path(arguments.cache))
+        examined = checker(arguments.root, request, Path(arguments.cache))
         known = verdict.LOGIN_RE.fullmatch(request.author) is not None
         merged = calls.merged_pulls(request.author) if known else 0
-        decided = verdict.judge(request, outcomes, environ.get("LEAN_RESULT", ""), merged)
+        decided = verdict.judge(
+            request,
+            examined.outcomes,
+            environ.get("LEAN_RESULT", ""),
+            merged,
+            tooling=examined.tooling,
+        )
         add, remove = decided.labels(calls.labels(request.number))
         for label in remove:
             calls.remove_label(request.number, label)
