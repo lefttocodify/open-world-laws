@@ -94,6 +94,12 @@ A verdict judges a pull request against `main` as it was when the verdict ran: t
 
 This must be closed before `OWL_AUTOMERGE` is switched on. The likely answer is a trusted job that runs on each push to `main` that changes anything outside cell folders. It would turn off automatic merge on every open pull request and judge each one again. A module that imports two cells needs the same treatment when one of its cells changes. The job is not built.
 
+## The checks that read the lint's report
+
+The quote, number, conformance and cases checks take what a Lean file says from the lint's report, `lint-report/1`, and never parse Lean (`owllib.checks.cells`). They read each cell folder that a pull request touches, as long as it still holds a file, and each `Interactions.lean` it adds or changes; `owl check --all` reads every one. A cell or a file the report leaves out fails the check, and so does a missing report. Each check decides as follows.
+
+- **Quote** (`owllib.checks.quote`). Every quote in a registry entry, a cell or an interaction record occurs in the snapshot it cites, in the pinned mirror. The two are compared in the mirror's matching form, which its `tools/text/README.md` defines and `cell/1` promises: both in NFC, each run of white space one space, nothing else folded. A quote's matching form has at least 20 characters, so a phrase such as "five years" cannot pass by chance in a text that says something else. A citation of a snapshot whose text was taken down fails, as `texts-pin/1` says, and so does one under a restricted licence, whose text the mirror never holds. The mirror's dates give two flags for a person, never a failure, on a citation that a version of a cell's rule or an interaction record rests on: the wording it names was not in force at any time while the version holds, or the publisher marked the provision repealed, annulled or spent on the day the text was retrieved, and the version still holds on that day or later. A publisher's status is what its page said that day, which can lag the law or run ahead of it, so it calls for a reader and settles nothing. Evidence that there is no rule is exempt from both, since it may cite a statement made at any time: the basis of a branch that rests on searches, of a "no rule" answer, of an answer that reports searches, and of a kind on a checklist found absent by searching.
+
 ## The publish stage
 
 `publish.yml` runs after each merge, with `main`'s code.

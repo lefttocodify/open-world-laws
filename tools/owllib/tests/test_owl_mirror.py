@@ -490,5 +490,40 @@ class Entries(unittest.TestCase):
             mirror.parse_snapshot_entry(entry, "test", version=2)
 
 
+class Matching(unittest.TestCase):
+    def test_white_space_counts_as_one_space(self) -> None:
+        text = "3. Minimum wage\n\nThe minimum wage is\t12.50\u00a0per\u3000hour.\n"
+        self.assertEqual(
+            mirror.matching_form(text), "3. Minimum wage The minimum wage is 12.50 per hour."
+        )
+        self.assertTrue(mirror.occurs("Minimum wage The minimum wage", text))
+        self.assertTrue(mirror.occurs(" wage\r\nThe ", text))
+
+    def test_a_quote_is_compared_in_normal_form_c(self) -> None:
+        self.assertTrue(
+            mirror.occurs("texte est invente\u0301 pour", "Ce texte est invent\u00e9 pour")
+        )
+
+    def test_nothing_else_is_folded(self) -> None:
+        text = "The minimum wage is 12.50 per hour."
+        for quote in ("the minimum wage", "12,50", "per hour!", "\ufb01ve"):
+            with self.subTest(quote=quote):
+                self.assertFalse(mirror.occurs(quote, text))
+        self.assertFalse(mirror.occurs("wage\u200bis", "wage is"))
+
+    def test_byte_order_marks_go_only_at_the_start(self) -> None:
+        self.assertEqual(mirror.matching_form("\ufeff\ufeffa\ufeffb"), "a\ufeffb")
+
+    def test_an_empty_quote_occurs_nowhere(self) -> None:
+        for quote in ("", " \n\t"):
+            with self.subTest(quote=quote):
+                self.assertFalse(mirror.occurs(quote, "any text"))
+
+    def test_a_surrogate_has_no_matching_form(self) -> None:
+        self.assertIsNone(mirror.matching_form("a\ud800b"))
+        self.assertFalse(mirror.occurs("a", "a\ud800b"))
+        self.assertFalse(mirror.occurs("a\udfff", "a"))
+
+
 if __name__ == "__main__":
     unittest.main()

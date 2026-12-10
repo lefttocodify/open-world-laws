@@ -1,4 +1,4 @@
-"""Tests for the quote check, with the registry examples and the mirror fixture."""
+"""Tests for the quote check, with the registry examples, a lint report and the mirror fixture."""
 
 from __future__ import annotations
 
@@ -11,10 +11,19 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import checks
-from owllib.checks.base import FAILED, NOT_BUILT, PASSED, Context, Outcome
+from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome
 from owllib.gitdata import Repository
-from owllib.tests import owl_testing
-from owllib.tests.test_owl_schema import BASE, CELL, CELL_PATH, HARBOUR, RELATION, harbour
+from owllib.tests import owl_cells, owl_testing
+from owllib.tests.owl_cells import cell_of, citation, report
+from owllib.tests.test_owl_schema import (
+    BASE,
+    CELL,
+    CELL_PATH,
+    HARBOUR,
+    QUOTE,
+    RELATION,
+    harbour,
+)
 
 ROOT = owl_testing.TOOLS.parent
 HARBOUR_PATH = "OWL/World/ZZ/Harbour/jurisdiction.toml"
@@ -24,6 +33,16 @@ UNHELD = HARBOUR.replace('provision = "cities-act/2"', 'provision = "cities-act/
 TAKEN_DOWN = RELATION.replace('"wage-act/3"', '"archives-act/4"').replace(
     '"2026-01-01"', '"2024-07-01"'
 )
+# The versions of the example cell's rule, and their general branches, by index.
+IN_2026, FROM_2027 = 0, 1
+STATUTORY_2026, STATUTORY_2027 = 2, 3
+# The example cell's citations of section 3, by index: 2026's wording, and 2027's.
+WAGE_2026, WAGE_2027 = 0, 2
+# A section of Zedland's Archives Act that a court annulled, one whose effect is spent,
+# and a section of the Wage Act that was repealed.
+ANNULLED = citation("archives-act/3", "2024-07-01", "A fee of 5 is charged for each copy")
+SPENT = citation("archives-act/5", "2024-07-01", "Records transferred to the archives office")
+REPEALED = citation("wage-act/5", "2026-07-01", "Repealed by the Wage Amendment Act 2026.")
 
 
 class Quote(unittest.TestCase):
@@ -48,13 +67,17 @@ class Quote(unittest.TestCase):
             mirror_folder=owl_testing.FIXTURE,
             pinned=owl_testing.FIXTURE_PIN,
             everything=everything,
+            lint_report=owl_testing.LINT_PASSED,
         )
         return checks.run(context, ["quote"])[0]
 
     def test_a_quote_found_in_its_snapshot(self) -> None:
         result = self.check({HARBOUR_PATH: harbour(RELATION)})
         self.assertEqual(result.status, PASSED, result.problems)
-        self.assertEqual(result.notes, ("1 quote in the registry checked",))
+        self.assertEqual(
+            result.notes,
+            ("1 quote in the registry, 0 in cells and 0 in interaction records checked",),
+        )
 
     def test_the_harbour_example_quotes_its_snapshot(self) -> None:
         result = self.check({HARBOUR_PATH: HARBOUR})
@@ -82,19 +105,222 @@ class Quote(unittest.TestCase):
         self.assertEqual(result.status, FAILED)
         self.assertIn("word for word", result.problems[0])
 
-    def test_a_cell_waits_for_the_export(self) -> None:
-        result = self.check({CELL_PATH: CELL})
-        self.assertEqual(result.status, NOT_BUILT)
-        self.assertIn("the quotes in cells wait for the export", result.notes[1])
+    def test_a_quote_too_short(self) -> None:
+        short = RELATION.replace(QUOTE, "12.50 per hour.")
+        result = self.check({HARBOUR_PATH: harbour(short)})
+        self.assertEqual(result.status, FAILED)
+        self.assertIn("the quote has 15 characters; a quote has at least 20", result.problems[0])
 
-    def test_a_failing_registry_quote_fails_even_beside_a_cell(self) -> None:
+    def test_a_failing_registry_quote_fails_beside_a_cell_that_passes(self) -> None:
         result = self.check({CELL_PATH: CELL, HARBOUR_PATH: UNHELD})
         self.assertEqual(result.status, FAILED)
+        self.assertEqual(len(result.problems), 1)
+        self.assertIn("1 quote in the registry, 6 in cells", result.notes[0])
 
     def test_every_entry_with_all(self) -> None:
         result = self.check({"README.md": "x\n"}, everything=True)
         self.assertEqual(result.status, PASSED)
-        self.assertEqual(result.notes, ("0 quotes in the registry checked",))
+        self.assertEqual(
+            result.notes,
+            ("0 quotes in the registry, 0 in cells and 0 in interaction records checked",),
+        )
+
+
+class CellQuotes(owl_cells.ReportTest):
+    check_name = "quote"
+
+    def test_the_example_cell_quotes_its_snapshots(self) -> None:
+        result = self.run_check()
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+        self.assertEqual(
+            result.notes,
+            ("0 quotes in the registry, 6 in cells and 0 in interaction records checked",),
+        )
+
+    def test_a_quote_that_is_not_in_its_snapshot(self) -> None:
+        data = report()
+        cell_of(data)["citations"][WAGE_2026]["quote"] = "The minimum wage is 21.50 per hour."
+        result = self.run_check(data)
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(
+            result.problems,
+            (
+                f"{owl_cells.ENCODING}:19:3: the quote it gives from "
+                "ZZ/wage-act/3@2026-01-01.en.md is not in that snapshot, word for word, even "
+                "with each run of white space read as one space",
+            ),
+        )
+
+    def test_white_space_and_normal_form_do_not_count(self) -> None:
+        data = report()
+        citations = cell_of(data)["citations"]
+        citations[WAGE_2026]["quote"] = "3. Minimum wage\nThe minimum wage is 12.50  per hour."
+        citations[1]["quote"] = "Le salaire minimum est de 12,50\u00a0par heure."
+        citations[3]["quote"] = "Ce texte est invente\u0301 pour Open World Laws."
+        citations[3]["language"] = "fr"
+        citations[3]["provision"] = "wage-act/3"
+        result = self.run_check(data)
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+
+    def test_a_quote_too_short(self) -> None:
+        data = report()
+        cell_of(data)["citations"][WAGE_2026]["quote"] = " 12.50   per hour "
+        result = self.run_check(data)
+        self.assertEqual(result.status, FAILED)
+        self.assertIn("the quote has 14 characters; a quote has at least 20", result.problems[0])
+
+    def test_a_snapshot_the_mirror_does_not_hold(self) -> None:
+        data = report()
+        cell_of(data)["citations"][WAGE_2026]["provision"] = "wage-act/9"
+        result = self.run_check(data)
+        self.assertEqual(result.status, FAILED)
+        self.assertIn(
+            "cites ZZ/wage-act/9@2026-01-01.en.md, which the pinned text mirror does not hold",
+            result.problems[0],
+        )
+
+    def test_a_text_taken_down(self) -> None:
+        data = report()
+        cell_of(data)["citations"][WAGE_2026].update(
+            provision="archives-act/4", version="2024-07-01"
+        )
+        result = self.run_check(data)
+        self.assertEqual(result.status, FAILED)
+        self.assertIn("whose text was taken down on 2026-12-10", result.problems[0])
+
+    def test_a_wording_that_comes_after_the_version_is_flagged(self) -> None:
+        data = report()
+        cell = cell_of(data)
+        cell["branches"][STATUTORY_2026]["basis"] = [WAGE_2027]
+        result = self.run_check(data)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:29:3: cites ZZ/wage-act/3@2027-01-01.en.md, a wording in "
+                "force from 2027-01-01, after the version of the rule it supports ends on "
+                "2026-12-31",
+            ),
+        )
+
+    def test_a_wording_replaced_before_the_version_starts_is_flagged(self) -> None:
+        data = report()
+        cell = cell_of(data)
+        cell["branches"][STATUTORY_2027]["basis"] = [WAGE_2026]
+        result = self.run_check(data)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:19:3: cites ZZ/wage-act/3@2026-01-01.en.md, a wording "
+                "that a later one replaced on 2027-01-01, by the time the version of the rule "
+                "it supports starts on 2027-01-01",
+            ),
+        )
+
+    def test_a_provision_no_longer_in_force_is_flagged_while_the_rule_holds(self) -> None:
+        for cited, status in ((ANNULLED, "annulled"), (SPENT, "spent"), (REPEALED, "repealed")):
+            with self.subTest(status=status):
+                data = report()
+                cell = cell_of(data)
+                cell["citations"].append(cited)
+                cell["branches"][STATUTORY_2027]["basis"].append(len(cell["citations"]) - 1)
+                result = self.run_check(data)
+                self.assertEqual(result.status, FLAGGED, result.problems)
+                self.assertEqual(len(result.flags), 1)
+                self.assertIn(f"which its publisher marked {status} when", result.flags[0])
+                self.assertIn("retrieved on 2026-12-09, while the version", result.flags[0])
+
+    def test_a_provision_no_longer_in_force_is_not_flagged_for_a_version_before(self) -> None:
+        data = report()
+        cell = cell_of(data)
+        cell["citations"].append(ANNULLED)
+        cell["branches"][STATUTORY_2026]["basis"].append(len(cell["citations"]) - 1)
+        cell["versions"][IN_2026]["in_force"]["stop"] = "2026-06-30"
+        result = self.run_check(data)
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+
+    def test_evidence_of_no_rule_is_not_held_to_dates(self) -> None:
+        searched = report()
+        branch = cell_of(searched)["branches"][STATUTORY_2027]
+        branch.update(basis=[WAGE_2026], searched=["the index of the Zedland Gazette"])
+        no_rule = report()
+        cell = cell_of(no_rule)
+        cell["citations"].append(ANNULLED)
+        cell["outcomes"].append(
+            {
+                "case": "no-rule",
+                "branch": STATUTORY_2027,
+                "basis": [len(cell["citations"]) - 1],
+                "amounts": [],
+                "searched": [],
+                "at": owl_cells.place(120),
+            }
+        )
+        for name, data in (("searched", searched), ("no rule", no_rule)):
+            with self.subTest(name):
+                result = self.run_check(data)
+                self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+
+    def test_a_cell_the_report_leaves_out_fails(self) -> None:
+        data = report()
+        data["cells"] = []
+        result = self.run_check(data)
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(
+            result.problems,
+            (f"{owl_cells.FOLDER}: the lint's report says nothing about this cell",),
+        )
+
+    def test_a_cell_folder_removed_is_not_read(self) -> None:
+        owl_testing.git(self.repo, "checkout", "--quiet", "--detach", self.base)
+        self.base = owl_testing.commit(self.repo, owl_cells.CELL, "a merged cell")
+        gone = dict.fromkeys(owl_cells.CELL)
+        data = report()
+        data["cells"] = []
+        result = self.run_check(data, gone)
+        self.assertEqual(result.status, PASSED, result.problems)
+
+    def test_the_records_of_an_interactions_file(self) -> None:
+        files = {owl_cells.INTERACTIONS: "-- records\n"}
+        result = self.run_check(report(), files)
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+        self.assertEqual(
+            result.notes,
+            ("0 quotes in the registry, 0 in cells and 1 in interaction records checked",),
+        )
+        data = report()
+        data["interactions"][0]["records"][0]["in_force"] = {
+            "start": "2025-01-01",
+            "stop": "2025-12-31",
+        }
+        result = self.run_check(data, files)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertIn("after the record it supports ends on 2025-12-31", result.flags[0])
+        data["interactions"] = []
+        result = self.run_check(data, files)
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(
+            result.problems,
+            (f"{owl_cells.INTERACTIONS}: the lint's report says nothing about this file",),
+        )
+
+    def test_without_a_report_the_check_fails(self) -> None:
+        owl_testing.git(self.repo, "checkout", "--quiet", "--detach", self.base)
+        head = owl_testing.commit(self.repo, owl_cells.CELL, "change")
+        missing = Path(self.folder.name) / "no-report.json"
+        context = Context(
+            ROOT,
+            Repository(self.repo),
+            self.base,
+            head,
+            mirror_folder=owl_testing.FIXTURE,
+            pinned=owl_testing.FIXTURE_PIN,
+            lint_report=missing,
+        )
+        result = checks.run(context, ["quote"])[0]
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(result.problems, (f"there is no lint report at {missing}",))
 
 
 if __name__ == "__main__":
