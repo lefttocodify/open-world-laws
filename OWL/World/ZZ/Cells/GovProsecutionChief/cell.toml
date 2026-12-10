@@ -1,0 +1,9 @@
+# Zedland's chief-prosecutor cell. It takes the term of a judge of the Supreme Court from
+# Zedland's apex-court cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.prosecution.chief"
+topic = "gov.prosecution.chief"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = ["cell:ZZ:gov.judiciary.apex-court"]
