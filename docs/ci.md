@@ -78,9 +78,15 @@ The verdict passes a pull request when no check failed and the `lean` job succee
 
 Otherwise a person merges it, and the status says why. The `merge` job then runs `gh pr merge --auto --rebase --match-head-commit` with the head commit the verdict judged, so a later push cannot ride on an earlier verdict, and turns automatic merge off when the verdict says no. It merges with the GitHub App's token, not the workflow's, so that the merge starts the publish stage: GitHub starts no workflow for a push made with a workflow's own token.
 
-The merge queue is not used. A merge group runs `ci.yml` from the group's own commit, which holds the pull request's changes, so the queue would add nothing the verdict trusts. Requiring branches to be up to date before merging gives the same guarantee.
+The merge queue is not used. A merge group runs `ci.yml` from the group's own commit, which holds the pull request's changes, so the queue would add nothing the verdict trusts. Branches need not be up to date before they merge either, which leaves the open point below.
 
 The verdict does not yet check a steward's approval against a list of stewards, as `GOVERNANCE.md` describes: no list of stewards is on `main` yet.
+
+### Open point: a verdict goes stale when `main` changes
+
+A verdict judges a pull request against `main` as it was when the verdict ran: the checks and their rules, the pin, Core, the topics and the build tooling. Branches need not be up to date, so `main` can change after the verdict, and the pull request can still merge on it. A change to `main` outside cell folders can turn a pass into a failure. A change inside a cell folder matters only through a module outside them that imports two cells, such as a query in `OWL/Queries/`. Two pull requests that each change one of those cells can each pass alone, and the module can stop building once both merge.
+
+This must be closed before `OWL_AUTOMERGE` is switched on. The likely answer is a trusted job that runs on each push to `main` that changes anything outside cell folders. It would turn off automatic merge on every open pull request and judge each one again. A module that imports two cells needs the same treatment when one of its cells changes. The job is not built.
 
 ## The publish stage
 
@@ -97,12 +103,12 @@ Nothing creates the branch yet, and no job calls the writer yet. That job needs 
 
 ## What to switch on
 
-Every workflow here is harmless until the owner switches it on, and correct once switched on. In order:
+Every workflow here is harmless until the owner switches it on, and correct once switched on. Automatic merge also waits for the open point in [Who merges](#who-merges). In order:
 
 1. **The GitHub App.** Create it with these repository permissions: Contents, read and write; Pull requests, read and write. Install it on this repository only. It merges pull requests, so that a merge starts the publish stage, and will push to the ledger.
 2. **The environment `trusted`.** Create it with deployment branches limited to `main`. Its secrets: `APP_ID` and `APP_PRIVATE_KEY`, the App's id and private key; `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY`, for the upload. `CLOUDFLARE_API_TOKEN` belongs there too, for the site's deploy; no job in this repository reads it.
-3. **Branch protection on `main`.** Require the checks `lint`, `test`, `build`, `commits`, `check` and `image`, and the status `verdict` from GitHub Actions. Require branches to be up to date and a linear history, and require review from code owners, so that a change to `tools/` or `.github/` is always read by a maintainer. Allow auto-merge in the repository's settings.
-4. **Repository variables.** `OWL_AUTOMERGE` = `on` lets pull requests that pass the verdict merge on their own. Any other value pauses automatic merge: the `merge` job no longer runs, so no further pull request is set to merge on its own. A pull request already set to merge keeps that setting until a maintainer turns it off with `gh pr merge <number> --disable-auto`. `OWL_DATA_BUCKET` = the R2 bucket's name starts the upload. `OWL_CLAIMS` = `on` opens claims (see `CONTRIBUTING.md`); `OWL_CLAIM_BOTS` names other accounts whose grant comments the claim job trusts, and is not needed while the job posts with the workflow's token.
+3. **Branch protection on `main`.** Require the checks `lint`, `test`, `build`, `commits`, `check` and `image`, and the status `verdict` from GitHub Actions only. Require a linear history. Require no approval: the project has one maintainer, who cannot approve their own pull requests. A change outside cell folders never merges on its own anyway, since the verdict leaves it to a person. Do not require branches to be up to date: with many cell pull requests open, each merge would restart every other pull request's checks. That leaves a verdict free to go stale, the open point in [Who merges](#who-merges). Allow auto-merge in the repository's settings.
+4. **Repository variables.** `OWL_AUTOMERGE` = `on` lets pull requests that pass the verdict merge on their own. Do not switch it on before the open point on stale verdicts is closed. Any other value pauses automatic merge: the `merge` job no longer runs, so no further pull request is set to merge on its own. A pull request already set to merge keeps that setting until a maintainer turns it off with `gh pr merge <number> --disable-auto`. `OWL_DATA_BUCKET` = the R2 bucket's name starts the upload. `OWL_CLAIMS` = `on` opens claims (see `CONTRIBUTING.md`); `OWL_CLAIM_BOTS` names other accounts whose grant comments the claim job trusts, and is not needed while the job posts with the workflow's token.
 5. **The ledger branch.** Create `ledger` as a branch with no history, and protect it so that only the App can push. Then the job that writes it can be added to `publish.yml`.
 
 The `merge` and `upload` jobs run only once their variables are set in step 4, so no run of theirs creates the environment before step 2 sets it up.
