@@ -8,8 +8,8 @@
     "ledger_commit": "bf9528f20a2a193ea9e99492d99e08d414b9c865",
     "texts_pin": {
       "repo": "lefttocodify/open-world-texts",
-      "commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
-      "manifest_sha256": "c6f9fbac5476a9e29e6682777fdbd47ad3b42d9e902d62553100e43fceb9ea24"
+      "commit": "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284",
+      "manifest_sha256": "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
     }
   },
   "notice": "Not legal advice and not an official statement of any law. This project encodes what written texts say. It says nothing about how courts or officials apply them.",
@@ -42,7 +42,7 @@
     "marks": ["provisional", "dual-model"],
     "placeholder": false,
     "revision": 1,
-    "texts_commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
+    "texts_commit": "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284",
     "last_checked": "2027-01-06T10:42:17Z",
     "review_due": "2028-01-06",
     "source_tier": "official"
@@ -214,20 +214,20 @@
       "norm": "ZZ-A-2025-7",
       "title": "Minimum wage",
       "publisher": "Zedland Office of Legislation",
-      "url": "https://laws.zz.example/acts/2025/7/section-3",
-      "retrieved": "2026-12-20",
+      "url": "https://laws.zz.example/acts/2025/7/en",
+      "retrieved": "2026-12-09",
       "tier": "official",
-      "licence": "public-domain",
+      "licence": "cc-by-4.0",
       "licence_class": "open",
       "verification": "fetched",
       "authentic": true,
       "gazette": null,
       "rank": "statute",
       "status": "in-force",
-      "text_sha256": "9c134ec6383f0470b879c83081e4e2cb31125be3c1b86d017d5d6a8be269952e",
-      "raw_sha256": "b07c22d2242d043de194a95f5c1a224946136258b547cabb269a15e238e3e275",
-      "archive_url": null,
-      "text": "3. Minimum wage\nThe minimum wage is 12.50 per hour.\n"
+      "text_sha256": "6e27b8c976f1c629fcb1db945291cb552e51390a0235492d2fc431ca651e3f7a",
+      "raw_sha256": "059bc009b9680033c6693bfaa778378add3600fbd8a81419d83b789373f47714",
+      "capture_url": "https://web.archive.org/web/20261209090000/https://laws.zz.example/acts/2025/7/en",
+      "text": "3. Minimum wage\n\nThe minimum wage is 12.50 per hour.\n\nThis text is invented for Open World Laws. It is not the law of any real place.\n"
     },
     {
       "jurisdiction": "ZZ",
@@ -237,20 +237,20 @@
       "norm": "ZZ-A-2025-7",
       "title": "Apprentices",
       "publisher": "Zedland Office of Legislation",
-      "url": "https://laws.zz.example/acts/2025/7/section-4",
-      "retrieved": "2026-12-20",
+      "url": "https://laws.zz.example/acts/2025/7/en",
+      "retrieved": "2026-12-09",
       "tier": "official",
-      "licence": "public-domain",
+      "licence": "cc-by-4.0",
       "licence_class": "open",
       "verification": "fetched",
       "authentic": true,
       "gazette": null,
       "rank": "statute",
       "status": "in-force",
-      "text_sha256": "0d817b9f30267a209a9057682550eb715f550f024da2e698209a0586fb4a734e",
-      "raw_sha256": "256486619d6cf71cbc3092f78ecf36dfa57e336529a6b7332bcd8d34eb62f050",
-      "archive_url": null,
-      "text": "4. Apprentices\nAn apprentice may be paid a lower rate where reasonable.\n"
+      "text_sha256": "a08936b720781f9629d4486ebc50718a379c9fc9831be3cd9f71c81deeb41296",
+      "raw_sha256": "059bc009b9680033c6693bfaa778378add3600fbd8a81419d83b789373f47714",
+      "capture_url": "https://web.archive.org/web/20261209090000/https://laws.zz.example/acts/2025/7/en",
+      "text": "4. Apprentices\n\nAn apprentice may be paid a lower rate where reasonable.\n\nThis text is invented for Open World Laws. It is not the law of any real place.\n"
     }
   ],
   "notes": "Section 3 sets one hourly rate for every worker, with no age bands.\n\nSection 4 lets an employer pay an apprentice a lower rate \"where reasonable\" and sets no rate or floor, so the apprentice branch is left to a person.\n\nSearched the act and the statute index for other exceptions (minimum wage, apprentice, trainee, youth, probation): none found.\n",

@@ -610,7 +610,7 @@ Each entry of `sources`. One snapshot the cell cites, as the text mirror holds i
 | `status` | one of `in-force`, `repealed`, `not-yet-in-force` | Whether the provision is in force, as the publisher states it. |
 | `text_sha256` | SHA-256 | The hash of the snapshot's text. |
 | `raw_sha256` | SHA-256 or null | The hash of the page as fetched, which is its key in the evidence store; null where no copy was kept. |
-| `archive_url` | URL or null | The public web-archive capture of the page; null while there is none. |
+| `capture_url` | URL or null | The public web-archive capture of the page; null while there is none. |
 | `text` | string or null | The snapshot's text, for an open source; null for a restricted one. It stays under its publisher's terms. |
 
 #### `contributor`
