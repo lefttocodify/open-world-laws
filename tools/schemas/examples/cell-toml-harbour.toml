@@ -1,0 +1,10 @@
+# A made-up declaration for Harbour City's minimum-wage cell, the cell.toml in
+# OWL/World/ZZ/Harbour/Cells/LaborMinimumWage/. The city takes Zedland's answer
+# as a fact. Both places and their law are invented.
+schema = "cell-toml/1"
+id = "ZZ/harbour:labor.minimum-wage"
+topic = "labor.minimum-wage"
+topic_version = 1
+covers_from = "2026-01-01"
+languages = ["en"]
+needs = ["cell:ZZ:labor.minimum-wage"]
