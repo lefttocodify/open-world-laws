@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import copy
 import json
+import os
 import sys
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
@@ -153,6 +155,57 @@ class Files(unittest.TestCase):
                 CELL,
                 f"{CELL}/Encoding.lean",
             ],
+        )
+
+
+class Starting(unittest.TestCase):
+    """A lint that cannot start says why; when lake is not on the PATH, where elan keeps it."""
+
+    def message(self, elan_home: Path, error: OSError) -> str:
+        with tempfile.TemporaryDirectory() as folder:
+            root = owl_testing.init(Path(folder) / "laws")
+            head = owl_testing.commit(root, {f"{CELL}/Encoding.lean": "-- the cell\n"}, "start")
+            tree = Repository(root).tree(head)
+            with (
+                mock.patch.dict(os.environ, {"ELAN_HOME": str(elan_home)}),
+                mock.patch.object(lintreport, "subprocess") as process,
+                self.assertRaises(LintReportError) as caught,
+            ):
+                process.run.side_effect = error
+                lintreport.run(root, tree)
+        return str(caught.exception)
+
+    def test_lake_off_the_path_names_elans_bin_folder_that_holds_it(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            folder = Path(home) / "bin"
+            folder.mkdir()
+            (folder / "lake").write_text("", encoding="utf-8")
+            missing = FileNotFoundError(2, "No such file or directory", "lake")
+            self.assertEqual(
+                self.message(Path(home), missing),
+                f"the lint could not start: lake is not on the PATH, but elan's bin folder "
+                f"holds it: add {folder} to the PATH",
+            )
+
+    def test_lake_nowhere_says_to_install_elan(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            missing = FileNotFoundError(2, "No such file or directory", "lake")
+            message = self.message(Path(home), missing)
+        self.assertIn(f"nor in elan's bin folder {Path(home) / 'bin'}", message)
+        self.assertIn("install elan, https://github.com/leanprover/elan", message)
+
+    def test_elans_bin_folder_is_under_the_home_folder_by_default(self) -> None:
+        self.assertEqual(lintreport.elan_bin({}), Path.home() / ".elan" / "bin")
+        self.assertEqual(lintreport.elan_bin({"ELAN_HOME": "/opt/elan"}), Path("/opt/elan/bin"))
+
+    def test_another_failure_to_start_is_shown_as_it_is(self) -> None:
+        with tempfile.TemporaryDirectory() as home:
+            denied = PermissionError(13, "Permission denied", "lake")
+            message = self.message(Path(home), denied)
+        self.assertEqual(
+            message,
+            "the lint could not start: [Errno 13] Permission denied: 'lake'; "
+            "install Lean with tools/owl setup",
         )
 
 

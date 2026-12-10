@@ -19,6 +19,7 @@ changes that are not committed are not read.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import tempfile
 from collections.abc import Mapping, Sequence
@@ -27,11 +28,13 @@ from pathlib import Path
 from typing import Any
 
 from owllib import jsonschema
+from owllib.environment import INSTALL_ELAN
 from owllib.gitdata import REGULAR, Tree
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "lint-report.schema.json"
 CONTRACT = "lint-report/1"
-LINT = ("lake", "exe", "owl-audit", "lint")
+LAKE = "lake"
+LINT = (LAKE, "exe", "owl-audit", "lint")
 LEAN_FOLDER = "OWL/"
 PASSED = 0
 FOUND_PROBLEMS = 1
@@ -495,6 +498,22 @@ def write_lean_files(tree: Tree, target: Path) -> int:
     return count
 
 
+def elan_bin(environ: Mapping[str, str]) -> Path:
+    """Return the folder where elan keeps lean and lake: bin under ELAN_HOME, or ~/.elan/bin."""
+    home = environ.get("ELAN_HOME")
+    return (Path(home) if home else Path.home() / ".elan") / "bin"
+
+
+def not_started(program: Sequence[str], error: OSError, environ: Mapping[str, str]) -> str:
+    """Say why the lint could not start: for lake missing from the PATH, where elan keeps it."""
+    if program[0] != LAKE or not isinstance(error, FileNotFoundError):
+        return f"{error}; install Lean with tools/owl setup"
+    folder = elan_bin(environ)
+    if any((folder / name).is_file() for name in (LAKE, f"{LAKE}.exe")):
+        return f"lake is not on the PATH, but elan's bin folder holds it: add {folder} to the PATH"
+    return f"lake is not on the PATH, nor in elan's bin folder {folder}: {INSTALL_ELAN}"
+
+
 def run(root: Path, tree: Tree, program: Sequence[str] = LINT) -> Report:
     """Run the lint of `root` over the files under OWL/ of a commit, and read its report.
 
@@ -510,9 +529,8 @@ def run(root: Path, tree: Tree, program: Sequence[str] = LINT) -> Report:
         try:
             done = subprocess.run(command, cwd=root, check=False, capture_output=True, text=True)
         except OSError as error:
-            raise LintReportError(
-                f"the lint could not start ({error}); install Lean with tools/owl setup"
-            ) from error
+            reason = not_started(program, error, os.environ)
+            raise LintReportError(f"the lint could not start: {reason}") from error
         if done.returncode not in (PASSED, FOUND_PROBLEMS):
             detail = (done.stderr or done.stdout).strip().splitlines()[-3:]
             raise LintReportError(
