@@ -13,7 +13,10 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from owllib import environment, mirror
+from owllib import checks, environment, mirror
+from owllib.checks import base as check_base
+from owllib.checks.scope import KINDS
+from owllib.gitdata import GitError, Repository
 
 ROOT = Path(__file__).resolve().parents[2]
 FAILED = 1
@@ -95,6 +98,73 @@ def command_setup(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def default_base(repository: Repository, head: str) -> str:
+    """Return where a branch left main: its merge base with origin/main, or with main.
+
+    Raises:
+        GitError: there is no main branch to compare with.
+    """
+    for candidate in ("origin/main", "main"):
+        try:
+            return repository.merge_base(repository.resolve(candidate), head)
+        except GitError:
+            continue
+    raise GitError("there is no main branch to compare with; name a commit with --base")
+
+
+def report(outcomes: Sequence[check_base.Outcome]) -> int:
+    """Print each check's outcome and a summary; return the exit status."""
+    for item in outcomes:
+        if item.status == check_base.NOT_BUILT:
+            print(f"{item.status:<9}  {item.name}: {'; '.join(item.notes)}")
+            continue
+        print(f"{item.status:<9}  {item.name}")
+        for line in (*item.problems, *item.notes):
+            print(f"{'':<9}    {line}")
+    counts = {
+        status: sum(item.status == status for item in outcomes)
+        for status in (check_base.PASSED, check_base.FAILED, check_base.NOT_BUILT)
+    }
+    print(
+        f"{counts[check_base.PASSED]} passed, {counts[check_base.FAILED]} failed, "
+        f"{counts[check_base.NOT_BUILT]} not built yet"
+    )
+    return FAILED if counts[check_base.FAILED] else 0
+
+
+def command_check(arguments: argparse.Namespace) -> int:
+    """Run the checks that need no Lean on the commits of a branch, or one of them."""
+    if arguments.targets and arguments.name != "hash":
+        print("owl check: only the hash check takes paths, of snapshots in the mirror")
+        return FAILED
+    repository = Repository(arguments.root)
+    try:
+        head = repository.resolve(arguments.head)
+        base = (
+            repository.merge_base(repository.resolve(arguments.base), head)
+            if arguments.base
+            else default_base(repository, head)
+        )
+        uncommitted = arguments.head == "HEAD" and repository.uncommitted()
+    except GitError as error:
+        print(f"owl check: {error}")
+        return FAILED
+    context = check_base.Context(
+        arguments.root,
+        repository,
+        base,
+        head,
+        kind=arguments.kind,
+        snapshots=arguments.targets,
+        mirror_folder=arguments.mirror,
+        cache=arguments.cache,
+    )
+    print(f"owl check: the commits from {base[:12]} to {head[:12]}")
+    if uncommitted:
+        print("note: changes that are not committed are not checked")
+    return report(checks.run(context, [arguments.name] if arguments.name else []))
+
+
 def command_pending(arguments: argparse.Namespace) -> int:
     """Say that a command is not built yet, and what it waits for."""
     pending = PENDING[arguments.command]
@@ -121,6 +191,22 @@ def build_parser() -> argparse.ArgumentParser:
         "--cache", type=Path, help="where to keep the mirror (default: OWL_CACHE or ~/.cache)"
     )
     setup.set_defaults(handler=command_setup)
+
+    check = commands.add_parser(
+        "check",
+        help="run the checks that need no Lean, against the pinned mirror",
+        description=command_check.__doc__,
+        epilog="checks: "
+        + "; ".join(f"{name}, {spec.summary}" for name, spec in checks.CHECKS.items()),
+    )
+    check.add_argument("name", nargs="?", choices=tuple(checks.CHECKS), help="one check only")
+    check.add_argument("targets", nargs="*", metavar="snapshot", help="for hash: mirror paths")
+    check.add_argument("--kind", choices=tuple(KINDS), help="the kind of pull request")
+    check.add_argument("--base", help="the commit to compare with (default: main)")
+    check.add_argument("--head", default="HEAD", help="the commit to check (default: HEAD)")
+    check.add_argument("--mirror", type=Path, help="read the mirror from a folder, not the cache")
+    check.add_argument("--cache", type=Path, help="where setup keeps the mirror")
+    check.set_defaults(handler=command_check)
 
     for name, pending in PENDING.items():
         command = commands.add_parser(
