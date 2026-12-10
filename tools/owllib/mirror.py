@@ -582,6 +582,45 @@ def text_problems(text: bytes, normalisation: int, first_line: int = 1) -> list[
     return problems
 
 
+# The matching form, in which a quote is looked for in a text.
+
+WHITE_SPACE = (
+    "\t\n\v\f\r \x85\xa0\u1680"
+    + "".join(chr(code) for code in range(0x2000, 0x200B))
+    + "\u2028\u2029\u202f\u205f\u3000"
+)
+"""The 25 code points with the Unicode property White_Space."""
+WHITE_SPACE_RUN_RE = re.compile(f"[{re.escape(WHITE_SPACE)}]+")
+SURROGATE_RE = re.compile("[\ud800-\udfff]")
+
+
+def matching_form(text: str) -> str | None:
+    """Return a text or a quote in the matching form of normalisation version 1.
+
+    The mirror's tools/text/README.md defines it: every byte-order mark at the start
+    removed, each carriage return, alone or before a line feed, made a line feed, the
+    whole put in NFC, every run of White_Space code points made one space, and a space
+    at either end removed. Nothing else is folded. A text with a surrogate code point
+    has no matching form, and gives None.
+    """
+    if SURROGATE_RE.search(text):
+        return None
+    text = text.lstrip(BOM).replace("\r\n", "\n").replace("\r", "\n")
+    return WHITE_SPACE_RUN_RE.sub(" ", unicodedata.normalize("NFC", text)).strip(" ")
+
+
+def occurs(quote: str, text: str) -> bool:
+    """Say whether a quote occurs in a text, as the mirror's contract compares them.
+
+    It occurs when its matching form is not empty and is part of the text's, code point
+    by code point. It may start or end inside a word.
+    """
+    wanted, found = matching_form(quote), matching_form(text)
+    if not wanted or found is None:
+        return False
+    return wanted in found
+
+
 # The manifest.
 
 

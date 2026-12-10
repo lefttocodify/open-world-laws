@@ -1,55 +1,189 @@
-"""The quote check: every quote occurs word for word in its snapshot.
+"""The quote check: every quote occurs word for word in its snapshot, and is long enough.
 
-Quotes live in two places. A jurisdiction.toml rests each relation on citations of
-the law that states it, and each citation names a snapshot of the text mirror and
-quotes it. The check reads those now, in each jurisdiction.toml the change adds or
-modifies, or in every one with --all, against the pinned mirror. A citation of a
-snapshot whose text was taken down fails: the mirror keeps only its link and its
-hashes, so nothing can confirm the quote.
+Quotes live in three places. A jurisdiction.toml rests each relation on citations
+of the law that states it; a cell cites the provisions its answers rest on; and a
+jurisdiction's Interactions.lean cites the provision behind each record. Each
+citation names a snapshot of the text mirror and quotes it. The check reads the
+registry entries the change adds or modifies, and the cells and Interactions.lean
+files it touches, or all of them with --all, against the pinned mirror. It takes the
+quotes in Lean files from the lint's report, never from the files themselves.
 
-The quotes in a cell's Lean files reach the check through the export of each
-cell's citations as data, which comes with the lint. Until then, a change that
-touches a cell is reported as not built for its quotes, so it never passes, and
-never merges by itself, for want of a check.
+A quote is looked for in the matching form of the mirror's contract, owllib.mirror's
+`occurs`: both sides in NFC, every run of white space one space, nothing else
+folded. It fails when the snapshot it names is not in the pinned mirror; when the
+mirror holds no text for it, because the text was taken down or its licence is
+restricted, so nothing can confirm the quote; when it is not in the snapshot's text;
+and when its matching form has fewer than MINIMUM characters.
+
+A citation that a version of a cell's rule, or an interaction record, rests on is
+also read against the dates the mirror gives, and flagged for a person, never failed:
+
+- when the wording it names was not in force at any time while what rests on it
+  holds: it came into force after that ends, or a later wording of the provision in
+  the same language had replaced it by the day that starts;
+- when the publisher marked the provision repealed, annulled or spent on the day the
+  text was retrieved, and what rests on it still holds on that day or later.
+
+Evidence that there is no rule is exempt from both, since it may cite a statement
+made at any time (owllib.checks.cells.version_citations).
 """
 
 from __future__ import annotations
 
 from collections.abc import Mapping
 
-from owllib import ids
-from owllib.checks import schema
-from owllib.checks.base import NOT_BUILT, Context, Outcome, counted, outcome
-from owllib.checks.scope import cell_of
-from owllib.mirror import SnapshotKey, snapshot_path
+from owllib import lintreport, mirror
+from owllib.checks import cells, schema
+from owllib.checks.base import Context, Outcome, counted, outcome
+from owllib.mirror import SnapshotEntry, SnapshotKey, snapshot_path
 
 NAME = "quote"
-WAITS_FOR = "the export of each cell's citations as data, which comes with the lint"
 FIELDS = ("jurisdiction", "provision", "version", "language", "quote")
+MINIMUM = 20
+"""The fewest characters a quote's matching form may have. A shorter quote, such as
+"five years", could be found in a text that says something else."""
+OPEN = "open"
+NOT_IN_FORCE = frozenset({"repealed", "annulled", "spent"})
+"""The statuses of a provision, as its publisher states them, that say it no longer
+has effect: annulled when a court struck it down, spent when its effect is exhausted."""
 
 
-def citation_problems(citation: Mapping[str, object], context: Context) -> list[str]:
+def quote_problems(key: SnapshotKey, quote: str, context: Context) -> list[str]:
     """Check that a citation names a snapshot of the pinned mirror, and quotes it.
 
     Raises:
         MirrorError: the pinned mirror cannot be read.
         PinError: the pin cannot be read.
     """
-    key = SnapshotKey(*(str(citation[field]) for field in FIELDS[:-1]))
+    problems: list[str] = []
+    length = len(mirror.matching_form(quote) or "")
+    if length < MINIMUM:
+        problems.append(
+            f"the quote has {counted(length, 'character', 'characters')}; a quote has at "
+            f"least {MINIMUM}, so that it cannot be found in a text by chance"
+        )
     path = snapshot_path(key)
     reader = context.mirror()
     entry = reader.find(key)
     if entry is None:
-        return [f"cites {path}, which the pinned text mirror does not hold"]
+        return [*problems, f"cites {path}, which the pinned text mirror does not hold"]
     if entry.taken_down is not None:
         return [
+            *problems,
             f"cites {path}, whose text was taken down on {entry.taken_down}: the pinned "
-            "text mirror keeps only its link and its hashes, so the quote cannot be checked"
+            "text mirror keeps only its link and its hashes, so the quote cannot be checked",
+        ]
+    if entry.licence_class != OPEN:
+        return [
+            *problems,
+            f"cites {path}, whose licence is {entry.licence_class}: the pinned text mirror "
+            "holds only its link and its hashes, so the quote cannot be checked",
         ]
     text = reader.read_snapshot(path).text.decode("utf-8")
-    if str(citation["quote"]) not in text:
-        return [f"the quote it gives from {path} is not in that snapshot, word for word"]
-    return []
+    if not mirror.occurs(quote, text):
+        problems.append(
+            f"the quote it gives from {path} is not in that snapshot, word for word, even "
+            "with each run of white space read as one space"
+        )
+    return problems
+
+
+def citation_problems(citation: Mapping[str, object], context: Context) -> list[str]:
+    """Check a citation of a registry entry, given as a TOML table.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+        PinError: the pin cannot be read.
+    """
+    key = SnapshotKey(*(str(citation[field]) for field in FIELDS[:-1]))
+    return quote_problems(key, str(citation["quote"]), context)
+
+
+def key_of(citation: lintreport.Citation) -> SnapshotKey:
+    """Return the snapshot a citation the lint read names."""
+    return SnapshotKey(
+        citation.jurisdiction, citation.provision, citation.version, citation.language
+    )
+
+
+def replaced_on(entry: SnapshotEntry, context: Context) -> str | None:
+    """Return the day the next wording of the provision, in the same language, came in.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+    """
+    later = [
+        other.version
+        for other in context.mirror().snapshot_entries(entry.jurisdiction, entry.provision)
+        if other.language == entry.language and other.version > entry.version
+    ]
+    return min(later, default=None)
+
+
+def dated(
+    citation: lintreport.Citation, holds: lintreport.Period, what: str, context: Context
+) -> list[str]:
+    """Flag a citation whose wording was not in force while `what`, which rests on it, holds.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+    """
+    key = key_of(citation)
+    entry = context.mirror().find(key)
+    if entry is None:
+        return []
+    path = snapshot_path(key)
+    flags: list[str] = []
+    replaced = replaced_on(entry, context)
+    if holds.stop is not None and key.version > holds.stop:
+        flags.append(
+            f"cites {path}, a wording in force from {key.version}, after {what} ends on "
+            f"{holds.stop}"
+        )
+    elif replaced is not None and holds.start is not None and replaced <= holds.start:
+        flags.append(
+            f"cites {path}, a wording that a later one replaced on {replaced}, by the time "
+            f"{what} starts on {holds.start}"
+        )
+    status = entry.fields.get("status")
+    retrieved = entry.fields.get("retrieved")
+    still = holds.stop is None or (isinstance(retrieved, str) and holds.stop >= retrieved)
+    if status in NOT_IN_FORCE and still:
+        flags.append(
+            f"cites {path}, which its publisher marked {status} when the text was retrieved "
+            f"on {retrieved}, while {what} still holds on that day or later"
+        )
+    return flags
+
+
+def lean_findings(
+    citations: tuple[lintreport.Citation, ...],
+    rests: list[tuple[str, lintreport.Period, set[int]]],
+    context: Context,
+) -> tuple[list[str], list[str]]:
+    """Check the citations of one cell or one Interactions.lean, and flag their dates.
+
+    `rests` gives each thing that rests on citations: what it is, when it holds, and
+    the citations, by index.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+        PinError: the pin cannot be read.
+    """
+    problems: list[str] = []
+    flags: list[str] = []
+    for citation in citations:
+        problems.extend(
+            f"{citation.at.shown()}: {problem}"
+            for problem in quote_problems(key_of(citation), citation.quote, context)
+        )
+    for what, holds, indexes in rests:
+        for index in sorted(indexes):
+            citation = citations[index]
+            flags.extend(
+                f"{citation.at.shown()}: {flag}" for flag in dated(citation, holds, what, context)
+            )
+    return problems, list(dict.fromkeys(flags))
 
 
 def registry_citations(entry: Mapping[str, object]) -> list[Mapping[str, object]]:
@@ -67,31 +201,48 @@ def registry_citations(entry: Mapping[str, object]) -> list[Mapping[str, object]
     return found
 
 
-def touches_cells(context: Context) -> bool:
-    """Say whether the change, or with --all the tree, holds a cell."""
-    if context.everything:
-        return any(path.endswith(f"/{ids.CELL_FILE}") for path in context.head_tree.entries)
-    return any(cell_of(change.path) is not None for change in context.changes)
-
-
 def check(context: Context) -> Outcome:
-    """Check the quotes of the registry entries a change touches, or of all of them."""
-    entries = [path for path in schema.targets(context) if path.endswith(ids.REGISTRY_FILE)]
+    """Check the quotes of the registry entries, cells and interaction records a change touches.
+
+    With --all, of every one in the tree.
+    """
     problems: list[str] = []
-    quotes = 0
-    for path in entries:
+    flags: list[str] = []
+    registry = 0
+    for path in (path for path in schema.targets(context) if path.endswith("jurisdiction.toml")):
         document = schema.read_toml(context.head_tree, path)
         citations = registry_citations(document) if document is not None else []
-        quotes += len(citations)
+        registry += len(citations)
         for citation in citations:
             problems.extend(
                 f"{path}: {problem}" for problem in citation_problems(citation, context)
             )
-    checked = f"{counted(quotes, 'quote', 'quotes')} in the registry checked"
-    if problems:
-        return outcome(NAME, problems)
-    if touches_cells(context):
-        return Outcome(
-            NAME, NOT_BUILT, notes=(checked, f"the quotes in cells wait for {WAITS_FOR}")
-        )
-    return outcome(NAME, [], [checked])
+    found, missing = cells.read(context)
+    problems.extend(missing)
+    in_cells = 0
+    for cell in found:
+        in_cells += len(cell.citations)
+        rests = [
+            ("the version of the rule it supports", version.in_force, used)
+            for version, used in cells.version_citations(cell)
+        ]
+        more, raised = lean_findings(cell.citations, rests, context)
+        problems.extend(more)
+        flags.extend(raised)
+    files, missing = cells.interactions(context)
+    problems.extend(missing)
+    in_records = 0
+    for item in files:
+        in_records += len(item.citations)
+        rests = [
+            ("the record it supports", record.in_force, set(record.basis))
+            for record in item.records
+        ]
+        more, raised = lean_findings(item.citations, rests, context)
+        problems.extend(more)
+        flags.extend(raised)
+    notes = [
+        f"{counted(registry, 'quote', 'quotes')} in the registry, {in_cells} in cells and "
+        f"{in_records} in interaction records checked"
+    ]
+    return outcome(NAME, problems, notes, flags)

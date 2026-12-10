@@ -4,6 +4,9 @@ CHECKS lists every check in the order owl check runs them. A check that is not
 built yet is listed with what it waits for, and reports so instead of passing. A
 new check is a module in this package and one entry in CHECKS; nothing else
 changes.
+
+The checks that need what a Lean file says, such as its quotes, read it from the
+lint's report (owllib.checks.cells), and never parse Lean themselves.
 """
 
 from __future__ import annotations
@@ -37,7 +40,6 @@ CHECKS: dict[str, Spec] = {
             "quote",
             "every quote occurs word for word in its snapshot, and is long enough",
             quote.check,
-            waits_for=f"{quote.WAITS_FOR}, for the quotes in cells",
         ),
         Spec(
             "number",
