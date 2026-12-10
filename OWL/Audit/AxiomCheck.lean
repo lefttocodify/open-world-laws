@@ -12,6 +12,7 @@ import OWL.World.ZZ.Cells.GovOfficeEligibilityAge.Cases
 import OWL.World.ZZ.Cells.GovPartiesPluralism.Cases
 import OWL.World.ZZ.Cells.LaborMinimumWage.Cases
 import OWL.World.ZZ.Harbour.Cells.LaborMinimumWage.Cases
+import OWL.Queries.ZZ.MinimumWage
 
 /-!
 # The axiom check
