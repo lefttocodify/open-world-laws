@@ -1,0 +1,8 @@
+# Zedland's election-management-body cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.elections.management-body"
+topic = "gov.elections.management-body"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = []
