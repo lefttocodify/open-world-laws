@@ -1,0 +1,38 @@
+name: Claim a cell
+description: Reserve one open cell while you encode it.
+title: "Claim: "
+labels: [claim]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A claim reserves one open cell, so that two people do not encode the same one.
+        A workflow grants or refuses claims one at a time, and the earliest claim wins.
+        A claim lapses after 7 days without activity, and after 21 days in all.
+        Put the cell id in the title, after "Claim: ".
+  - type: input
+    id: cell
+    attributes:
+      label: Cell
+      description: The jurisdiction id, a colon and the topic id.
+      placeholder: JP:labor.minimum-wage
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: >-
+        Anything the next person should know, such as a provision that is missing from
+        the text mirror.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you claim
+      options:
+        - label: >-
+            I will sign off every commit, and I will read the pull request myself before
+            I mark it ready for review.
+          required: true
+        - label: If I cannot finish, I will release the claim and say why.
+          required: true

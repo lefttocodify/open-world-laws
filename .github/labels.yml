@@ -1,0 +1,99 @@
+# Every label that the issue forms, the pull request kinds and the project's workflows
+# use. Maintainers create them from this list; nothing applies it automatically.
+# Colours are six hexadecimal digits without "#". Descriptions stay under 100 characters.
+
+# Issue forms.
+- name: claim
+  color: "1d76db"
+  description: A claim on one open cell.
+- name: dispute
+  color: "d93f0b"
+  description: A passage read differently from a cell's encoding.
+- name: jurisdiction
+  color: "5319e7"
+  description: A request to add a state, a city or another body below a country.
+- name: finding
+  color: "006b75"
+  description: A conflict between tiers or a dead reference, shown by a kernel-checked theorem.
+
+# What happens to a claim.
+- name: "claim: granted"
+  color: "0e8a16"
+  description: The claim workflow granted the claim.
+- name: "claim: refused"
+  color: "b60205"
+  description: The claim workflow refused the claim, and said why.
+- name: "claim: released"
+  color: "c5def5"
+  description: The claimant released the claim, with the reason, for the next person.
+- name: "claim: expired"
+  color: "bfdadc"
+  description: The claim lapsed after 7 days without activity, or 21 days in all.
+
+# What happens to a dispute.
+- name: "dispute: checked"
+  color: "fbca04"
+  description: A steward or maintainer found it specific and cited; the cell is flagged as disputed.
+- name: "dispute: upheld"
+  color: "0e8a16"
+  description: The text settles the point as the dispute reads it; the encoding is corrected.
+- name: "dispute: rejected"
+  color: "cccccc"
+  description: The text settles the point as the encoding reads it.
+
+# Opened or applied by workflows and maintainers.
+- name: source changed
+  color: "fef2c0"
+  description: A provision that a cell cites has a newer version in the text mirror.
+- name: needs a person
+  color: "e99695"
+  description: Waits for a maintainer or steward before it can merge.
+- name: "closed: failing"
+  color: "eeeeee"
+  description: Closed after its checks failed for 7 days.
+
+# Kinds of pull request.
+- name: "kind: cell"
+  color: "c2e0c6"
+  description: One cell's folder, and nothing else.
+- name: "kind: review"
+  color: "c2e0c6"
+  description: A cross-read, in one cell's reviews/ folder.
+- name: "kind: refresh"
+  color: "c2e0c6"
+  description: A cell brought up to a newer version of its text, or past its review period.
+- name: "kind: amendment"
+  color: "c2e0c6"
+  description: A fix to a merged cell, after a review, dispute or audit.
+- name: "kind: source guide"
+  color: "c2e0c6"
+  description: A jurisdiction's SOURCES.md and its proposed publishers.
+- name: "kind: interaction"
+  color: "c2e0c6"
+  description: How a higher tier's rule binds the tiers below.
+- name: "kind: jurisdiction"
+  color: "c2e0c6"
+  description: A new jurisdiction entry.
+- name: "kind: finding"
+  color: "c2e0c6"
+  description: A finding and the theorem that shows it.
+- name: "kind: query"
+  color: "c2e0c6"
+  description: An invariant, a named comparison or an aggregate.
+- name: "kind: proposal"
+  color: "c2e0c6"
+  description: A proposal in rfcs/.
+- name: "kind: maintenance"
+  color: "c2e0c6"
+  description: A maintainers' change to Core, topics, tools, CI or the documents.
+
+# Dependabot's own labels.
+- name: dependencies
+  color: "0366d6"
+  description: Pull requests that update a dependency.
+- name: github_actions
+  color: "000000"
+  description: Pull requests that update GitHub Actions.
+- name: docker
+  color: "21ceff"
+  description: Pull requests that update the build image's base.

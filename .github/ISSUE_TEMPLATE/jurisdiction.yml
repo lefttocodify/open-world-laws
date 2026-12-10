@@ -1,0 +1,71 @@
+name: Request a jurisdiction
+description: Ask for a state, a city or another body below a country to be added.
+title: "Jurisdiction: "
+labels: [jurisdiction]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Use this form for a place or body below an ISO 3166-1 entry that issues written
+        law of its own, such as a state or a city. A steward or maintainer reviews the
+        request. ISO 3166-1 entries are added by maintainers, and a jurisdiction outside
+        ISO 3166-1, such as a union of states, needs a proposal. An entry says only that
+        a body issues written law that can be cited. It is never a statement about
+        sovereignty or recognition. Put the proposed id in the title, after
+        "Jurisdiction: ".
+  - type: input
+    id: id
+    attributes:
+      label: Id
+      description: >-
+        Its ISO 3166-2 code, or that code (the country code where there is none), a slash
+        and a lowercase slug.
+      placeholder: US-WA/seattle
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name in English
+      description: The name its own official publisher gives it.
+    validations:
+      required: true
+  - type: input
+    id: native-name
+    attributes:
+      label: Name in its own languages
+  - type: input
+    id: wikidata
+    attributes:
+      label: Wikidata id
+      placeholder: Q5083
+    validations:
+      required: true
+  - type: textarea
+    id: publisher
+    attributes:
+      label: Official publisher
+      description: The official publisher of its law, and the web domain its pages are on.
+    validations:
+      required: true
+  - type: textarea
+    id: relations
+    attributes:
+      label: Relations
+      description: >-
+        Its relations to other jurisdictions, such as "part of" or "member of", each with
+        the provision that states it.
+  - type: textarea
+    id: topics
+    attributes:
+      label: Topics it sets law on
+      description: >-
+        Topics its own law sets or varies, with a citation where you have one. This is
+        what brings its cells into the total.
+  - type: checkboxes
+    id: neutrality
+    attributes:
+      label: Neutrality
+      options:
+        - label: I understand that an entry says only that this body issues written law that can be cited.
+          required: true

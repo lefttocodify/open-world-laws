@@ -1,0 +1,45 @@
+name: Report a finding
+description: A conflict between tiers or a dead reference, shown by a kernel-checked theorem.
+title: "Finding: "
+labels: [finding]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A finding reports a problem in the written law itself, such as a lower tier's rule
+        that breaks a higher tier's floor or ceiling, or a reference to a provision that
+        does not exist. It needs a theorem that the Lean kernel checks, and a maintainer
+        reviews it. To say that an encoding misreads its text, open a dispute instead.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      options:
+        - A conflict between tiers
+        - A dead reference
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: texts
+    attributes:
+      label: What the texts say
+      description: >-
+        The cells and provisions involved, with the words that conflict or the reference
+        that leads nowhere, quoted exactly.
+    validations:
+      required: true
+  - type: textarea
+    id: theorem
+    attributes:
+      label: The theorem
+      description: Its statement, or a link to the pull request that adds it.
+    validations:
+      required: true
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: This reports what the written texts say, not how they are applied.
+          required: true
