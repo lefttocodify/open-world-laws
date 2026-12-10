@@ -17,6 +17,8 @@ import OWL.Core.Rule
 import OWL.Core.Topic
 import OWL.Core.Need
 import OWL.Core.Cell
+import OWL.Core.Listed
+import OWL.Core.Narrowed
 
 /-!
 # Core
