@@ -1,0 +1,66 @@
+{
+  "schema": "ledger/1",
+  "fixture": "Made up. ZZ, the accounts and the commits of main are invented. It is the ledger file behind examples/cell.json, after a second person's cross-read.",
+  "cell": "ZZ:labor.minimum-wage",
+  "level": "L2",
+  "revision": 1,
+  "texts_commit": "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284",
+  "last_checked": "2027-01-20T09:12:40Z",
+  "review_due": "2028-01-06",
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "3e04bb15e3c7241ad6192a3f8488202f8967123e",
+      "merged_at": "2027-01-06T10:31:05Z",
+      "change": "new",
+      "level": "L2",
+      "correction": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "importer",
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "revision": 1,
+      "agent": null,
+      "model": null,
+      "date": "2026-12-20"
+    },
+    {
+      "role": "author",
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "revision": 1,
+      "agent": "example-agent",
+      "model": "example-model-a",
+      "date": "2027-01-06"
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "revision": 1,
+      "agent": "example-agent",
+      "model": "example-model-b",
+      "date": "2027-01-06"
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 9000000002,
+        "login": "zz-reviewer"
+      },
+      "revision": 1,
+      "agent": null,
+      "model": null,
+      "date": "2027-01-20"
+    }
+  ]
+}
