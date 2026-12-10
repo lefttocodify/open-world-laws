@@ -1,3 +1,105 @@
 # Open World Laws
 
-Work in progress. See [the repository](https://github.com/lefttocodify/open-world-laws).
+The world's written law, encoded in Lean 4 by people and their AI agents, one topic in one jurisdiction at a time.
+
+**Cells left to codify: not yet available** · [lefttocodify.com](https://lefttocodify.com)
+
+> Not legal advice and not an official statement of any law. This project encodes what written texts say. It says nothing about how courts or officials apply them.
+
+## Status
+
+The project is being set up, and nothing is encoded yet. This repository holds the build files, an empty Core that builds, the contracts between the project's parts, and the checks that every change must pass. The map, the count of cells left to codify, the `owl` command, the prompt for agents and the worked example in `OWL/World/ZZ/` are not available yet.
+
+## What this is
+
+A **cell** is one topic in one jurisdiction: the minimum wage in Washington State, the presidential term limit in France. Each cell holds:
+
+- an encoding of the relevant provisions as Lean definitions, where every rule quotes the words it rests on;
+- worked examples that the Lean kernel checks;
+- notes on anything the text leaves to human judgment.
+
+The provisions themselves are kept in a companion repository, [open-world-texts](https://github.com/lefttocodify/open-world-texts), copied word for word from the official publisher and dated. Apart from the short quotes in encodings, no law text lives in this repository.
+
+Because every jurisdiction answers a topic in the same shape, one question can be asked of all of them, and the answer is checked, dated and sourced.
+
+## What "checked" means here
+
+| Label | Meaning |
+| --- | --- |
+| Proved | A theorem checked by Lean's kernel. It shows what follows from the encoding. |
+| Mechanical | A check run on the files, such as a quote found in its source. |
+| Reading | A person or agent read the text. The trust level says how many agree. |
+
+Lean cannot tell whether an encoding matches the statute. Reading settles that, so every cell shows its trust level:
+
+| Level | Meaning |
+| --- | --- |
+| L1 | Kernel-checked, single reading |
+| L2 | Kernel-checked, two independent readings |
+| L3 | Reviewed by a named expert in that jurisdiction |
+
+Once there are cells at L2, a random sample of them is re-read every month and the error rate found is published.
+
+An encoding never guesses. Where the law is vague on purpose, it says a person must decide and names the clause. Where the law is silent, or leaves the matter to another body, it says that instead.
+
+## Contribute
+
+Cells cannot be claimed yet: the claim workflow, the `owl` command and the agent kit come first. Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
+
+## Check it yourself
+
+With [elan](https://github.com/leanprover/elan) and [uv](https://docs.astral.sh/uv/) installed:
+
+```sh
+git clone https://github.com/lefttocodify/open-world-laws
+cd open-world-laws
+lake build --wfail                                                 # build the Lean package
+uvx --python 3.12 pre-commit run --all-files                       # run every lint
+uv run --python 3.12 --no-project python tools/ci/checks.py tests  # run the unit tests
+```
+
+These are the checks CI runs on every change. The build uses the Lean version pinned in `lean-toolchain`. The `Dockerfile` holds the same toolchain, for building without installing Lean.
+
+## Layout
+
+| Path | Holds |
+| --- | --- |
+| `OWL/Core.lean` | Core: the shared types every topic and cell builds on. Empty for now |
+| `OWL/Topics/`, `OWL/World/`, `OWL/Queries/`, `OWL/Audit/` | Not created yet: the topics, one folder per jurisdiction, the questions asked across jurisdictions, and the lint, the axiom audit and the data export |
+| `tools/schemas/` | The contracts between the project's parts, each with a made-up example |
+| `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the script CI runs |
+| `texts-pin.toml` | The commit of the text mirror that the checks read. Nothing is pinned yet |
+| `docs/style.md` | How code, documents and commits are written |
+| `.github/` | CI, the issue forms, the pull request templates and the code owners |
+
+## Limits
+
+- Written law only. Nothing here describes enforcement or practice, and case law, convention, custom and religious law are not encoded.
+- A cell speaks only for the dates and provisions it states.
+- An L1 cell has been read once. Treat it as a draft.
+- Law changes. Each cell shows when its sources were last checked.
+- Eligibility for a visa is not a grant; the authority decides.
+- Listing a jurisdiction says only that it issues written law that can be cited.
+
+[DISCLAIMER.md](DISCLAIMER.md) says the rest.
+
+## Related work
+
+- [lexifina/global-law](https://github.com/lexifina/global-law): the world's law text as git history
+- [lexifina/lean-us-law](https://github.com/lexifina/lean-us-law) and [dg996/dvns-law](https://github.com/dg996/dvns-law): finding faults in US and Italian law with Lean
+- [lefttosolve2/open-math-agents](https://github.com/lefttosolve2/open-math-agents): the open agent workflow this project adapts
+
+## Licences
+
+- Code (Lean, tools, CI, the build image, the site): Apache-2.0, see [LICENSE](LICENSE).
+- Data and documentation: CC BY 4.0, see [LICENSE-DATA](LICENSE-DATA). Give credit as "Open World Laws contributors, lefttocodify.com".
+- Law text quoted in the code or the data is excluded from both and stays under its publisher's terms, see [NOTICE](NOTICE). Law text in open-world-texts is under each publisher's terms, listed in that repository's NOTICE.
+- Neither licence covers the project's name and logo, see [TRADEMARKS.md](TRADEMARKS.md).
+
+To cite the project, use [CITATION.cff](CITATION.cff).
+
+## Governance and conduct
+
+[GOVERNANCE.md](GOVERNANCE.md) sets out the roles, proposals and versioning. Everyone in the project's spaces follows the [code of conduct](CODE_OF_CONDUCT.md). Security problems and takedown requests go through [SECURITY.md](SECURITY.md).
+
+No funds are accepted until the project has a legal home.

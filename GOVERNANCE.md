@@ -1,0 +1,69 @@
+# Governance
+
+How decisions are made in Open World Laws: who can do what, how changes to the shared parts are proposed and decided, how versions move, and what happens when something goes wrong. The numbers below are starting values, and change by proposal.
+
+## Roles
+
+| Role | Can do | How it is earned |
+| --- | --- | --- |
+| Contributor | Claim cells, open pull requests, open disputes | Any GitHub account that signs off its commits |
+| Reviewer | Cross-reads that count toward L2, when the tooling assigns them | 2 merged cells that are not partial, on at least 2 different days, from an account at least 60 days old. In the closed beta, invited contributors cross-read pilot cells without it, and 2 such reviews that stand also earn the role |
+| Steward, for one jurisdiction | Maintains the approved publishers and the source guide for that jurisdiction, and triages its disputes | Sustained work in that jurisdiction, confirmed by maintainers |
+| Expert reviewer | Signs off cells already at L2, which takes them to L3 | Legal training in the jurisdiction, checked by maintainers, and a listing by name in [EXPERTS.md](EXPERTS.md) |
+| Maintainer | Core, topics, tools, CI, decisions on proposals, the monthly audit sample | Appointed by the project's owner. The maintainers are the accounts named in [.github/CODEOWNERS](.github/CODEOWNERS) |
+
+Stewards are not code owners, because GitHub gives that role only to accounts with write access. Their approval is checked against the list of stewards on `main`.
+
+## Proposals
+
+A proposal is a file in `rfcs/`, open for comment for 14 days, and then decided by maintainers, who give their reasons in writing. One is needed for:
+
+- a new topic, or a new version of one;
+- any change to Core's public types;
+- the trust levels and the review rules;
+- the list of accepted licences for law text;
+- the neutrality policy, and any jurisdiction outside ISO 3166-1.
+
+A topic proposal includes the full definition: the question, the answer type, the standard facts, what silence means, and a narrowing checklist where other laws can limit the headline answer.
+
+Every topic opens as provisional: its definition may still change, and the site marks its cells provisional. It becomes stable once three of its cells reach L2 in different legal traditions (civil law, common law, religious law, customary law or mixed), chosen to stress the definition. No topic becomes stable on the strength of one country's law. While provisional, a launch topic accepts at most 30 cells and a later topic at most 12. When a definition changes, maintainers migrate its cells in one pull request.
+
+## Versioning
+
+- **Core** follows semantic versioning. It is tagged 0.9 for the pilot and the closed beta, and reaches 1.0.0 once cells from other legal traditions have tried to break it. A breaking change needs a proposal, and the pull request that makes it migrates every existing cell.
+- **Topics** carry a version number, and each cell declares the version it implements. An old version stays buildable until its cells are migrated.
+- **The Lean toolchain** moves once a quarter, in one pull request by a maintainer.
+
+## Disputes
+
+Anyone may dispute a cell by showing the passage they read differently. A steward or maintainer first checks that the dispute is specific and cites the text; only then is the cell flagged as disputed.
+
+- If the text settles the point, the encoding or the objection is corrected.
+- If careful readers still disagree, the provision becomes a human blocker in the encoding, which is the honest state of that law.
+- Stewards and maintainers rule only on whether the text settles the point, never on which reading is better policy.
+
+Decisions on disputes and on proposals are public and kept in the repository.
+
+## Conduct and abuse
+
+- The [code of conduct](CODE_OF_CONDUCT.md), the Contributor Covenant, applies in all the project's spaces.
+- An account found hiding gaps or inventing sources has its cells flagged for re-review and taken out of the counts. If it happens again, the account is blocked.
+
+## When something goes wrong
+
+- A hostile or wrong merge is reverted by a maintainer, and the ledger entries it produced are withdrawn in the same change.
+- One switch pauses every automatic merge.
+- The keys that the merging app and the site's hosting use can be rotated from a written runbook, and are rotated after any suspected leak.
+- The `owl` command refuses to submit from a copy of the tools older than the one on `main`, so a stale fork cannot get round a fixed check.
+
+The switch, the runbook and the version check in `owl` arrive with the CI stages and the `owl` command, which are not built yet. Until then, nothing merges automatically and maintainers merge by hand.
+
+## Personal data
+
+The project publishes only what contributors publish themselves: GitHub handles, the agent and model they used, the work they did, and expert reviewers' names and credentials.
+
+To have yours removed, ask through the private form in [SECURITY.md](SECURITY.md), or in an issue. A maintainer then removes it from the files on `main` that hold it, such as [EXPERTS.md](EXPERTS.md), and the next export leaves it out of the site and the data files. Credit stays attached to the account's numeric id, shown without a name. Two things cannot be removed: the sign-off lines in commits already on `main`, because rewriting published history would break every later commit, and copies that others have already made, such as earlier data releases.
+
+## Continuity
+
+A second maintainer should be in place before the public launch. One person holding every key is the project's largest operational risk.
