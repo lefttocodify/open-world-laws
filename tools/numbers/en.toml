@@ -1,0 +1,113 @@
+# English: how texts in English state numbers, read by the number check.
+# The format is contract numbers/1, explained in tools/schemas/README.md.
+# The table changes by proposal.
+schema = "numbers/1"
+language = "en"
+digits = [
+  { decimal = ".", thousands = [",", " ", "\u00a0", "\u202f", "\u2009"] },
+  { decimal = ",", thousands = [" ", "\u00a0", "\u202f", "\u2009"] },
+]
+phrases = [
+  { words = "unanimity", num = 1, den = 1, bound = "at-least" },
+  { words = "unanimous", num = 1, den = 1, bound = "at-least" },
+  { words = "unanimously", num = 1, den = 1, bound = "at-least" },
+  { words = "once", num = 1, den = 1, bound = "" },
+  { words = "twice", num = 2, den = 1, bound = "" },
+  { words = "thrice", num = 3, den = 1, bound = "" },
+]
+
+[cardinals]
+joiners = ["and"]
+ones = ["a", "an"]
+hundreds = { hundred = 100 }
+scales = { thousand = 1_000, million = 1_000_000, billion = 1_000_000_000 }
+
+[cardinals.words]
+zero = 0
+one = 1
+two = 2
+three = 3
+four = 4
+five = 5
+six = 6
+seven = 7
+eight = 8
+nine = 9
+ten = 10
+eleven = 11
+twelve = 12
+thirteen = 13
+fourteen = 14
+fifteen = 15
+sixteen = 16
+seventeen = 17
+eighteen = 18
+nineteen = 19
+twenty = 20
+thirty = 30
+forty = 40
+fifty = 50
+sixty = 60
+seventy = 70
+eighty = 80
+ninety = 90
+
+[fractions]
+alone = ["half"]
+percent = ["per cent", "percent", "per centum"]
+
+[fractions.words]
+half = 2
+halves = 2
+third = 3
+thirds = 3
+quarter = 4
+quarters = 4
+fourth = 4
+fourths = 4
+fifth = 5
+fifths = 5
+sixth = 6
+sixths = 6
+seventh = 7
+sevenths = 7
+eighth = 8
+eighths = 8
+ninth = 9
+ninths = 9
+tenth = 10
+tenths = 10
+hundredth = 100
+hundredths = 100
+
+[majority]
+words = ["majority", "absolute majority", "simple majority"]
+qualified = ["qualified majority", "special majority", "supermajority"]
+of = ["of"]
+none = ["relative majority"]
+
+[bounds]
+skip = ["the"]
+phrases = [
+  { words = "more than", bound = "more-than", place = "before" },
+  { words = "in excess of", bound = "more-than", place = "before" },
+  { words = "exceeding", bound = "more-than", place = "before" },
+  { words = "at least", bound = "at-least", place = "before" },
+  { words = "not less than", bound = "at-least", place = "before" },
+  { words = "no less than", bound = "at-least", place = "before" },
+  { words = "not fewer than", bound = "at-least", place = "before" },
+  { words = "no fewer than", bound = "at-least", place = "before" },
+  { words = "a minimum of", bound = "at-least", place = "before" },
+  { words = "or more", bound = "at-least", place = "after" },
+  { words = "or over", bound = "at-least", place = "after" },
+  { words = "not more than", bound = "at-most", place = "before" },
+  { words = "no more than", bound = "at-most", place = "before" },
+  { words = "not exceeding", bound = "at-most", place = "before" },
+  { words = "at most", bound = "at-most", place = "before" },
+  { words = "a maximum of", bound = "at-most", place = "before" },
+  { words = "up to", bound = "at-most", place = "before" },
+  { words = "or less", bound = "at-most", place = "after" },
+  { words = "or fewer", bound = "at-most", place = "after" },
+  { words = "less than", bound = "less-than", place = "before" },
+  { words = "fewer than", bound = "less-than", place = "before" },
+]

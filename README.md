@@ -71,6 +71,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `tools/schemas/` | The contracts between the project's parts, each with a made-up example |
 | `tools/registry/` | The tool that seeded the jurisdiction registry, and the data it read |
 | `tools/owl`, `tools/owllib/` | The `owl` command, and the code it shares with CI: the reader of the text mirror and the checks |
+| `tools/numbers/` | How texts in English, French and Spanish write numbers in digits and in words, for the number check |
 | `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the script CI runs |
 | `texts-pin.toml` | The commit of the text mirror that the checks read, and the SHA-256 of its manifest |
 | `site/` | The site: one static page for now, without the map |
