@@ -23,6 +23,7 @@ A provision is a numbered section of an act or a numbered article of the constit
 | Constitution of Zedland | `constitution` | constitution | 1 January 2001 |
 | Courts Act 2000 | `courts-act` | statute | 1 January 2001 |
 | Electoral Commission Act 2000 | `electoral-commission-act` | statute | 1 January 2001 |
+| Representation Act 2000 | `representation-act` | statute | 1 January 2001 |
 | Civil Status Act 2003 | `civil-status-act` | statute | 1 July 2003 |
 | Pensions Act 2004 | `pensions-act` | statute | 1 January 2005 |
 | Elections Act 2005 | `elections-act` | statute | 1 July 2005 |
@@ -43,3 +44,5 @@ The Wage Amendment Act 2026 changes section 3 of the Wage Act from 1 January 202
 The National Service Amendment Act 2014 inserts section 4 of the National Service Act from 1 January 2015, and the Cities Act 2025 changes section 4 of the Civil Status Act from 1 January 2026, leaving the age of majority to each city. The mirror holds the consolidated texts of those versions, which are not authentic.
 
 From 1 July 2026 an act of that year changes section 2 of the Residence Act 2018 and inserts section 9, which sets up the remote work permit. The mirror holds the consolidated texts of those versions, which are not authentic.
+
+An act of 2022, published at `laws.zz.example/acts/2022/11`, inserts section 6 of the Representation Act from 1 July 2022. The mirror holds the consolidated text of that version, which is not authentic.
