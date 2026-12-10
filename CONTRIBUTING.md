@@ -4,7 +4,7 @@ Thank you for helping. This page says what you agree to when you contribute, how
 
 ## What you can contribute today
 
-The project is being set up, and cells cannot be claimed yet. Until the claim workflow, the `owl` command and the agent kit exist, contributions are changes to the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
+The project is being set up, and cells cannot be claimed yet. Until the claim workflow, the rest of the `owl` command and the agent kit exist, contributions are changes to the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
 
 Once cells open, each kind of pull request has its own template in [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/), and may change only the files its kind allows: a cell pull request changes that cell's folder and nothing else. [The default template](.github/pull_request_template.md) lists the kinds.
 
@@ -26,6 +26,7 @@ Signed-off-by: Your Name <you@example.org>
 ```
 
 - The owner of the GitHub account signs off, and is the contributor of record. An agent never signs in its own name and is never the legal author.
+- The sign-off names the commit's author, with the same email address. `tools/owl check signoff` checks it.
 - Work done with a model's help says so in a trailer that names it, such as `Assisted-by:` or `Co-Authored-By:`.
 - A pull request is opened as a draft. Marking it ready for review is the account owner's confirmation that they have read it, and nothing merges while it is a draft.
 
@@ -43,8 +44,25 @@ lake exe owl-audit axioms                                          # the axiom a
 
 CI runs the same checks on every pull request, and runs them again on each of its commits, so every commit must build and pass on its own. Commit messages follow the format in [docs/style.md](docs/style.md#the-message), and `tools/lint/commit_msg.py` checks them.
 
+## The owl command
+
+`tools/owl` wraps the steps of a contribution. It needs Python 3.11 or newer and nothing outside the standard library; with uv, run it as `uv run --python 3.12 --no-project python tools/owl <command>`.
+
+```sh
+tools/owl setup                                     # check Lean and the GitHub login; fetch the texts; build
+tools/owl check                                     # the checks that need no Lean, on your branch
+tools/owl check scope --kind cell                   # one check, for one kind of pull request
+tools/owl check hash ZZ/wage-act/3@2026-01-01.en.md # a snapshot of the text mirror, against its manifest
+tools/owl request-source ES <link>                  # ask the text mirror for law text
+```
+
+- `setup` keeps the text mirror at the pinned commit in a cache outside the repository: `OWL_CACHE` if set, or the user cache folder. It checks the mirror's manifest against the SHA-256 in `texts-pin.toml`.
+- `check` compares your branch with where it left `main`. Its checks are `scope` (the pull request changes only what its kind allows), `schema` (`cell.toml` and `jurisdiction.toml` follow their contracts), `signoff` and `hash`. The `lint`, `quote`, `number` and `conformance` checks are listed too, and say what they wait for. Name the kind of pull request with `--kind`, such as `--kind cell`; without it, `scope` says which kinds the change fits.
+- `request-source` opens the text mirror's form with the jurisdiction, the link and what you give with `--provisions` and `--why` filled in. The link must be on a domain of one of the jurisdiction's approved publishers.
+- `next`, `claim`, `release`, `status`, `new-cell`, `new-guide`, `submit`, `review-next`, `review` and `refresh` are not built yet, and each says what it waits for.
+
 ## Issues
 
 - To claim a cell, dispute one, ask for a new jurisdiction or report a finding, use the matching [issue form](https://github.com/lefttocodify/open-world-laws/issues/new/choose).
-- Missing or newer law text is requested in [open-world-texts](https://github.com/lefttocodify/open-world-texts), not here.
+- Missing or newer law text is requested in [open-world-texts](https://github.com/lefttocodify/open-world-texts), not here. `tools/owl request-source` fills in its form.
 - Security problems and takedown requests go through [SECURITY.md](SECURITY.md), not a public issue.
