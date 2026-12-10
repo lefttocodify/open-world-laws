@@ -107,6 +107,16 @@ class Upload(unittest.TestCase):
                 partial = {key: value for key, value in self.settings.items() if key != missing}
                 self.assertIsNone(exported.upload_plan(Path("data"), partial))
 
+    def test_an_empty_setting_is_missing_as_an_unset_secret_arrives(self) -> None:
+        self.assertEqual(exported.missing_settings(self.settings), ())
+        empty = {**self.settings, "R2_ACCESS_KEY_ID": "", "R2_SECRET_ACCESS_KEY": ""}
+        self.assertEqual(
+            exported.missing_settings(empty), ("R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY")
+        )
+        self.assertIsNone(exported.upload_plan(Path("data"), empty))
+        nothing = dict.fromkeys(self.settings, "")
+        self.assertEqual(exported.missing_settings(nothing), tuple(self.settings))
+
     def test_the_upload_syncs_the_folder_to_the_bucket(self) -> None:
         plan = exported.upload_plan(Path("data"), self.settings)
         assert plan is not None

@@ -117,6 +117,15 @@ class UploadError(ValueError):
     """A storage setting that cannot be right."""
 
 
+def missing_settings(environ: Mapping[str, str]) -> tuple[str, ...]:
+    """Return the storage settings that are not set, in order.
+
+    A secret that does not exist reaches a workflow step as an empty string, so an
+    empty setting is as missing as an absent one.
+    """
+    return tuple(name for name in (*STORAGE, BUCKET) if not environ.get(name))
+
+
 @dataclass(frozen=True)
 class Upload:
     """The command that uploads the data files, and the settings it reads."""
@@ -135,7 +144,7 @@ def upload_plan(folder: Path, environ: Mapping[str, str]) -> Upload | None:
     Raises:
         UploadError: the account id or the bucket name is malformed.
     """
-    if any(not environ.get(name) for name in (*STORAGE, BUCKET)):
+    if missing_settings(environ):
         return None
     account, bucket = environ["CLOUDFLARE_ACCOUNT_ID"], environ[BUCKET]
     if ACCOUNT_RE.fullmatch(account) is None:

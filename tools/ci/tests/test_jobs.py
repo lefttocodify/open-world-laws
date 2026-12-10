@@ -365,6 +365,22 @@ class Data(Runner):
         status, printed = self.upload(CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
         self.assertEqual(status, 0)
         self.assertIn("Nothing uploaded", printed)
+        self.assertIn(
+            "not set yet: R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY, OWL_DATA_BUCKET.", printed
+        )
+        self.assertEqual(self.commands, [])
+
+    def test_the_notice_names_the_secrets_that_arrive_empty(self) -> None:
+        write_examples(self.out)
+        status, printed = self.upload(
+            CLOUDFLARE_ACCOUNT_ID="",
+            R2_ACCESS_KEY_ID="",
+            R2_SECRET_ACCESS_KEY="",
+            OWL_DATA_BUCKET="owl-data",
+        )
+        self.assertEqual(status, 0)
+        missing = "CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY"
+        self.assertIn(f"The storage settings are not set yet: {missing}.", printed)
         self.assertEqual(self.commands, [])
 
     def test_with_the_settings_the_files_go_to_the_bucket(self) -> None:
