@@ -4,7 +4,7 @@ Thank you for helping. This page says what you agree to when you contribute, how
 
 ## What you can contribute today
 
-The project is being set up, and cells cannot be claimed yet. Until the claim workflow, the rest of the `owl` command and the agent kit exist, contributions are changes to the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
+The project is being set up, and cells cannot be claimed yet. Until claims open, which waits for the first topics, the rest of the `owl` command and the agent kit, contributions are changes to the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
 
 Once cells open, each kind of pull request has its own template in [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/), and may change only the files its kind allows: a cell pull request changes that cell's folder and nothing else. [The default template](.github/pull_request_template.md) lists the kinds.
 
@@ -54,12 +54,22 @@ tools/owl check                                     # the checks that need no Le
 tools/owl check scope --kind cell                   # one check, for one kind of pull request
 tools/owl check hash ZZ/wage-act/3@2026-01-01.en.md # a snapshot of the text mirror, against its manifest
 tools/owl request-source ES <link>                  # ask the text mirror for law text
+tools/owl next --jurisdiction ES                    # the cells that can be claimed
+tools/owl claim ES:labor.minimum-wage               # claim one
+tools/owl status                                    # your claims and pull requests
+tools/owl release ES:labor.minimum-wage --reason "..."  # give a claim up, and say why
 ```
 
 - `setup` keeps the text mirror at the pinned commit in a cache outside the repository: `OWL_CACHE` if set, or the user cache folder. It checks the mirror's manifest against the SHA-256 in `texts-pin.toml`.
 - `check` compares your branch with where it left `main`. Its checks are `scope` (the pull request changes only what its kind allows), `schema` (`cell.toml` and `jurisdiction.toml` follow their contracts), `signoff`, `hash` and `quote`, which checks the quotes in `jurisdiction.toml` now and the quotes in cells once the export exists. The `lint`, `number` and `conformance` checks are listed too, and say what they wait for. The number check reads numbers in English, French and Spanish quotes, in digits and in words, with the tables in `tools/numbers/`, which change by proposal. Name the kind of pull request with `--kind`, such as `--kind cell`; without it, `scope` says which kinds the change fits.
 - `request-source` opens the text mirror's form with the jurisdiction, the link and what you give with `--provisions` and `--why` filled in. The link must be on a domain of one of the jurisdiction's approved publishers.
-- `next`, `claim`, `release`, `status`, `new-cell`, `new-guide`, `submit`, `review-next`, `review` and `refresh` are not built yet, and each says what it waits for.
+- `next` lists the cells that can be claimed: registered, with law of their own, not blocked, not merged and not claimed. With `--jurisdiction`, the place's own cells come first, then those of the places below it.
+- `claim` opens a claim issue as the claim form does, with the form's two commitments ticked in your name. `release` gives a claim up with the reason, which stays on the issue for the next person. `status` shows your claims, with when each lapses, and your pull requests.
+- `new-cell`, `new-guide`, `submit`, `review-next`, `review` and `refresh` are not built yet, and each says what it waits for.
+
+## Claims
+
+A claim reserves one cell while you encode it. The claim workflow grants or refuses claims one at a time, and the earliest claim on a cell wins. An account holds at most 3 claims at once, or 10 once it has 5 merged cells and 1 merged cross-read. A claim lapses after 7 days without activity, that is without a comment from you on the claim or a change to your pull request for the cell, and after 21 days in all. A pull request whose checks have failed for 7 days is closed. These values are starting points, and may change after the closed beta.
 
 ## Issues
 
