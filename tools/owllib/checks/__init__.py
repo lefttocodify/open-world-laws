@@ -13,11 +13,13 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from owllib.checks import hashes, lint, quote, schema, scope, signoff
+from owllib.checks import hashes, lint, number, quote, schema, scope, signoff
 from owllib.checks.base import NOT_BUILT, Context, Outcome, Spec, outcome
+from owllib.currencies import CurrencyError
 from owllib.gitdata import GitError
 from owllib.lintreport import LintReportError
 from owllib.mirror import MirrorError
+from owllib.numerals import NumbersError
 from owllib.pin import PinError
 
 CHECKS: dict[str, Spec] = {
@@ -43,9 +45,8 @@ CHECKS: dict[str, Spec] = {
         ),
         Spec(
             "number",
-            "every amount in a cell appears in a quote it rests on, in digits or in words",
-            None,
-            waits_for="the export of each cell's amounts and the quotes they rest on",
+            "every figure of a determined answer is in a quote it rests on, in digits or words",
+            number.check,
         ),
         Spec(
             "conformance",
@@ -71,6 +72,13 @@ def run(context: Context, names: Sequence[str] = ()) -> list[Outcome]:
             continue
         try:
             outcomes.append(spec.run(context))
-        except (GitError, LintReportError, MirrorError, PinError) as error:
+        except (
+            CurrencyError,
+            GitError,
+            LintReportError,
+            MirrorError,
+            NumbersError,
+            PinError,
+        ) as error:
             outcomes.append(outcome(name, [str(error)]))
     return outcomes
