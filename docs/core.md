@@ -265,6 +265,14 @@ The `gov.*` topics beyond the first five are defined on the Core above, each in 
 | `gov.elections.management-body` | The actor that runs the elections, and the routes of its members |
 | `gov.oversight.supreme-audit` | An `Appointment` for the head of the body, and the actors it reports to |
 | `gov.oversight.ombudsman` | Core's `Appointment`, and "no rule" where no law sets up the office |
+| `gov.head-of-state.removal` | `ways`, an outcome of a list of Core's `Removal`s, compared as a set |
+| `gov.legislature.dissolution` | The ways to dissolve the chamber, each a ground and its steps, and the periods and conditions that bar a dissolution, each compared as a set |
+| `gov.emergency-powers` | The steps that declare and approve an emergency, the length of one declaration, the steps that renew it, the longest it may last, and the rights it may suspend |
+| `gov.powers.judicial-review` | The courts that review laws, with what their rulings do, and who may bring a law before them before and after it is in force |
+| `gov.powers.veto` | The kinds of veto, the steps that override one, and the time to promulgate |
+| `gov.powers.confidence` | The steps that adopt a motion of no confidence, and what follows |
+| `gov.powers.decree` | The steps that make a decree, the matters it may deal with, and the steps that approve it |
+| `gov.powers.incompatibility` | Whether three pairs of offices may be held together, an outcome for each |
 
 Decisions in these topics:
 
@@ -274,3 +282,10 @@ Decisions in these topics:
 - **Instructions to a prosecutor are two lists of actors.** Who may instruct the chief prosecutor in a particular case and who may give general instructions are asked apart, since laws that allow the second often forbid the first. An empty list says that the text forbids it, and silence is "no rule".
 - **An election body's members come by routes, as a court's judges do.** A member drawn by lot is put forward by no one, so that route's nomination is not applicable. Where a ministry runs the elections, the routes are not applicable, since no body is set up for them.
 - **An office that does not exist is "no rule".** Where no law sets up an ombudsman, or a public audit body, nothing stands in its place for a "not applicable" answer to cite, so the answer is "no rule", resting on the searches made.
+- **A procedure is Core's steps, and a way says whether it needs a cause.** Removing the head of state answers with Core's `Removal`, as an appointment's removal does; a declaration by another body that the holder cannot serve counts, since it ends the holder's time against the holder's will. Dissolving a chamber has a way of its own, a ground and its steps, since a chamber is not a holder, and the chamber's own vote to dissolve itself is one of the ways.
+- **"Only these" or "all but these".** The rights an emergency may suspend and the matters a decree may deal with are each `only` a list or `allBut` a list of Core's `Right` or `Matter`, since constitutions write them both ways. Each topic declares its own type; a third topic that needs one would be the time to move it into Core.
+- **A list taken from a text the mirror lacks is a gap.** Zedland's constitution keeps from suspension the rights an international covenant protects from derogation, and leaves to an act it names who else may challenge a law. Neither text is in the mirror, and a cell cites only what the mirror holds, so each of those parts is undetermined with a `gap` and the rest of the answer stands.
+- **No limit is written as no limit.** As the term-limit topic answers a written term with nothing on serving again as unlimited, an emergency whose renewal the text allows with no limit lasts `none` at the longest, citing the renewal, and a decree power with nothing on approval needs an empty list of steps, citing the power.
+- **A state of emergency is a local fact for a decree.** The decree topic asks about ordinary times; a cell gives what changes during an emergency as an exception on a fact of its own, as Zedland's does for the budget.
+- **Incompatible offices are three pairs, each an outcome.** The topic asks about pairs that every system settles somewhere: a member of the government in the legislature, a judge in the legislature and a judge in the government. It asks pair by pair, not for a list of the offices that may not be held together as first sketched, so that silence or an open standard on one pair does not hide the others. A text that bars only the offices incompatible with an open standard leaves each pair to a person, with a `human` blocker, and silence is "no rule".
+- **The condition for a power is left out.** Version 1 of the removal, emergency and decree topics records who acts and in what order, not the cause or the condition, such as a grave breach or urgency, which is a person's judgment in each case.
