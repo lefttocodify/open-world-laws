@@ -1,0 +1,7 @@
+# A made-up example of a pin that names a mirror commit. The commit and the hash
+# below do not exist; the real pin is texts-pin.toml at the root of the repository.
+schema = "texts-pin/1"
+repo = "lefttocodify/open-world-texts"
+commit = "5e1c0a7d2b9f84c3e6a1d0f7b2c9e4a8d3f6b1c7"
+manifest_sha256 = "8f3b2c71d9e0a4f65b7c8d1e2f3a4b5c6d7e8f9a0b1c2d3e4f5a6b7c8d9e0f1a"
+pinned_at = "2027-01-15T09:30:00Z"
