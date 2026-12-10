@@ -25,10 +25,18 @@ theorem the_president_refers_before_promulgation :
       some (some [.actor .headOfState]) := by
   decide +kernel
 
-/-- Who may challenge a law in force waits for the Supreme Court Act, so the answer is partial,
-and nothing in it is left to a person. -/
-theorem challenges_wait_for_the_supreme_court_act :
-    (cell.standard day2026).2.value?.map (·.after.value?) = some none ∧
+/-- A court in a case and twenty members of the Assembly may challenge a law in force, as article
+57 names them. -/
+theorem article_57_names_two_challengers :
+    (cell.standard day2026).2.value?.map (·.after.value?.map (·.named)) =
+      some (some [.actor .courts, .members .legislature (.number 20)]) := by
+  decide +kernel
+
+/-- The others who may challenge a law in force wait for the Supreme Court Act, so the answer is
+partial, and nothing in it is left to a person. -/
+theorem the_others_wait_for_the_supreme_court_act :
+    (cell.standard day2026).2.value?.map (·.after.value?.map (·.rest.isDetermined)) =
+      some (some false) ∧
     isPartial (cell.standard day2026).2 = true ∧ humanPoints (cell.standard day2026).2 = [] := by
   decide +kernel
 

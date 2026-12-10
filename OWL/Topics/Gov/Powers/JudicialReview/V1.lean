@@ -12,15 +12,19 @@ The topic `gov.powers.judicial-review`.
   does: `annul` strikes the law down for everyone, `disapply` sets it aside in the case before the
   court, and `declare` declares it contrary to the constitution without touching its force. The
   courts compare as a set. `before` lists who may bring a law before a court before it comes into
-  force, and `after` who may challenge a law in force, as Core's `Mover`s: an actor, such as the
-  `courts` that refer a question from a case or a `person` who brings a complaint, or a count of a
-  body's members. Both compare as sets.
+  force, as Core's `Mover`s: an actor, such as the `courts` that refer a question from a case or a
+  `person` who brings a complaint, or a count of a body's members. They compare as a set. `after`
+  lists who may challenge a law in force as Core's `OpenList` of `Mover`s, since a text may name
+  some and leave the others to a law on the court: the movers the text names, and the rest as an
+  outcome of its own, the empty list where the text names every mover.
 - Silence: where the text forbids the courts to review laws, `courts` is the empty list, citing
   it, and `before` and `after` are `notApplicable`. Where review rests on the courts' own case law
   and not on a text, `courts` is undetermined with an `outside` blocker of case law. Where the text
   gives the review of laws to a body that is not a court, such as a committee of the legislature,
   the whole answer is `notApplicable`, citing that text. Where the text says nothing on who may
-  bring a law before a court in one of the two times, that part is `noRule`.
+  bring a law before a court in one of the two times, that part is `noRule`. Where it leaves the
+  others who may challenge a law in force to a text the mirror lacks, the rest of `after` is a
+  gap, and the movers it names stand.
 - Checklist: none.
 
 Tested against four kinds of state. A presidential republic whose courts review laws by their own
@@ -71,19 +75,20 @@ structure Answer where
   courts : Outcome (List Review)
   /-- Who may bring a law before a court before it comes into force. -/
   before : Outcome (List Mover)
-  /-- Who may challenge a law in force. -/
-  after : Outcome (List Mover)
+  /-- Who may challenge a law in force: the movers the text names, and the rest. -/
+  after : Outcome (OpenList Mover)
   deriving DecidableEq, Repr
 
 /-- The blockers of an answer are those of its three outcomes. -/
 instance : HasBlockers Answer :=
   ⟨fun a => blockersOf a.courts ++ blockersOf a.before ++ blockersOf a.after⟩
 
-/-- Two answers mean the same when their three outcomes do, each in any order. -/
+/-- Two answers mean the same when their three outcomes do: the courts and the movers before a
+law is in force in any order, and the movers after it as open lists. -/
 instance : Same Answer :=
   ⟨fun a b =>
     Same.outcomesBy Same.sets a.courts b.courts && Same.outcomesBy Same.sets a.before b.before &&
-      Same.outcomesBy Same.sets a.after b.after⟩
+      Same.same a.after b.after⟩
 
 /-- The topic `gov.powers.judicial-review`, version 1. -/
 abbrev topic : Topic :=

@@ -11,7 +11,7 @@ Zedland and its law are invented.
 ## Choices
 
 - A law declared void is void for everyone, so the Supreme Court's ruling is `annul`. No text lets another court set a law aside: a court in a case challenges the law before the Supreme Court.
-- Article 57 names two movers and leaves others to the Supreme Court Act. The Act is not in the text mirror, and a cell cites only what the mirror holds, so the full list cannot be written, and `after` is undetermined with a gap. The two movers the constitution names are a court in a case, `.actor .courts`, and twenty members of the Assembly, `.members .legislature (.number 20)`; once the Act is in the mirror, they go in the list with the persons it allows.
+- Article 57 names two movers and leaves others to the Supreme Court Act. The Act is not in the text mirror, and a cell cites only what the mirror holds, so `after` is an open list: the two movers the constitution names, a court in a case, `.actor .courts`, and twenty members of the Assembly, `.members .legislature (.number 20)`, citing article 57, and the rest a gap. Once the Act is in the mirror, the rest is the persons it allows, citing the Act.
 - Article 50 makes the Supreme Court the highest court, so it is the apex court.
 
 ## Searches

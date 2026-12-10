@@ -22,6 +22,7 @@ import OWL.Core.Selection
 import OWL.Core.Right
 import OWL.Core.Matter
 import OWL.Core.Among
+import OWL.Core.OpenList
 import OWL.Core.Group
 import OWL.Core.Ident
 import OWL.Core.Rule
