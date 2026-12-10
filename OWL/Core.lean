@@ -3,6 +3,7 @@ import OWL.Core.InForce
 import OWL.Core.Cite
 import OWL.Core.Blocker
 import OWL.Core.Outcome
+import OWL.Core.Combine
 
 /-!
 # Core
