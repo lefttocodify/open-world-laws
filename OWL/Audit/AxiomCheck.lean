@@ -11,6 +11,7 @@ import OWL.World.ZZ.Cells.GovHeadOfStateTermLimit.Cases
 import OWL.World.ZZ.Cells.GovOfficeEligibilityAge.Cases
 import OWL.World.ZZ.Cells.GovPartiesPluralism.Cases
 import OWL.World.ZZ.Cells.LaborMinimumWage.Cases
+import OWL.World.ZZ.Harbour.Cells.LaborMinimumWage.Cases
 
 /-!
 # The axiom check
