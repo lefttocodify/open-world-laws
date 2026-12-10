@@ -46,10 +46,11 @@ registry lists them.
 
 The name Open World Laws and its logo are not licensed under either
 licence: see TRADEMARKS.md. The logo's source files are in brand/,
-and neither licence covers them. The name in the logo is outlined from
-the Instrument Serif typeface, Copyright 2022 The Instrument Serif
-Project Authors, which is licensed under the SIL Open Font License
-1.1: https://github.com/Instrument/instrument-serif
+and the site's images in site/ are copies of some of them; neither
+licence covers these files. The name in the logo is outlined from the
+Instrument Serif typeface, Copyright 2022 The Instrument Serif Project
+Authors, which is licensed under the SIL Open Font License 1.1:
+https://github.com/Instrument/instrument-serif
 
 Nothing here is legal advice or an official statement of any law: see
 DISCLAIMER.md.
