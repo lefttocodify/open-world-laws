@@ -251,3 +251,25 @@ Left out of Core for now:
 - **Calendar tables**, with the first jurisdiction whose laws are dated in another calendar.
 - **A blocker for a part not shown.** When an undetermined part meets a not applicable, "no rule" or delegated part, the combination shows only the first; a blocker that records the other would need a change to the cell contract. None of the 38 topics needs it to be written honestly: each keeps its parts in outcomes of their own, as `Appointment` does, so a part with no rule stands beside an undetermined one instead of being combined with it.
 - **Thresholds that fall from ballot to ballot**, as where a legislature needs two thirds of its members in the first three ballots and three fifths after, are not a step of their own. A vote has one list of thresholds, so a cell writes the first ballots' in its general branch and the later ones as an exception on a local fact that says which ballot it is.
+
+## The government topics
+
+The `gov.*` topics beyond the first five are defined on the Core above, each in its own module under `OWL/Topics/Gov/`, with a Zedland cell and, where a city's answer shows something the national one cannot, a Harbour City cell. Each module's comment gives the question, the standard facts, the answer, what silence means, the checklist where there is one, the four kinds of state the definition was tested against (a presidential republic, a parliamentary monarchy, a one-party state and a federation), and what version 1 leaves out.
+
+| Topic | Answer |
+| --- | --- |
+| `gov.judiciary.apex-court` | `routes`, an outcome of a list of `Route`s, compared as a set |
+| `gov.judiciary.judge-selection` | Core's `Appointment` |
+| `gov.prosecution.chief` | An `Appointment`, and the actors who may instruct the chief prosecutor in a case and in general |
+| `gov.elections.management-body` | The actor that runs the elections, and the routes of its members |
+| `gov.oversight.supreme-audit` | An `Appointment` for the head of the body, and the actors it reports to |
+| `gov.oversight.ombudsman` | Core's `Appointment`, and "no rule" where no law sets up the office |
+
+Decisions in these topics:
+
+- **The apex court is the court that reviews laws.** Where a constitutional court sits apart from the highest ordinary court, the topic asks about the constitutional court, and otherwise about the highest court. A seat filled directly as the court's president, as a chief justice nominated to that seat, is a route of its own; a president chosen from among the judges is left out.
+- **A judge's term, for a law that refers to it.** A law may give another office the term of a judge of the apex court, as Zedland's gives its Prosecutor General. The apex-court topic gives `Answer.tenure`, the term that every route gives, so a cell takes it with `Outcome.bind` and writes no list operation of its own; where the routes give different terms, the referring law does not say which it means, and the answer is a gap.
+- **The standard judge is a judge of first instance.** Judge selection asks about the post most judges hold first: a permanent post in the ordinary courts of first instance. A cell gives judges of other courts as exceptions on facts of its own.
+- **Instructions to a prosecutor are two lists of actors.** Who may instruct the chief prosecutor in a particular case and who may give general instructions are asked apart, since laws that allow the second often forbid the first. An empty list says that the text forbids it, and silence is "no rule".
+- **An election body's members come by routes, as a court's judges do.** A member drawn by lot is put forward by no one, so that route's nomination is not applicable. Where a ministry runs the elections, the routes are not applicable, since no body is set up for them.
+- **An office that does not exist is "no rule".** Where no law sets up an ombudsman, or a public audit body, nothing stands in its place for a "not applicable" answer to cite, so the answer is "no rule", resting on the searches made.
