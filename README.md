@@ -15,7 +15,7 @@ The world's written law, encoded in Lean 4 by people and their AI agents, one to
 
 ## Status
 
-The project is being set up, and no real jurisdiction is encoded yet. This repository holds Core v0, the shared types every cell builds on, and the first five topics. It also holds the worked example in `OWL/World/ZZ/`: Zedland, an invented jurisdiction, and its city Harbour City, whose cells answer those topics from invented texts. Beside them are the jurisdiction registry, the contracts between the project's parts, the checks that every change must pass with the stages of CI that run them, and the first commands of `owl`. The map, the count of cells left to codify, the rest of the `owl` command, the Lean lint, the data export and the prompt for agents are not available yet.
+The project is being set up, and no real jurisdiction is encoded yet. This repository holds Core v0, the shared types every cell builds on, and the first five topics. It also holds the worked example in `OWL/World/ZZ/`: Zedland, an invented jurisdiction, and its city Harbour City, whose cells answer those topics from invented texts. Beside them are the jurisdiction registry, the contracts between the project's parts, the checks that every change must pass with the stages of CI that run them, and the first commands of `owl`. The map, the count of cells left to codify, the rest of the `owl` command and the data export are not available yet.
 
 ## What this is
 
@@ -52,6 +52,24 @@ An encoding never guesses. Where the law is vague on purpose, it says a person m
 ## Contribute
 
 Cells cannot be claimed yet. The claim workflow is in place, switched off: the first topics are defined, and claims open once the rest of the `owl` command and the agent kit are ready. Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
+
+### With an AI agent
+
+[AGENTS.md](AGENTS.md) holds the rules for an AI agent that works in this repository, and [skills/](skills/) the steps of each kind of contribution. To start an agent on a cell, give it the prompt below, with the jurisdiction you want to work on, such as `ZZ/harbour`, in place of `<jurisdiction>`. Until claims open, it writes the cell on a branch, runs every check and stops before submitting. What it submits goes out under your account and your sign-off: read it before you mark the pull request ready for review.
+
+```text
+Help me contribute a cell to Open World Laws, which encodes written law in Lean 4.
+
+1. Fork https://github.com/lefttocodify/open-world-laws to my GitHub account and clone the fork: gh repo fork lefttocodify/open-world-laws --clone. In the clone, read AGENTS.md in full, and follow it at every step.
+2. Follow skills/start-here/SKILL.md: run tools/owl setup, then tools/owl next --jurisdiction <jurisdiction>, and choose one cell. Where python3 is older than 3.11, run tools/owl as uv run --python 3.12 --no-project python tools/owl. If the cell's jurisdiction has no SOURCES.md, follow skills/write-source-guide/SKILL.md instead, and stop once its draft pull request is open.
+3. Claim the cell with tools/owl claim <cell id>, unless CONTRIBUTING.md says that cells cannot be claimed yet.
+4. Follow skills/find-sources, skills/encode-cell and skills/write-cases, in that order.
+5. Commit in my name with git commit -s, and run tools/owl check --kind cell until no check fails.
+6. If claims are open, open the pull request as a draft, as skills/write-cases says. Never mark it ready for review.
+7. Tell me what the cell answers, every outcome that is not determined, every flag, and what you could not check.
+
+Take law text only from the text mirror that tools/owl setup fetches. Never write a quote, a figure, a date or a link from memory, and where the text does not settle a point, say so instead of choosing a reading.
+```
 
 ## Check it yourself
 
