@@ -190,7 +190,7 @@ def forms : List Form :=
    { name := "rounding", required := [("step", .number), ("mode", .term)] },
    { name := "band", required := [("above", .term), ("rate", .term)] },
    { name := "schedule", required := [("bands", .term), ("marginal", .term)] },
-   { name := "route", required := [("seats", .number), ("appointment", .term)] },
+   { name := "route", required := [("seats", .term), ("appointment", .term)] },
    { name := "vote-threshold", required := [("share", .term), ("base", .term), ("bound", .term)] },
    { name := "branch", required := [("name", .text), ("summary", .text), ("basis", .term),
       ("outcome", .term)], optional := [("searched", .term)] },

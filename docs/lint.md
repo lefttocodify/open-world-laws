@@ -106,7 +106,7 @@ A cell's `Local.lean`, `Encoding.lean` and `Cases.lean`, the `Cases.lean` of its
 | `rounding` | `Rounding` | **step**, mode |
 | `band` | `Band` | above, rate |
 | `schedule` | `Schedule` | bands, marginal |
-| `route` | `Route` | **seats**, appointment |
+| `route` | `Route` | seats, appointment |
 | `vote-threshold` | `VoteThreshold` | share, base, bound |
 | `branch` | `Branch` | **name**, **summary**, basis, outcome, optional searched |
 | `exception` | `Exception` | **name**, **summary**, basis, outcome, applies, optional searched |
