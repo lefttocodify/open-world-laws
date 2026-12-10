@@ -10,6 +10,13 @@ Harbour City Council publishes its bylaws at `council.harbour.zz.example`, under
 
 A provision is a numbered section of a bylaw. Provision ids are the bylaw's short name and the number: `wage-bylaw/2`.
 
+## Bylaws the cells rely on
+
+| Bylaw | Id in the mirror | In force |
+| --- | --- | --- |
+| Majority Bylaw 2026 | `majority-bylaw` | 1 January 2026 |
+| Minimum Wage Bylaw 2026 | `wage-bylaw` | 1 July 2026 |
+
 ## Relation to Zedland
 
-Harbour City is a city of Zedland, under section 2 of Zedland's Cities Act 2025. Section 6 of Zedland's Wage Act 2025 lets a city set a minimum wage higher than the national rate; Zedland's `Interactions.lean` records it as a floor.
+Harbour City is a city of Zedland, under section 2 of Zedland's Cities Act 2025. Section 6 of Zedland's Wage Act 2025 lets a city set a minimum wage higher than the national rate; Zedland's `Interactions.lean` records it as a floor. From 1 January 2026 section 4 of Zedland's Civil Status Act 2003 leaves the age of majority to each city, for the persons domiciled in it; Zedland's `Interactions.lean` records the topic as exclusive to the tiers below.

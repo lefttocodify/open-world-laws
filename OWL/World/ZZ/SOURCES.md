@@ -18,10 +18,16 @@ A provision is a numbered section of an act or a numbered article of the constit
 
 | Instrument | Id in the mirror | Rank | In force |
 | --- | --- | --- | --- |
+| National Service Act 1990 | `national-service-act` | statute | 1 July 1990 |
+| Nationality Act 1999 | `nationality-act` | statute | 1 October 1999 |
 | Constitution of Zedland | `constitution` | constitution | 1 January 2001 |
+| Civil Status Act 2003 | `civil-status-act` | statute | 1 July 2003 |
+| Youth Justice Act 2008 | `youth-justice-act` | statute | 1 September 2008 |
 | Emergency Powers Act 2010 | `emergency-act` | statute | 1 June 2010 |
 | Political Parties Act 2015 | `party-act` | statute | 1 January 2016 |
 | Wage Act 2025 | `wage-act` | statute | 1 January 2026 |
 | Cities Act 2025 | `cities-act` | statute | 1 January 2026 |
 
 The Wage Amendment Act 2026 changes section 3 of the Wage Act from 1 January 2027. The mirror holds the consolidated text of that version, which is not authentic.
+
+The National Service Amendment Act 2014 inserts section 4 of the National Service Act from 1 January 2015, and the Cities Act 2025 changes section 4 of the Civil Status Act from 1 January 2026, leaving the age of majority to each city. The mirror holds the consolidated texts of those versions, which are not authentic.
