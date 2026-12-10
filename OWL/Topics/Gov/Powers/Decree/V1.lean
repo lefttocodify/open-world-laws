@@ -14,10 +14,10 @@ The topic `gov.powers.decree`.
   fact of its own.
 - Answer: three outcomes. `make` is the procedure that makes a decree, in order, such as a
   decision of the government, or the head of state's decision on the government's proposal.
-  `matters` says what a decree may deal with: `only` the matters listed, or `allBut` the matters
-  listed, as Core's `Matter` names them. `approve` is the procedure by which the legislature must
-  approve a decree for it to stay in force, with any deadline as a `deadline` step; empty where no
-  approval is needed.
+  `matters` says what a decree may deal with, as Core's `Among` of its `Matter`s: `only` the
+  matters listed, or `allBut` the matters listed. `approve` is the procedure by which the
+  legislature must approve a decree for it to stay in force, with any deadline as a `deadline`
+  step; empty where no approval is needed.
 - Silence: where no text gives the executive a power to make decrees with the force of an act,
   the whole answer is `noRule`, resting on the searches made. Where the text gives the power and
   excludes no matter, `matters` is `allBut` the empty list, citing the power. Where it says
@@ -44,32 +44,12 @@ namespace OWL.Topics.Gov.Powers.Decree.V1
 
 open OWL
 
-/-- Which matters a decree may deal with. -/
-inductive Matters where
-  /-- Only these matters. -/
-  | only (matters : List Matter)
-  /-- Every matter but these. -/
-  | allBut (matters : List Matter)
-  deriving DecidableEq, Repr
-
-/-- A list of matters holds no blocker. -/
-instance : HasBlockers Matters := HasBlockers.plain Matters
-
-/-- Whether two lists of matters mean the same: the same kind, with the matters in any order. -/
-def Matters.equal : Matters → Matters → Bool
-  | .only xs, .only ys => Same.sets xs ys
-  | .allBut xs, .allBut ys => Same.sets xs ys
-  | _, _ => false
-
-/-- Lists of matters mean the same as `Matters.equal` says. -/
-instance : Same Matters := ⟨Matters.equal⟩
-
 /-- How the executive makes a decree, on what, and how the legislature approves it. -/
 structure Answer where
   /-- The steps that make a decree, in order. -/
   make : Outcome (List Step)
   /-- Which matters a decree may deal with. -/
-  matters : Outcome Matters
+  matters : Outcome (Among Matter)
   /-- The steps by which the legislature must approve a decree for it to stay in force, in order;
   empty where no approval is needed. -/
   approve : Outcome (List Step)
@@ -87,8 +67,8 @@ instance : Same Answer :=
 /-- Every matter but taxes and the budget is the same answer in either order, and not the same as
 only those two. -/
 theorem matters_are_a_set :
-    Same.same (Matters.allBut [.tax, .budget]) (Matters.allBut [.budget, .tax]) = true ∧
-    Same.same (Matters.allBut [.tax, .budget]) (Matters.only [.tax, .budget]) = false := by
+    Same.same (Among.allBut [Matter.tax, .budget]) (.allBut [.budget, .tax]) = true ∧
+    Same.same (Among.allBut [Matter.tax, .budget]) (.only [.tax, .budget]) = false := by
   decide
 
 /-- The topic `gov.powers.decree`, version 1. -/
