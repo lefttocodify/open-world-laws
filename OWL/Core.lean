@@ -14,6 +14,9 @@ import OWL.Core.Vote
 import OWL.Core.Actor
 import OWL.Core.Ident
 import OWL.Core.Rule
+import OWL.Core.Topic
+import OWL.Core.Need
+import OWL.Core.Cell
 
 /-!
 # Core
