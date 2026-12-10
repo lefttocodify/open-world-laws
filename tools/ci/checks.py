@@ -5,17 +5,21 @@
 
     python tools/ci/checks.py replay --range BASE..HEAD [--image IMAGE]
         Check out each commit of the range in turn, oldest first, and run there the
-        lint, the unit tests and, where the commit has a Lake package, the build, then
-        the axiom audit where the package declares the owl-audit program. With --image
-        the build and the audit run in that container image, with no network; without
-        it, `lake build --wfail` and `lake exe owl-audit axioms` run on this machine.
+        lint, the unit tests and, where the commit has a Lake package, the Lean lint
+        where the commit has one, the build, then the axiom audit where the package
+        declares the owl-audit program. The build runs only once the Lean lint
+        passed. With --image the Lean steps run in that container image, with no
+        network; without it, `lake exe owl-audit lint`, `lake build --wfail` and
+        `lake exe owl-audit axioms` run on this machine.
 
-    python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER]
+    python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER] [--lint-report FILE]
         Run owl check on the pull request of the event, as the check stage does: for
         the kind its description declares, from where it left its base to its head,
         against the pinned mirror, which it fetches into the cache first, or reads
-        from a checkout of it with --mirror. It reads the pull request from the
-        event file GitHub writes, GITHUB_EVENT_PATH.
+        from a checkout of it with --mirror. What the lint found comes from the
+        report the build job wrote, with --lint-report; without it, the lint runs
+        here. It reads the pull request from the event file GitHub writes,
+        GITHUB_EVENT_PATH.
 
 A pull request is replayed so that a commit which does not stand on its own fails.
 Ranges longer than REPLAY_LIMIT commits are not replayed, with a notice.
@@ -46,6 +50,8 @@ LAKE_BUILD = ("lake", "build", "--wfail")
 LAKE_FILES = ("lakefile.toml", "lakefile.lean")
 AUDIT_PROGRAM = "owl-audit"
 AXIOM_AUDIT = ("lake", "exe", AUDIT_PROGRAM, "axioms")
+LEAN_LINT = ("lake", "exe", AUDIT_PROGRAM, "lint")
+LINT_SOURCE = "OWL/Audit/Lint.lean"
 
 Runner = Callable[[Sequence[str], Path], int]
 
@@ -105,6 +111,11 @@ def has_audit(root: Path) -> bool:
     )
 
 
+def has_lint(root: Path) -> bool:
+    """Return whether the package's audit program has the Lean lint."""
+    return has_audit(root) and (root / LINT_SOURCE).is_file()
+
+
 def build_command(
     root: Path, image: str | None, command: Sequence[str] = LAKE_BUILD
 ) -> tuple[str, ...]:
@@ -133,10 +144,11 @@ def build_command(
 
 
 def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]:
-    """Run the lint, the unit tests, the build and the audit in one checkout.
+    """Run the lint, the unit tests, the Lean lint, the build and the audit in one checkout.
 
-    The axiom audit runs after a build that passed, where the package declares it.
-    Return what failed.
+    The Lean lint reads the Lean files before anything builds them, and the build
+    runs only once it passed. The axiom audit runs after a build that passed, where
+    the package declares it. Return what failed.
     """
     failed: list[str] = []
     if runner(LINT, root) != 0:
@@ -144,6 +156,8 @@ def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]
     failed.extend(f"unit tests in {name}" for name in run_tests(root, runner))
     if not has_lake_package(root):
         print("::notice::No Lake package at this commit, so there is nothing to build.")
+    elif has_lint(root) and runner(build_command(root, image, LEAN_LINT), root) != 0:
+        failed.append("Lean lint")
     elif runner(build_command(root, image), root) != 0:
         failed.append("build")
     elif has_audit(root) and runner(build_command(root, image, AXIOM_AUDIT), root) != 0:
@@ -184,7 +198,11 @@ def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) 
 
 
 def check_pull(
-    root: Path, environ: Mapping[str, str], cache: Path, mirror: Path | None = None
+    root: Path,
+    environ: Mapping[str, str],
+    cache: Path,
+    mirror: Path | None = None,
+    lint_report: Path | None = None,
 ) -> int:
     """Run owl check on the pull request of the event, for the kind it declares."""
     try:
@@ -201,7 +219,16 @@ def check_pull(
     if mirror is None:
         print(environment.fetch_mirror(root, cache).detail)
     print(f"Kind: {kind}" + ("" if declared else ", since the description declares none"))
-    context = Context(root, repository, base, head, kind=kind, cache=cache, mirror_folder=mirror)
+    context = Context(
+        root,
+        repository,
+        base,
+        head,
+        kind=kind,
+        cache=cache,
+        mirror_folder=mirror,
+        lint_report=lint_report,
+    )
     return cli.report(owl_checks.run(context))
 
 
@@ -216,6 +243,7 @@ def main(argv: list[str] | None = None) -> int:
     pull_parser = commands.add_parser("pull", help="run owl check on the event's pull request")
     pull_parser.add_argument("--cache", type=Path, required=True, help="where to keep the mirror")
     pull_parser.add_argument("--mirror", type=Path, help="read the mirror from this folder")
+    pull_parser.add_argument("--lint-report", type=Path, help="the report the lint wrote")
     arguments = parser.parse_args(argv)
     root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").strip())
     if arguments.command == "tests":
@@ -224,7 +252,9 @@ def main(argv: list[str] | None = None) -> int:
             print(f"::error::Unit tests failed in {name}")
         return 1 if failed else 0
     if arguments.command == "pull":
-        return check_pull(root, os.environ, arguments.cache, arguments.mirror)
+        return check_pull(
+            root, os.environ, arguments.cache, arguments.mirror, arguments.lint_report
+        )
     return 1 if replay(root, arguments.revisions, arguments.image) else 0
 
 

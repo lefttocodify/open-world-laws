@@ -149,6 +149,34 @@ class CheckTree(unittest.TestCase):
         self.assertEqual(failed, ["build"])
         self.assertNotIn(checks.AXIOM_AUDIT, runner.commands)
 
+    def test_the_lean_lint_runs_before_the_build(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / checks.LINT_SOURCE, "-- the lint\n")
+            runner = Recorder()
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, [])
+        self.assertEqual(
+            runner.commands,
+            [checks.LINT, checks.LEAN_LINT, checks.LAKE_BUILD, checks.AXIOM_AUDIT],
+        )
+
+    def test_nothing_the_lean_lint_rejected_is_built(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / checks.LINT_SOURCE, "-- the lint\n")
+            runner = Recorder(failing=["lint"])
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, ["Lean lint"])
+        self.assertEqual(runner.commands, [checks.LINT, checks.LEAN_LINT])
+
+    def test_the_lean_lint_in_an_image_has_no_network(self) -> None:
+        command = checks.build_command(Path("/repo"), "owl-build", checks.LEAN_LINT)
+        self.assertEqual(command[:5], ("docker", "run", "--rm", "--network", "none"))
+        self.assertEqual(command[-5:], ("owl-build", "lake", "exe", "owl-audit", "lint"))
+
     def test_no_audit_where_the_package_does_not_declare_it(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -266,6 +294,7 @@ class Pull(unittest.TestCase):
                 {"GITHUB_EVENT_PATH": str(self.event)},
                 Path(self.folder.name) / "cache",
                 self.testing.FIXTURE,
+                self.testing.LINT_PASSED,
             )
         return status, output.getvalue()
 

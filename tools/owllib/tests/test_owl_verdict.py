@@ -98,6 +98,7 @@ class Repository(unittest.TestCase):
             request,
             mirror_folder=owl_testing.FIXTURE,
             pinned=owl_testing.FIXTURE_PIN,
+            lint_report=owl_testing.LINT_PASSED,
         )
 
     def statuses(self, request: Request) -> dict[str, str]:
@@ -116,8 +117,32 @@ class HonestPullRequests(Repository):
         decided = verdict.judge(request, found, "success", merged=5)
         self.assertEqual(decided.state, verdict.SUCCESS)
         self.assertFalse(decided.automatic)
-        self.assertIn("not built yet: lint, quote, number, conformance", decided.waiting)
+        self.assertIn("not built yet: quote, number, conformance", decided.waiting)
         self.assertEqual(decided.outputs(), {"state": "success", "automatic": "no", "kind": "cell"})
+
+    def test_without_the_lint_report_the_lint_fails_and_no_lean_runs(self) -> None:
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
+        found = verdict.run_checks(
+            self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
+        )
+        lint = next(item for item in found if item.name == "lint")
+        self.assertEqual(lint.status, FAILED)
+        self.assertEqual(lint.problems, (f"there is no lint report at {verdict.MISSING_REPORT}",))
+        decided = verdict.judge(request, found, "success", merged=5)
+        self.assertEqual(decided.description(), "Failed: lint")
+
+    def test_what_the_lint_rejected_fails_the_verdict(self) -> None:
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
+        found = verdict.run_checks(
+            self.root,
+            request,
+            mirror_folder=owl_testing.FIXTURE,
+            pinned=owl_testing.FIXTURE_PIN,
+            lint_report=owl_testing.LINT_REJECTED,
+        )
+        lint = next(item for item in found if item.name == "lint")
+        self.assertEqual(lint.status, FAILED)
+        self.assertEqual(len(lint.problems), 3)
 
 
 class HostilePullRequests(Repository):
@@ -157,7 +182,11 @@ class HostilePullRequests(Repository):
     def test_a_cell_that_changes_the_build_tooling_still_fails_scope(self) -> None:
         request = self.pull({f"{CELL}/cell.toml": CELL_TOML, "lakefile.toml": 'name = "X"\n'})
         found = verdict.examine(
-            self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
+            self.root,
+            request,
+            mirror_folder=owl_testing.FIXTURE,
+            pinned=owl_testing.FIXTURE_PIN,
+            lint_report=owl_testing.LINT_PASSED,
         )
         scope = next(item for item in found.outcomes if item.name == "scope")
         self.assertEqual(scope.problems, ("outside any cell's folder: lakefile.toml",))

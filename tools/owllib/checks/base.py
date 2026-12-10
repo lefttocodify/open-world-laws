@@ -1,7 +1,8 @@
 """What every check shares: the change it reads, and the outcome it returns.
 
 A check reads a change as data: the commits between a base and a head, through
-owllib.gitdata, and the pinned text mirror, through owllib.mirror. It never runs
+owllib.gitdata, the pinned text mirror, through owllib.mirror, and what the lint
+read in the change's Lean files, through owllib.lintreport. It never runs
 anything the change brings. Its rules come from the repository the tools run from,
 `root`: the schemas in tools/schemas/ and the pin in texts-pin.toml. In the trusted
 verdict, `root` is a checkout of main, so a pull request cannot change the rules it
@@ -15,7 +16,7 @@ from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
 
-from owllib import mirror, pin
+from owllib import lintreport, mirror, pin
 from owllib.gitdata import Change, Commit, Repository, Tree
 
 PASSED = "passed"
@@ -64,6 +65,8 @@ class Context:
         cache: Path | None = None,
         everything: bool = False,
         pinned: pin.Pin | None = None,
+        lint_report: Path | None = None,
+        lint_program: Sequence[str] = lintreport.LINT,
     ) -> None:
         """Check the commits from `base` (excluded) to `head` in `repository`.
 
@@ -79,6 +82,10 @@ class Context:
             everything: check every file a check applies to, not only those changed.
             pinned: read the mirror at this pin, not at the one in root's
                 texts-pin.toml.
+            lint_report: read what the lint found in the head from this file, as
+                the verdict does with the report of its Lean job, instead of
+                running the lint.
+            lint_program: the lint to run, from `root`, when no report is given.
         """
         self.root = root
         self.repository = repository
@@ -90,7 +97,10 @@ class Context:
         self.cache = cache
         self.everything = everything
         self.pinned = pinned
+        self.lint_report = lint_report
+        self.lint_program = tuple(lint_program)
         self._mirror: mirror.Mirror | None = None
+        self._lint: lintreport.Report | None = None
 
     @cached_property
     def changes(self) -> list[Change]:
@@ -125,6 +135,20 @@ class Context:
                 self.pinned or pin.read(self.root), folder=self.mirror_folder, cache=self.cache
             )
         return self._mirror
+
+    def lint(self) -> lintreport.Report:
+        """Return what the lint read in the head's Lean files, from the report or a run.
+
+        Raises:
+            lintreport.LintReportError: there is no valid report, and none could be made.
+        """
+        if self._lint is None:
+            self._lint = (
+                lintreport.load(self.lint_report)
+                if self.lint_report is not None
+                else lintreport.run(self.root, self.head_tree, self.lint_program)
+            )
+        return self._lint
 
 
 Check = Callable[[Context], Outcome]
