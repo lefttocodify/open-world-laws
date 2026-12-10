@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "FI"
+name = "Finland"
+native_names = [
+  { language = "fi", name = "Suomi" },
+  { language = "sv", name = "Finland" },
+]
+aliases = []
+wikidata = "Q33"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

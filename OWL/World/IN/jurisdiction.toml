@@ -1,0 +1,24 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "IN"
+name = "India"
+native_names = [
+  { language = "as", name = "ভাৰত" },
+  { language = "bn", name = "ভারত" },
+  { language = "hi", name = "भारत" },
+  { language = "mag", name = "भारत" },
+  { language = "mr", name = "भारत" },
+  { language = "pi", name = "भारत" },
+  { language = "syl", name = "ꠄꠘ꠆ꠒꠤꠀ" },
+  { language = "ta", name = "இந்தியா" },
+  { language = "ur", name = "بھارت" },
+]
+aliases = []
+wikidata = "Q668"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

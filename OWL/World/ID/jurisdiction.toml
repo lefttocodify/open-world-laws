@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "ID"
+name = "Indonesia"
+native_names = [
+  { language = "en", name = "Indonesia" },
+  { language = "id", name = "Indonesia" },
+  { language = "ms", name = "Indonesia" },
+]
+aliases = []
+wikidata = "Q252"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

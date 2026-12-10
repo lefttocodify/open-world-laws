@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "PY"
+name = "Paraguay"
+native_names = [
+  { language = "es", name = "Paraguay" },
+  { language = "gn", name = "Paraguái" },
+]
+aliases = []
+wikidata = "Q733"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

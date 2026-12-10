@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "GH"
+name = "Ghana"
+native_names = [
+  { language = "dag", name = "Ghana" },
+  { language = "tw", name = "Ghana" },
+]
+aliases = []
+wikidata = "Q117"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "NE"
+name = "Niger"
+native_names = [
+  { language = "ha", name = "Nijar" },
+]
+aliases = []
+wikidata = "Q1032"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MV"
+name = "Maldives"
+native_names = [
+  { language = "dv", name = "ދިވެހިރާއްޖެ" },
+]
+aliases = []
+wikidata = "Q826"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

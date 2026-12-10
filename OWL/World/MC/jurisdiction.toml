@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MC"
+name = "Monaco"
+native_names = [
+  { language = "fr", name = "Monaco" },
+  { language = "lij", name = "Principatu de Mu̍negu" },
+  { language = "oc", name = "Mónegue" },
+]
+aliases = []
+wikidata = "Q235"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

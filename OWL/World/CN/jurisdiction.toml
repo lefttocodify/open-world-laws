@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "CN"
+name = "People's Republic of China"
+native_names = [
+  { language = "zh", name = "中华人民共和国" },
+]
+aliases = []
+wikidata = "Q148"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

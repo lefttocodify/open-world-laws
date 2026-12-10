@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "VN"
+name = "Vietnam"
+native_names = [
+  { language = "vi", name = "Việt Nam" },
+]
+aliases = []
+wikidata = "Q881"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

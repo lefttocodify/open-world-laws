@@ -1,0 +1,19 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "CH"
+name = "Switzerland"
+native_names = [
+  { language = "de", name = "Schweiz" },
+  { language = "fr", name = "Suisse" },
+  { language = "it", name = "Svizzera" },
+  { language = "rm", name = "Svizra" },
+]
+aliases = []
+wikidata = "Q39"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

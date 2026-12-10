@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "LK"
+name = "Sri Lanka"
+native_names = [
+  { language = "si", name = "ශ්රී ලංකාව" },
+  { language = "ta", name = "இலங்கை" },
+]
+aliases = []
+wikidata = "Q854"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

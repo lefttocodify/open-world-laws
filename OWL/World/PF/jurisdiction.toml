@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "PF"
+name = "French Polynesia"
+native_names = [
+  { language = "fr", name = "Polynésie française" },
+  { language = "ty", name = "Pōrīnetia farāni" },
+]
+aliases = []
+wikidata = "Q30971"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

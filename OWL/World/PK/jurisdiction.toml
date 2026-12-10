@@ -1,0 +1,23 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "PK"
+name = "Pakistan"
+native_names = [
+  { language = "brh", name = "Pákistán" },
+  { language = "en", name = "Pakistan" },
+  { language = "ks", name = "پٲکِستان" },
+  { language = "pa", name = "ਪਾਕਿਸਤਾਨ" },
+  { language = "ps", name = "پاکستان" },
+  { language = "sd", name = "پاڪستان" },
+  { language = "skr", name = "پاکستان" },
+  { language = "ur", name = "پاکستان" },
+]
+aliases = []
+wikidata = "Q843"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MX"
+name = "Mexico"
+native_names = [
+  { language = "es", name = "México" },
+  { language = "nah", name = "Mexko" },
+]
+aliases = []
+wikidata = "Q96"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "SK"
+name = "Slovakia"
+native_names = [
+  { language = "sk", name = "Slovensko" },
+]
+aliases = []
+wikidata = "Q214"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

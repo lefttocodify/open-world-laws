@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "VC"
+name = "Saint Vincent and the Grenadines"
+native_names = [
+  { language = "en", name = "Saint Vincent and the Grenadines" },
+]
+aliases = []
+wikidata = "Q757"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "KM"
+name = "Comoros"
+native_names = [
+  { language = "ar", name = "جزر القمر" },
+  { language = "fr", name = "Comores" },
+]
+aliases = []
+wikidata = "Q970"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

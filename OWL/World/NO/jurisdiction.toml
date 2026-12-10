@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "NO"
+name = "Norway"
+native_names = [
+  { language = "nb", name = "Norge" },
+  { language = "nn", name = "Noreg" },
+]
+aliases = []
+wikidata = "Q20"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

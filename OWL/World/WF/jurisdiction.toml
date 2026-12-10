@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "WF"
+name = "Wallis and Futuna"
+native_names = [
+  { language = "fr", name = "Wallis-et-Futuna" },
+]
+aliases = []
+wikidata = "Q35555"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

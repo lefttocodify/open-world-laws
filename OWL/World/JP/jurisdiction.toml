@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "JP"
+name = "Japan"
+native_names = [
+  { language = "ja", name = "日本" },
+]
+aliases = []
+wikidata = "Q17"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MZ"
+name = "Mozambique"
+native_names = [
+  { language = "pt", name = "Moçambique" },
+  { language = "sw", name = "Msumbiji" },
+]
+aliases = []
+wikidata = "Q1029"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

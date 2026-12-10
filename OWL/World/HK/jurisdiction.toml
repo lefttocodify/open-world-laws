@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "HK"
+name = "Hong Kong"
+native_names = [
+  { language = "zh", name = "香港" },
+]
+aliases = []
+wikidata = "Q8646"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

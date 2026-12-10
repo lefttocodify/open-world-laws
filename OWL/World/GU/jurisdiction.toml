@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "GU"
+name = "Guam"
+native_names = [
+  { language = "ch", name = "Guåhan" },
+  { language = "en", name = "Guam" },
+]
+aliases = []
+wikidata = "Q16635"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

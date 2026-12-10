@@ -66,8 +66,10 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | Path | Holds |
 | --- | --- |
 | `OWL/Core.lean` | Core: the shared types every topic and cell builds on. Empty for now |
-| `OWL/Topics/`, `OWL/World/`, `OWL/Queries/`, `OWL/Audit/` | Not created yet: the topics, one folder per jurisdiction, the questions asked across jurisdictions, and the lint, the axiom audit and the data export |
+| `OWL/World/` | One folder per jurisdiction, each with its registry entry, `jurisdiction.toml`. Every ISO 3166-1 entry has its own folder at the top level |
+| `OWL/Topics/`, `OWL/Queries/`, `OWL/Audit/` | Not created yet: the topics, the questions asked across jurisdictions, and the lint, the axiom audit and the data export |
 | `tools/schemas/` | The contracts between the project's parts, each with a made-up example |
+| `tools/registry/` | The tool that seeded the jurisdiction registry, and the data it read |
 | `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the script CI runs |
 | `texts-pin.toml` | The commit of the text mirror that the checks read. Nothing is pinned yet |
 | `site/` | The site: one static page for now, without the map |

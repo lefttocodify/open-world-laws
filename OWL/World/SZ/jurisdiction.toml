@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "SZ"
+name = "Eswatini"
+native_names = [
+  { language = "ss", name = "Umbuso weSwatini" },
+]
+aliases = []
+wikidata = "Q1050"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

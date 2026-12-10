@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "KR"
+name = "South Korea"
+native_names = [
+  { language = "ko", name = "대한민국" },
+]
+aliases = []
+wikidata = "Q884"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

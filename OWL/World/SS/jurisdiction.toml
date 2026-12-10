@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "SS"
+name = "South Sudan"
+native_names = [
+  { language = "ar", name = "جنوب السودان" },
+  { language = "en", name = "South Sudan" },
+]
+aliases = []
+wikidata = "Q958"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []
