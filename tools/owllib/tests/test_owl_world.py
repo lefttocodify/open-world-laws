@@ -1,0 +1,125 @@
+"""Tests for the world a checkout describes: jurisdictions, topics and merged cells."""
+
+from __future__ import annotations
+
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from owllib import world
+from owllib.tests import owl_testing
+
+ROOT = owl_testing.TOOLS.parent
+MINIMUM_WAGE = "labor.minimum-wage"
+TERM_LIMIT = "gov.head-of-state.term-limit"
+
+
+class TopicIds(unittest.TestCase):
+    def test_read_back_from_folders(self) -> None:
+        cases = {
+            ("Labor", "MinimumWage"): MINIMUM_WAGE,
+            ("Gov", "HeadOfState", "TermLimit"): TERM_LIMIT,
+            ("Gov", "Office", "EligibilityAge"): "gov.office.eligibility-age",
+        }
+        for folders, topic in cases.items():
+            with self.subTest(topic=topic):
+                self.assertEqual(world.topic_id(folders), topic)
+
+
+class Read(unittest.TestCase):
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name)
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def test_a_small_world(self) -> None:
+        owl_testing.make_world(self.root, merged=["ZZ:labor.minimum-wage"])
+        owl_testing.write(
+            self.root,
+            {
+                "OWL/Topics/Labor/MinimumWage/V2.lean": "-- a later version\n",
+                "OWL/Topics/README.md": "not a topic\n",
+                "OWL/Topics/Labor/notes/V1.lean": "a folder that is no topic\n",
+                "OWL/Topics/Labor/MinimumWage/V0.lean": "no version 0\n",
+            },
+        )
+        found = world.read(self.root)
+        self.assertEqual(set(found.jurisdictions), {"ZZ", "ZZ/harbour", "AQ"})
+        self.assertEqual(found.topics, {MINIMUM_WAGE: 2, TERM_LIMIT: 1})
+        self.assertEqual(found.merged, frozenset({"ZZ:labor.minimum-wage"}))
+
+    def test_refusals(self) -> None:
+        owl_testing.make_world(
+            self.root,
+            places={"ZZ": True, "AQ": False, "XX": True, "YY": True},
+            blocked={"XX": [MINIMUM_WAGE], "YY": ["*"]},
+            merged=["ZZ:gov.head-of-state.term-limit"],
+        )
+        found = world.read(self.root)
+        cases = {
+            "ZZ:labor.minimum-wage": None,
+            "ZZ labor": "is not a cell id",
+            "QQ:labor.minimum-wage": "QQ is not in the registry",
+            "AQ:labor.minimum-wage": "no law of its own",
+            "ZZ:labor.overtime": "is not a topic defined in OWL/Topics/",
+            "XX:labor.minimum-wage": "is blocked: No source",
+            "XX:gov.head-of-state.term-limit": None,
+            "YY:gov.head-of-state.term-limit": "is blocked",
+            "ZZ:gov.head-of-state.term-limit": "has merged",
+        }
+        for cell, reason in cases.items():
+            with self.subTest(cell=cell):
+                refusal = found.refusal(cell)
+                if reason is None:
+                    self.assertIsNone(refusal)
+                else:
+                    self.assertIn(reason, refusal or "")
+
+    def test_open_cells_a_place_first_then_below_it(self) -> None:
+        owl_testing.make_world(
+            self.root,
+            places={"ZZ": True, "ZZ/harbour": True, "ZY": True, "ZZ-AB": True},
+            merged=["ZZ:labor.minimum-wage"],
+        )
+        found = world.read(self.root)
+        self.assertEqual(
+            found.open_cells("ZZ"),
+            [
+                "ZZ:gov.head-of-state.term-limit",
+                "ZZ-AB:gov.head-of-state.term-limit",
+                "ZZ-AB:labor.minimum-wage",
+                "ZZ/harbour:gov.head-of-state.term-limit",
+                "ZZ/harbour:labor.minimum-wage",
+            ],
+        )
+        self.assertEqual(
+            found.open_cells("ZZ/harbour", MINIMUM_WAGE), ["ZZ/harbour:labor.minimum-wage"]
+        )
+        self.assertEqual(len(found.open_cells()), 7)
+
+    def test_an_entry_that_cannot_be_read(self) -> None:
+        cases = {
+            "not toml": "id = \n",
+            "no own_law": 'id = "ZZ"\n',
+            "a bad block": 'id = "ZZ"\nown_law = true\nblocked = [{ topic = 1 }]\n',
+        }
+        for name, text in cases.items():
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as folder:
+                owl_testing.write(Path(folder), {"OWL/World/ZZ/jurisdiction.toml": text})
+                with self.assertRaises(world.WorldError):
+                    world.read(Path(folder))
+
+    def test_the_repository(self) -> None:
+        found = world.read(ROOT)
+        self.assertGreaterEqual(len(found.jurisdictions), 249)
+        self.assertFalse(found.jurisdictions["AQ"].own_law)
+        self.assertTrue(found.jurisdictions["ES"].own_law)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,4 +1,4 @@
-"""What the tests of owllib share: the mirror fixture, and small git repositories.
+"""What the tests of owllib share: the mirror fixture, small git repositories and worlds.
 
 fixtures/texts/ holds the invented Zedland files of the real text mirror, copied
 byte for byte from the commit below: manifest.json, the manifest's parts and files
@@ -11,9 +11,10 @@ from __future__ import annotations
 import os
 import shutil
 import subprocess
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 
+from owllib import ids
 from owllib.pin import Pin
 
 TOOLS = Path(__file__).resolve().parents[2]
@@ -96,3 +97,30 @@ def copy_fixture(target: Path) -> Path:
     """Copy the mirror fixture to `target` and return it."""
     shutil.copytree(FIXTURE, target)
     return target
+
+
+def make_world(
+    root: Path,
+    *,
+    places: Mapping[str, bool] | None = None,
+    topics: Sequence[str] = ("labor.minimum-wage", "gov.head-of-state.term-limit"),
+    blocked: Mapping[str, Sequence[str]] | None = None,
+    merged: Sequence[str] = (),
+) -> Path:
+    """Write a small world under `root`: registry entries, topics and merged cells."""
+    files: dict[str, str | bytes | None] = {}
+    for place, own_law in (places or {"ZZ": True, "ZZ/harbour": True, "AQ": False}).items():
+        blocks = "".join(
+            f'\n[[blocked]]\ntopic = "{topic}"\nreason = "No source the mirror can import."\n'
+            for topic in (blocked or {}).get(place, ())
+        )
+        files[ids.registry_path(place)] = (
+            f'schema = "jurisdiction/1"\nid = "{place}"\n'
+            f"own_law = {'true' if own_law else 'false'}\n{blocks}"
+        )
+    for topic in topics:
+        files[ids.topic_module(topic, 1)] = "-- a topic\n"
+    for cell in merged:
+        files[f"{ids.cell_folder(cell)}/{ids.CELL_FILE}"] = f'id = "{cell}"\n'
+    write(root, files)
+    return root
