@@ -21,6 +21,8 @@ A provision is a numbered section of an act or a numbered article of the constit
 | National Service Act 1990 | `national-service-act` | statute | 1 July 1990 |
 | Nationality Act 1999 | `nationality-act` | statute | 1 October 1999 |
 | Constitution of Zedland | `constitution` | constitution | 1 January 2001 |
+| Courts Act 2000 | `courts-act` | statute | 1 January 2001 |
+| Electoral Commission Act 2000 | `electoral-commission-act` | statute | 1 January 2001 |
 | Civil Status Act 2003 | `civil-status-act` | statute | 1 July 2003 |
 | Elections Act 2005 | `elections-act` | statute | 1 July 2005 |
 | Youth Justice Act 2008 | `youth-justice-act` | statute | 1 September 2008 |
