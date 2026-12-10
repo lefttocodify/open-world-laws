@@ -8,16 +8,19 @@ failing in some other way.
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import webbrowser
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
-from owllib import checks, environment, mirror, pin, request
+from owllib import checks, claiming, environment, mirror, pin, request, world
 from owllib.checks import base as check_base
 from owllib.checks.scope import KINDS
 from owllib.gitdata import GitError, Repository
+from owllib.github import REPOSITORY, GitHub, GitHubError
 
 ROOT = Path(__file__).resolve().parents[2]
 FAILED = 1
@@ -33,22 +36,6 @@ class Pending:
 
 
 PENDING: dict[str, Pending] = {
-    "next": Pending(
-        "List open cells, filtered by jurisdiction or topic",
-        "the claim workflow, which arrives in the next pull request of the tools",
-    ),
-    "claim": Pending(
-        "Open a claim on a cell",
-        "the claim workflow, which arrives in the next pull request of the tools",
-    ),
-    "release": Pending(
-        "Give up a claim, with the reason",
-        "the claim workflow, which arrives in the next pull request of the tools",
-    ),
-    "status": Pending(
-        "Show your claims and pull requests",
-        "the claim workflow, which arrives in the next pull request of the tools",
-    ),
     "new-guide": Pending(
         "Create a source guide from the template, for a jurisdiction that has none",
         "the template of a source guide, which follows the first guide, Spain's",
@@ -197,6 +184,54 @@ def command_request_source(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def github() -> GitHub:
+    """Return the GitHub calls on the project's repository, or on OWL_REPOSITORY."""
+    return GitHub(os.environ.get("OWL_REPOSITORY") or REPOSITORY)
+
+
+def on_github(command: Callable[[], int], name: str) -> int:
+    """Run a command that calls GitHub, and report what stops it."""
+    try:
+        return command()
+    except (GitHubError, world.WorldError) as error:
+        print(f"owl {name}: {error}")
+        return FAILED
+
+
+def command_next(arguments: argparse.Namespace) -> int:
+    """List the cells that can be claimed: a place's own first, then in id order."""
+    return on_github(
+        lambda: claiming.next_cells(
+            arguments.root,
+            github(),
+            jurisdiction=arguments.jurisdiction,
+            topic=arguments.topic,
+            limit=arguments.limit,
+        ),
+        "next",
+    )
+
+
+def command_claim(arguments: argparse.Namespace) -> int:
+    """Open a claim on a cell; the claim workflow grants or refuses it."""
+    return on_github(
+        lambda: claiming.claim(arguments.root, github(), arguments.cell, arguments.notes), "claim"
+    )
+
+
+def command_release(arguments: argparse.Namespace) -> int:
+    """Give up your claim on a cell, with the reason, for the next person."""
+    return on_github(
+        lambda: claiming.release(github(), arguments.cell, arguments.reason), "release"
+    )
+
+
+def command_status(arguments: argparse.Namespace) -> int:
+    """Show your open claims and pull requests."""
+    del arguments
+    return on_github(lambda: claiming.status(github(), datetime.now(UTC)), "status")
+
+
 def command_pending(arguments: argparse.Namespace) -> int:
     """Say that a command is not built yet, and what it waits for."""
     pending = PENDING[arguments.command]
@@ -257,6 +292,33 @@ def build_parser() -> argparse.ArgumentParser:
     source.add_argument("--why", default="", help="what you need the text for")
     source.add_argument("--no-browser", action="store_true", help="print the address only")
     source.set_defaults(handler=command_request_source)
+
+    following = commands.add_parser(
+        "next", help="list the cells that can be claimed", description=command_next.__doc__
+    )
+    following.add_argument("--jurisdiction", help="a place, such as JP; the places below it too")
+    following.add_argument("--topic", help="a topic, such as labor.minimum-wage")
+    following.add_argument("--limit", type=int, default=20, help="how many to list (default: 20)")
+    following.set_defaults(handler=command_next)
+
+    claim = commands.add_parser(
+        "claim", help="open a claim on a cell", description=command_claim.__doc__
+    )
+    claim.add_argument("cell", help="the cell id, such as JP:labor.minimum-wage")
+    claim.add_argument("--notes", default="", help="anything the next person should know")
+    claim.set_defaults(handler=command_claim)
+
+    release = commands.add_parser(
+        "release", help="give up a claim, with the reason", description=command_release.__doc__
+    )
+    release.add_argument("cell", help="the cell id of your claim")
+    release.add_argument("--reason", required=True, help="why, for the next person")
+    release.set_defaults(handler=command_release)
+
+    status = commands.add_parser(
+        "status", help="show your claims and pull requests", description=command_status.__doc__
+    )
+    status.set_defaults(handler=command_status)
 
     for name, pending in PENDING.items():
         command = commands.add_parser(
