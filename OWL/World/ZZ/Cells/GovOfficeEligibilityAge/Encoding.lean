@@ -36,8 +36,8 @@ def since2001 : Rule Local Answer :=
         basis := [a20, a21, a32]
         outcome := fun _ _ =>
           .determined
-            { headOfState := .determined 40 [a32]
-              lowerChamber := .determined 21 [a21]
+            { headOfState := .determined { years := 40 } [a32]
+              lowerChamber := .determined { years := 21 } [a21]
               upperChamber := .notApplicable "Zedland's legislature has a single chamber." [a20] }
             [a20, a21, a32] } }
 
