@@ -1,0 +1,127 @@
+"""Tests of the check of the export's data files, and of the upload's settings."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from owllib import exported
+from owllib.tests import owl_testing
+
+EXAMPLES = owl_testing.TOOLS / "schemas" / "examples"
+PLACES = {
+    "board.json": "board.json",
+    "cell.json": "cells/ZZ/labor.minimum-wage.json",
+    "matrix.json": "matrix/labor.minimum-wage/1.json",
+}
+
+
+def example(name: str) -> dict[str, Any]:
+    """Return an example of the export, as the export would write it: with no fixture."""
+    data: dict[str, Any] = json.loads((EXAMPLES / name).read_text(encoding="utf-8"))
+    data.pop("fixture", None)
+    return data
+
+
+class Paths(unittest.TestCase):
+    def test_each_file_has_its_contract(self) -> None:
+        expected = {
+            "board.json": "board",
+            "cells/ZZ/labor.minimum-wage.json": "cell",
+            "cells/US-WA/seattle/labor.minimum-wage.json": "cell",
+            "matrix/labor.minimum-wage/1.json": "matrix",
+            "matrix/labor.minimum-wage/0.json": None,
+            "cells/ZZ/labor.minimum-wage.toml": None,
+            "cells/../labor.minimum-wage.json": None,
+            "index.html": None,
+        }
+        for path, contract in expected.items():
+            with self.subTest(path):
+                self.assertEqual(exported.contract_of(path), contract)
+
+
+class Folders(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.folder = Path(self.temporary.name)
+
+    def tearDown(self) -> None:
+        self.temporary.cleanup()
+
+    def write(self, path: str, data: object) -> None:
+        """Write one file of the export."""
+        target = self.folder / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(data), encoding="utf-8")
+
+    def test_the_examples_pass_where_the_export_writes_them(self) -> None:
+        for name, path in PLACES.items():
+            self.write(path, example(name))
+        report = exported.check(self.folder)
+        self.assertEqual((report.files, report.problems), (3, ()))
+
+    def test_an_empty_folder_holds_nothing_wrong(self) -> None:
+        self.assertTrue(exported.check(self.folder).passed)
+
+    def test_files_that_break_their_contract_are_named(self) -> None:
+        cell = example("cell.json")
+        matrix = example("matrix.json")
+        self.write("cells/ZZ/gov.parties.pluralism.json", cell)
+        self.write("matrix/labor.minimum-wage/2.json", matrix)
+        self.write("cells/ZZ/labor.minimum-wage.json", {**cell, "schema": "cell/2"})
+        self.write("matrix/gov.parties.pluralism/1.json", [matrix])
+        (self.folder / "cells/ZZ/notes.json").write_text("{", encoding="utf-8")
+        (self.folder / "link.json").symlink_to(self.folder / "cells/ZZ/notes.json")
+        problems = "\n".join(exported.check(self.folder).problems)
+        for expected in (
+            "cells/ZZ/gov.parties.pluralism.json: holds ZZ:labor.minimum-wage",
+            "matrix/labor.minimum-wage/2.json: holds another topic or version",
+            "cells/ZZ/labor.minimum-wage.json: ",
+            "matrix/gov.parties.pluralism/1.json: does not hold one JSON object",
+            "cells/ZZ/notes.json: not a file the export writes",
+            "link.json: not a plain file",
+            "board.json is missing",
+        ):
+            with self.subTest(expected):
+                self.assertIn(expected, problems)
+
+
+class Upload(unittest.TestCase):
+    def setUp(self) -> None:
+        self.settings = {
+            "CLOUDFLARE_ACCOUNT_ID": "0123456789abcdef0123456789abcdef",
+            "R2_ACCESS_KEY_ID": "key",
+            "R2_SECRET_ACCESS_KEY": "-".join(("made", "up")),
+            "OWL_DATA_BUCKET": "owl-data",
+        }
+
+    def test_no_upload_until_every_setting_exists(self) -> None:
+        for missing in self.settings:
+            with self.subTest(missing):
+                partial = {key: value for key, value in self.settings.items() if key != missing}
+                self.assertIsNone(exported.upload_plan(Path("data"), partial))
+
+    def test_the_upload_syncs_the_folder_to_the_bucket(self) -> None:
+        plan = exported.upload_plan(Path("data"), self.settings)
+        assert plan is not None
+        self.assertEqual(plan.command[:5], ("aws", "s3", "sync", "data", "s3://owl-data/"))
+        self.assertEqual(plan.environment["AWS_DEFAULT_REGION"], "auto")
+
+    def test_malformed_settings_are_refused(self) -> None:
+        for key, value in (
+            ("CLOUDFLARE_ACCOUNT_ID", "x; rm -rf /"),
+            ("OWL_DATA_BUCKET", "../other"),
+            ("OWL_DATA_BUCKET", "Owl Data"),
+        ):
+            with self.subTest(key=key, value=value), self.assertRaises(exported.UploadError):
+                exported.upload_plan(Path("data"), {**self.settings, key: value})
+
+
+if __name__ == "__main__":
+    unittest.main()
