@@ -75,4 +75,68 @@ def half : Outcome Money :=
 end OWL.World.ZZ.Cells.Test
 "#
 
+-- A name is followed once. Lean rejects a definition that names itself, but the lint reads it
+-- first, and ends: the basis, searches and exceptions, the period and its days, the share and
+-- bound of a threshold and the value of an answer below each name themselves.
+/--
+info: ratio 1/2
+no figures
+-/
+#guard_msgs in
+#eval figures r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- Citations that are themselves. -/
+def selfCites : List Cite := selfCites
+
+/-- Searches that are themselves. -/
+def selfSearches : List String := selfSearches
+
+/-- Exceptions that are themselves. -/
+def selfExceptions : List (Exception Local Answer) := selfExceptions
+
+/-- A period that is itself. -/
+def selfPeriod : InForce := selfPeriod
+
+/-- A day that is itself. -/
+def selfDay : Date := selfDay
+
+/-- A last day that is itself. -/
+def selfStop : Option Date := selfStop
+
+/-- A share that is itself. -/
+def selfShare : Ratio := selfShare
+
+/-- A bound that is itself. -/
+def selfBound : Bound := selfBound
+
+/-- A threshold of a share and a bound that are themselves. -/
+def threshold : VoteThreshold := { share := selfShare, base := .present, bound := selfBound }
+
+/-- Everyone, on citations that are themselves. -/
+def everyone : Branch Local Answer :=
+  { name := "everyone"
+    summary := "Everyone."
+    basis := selfCites
+    searched := selfSearches
+    outcome := fun _ _ => .determined { num := 1, den := 2 } selfCites }
+
+/-- An answer that is itself. -/
+def selfAnswer : Outcome Ratio := .determined selfShare selfCites
+
+/-- A rule over a period that is itself. -/
+def first : Rule Local Answer :=
+  { inForce := selfPeriod, general := everyone, exceptions := selfExceptions }
+
+/-- A rule from a day that is itself to a last day that is itself. -/
+def second : Rule Local Answer :=
+  { inForce := { start := selfDay, stop := selfStop }, general := everyone }
+
+end OWL.World.ZZ.Cells.Test
+"#
+
 end OWL.Audit.Lint.Tests
