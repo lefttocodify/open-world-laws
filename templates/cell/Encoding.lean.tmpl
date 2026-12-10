@@ -1,0 +1,39 @@
+import {{namespace}}.Local
+
+/-!
+# {{owner}} {{subject}}: the encoding
+
+{{owner}} rule, from {{covers_from}}.
+{{invented}}
+-/
+
+namespace {{namespace}}
+
+open OWL {{topic_module}}
+
+/-
+Write the law here, then delete this comment. `writeTheCitation` and `writeTheOutcome` mark
+where it goes, and the lint names each of them until it is written: a `def` of type `Cite` for
+each provision the rule rests on, its quote copied from the snapshot in the text mirror, or an
+`abbrev` of the searches where the text says nothing; the outcome the text gives; a version for
+each wording in force; and each exception the text makes. docs/cells.md shows each shape.
+-/
+
+/-- The rule from {{covers_from}}. -/
+def since{{year}} : Rule Local Answer :=
+  { inForce := { start := { year := {{year}}, month := {{month}}, day := {{day}} } }
+    general :=
+      { name := "general"
+        summary := "Any case that no exception covers."
+        basis := [writeTheCitation]
+        outcome := fun _ _ => writeTheOutcome } }
+
+/-- {{owner}} {{subject}} cell. -/
+def cell : Cell topic :=
+  { jurisdiction := "{{jurisdiction}}"
+    covers := { start := { year := {{year}}, month := {{month}}, day := {{day}} } }
+    Local := Local
+    fromStandard := fun _ _ => {}
+    versions := [since{{year}}] }
+
+end {{namespace}}
