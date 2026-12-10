@@ -1,4 +1,4 @@
-"""A thin wrapper of the GitHub CLI, for owl and the claim job.
+"""A thin wrapper of the GitHub CLI, for owl and the jobs of the trusted workflows.
 
 Every call runs `gh` with its arguments as a list, never through a shell, and any
 text it writes, such as a comment, goes on standard input as JSON. So a title or a
@@ -132,6 +132,11 @@ class GitHub:
         """Comment on an issue or a pull request."""
         self.send("POST", self.path("issues", number, "comments"), {"body": body})
 
+    def labels(self, number: int) -> set[str]:
+        """Return the names of an issue's or a pull request's labels."""
+        found = self.get_all(self.path("issues", number, "labels"))
+        return {str(label["name"]) for label in found}
+
     def add_labels(self, number: int, labels: Sequence[str]) -> None:
         """Add labels to an issue or a pull request."""
         self.send("POST", self.path("issues", number, "labels"), {"labels": list(labels)})
@@ -164,3 +169,37 @@ class GitHub:
         """Return how many issues and pull requests a search finds."""
         result = self.get("search/issues", {"q": query, "per_page": "1"})
         return int(result["total_count"])
+
+    def merged_pulls(self, login: str) -> int:
+        """Return how many of an account's pull requests to the repository were merged."""
+        return self.count(f"repo:{self.repository} is:pr is:merged author:{login}")
+
+    def set_status(
+        self, sha: str, state: str, context: str, description: str, target_url: str
+    ) -> None:
+        """Set a commit status on a commit."""
+        body = {
+            "state": state,
+            "context": context,
+            "description": description,
+            "target_url": target_url,
+        }
+        self.send("POST", self.path("statuses", sha), body)
+
+    def enable_auto_merge(self, number: int, head: str) -> None:
+        """Have a pull request merge by rebase once its required checks pass, at `head` only."""
+        self.call(
+            "pr",
+            "merge",
+            str(number),
+            "--repo",
+            self.repository,
+            "--auto",
+            "--rebase",
+            "--match-head-commit",
+            head,
+        )
+
+    def disable_auto_merge(self, number: int) -> None:
+        """Stop a pull request from merging on its own."""
+        self.call("pr", "merge", str(number), "--repo", self.repository, "--disable-auto")

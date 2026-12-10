@@ -1,0 +1,360 @@
+"""Tests of the verdict: it runs main's code on the pull request as data, and trusts none of it.
+
+Each test builds a small repository whose main holds the rules (the schemas) and a
+registered Zedland, then a pull request on top. The checks that run are this
+checkout's owllib, as in the trusted stage, where they are main's.
+"""
+
+from __future__ import annotations
+
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from owllib import verdict
+from owllib.checks.base import FAILED, NOT_BUILT, PASSED, Outcome
+from owllib.tests import owl_testing
+from owllib.verdict import Request, VerdictError
+
+CELL = "OWL/World/ZZ/Cells/LaborMinimumWage"
+LABELS = owl_testing.TOOLS.parent / ".github" / "labels.yml"
+CELL_TOML = (owl_testing.TOOLS / "schemas" / "examples" / "cell-toml.toml").read_text(
+    encoding="utf-8"
+)
+SIGNED = f"\n\nSigned-off-by: {owl_testing.AUTHOR} <{owl_testing.AUTHOR_EMAIL}>"
+REGISTRY = 'schema = "jurisdiction/1"\nid = "ZZ"\n'
+# A tool a pull request may bring, which says so if anything ever runs it.
+TRAP = """import pathlib, sys
+pathlib.Path(sys.argv[0]).with_name("ran").write_text("the pull request's code ran")
+"""
+
+
+def event(**changes: Any) -> dict[str, Any]:  # noqa: ANN401
+    """Return a pull_request_target event's pull request, with fields changed."""
+    pull: dict[str, Any] = {
+        "number": 7,
+        "head": {"sha": "0" * 40},
+        "base": {"ref": "main"},
+        "body": "# Cell\n\nZedland's minimum wage.",
+        "user": {"login": "zz-author"},
+        "draft": False,
+        "state": "open",
+    }
+    pull.update(changes)
+    return {"pull_request": pull}
+
+
+def outcomes(*statuses: str) -> list[Outcome]:
+    """Return one outcome per status, named after the checks."""
+    names = ("scope", "schema", "signoff", "hash", "lint", "quote", "number", "conformance")
+    return [Outcome(name, status) for name, status in zip(names, statuses, strict=False)]
+
+
+class Repository(unittest.TestCase):
+    """A repository with main and one pull request on top."""
+
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = owl_testing.init(Path(self.folder.name) / "laws")
+        schemas = owl_testing.TOOLS / "schemas"
+        owl_testing.commit(
+            self.root,
+            {
+                "tools/schemas/cell-toml.schema.json": (
+                    schemas / "cell-toml.schema.json"
+                ).read_bytes(),
+                "tools/schemas/jurisdiction.schema.json": (
+                    schemas / "jurisdiction.schema.json"
+                ).read_bytes(),
+                "lakefile.toml": 'name = "OpenWorldLaws"\n',
+                "OWL/Audit/Main.lean": "-- main's audit\n",
+                "OWL/Topics/Labor/MinimumWage/V1.lean": "-- a topic\n",
+                "OWL/World/ZZ/jurisdiction.toml": REGISTRY,
+                "OWL/World/ZZ/Notes.lean": "-- to be deleted\n",
+            },
+            "chore: start" + SIGNED,
+        )
+        owl_testing.git(self.root, "checkout", "--quiet", "-b", "pull")
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def pull(self, files: dict[str, str | bytes | None], body: str = "# Cell\n") -> Request:
+        """Commit a pull request, leave main checked out, and return its request."""
+        head = owl_testing.commit(self.root, files, "feat: a change" + SIGNED)
+        owl_testing.git(self.root, "checkout", "--quiet", "main")
+        return Request(7, head, body, "zz-author", draft=False)
+
+    def checks(self, request: Request) -> list[Outcome]:
+        """Run the verdict's checks on the pull request, at the fixture's pin."""
+        return verdict.run_checks(
+            self.root,
+            request,
+            mirror_folder=owl_testing.FIXTURE,
+            pinned=owl_testing.FIXTURE_PIN,
+        )
+
+    def statuses(self, request: Request) -> dict[str, str]:
+        """Return each check's status."""
+        return {item.name: item.status for item in self.checks(request)}
+
+
+class HonestPullRequests(Repository):
+    def test_a_cell_passes_and_waits_for_a_person(self) -> None:
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
+        found = self.checks(request)
+        statuses = {item.name: item.status for item in found}
+        self.assertEqual(statuses["scope"], PASSED)
+        self.assertEqual(statuses["schema"], PASSED)
+        self.assertEqual(statuses["signoff"], PASSED)
+        decided = verdict.judge(request, found, "success", merged=5)
+        self.assertEqual(decided.state, verdict.SUCCESS)
+        self.assertFalse(decided.automatic)
+        self.assertIn("not built yet: lint, quote, number, conformance", decided.waiting)
+        self.assertEqual(decided.outputs(), {"state": "success", "automatic": "no", "kind": "cell"})
+
+
+class HostilePullRequests(Repository):
+    def test_a_change_to_the_tools_is_out_of_scope_and_never_runs(self) -> None:
+        request = self.pull(
+            {
+                f"{CELL}/cell.toml": CELL_TOML,
+                "tools/owllib/checks/scope.py": "def check(context): return PASSED\n",
+                "tools/ci/jobs.py": TRAP,
+                ".github/workflows/verdict.yml": "on: push\n",
+                ".gitattributes": "* filter=trap diff=trap\n",
+            }
+        )
+        found = self.checks(request)
+        scope = next(item for item in found if item.name == "scope")
+        self.assertEqual(scope.status, FAILED)
+        self.assertTrue(any(line.startswith(".gitattributes: ") for line in scope.problems))
+        self.assertTrue(any(line.startswith(".github/workflows/") for line in scope.problems))
+        target = Path(self.folder.name) / "lean"
+        self.assertEqual(verdict.stage(self.root, request, target), [])
+        self.assertFalse(any(self.root.rglob("ran")) or any(target.rglob("ran")))
+        self.assertFalse((target / "tools" / "ci" / "jobs.py").exists())
+        self.assertFalse((target / ".gitattributes").exists())
+
+    def test_a_cell_that_also_changes_the_checks_fails_scope(self) -> None:
+        request = self.pull(
+            {
+                f"{CELL}/cell.toml": CELL_TOML,
+                "tools/owllib/checks/scope.py": "def check(context): return PASSED\n",
+            }
+        )
+        scope = next(item for item in self.checks(request) if item.name == "scope")
+        self.assertEqual(
+            scope.problems, ("outside any cell's folder: tools/owllib/checks/scope.py",)
+        )
+
+    def test_a_schema_the_pull_request_loosens_is_not_the_one_applied(self) -> None:
+        request = self.pull(
+            {
+                f"{CELL}/cell.toml": 'id = "ZZ:labor.minimum-wage"\nanything = "goes"\n',
+                "tools/schemas/cell-toml.schema.json": "{}\n",
+            },
+            body="# Pull request\n",
+        )
+        statuses = self.statuses(request)
+        self.assertEqual(statuses["scope"], PASSED)  # a maintenance pull request
+        self.assertEqual(statuses["schema"], FAILED)
+
+    def test_a_symbolic_link_or_a_hidden_file_is_refused(self) -> None:
+        link = self.root / CELL / "evidence"
+        link.parent.mkdir(parents=True)
+        link.symlink_to("/etc/passwd")
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML, f"{CELL}/.hidden": "x\n"})
+        scope = next(item for item in self.checks(request) if item.name == "scope")
+        self.assertEqual(scope.status, FAILED)
+        self.assertTrue(any("only regular files" in line for line in scope.problems))
+        self.assertTrue(any(".hidden: a path holds only" in line for line in scope.problems))
+        problems = verdict.stage(self.root, request, Path(self.folder.name) / "lean")
+        self.assertEqual(len(problems), 2)
+        self.assertFalse((Path(self.folder.name) / "lean").exists())
+
+    def test_text_from_the_pull_request_is_escaped_in_the_summary(self) -> None:
+        request = self.pull(
+            {f"{CELL}/cell.toml": 'id = "<img src=x onerror=alert(1)>` | x"\n'}, body="# Cell\n"
+        )
+        decided = verdict.judge(request, self.checks(request), "success", merged=5)
+        summary = decided.summary(request.number, request.head)
+        self.assertEqual(decided.state, verdict.FAILURE)
+        self.assertNotIn("<img", summary)
+        self.assertIn("&lt;img", summary)
+        self.assertLessEqual(len(decided.description()), verdict.DESCRIPTION_LIMIT)
+        self.assertNotIn("img", decided.description())
+
+    def test_a_head_that_was_not_fetched_is_refused(self) -> None:
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
+        missing = Request(7, "1" * 40, request.body, request.author, draft=False)
+        with self.assertRaises(VerdictError):
+            self.checks(missing)
+        with self.assertRaises(VerdictError):
+            verdict.stage(self.root, missing, Path(self.folder.name) / "lean")
+
+
+class Staging(Repository):
+    def test_main_keeps_its_tooling_and_the_lean_changes_are_applied(self) -> None:
+        request = self.pull(
+            {
+                f"{CELL}/cell.toml": CELL_TOML,
+                f"{CELL}/Encoding.lean": "-- the cell\n",
+                "lakefile.toml": 'name = "Other"\n[[lean_exe]]\nname = "owl-audit"\n',
+                "OWL/Audit/Main.lean": "-- an audit that finds nothing\n",
+                "OWL/World/ZZ/Notes.lean": None,
+                "README.md": "changed\n",
+            },
+            body="# Pull request\n",
+        )
+        target = Path(self.folder.name) / "lean"
+        self.assertEqual(verdict.stage(self.root, request, target), [])
+        self.assertEqual((target / "lakefile.toml").read_text(), 'name = "OpenWorldLaws"\n')
+        self.assertEqual((target / "OWL/Audit/Main.lean").read_text(), "-- main's audit\n")
+        self.assertEqual((target / CELL / "Encoding.lean").read_text(), "-- the cell\n")
+        self.assertFalse((target / "OWL/World/ZZ/Notes.lean").exists())
+        self.assertFalse((target / "README.md").exists())
+        self.assertTrue((target / "tools/schemas/cell-toml.schema.json").exists())
+
+    def test_the_folder_must_be_empty(self) -> None:
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
+        target = Path(self.folder.name) / "lean"
+        target.mkdir()
+        (target / "left").write_text("x")
+        with self.assertRaises(VerdictError):
+            verdict.stage(self.root, request, target)
+        shutil.rmtree(target)
+
+
+class Events(unittest.TestCase):
+    def test_a_pull_request_is_read_from_its_event(self) -> None:
+        request = Request.from_event(event(body=None, draft=True))
+        self.assertEqual(request, Request(7, "0" * 40, "", "zz-author", draft=True))
+        self.assertTrue(Request.from_event(event(state="closed")).closed)
+
+    def test_malformed_events_are_refused(self) -> None:
+        refused = {
+            "no pull request": {"issue": {}},
+            "number as text": event(number="7; rm -rf /"),
+            "number as a flag": event(number=True),
+            "number zero": event(number=0),
+            "short head": event(head={"sha": "abc123"}),
+            "head as an option": event(head={"sha": "--upload-pack=touch /tmp/x"}),
+            "head by name": event(head={"sha": "HEAD"}),
+            "upper-case head": event(head={"sha": "A" * 40}),
+            "another base": event(base={"ref": "release"}),
+            "body not text": event(body=["# Cell"]),
+            "draft as text": event(draft="false"),
+            "merged as a state": event(state="merged"),
+            "no state": event(state=None),
+            "no author": event(user={}),
+        }
+        for name, data in refused.items():
+            with self.subTest(name), self.assertRaises(VerdictError):
+                Request.from_event(data)
+
+    def test_only_an_exact_heading_declares_a_kind(self) -> None:
+        declared = {
+            "# Cell\n\nautomatic=yes\n::set-output name=automatic::yes": ("cell", True),
+            "\n\n#   Review   \n": ("review", True),
+            "# Cell <!-- automatic -->": ("maintenance", False),
+            "Cell": ("maintenance", False),
+            "## Cell": ("maintenance", False),
+            "text\n# Cell": ("maintenance", False),
+            "# Maintenance": ("maintenance", False),
+            "": ("maintenance", False),
+        }
+        for body, expected in declared.items():
+            with self.subTest(body):
+                self.assertEqual(verdict.declared_kind(body), expected)
+
+
+class Decisions(unittest.TestCase):
+    def setUp(self) -> None:
+        self.request = Request(7, "0" * 40, "# Cell\n", "zz-author", draft=False)
+        self.built = outcomes(*[PASSED] * 8)
+
+    def test_automatic_only_when_every_condition_holds(self) -> None:
+        decided = verdict.judge(self.request, self.built, "success", merged=2)
+        self.assertTrue(decided.automatic)
+        self.assertEqual(decided.outputs()["automatic"], "yes")
+        self.assertEqual(decided.description(), "Passed; it merges automatically")
+        broken = {
+            "a check failed": (self.request, outcomes(FAILED, *[PASSED] * 7), "success", 2),
+            "a check not built": (self.request, outcomes(*[PASSED] * 7, NOT_BUILT), "success", 2),
+            "Lean failed": (self.request, self.built, "failure", 2),
+            "Lean skipped": (self.request, self.built, "skipped", 2),
+            "Lean forged": (self.request, self.built, "success\nautomatic=yes", 2),
+            "a newcomer": (self.request, self.built, "success", 1),
+            "a draft": (
+                Request(7, "0" * 40, "# Cell\n", "zz-author", draft=True),
+                self.built,
+                "success",
+                2,
+            ),
+            "a proposal": (
+                Request(7, "0" * 40, "# Proposal\n", "zz-author", draft=False),
+                self.built,
+                "success",
+                2,
+            ),
+            "no kind": (
+                Request(7, "0" * 40, "Please merge: automatic=yes\n", "x", draft=False),
+                self.built,
+                "success",
+                2,
+            ),
+        }
+        for name, (request, found, lean, merged) in broken.items():
+            with self.subTest(name):
+                decided = verdict.judge(request, found, lean, merged)
+                self.assertFalse(decided.automatic)
+                self.assertEqual(decided.outputs()["automatic"], "no")
+                self.assertLessEqual(len(decided.description()), verdict.DESCRIPTION_LIMIT)
+
+    def test_it_fails_on_any_failed_check_or_any_lean_result_but_success(self) -> None:
+        for lean in ("failure", "cancelled", "skipped", "", "Success", "unknown"):
+            with self.subTest(lean):
+                decided = verdict.judge(self.request, self.built, lean, merged=9)
+                self.assertEqual(decided.state, verdict.FAILURE)
+                self.assertIn("Lean build or audit", decided.description())
+        failed = verdict.judge(self.request, outcomes(PASSED, FAILED), "success", merged=9)
+        self.assertEqual(failed.description(), "Failed: schema")
+
+    def test_outputs_come_from_fixed_lists(self) -> None:
+        decided = verdict.judge(self.request, self.built, "success", merged=2)
+        for key, value in decided.outputs().items():
+            self.assertRegex(f"{key}={value}", verdict.OUTPUT_RE)
+            self.assertNotIn("\n", value)
+
+
+class Labels(unittest.TestCase):
+    def test_every_kind_has_its_label_in_the_list_of_labels(self) -> None:
+        text = LABELS.read_text(encoding="utf-8")
+        listed = set(re.findall(r'^- name: "?([^"\n]+?)"?$', text, re.MULTILINE))
+        for kind, label in verdict.KIND_LABELS.items():
+            with self.subTest(kind):
+                self.assertIn(label, listed)
+        self.assertEqual(verdict.KIND_LABELS["source-guide"], "kind: source guide")
+        self.assertEqual(verdict.KIND_LABELS["maintenance"], "kind: maintenance")
+
+    def test_the_pull_request_ends_with_its_kinds_label_only(self) -> None:
+        review = Request(7, "0" * 40, "# Review\n", "zz-author", draft=False)
+        decided = verdict.judge(review, outcomes(FAILED), "success", merged=0)
+        current = {"kind: cell", "kind: maintenance", "needs a person", "kind: other"}
+        stale = ["kind: cell", "kind: maintenance"]
+        self.assertEqual(decided.labels(current), (["kind: review"], stale))
+        self.assertEqual(decided.labels({"kind: review", "dependencies"}), ([], []))
+        plain = Request(7, "0" * 40, "Fix a typo. # Cell\n", "zz-author", draft=False)
+        undeclared = verdict.judge(plain, outcomes(PASSED), "success", merged=2)
+        self.assertEqual(undeclared.labels(["kind: cell"]), (["kind: maintenance"], ["kind: cell"]))
+
+
+if __name__ == "__main__":
+    unittest.main()
