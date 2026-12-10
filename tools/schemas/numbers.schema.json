@@ -1,0 +1,246 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lefttocodify.com/schemas/numbers/1.schema.json",
+  "title": "numbers/1",
+  "description": "One language's table for the number check: how its texts write numbers in digits, and the words and phrases that state a number, a share or a bound on one. The tables are the files tools/numbers/<language>.toml. The number check reads them from the tools that run it, never from the change it checks, and a table changes by proposal.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "language",
+    "digits",
+    "cardinals",
+    "fractions",
+    "majority",
+    "phrases",
+    "bounds"
+  ],
+  "properties": {
+    "schema": {
+      "description": "The contract and its version: always numbers/1.",
+      "const": "numbers/1"
+    },
+    "language": {
+      "description": "The language the table reads, as a BCP 47 tag; the file is named after it. A quote whose tag has more subtags, such as es-MX, is read with the table for es when there is none for es-MX.",
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$"
+    },
+    "digits": {
+      "description": "The ways the language's texts write numbers in digits, the usual one first. Digits that read as different numbers under two of them are read the first way, and a number found only by another reading needs a person.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/digit_style"
+      },
+      "minItems": 1
+    },
+    "cardinals": {
+      "description": "The words for whole numbers, and how they combine into one number.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["words", "hundreds", "scales", "joiners", "ones"],
+      "properties": {
+        "words": {
+          "description": "Each word for a number below a thousand, with its value: units, teens, tens, and the hundreds that are words of their own, such as doscientos. A word follows another in one number when the first is a multiple of ten and larger, as in treinta y cinco or quatre-vingt-dix.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/phrase"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 999
+          }
+        },
+        "hundreds": {
+          "description": "Words that multiply the number before them, such as hundred: two hundred is 200, and hundred alone is 100.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/phrase"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 999
+          }
+        },
+        "scales": {
+          "description": "Words that multiply everything before them up to a larger scale, such as thousand and million: two million three hundred thousand is 2300000, and mil millones is 1000000000.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/phrase"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 1000
+          }
+        },
+        "joiners": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words that may stand between the parts of one number, such as and in one hundred and five."
+        },
+        "ones": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words that mean one only before a hundred, a scale or a fraction, such as a in a third, and are not a number by themselves."
+        }
+      }
+    },
+    "fractions": {
+      "description": "The words for shares of a whole.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["words", "alone", "percent"],
+      "properties": {
+        "words": {
+          "description": "Each word for one part, with how many parts make the whole: thirds is 3, so two thirds is 2/3. Without a number before it, a word states nothing unless it is in alone.",
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/phrase"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 2
+          }
+        },
+        "alone": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words from words that state one part with no number before them, such as half."
+        },
+        "percent": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words that make the number before them a share of a hundred, such as per cent. The sign % does so in every language."
+        }
+      }
+    },
+    "majority": {
+      "description": "The words for a majority. A majority alone is more than half. With a share before it, or after it and one of the words in of, it is at least that share, as in a two-thirds majority, and states nothing else.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["words", "qualified", "of", "none"],
+      "properties": {
+        "words": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words for a majority, which alone means more than half, such as majority and absolute majority."
+        },
+        "qualified": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words for a majority that state a share only with one, such as qualified majority."
+        },
+        "of": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words that join a majority to the share after it, such as of in a majority of three fifths. Articles in the skip list of bounds may follow them."
+        },
+        "none": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words that contain a word for a majority but state no share, such as relative majority."
+        }
+      }
+    },
+    "phrases": {
+      "description": "Phrases that state a number by themselves, with any bound, such as unanimity, which is all, and twice.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/fixed_phrase"
+      }
+    },
+    "bounds": {
+      "description": "The words that put a bound on the number next to them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["phrases", "skip"],
+      "properties": {
+        "phrases": {
+          "description": "Each phrase for a bound, the bound it puts, and on which side of the number it stands.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/bound_phrase"
+          }
+        },
+        "skip": {
+          "$ref": "#/$defs/phrases",
+          "description": "Words that may stand between a bound or a majority and its number, such as the article in más de la mitad."
+        }
+      }
+    }
+  },
+  "$defs": {
+    "phrase": {
+      "description": "A word or several, in lower case as written in texts, separated by single spaces. Hyphens and apostrophes inside words are kept, so quatre-vingts and quatre vingts are the same phrase. Other punctuation never joins the words of a phrase.",
+      "type": "string",
+      "pattern": "^[^ A-Z]+(?: [^ A-Z]+)*$"
+    },
+    "phrases": {
+      "description": "A list of phrases, each once.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/phrase"
+      },
+      "uniqueItems": true
+    },
+    "digit_style": {
+      "description": "One way of writing numbers in digits: the sign before the decimals, and the signs that group thousands.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decimal", "thousands"],
+      "properties": {
+        "decimal": {
+          "description": "The sign between the whole number and its decimals.",
+          "enum": [".", ","]
+        },
+        "thousands": {
+          "description": "The signs that may group thousands: a space, a no-break space, a narrow no-break space, a thin space, a full stop, a comma or an apostrophe. Groups after the first have three digits, and one number uses one sign throughout.",
+          "type": "array",
+          "items": {
+            "enum": [" ", "\u00a0", "\u202f", "\u2009", ".", ",", "'", "\u2019"]
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "fixed_phrase": {
+      "description": "A phrase that states a number by itself, as a fraction num/den.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["words", "num", "den", "bound"],
+      "properties": {
+        "words": {
+          "$ref": "#/$defs/phrase",
+          "description": "The phrase."
+        },
+        "num": {
+          "description": "The number it states is num/den.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "den": {
+          "description": "The number it states is num/den; 1 for a whole number.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "bound": {
+          "description": "The bound it puts on the number: at-least, more-than, or empty for none.",
+          "enum": ["", "at-least", "more-than"]
+        }
+      }
+    },
+    "bound_phrase": {
+      "description": "A phrase that puts a bound on the number next to it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["words", "bound", "place"],
+      "properties": {
+        "words": {
+          "$ref": "#/$defs/phrase",
+          "description": "The phrase."
+        },
+        "bound": {
+          "description": "The bound: at-least or more-than, which the check compares with a cell's, or at-most or less-than, which it reads only so that the words inside them, such as more than in no more than, are not taken for a bound of their own.",
+          "enum": ["at-least", "more-than", "at-most", "less-than"]
+        },
+        "place": {
+          "description": "Where the phrase stands: before the number, after it, or either.",
+          "enum": ["before", "after", "either"]
+        }
+      }
+    }
+  }
+}
