@@ -38,6 +38,7 @@ Signed-off-by: Your Name <you@example.org>
 uvx --python 3.12 pre-commit install                               # once: check each commit as you make it
 uvx --python 3.12 pre-commit run --all-files                       # every lint
 uv run --python 3.12 --no-project python tools/ci/checks.py tests  # the unit tests
+lake exe owl-audit lint                                            # the lint, which reads the Lean files before anything builds them
 lake build --wfail                                                 # the Lean build, warnings as errors
 lake exe owl-audit axioms                                          # the axiom audit, after the build
 ```

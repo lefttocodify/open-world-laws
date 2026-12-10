@@ -53,6 +53,7 @@ With [elan](https://github.com/leanprover/elan) and [uv](https://docs.astral.sh/
 ```sh
 git clone https://github.com/lefttocodify/open-world-laws
 cd open-world-laws
+lake exe owl-audit lint                                            # read every Lean file with the lint
 lake build --wfail                                                 # build the Lean package
 lake exe owl-audit axioms                                          # check every declaration's axioms
 uvx --python 3.12 pre-commit run --all-files                       # run every lint
@@ -67,7 +68,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | --- | --- |
 | `OWL/Core.lean`, `OWL/Core/` | Core v0: the shared types every topic and cell builds on, one idea per module. [docs/core.md](docs/core.md) says what each is for |
 | `OWL/World/` | One folder per jurisdiction, each with its registry entry, `jurisdiction.toml`. Every ISO 3166-1 entry has its own folder at the top level. `OWL/World/ZZ/` is the worked example: Zedland and Harbour City, invented, with their cells |
-| `OWL/Topics/`, `OWL/Queries/`, `OWL/Audit/` | The topics, one folder per topic and one module per version; the questions asked across jurisdictions; and `owl-audit`, the program that checks every declaration's axioms. The lint and the data export are not written yet |
+| `OWL/Topics/`, `OWL/Queries/`, `OWL/Audit/` | The topics, one folder per topic and one module per version; the questions asked across jurisdictions; and `owl-audit`, the program that reads every Lean file with the lint and checks every declaration's axioms. [docs/lint.md](docs/lint.md) says what the lint allows. The data export is not written yet |
 | `tools/schemas/` | The contracts between the project's parts, each with a made-up example |
 | `tools/registry/` | The tool that seeded the jurisdiction registry, and the data it read |
 | `tools/owl`, `tools/owllib/` | The `owl` command, and the code it shares with CI: the reader of the text mirror, the checks, the verdict and the ledger's writer |
