@@ -1,0 +1,9 @@
+# Zedland's cell for the age of criminal responsibility. Zedland and its law
+# are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.age-of-criminal-responsibility"
+topic = "civic.age-of-criminal-responsibility"
+topic_version = 1
+covers_from = "2008-09-01"
+languages = ["en"]
+needs = []

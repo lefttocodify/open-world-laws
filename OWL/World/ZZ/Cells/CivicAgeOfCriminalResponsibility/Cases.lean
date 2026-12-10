@@ -1,0 +1,44 @@
+import OWL.World.ZZ.Cells.CivicAgeOfCriminalResponsibility.Encoding
+
+/-!
+# Zedland's age of criminal responsibility: cases
+
+Each case is a theorem the kernel checks. The law is invented.
+-/
+
+namespace OWL.World.ZZ.Cells.CivicAgeOfCriminalResponsibility
+
+open OWL OWL.Topics.Civic.AgeOfCriminalResponsibility.V1
+
+/-- A day in 2026. -/
+def day2026 : Date := { year := 2026, month := 3, day := 1 }
+
+/-- No one under 12 can be charged with any offence. -/
+theorem minimum_is_12 :
+    ((cell.standard day2026).2.map (·.minimum)).value? =
+      some (.determined { years := 12 } [s2, s3homicide]) := by
+  decide +kernel
+
+/-- A child of 12 or 13 can be charged with homicide only, so every offence waits until 14. -/
+theorem every_offence_from_14 :
+    ((cell.standard day2026).2.map (·.general)).value? =
+      some (.determined { years := 14 } [s3any]) := by
+  decide +kernel
+
+/-- The presumption rests on case law, which the project does not encode: the one blocker is an
+`outside` blocker of that kind, and it leaves the answer finished, not partial. -/
+theorem presumption_rests_on_case_law :
+    blockersOf (cell.standard day2026).2 =
+      [.outside .caseLaw
+        "the presumption that a child does not know an act is seriously wrong, a rule of the \
+          courts that section 4 keeps"] ∧
+    isPartial (cell.standard day2026).2 = false ∧
+    humanPoints (cell.standard day2026).2 = [] := by
+  decide +kernel
+
+/-- The day before the Act came into force is a gap. -/
+theorem day_before_the_act_is_a_gap :
+    (cell.standard { year := 2008, month := 8, day := 31 }).1 = "outside-coverage" := by
+  decide
+
+end OWL.World.ZZ.Cells.CivicAgeOfCriminalResponsibility
