@@ -1,6 +1,9 @@
-# The checks every change must pass. The job names are the required checks on
-# main: lint, test, build and, on pull requests, commits. Every job holds a
-# read-only token and no secrets, and the Lean build runs with no network.
+# The check stage: the checks every change must pass. The job names are the
+# required checks on main: lint, test, build and, on pull requests, commits and
+# check. Every job runs the pull request's own code, so every job holds a
+# read-only token and no secrets, and the Lean build runs with no network. The
+# trusted stage, in verdict.yml, repeats the checks with main's code; see
+# docs/ci.md.
 name: CI
 
 on:
@@ -103,3 +106,26 @@ jobs:
         run: >-
           uv run --python 3.12 --no-project python tools/ci/checks.py replay
           --range "$BASE_SHA..$HEAD_SHA" --image owl-build
+
+  check:
+    name: check
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read # check out the repository
+    steps:
+      - name: Check out the pull request's commits
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Run owl check for the kind the description declares
+        run: >-
+          uv run --python 3.12 --no-project python tools/ci/checks.py pull
+          --cache "$RUNNER_TEMP/owl-cache"

@@ -1,0 +1,128 @@
+# The verdict: the trusted stage. It repeats the checks of a pull request with
+# main's code and reports the result as the commit status "verdict" on the pull
+# request's head, which branch protection requires. See docs/ci.md.
+#
+# This is the one workflow that runs in the base repository's context, on
+# pull_request_target, so that a pull request cannot change what it runs: GitHub
+# runs this file as it is on main. Every job checks out main and runs main's
+# code. The pull request's commits are fetched as git objects and read as data;
+# no job checks them out, and no job with a secret or a write token builds or
+# runs anything they bring.
+#
+# - lean builds main's tooling with the pull request's Lean files and runs main's
+#   axiom audit, in the build image with no network. It holds no secret and no
+#   write token. Compiling Lean runs the code a Lean file brings, so its result is
+#   evidence, not proof; docs/ci.md says why that is enough for now.
+# - verdict repeats the checks of owl check on the commits, takes the lean job's
+#   result, gives the pull request the label of the kind it declares, and sets the
+#   commit status. It can write commit statuses and labels, nothing else.
+# - merge turns automatic merge on or off with the project's GitHub App, as the
+#   verdict decided. It runs only once the repository variable OWL_AUTOMERGE is
+#   "on", in the protected environment "trusted" that holds the App's secrets.
+name: Verdict
+
+on:
+  pull_request_target: # zizmor: ignore[dangerous-triggers] every job checks out and runs main
+    types: [opened, synchronize, reopened, edited, ready_for_review, converted_to_draft]
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: verdict-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: lean
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions: {}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the pull request's commits, as git objects only
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git fetch --no-tags --quiet origin "$HEAD_SHA"
+      - name: Write main's tooling with the pull request's Lean files to a new folder
+        run: python3 tools/ci/jobs.py stage --into "$RUNNER_TEMP/lean"
+      - name: Build the image from main's Dockerfile
+        run: docker build --tag owl-build .
+      - name: Build the package with warnings as errors, with no network
+        run: >-
+          docker run --rm --network none --user "$(id -u):$(id -g)"
+          --volume "$RUNNER_TEMP/lean:/work"
+          --volume "$RUNNER_TEMP/lean/lakefile.toml:/work/lakefile.toml:ro"
+          --volume "$RUNNER_TEMP/lean/lean-toolchain:/work/lean-toolchain:ro"
+          --volume "$RUNNER_TEMP/lean/OWL/Audit:/work/OWL/Audit:ro"
+          --workdir /work owl-build lake build --wfail
+      - name: Check every declaration's axioms with main's audit, with no network
+        run: >-
+          docker run --rm --network none --user "$(id -u):$(id -g)"
+          --volume "$RUNNER_TEMP/lean:/work"
+          --volume "$RUNNER_TEMP/lean/lakefile.toml:/work/lakefile.toml:ro"
+          --volume "$RUNNER_TEMP/lean/lean-toolchain:/work/lean-toolchain:ro"
+          --volume "$RUNNER_TEMP/lean/OWL/Audit:/work/OWL/Audit:ro"
+          --workdir /work owl-build lake exe owl-audit axioms
+
+  verdict:
+    name: verdict
+    needs: lean
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read # check out main
+      statuses: write # set the commit status "verdict" on the pull request's head
+      pull-requests: write # give the pull request the label of its kind
+    outputs:
+      automatic: ${{ steps.verdict.outputs.automatic }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the pull request's commits, as git objects only
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: git fetch --no-tags --quiet origin "$HEAD_SHA"
+      - name: Repeat the checks with main's code, label the kind and set the status
+        id: verdict
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LEAN_RESULT: ${{ needs.lean.result }}
+        run: python3 tools/ci/jobs.py verdict --cache "$RUNNER_TEMP/owl-cache"
+
+  merge:
+    name: merge
+    needs: verdict
+    if: vars.OWL_AUTOMERGE == 'on'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    environment: trusted
+    permissions:
+      contents: read # check out main
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Make a token of the project's GitHub App, for this repository only
+        id: app
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Turn automatic merge on or off, as the verdict decided
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          OWL_AUTOMERGE: ${{ vars.OWL_AUTOMERGE }}
+          AUTOMATIC: ${{ needs.verdict.outputs.automatic }}
+        run: python3 tools/ci/jobs.py merge
