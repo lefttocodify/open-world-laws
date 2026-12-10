@@ -11,6 +11,11 @@ own_law = true
 calendar = ""
 languages = []
 relations = []
-publishers = []
 blocked = []
 population = []
+
+[[publishers]]
+name = "Agencia Estatal Boletín Oficial del Estado"
+tier = "official"
+domains = ["www.boe.es", "boe.es"]
+licence = "es-boe-2024"
