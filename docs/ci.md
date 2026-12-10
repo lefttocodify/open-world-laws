@@ -16,9 +16,9 @@ Every decision a workflow makes is made by Python in `tools/`, which has tests. 
 
 - `lint`: every linter, as `uvx --python 3.12 pre-commit run --all-files` does.
 - `test`: the unit tests of `tools/`.
-- `build`: `lake build --wfail` and then `lake exe owl-audit axioms`, in the build image with no network.
+- `build`: the lint, `lake exe owl-audit lint`, then `lake build --wfail` and `lake exe owl-audit axioms`, in the build image with no network. It keeps the lint's report for the `check` job. The lint reads every Lean file as text before the build; [`docs/lint.md`](lint.md) explains it.
 - `commits`: the commit-message lint, then the same checks on each commit of the pull request on its own (`tools/ci/checks.py replay`).
-- `check`: `owl check` for the kind of pull request that the description's first heading declares, with `tools/ci/checks.py pull`.
+- `check`: `owl check` for the kind of pull request that the description's first heading declares, with `tools/ci/checks.py pull`, and the lint's report from the `build` job. It waits for that job, and when there is no report, the checks that read it fail.
 
 `image.yml` builds the build image and the package in it. Only a push to `main` publishes the image.
 
@@ -32,8 +32,8 @@ GitHub refuses `pull_request_target` in a public repository unless an Actions po
 
 It has three jobs.
 
-- `lean` writes `main`'s files to a new folder outside the checkout, with the pull request's changes under `OWL/` on top (`jobs.py stage`). `main`'s `lakefile.toml`, `lean-toolchain` and `OWL/Audit/` stay `main`'s, whatever the pull request holds, and are mounted read-only. It builds the folder with `lake build --wfail` and runs `main`'s axiom audit, `lake exe owl-audit axioms`, in the build image with no network. It holds no secret and its token has no permission.
-- `verdict` repeats every check of `owl check` on the commits, with `main`'s code and `main`'s schemas and pin (`jobs.py verdict`). It takes the `lean` job's result as one word. It gives the pull request the label of the kind it declares, such as `kind: cell`, and takes off any other kind's label: the claim job counts an account's merged cells and cross-reads by these labels. Last, it sets the commit status `verdict` on the pull request's head commit. Its token can set commit statuses and labels, and nothing else. It leaves a closed pull request alone, so that editing a description after the merge changes neither the label nor the status.
+- `lean` builds `main`'s audit program, with Core and the topics, before it fetches anything of the pull request. It then writes `main`'s files to a new folder outside the checkout, with the pull request's changes under `OWL/` on top (`jobs.py stage`). `main`'s `lakefile.toml`, `lean-toolchain` and `OWL/Audit/` stay `main`'s, whatever the pull request holds, and are mounted read-only. It runs `main`'s lint over the folder, with both folders read-only (`jobs.py lint`), and keeps the lint's report. Only then does it build the folder with `lake build --wfail` and run `main`'s axiom audit, `lake exe owl-audit axioms`. Every step runs in the build image with no network, and the job stops at the first that fails, so a file the lint rejected is never built. It holds no secret and its token has no permission.
+- `verdict` repeats every check of `owl check` on the commits, with `main`'s code and `main`'s schemas and pin, and with the lint's report from the `lean` job, which it validates against `main`'s schema before reading it (`jobs.py verdict`). It never runs Lean: without a report, every check that reads one fails. It takes the `lean` job's result as one word. It gives the pull request the label of the kind it declares, such as `kind: cell`, and takes off any other kind's label: the claim job counts an account's merged cells and cross-reads by these labels. Last, it sets the commit status `verdict` on the pull request's head commit. Its token can set commit statuses and labels, and nothing else. It leaves a closed pull request alone, so that editing a description after the merge changes neither the label nor the status.
 - `merge` turns automatic merge on or off, as the verdict decided (`jobs.py merge`). It runs only once the repository variable `OWL_AUTOMERGE` is `on`, in the protected environment `trusted`, with a token of the project's GitHub App.
 
 ### What a pull request cannot do
@@ -52,7 +52,9 @@ Compiling a Lean file runs code that the file brings: macros, elaborators and co
 
 That code can still write the build folder, which holds the compiled audit and the compiled files the audit reads, and Lean does not check a compiled file when it loads one. So a pull request written to deceive could make the job pass. The audit computes axioms from the declarations themselves, never from the lists a compiled file stores, so a compiled file that lies about its axioms is caught; code that runs inside the build can still change the audit's own compiled files.
 
-This is safe for now because nothing merges on its own while a check is not built, and the Lean lint is not built yet: every pull request is read by a person before it merges. The lint will read a cell's files as text, before anything is compiled, and keep them to a syntax that runs no code at build time. Once it does, the build's result is as strong as the lint.
+The lint now runs first. It reads every Lean file of the pull request as text, with the syntax of `main`'s build, before anything of the pull request is compiled, and keeps each file to a syntax that runs no code while it builds: no command, attribute or modifier that adds syntax or runs code, and in a cell only the terms, names and proofs of its tables. A file it rejects is never built. So the build's result is as strong as the lint: a hole in the lint's tables is a way past it, and [`docs/lint.md`](lint.md) lists what is still open. The lint's report is kept before the build starts, from a folder the build never sees, so the build cannot change what the verdict reads.
+
+Until the checks that read the report are all built, every pull request is still read by a person before it merges: nothing merges on its own while a check is not built.
 
 ### A pull request that changes the build tooling
 

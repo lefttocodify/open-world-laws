@@ -58,6 +58,9 @@ STATES = ("open", "closed")
 KIND_LABELS = {name: "kind: " + name.replace("-", " ") for name in KINDS}
 MERGED_NEEDED = 2
 DESCRIPTION_LIMIT = 140
+# Where the verdict looks for the lint's report when it is given none: nowhere, so
+# the checks that need it fail rather than run Lean in the job that holds a token.
+MISSING_REPORT = Path("/nonexistent/lint-report.json")
 OUTPUT_RE = re.compile(r"(?:state=(?:success|failure)|automatic=(?:yes|no)|kind=[a-z-]+)")
 # What the Lean job takes from main whatever the pull request holds: the package's
 # build files and the audit program, the build tooling. Everything else under OWL/ is
@@ -317,13 +320,14 @@ class Examined:
     tooling: tuple[str, ...] = ()
 
 
-def examine(
+def examine(  # noqa: PLR0913  (each is one input the checks read)
     root: Path,
     request: Request,
     *,
     cache: Path | None = None,
     mirror_folder: Path | None = None,
     pinned: Pin | None = None,
+    lint_report: Path | None = None,
 ) -> Examined:
     """Run every check on the pull request, and find the build tooling it changes.
 
@@ -331,22 +335,33 @@ def examine(
         VerdictError: the head was not fetched.
         GitError: git cannot read the commits.
     """
-    outcomes = run_checks(root, request, cache=cache, mirror_folder=mirror_folder, pinned=pinned)
+    outcomes = run_checks(
+        root,
+        request,
+        cache=cache,
+        mirror_folder=mirror_folder,
+        pinned=pinned,
+        lint_report=lint_report,
+    )
     return Examined(tuple(outcomes), tooling_changes(root, request))
 
 
-def run_checks(
+def run_checks(  # noqa: PLR0913  (each is one input the checks read)
     root: Path,
     request: Request,
     *,
     cache: Path | None = None,
     mirror_folder: Path | None = None,
     pinned: Pin | None = None,
+    lint_report: Path | None = None,
 ) -> list[check_base.Outcome]:
     """Run every check of owl check on the pull request, with the rules in `root`.
 
     `root` is a checkout of main that also holds the pull request's fetched commits.
-    The change runs from where the head left main to the head.
+    The change runs from where the head left main to the head. What the lint found
+    comes from `lint_report`, the report of the Lean job, which ran main's lint
+    over the staged files before building any of them. The verdict never runs Lean
+    itself, so without a report every check that needs one fails.
 
     Raises:
         VerdictError: the head was not fetched.
@@ -365,6 +380,7 @@ def run_checks(
         cache=cache,
         mirror_folder=mirror_folder,
         pinned=pinned,
+        lint_report=lint_report or MISSING_REPORT,
     )
     return checks.run(context)
 

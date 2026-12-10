@@ -10,9 +10,10 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from owllib.checks import hashes, quote, schema, scope, signoff
+from owllib.checks import hashes, lint, quote, schema, scope, signoff
 from owllib.checks.base import NOT_BUILT, Context, Outcome, Spec, outcome
 from owllib.gitdata import GitError
+from owllib.lintreport import LintReportError
 from owllib.mirror import MirrorError
 from owllib.pin import PinError
 
@@ -29,9 +30,8 @@ CHECKS: dict[str, Spec] = {
         ),
         Spec(
             "lint",
-            "cell files use only the allowed Lean syntax and imports",
-            None,
-            waits_for="the Lean lint in OWL/Audit/, which reads cells as data",
+            "the Lean files use only the syntax, names and imports the lint allows",
+            lint.check,
         ),
         Spec(
             "quote",
@@ -69,6 +69,6 @@ def run(context: Context, names: Sequence[str] = ()) -> list[Outcome]:
             continue
         try:
             outcomes.append(spec.run(context))
-        except (GitError, MirrorError, PinError) as error:
+        except (GitError, LintReportError, MirrorError, PinError) as error:
             outcomes.append(outcome(name, [str(error)]))
     return outcomes

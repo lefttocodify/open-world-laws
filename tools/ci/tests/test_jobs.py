@@ -10,6 +10,7 @@ import argparse
 import contextlib
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -47,6 +48,11 @@ def pull_event(**changes: Any) -> dict[str, Any]:  # noqa: ANN401
     }
     pull.update(changes)
     return {"action": "synchronize", "pull_request": pull}
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
 
 
 class Runner(unittest.TestCase):
@@ -103,11 +109,17 @@ class Verdict(Runner):
         self, found: Sequence[Outcome], tooling: Sequence[str] = (), **extra: str
     ) -> tuple[int, str]:
         """Run the verdict job with checks that find `found`, on a change to `tooling`."""
-        arguments = argparse.Namespace(root=self.place, cache=str(self.place / "cache"))
+        report = self.place / "lint-report.json"
+        arguments = argparse.Namespace(
+            root=self.place, cache=str(self.place / "cache"), lint_report=report
+        )
 
-        def checker(root: Path, request: Request, cache: Path) -> Examined:
+        def checker(
+            root: Path, request: Request, cache: Path, lint_report: Path | None
+        ) -> Examined:
             del root, cache
             self.assertEqual(request.head, HEAD)
+            self.assertEqual(lint_report, report)
             return Examined(tuple(found), tuple(tooling))
 
         return quietly(
@@ -215,13 +227,15 @@ class Verdict(Runner):
 
             return GitHub(REPOSITORY, runner)
 
-        arguments = argparse.Namespace(root=self.place, cache=str(self.place / "cache"))
+        arguments = argparse.Namespace(
+            root=self.place, cache=str(self.place / "cache"), lint_report=None
+        )
         status, printed = quietly(
             jobs.command_verdict,
             arguments,
             self.environ(LEAN_RESULT="success"),
             github=broken,
-            checker=lambda root, request, cache: Examined((Outcome("scope", PASSED),)),
+            checker=lambda root, request, cache, report: Examined((Outcome("scope", PASSED),)),
         )
         self.assertEqual(status, jobs.FAILED)
         self.assertIn("HTTP 500", printed)
@@ -269,6 +283,81 @@ class Merge(Runner):
                 self.assertEqual(
                     self.github.merges, [("12", "--repo", REPOSITORY, "--disable-auto")]
                 )
+
+
+class Lint(Runner):
+    """Main's lint over the staged files, with a stand-in for the containers."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.main = self.place / "main"
+        self.staged = self.place / "lean"
+        self.out = self.place / "lint"
+        for folder in (self.main, self.staged):
+            write(folder / "OWL/Core.lean", "-- Core\n")
+            write(folder / "OWL/Topics/Labor/MinimumWage/V1.lean", "-- a topic\n")
+            write(folder / "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean", "-- a cell\n")
+        self.commands: list[list[str]] = []
+        self.statuses: list[int] = []
+        self.reports: list[Path] = []
+
+    def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
+        """Record the command; for a lint, copy the next report where it is told to write."""
+        del extra
+        self.commands.append(list(command))
+        if "lint" in command:
+            report = command[command.index("--report") + 1]
+            shutil.copy(self.reports.pop(0), Path(report.replace("/out", str(self.out), 1)))
+        return self.statuses.pop(0)
+
+    def lint(self, statuses: list[int], reports: list[Path]) -> tuple[int, str]:
+        self.statuses, self.reports = statuses, reports
+        arguments = argparse.Namespace(
+            main=self.main, staged=self.staged, out=self.out, image="owl-build"
+        )
+        return quietly(jobs.command_lint, arguments, self.environ(), runner=self.runner)
+
+    def test_without_a_change_to_core_the_lint_runs_once_and_read_only(self) -> None:
+        status, _ = self.lint([0], [owl_testing.LINT_PASSED])
+        self.assertEqual(status, 0)
+        self.assertEqual(len(self.commands), 1)
+        command = self.commands[0]
+        self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertIn(f"{self.main}:/main:ro", command)
+        self.assertIn(f"{self.staged}:/work:ro", command)
+        self.assertEqual(command[command.index("owl-build") + 1], jobs.MAIN_LINT)
+        self.assertNotIn("--names", command)
+        status, _ = self.lint([1], [owl_testing.LINT_REJECTED])
+        self.assertEqual(status, 1)
+
+    def test_a_lint_that_cannot_run_fails(self) -> None:
+        status, printed = self.lint([2], [owl_testing.LINT_PASSED])
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("could not run (status 2)", printed)
+
+    def test_a_changed_core_is_built_once_it_passes_and_read_with_its_names(self) -> None:
+        write(self.staged / "OWL/Topics/Labor/MinimumWage/V2.lean", "-- version 2\n")
+        status, _ = self.lint([1, 0, 0], [owl_testing.LINT_REJECTED, owl_testing.LINT_PASSED])
+        self.assertEqual(status, 0)
+        first, build, second = self.commands
+        self.assertNotIn("--names", first)
+        self.assertEqual(build[-4:], ["lake", "build", "Core", "Topics"])
+        self.assertIn(f"{self.staged}/lakefile.toml:/work/lakefile.toml:ro", build)
+        self.assertIn(f"{self.staged}/OWL/Audit:/work/OWL/Audit:ro", build)
+        self.assertEqual(second[second.index("--names") + 1], jobs.STAGED_LIBRARY)
+        self.assertIn(f"{self.staged}:/work:ro", second)
+
+    def test_a_changed_core_the_lint_rejected_is_never_built(self) -> None:
+        write(self.staged / "OWL/Core.lean", "-- Core, changed\n")
+        rejected = json.loads(owl_testing.LINT_REJECTED.read_text(encoding="utf-8"))
+        rejected["problems"][0]["file"] = "OWL/Core.lean"
+        rejected["files"].append({"path": "OWL/Core.lean", "role": "library"})
+        report = self.place / "core-rejected.json"
+        report.write_text(json.dumps(rejected), encoding="utf-8")
+        status, printed = self.lint([1], [report])
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(len(self.commands), 1)
+        self.assertIn("so nothing is built", printed)
 
 
 class Stage(Runner):

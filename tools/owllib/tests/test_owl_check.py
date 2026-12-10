@@ -12,11 +12,23 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import checks, cli
-from owllib.checks.base import NOT_BUILT, Context
+from owllib.checks.base import FAILED, PASSED, Context
 from owllib.gitdata import Repository
 from owllib.tests import owl_testing
 
 CELL = "OWL/World/ZZ/Cells/LaborMinimumWage"
+# A stand-in for the lint: it lists the files of the folder it is given, next to the
+# folder the test works in, and copies a report where it is told to.
+LIST_AND_REPORT = """
+import shutil, sys
+from pathlib import Path
+report, arguments = sys.argv[1], sys.argv[2:]
+root = Path(arguments[arguments.index("--root") + 1])
+out = Path(arguments[arguments.index("--report") + 1])
+files = sorted(p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file())
+Path.cwd().parent.joinpath("seen.txt").write_text("\\n".join(files), encoding="utf-8")
+shutil.copy(report, out)
+"""
 
 
 class Registry(unittest.TestCase):
@@ -28,7 +40,7 @@ class Registry(unittest.TestCase):
                 self.assertTrue(spec.run is not None or spec.waits_for)
 
     def test_the_checks_still_to_come_are_listed(self) -> None:
-        for name in ("lint", "number", "conformance"):
+        for name in ("number", "conformance"):
             with self.subTest(check=name):
                 self.assertIsNone(checks.CHECKS[name].run)
 
@@ -80,10 +92,63 @@ class CommandLine(unittest.TestCase):
 
     def test_a_check_that_cannot_read_its_input_fails(self) -> None:
         head = owl_testing.commit(self.root, {f"{CELL}/cell.toml": "x\n"}, "cell")
-        context = Context(self.root, Repository(self.root), self.base, head, snapshots=["x"])
+        missing = Path(self.folder.name) / "no-report.json"
+        context = Context(
+            self.root, Repository(self.root), self.base, head, snapshots=["x"], lint_report=missing
+        )
         outcome = checks.run(context, ["scope"])[0]
         self.assertTrue(outcome.passed)
-        self.assertEqual(checks.run(context, ["lint"])[0].status, NOT_BUILT)
+        lint = checks.run(context, ["lint"])[0]
+        self.assertEqual(lint.status, FAILED)
+        self.assertEqual(lint.problems, (f"there is no lint report at {missing}",))
+
+    def test_the_lint_check_reports_what_the_lint_found(self) -> None:
+        owl_testing.commit(self.root, {f"{CELL}/cell.toml": "x\n"}, "cell")
+        status, output = self.owl("check", "lint", "--lint-report", str(owl_testing.LINT_PASSED))
+        self.assertEqual(status, 0, output)
+        self.assertIn("6 Lean files and 1 cell read", output)
+        status, output = self.owl("check", "lint", "--lint-report", str(owl_testing.LINT_REJECTED))
+        self.assertEqual(status, cli.FAILED)
+        rejected = owl_testing.LINT_REJECTED_CELL
+        self.assertIn(f"{rejected}/Cases.lean:12:1: [command] a cell's file holds only", output)
+        self.assertIn(f"{rejected}/Encoding.lean:31:34: [literal] `unit` of a duration", output)
+        self.assertIn(f"{rejected}/cell.toml: [toml] cell.toml says", output)
+
+    def test_the_lint_runs_over_the_committed_files_only(self) -> None:
+        head = owl_testing.commit(
+            self.root,
+            {f"{CELL}/cell.toml": "x\n", f"{CELL}/Encoding.lean": "-- the cell\n"},
+            "cell",
+        )
+        (self.root / CELL / "Cases.lean").write_text("-- not committed\n", encoding="utf-8")
+        program = [sys.executable, "-c", LIST_AND_REPORT, str(owl_testing.LINT_PASSED)]
+
+        context = Context(self.root, Repository(self.root), self.base, head, lint_program=program)
+        outcome = checks.run(context, ["lint"])[0]
+        self.assertEqual(outcome.status, PASSED, outcome.problems)
+        seen = (Path(self.folder.name) / "seen.txt").read_text(encoding="utf-8").split()
+        self.assertEqual(
+            seen,
+            [
+                "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+                "OWL/World/ZZ/Cells/LaborMinimumWage/cell.toml",
+                "OWL/World/ZZ/jurisdiction.toml",
+            ],
+        )
+
+    def test_a_lint_that_cannot_run_fails_the_check(self) -> None:
+        head = owl_testing.commit(self.root, {f"{CELL}/cell.toml": "x\n"}, "cell")
+        for program, reason in (
+            (["/nonexistent/lake"], "the lint could not start"),
+            ([sys.executable, "-c", "import sys; sys.exit(2)"], "the lint stopped with status 2"),
+        ):
+            with self.subTest(reason):
+                context = Context(
+                    self.root, Repository(self.root), self.base, head, lint_program=program
+                )
+                outcome = checks.run(context, ["lint"])[0]
+                self.assertEqual(outcome.status, FAILED)
+                self.assertTrue(outcome.problems[0].startswith(reason), outcome.problems)
 
 
 if __name__ == "__main__":

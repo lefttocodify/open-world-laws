@@ -9,13 +9,17 @@
 # no job checks them out, and no job with a secret or a write token builds or
 # runs anything they bring.
 #
-# - lean builds main's tooling with the pull request's Lean files and runs main's
-#   axiom audit, in the build image with no network. It holds no secret and no
-#   write token. Compiling Lean runs the code a Lean file brings, so its result is
-#   evidence, not proof; docs/ci.md says why that is enough for now.
-# - verdict repeats the checks of owl check on the commits, takes the lean job's
-#   result, gives the pull request the label of the kind it declares, and sets the
-#   commit status. It can write commit statuses and labels, nothing else.
+# - lean builds main's audit program before any file of the pull request is
+#   present, reads the pull request's Lean files with main's lint, keeps the
+#   lint's report, and only then builds main's tooling with those files and runs
+#   main's axiom audit, in the build image with no network. It holds no secret
+#   and no write token. Compiling Lean runs the code a Lean file brings, so the
+#   build's result is evidence, not proof; docs/ci.md says why that is enough
+#   for now.
+# - verdict repeats the checks of owl check on the commits, with the lint's
+#   report, takes the lean job's result, gives the pull request the label of the
+#   kind it declares, and sets the commit status. It can write commit statuses
+#   and labels, nothing else.
 # - merge turns automatic merge on or off with the project's GitHub App, as the
 #   verdict decided. It runs only once the repository variable OWL_AUTOMERGE is
 #   "on", in the protected environment "trusted" that holds the App's secrets.
@@ -44,14 +48,36 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Build the image from main's Dockerfile
+        run: docker build --tag owl-build .
+      - name: Build main's audit program, before any file of the pull request is present
+        run: >-
+          docker run --rm --network none --user "$(id -u):$(id -g)"
+          --volume "$PWD:/work" --workdir /work owl-build lake build owl-audit
       - name: Fetch the pull request's commits, as git objects only
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: git fetch --no-tags --quiet origin "$HEAD_SHA"
       - name: Write main's tooling with the pull request's Lean files to a new folder
         run: python3 tools/ci/jobs.py stage --into "$RUNNER_TEMP/lean"
-      - name: Build the image from main's Dockerfile
-        run: docker build --tag owl-build .
+      # Main's lint reads the files as text, with the syntax of main's build;
+      # both folders are read-only to it. Only when the pull request changes Core
+      # or a topic, and the lint passed those files, are they built, for the lint
+      # to read the cells again with their names.
+      - name: Read the pull request's Lean files with main's lint, with no network
+        run: >-
+          python3 tools/ci/jobs.py lint --main "$PWD" --staged "$RUNNER_TEMP/lean"
+          --out "$RUNNER_TEMP/lint" --image owl-build
+      # Kept before the build, which never sees the folder it is in. A file the
+      # lint rejected is never built: the job stops at the lint.
+      - name: Keep the lint's report for the verdict
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lint-report
+          path: ${{ runner.temp }}/lint/lint-report.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Build the package with warnings as errors, with no network
         run: >-
           docker run --rm --network none --user "$(id -u):$(id -g)"
@@ -91,12 +117,23 @@ jobs:
         env:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: git fetch --no-tags --quiet origin "$HEAD_SHA"
+      # When the lean job stopped before the lint, there is no report, and the
+      # checks that read it fail. The report is validated against main's schema
+      # before anything reads it.
+      - name: Fetch the lint's report from the lean job
+        continue-on-error: true
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: lint-report
+          path: ${{ runner.temp }}/lint
       - name: Repeat the checks with main's code, label the kind and set the status
         id: verdict
         env:
           GH_TOKEN: ${{ github.token }}
           LEAN_RESULT: ${{ needs.lean.result }}
-        run: python3 tools/ci/jobs.py verdict --cache "$RUNNER_TEMP/owl-cache"
+        run: >-
+          python3 tools/ci/jobs.py verdict --cache "$RUNNER_TEMP/owl-cache"
+          --lint-report "$RUNNER_TEMP/lint/lint-report.json"
 
   merge:
     name: merge

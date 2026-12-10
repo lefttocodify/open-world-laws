@@ -14,9 +14,18 @@
         lakefile, toolchain and audit program are kept whatever the pull request
         holds. The pull request's head must have been fetched.
 
-    python3 tools/ci/jobs.py verdict
+    python3 tools/ci/jobs.py lint --main FOLDER --staged FOLDER --out FOLDER [--image IMAGE]
+        Run main's lint, already built in the main checkout, over the staged files,
+        in the image with no network, and write its report to OUT/lint-report.json.
+        Both folders are read-only to it. When the pull request changes Core or a
+        topic and the lint finds nothing wrong in those files, it builds them in
+        the staged folder and reads everything again with their names, still with
+        main's syntax, since its cells may use what they add. Nothing else is built.
+
+    python3 tools/ci/jobs.py verdict --cache FOLDER --lint-report FILE
         Repeat the checks of owl check on the pull request in the event, with
-        main's code and rules, take the Lean job's result from LEAN_RESULT, give
+        main's code and rules and the report that main's lint wrote in the Lean
+        job, take the Lean job's result from LEAN_RESULT, give
         the pull request the label of the kind it declares, and set the commit
         status "verdict" on its head. The Lean job's result is not judged when
         the pull request changes the build tooling, which a person then merges.
@@ -57,7 +66,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from owllib import claimjob, environment, exported, verdict, world
+from owllib import claimjob, environment, exported, lintreport, verdict, world
 from owllib.gitdata import GitError
 from owllib.github import GitHub, GitHubError
 from owllib.verdict import Request, VerdictError
@@ -72,7 +81,7 @@ EXPORT_PROGRAM = "owl-export"
 UNDECIDED = {"state": verdict.FAILURE, "automatic": verdict.NO, "kind": verdict.MAINTENANCE}
 
 Runner = Callable[[Sequence[str], Mapping[str, str]], int]
-Checker = Callable[[Path, Request, Path], verdict.Examined]
+Checker = Callable[[Path, Request, Path, Path | None], verdict.Examined]
 
 
 def run(command: Sequence[str], extra: Mapping[str, str]) -> int:
@@ -162,14 +171,16 @@ def command_stage(arguments: argparse.Namespace, environ: Mapping[str, str]) -> 
     return 0
 
 
-def check_pull(root: Path, request: Request, cache: Path) -> verdict.Examined:
+def check_pull(
+    root: Path, request: Request, cache: Path, lint_report: Path | None
+) -> verdict.Examined:
     """Fetch the pinned mirror, then run every check of owl check on the pull request.
 
     It also finds the build tooling the pull request changes, which leaves the Lean
     job's result unjudged.
     """
     print(environment.fetch_mirror(root, cache).detail)
-    return verdict.examine(root, request, cache=cache)
+    return verdict.examine(root, request, cache=cache, lint_report=lint_report)
 
 
 def command_verdict(
@@ -201,7 +212,7 @@ def command_verdict(
         f"/actions/runs/{environ.get('GITHUB_RUN_ID', '')}"
     )
     try:
-        examined = checker(arguments.root, request, Path(arguments.cache))
+        examined = checker(arguments.root, request, Path(arguments.cache), arguments.lint_report)
         known = verdict.LOGIN_RE.fullmatch(request.author) is not None
         merged = calls.merged_pulls(request.author) if known else 0
         decided = verdict.judge(
@@ -303,6 +314,110 @@ def export_command(root: Path, out: Path, image: str | None) -> list[str]:
     ]
 
 
+LINT_REPORT = "lint-report.json"
+# The program main's checkout builds, and the build of Core and the topics it reads
+# names from when a pull request changes them, as the containers see them.
+MAIN_LINT = "/main/.lake/build/bin/owl-audit"
+STAGED_LIBRARY = "/work/.lake/build/lib/lean"
+LIBRARY_PATHS = ("OWL/Core.lean", "OWL/Core/", "OWL/Topics/")
+TOOLING_MOUNTS = ("lakefile.toml", "lean-toolchain", "OWL/Audit")
+
+
+def library_files(root: Path) -> dict[str, bytes]:
+    """Return the Lean files of Core and the topics in a checkout, with their contents."""
+    found: dict[str, bytes] = {}
+    for path in sorted((root / "OWL").rglob("*.lean")):
+        name = path.relative_to(root).as_posix()
+        if name.startswith(LIBRARY_PATHS) and path.is_file() and not path.is_symlink():
+            found[name] = path.read_bytes()
+    return found
+
+
+def changes_library(main: Path, staged: Path) -> bool:
+    """Say whether the staged files hold another Core or other topics than main's."""
+    return library_files(main) != library_files(staged)
+
+
+def in_image(image: str | None, mounts: Sequence[str], command: Sequence[str]) -> list[str]:
+    """Return a command run in the image with no network, as this user, with `mounts`."""
+    if image is None:
+        return list(command)
+    volumes = [part for mount in mounts for part in ("--volume", mount)]
+    user = f"{os.getuid()}:{os.getgid()}"
+    return [
+        *("docker", "run", "--rm", "--network", "none", "--user", user),
+        *volumes,
+        *("--workdir", "/work", image, *command),
+    ]
+
+
+def lint_command(
+    main: Path, staged: Path, out: Path, image: str | None, *, names: bool = False
+) -> list[str]:
+    """Return the command that runs main's lint over the staged files, read-only."""
+    if image is None:
+        program = str(main / ".lake" / "build" / "bin" / "owl-audit")
+        library = str(staged / ".lake" / "build" / "lib" / "lean")
+        root, report = str(staged), str(out / LINT_REPORT)
+    else:
+        program, library, root, report = MAIN_LINT, STAGED_LIBRARY, "/work", f"/out/{LINT_REPORT}"
+    mounts = (f"{main}:/main:ro", f"{staged}:/work:ro", f"{out}:/out")
+    extra = ["--names", library] if names else []
+    return in_image(image, mounts, [program, "lint", "--root", root, "--report", report, *extra])
+
+
+def library_build_command(staged: Path, image: str | None) -> list[str]:
+    """Return the command that builds the staged Core and topics, with main's tooling read-only."""
+    mounts = (f"{staged}:/work", *(f"{staged / path}:/work/{path}:ro" for path in TOOLING_MOUNTS))
+    return in_image(image, mounts, ["lake", "build", "Core", "Topics"])
+
+
+def lint_once(runner: Runner, command: Sequence[str]) -> int | None:
+    """Run main's lint; return its status, 0 or 1, or None when it could not run."""
+    status = runner(command, {})
+    if status in (0, 1):
+        return status
+    print(f"::error::main's lint could not run (status {status})")
+    return None
+
+
+def library_problem(report: Path) -> str | None:
+    """Say why the staged Core and topics must not be built, from the lint's report."""
+    try:
+        found = lintreport.load(report)
+    except lintreport.LintReportError as error:
+        return str(error)
+    if any(found.files.get(problem.place.file) == "library" for problem in found.problems):
+        return "The lint rejected files of Core or the topics, so nothing is built."
+    return None
+
+
+def command_lint(
+    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+) -> int:
+    """Run main's lint over the staged files; read them again with their own Core if it changed.
+
+    It builds the pull request's Core and topics only when the lint found nothing
+    wrong in them, so the job never compiles a file the lint rejected.
+    """
+    del environ
+    main, staged, out, image = arguments.main, arguments.staged, arguments.out, arguments.image
+    out.mkdir(parents=True, exist_ok=True)
+    status = lint_once(runner, lint_command(main, staged, out, image))
+    if status is None or not changes_library(main, staged):
+        return FAILED if status is None else status
+    problem = library_problem(out / LINT_REPORT)
+    if problem is not None:
+        print(f"::error::{problem}")
+        return FAILED
+    print("The pull request changes Core or the topics: building them, to read its cells again.")
+    if runner(library_build_command(staged, image), {}) != 0:
+        print("::error::The pull request's Core and topics do not build.")
+        return FAILED
+    status = lint_once(runner, lint_command(main, staged, out, image, names=True))
+    return FAILED if status is None else status
+
+
 def report_files(folder: Path) -> exported.Report:
     """Check the data files in a folder against their contracts, and print what was found."""
     report = exported.check(folder)
@@ -373,9 +488,18 @@ def build_parser() -> argparse.ArgumentParser:
     stage = jobs.add_parser("stage", help="write main's tooling and the pull request's Lean")
     stage.add_argument("--into", type=Path, required=True, help="an empty folder")
     stage.set_defaults(handler=command_stage)
+    lint = jobs.add_parser("lint", help="run main's lint over the staged files")
+    lint.add_argument("--main", type=Path, required=True, help="main's checkout, with its build")
+    lint.add_argument("--staged", type=Path, required=True, help="the staged files")
+    lint.add_argument("--out", type=Path, required=True, help="where to write the report")
+    lint.add_argument("--image", help="run in this image, with no network")
+    lint.set_defaults(handler=command_lint)
     judge = jobs.add_parser("verdict", help="decide and report the verdict")
     judge.add_argument(
         "--cache", default=os.environ.get("OWL_CACHE", ""), help="where to keep the mirror"
+    )
+    judge.add_argument(
+        "--lint-report", type=Path, help="the report main's lint wrote in the Lean job"
     )
     judge.set_defaults(handler=command_verdict)
     merge = jobs.add_parser("merge", help="turn automatic merge on or off")

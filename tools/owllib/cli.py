@@ -147,6 +147,7 @@ def command_check(arguments: argparse.Namespace) -> int:
         mirror_folder=arguments.mirror,
         cache=arguments.cache,
         everything=arguments.all,
+        lint_report=arguments.lint_report,
     )
     print(f"owl check: the commits from {base[:12]} to {head[:12]}")
     if uncommitted:
@@ -275,6 +276,11 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--cache", type=Path, help="where setup keeps the mirror")
     check.add_argument(
         "--all", action="store_true", help="schema: check every declaration, not only changed ones"
+    )
+    check.add_argument(
+        "--lint-report",
+        type=Path,
+        help="read the lint's findings from this report instead of running the lint",
     )
     check.set_defaults(handler=command_check)
 
