@@ -1,0 +1,8 @@
+# Zedland's independent-candidacy cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.candidacy.independent"
+topic = "civic.candidacy.independent"
+topic_version = 1
+covers_from = "2005-07-01"
+languages = ["en"]
+needs = []
