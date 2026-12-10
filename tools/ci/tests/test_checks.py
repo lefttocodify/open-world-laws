@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import io
+import json
 import subprocess
 import sys
 import tempfile
@@ -214,3 +215,84 @@ class Replay(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Pull(unittest.TestCase):
+    """The check stage: owl check on the pull request of the event, for its kind."""
+
+    def setUp(self) -> None:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from owllib.tests import owl_testing  # noqa: PLC0415  (owllib is not on the path above)
+
+        self.testing = owl_testing
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = owl_testing.init(Path(self.folder.name) / "laws")
+        schemas = owl_testing.TOOLS / "schemas"
+        self.base = owl_testing.commit(
+            self.root,
+            {
+                "tools/schemas/cell-toml.schema.json": (
+                    schemas / "cell-toml.schema.json"
+                ).read_bytes(),
+                "tools/schemas/jurisdiction.schema.json": (
+                    schemas / "jurisdiction.schema.json"
+                ).read_bytes(),
+                "OWL/Topics/Labor/MinimumWage/V1.lean": "-- a topic\n",
+                "OWL/World/ZZ/jurisdiction.toml": 'schema = "jurisdiction/1"\nid = "ZZ"\n',
+                "texts-pin.toml": (
+                    'schema = "texts-pin/1"\nrepo = "lefttocodify/open-world-texts"\n'
+                    f'commit = "{owl_testing.FIXTURE_COMMIT}"\n'
+                    f'manifest_sha256 = "{owl_testing.FIXTURE_MANIFEST_SHA256}"\n'
+                    'pinned_at = "2026-12-10T04:18:58Z"\n'
+                ),
+            },
+            "chore: start",
+        )
+        self.cell = (schemas / "examples" / "cell-toml.toml").read_text(encoding="utf-8")
+        self.event = Path(self.folder.name) / "event.json"
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def check(self, files: dict[str, str], body: str = "# Cell\n") -> tuple[int, str]:
+        signed = f"\n\nSigned-off-by: {self.testing.AUTHOR} <{self.testing.AUTHOR_EMAIL}>"
+        head = self.testing.commit(self.root, files, "feat: a change" + signed)
+        pull = {"body": body, "base": {"sha": self.base}, "head": {"sha": head}}
+        self.event.write_text(json.dumps({"pull_request": pull}), encoding="utf-8")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = checks.check_pull(
+                self.root,
+                {"GITHUB_EVENT_PATH": str(self.event)},
+                Path(self.folder.name) / "cache",
+                self.testing.FIXTURE,
+            )
+        return status, output.getvalue()
+
+    def test_a_cell_is_checked_as_a_cell(self) -> None:
+        status, output = self.check({"OWL/World/ZZ/Cells/LaborMinimumWage/cell.toml": self.cell})
+        self.assertEqual(status, 0, output)
+        self.assertIn("Kind: cell", output)
+        self.assertIn("fits a cell pull request", output)
+
+    def test_a_cell_that_strays_fails(self) -> None:
+        status, output = self.check(
+            {"OWL/World/ZZ/Cells/LaborMinimumWage/cell.toml": self.cell, "tools/owl": "x\n"}
+        )
+        self.assertEqual(status, 1)
+        self.assertIn("outside any cell's folder: tools/owl", output)
+
+    def test_no_kind_declared_is_maintenance(self) -> None:
+        status, output = self.check({"tools/owl": "x\n"}, body="Fixes the tools.")
+        self.assertEqual(status, 0, output)
+        self.assertIn("Kind: maintenance, since the description declares none", output)
+
+    def test_an_event_without_a_pull_request_fails(self) -> None:
+        self.event.write_text(json.dumps({"issue": {}}), encoding="utf-8")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = checks.check_pull(
+                self.root, {"GITHUB_EVENT_PATH": str(self.event)}, Path(self.folder.name)
+            )
+        self.assertEqual(status, 1)
+        self.assertIn("names no pull request", output.getvalue())

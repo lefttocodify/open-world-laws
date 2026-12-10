@@ -10,6 +10,13 @@
         the build and the audit run in that container image, with no network; without
         it, `lake build --wfail` and `lake exe owl-audit axioms` run on this machine.
 
+    python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER]
+        Run owl check on the pull request of the event, as the check stage does: for
+        the kind its description declares, from where it left its base to its head,
+        against the pinned mirror, which it fetches into the cache first, or reads
+        from a checkout of it with --mirror. It reads the pull request from the
+        event file GitHub writes, GITHUB_EVENT_PATH.
+
 A pull request is replayed so that a commit which does not stand on its own fails.
 Ranges longer than REPLAY_LIMIT commits are not replayed, with a notice.
 """
@@ -17,13 +24,21 @@ Ranges longer than REPLAY_LIMIT commits are not replayed, with a notice.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import subprocess
 import sys
 import tempfile
 import tomllib
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from owllib import checks as owl_checks
+from owllib import cli, environment, verdict
+from owllib.checks.base import Context
+from owllib.gitdata import GitError, Repository
 
 REPLAY_LIMIT = 30
 LINT = ("uvx", "--python", "3.12", "pre-commit", "run", "--all-files", "--show-diff-on-failure")
@@ -168,6 +183,28 @@ def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) 
     return failures
 
 
+def check_pull(
+    root: Path, environ: Mapping[str, str], cache: Path, mirror: Path | None = None
+) -> int:
+    """Run owl check on the pull request of the event, for the kind it declares."""
+    try:
+        event = json.loads(Path(environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+        pull = event["pull_request"]
+        body, base, head = pull.get("body") or "", pull["base"]["sha"], pull["head"]["sha"]
+        repository = Repository(root)
+        head = repository.resolve(str(head))
+        base = repository.merge_base(repository.resolve(str(base)), head)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, GitError) as error:
+        print(f"::error::The event names no pull request that can be read: {error}")
+        return 1
+    kind, declared = verdict.declared_kind(str(body))
+    if mirror is None:
+        print(environment.fetch_mirror(root, cache).detail)
+    print(f"Kind: {kind}" + ("" if declared else ", since the description declares none"))
+    context = Context(root, repository, base, head, kind=kind, cache=cache, mirror_folder=mirror)
+    return cli.report(owl_checks.run(context))
+
+
 def main(argv: list[str] | None = None) -> int:
     """Run the command named on the command line and return the exit status."""
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -176,6 +213,9 @@ def main(argv: list[str] | None = None) -> int:
     replay_parser = commands.add_parser("replay", help="check each commit of a range")
     replay_parser.add_argument("--range", dest="revisions", required=True, help="BASE..HEAD")
     replay_parser.add_argument("--image", help="build in this container image")
+    pull_parser = commands.add_parser("pull", help="run owl check on the event's pull request")
+    pull_parser.add_argument("--cache", type=Path, required=True, help="where to keep the mirror")
+    pull_parser.add_argument("--mirror", type=Path, help="read the mirror from this folder")
     arguments = parser.parse_args(argv)
     root = Path(git(Path.cwd(), "rev-parse", "--show-toplevel").strip())
     if arguments.command == "tests":
@@ -183,6 +223,8 @@ def main(argv: list[str] | None = None) -> int:
         for name in failed:
             print(f"::error::Unit tests failed in {name}")
         return 1 if failed else 0
+    if arguments.command == "pull":
+        return check_pull(root, os.environ, arguments.cache, arguments.mirror)
     return 1 if replay(root, arguments.revisions, arguments.image) else 0
 
 

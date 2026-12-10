@@ -1,4 +1,4 @@
-"""A fake of the GitHub CLI for the tests of claims.
+"""A fake of the GitHub CLI for the tests of claims and of the trusted jobs.
 
 FakeGitHub answers the `gh` calls that owllib.github makes, from issues, comments
 and pull requests held in memory, in the shapes that the REST API and `gh pr list`
@@ -52,6 +52,8 @@ class FakeGitHub:
     pulls: list[dict[str, Any]] = field(default_factory=list)
     closed_pulls: list[int] = field(default_factory=list)
     counts: dict[str, int] = field(default_factory=dict)
+    statuses: list[dict[str, Any]] = field(default_factory=list)
+    merges: list[tuple[str, ...]] = field(default_factory=list)
     calls: list[Call] = field(default_factory=list)
 
     def github(self) -> GitHub:
@@ -103,6 +105,9 @@ class FakeGitHub:
         self.calls.append(Call(tuple(arguments), stdin))
         if tuple(arguments[:2]) == ("pr", "list"):
             return self.pr_list(arguments)
+        if tuple(arguments[:2]) == ("pr", "merge"):
+            self.merges.append(tuple(arguments[2:]))
+            return Result(0, "", "")
         if tuple(arguments[:1]) != ("api",):
             return Result(1, "", f"unknown command: {arguments}")
         return self.api(arguments, stdin)
@@ -158,6 +163,9 @@ class FakeGitHub:
         if parts == ["issues"] and method == "POST":
             number = self.add_issue(body["title"], body=body["body"], author=self.login)
             return self.issues[number]
+        if parts[0] == "statuses" and method == "POST":
+            self.statuses.append({"sha": parts[1], **body})
+            return body
         number = int(parts[1])
         if parts[0] == "pulls" and method == "PATCH":
             self.closed_pulls.append(number)
@@ -177,6 +185,8 @@ class FakeGitHub:
         if tail == ["comments"] and method == "POST":
             self.add_comment(number, body["body"], author=dict(self.actor))
             return self.comments[number][-1]
+        if tail == ["labels"] and method == "GET":
+            return issue["labels"]
         if tail == ["labels"] and method == "POST":
             issue["labels"] += [{"name": name} for name in body["labels"]]
             return issue["labels"]

@@ -8,50 +8,119 @@
         with the token in GH_TOKEN, and trusts the grant comments of the accounts
         in OWL_CLAIM_BOTS, comma-separated (default: github-actions[bot]).
 
-Each job decides with code in tools/owllib/, which has tests; the workflow only
-calls it. The checkout is main's: a job never runs code from a pull request.
+    python3 tools/ci/jobs.py stage --into FOLDER
+        Write main's files, with the Lean changes of the pull request in the event
+        on top, to an empty folder, for the Lean job of the verdict. Main's
+        lakefile, toolchain and audit program are kept whatever the pull request
+        holds. The pull request's head must have been fetched.
+
+    python3 tools/ci/jobs.py verdict
+        Repeat the checks of owl check on the pull request in the event, with
+        main's code and rules, take the Lean job's result from LEAN_RESULT, give
+        the pull request the label of the kind it declares, and set the commit
+        status "verdict" on its head. It writes the step outputs state, automatic
+        and kind, each from a fixed list, and a summary. It leaves a closed pull
+        request alone.
+
+    python3 tools/ci/jobs.py merge
+        Have the pull request in the event merge on its own, by rebase and at the
+        head the verdict judged, when AUTOMATIC is "yes"; stop it otherwise. It
+        does nothing unless OWL_AUTOMERGE is "on", nor on a closed pull request.
+
+The jobs on a pull request read it from the event file GitHub writes,
+GITHUB_EVENT_PATH, and treat everything in it as data. Each job decides with code in tools/owllib/,
+which has tests; the workflow only calls it. The checkout is main's: a job never
+runs code from a pull request.
 """
 
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import sys
-from collections.abc import Sequence
+from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from owllib import claimjob, world
+from owllib import claimjob, environment, verdict, world
+from owllib.checks.base import Outcome
+from owllib.gitdata import GitError
 from owllib.github import GitHub, GitHubError
+from owllib.verdict import Request, VerdictError
 
 ROOT = Path(__file__).resolve().parents[2]
 FAILED = 1
 SWITCH = "OWL_CLAIMS"
+AUTOMERGE = "OWL_AUTOMERGE"
 ON = "on"
+# The step outputs when the verdict decides nothing: no automatic merge.
+UNDECIDED = {"state": verdict.FAILURE, "automatic": verdict.NO, "kind": verdict.MAINTENANCE}
+
+Checker = Callable[[Path, Request, Path], list[Outcome]]
 
 
-def bots() -> tuple[str, ...]:
+def bots(environ: Mapping[str, str] | None = None) -> tuple[str, ...]:
     """Return the accounts whose grant comments the claim job trusts."""
-    named = os.environ.get("OWL_CLAIM_BOTS", "")
+    named = (os.environ if environ is None else environ).get("OWL_CLAIM_BOTS", "")
     return tuple(name.strip() for name in named.split(",") if name.strip()) or claimjob.BOTS
 
 
-def command_claims(arguments: argparse.Namespace) -> int:
+def read_event(environ: Mapping[str, str]) -> Request:
+    """Read the pull request of the event that started the workflow.
+
+    Raises:
+        VerdictError: there is no event file, or no pull request in it to trust.
+    """
+    path = environ.get("GITHUB_EVENT_PATH", "")
+    if not path:
+        raise VerdictError("GITHUB_EVENT_PATH is not set")
+    try:
+        data: Any = json.loads(Path(path).read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise VerdictError(f"the event file cannot be read: {error}") from error
+    if not isinstance(data, dict):
+        raise VerdictError("the event file does not hold an object")
+    return Request.from_event(data)
+
+
+def append(environ: Mapping[str, str], name: str, text: str) -> None:
+    """Append text to the file a GitHub variable names, such as GITHUB_OUTPUT, if it is set."""
+    path = environ.get(name, "")
+    if path:
+        with Path(path).open("a", encoding="utf-8") as handle:
+            handle.write(text)
+
+
+def write_outputs(environ: Mapping[str, str], values: Mapping[str, str]) -> None:
+    """Write step outputs, one `key=value` line each, each checked against its list.
+
+    Raises:
+        VerdictError: a value is outside its list.
+    """
+    lines = [f"{key}={value}" for key, value in values.items()]
+    if any(verdict.OUTPUT_RE.fullmatch(line) is None for line in lines):
+        raise VerdictError("an output is outside its list")
+    append(environ, "GITHUB_OUTPUT", "".join(f"{line}\n" for line in lines))
+
+
+def command_claims(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
     """Run the claim job."""
-    repository = os.environ.get("GITHUB_REPOSITORY", "")
+    repository = environ.get("GITHUB_REPOSITORY", "")
     if not repository:
         print("jobs.py claims: GITHUB_REPOSITORY is not set")
         return FAILED
-    switched_on = os.environ.get(SWITCH, "") == ON
+    switched_on = environ.get(SWITCH, "") == ON
     if not switched_on:
         print(f"{SWITCH} is not '{ON}', so claims are not open: deciding without writing")
     try:
         return claimjob.run(
             GitHub(repository),
             arguments.root,
-            bots=bots(),
+            bots=bots(environ),
             now=datetime.now(UTC),
             dry_run=arguments.dry_run or not switched_on,
         )
@@ -60,16 +129,143 @@ def command_claims(arguments: argparse.Namespace) -> int:
         return FAILED
 
 
-def main(argv: Sequence[str] | None = None) -> int:
-    """Run the job named on the command line and return its exit status."""
-    parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+def command_stage(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Write main's files and the pull request's Lean changes, for the Lean job."""
+    try:
+        request = read_event(environ)
+        problems = verdict.stage(arguments.root, request, arguments.into)
+    except (VerdictError, GitError) as error:
+        print(f"jobs.py stage: {error}")
+        return FAILED
+    for problem in problems:
+        print(f"::error::{problem}")
+    if problems:
+        return FAILED
+    print(f"Staged main's tooling and the Lean changes of {request.head[:12]} in {arguments.into}")
+    return 0
+
+
+def check_pull(root: Path, request: Request, cache: Path) -> list[Outcome]:
+    """Fetch the pinned mirror, then run every check of owl check on the pull request."""
+    print(environment.fetch_mirror(root, cache).detail)
+    return verdict.run_checks(root, request, cache=cache)
+
+
+def command_verdict(
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    github: Callable[[str], GitHub] = GitHub,
+    checker: Checker = check_pull,
+) -> int:
+    """Decide the verdict on the pull request in the event, and report it.
+
+    The job fails only when it could not decide. A pull request that fails its
+    checks gets the status "failure", and the job itself passes. The status is set
+    last, once the pull request carries its kind's label.
+    """
+    repository = environ.get("GITHUB_REPOSITORY", "")
+    try:
+        request = read_event(environ)
+    except VerdictError as error:
+        print(f"jobs.py verdict: {error}")
+        write_outputs(environ, UNDECIDED)
+        return FAILED
+    if request.closed:
+        print(f"#{request.number} is closed, so the verdict decides nothing on it")
+        write_outputs(environ, UNDECIDED)
+        return 0
+    calls = github(repository)
+    link = (
+        f"{environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repository}"
+        f"/actions/runs/{environ.get('GITHUB_RUN_ID', '')}"
+    )
+    try:
+        outcomes = checker(arguments.root, request, Path(arguments.cache))
+        known = verdict.LOGIN_RE.fullmatch(request.author) is not None
+        merged = calls.merged_pulls(request.author) if known else 0
+        decided = verdict.judge(request, outcomes, environ.get("LEAN_RESULT", ""), merged)
+        add, remove = decided.labels(calls.labels(request.number))
+        for label in remove:
+            calls.remove_label(request.number, label)
+        if add:
+            calls.add_labels(request.number, add)
+        calls.set_status(request.head, decided.state, verdict.CONTEXT, decided.description(), link)
+    except (VerdictError, GitError, GitHubError) as error:
+        print(f"jobs.py verdict: {error}")
+        write_outputs(environ, UNDECIDED)
+        try:
+            calls.set_status(
+                request.head, "error", verdict.CONTEXT, "The verdict could not run.", link
+            )
+        except GitHubError as failure:
+            print(f"jobs.py verdict: {failure}")
+        return FAILED
+    write_outputs(environ, decided.outputs())
+    summary = decided.summary(request.number, request.head)
+    append(environ, "GITHUB_STEP_SUMMARY", summary)
+    print(summary)
+    return 0
+
+
+def command_merge(
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    github: Callable[[str], GitHub] = GitHub,
+) -> int:
+    """Turn the pull request's automatic merge on or off, as the verdict decided."""
+    del arguments
+    if environ.get(AUTOMERGE, "") != ON:
+        print(f"{AUTOMERGE} is not '{ON}', so nothing merges on its own")
+        return 0
+    try:
+        request = read_event(environ)
+        if request.closed:
+            print(f"#{request.number} is closed, so there is nothing to merge")
+            return 0
+        calls = github(environ.get("GITHUB_REPOSITORY", ""))
+        if environ.get("AUTOMATIC", "") == verdict.YES:
+            calls.enable_auto_merge(request.number, request.head)
+            print(f"#{request.number} merges by rebase once its checks pass, at {request.head}")
+            return 0
+    except (VerdictError, GitHubError) as error:
+        print(f"jobs.py merge: {error}")
+        return FAILED
+    try:
+        calls.disable_auto_merge(request.number)
+    except GitHubError as error:
+        print(f"#{request.number} was not set to merge on its own: {error}")
+    print(f"#{request.number} waits for a person to merge it")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    """Return the parser of the jobs' command line."""
+    parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
     jobs = parser.add_subparsers(dest="job", required=True)
     claims = jobs.add_parser("claims", help="decide claims, leases and failing pull requests")
     claims.add_argument("--dry-run", action="store_true", help="say what it would do, only")
     claims.set_defaults(handler=command_claims)
-    arguments = parser.parse_args(argv)
-    return int(arguments.handler(arguments))
+    stage = jobs.add_parser("stage", help="write main's tooling and the pull request's Lean")
+    stage.add_argument("--into", type=Path, required=True, help="an empty folder")
+    stage.set_defaults(handler=command_stage)
+    judge = jobs.add_parser("verdict", help="decide and report the verdict")
+    judge.add_argument(
+        "--cache", default=os.environ.get("OWL_CACHE", ""), help="where to keep the mirror"
+    )
+    judge.set_defaults(handler=command_verdict)
+    merge = jobs.add_parser("merge", help="turn automatic merge on or off")
+    merge.set_defaults(handler=command_merge)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = None) -> int:
+    """Run the job named on the command line and return its exit status."""
+    arguments = build_parser().parse_args(argv)
+    if arguments.job == "verdict" and not arguments.cache:
+        print("jobs.py verdict: name the mirror's cache with --cache or OWL_CACHE")
+        return FAILED
+    return int(arguments.handler(arguments, os.environ if environ is None else environ))
 
 
 if __name__ == "__main__":
