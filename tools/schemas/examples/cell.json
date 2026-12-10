@@ -1,0 +1,308 @@
+{
+  "schema": "cell/1",
+  "fixture": "Made up. ZZ, its wage act, the accounts, the commits and the hashes of fetched pages are invented; each text_sha256 is the real hash of the invented text. Two of the second model's eight cases are shown.",
+  "generated_at": "2027-01-15T06:00:00Z",
+  "built_from": {
+    "repo": "lefttocodify/open-world-laws",
+    "commit": "ce148a43d2da35bdc84d1553c676f6d70ccb53ab",
+    "ledger_commit": "bf9528f20a2a193ea9e99492d99e08d414b9c865",
+    "texts_pin": {
+      "repo": "lefttocodify/open-world-texts",
+      "commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
+      "manifest_sha256": "c6f9fbac5476a9e29e6682777fdbd47ad3b42d9e902d62553100e43fceb9ea24"
+    }
+  },
+  "notice": "Not legal advice and not an official statement of any law. This project encodes what written texts say. It says nothing about how courts or officials apply them.",
+  "licence": {
+    "data": "CC-BY-4.0",
+    "attribution": "Open World Laws contributors, lefttocodify.com",
+    "law_text": "Law text quoted in this file is excluded from this licence and stays under its publisher's terms."
+  },
+  "cell": "ZZ:labor.minimum-wage",
+  "jurisdiction": "ZZ",
+  "invented": true,
+  "topic": "labor.minimum-wage",
+  "topic_version": 1,
+  "topic_status": "provisional",
+  "title": "Minimum wage",
+  "question": "What is the statutory minimum wage for an adult worker?",
+  "folder": "OWL/World/ZZ/Cells/LaborMinimumWage",
+  "covers": {
+    "start": "2026-01-01",
+    "stop": null
+  },
+  "languages": ["en"],
+  "needs": [],
+  "scope_known": true,
+  "in_total": false,
+  "trust": {
+    "level": "L1",
+    "done": false,
+    "flags": [],
+    "marks": ["provisional", "dual-model"],
+    "placeholder": false,
+    "revision": 1,
+    "texts_commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
+    "last_checked": "2027-01-06T10:42:17Z",
+    "review_due": "2028-01-06",
+    "source_tier": "official"
+  },
+  "answer_type": {
+    "type": "structure",
+    "fields": [
+      {
+        "key": "rate",
+        "description": "The minimum, per hour, day, week, month or year, in the law's own unit.",
+        "shape": {
+          "type": "rate"
+        }
+      }
+    ]
+  },
+  "local_type": {
+    "type": "structure",
+    "fields": [
+      {
+        "key": "apprentice",
+        "description": "Whether the worker is an apprentice.",
+        "shape": {
+          "type": "boolean"
+        }
+      }
+    ]
+  },
+  "answer": {
+    "method": "evaluated",
+    "as_of": "2027-01-15",
+    "standard_facts": {
+      "age": 30
+    },
+    "local": {
+      "apprentice": false
+    },
+    "branch": "statutory-rate",
+    "outcome": {
+      "case": "determined",
+      "value": {
+        "rate": {
+          "amount": {
+            "minor": 1250,
+            "currency": "ZZD"
+          },
+          "per": "hour"
+        }
+      },
+      "basis": [
+        {
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/3",
+          "version": "2026-01-01",
+          "language": "en",
+          "quote": "The minimum wage is 12.50 per hour."
+        }
+      ]
+    }
+  },
+  "rule": [
+    {
+      "in_force": {
+        "start": "2026-01-01",
+        "stop": null
+      },
+      "general": {
+        "name": "statutory-rate",
+        "summary": "Any worker the apprentice exception does not cover.",
+        "basis": [
+          {
+            "jurisdiction": "ZZ",
+            "provision": "wage-act/3",
+            "version": "2026-01-01",
+            "language": "en",
+            "quote": "The minimum wage is 12.50 per hour."
+          }
+        ]
+      },
+      "exceptions": [
+        {
+          "name": "apprentice",
+          "summary": "The worker is an apprentice.",
+          "basis": [
+            {
+              "jurisdiction": "ZZ",
+              "provision": "wage-act/4",
+              "version": "2026-01-01",
+              "language": "en",
+              "quote": "An apprentice may be paid a lower rate where reasonable."
+            }
+          ]
+        }
+      ],
+      "precedence": []
+    }
+  ],
+  "human_points": [
+    {
+      "branch": "apprentice",
+      "cite": {
+        "jurisdiction": "ZZ",
+        "provision": "wage-act/4",
+        "version": "2026-01-01",
+        "language": "en",
+        "quote": "An apprentice may be paid a lower rate where reasonable."
+      },
+      "standard": "reasonable",
+      "note": "The Act sets no apprentice rate."
+    }
+  ],
+  "cases": [
+    {
+      "theorem": "OWL.World.ZZ.LaborMinimumWage.standard_worker_gets_statutory_rate",
+      "doc": "The standard worker gets the statutory rate, and the case pins the amount.",
+      "statement": "(cell.answer june standardWorker).value? = some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := Period.hour } }",
+      "origin": "author",
+      "review": null
+    },
+    {
+      "theorem": "OWL.World.ZZ.LaborMinimumWage.apprentice_needs_a_person",
+      "doc": "The case names the branch it expects to fire.",
+      "statement": "(cell.fire june { apprentice := true }).fst = \"apprentice\" ∧ (cell.fire june { apprentice := true }).snd.isDetermined = false",
+      "origin": "author",
+      "review": null
+    },
+    {
+      "theorem": "OWL.World.ZZ.LaborMinimumWage.before_coverage_is_a_gap",
+      "doc": "A date before the encoding's coverage is a gap, never a guess.",
+      "statement": "(cell.answer { year := 2025, month := 6, day := 1 } standardWorker).isDetermined = false",
+      "origin": "author",
+      "review": null
+    },
+    {
+      "theorem": "OWL.World.ZZ.LaborMinimumWage.first_day_of_coverage_gets_statutory_rate",
+      "doc": "The first day the encoding covers already has the statutory rate.",
+      "statement": "(cell.answer { year := 2026, month := 1, day := 1 } standardWorker).value? = some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := Period.hour } }",
+      "origin": "author",
+      "review": null
+    },
+    {
+      "theorem": "OWL.World.ZZ.LaborMinimumWage.day_before_coverage_is_a_gap",
+      "doc": "The last day before coverage starts is still a gap.",
+      "statement": "(cell.answer { year := 2025, month := 12, day := 31 } standardWorker).isDetermined = false",
+      "origin": "author",
+      "review": null
+    },
+    {
+      "theorem": "OWL.World.ZZ.LaborMinimumWage.Review1.adult_worker_in_march",
+      "doc": "From section 3: an adult worker in March 2026 is owed 12.50 per hour.",
+      "statement": "(cell.answer { year := 2026, month := 3, day := 15 } standardWorker).value? = some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := Period.hour } }",
+      "origin": "review",
+      "review": "2027-01-06-dual-model"
+    },
+    {
+      "theorem": "OWL.World.ZZ.LaborMinimumWage.Review1.apprentice_rate_is_left_to_a_person",
+      "doc": "From section 4: an apprentice's rate is left to a person.",
+      "statement": "(cell.fire { year := 2026, month := 3, day := 15 } { apprentice := true }).snd.isDetermined = false",
+      "origin": "review",
+      "review": "2027-01-06-dual-model"
+    }
+  ],
+  "sources": [
+    {
+      "jurisdiction": "ZZ",
+      "provision": "wage-act/3",
+      "version": "2026-01-01",
+      "language": "en",
+      "norm": "ZZ-A-2025-7",
+      "title": "Minimum wage",
+      "publisher": "Zedland Office of Legislation",
+      "url": "https://laws.zz.example/acts/2025/7/section-3",
+      "retrieved": "2026-12-20",
+      "tier": "official",
+      "licence": "public-domain",
+      "licence_class": "open",
+      "verification": "fetched",
+      "authentic": true,
+      "gazette": null,
+      "rank": "statute",
+      "status": "in-force",
+      "text_sha256": "9c134ec6383f0470b879c83081e4e2cb31125be3c1b86d017d5d6a8be269952e",
+      "raw_sha256": "b07c22d2242d043de194a95f5c1a224946136258b547cabb269a15e238e3e275",
+      "archive_url": null,
+      "text": "3. Minimum wage\nThe minimum wage is 12.50 per hour.\n"
+    },
+    {
+      "jurisdiction": "ZZ",
+      "provision": "wage-act/4",
+      "version": "2026-01-01",
+      "language": "en",
+      "norm": "ZZ-A-2025-7",
+      "title": "Apprentices",
+      "publisher": "Zedland Office of Legislation",
+      "url": "https://laws.zz.example/acts/2025/7/section-4",
+      "retrieved": "2026-12-20",
+      "tier": "official",
+      "licence": "public-domain",
+      "licence_class": "open",
+      "verification": "fetched",
+      "authentic": true,
+      "gazette": null,
+      "rank": "statute",
+      "status": "in-force",
+      "text_sha256": "0d817b9f30267a209a9057682550eb715f550f024da2e698209a0586fb4a734e",
+      "raw_sha256": "256486619d6cf71cbc3092f78ecf36dfa57e336529a6b7332bcd8d34eb62f050",
+      "archive_url": null,
+      "text": "4. Apprentices\nAn apprentice may be paid a lower rate where reasonable.\n"
+    }
+  ],
+  "notes": "Section 3 sets one hourly rate for every worker, with no age bands.\n\nSection 4 lets an employer pay an apprentice a lower rate \"where reasonable\" and sets no rate or floor, so the apprentice branch is left to a person.\n\nSearched the act and the statute index for other exceptions (minimum wage, apprentice, trainee, youth, probation): none found.\n",
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "revision": 1,
+      "agent": "example-agent",
+      "model": "example-model-a",
+      "date": "2027-01-06"
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "revision": 1,
+      "agent": "example-agent",
+      "model": "example-model-b",
+      "date": "2027-01-06"
+    },
+    {
+      "role": "importer",
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "revision": 1,
+      "agent": null,
+      "model": null,
+      "date": "2026-12-20"
+    }
+  ],
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "3e04bb15e3c7241ad6192a3f8488202f8967123e",
+      "merged_at": "2027-01-06T10:31:05Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null
+    }
+  ],
+  "currencies": [
+    {
+      "code": "ZZD",
+      "minor_digits": 2
+    }
+  ]
+}
