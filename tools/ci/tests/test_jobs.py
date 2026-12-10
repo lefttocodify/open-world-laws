@@ -13,7 +13,7 @@ import json
 import sys
 import tempfile
 import unittest
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
@@ -28,6 +28,10 @@ from owllib.tests.owl_github import REPOSITORY, FakeGitHub
 from owllib.verdict import Request, VerdictError
 
 HEAD = "ab" * 20
+EXAMPLES = owl_testing.TOOLS / "schemas" / "examples"
+ACCOUNT = "0123456789abcdef0123456789abcdef"
+# A made-up storage secret, built so that it is plainly not a real one.
+SECRET = "-".join(("made", "up", "secret"))
 
 
 def pull_event(**changes: Any) -> dict[str, Any]:  # noqa: ANN401
@@ -269,6 +273,112 @@ class Stage(Runner):
         status, printed = quietly(jobs.command_stage, arguments, self.environ())
         self.assertEqual(status, jobs.FAILED)
         self.assertIn("is not empty", printed)
+
+
+def write_examples(folder: Path, *, keep_fixture: bool = False) -> None:
+    """Write the three export examples where the export would, without their fixture."""
+    for name, path in (
+        ("board.json", "board.json"),
+        ("cell.json", "cells/ZZ/labor.minimum-wage.json"),
+        ("matrix.json", "matrix/labor.minimum-wage/1.json"),
+    ):
+        data = json.loads((EXAMPLES / name).read_text(encoding="utf-8"))
+        if not keep_fixture:
+            data.pop("fixture", None)
+        target = folder / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(json.dumps(data), encoding="utf-8")
+
+
+class Data(Runner):
+    def setUp(self) -> None:
+        super().setUp()
+        self.root = self.place / "laws"
+        self.root.mkdir()
+        self.out = self.place / "data"
+        self.commands: list[tuple[Sequence[str], Mapping[str, str]]] = []
+
+    def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
+        """Stand in for a command: the export writes the examples, the upload nothing."""
+        self.commands.append((list(command), dict(extra)))
+        if "owl-export" in command:
+            write_examples(self.out)
+        return 0
+
+    def data(self) -> tuple[int, str]:
+        """Run the data job in the image."""
+        arguments = argparse.Namespace(root=self.root, out=self.out, image="owl-build")
+        return quietly(jobs.command_data, arguments, self.environ(), runner=self.runner)
+
+    def upload(self, **extra: str) -> tuple[int, str]:
+        """Run the upload job."""
+        arguments = argparse.Namespace(source=self.out)
+        return quietly(jobs.command_upload, arguments, self.environ(**extra), runner=self.runner)
+
+    def test_without_the_export_there_is_nothing_to_build(self) -> None:
+        (self.root / "lakefile.toml").write_text('name = "OpenWorldLaws"\n')
+        status, printed = self.data()
+        self.assertEqual(status, 0)
+        self.assertIn("Export not built yet", printed)
+        self.assertEqual(self.commands, [])
+        self.assertEqual(self.outputs(), ["files=0"])
+
+    def test_the_export_runs_with_no_network_and_its_files_are_checked(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        status, printed = self.data()
+        self.assertEqual(status, 0, printed)
+        command = self.commands[0][0]
+        self.assertEqual(command[:2], ["docker", "run"])
+        self.assertIn("--network", command)
+        self.assertEqual(command[command.index("--network") + 1], "none")
+        self.assertIn("3 data files checked, 0 problems", printed)
+        self.assertEqual(self.outputs(), ["files=3"])
+
+    def test_files_that_break_their_contract_fail(self) -> None:
+        write_examples(self.out, keep_fixture=True)
+        (self.out / "notes.txt").write_text("x")
+        cell = self.out / "cells/ZZ/labor.minimum-wage.json"
+        cell.rename(self.out / "cells/ZZ/gov.parties.pluralism.json")
+        status, printed = self.upload()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("a made-up file", printed)
+        self.assertIn("notes.txt: not a file the export writes", printed)
+        self.assertEqual(self.commands, [])
+
+    def test_nothing_is_uploaded_until_the_settings_exist(self) -> None:
+        write_examples(self.out)
+        status, printed = self.upload(CLOUDFLARE_ACCOUNT_ID=ACCOUNT)
+        self.assertEqual(status, 0)
+        self.assertIn("Nothing uploaded", printed)
+        self.assertEqual(self.commands, [])
+
+    def test_with_the_settings_the_files_go_to_the_bucket(self) -> None:
+        write_examples(self.out)
+        status, _ = self.upload(
+            CLOUDFLARE_ACCOUNT_ID=ACCOUNT,
+            R2_ACCESS_KEY_ID="key",
+            R2_SECRET_ACCESS_KEY=SECRET,
+            OWL_DATA_BUCKET="owl-data",
+        )
+        self.assertEqual(status, 0)
+        command, extra = self.commands[0]
+        self.assertEqual(list(command[:3]), ["aws", "s3", "sync"])
+        self.assertIn("s3://owl-data/", command)
+        self.assertIn(f"https://{ACCOUNT}.r2.cloudflarestorage.com", command)
+        self.assertEqual(extra["AWS_SECRET_ACCESS_KEY"], SECRET)
+        self.assertNotIn(SECRET, " ".join(command))
+
+    def test_a_malformed_setting_fails(self) -> None:
+        write_examples(self.out)
+        status, printed = self.upload(
+            CLOUDFLARE_ACCOUNT_ID="not-an-account",
+            R2_ACCESS_KEY_ID="key",
+            R2_SECRET_ACCESS_KEY=SECRET,
+            OWL_DATA_BUCKET="owl-data",
+        )
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("CLOUDFLARE_ACCOUNT_ID", printed)
+        self.assertEqual(self.commands, [])
 
 
 if __name__ == "__main__":

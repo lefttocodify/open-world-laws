@@ -27,6 +27,14 @@
         head the verdict judged, when AUTOMATIC is "yes"; stop it otherwise. It
         does nothing unless OWL_AUTOMERGE is "on", nor on a closed pull request.
 
+    python3 tools/ci/jobs.py data --out FOLDER [--image IMAGE]
+        Run the export into FOLDER, in the image with no network, where main's
+        lakefile declares it, and check every file it wrote against its contract.
+
+    python3 tools/ci/jobs.py upload --from FOLDER
+        Check the data files again, and upload them to storage once its settings
+        exist; until then, say so and upload nothing.
+
 The jobs on a pull request read it from the event file GitHub writes,
 GITHUB_EVENT_PATH, and treat everything in it as data. Each job decides with code in tools/owllib/,
 which has tests; the workflow only calls it. The checkout is main's: a job never
@@ -38,7 +46,9 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import sys
+import tomllib
 from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
 from pathlib import Path
@@ -46,7 +56,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from owllib import claimjob, environment, verdict, world
+from owllib import claimjob, environment, exported, verdict, world
 from owllib.checks.base import Outcome
 from owllib.gitdata import GitError
 from owllib.github import GitHub, GitHubError
@@ -57,10 +67,17 @@ FAILED = 1
 SWITCH = "OWL_CLAIMS"
 AUTOMERGE = "OWL_AUTOMERGE"
 ON = "on"
+EXPORT_PROGRAM = "owl-export"
 # The step outputs when the verdict decides nothing: no automatic merge.
 UNDECIDED = {"state": verdict.FAILURE, "automatic": verdict.NO, "kind": verdict.MAINTENANCE}
 
+Runner = Callable[[Sequence[str], Mapping[str, str]], int]
 Checker = Callable[[Path, Request, Path], list[Outcome]]
+
+
+def run(command: Sequence[str], extra: Mapping[str, str]) -> int:
+    """Run a command, without a shell, with extra environment variables."""
+    return subprocess.run(command, check=False, env={**os.environ, **extra}).returncode
 
 
 def bots(environ: Mapping[str, str] | None = None) -> tuple[str, ...]:
@@ -238,6 +255,103 @@ def command_merge(
     return 0
 
 
+def has_export(root: Path) -> bool:
+    """Say whether main's lakefile declares the export program."""
+    try:
+        package = tomllib.loads((root / "lakefile.toml").read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return False
+    programs = package.get("lean_exe", [])
+    return isinstance(programs, list) and any(
+        isinstance(program, dict) and program.get("name") == EXPORT_PROGRAM for program in programs
+    )
+
+
+def export_command(root: Path, out: Path, image: str | None) -> list[str]:
+    """Return the command that runs the export into `out`: in the image with no network."""
+    if image is None:
+        return ["lake", "exe", EXPORT_PROGRAM, str(out)]
+    return [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--user",
+        f"{os.getuid()}:{os.getgid()}",
+        "--volume",
+        f"{root}:/work",
+        "--volume",
+        f"{out}:/out",
+        "--workdir",
+        "/work",
+        image,
+        "lake",
+        "exe",
+        EXPORT_PROGRAM,
+        "/out",
+    ]
+
+
+def report_files(folder: Path) -> exported.Report:
+    """Check the data files in a folder against their contracts, and print what was found."""
+    report = exported.check(folder)
+    for problem in report.problems:
+        print(f"::error::{problem}")
+    print(f"{report.files} data files checked, {len(report.problems)} problems")
+    return report
+
+
+def command_data(
+    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+) -> int:
+    """Run the export where main declares it, and check the files it wrote.
+
+    The step output `files` says how many files passed, for the upload job: 0 when
+    there is no export yet, or when a file failed.
+    """
+    arguments.out.mkdir(parents=True, exist_ok=True)
+    if any(arguments.out.iterdir()):
+        print(f"jobs.py data: {arguments.out} is not empty")
+        return FAILED
+    if not has_export(arguments.root):
+        print(
+            f"::notice title=Export not built yet::main's lakefile declares no {EXPORT_PROGRAM}, "
+            "so there are no data files to build or upload."
+        )
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return 0
+    command = export_command(arguments.root, arguments.out, arguments.image)
+    if runner(command, {}) != 0:
+        print(f"::error::{EXPORT_PROGRAM} failed")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    report = report_files(arguments.out)
+    append(environ, "GITHUB_OUTPUT", f"files={report.files if report.passed else 0}\n")
+    return 0 if report.passed else FAILED
+
+
+def command_upload(
+    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+) -> int:
+    """Check the data files again, and upload them once the storage settings exist."""
+    if not arguments.source.is_dir() or not any(arguments.source.iterdir()):
+        print("No data files: nothing to upload.")
+        return 0
+    if not report_files(arguments.source).passed:
+        return FAILED
+    try:
+        plan = exported.upload_plan(arguments.source, environ)
+    except exported.UploadError as error:
+        print(f"::error::{error}")
+        return FAILED
+    if plan is None:
+        missing = ", ".join(sorted({*exported.STORAGE, exported.BUCKET} - set(environ)))
+        print(f"::notice title=Nothing uploaded::The storage settings are not set yet: {missing}.")
+        return 0
+    return 0 if runner(plan.command, plan.environment) == 0 else FAILED
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Return the parser of the jobs' command line."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
@@ -256,6 +370,13 @@ def build_parser() -> argparse.ArgumentParser:
     judge.set_defaults(handler=command_verdict)
     merge = jobs.add_parser("merge", help="turn automatic merge on or off")
     merge.set_defaults(handler=command_merge)
+    data = jobs.add_parser("data", help="run the export and check its files")
+    data.add_argument("--out", type=Path, required=True, help="an empty folder")
+    data.add_argument("--image", help="run the export in this image, with no network")
+    data.set_defaults(handler=command_data)
+    upload = jobs.add_parser("upload", help="check and upload the data files")
+    upload.add_argument("--from", dest="source", type=Path, required=True, help="the files")
+    upload.set_defaults(handler=command_upload)
     return parser
 
 
