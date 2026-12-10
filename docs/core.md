@@ -27,7 +27,7 @@ This is Core v0. Its names can still change, by proposal, until Core 1.0.
 | `Ident` | `Ident.kebab`, `Ident.topicId` | The spelling rules for branch names and topic ids, checked inside Lean. |
 | `Rule` | `Branch`, `Exception`, `Precedence`, `Rule`, `Rule.fire`, `Rule.branches` | One dated version of a cell's rule, as data: a general branch and named exceptions, each citing its text, with the precedence the text gives. |
 | `Topic` | `NoFacts`, `Topic` | The standard question, its facts, what silence means, and the shape of the answer. |
-| `Need` | `Need`, `Given`, `Given.missing` | An answer a cell takes from another cell, and the typed table of those answers. |
+| `Need` | `Need`, `Given`, `Given.missing` | An answer a cell takes from another cell, for the standard facts or facts of its own, and the typed table of those answers. |
 | `Cell` | `Cell`, `Placed`, `Need.fill` | One jurisdiction's law on one topic, by date; a cell with its needs filled; the composition of cells. |
 | `Listed` | `Listed` | A type whose values can all be listed, such as a topic's narrowing checklist. |
 | `Narrowed` | `Effect`, `Accounted`, `Narrowed` | The answer for a topic whose headline other laws can narrow: the headline, every kind on the checklist accounted for, and the effective answer. |
@@ -76,7 +76,7 @@ Where the plan's sketch did not compile as needed, or two requirements pulled ag
 - **What partial means.** `isPartial` is true when a gap or a fact blocker remains, as the plan defines the partial flag. Human and outside blockers are finished answers.
 - **Comparing undetermined answers.** Two undetermined answers mean the same when they give the same kinds of reason: both leave a point to a person, both have gaps, both lack the same fact, or both rest on the same kind of unwritten law. Wording and citations are not compared.
 - **Vote thresholds have a bound.** "At least two thirds" and "more than half" differ in whether the share must be reached or passed, which decides real votes: with 100 votes cast, half is 50 and more than half is 51. `VoteThreshold` gains `bound`, `atLeast` or `moreThan`, with no default, so every threshold says which. The cell contract's example of a threshold gains a `bound` key.
-- **What a need receives.** A `Need` receives the other cell's answer to its own topic's standard question. A need that asks another cell a different question is left for a later version.
+- **What a need receives.** A `Need` receives the other cell's answer to its topic's question for the need's `facts`, which are the topic's standard facts unless the need names others, as a visa threshold set as a multiple of the minimum wage of a young worker would. A cell takes one answer from each other cell, since `cell.toml` lists the cells it needs by id, once each.
 - **Composition is outside cells.** No cell imports another. A cell reads the answers it needs from `Given`, and a case can give them directly in the cell's local facts. `Placed` and `Need.fill` compose cells, and a need is only ever filled from a cell of the jurisdiction it names.
 - **Topics say more.** A `Topic` has a title, the standard question in words, and what silence means, beside the plan's id, version, facts and answer, and brings instances of `HasBlockers` and `Same` for its answer type.
 - **Checks on strings and long lists run in the kernel.** The invariants that compare strings, `Rule.named`, `Topic.ok` and `Cell.distinct`, and the timeline of a cell's versions, `Cell.timeline`, are proved by `decide +kernel`. The plain `decide` evaluates in the elaborator first, which exhausts its recursion limit on a long summary or question, and on a timeline of a few hundred versions: a cell with 200 yearly versions passes and one with 300 fails. With 40 versions, as a minimum wage changed every year for 40 years would have, both pass: the plain `decide` in about 10 ms, 6 in the elaborator and 4 in the kernel, and `decide +kernel` in the same 4 ms of kernel checking alone. A case may use `decide +kernel` for the same reasons; it adds no axiom.
@@ -118,6 +118,7 @@ The lint reads cells as syntax, without running them. It relies on these forms, 
 - A rounding is a literal `Rounding` instance with a numeral for `step`, such as `{ step := 1, mode := .up }`.
 - Time rates are literal `TimeRate` instances whose `amount` is a literal `Duration`, such as `{ amount := { count := 40, unit := .hour }, per := .week }`.
 - Ages are literal `Age` instances with numerals, such as `{ years := 66, months := 4 }`; `months` is left out for whole years. A schedule by date of birth is a literal list of `Cohort` instances, each with a literal period, a literal age and citations written out or named.
+- A need is a literal `Need` instance, as `OWL.Core.Need` says; one that asks about facts of its own gives `facts` as a literal instance of the needed topic's `Facts`.
 - Branches, exceptions and precedence entries are literal instances with string literals for names and summaries; a branch's searches are string literals, written out or named once with `abbrev`; `applies` and `outcome` are `fun` expressions.
 - A narrowed answer's `conditions` matches every kind with an arm of its own, never a wildcard.
 - Proofs in a cell are `decide` or `decide +kernel`; `native_decide`, `sorry` and new axioms never appear.
@@ -134,7 +135,7 @@ The export runs the compiled definitions and reads values. It relies on:
 - `blockersOf`, `gapsOf`, `isPartial` and `humanPoints` for flags and human points; `Same.same` for grouping equal answers.
 - `Listed.all` and `Narrowed.accounted` for a checklist, in order.
 - `Interaction`: `topic`, `upper`, `lower`, `mode`, `basis`, `inForce`; `Interaction.governs`, `Mode.allows`.
-- `Need.cell` and `Need.fact`, which is `cell:` and the cell id; `Placed` and `Need.fill` to compose cells.
+- `Need.cell` and `Need.fact`, which is `cell:` and the cell id; `Need.facts`, the facts a need asks about, a value of the needed topic's `Facts`; `Placed` and `Need.fill` to compose cells.
 - Core's newer types, which the export writes by the cell contract's general rule, with no code of their own: `Age` (`years`, `months`), `Cohort` (`born`, `age`, `basis`), `TimeRate` (`amount`, `per`), `Rounding` (`step`, `mode`, one of `down`, `up` and `nearest`), `Band` (`above`, `rate`) and `Schedule` (`bands`, `marginal`). A period of `workingDay` is written `working-day`.
 
 ### CI
@@ -172,7 +173,6 @@ Decisions in the topics:
 - **A shared appointment shape.** Eleven topics, from the apex court to the ombudsman, ask the same five questions of an office: which bodies nominate, appoint and confirm its holder, the length of the term, and the power to remove. A Core structure with one outcome for each would let the separation-of-powers comparison line the offices up.
 - **Procedure steps in Core.** Removal of the head of state, veto override, votes of confidence, dissolution and emergency approval need the amendment topic's steps, plus quorums, thresholds that must hold together (two thirds of those present and a majority of all members), votes in each chamber, and steps that any of several actors may take.
 - **Thresholds as counts.** Citizens' initiatives and independent candidacies need signatures as an absolute number or as a share of registered voters, and a turnout quorum.
-- **A need that asks another question.** A visa's income threshold set as a multiple of the minimum wage may need another cell's answer for facts other than its topic's standard ones.
 - **Shared lists.** Rights that cannot be suspended in an emergency, subjects of decree power and groups excluded from voting need Core enumerations, so that cells name them alike.
 - **More actors.** Judicial review needs an individual who may bring a case; the appointment topics need the chief prosecutor, the audit body, the election management body and the ombudsman. `Actor` grows by proposal.
 - **Calendar tables**, with the first jurisdiction whose laws are dated in another calendar.
