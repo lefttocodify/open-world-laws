@@ -820,11 +820,11 @@ Each entry of `sources`. One snapshot the cell cites, as the text mirror holds i
 | `authentic` | boolean | Whether this text is legally authoritative. False for a consolidated text that is informative only. |
 | `gazette` | URL or null | For a consolidated text, the gazette issue this version came from; null otherwise. |
 | `rank` | one of `constitution`, `treaty`, `statute`, `regulation`, `decree`, `notice`, `agreement`, `other` | The rank of the instrument. |
-| `status` | one of `in-force`, `repealed`, `not-yet-in-force` | Whether the provision is in force, as the publisher states it. |
+| `status` | one of `in-force`, `repealed`, `annulled`, `spent`, `not-yet-in-force` | Whether the provision is in force, as the publisher states it. annulled: a court struck it down. spent: its effect is exhausted. |
 | `text_sha256` | SHA-256 | The hash of the snapshot's text. |
 | `raw_sha256` | SHA-256 or null | The hash of the page as fetched, which is its key in the evidence store; null where no copy was kept. |
 | `capture_url` | URL or null | The public web-archive capture of the page; null while there is none. |
-| `text` | string or null | The snapshot's text, for an open source; null for a restricted one. It stays under its publisher's terms. |
+| `text` | string or null | The snapshot's text, for an open source; null for a restricted one, and for one whose text was taken down. It stays under its publisher's terms. |
 
 #### `contributor`
 

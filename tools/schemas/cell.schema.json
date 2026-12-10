@@ -1220,8 +1220,8 @@
           ]
         },
         "status": {
-          "description": "Whether the provision is in force, as the publisher states it.",
-          "enum": ["in-force", "repealed", "not-yet-in-force"]
+          "description": "Whether the provision is in force, as the publisher states it. annulled: a court struck it down. spent: its effect is exhausted.",
+          "enum": ["in-force", "repealed", "annulled", "spent", "not-yet-in-force"]
         },
         "text_sha256": {
           "$ref": "#/$defs/sha256",
@@ -1252,7 +1252,7 @@
           ]
         },
         "text": {
-          "description": "The snapshot's text, for an open source; null for a restricted one. It stays under its publisher's terms.",
+          "description": "The snapshot's text, for an open source; null for a restricted one, and for one whose text was taken down. It stays under its publisher's terms.",
           "anyOf": [
             {
               "type": "null"
