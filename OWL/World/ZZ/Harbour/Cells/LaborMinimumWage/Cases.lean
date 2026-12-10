@@ -29,8 +29,12 @@ theorem standard_worker_gets_city_rate :
 /-- Before the bylaw, the city has no rule of its own, and says where it looked. -/
 theorem no_city_rate_before_the_bylaw :
     (cell.standard { year := 2026, month := 6, day := 30 }).1 = "no-city-rate" ∧
-    (cell.standard { year := 2026, month := 6, day := 30 }).2 =
-      .noRule ["council.harbour.zz.example, bylaws of every year: wage, pay, minimum"] [b1] := by
+    (cell.standard { year := 2026, month := 6, day := 30 }).2 = .noRule searches [b1] := by
+  decide +kernel
+
+/-- The branch before the bylaw cites no text and rests on the searches its answer reports. -/
+theorem branch_before_the_bylaw_rests_on_searches :
+    beforeBylaw.general.basis = [] ∧ beforeBylaw.general.searched = searches := by
   decide +kernel
 
 /-- The bylaw's rate applies from its first day. -/

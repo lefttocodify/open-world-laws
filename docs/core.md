@@ -40,7 +40,7 @@ The Core code printed in the plan was compiled before seven changes were agreed.
 | Change | Where it landed |
 | --- | --- |
 | 1. Rules over time, and precedence between exceptions | A `Cell` holds `versions : List (Rule Local t.Answer)`, each `Rule` with its own `inForce`. The proof `Cell.timeline` (`InForce.chain`) makes the versions follow one another day after day and cover every day the cell covers. `Rule.precedence` lists `Precedence` entries, each citing the text that says which exception prevails; `Rule.fire` falls to the `conflict` gap only where none does. |
-| 2. Every branch cites its text | `Branch` has `basis`, with the proof `cited` that it is not empty, and `summary`, a plain-language summary for display. `Rule.named` proves every summary is written. Each module comment says which values the lint reads as literals. |
+| 2. Every branch cites its text | `Branch` has `basis`, the citations it rests on, and `searched`, the searches it rests on where no text says anything; the proof `grounded` requires one of the two to be not empty. It also has `summary`, a plain-language summary for display. `Rule.named` proves every summary is written. Each module comment says which values the lint reads as literals. |
 | 3. Checklists that can be listed | The class `Listed`: `all`, with proofs that it is `complete` and `distinct`. `Narrowed` requires `[Listed Kind]`, and `Narrowed.accounted` walks the checklist in order. |
 | 4. Facts from other cells, typed | `Need` names the cell whose answer is taken; `Given needs` is the typed table of those answers, one `Outcome` per need with that topic's answer type. `Cell.fromStandard` reads it; `Placed` and `Need.fill` compose cells. A missing answer is the fact blocker `cell:<id>`. The cycle check is CI's, over the `needs` of every `cell.toml`. |
 | 5. Gaps and comparison | `HasBlockers` with `blockersOf`, `gapsOf`, `isPartial` and `humanPoints`, in `Gaps`; `Same` in `Same`. Core gives instances for Lean's types, lists, options, outcomes and its own vocabulary; a ratio, a duration and a vote threshold compare by value. |
@@ -54,7 +54,8 @@ Each is a proof field filled by a tactic when the value is written out, so a cel
 - `Date.ok`: the day exists.
 - `Outcome`: an undetermined answer lists a blocker; a not applicable or delegated answer cites a provision; a "no rule" answer lists a search.
 - `Accounted`: a found condition cites a provision; a search lists what was searched.
-- `Branch.cited`, `Precedence.cited`, `Interaction.cited`: each cites a provision.
+- `Branch.grounded`: a branch cites a provision or lists a search.
+- `Precedence.cited`, `Interaction.cited`: each cites a provision.
 - `VoteThreshold.valid`: the share is above zero and not above one.
 - `Rule.named`: branch names are kebab-case, unique in the rule and not reserved; summaries are written; each precedence entry names two different exceptions of the rule and is not contradicted by one the other way round.
 - `Topic.ok`: the id is a topic id, the version is at least 1, and the title, question and statement of silence are written.
@@ -76,6 +77,7 @@ Where the plan's sketch did not compile as needed, or two requirements pulled ag
 - **Topics say more.** A `Topic` has a title, the standard question in words, and what silence means, beside the plan's id, version, facts and answer, and brings instances of `HasBlockers` and `Same` for its answer type.
 - **Checks on strings run in the kernel.** The invariants that compare strings, `Rule.named`, `Topic.ok` and `Cell.distinct`, are proved by `decide +kernel`. The plain `decide` evaluates strings in the elaborator, which exhausts its recursion limit on a long summary or question. A case may use `decide +kernel` for the same reason; it adds no axiom.
 - **Needs are declared with `abbrev`.** Like a topic, a need is declared with `abbrev`, so that instance search sees through it to the answer type it carries.
+- **A branch may rest on searches.** A "no rule" answer in a place whose law is silent on the point has no text to cite, so a branch may rest on the searches that found nothing instead: where, and for what, in the same words as the answer's own list of searches. Searches named once for both are declared with `abbrev`, like needs, so that the proofs `Branch.grounded` and the answer's `made` see through the name to the list.
 - **Coverage has an optional end.** `Cell.covers` is an `InForce` and so may have a stop. The `cell.toml` contract has only `covers_from`, so until it gains an end date, a cell's `covers` has none.
 - **Tiers below by id.** An interaction record whose `lower` is `"*"` reaches every jurisdiction whose id continues the upper tier's with `/` or `-`: `ZZ/harbour` under `ZZ`, `US-WA` under `US`. Membership of a union is not read from ids, so a union's records name each member.
 
@@ -106,7 +108,7 @@ The lint reads cells as syntax, without running them. It relies on these forms, 
 - `Encoding.lean` defines `cell : Cell <topic>`, naming the topic by its full name, such as `OWL.Topics.Labor.MinimumWage.V1.topic`, as a literal structure instance whose `jurisdiction`, `covers` and `needs` match `cell.toml`.
 - Citations are literal `Cite` instances with five string literals, inline or as a definition of their own. A long quote may continue on the next line with a backslash, as Lean string literals allow, so the lint reads string literals as Lean does.
 - Amounts are literal `Money`, `Rate`, `Ratio`, `Duration` and `VoteThreshold` instances with numerals, and dates are literal `Date` instances with numerals.
-- Branches, exceptions and precedence entries are literal instances with string literals for names and summaries; `applies` and `outcome` are `fun` expressions.
+- Branches, exceptions and precedence entries are literal instances with string literals for names and summaries; a branch's searches are string literals, written out or named once with `abbrev`; `applies` and `outcome` are `fun` expressions.
 - A narrowed answer's `conditions` matches every kind with an arm of its own, never a wildcard.
 - Proofs in a cell are `decide` or `decide +kernel`; `native_decide`, `sorry` and new axioms never appear.
 - `Listed` instances and `instance` declarations belong in topic modules, not in cells.
@@ -117,7 +119,7 @@ The export runs the compiled definitions and reads values. It relies on:
 
 - `Topic`: `id`, `version`, `title`, `question`, `silence`, `Facts`, `standard`, `Answer`.
 - `Cell`: `jurisdiction`, `covers`, `needs`, `Local`, `fromStandard`, `versions`; `Cell.id`, `Cell.version?`, `Cell.fire`, `Cell.answer` and `Cell.standard`, which gives the branch that fired and the outcome.
-- `Rule`: `inForce`, `general`, `exceptions`, `precedence`, `Rule.branches`; `Branch`: `name`, `summary`, `basis`; `Precedence`: `prevails`, `over`, `basis`.
+- `Rule`: `inForce`, `general`, `exceptions`, `precedence`, `Rule.branches`; `Branch`: `name`, `summary`, `basis`, `searched`; `Precedence`: `prevails`, `over`, `basis`.
 - The constructors and field names of `Outcome`, `Blocker`, `Unwritten`, `Target`, `Effect` and `Accounted`, which become the `case` values and keys of the cell contract, and the fields of `Cite`, whose `source` is written as `jurisdiction`.
 - `blockersOf`, `gapsOf`, `isPartial` and `humanPoints` for flags and human points; `Same.same` for grouping equal answers.
 - `Listed.all` and `Narrowed.accounted` for a checklist, in order.
