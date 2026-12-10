@@ -139,6 +139,10 @@ These files are not cells: they define what cells use, and a person merges every
 
 Every list above is one table in `Tables.lean`, and no other part of the lint lists forms. A new Core structure that cells write as a literal, and that the report should see, is one entry in `forms`. A new constructor that carries citations is one entry in `constructors`. A new allowed term form, name, class, command, attribute or tactic is one entry in its table. Each change comes with a line here and, for a form the report records, with the contract `lint-report/1`.
 
+## Tests
+
+`OWL/Audit/Lint/Tests.lean` lints the text of cells it writes out, and checks what the lint reads from them against what is written above each test, with `#guard_msgs`: so far, the figures of each determined answer, which the number check looks for. `lake build` builds the module, so a test that fails fails the build, in CI's `build` job and in each commit's replay. A change to what the lint reads comes with a test there.
+
 ## Decisions
 
 These were open in the plan and in `docs/core.md`, and are settled here.
@@ -151,6 +155,7 @@ These were open in the plan and in `docs/core.md`, and are settled here.
   - A top-level definition by cases, such as `def conditions : Kind → Accounted` written with arms.
 - **Field words.** A field access or a leading-dot name ends in a word that Core, a topic or the cell declares, or in a numeral. The lint counts the cell's own words only from the fields and constructors of its types, since no field access reaches a definition of its own, and refuses a field or constructor named with a word Lean's library uses for its own types, unless Core or a topic declares it too. Without that, a cell could name a field `length` and reach `List.length` through it, so the words open to a cell would be any it chose, not the list under [Open](#open).
 - **Periods and targets are written where they are used.** `docs/core.md` asks for a period and a delegated answer's target written out; the lint also rejects one named through a definition of the cell's own, so a reader sees the unit beside the figure. The working days in a law's week are part of a duration's unit in the report, `per_week`, and not an amount, so the number check does not look for them in a quote.
+- **Figures no text states.** The amounts the report gives a determined answer, which the number check looks for in its quotes, leave out a rounding's step: a rounding is the cell's own statement of how it computes.
 - **Unknown files.** Any file under `OWL/` that the lint does not know is rejected, not only under `OWL/World/`, and so is every link.
 - **`NOTES.md` is required** in a cell's folder, with the other four files.
 - **Need facts.** A need may ask about facts of its own (Core's `Need.facts`), which `cell.toml` does not record; the report says so with `own_facts`. A cell's needs name each cell once, as Core says; the lint rejects a second need of the same cell.

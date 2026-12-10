@@ -442,14 +442,15 @@ def boundsOf (d : Definition) : FactM Unit := do
 
 /-- The amounts in a determined answer's value, by index: amount forms and numbers written on
 their own, in the value and in the cell's definitions it names. Dates and citations are not
-amounts. -/
+amounts, and nor is a rounding's step: a rounding is the cell's own statement of how it computes,
+which no text states as a figure. -/
 partial def amountsIn (d : Definition) (stx : Syntax) (seen : NameSet := {}) :
     FactM (Array Nat × NameSet) := do
   if isFieldName stx then return (#[], seen)
   if let some (form, _) := instanceOf stx then
     if amountForms.contains form.name then
       return (((← get).amountAt.get? (keyOf d stx)).toArray, seen)
-    if form.name == "cite" || form.name == "date" then return (#[], seen)
+    if ["cite", "date", "rounding"].contains form.name then return (#[], seen)
   if let some n := numberOf stx then
     let key := keyOf d stx
     match (← get).amountAt.get? key with
