@@ -56,6 +56,11 @@ FIRST_VERSIONS_MANIFEST_SHA256 = "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b2
 FIRST_VERSIONS_SNAPSHOTS = snapshot_files(FIRST_VERSIONS)
 AUTHOR = "Test Author"
 AUTHOR_EMAIL = "test@example.org"
+# Reports of the lint, from the examples of its contract: one that passed, and one that
+# found three problems in an annual-leave cell.
+LINT_PASSED = TOOLS / "schemas" / "examples" / "lint-report.json"
+LINT_REJECTED = TOOLS / "schemas" / "examples" / "lint-report-rejected.json"
+LINT_REJECTED_CELL = "OWL/World/ZZ/Cells/LaborAnnualLeave"
 
 
 def git(root: Path, *arguments: str, env: dict[str, str] | None = None) -> str:

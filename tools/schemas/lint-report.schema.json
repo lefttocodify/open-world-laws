@@ -1,0 +1,905 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lefttocodify.com/schemas/lint-report/1.schema.json",
+  "title": "lint-report/1",
+  "description": "What the lint, lake exe owl-audit lint, read in the Lean files under OWL/ without building them: the problems it found, the role of every file, and for each cell its header, citations, amounts, dates, branches, precedence entries, outcomes, versions and cases, each with where it is written. The checks that need a cell's contents read this file, so only the lint reads Lean syntax.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "passed", "problems", "files", "cells", "interactions"],
+  "properties": {
+    "schema": {
+      "description": "The contract and its version: always lint-report/1.",
+      "const": "lint-report/1"
+    },
+    "fixture": {
+      "description": "Only in a made-up file, such as an example in this repository: says what is made up. The lint never writes it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "passed": {
+      "description": "Whether the lint found nothing wrong: true exactly when problems is empty.",
+      "type": "boolean"
+    },
+    "problems": {
+      "description": "Every problem, sorted by file, line and column.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lint_problem"
+      }
+    },
+    "files": {
+      "description": "Every file under OWL/ that the lint read or recognised, with its role, sorted by path. OWL/Audit/ is not among them: it is the lint itself and always comes from main.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lint_file"
+      }
+    },
+    "cells": {
+      "description": "What each cell's Lean files say, one entry per cell folder, sorted by folder.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/lint_cell"
+      }
+    },
+    "interactions": {
+      "description": "What each jurisdiction's Interactions.lean says, sorted by file.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/interactions_file"
+      }
+    }
+  },
+  "if": {
+    "properties": {
+      "passed": {
+        "const": true
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "problems": {
+        "maxItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "problems": {
+        "minItems": 1
+      }
+    }
+  },
+  "$defs": {
+    "date": {
+      "description": "A calendar date, YYYY-MM-DD.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "place": {
+      "description": "Where something is written: a file, and a line and a column counted from 1.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line", "column"],
+      "properties": {
+        "file": {
+          "description": "The file, from the root of the tree the lint read, with forward slashes.",
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "description": "The line, from 1.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "column": {
+          "description": "The column, from 1, in characters.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "lint_problem": {
+      "description": "Something the lint rejects: where it is, the rule it breaks, and what is wrong.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "line", "column", "rule", "message"],
+      "properties": {
+        "file": {
+          "description": "The file or folder, from the root of the tree the lint read.",
+          "type": "string",
+          "minLength": 1
+        },
+        "line": {
+          "description": "The line, from 1; 0 when the problem is with the whole file or folder.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "column": {
+          "description": "The column, from 1, in characters; 0 when line is 0.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "rule": {
+          "description": "The rule broken. docs/lint.md says what each covers.",
+          "enum": ["file", "parse", "import", "command", "modifier", "attribute", "tactic", "proof", "term", "name", "shadow", "namespace", "declaration", "deriving", "wildcard", "literal", "basis", "header", "toml"]
+        },
+        "message": {
+          "description": "What is wrong and, where there is one, the form to use instead.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "lint_file": {
+      "description": "A file under OWL/ and what the lint takes it to be.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "role"],
+      "properties": {
+        "path": {
+          "description": "The file, from the root of the tree the lint read.",
+          "type": "string",
+          "minLength": 1
+        },
+        "role": {
+          "description": "What the file is: library (Core or a topic), query, local, encoding or cases (a cell's Local.lean, Encoding.lean or Cases.lean), review-cases (a Cases.lean under a cell's reviews/), interactions, cell-toml, notes, review-notes, registry (jurisdiction.toml) or sources (SOURCES.md). Only the Lean files are parsed.",
+          "enum": ["library", "query", "local", "encoding", "cases", "review-cases", "interactions", "cell-toml", "notes", "review-notes", "registry", "sources"]
+        }
+      }
+    },
+    "lint_cell": {
+      "description": "What one cell's Lean files say. Every index in it counts from 0 in one of the cell's own lists: a basis in citations, an outcome's or a case's amounts in amounts, an outcome's branch in branches, and a version's general, exceptions and precedence in branches and precedence.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["folder", "namespace", "header", "citations", "amounts", "dates", "branches", "precedence", "outcomes", "versions", "cases"],
+      "properties": {
+        "folder": {
+          "description": "The cell's folder, such as OWL/World/ZZ/Cells/LaborMinimumWage.",
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "description": "The namespace its folder gives, which every declaration of the cell is in, such as OWL.World.ZZ.Cells.LaborMinimumWage.",
+          "type": "string",
+          "minLength": 1
+        },
+        "header": {
+          "description": "What the cell's cell definition says the cell is; null when the lint could not read it, which it then reports as a problem.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/lint_header"
+            }
+          ]
+        },
+        "citations": {
+          "description": "Every citation written in the cell, in the order the files are read (Local.lean, Encoding.lean, Cases.lean, then each review's Cases.lean) and in each file in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_citation"
+          }
+        },
+        "amounts": {
+          "description": "Every literal amount written in the cell, in the same order, and every numeral that a determined answer or the answer a case states gives on its own.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_amount"
+          }
+        },
+        "dates": {
+          "description": "Every literal date written in the cell, in the same order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_date"
+          }
+        },
+        "branches": {
+          "description": "Every branch and exception, in the same order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_branch"
+          }
+        },
+        "precedence": {
+          "description": "Every precedence entry, in the same order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_precedence"
+          }
+        },
+        "outcomes": {
+          "description": "Every outcome written in the cell, and every other constructor that carries citations or searches, in the same order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_outcome"
+          }
+        },
+        "versions": {
+          "description": "Every dated version of the cell's rule: Core's Rule, in the same order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_version"
+          }
+        },
+        "cases": {
+          "description": "Every theorem in Cases.lean and in the reviews' Cases.lean, in the same order.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_case"
+          }
+        }
+      }
+    },
+    "lint_header": {
+      "description": "What the cell definition says: Core's Cell, with the topic read from the build of main.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "jurisdiction", "topic", "topic_version", "topic_module", "covers", "needs", "at"],
+      "properties": {
+        "id": {
+          "description": "The cell id the header gives: its jurisdiction, a colon and its topic id. cell.toml must have the same.",
+          "type": "string",
+          "minLength": 1
+        },
+        "jurisdiction": {
+          "description": "The jurisdiction, as written.",
+          "type": "string"
+        },
+        "topic": {
+          "description": "The topic's id, from the topic the header names, as the build of main defines it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "topic_version": {
+          "description": "The version of that topic's definition.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "topic_module": {
+          "description": "The Lean module that defines the topic, such as OWL.Topics.Labor.MinimumWage.V1.",
+          "type": "string",
+          "minLength": 1
+        },
+        "covers": {
+          "$ref": "#/$defs/lint_period",
+          "description": "The dates the cell speaks for."
+        },
+        "needs": {
+          "description": "The answers the cell takes from other cells, in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_need"
+          }
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "lint_need": {
+      "description": "One answer the cell takes from another cell: Core's Need.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cell", "own_facts"],
+      "properties": {
+        "cell": {
+          "description": "The cell it is taken from, written cell: and a cell id, as cell.toml writes it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "own_facts": {
+          "description": "Whether the need asks about facts of its own (Core's Need.facts) rather than the topic's standard facts. cell.toml does not record this.",
+          "type": "boolean"
+        }
+      }
+    },
+    "lint_period": {
+      "description": "A period of dates as the cell writes it: Core's InForce.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "stop"],
+      "properties": {
+        "start": {
+          "description": "The first day; null when the lint could not read it, which it then reports as a problem.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/date"
+            }
+          ]
+        },
+        "stop": {
+          "description": "The last day; null when no end is set, or when the lint could not read it, which it then reports as a problem.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/date"
+            }
+          ]
+        }
+      }
+    },
+    "lint_citation": {
+      "description": "A citation: Core's Cite, with its field source written as jurisdiction. The strings are as written in the file; the quote check reads them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "jurisdiction", "provision", "version", "language", "quote", "at"],
+      "properties": {
+        "name": {
+          "description": "The citation's own definition, such as s3, when the citation is the whole value of one; null when it is written inside something else.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "jurisdiction": {
+          "description": "Core's Cite.source: the jurisdiction whose folder in the text mirror holds the snapshot.",
+          "type": "string"
+        },
+        "provision": {
+          "description": "The provision id.",
+          "type": "string"
+        },
+        "version": {
+          "description": "The snapshot's version: the date that wording came into force.",
+          "type": "string"
+        },
+        "language": {
+          "description": "The snapshot's language, as a BCP 47 tag.",
+          "type": "string"
+        },
+        "quote": {
+          "description": "The words relied on, which must be in the snapshot word for word.",
+          "type": "string"
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "lint_amount": {
+      "description": "A literal amount. form says which of Core's amount forms it is, and the other fields are that form's.",
+      "oneOf": [
+        {
+          "description": "A sum of money: Core's Money.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["form", "minor", "currency", "at"],
+          "properties": {
+            "form": {
+              "description": "The form: money.",
+              "const": "money"
+            },
+            "minor": {
+              "description": "The sum in the currency's minor unit, such as 1250 for 12.50.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "currency": {
+              "description": "The currency, as written, such as ZZD.",
+              "type": "string"
+            },
+            "at": {
+              "$ref": "#/$defs/place",
+              "description": "Where it is written."
+            }
+          }
+        },
+        {
+          "description": "A ratio: Core's Ratio.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["form", "num", "den", "bound", "at"],
+          "properties": {
+            "form": {
+              "description": "The form: ratio.",
+              "const": "ratio"
+            },
+            "num": {
+              "description": "The numerator.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "den": {
+              "description": "The denominator.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "bound": {
+              "description": "For a ratio that is a vote threshold's share, the bound the threshold puts on it, as numbers/1 names it: at-least or more-than; null for any other ratio.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "enum": ["at-least", "more-than"]
+                }
+              ]
+            },
+            "at": {
+              "$ref": "#/$defs/place",
+              "description": "Where it is written."
+            }
+          }
+        },
+        {
+          "description": "A length of time: Core's Duration.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["form", "count", "unit", "at"],
+          "properties": {
+            "form": {
+              "description": "The form: duration.",
+              "const": "duration"
+            },
+            "count": {
+              "description": "How many units.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "unit": {
+              "description": "The unit it is counted in; null when the lint could not read it, which it then reports.",
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "#/$defs/lint_unit"
+                }
+              ]
+            },
+            "at": {
+              "$ref": "#/$defs/place",
+              "description": "Where it is written."
+            }
+          }
+        },
+        {
+          "description": "An age: Core's Age.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["form", "years", "months", "at"],
+          "properties": {
+            "form": {
+              "description": "The form: age.",
+              "const": "age"
+            },
+            "years": {
+              "description": "Whole years.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "months": {
+              "description": "Months beyond the years; 0 when the age leaves them out.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "at": {
+              "$ref": "#/$defs/place",
+              "description": "Where it is written."
+            }
+          }
+        },
+        {
+          "description": "A numeral written on its own in a determined answer or in the answer a case states.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["form", "value", "at"],
+          "properties": {
+            "form": {
+              "description": "The form: number.",
+              "const": "number"
+            },
+            "value": {
+              "description": "The number.",
+              "type": "integer",
+              "minimum": 0
+            },
+            "at": {
+              "$ref": "#/$defs/place",
+              "description": "Where it is written."
+            }
+          }
+        }
+      ]
+    },
+    "lint_unit": {
+      "description": "The unit a duration is counted in: a constructor of Core's Period, written out, such as .year or .workingDay 6.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case", "per_week"],
+      "properties": {
+        "case": {
+          "description": "The constructor, in kebab case: hour, day, working-day, week, month or year.",
+          "type": "string",
+          "pattern": "^[a-z]+(-[a-z]+)*$"
+        },
+        "per_week": {
+          "description": "For a working day, how many working days the law's week has, from 1 to 7, which is part of the unit and not a figure; null for any other unit.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 7
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "case": {
+            "const": "working-day"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "per_week": {
+            "type": "integer"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "per_week": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    "lint_date": {
+      "description": "A literal date: Core's Date.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "at"],
+      "properties": {
+        "date": {
+          "$ref": "#/$defs/date",
+          "description": "The date."
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "lint_branch": {
+      "description": "A branch or an exception of a rule: Core's Branch or Exception.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "kind", "summary", "basis", "searched", "at"],
+      "properties": {
+        "name": {
+          "description": "Its name, as written. Cases and answers refer to it.",
+          "type": "string"
+        },
+        "kind": {
+          "description": "general for a branch, exception for an exception.",
+          "enum": ["general", "exception"]
+        },
+        "summary": {
+          "description": "Its summary, as written.",
+          "type": "string"
+        },
+        "basis": {
+          "description": "The citations it rests on, by index.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "searched": {
+          "description": "The searches it rests on, where no text says anything, as written.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "lint_precedence": {
+      "description": "Which of two exceptions prevails where both apply.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["prevails", "over", "basis", "at"],
+      "properties": {
+        "prevails": {
+          "description": "The exception that prevails, as written.",
+          "type": "string"
+        },
+        "over": {
+          "description": "The exception it prevails over, as written.",
+          "type": "string"
+        },
+        "basis": {
+          "description": "The citations that say so, by index.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "lint_outcome": {
+      "description": "An outcome, or another constructor that carries citations or searches.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case", "branch", "basis", "amounts", "searched", "at"],
+      "properties": {
+        "case": {
+          "description": "Which: one of Core's Outcome (determined, undetermined, not-applicable, no-rule, delegated), Accounted (found, searched) or Blocker (human).",
+          "enum": ["determined", "undetermined", "not-applicable", "no-rule", "delegated", "found", "searched", "human"]
+        },
+        "branch": {
+          "description": "The branch or exception it is the outcome of, by index; null when it is written outside one.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        },
+        "basis": {
+          "description": "The citations it rests on, by index.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "amounts": {
+          "description": "For a determined outcome, the amounts in its value, by index, including those in the cell's definitions the value names; empty otherwise.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "searched": {
+          "description": "The searches it reports, as written.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "lint_version": {
+      "description": "A dated version of the cell's rule: Core's Rule.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "in_force", "general", "exceptions", "precedence", "at"],
+      "properties": {
+        "name": {
+          "description": "The definition it is the whole value of, such as in2026; null when it is written inside something else.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "in_force": {
+          "$ref": "#/$defs/lint_period",
+          "description": "When it is in force."
+        },
+        "general": {
+          "description": "Its general branch, by index; null when the lint could not tell which.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 0
+            }
+          ]
+        },
+        "exceptions": {
+          "description": "Its exceptions, by index.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "precedence": {
+          "description": "Its precedence entries, by index.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "lint_case": {
+      "description": "A case: a theorem the build proves, as written.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["theorem", "doc", "proof", "origin", "review", "strings", "evaluates", "dates", "amounts", "at"],
+      "properties": {
+        "theorem": {
+          "description": "The theorem's name, in the cell's namespace.",
+          "type": "string",
+          "minLength": 1
+        },
+        "doc": {
+          "description": "Its doc comment; null when it has none.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string"
+            }
+          ]
+        },
+        "proof": {
+          "description": "Its proof: decide or decide +kernel, the only two a case may use.",
+          "enum": ["decide", "decide +kernel"]
+        },
+        "origin": {
+          "description": "author, in the cell's Cases.lean, or review, in a folder under reviews/.",
+          "enum": ["author", "review"]
+        },
+        "review": {
+          "description": "For a review's case, the folder under reviews/ it is in; null otherwise.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "strings": {
+          "description": "The string literals in its statement, among them the name of any branch it says fired.",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "evaluates": {
+          "description": "Whether its statement applies the cell: names cell.answer, cell.standard or cell.fire.",
+          "type": "boolean"
+        },
+        "dates": {
+          "description": "The dates in its statement, written out or named.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/date"
+          }
+        },
+        "amounts": {
+          "description": "The amounts in the answer it states, by index: from the side of its equation that does not apply the cell, or from the whole statement when that is not clear.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    },
+    "interactions_file": {
+      "description": "What one Interactions.lean says. Indexes count from 0 in its own citations.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "namespace", "citations", "records"],
+      "properties": {
+        "file": {
+          "description": "The file, such as OWL/World/ZZ/Interactions.lean.",
+          "type": "string",
+          "minLength": 1
+        },
+        "namespace": {
+          "description": "The namespace its path gives.",
+          "type": "string",
+          "minLength": 1
+        },
+        "citations": {
+          "description": "Every citation written in it, in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_citation"
+          }
+        },
+        "records": {
+          "description": "Every interaction record, in the order written.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/lint_interaction"
+          }
+        }
+      }
+    },
+    "lint_interaction": {
+      "description": "How a jurisdiction's rule on a topic binds the tiers below it: Core's Interaction.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topic", "upper", "lower", "mode", "basis", "in_force", "at"],
+      "properties": {
+        "topic": {
+          "description": "The topic id, as written.",
+          "type": "string"
+        },
+        "upper": {
+          "description": "The jurisdiction above, as written.",
+          "type": "string"
+        },
+        "lower": {
+          "description": "The tier below, or * for every tier, as written.",
+          "type": "string"
+        },
+        "mode": {
+          "description": "How they interact, as the constructor it names, such as floor; empty when the lint could not read it.",
+          "type": "string"
+        },
+        "basis": {
+          "description": "The citations it rests on, by index.",
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "in_force": {
+          "$ref": "#/$defs/lint_period",
+          "description": "When it holds."
+        },
+        "at": {
+          "$ref": "#/$defs/place",
+          "description": "Where it is written."
+        }
+      }
+    }
+  }
+}
