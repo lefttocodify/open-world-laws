@@ -22,8 +22,10 @@ A provision is a numbered section of an act or a numbered article of the constit
 | Nationality Act 1999 | `nationality-act` | statute | 1 October 1999 |
 | Constitution of Zedland | `constitution` | constitution | 1 January 2001 |
 | Civil Status Act 2003 | `civil-status-act` | statute | 1 July 2003 |
+| Elections Act 2005 | `elections-act` | statute | 1 July 2005 |
 | Youth Justice Act 2008 | `youth-justice-act` | statute | 1 September 2008 |
 | Emergency Powers Act 2010 | `emergency-act` | statute | 1 June 2010 |
+| Referendums Act 2012 | `referendums-act` | statute | 1 September 2012 |
 | Political Parties Act 2015 | `party-act` | statute | 1 January 2016 |
 | Wage Act 2025 | `wage-act` | statute | 1 January 2026 |
 | Cities Act 2025 | `cities-act` | statute | 1 January 2026 |
