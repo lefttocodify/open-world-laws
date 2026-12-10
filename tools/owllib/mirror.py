@@ -1,0 +1,1007 @@
+"""Read the text mirror at the commit the pin names, by the mirror's contract 1.
+
+Contract 1 is set out in the mirror's schemas/README.md. A snapshot file holds one
+version of one provision in one language, at
+
+    <folder>/<provision>@<version>.<language>.md
+
+and the manifest lists every snapshot file and every norm entry with its hashes:
+
+    manifest.json                            the licences, and each jurisdiction's part
+    manifest/<folder>.json                   a jurisdiction's part: its files of entries
+    manifest/<folder>/snapshots/<xx>.jsonl   snapshot entries, one per snapshot file
+    manifest/<folder>/norms/<xx>.jsonl       norm entries, one per fetch of a norm
+
+<xx> is the first two hexadecimal characters of the SHA-256 of the entry's
+provision id, or of its norm id.
+
+Every read is checked against a chain of hashes that starts at the pin. The pin
+gives the SHA-256 of manifest.json, manifest.json gives that of each part, each
+part gives that of each file of entries, and each snapshot entry gives that of its
+file and of its text. A reader that starts from the pin gets exactly the bytes the
+pin names, or an error, whatever it reads them from: the cache that `owl setup`
+fills, or a folder that holds a copy of the mirror.
+"""
+
+from __future__ import annotations
+
+import datetime
+import enum
+import hashlib
+import json
+import os
+import re
+import subprocess
+import unicodedata
+from collections.abc import Mapping
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Protocol
+
+from owllib import ids
+
+MANIFEST = "manifest.json"
+MANIFEST_SCHEMA = "texts-manifest/1"
+PART_SCHEMA = "texts-manifest-jurisdiction/1"
+
+SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
+DATE = r"[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
+LANGUAGE = r"[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|[0-9]{3}))?"
+FOLDER_RE = re.compile(rf"(?:{ids.CODE}(?:--{ids.SLUG})?|INT-{ids.SLUG})")
+SEGMENT_RE = re.compile(SEGMENT)
+PROVISION_RE = re.compile(rf"[a-z][a-z0-9]*(?:[.-][a-z0-9]+)*(?:/{SEGMENT})*")
+FILE_NAME_RE = re.compile(
+    rf"(?P<segment>{SEGMENT})@(?P<version>{DATE})\.(?P<language>{LANGUAGE})\.md"
+)
+PROVISION_MAX = 200
+# A path inside the mirror: plain names, forward slashes, nothing that climbs out.
+PATH_RE = re.compile(r"[A-Za-z0-9_@][A-Za-z0-9._@-]*(?:/[A-Za-z0-9_@][A-Za-z0-9._@-]*)*")
+# A snapshot path has a jurisdiction folder and a file name at least.
+SNAPSHOT_DEPTH = 2
+
+OPEN = b"---\n"
+CLOSE = b"\n---\n"
+LINE_RE = re.compile(r"(?P<key>[a-z][a-z0-9_]*):(?: (?P<value>.*))?")
+INTEGER_RE = re.compile(r"0|[1-9][0-9]*")
+BOM = chr(0xFEFF)
+
+Value = str | bool | int | None
+
+
+class Kind(enum.Enum):
+    """How a front matter field's value is written."""
+
+    BARE = "bare"
+    QUOTED = "quoted"
+    BOOLEAN = "boolean"
+    INTEGER = "integer"
+
+
+FIELDS: tuple[tuple[str, Kind], ...] = (
+    ("provision", Kind.BARE),
+    ("version", Kind.BARE),
+    ("language", Kind.BARE),
+    ("authentic", Kind.BOOLEAN),
+    ("gazette", Kind.BARE),
+    ("act", Kind.QUOTED),
+    ("status", Kind.BARE),
+    ("requested_by", Kind.QUOTED),
+    ("title", Kind.QUOTED),
+    ("publisher", Kind.QUOTED),
+    ("url", Kind.BARE),
+    ("retrieved", Kind.BARE),
+    ("tier", Kind.BARE),
+    ("licence", Kind.BARE),
+    ("verification", Kind.BARE),
+    ("norm", Kind.INTEGER),
+    ("extract", Kind.INTEGER),
+    ("rank", Kind.BARE),
+    ("raw_sha256", Kind.BARE),
+    ("fetched_at", Kind.BARE),
+    ("capture", Kind.BARE),
+    ("capture_url", Kind.BARE),
+    ("sha256", Kind.BARE),
+)
+KINDS = dict(FIELDS)
+# Front matter names that the manifest gives under the names every contract shares.
+RENAMED = {"act": "norm", "norm": "normalisation", "sha256": "text_sha256"}
+
+_TEXT = (str,)
+_TEXT_OR_NULL = (str, type(None))
+_FLAG = (bool,)
+_NUMBER = (int,)
+SNAPSHOT_ENTRY: dict[str, tuple[type, ...]] = {
+    "path": _TEXT,
+    "jurisdiction": _TEXT,
+    "licence_class": _TEXT,
+    "file_sha256": _TEXT,
+    **{
+        RENAMED.get(name, name): {
+            Kind.BARE: _TEXT_OR_NULL,
+            Kind.QUOTED: _TEXT_OR_NULL,
+            Kind.BOOLEAN: _FLAG,
+            Kind.INTEGER: _NUMBER,
+        }[kind]
+        for name, kind in FIELDS
+    },
+}
+NORM_ENTRY: dict[str, tuple[type, ...]] = {
+    "jurisdiction": _TEXT,
+    "norm": _TEXT,
+    "title": _TEXT,
+    "rank": _TEXT,
+    "dated": _TEXT_OR_NULL,
+    "published": _TEXT_OR_NULL,
+    "in_force_from": _TEXT_OR_NULL,
+    "ended": _TEXT_OR_NULL,
+    "updated": _TEXT_OR_NULL,
+    "status": _TEXT,
+    "publisher": _TEXT,
+    "url": _TEXT,
+    "raw_sha256": _TEXT,
+    "fetched_at": _TEXT,
+    "licence": _TEXT,
+    "licence_class": _TEXT,
+}
+
+
+class MirrorError(Exception):
+    """The mirror cannot be read, or what was read does not match its hashes."""
+
+
+def sha256(data: bytes) -> str:
+    """Return the SHA-256 of some bytes, as 64 lowercase hexadecimal characters."""
+    return hashlib.sha256(data).hexdigest()
+
+
+def shard(key: str) -> str:
+    """Return the file of entries a provision id or a norm id belongs to."""
+    return sha256(key.encode("utf-8"))[:2]
+
+
+def check_path(path: str) -> str:
+    """Return a mirror path unchanged, if it is a plain relative path.
+
+    Raises:
+        MirrorError: the path is absolute, climbs out with "..", or holds
+            characters that no path in the mirror has.
+    """
+    if PATH_RE.fullmatch(path) is None or ".." in path.split("/"):
+        raise MirrorError(f"'{path}' is not a path inside the mirror")
+    return path
+
+
+# Where the files come from.
+
+
+class Source(Protocol):
+    """Somewhere to read the mirror's files from."""
+
+    def read(self, path: str) -> bytes | None:
+        """Return a file's bytes, or None when there is no such file."""
+        ...
+
+    def describe(self) -> str:
+        """Say where the files come from, for messages."""
+        ...
+
+
+class FolderSource:
+    """The mirror's files in a folder, such as a checkout of the mirror."""
+
+    def __init__(self, root: Path) -> None:
+        """Read files below `root`."""
+        self.root = root
+
+    def read(self, path: str) -> bytes | None:
+        """Return a file's bytes, or None when there is no such regular file."""
+        target = self.root / check_path(path)
+        if target.is_symlink() or not target.is_file():
+            return None
+        if self.root.resolve() not in target.resolve().parents:
+            return None
+        return target.read_bytes()
+
+    def describe(self) -> str:
+        """Say where the files come from."""
+        return f"the folder {self.root}"
+
+
+def git(git_dir: Path | None, *arguments: str) -> bytes:
+    """Run git, on a bare repository when one is named, and return its output.
+
+    Raises:
+        MirrorError: git failed.
+    """
+    command = ["git", *([f"--git-dir={git_dir}"] if git_dir is not None else []), *arguments]
+    environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
+    environment.pop("GIT_DIR", None)
+    result = subprocess.run(command, capture_output=True, check=False, env=environment)
+    if result.returncode != 0:
+        message = result.stderr.decode("utf-8", "replace").strip()
+        raise MirrorError(f"git {arguments[0]} failed: {message}")
+    return result.stdout
+
+
+class GitSource:
+    """The mirror's files at one commit of a git repository, read without a checkout."""
+
+    def __init__(self, git_dir: Path, commit: str) -> None:
+        """Read the tree of `commit` in the repository at `git_dir`."""
+        self.git_dir = git_dir
+        self.commit = commit
+        self._blobs: dict[str, str] | None = None
+
+    def _index(self) -> dict[str, str]:
+        """Map each regular file of the commit's tree to its blob."""
+        if self._blobs is None:
+            listing = git(self.git_dir, "ls-tree", "-r", "-z", "--full-tree", self.commit)
+            blobs: dict[str, str] = {}
+            for record in listing.split(b"\0"):
+                if not record:
+                    continue
+                header, _, name = record.partition(b"\t")
+                mode, kind, blob = header.decode("ascii").split(" ")
+                if kind == "blob" and mode in ("100644", "100755"):
+                    blobs[name.decode("utf-8", "surrogateescape")] = blob
+            self._blobs = blobs
+        return self._blobs
+
+    def read(self, path: str) -> bytes | None:
+        """Return a file's bytes, or None when the commit has no such regular file."""
+        blob = self._index().get(check_path(path))
+        if blob is None:
+            return None
+        return git(self.git_dir, "cat-file", "blob", blob)
+
+    def describe(self) -> str:
+        """Say where the files come from."""
+        return f"commit {self.commit[:12]} in {self.git_dir}"
+
+
+def cache_home() -> Path:
+    """Return the folder where owl keeps what it fetches, outside any repository.
+
+    OWL_CACHE names it; otherwise it is open-world-laws in XDG_CACHE_HOME, or in
+    ~/.cache.
+    """
+    configured = os.environ.get("OWL_CACHE")
+    if configured:
+        return Path(configured).expanduser()
+    xdg = os.environ.get("XDG_CACHE_HOME")
+    base = Path(xdg).expanduser() if xdg else Path.home() / ".cache"
+    return base / "open-world-laws"
+
+
+def cache_repository(cache: Path, repo: str) -> Path:
+    """Return the bare repository in the cache that holds a mirror's fetched commits."""
+    return cache / "texts" / f"{repo.replace('/', '--')}.git"
+
+
+def has_commit(git_dir: Path, commit: str) -> bool:
+    """Say whether a repository holds a commit."""
+    if not (git_dir / "HEAD").is_file():
+        return False
+    try:
+        git(git_dir, "cat-file", "-e", f"{commit}^{{commit}}")
+    except MirrorError:
+        return False
+    return True
+
+
+def fetch(git_dir: Path, url: str, commit: str) -> GitSource:
+    """Fetch one commit of the mirror into a bare repository, unless it is there.
+
+    The commit is fetched alone, with depth 1, and kept under refs/pins/<commit>
+    so that git's housekeeping never removes it.
+
+    Raises:
+        MirrorError: the commit could not be fetched.
+    """
+    if not (git_dir / "HEAD").is_file():
+        git_dir.mkdir(parents=True, exist_ok=True)
+        git(None, "init", "--bare", "--quiet", str(git_dir))
+    if not has_commit(git_dir, commit):
+        git(
+            git_dir,
+            "fetch",
+            "--quiet",
+            "--no-tags",
+            "--depth=1",
+            url,
+            f"+{commit}:refs/pins/{commit}",
+        )
+    if not has_commit(git_dir, commit):
+        raise MirrorError(f"{url} did not give commit {commit}")
+    return GitSource(git_dir, commit)
+
+
+# Snapshot files.
+
+
+@dataclass(frozen=True, order=True)
+class SnapshotKey:
+    """What a snapshot's path says: whose text, which provision, which version, which language."""
+
+    jurisdiction: str
+    provision: str
+    version: str
+    language: str
+
+
+def is_date(text: str) -> bool:
+    """Say whether a string is a real calendar date written YYYY-MM-DD."""
+    if re.fullmatch(DATE, text) is None:
+        return False
+    try:
+        datetime.date.fromisoformat(text)
+    except ValueError:
+        return False
+    return True
+
+
+def snapshot_path(key: SnapshotKey) -> str:
+    """Return the path, in the mirror, of the snapshot a key names."""
+    folder = ids.mirror_folder(key.jurisdiction)
+    return f"{folder}/{key.provision}@{key.version}.{key.language}.md"
+
+
+def parse_snapshot_path(path: str) -> SnapshotKey:
+    """Read a snapshot's jurisdiction, provision, version and language from its path.
+
+    Raises:
+        MirrorError: the path is not a snapshot path.
+    """
+    parts = check_path(path).split("/")
+    if len(parts) < SNAPSHOT_DEPTH or FOLDER_RE.fullmatch(parts[0]) is None:
+        raise MirrorError(f"'{path}' is not in a jurisdiction folder of the mirror")
+    name = FILE_NAME_RE.fullmatch(parts[-1])
+    if name is None:
+        raise MirrorError(
+            f"'{parts[-1]}' is not a snapshot file name: <provision>@<YYYY-MM-DD>.<language>.md"
+        )
+    if any(SEGMENT_RE.fullmatch(folder) is None for folder in parts[1:-1]):
+        raise MirrorError(f"'{path}' has a folder that is not a provision id segment")
+    provision = "/".join([*parts[1:-1], name["segment"]])
+    if PROVISION_RE.fullmatch(provision) is None or len(provision) > PROVISION_MAX:
+        raise MirrorError(f"'{provision}' is not a provision id")
+    if not is_date(name["version"]):
+        raise MirrorError(f"'{name['version']}' is not a real date")
+    jurisdiction = parts[0].replace("--", "/")
+    return SnapshotKey(jurisdiction, provision, name["version"], name["language"])
+
+
+@dataclass(frozen=True)
+class Parts:
+    """A snapshot file cut into its front matter and its text."""
+
+    front_matter: bytes
+    text: bytes
+    text_line: int
+    """The line of the file on which the text starts."""
+
+
+def split(data: bytes) -> Parts:
+    """Cut a snapshot file into its front matter and its text.
+
+    The file opens with the line "---". The front matter runs to the next line that
+    is exactly "---", and the text is every byte after that line.
+
+    Raises:
+        MirrorError: the file does not open with "---", or nothing closes the front
+            matter.
+    """
+    if not data.startswith(OPEN):
+        raise MirrorError("the file does not start with a line '---'")
+    end = data.find(CLOSE, len(OPEN) - 1)
+    if end < 0:
+        raise MirrorError("no line '---' closes the front matter")
+    front = data[len(OPEN) : end + 1]
+    return Parts(front, data[end + len(CLOSE) :], front.count(b"\n") + 3)
+
+
+def _quoted(raw: str) -> tuple[Value, str | None]:
+    try:
+        parsed = json.loads(raw)
+    except json.JSONDecodeError:
+        parsed = None
+    if not isinstance(parsed, str):
+        return None, "is not written as a JSON string in double quotes"
+    if json.dumps(parsed, ensure_ascii=False) != raw or not parsed:
+        return None, "is not written the one standard way"
+    return parsed, None
+
+
+def _boolean(raw: str) -> tuple[Value, str | None]:
+    if raw in ("true", "false"):
+        return raw == "true", None
+    return None, "must be true or false"
+
+
+def _integer(raw: str) -> tuple[Value, str | None]:
+    if INTEGER_RE.fullmatch(raw):
+        return int(raw), None
+    return None, "must be a whole number written in digits"
+
+
+def _bare(raw: str) -> tuple[Value, str | None]:
+    if raw.startswith('"') or raw != raw.strip() or not raw.isprintable():
+        return None, "is not written bare, without quotes or spaces at its ends"
+    return raw, None
+
+
+READERS = {Kind.QUOTED: _quoted, Kind.BOOLEAN: _boolean, Kind.INTEGER: _integer, Kind.BARE: _bare}
+
+
+def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
+    """Read front matter into its fields.
+
+    Returns:
+        The fields that could be read, and the problems found, each naming the
+        line of the file it is on. The fields are complete only when there is no
+        problem.
+    """
+    try:
+        lines = front.decode("utf-8").split("\n")[:-1]
+    except UnicodeDecodeError:
+        return {}, ["line 2: the front matter is not UTF-8"]
+    fields: dict[str, Value] = {}
+    seen: set[str] = set()
+    problems: list[str] = []
+    for index, line in enumerate(lines):
+        number = index + 2
+        match = LINE_RE.fullmatch(line)
+        if match is None or match["key"] not in KINDS:
+            problems.append(f"line {number}: not a front matter field")
+            continue
+        key = match["key"]
+        if key in seen:
+            problems.append(f"line {number}: '{key}' appears twice")
+            continue
+        seen.add(key)
+        expected = FIELDS[index][0] if index < len(FIELDS) else None
+        if key != expected:
+            problems.append(f"line {number}: expected '{expected}' here, found '{key}'")
+        raw = match["value"]
+        if raw is None:
+            fields[key] = None
+            continue
+        if not raw:
+            problems.append(f"line {number}: '{key}' has a space after the colon but no value")
+            continue
+        value, problem = READERS[KINDS[key]](raw)
+        if problem is not None:
+            problems.append(f"line {number}: '{key}' {problem}")
+            continue
+        fields[key] = value
+    problems.extend(
+        f"line {len(lines) + 2}: '{name}' is missing" for name, _ in FIELDS if name not in seen
+    )
+    return fields, problems
+
+
+def text_problems(text: bytes, normalisation: int, first_line: int = 1) -> list[str]:
+    """Say how a snapshot's text breaks the stored form of its normalisation version.
+
+    Version 1 stores UTF-8 in Unicode NFC, with line feeds only, no byte-order mark,
+    no space or tab at the end of a line, and one line feed at the end.
+    """
+    if normalisation != 1:
+        return [f"normalisation version {normalisation} is not defined"]
+    try:
+        decoded = text.decode("utf-8")
+    except UnicodeDecodeError:
+        return ["the text is not UTF-8"]
+    problems: list[str] = []
+    if not decoded.strip():
+        problems.append("the text is empty")
+    if decoded.startswith(BOM):
+        problems.append("the text starts with a byte-order mark")
+    if "\r" in decoded:
+        problems.append("the text has a carriage return")
+    if not decoded.endswith("\n") or decoded.endswith("\n\n"):
+        problems.append("the text does not end with exactly one line feed")
+    problems.extend(
+        f"line {first_line + index}: ends with a space or a tab"
+        for index, line in enumerate(decoded.split("\n"))
+        if line.endswith((" ", "\t"))
+    )
+    if not unicodedata.is_normalized("NFC", decoded):
+        problems.append("the text is not in Unicode normal form NFC")
+    return problems
+
+
+# The manifest.
+
+
+@dataclass(frozen=True)
+class Licence:
+    """A licence the mirror accepts for law text."""
+
+    licence: str
+    name: str
+    url: str
+    licence_class: str
+
+
+@dataclass(frozen=True)
+class EntryFile:
+    """A file of entries, as a jurisdiction's part lists it."""
+
+    path: str
+    file_sha256: str
+    entries: int
+
+
+@dataclass(frozen=True)
+class PartRef:
+    """A jurisdiction's part, as manifest.json lists it."""
+
+    jurisdiction: str
+    folder: str
+    path: str
+    file_sha256: str
+    snapshots: int
+    norms: int
+
+
+@dataclass(frozen=True)
+class Manifest:
+    """manifest.json: the licences, and each jurisdiction's part."""
+
+    licences: tuple[Licence, ...]
+    jurisdictions: tuple[PartRef, ...]
+
+
+@dataclass(frozen=True)
+class Part:
+    """manifest/<folder>.json: a jurisdiction's files of entries."""
+
+    jurisdiction: str
+    folder: str
+    snapshot_files: tuple[EntryFile, ...]
+    norm_files: tuple[EntryFile, ...]
+
+
+@dataclass(frozen=True)
+class SnapshotEntry:
+    """One snapshot file, as its manifest entry gives it."""
+
+    path: str
+    jurisdiction: str
+    provision: str
+    version: str
+    language: str
+    licence: str
+    licence_class: str
+    url: str
+    file_sha256: str
+    text_sha256: str
+    fields: Mapping[str, object]
+    """Every field of the entry, under the names the manifest gives them."""
+
+
+@dataclass(frozen=True)
+class NormEntry:
+    """What the publisher said about one norm when one raw copy of it was fetched."""
+
+    jurisdiction: str
+    norm: str
+    fetched_at: str
+    raw_sha256: str
+    fields: Mapping[str, object]
+
+
+@dataclass(frozen=True)
+class Snapshot:
+    """A snapshot file that matches its manifest entry."""
+
+    entry: SnapshotEntry
+    front_matter: Mapping[str, Value]
+    text: bytes
+
+
+def _object(data: bytes, where: str) -> dict[str, object]:
+    """Read a JSON object, refusing a key that appears twice."""
+
+    def no_duplicates(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        keys = [key for key, _ in pairs]
+        if len(keys) != len(set(keys)):
+            raise MirrorError(f"{where}: a key appears twice")
+        return dict(pairs)
+
+    try:
+        value = json.loads(data.decode("utf-8"), object_pairs_hook=no_duplicates)
+    except (UnicodeDecodeError, json.JSONDecodeError) as error:
+        raise MirrorError(f"{where}: not a JSON document ({error})") from error
+    if not isinstance(value, dict):
+        raise MirrorError(f"{where}: not a JSON object")
+    return value
+
+
+def _typed(value: dict[str, object], spec: Mapping[str, tuple[type, ...]], where: str) -> None:
+    """Check that an object has exactly the keys of a spec, each of its type."""
+    if set(value) != set(spec):
+        raise MirrorError(f"{where}: the keys are not those its contract lists")
+    for key, kinds in spec.items():
+        item = value[key]
+        wrong_bool = isinstance(item, bool) and bool not in kinds
+        if wrong_bool or not isinstance(item, kinds):
+            raise MirrorError(f"{where}: '{key}' does not have the type its contract gives")
+
+
+def _text(value: dict[str, object], key: str) -> str:
+    item = value[key]
+    if not isinstance(item, str):
+        raise MirrorError(f"'{key}' is not a string")
+    return item
+
+
+def _count(value: dict[str, object], key: str) -> int:
+    item = value[key]
+    if not isinstance(item, int) or isinstance(item, bool):
+        raise MirrorError(f"'{key}' is not a whole number")
+    return item
+
+
+def _items(value: dict[str, object], key: str, where: str) -> list[dict[str, object]]:
+    items = value.get(key)
+    if not isinstance(items, list) or not all(isinstance(item, dict) for item in items):
+        raise MirrorError(f"{where}: '{key}' is not a list of objects")
+    return items
+
+
+def parse_manifest(data: bytes) -> Manifest:
+    """Read manifest.json.
+
+    Raises:
+        MirrorError: it is not a texts-manifest/1 document.
+    """
+    value = _object(data, MANIFEST)
+    if value.get("schema") != MANIFEST_SCHEMA or set(value) != {
+        "schema",
+        "licences",
+        "jurisdictions",
+    }:
+        raise MirrorError(f"{MANIFEST} is not a {MANIFEST_SCHEMA} document")
+    licence_keys = {"licence": _TEXT, "name": _TEXT, "url": _TEXT, "licence_class": _TEXT}
+    licences: list[Licence] = []
+    for item in _items(value, "licences", MANIFEST):
+        _typed(item, licence_keys, f"{MANIFEST}: a licence")
+        licences.append(
+            Licence(
+                licence=_text(item, "licence"),
+                name=_text(item, "name"),
+                url=_text(item, "url"),
+                licence_class=_text(item, "licence_class"),
+            )
+        )
+    part_keys = {
+        "jurisdiction": _TEXT,
+        "folder": _TEXT,
+        "path": _TEXT,
+        "file_sha256": _TEXT,
+        "snapshots": _NUMBER,
+        "norms": _NUMBER,
+    }
+    parts: list[PartRef] = []
+    for item in _items(value, "jurisdictions", MANIFEST):
+        _typed(item, part_keys, f"{MANIFEST}: a jurisdiction")
+        parts.append(
+            PartRef(
+                jurisdiction=_text(item, "jurisdiction"),
+                folder=_text(item, "folder"),
+                path=_text(item, "path"),
+                file_sha256=_text(item, "file_sha256"),
+                snapshots=_count(item, "snapshots"),
+                norms=_count(item, "norms"),
+            )
+        )
+    return Manifest(tuple(licences), tuple(parts))
+
+
+def parse_part(data: bytes, where: str) -> Part:
+    """Read a jurisdiction's part, manifest/<folder>.json.
+
+    Raises:
+        MirrorError: it is not a texts-manifest-jurisdiction/1 document.
+    """
+    value = _object(data, where)
+    keys = {"schema", "jurisdiction", "folder", "snapshot_files", "norm_files"}
+    if value.get("schema") != PART_SCHEMA or set(value) != keys:
+        raise MirrorError(f"{where} is not a {PART_SCHEMA} document")
+    file_keys = {"path": _TEXT, "file_sha256": _TEXT, "entries": _NUMBER}
+    lists: list[tuple[EntryFile, ...]] = []
+    for key in ("snapshot_files", "norm_files"):
+        files: list[EntryFile] = []
+        for item in _items(value, key, where):
+            _typed(item, file_keys, f"{where}: a file of entries")
+            files.append(
+                EntryFile(_text(item, "path"), _text(item, "file_sha256"), _count(item, "entries"))
+            )
+        lists.append(tuple(files))
+    return Part(_text(value, "jurisdiction"), _text(value, "folder"), lists[0], lists[1])
+
+
+def parse_snapshot_entry(value: dict[str, object], where: str) -> SnapshotEntry:
+    """Read one line of a file of snapshot entries.
+
+    Raises:
+        MirrorError: it is not a texts-snapshot-entry/1 entry.
+    """
+    _typed(value, SNAPSHOT_ENTRY, where)
+    texts = {key: item for key, item in value.items() if isinstance(item, str)}
+    required = (
+        "path",
+        "jurisdiction",
+        "provision",
+        "version",
+        "language",
+        "licence",
+        "licence_class",
+        "url",
+        "file_sha256",
+        "text_sha256",
+    )
+    if any(key not in texts for key in required):
+        raise MirrorError(f"{where}: a field that every entry gives is empty")
+    return SnapshotEntry(
+        path=texts["path"],
+        jurisdiction=texts["jurisdiction"],
+        provision=texts["provision"],
+        version=texts["version"],
+        language=texts["language"],
+        licence=texts["licence"],
+        licence_class=texts["licence_class"],
+        url=texts["url"],
+        file_sha256=texts["file_sha256"],
+        text_sha256=texts["text_sha256"],
+        fields=dict(value),
+    )
+
+
+def parse_norm_entry(value: dict[str, object], where: str) -> NormEntry:
+    """Read one line of a file of norm entries.
+
+    Raises:
+        MirrorError: it is not a texts-norm-entry/1 entry.
+    """
+    _typed(value, NORM_ENTRY, where)
+    return NormEntry(
+        _text(value, "jurisdiction"),
+        _text(value, "norm"),
+        _text(value, "fetched_at"),
+        _text(value, "raw_sha256"),
+        fields=dict(value),
+    )
+
+
+def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
+    """Say how a snapshot file's bytes differ from its manifest entry.
+
+    The file must hash to the entry's file_sha256 and its text to text_sha256; its
+    front matter must give every field of the entry; its path must say the same
+    provision, version and language; and its text must be in the stored form of
+    its normalisation version. No problem means the file is the one the pinned
+    mirror lists.
+    """
+    problems: list[str] = []
+    actual = sha256(data)
+    if actual != entry.file_sha256:
+        problems.append(
+            f"the file's SHA-256 is {actual}, but its manifest entry gives {entry.file_sha256}"
+        )
+    try:
+        parts = split(data)
+    except MirrorError as error:
+        return [*problems, str(error)]
+    text_hash = sha256(parts.text)
+    if text_hash != entry.text_sha256:
+        problems.append(
+            f"the text's SHA-256 is {text_hash}, but its manifest entry gives {entry.text_sha256}"
+        )
+    fields, found = parse_front_matter(parts.front_matter)
+    problems.extend(found)
+    if not found:
+        problems.extend(
+            f"front matter '{name}' is {fields[name]!r}, "
+            f"but the manifest entry gives {entry.fields.get(RENAMED.get(name, name))!r}"
+            for name, _ in FIELDS
+            if fields[name] != entry.fields.get(RENAMED.get(name, name))
+        )
+        normalisation = fields["norm"]
+        if isinstance(normalisation, int):
+            problems.extend(text_problems(parts.text, normalisation, parts.text_line))
+    key = parse_snapshot_path(entry.path)
+    said = (entry.jurisdiction, entry.provision, entry.version, entry.language)
+    if (key.jurisdiction, key.provision, key.version, key.language) != said:
+        problems.append("the path and the manifest entry name different snapshots")
+    return problems
+
+
+class Mirror:
+    """The text mirror at one commit, read from a source and checked against the pin."""
+
+    def __init__(self, source: Source, manifest_sha256: str) -> None:
+        """Read from `source`, trusting nothing that does not hash back to the pin."""
+        self.source = source
+        self.manifest_sha256 = manifest_sha256
+        self._manifest: Manifest | None = None
+        self._parts: dict[str, Part | None] = {}
+        self._files: dict[str, bytes] = {}
+
+    def _read(self, path: str) -> bytes:
+        data = self.source.read(path)
+        if data is None:
+            raise MirrorError(f"{path} is missing from {self.source.describe()}")
+        return data
+
+    def manifest(self) -> Manifest:
+        """Return manifest.json, after checking its hash against the pin.
+
+        Raises:
+            MirrorError: it is missing, malformed or not the one the pin names.
+        """
+        if self._manifest is None:
+            data = self._read(MANIFEST)
+            actual = sha256(data)
+            if actual != self.manifest_sha256:
+                raise MirrorError(
+                    f"{MANIFEST} in {self.source.describe()} has SHA-256 {actual}, "
+                    f"not {self.manifest_sha256} as the pin says"
+                )
+            self._manifest = parse_manifest(data)
+        return self._manifest
+
+    def licence(self, licence: str) -> Licence | None:
+        """Return a licence the mirror accepts, by its id, or None."""
+        return next((item for item in self.manifest().licences if item.licence == licence), None)
+
+    def part(self, jurisdiction: str) -> Part | None:
+        """Return a jurisdiction's part, or None when the mirror holds nothing for it.
+
+        Raises:
+            MirrorError: the part is missing, malformed or does not match its hash.
+        """
+        if jurisdiction not in self._parts:
+            listed = next(
+                (ref for ref in self.manifest().jurisdictions if ref.jurisdiction == jurisdiction),
+                None,
+            )
+            part: Part | None = None
+            if listed is not None:
+                data = self._checked(listed.path, listed.file_sha256)
+                part = parse_part(data, listed.path)
+                said = (part.jurisdiction, part.folder, f"manifest/{part.folder}.json")
+                if said != (listed.jurisdiction, listed.folder, listed.path) or (
+                    ids.mirror_folder(part.jurisdiction) != part.folder
+                ):
+                    raise MirrorError(f"{listed.path} names another jurisdiction")
+            self._parts[jurisdiction] = part
+        return self._parts[jurisdiction]
+
+    def _checked(self, path: str, expected: str) -> bytes:
+        """Read a file of the manifest and check it against the hash that lists it."""
+        if path not in self._files:
+            data = self._read(path)
+            actual = sha256(data)
+            if actual != expected:
+                raise MirrorError(f"{path} has SHA-256 {actual}, not {expected} as listed")
+            self._files[path] = data
+        return self._files[path]
+
+    def _lines(self, jurisdiction: str, kind: str, key: str) -> list[tuple[dict[str, object], str]]:
+        """Return the entries of the file that `key` shards to, each with where it is."""
+        part = self.part(jurisdiction)
+        if part is None:
+            return []
+        files = part.snapshot_files if kind == "snapshots" else part.norm_files
+        path = f"manifest/{ids.mirror_folder(jurisdiction)}/{kind}/{shard(key)}.jsonl"
+        listed = next((item for item in files if item.path == path), None)
+        if listed is None:
+            return []
+        lines = self._checked(path, listed.file_sha256).split(b"\n")
+        if lines[-1] or len(lines) - 1 != listed.entries:
+            raise MirrorError(f"{path} does not hold the {listed.entries} lines listed")
+        return [
+            (_object(line, f"{path}:{number}"), f"{path}:{number}")
+            for number, line in enumerate(lines[:-1], start=1)
+        ]
+
+    def snapshot_entries(self, jurisdiction: str, provision: str) -> list[SnapshotEntry]:
+        """Return every snapshot entry of one provision: each version, each language."""
+        entries = [
+            parse_snapshot_entry(value, where)
+            for value, where in self._lines(jurisdiction, "snapshots", provision)
+        ]
+        return [
+            entry
+            for entry in entries
+            if entry.jurisdiction == jurisdiction and entry.provision == provision
+        ]
+
+    def snapshot_entry(self, path: str) -> SnapshotEntry | None:
+        """Return the manifest entry of a snapshot file, or None when it is not listed.
+
+        Raises:
+            MirrorError: the path is not a snapshot path, or the manifest cannot be read.
+        """
+        key = parse_snapshot_path(path)
+        return next(
+            (
+                entry
+                for entry in self.snapshot_entries(key.jurisdiction, key.provision)
+                if entry.path == path
+            ),
+            None,
+        )
+
+    def find(self, key: SnapshotKey) -> SnapshotEntry | None:
+        """Return the entry of one version of a provision in one language, or None."""
+        return self.snapshot_entry(snapshot_path(key))
+
+    def norm_entries(self, jurisdiction: str, norm: str) -> list[NormEntry]:
+        """Return every entry of one norm, oldest fetch first."""
+        entries = [
+            parse_norm_entry(value, where)
+            for value, where in self._lines(jurisdiction, "norms", norm)
+        ]
+        return sorted(
+            (
+                entry
+                for entry in entries
+                if (entry.jurisdiction, entry.norm) == (jurisdiction, norm)
+            ),
+            key=lambda entry: entry.fetched_at,
+        )
+
+    def current_norm(self, jurisdiction: str, norm: str) -> NormEntry | None:
+        """Return the current entry of a norm, the one fetched last, or None."""
+        entries = self.norm_entries(jurisdiction, norm)
+        return entries[-1] if entries else None
+
+    def verify_file(self, path: str, data: bytes) -> list[str]:
+        """Say how a file differs from the snapshot the pinned mirror lists at `path`.
+
+        Raises:
+            MirrorError: the path is not a snapshot path, or the manifest cannot be read.
+        """
+        entry = self.snapshot_entry(path)
+        if entry is None:
+            return [f"{path} is not in the pinned mirror's manifest"]
+        return entry_problems(entry, data)
+
+    def read_snapshot(self, path: str) -> Snapshot:
+        """Read a snapshot file and check it against its manifest entry.
+
+        Raises:
+            MirrorError: the snapshot is not listed, missing, or does not match.
+        """
+        entry = self.snapshot_entry(path)
+        if entry is None:
+            raise MirrorError(f"{path} is not in the pinned mirror's manifest")
+        data = self._read(path)
+        problems = entry_problems(entry, data)
+        if problems:
+            raise MirrorError(f"{path}: {'; '.join(problems)}")
+        parts = split(data)
+        fields, _ = parse_front_matter(parts.front_matter)
+        return Snapshot(entry, fields, parts.text)
+
+    def verify(self) -> int:
+        """Check every file of the manifest against its hash; return the number of entries.
+
+        Raises:
+            MirrorError: a file is missing, malformed or does not match its hash.
+        """
+        count = 0
+        for ref in self.manifest().jurisdictions:
+            part = self.part(ref.jurisdiction)
+            if part is None:
+                raise MirrorError(f"{ref.path} could not be read")
+            for item in (*part.snapshot_files, *part.norm_files):
+                data = self._checked(item.path, item.file_sha256)
+                if data.count(b"\n") != item.entries:
+                    raise MirrorError(f"{item.path} does not hold the {item.entries} lines listed")
+                count += item.entries
+        return count
