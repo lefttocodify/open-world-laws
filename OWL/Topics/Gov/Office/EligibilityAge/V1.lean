@@ -8,8 +8,8 @@ The topic `gov.office.eligibility-age`.
 - Question: what is the minimum age to become head of state, and to be elected to each chamber of
   the legislature?
 - Standard facts: none, `NoFacts`.
-- Answer: three outcomes, one per office, each an age in whole years. `lowerChamber` is the lower
-  chamber of a legislature with two, or the only chamber of a legislature with one.
+- Answer: three outcomes, one per office, each an `Age`. `lowerChamber` is the lower chamber of a
+  legislature with two, or the only chamber of a legislature with one.
 - Silence: where no written rule sets a minimum age for an office, that field is `noRule`. A
   minimum that follows from another written rule, such as a requirement to be a voter, is
   determined and cites both provisions. Where the office does not exist, such as an upper chamber
@@ -22,14 +22,14 @@ namespace OWL.Topics.Gov.Office.EligibilityAge.V1
 
 open OWL
 
-/-- The minimum ages, in whole years. -/
+/-- The minimum ages. -/
 structure Answer where
   /-- The minimum age to become head of state. -/
-  headOfState : Outcome Nat
+  headOfState : Outcome Age
   /-- The minimum age to be elected to the lower chamber, or to the only chamber. -/
-  lowerChamber : Outcome Nat
+  lowerChamber : Outcome Age
   /-- The minimum age to sit in the upper chamber. -/
-  upperChamber : Outcome Nat
+  upperChamber : Outcome Age
   deriving DecidableEq, Repr
 
 /-- The blockers of an answer are those of its three outcomes. -/

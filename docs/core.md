@@ -20,6 +20,7 @@ This is Core v0. Its names can still change, by proposal, until Core 1.0.
 | `Money` | `Money`, `Rate`, `Rate.compare?` | An amount in the currency's minor unit, and an amount per period in the law's own unit. |
 | `Ratio` | `Ratio` | A share kept exact as a numerator and a denominator above zero. |
 | `Duration` | `Duration` | A length of time in the law's own unit. |
+| `Age` | `Age`, `Age.inMonths`, `Cohort`, `Cohort.outcome` | An age in whole years and months, such as 66 years and 4 months; and a schedule of ages by date of birth, each row citing its text. |
 | `Vote` | `VoteBase`, `Bound`, `VoteThreshold`, `VoteThreshold.passes` | The majority a decision needs: a share, what it is a share of, and whether it must be reached or passed. |
 | `Actor` | `Actor` | One list of the bodies the launch topics refer to, so comparisons can line them up. |
 | `Ident` | `Ident.kebab`, `Ident.topicId` | The spelling rules for branch names and topic ids, checked inside Lean. |
@@ -108,6 +109,7 @@ The lint reads cells as syntax, without running them. It relies on these forms, 
 - `Encoding.lean` defines `cell : Cell <topic>`, naming the topic by its full name, such as `OWL.Topics.Labor.MinimumWage.V1.topic`, as a literal structure instance whose `jurisdiction`, `covers` and `needs` match `cell.toml`.
 - Citations are literal `Cite` instances with five string literals, inline or as a definition of their own. A long quote may continue on the next line with a backslash, as Lean string literals allow, so the lint reads string literals as Lean does.
 - Amounts are literal `Money`, `Rate`, `Ratio`, `Duration` and `VoteThreshold` instances with numerals, and dates are literal `Date` instances with numerals.
+- Ages are literal `Age` instances with numerals, such as `{ years := 66, months := 4 }`; `months` is left out for whole years. A schedule by date of birth is a literal list of `Cohort` instances, each with a literal period, a literal age and citations written out or named.
 - Branches, exceptions and precedence entries are literal instances with string literals for names and summaries; a branch's searches are string literals, written out or named once with `abbrev`; `applies` and `outcome` are `fun` expressions.
 - A narrowed answer's `conditions` matches every kind with an arm of its own, never a wildcard.
 - Proofs in a cell are `decide` or `decide +kernel`; `native_decide`, `sorry` and new axioms never appear.
@@ -125,6 +127,7 @@ The export runs the compiled definitions and reads values. It relies on:
 - `Listed.all` and `Narrowed.accounted` for a checklist, in order.
 - `Interaction`: `topic`, `upper`, `lower`, `mode`, `basis`, `inForce`; `Interaction.governs`, `Mode.allows`.
 - `Need.cell` and `Need.fact`, which is `cell:` and the cell id; `Placed` and `Need.fill` to compose cells.
+- Core's newer types, which the export writes by the cell contract's general rule, with no code of their own: `Age` (`years`, `months`) and `Cohort` (`born`, `age`, `basis`).
 
 ### CI
 
@@ -147,14 +150,14 @@ Five of the 43 launch topics are defined on Core v0, in `OWL/Topics/`, one folde
 | `gov.parties.pluralism` | A `Narrowed` answer: a headline, a checklist of seven kinds and the effective answer | `Listed` checklists and narrowing conditions |
 | `gov.head-of-state.term-limit` | Two outcomes: the term as a `Duration` and the limit on terms | Fields as outcomes, durations compared by meaning, not applicable for an office held for life |
 | `gov.constitution.amendment` | The steps an amendment must pass: votes with a `VoteThreshold`, assents, waits and elections | Thresholds with a base and a bound, procedures in several steps |
-| `gov.office.eligibility-age` | Three outcomes, an age in whole years per office | Not applicable for an office that does not exist |
+| `gov.office.eligibility-age` | Three outcomes, an `Age` per office | Not applicable for an office that does not exist |
 
 Decisions in the topics:
 
 - **Pluralism has four headline values.** The plan names three: several parties, one named as leading, or none. A law that allows only one named party is neither of the last two, so `single` is a fourth value.
 - **An amendment's steps live in its topic.** `Step` is defined in the amendment topic. Other procedure topics will need the same steps, and the list below proposes moving them into Core.
 - **Who may propose an amendment is left out** of version 1 of the amendment topic.
-- **Ages are whole years.** The eligibility-age topic answers in whole years. An age with months is among the needs listed below.
+- **Ages are `Age` values.** Every topic that asks for an age answers with Core's `Age`, the eligibility-age topic included, so an age in whole years and one with months compare alike.
 
 ## What the other 38 topics need from Core
 
@@ -162,7 +165,6 @@ Decisions in the topics:
 - **Procedure steps in Core.** Removal of the head of state, veto override, votes of confidence, dissolution and emergency approval need the amendment topic's steps, plus quorums, thresholds that must hold together (two thirds of those present and a majority of all members), votes in each chamber, and steps that any of several actors may take.
 - **Thresholds as counts.** Citizens' initiatives and independent candidacies need signatures as an absolute number or as a share of registered voters, and a turnout quorum.
 - **Time per period.** Weekly working hours and the overtime threshold are a duration per period. Annual leave is counted in working days or in calendar days, which `Period` does not tell apart.
-- **Ages with months, and schedules by birth date.** A pension age such as 66 years and 4 months, rising with the year of birth, needs an age with months and standard facts that include a birth date.
 - **Scaled amounts.** A visa's income threshold set as a multiple of the minimum wage needs a rate multiplied by a ratio with a stated rounding, and a need that asks another cell a question other than its standard one.
 - **Rate schedules.** A corporate income tax with bands needs a schedule of thresholds, each with its rate.
 - **Shared lists.** Rights that cannot be suspended in an emergency, subjects of decree power and groups excluded from voting need Core enumerations, so that cells name them alike.

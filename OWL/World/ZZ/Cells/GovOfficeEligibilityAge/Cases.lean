@@ -15,12 +15,14 @@ def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
 /-- A candidate for President must be at least 40. -/
 theorem president_from_40 :
-    ((cell.standard day2026).2.value?.map (·.headOfState.value?)) = some (some 40) := by
+    ((cell.standard day2026).2.value?.map (·.headOfState.value?)) =
+      some (some { years := 40 }) := by
   decide
 
 /-- A candidate for the Assembly, the only chamber, must be at least 21. -/
 theorem assembly_from_21 :
-    ((cell.standard day2026).2.value?.map (·.lowerChamber.value?)) = some (some 21) := by
+    ((cell.standard day2026).2.value?.map (·.lowerChamber.value?)) =
+      some (some { years := 21 }) := by
   decide
 
 /-- There is no upper chamber: the question does not apply, as article 20 shows. -/
