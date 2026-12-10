@@ -1,0 +1,8 @@
+# Zedland's ombudsman cell. No law sets up the office. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.oversight.ombudsman"
+topic = "gov.oversight.ombudsman"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = []
