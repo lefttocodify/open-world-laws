@@ -11,7 +11,8 @@ prosecutor, the audit body and the ombudsman: which actors take part in choosing
 branch's holders, and whether one branch alone can remove them.
 
 - `Nomination`: who may put a name forward: only certain movers, any eligible person who applies,
-  or anyone, for their own name or another's.
+  or anyone, for their own name or another's. The candidate alone is `application`, and a proof in
+  `only` refuses `[.actor .person]`, so that answer has one spelling.
 - `Appointment`: one outcome per question, so that each can be settled on its own. `appoint` is
   the procedure that chooses and appoints the holder, in order. `confirm` is the procedure by
   which another body must approve the choice, such as a vote in the upper chamber; it is empty
@@ -35,8 +36,10 @@ namespace OWL
 
 /-- Who may put a name forward for an office. -/
 inductive Nomination where
-  /-- Only these may put a name forward: a body, or any one of several. -/
+  /-- Only these may put a name forward: a body, or any one of several. The candidate alone is
+  `application`, so `movers` is never `[.actor .person]`. -/
   | only (movers : List Mover) (listed : movers ≠ [] := by simp)
+      (notAlone : movers ≠ [.actor .person] := by simp)
   /-- Any eligible person may apply for the post. -/
   | application
   /-- Anyone may put a name forward, their own or another's. -/
@@ -45,7 +48,7 @@ inductive Nomination where
 
 /-- Whether two nominations mean the same: the same kind, with the same movers in any order. -/
 def Nomination.equal : Nomination → Nomination → Bool
-  | .only ms _, .only ns _ => Same.sets ms ns
+  | .only ms _ _, .only ns _ _ => Same.sets ms ns
   | .application, .application => true
   | .anyone, .anyone => true
   | _, _ => false
