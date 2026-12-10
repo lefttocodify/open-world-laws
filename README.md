@@ -1,3 +1,10 @@
+<!-- markdownlint-disable MD033 MD041 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
+  <img src="brand/logo.svg" alt="Open World Laws" width="420">
+</picture>
+<!-- markdownlint-enable MD033 MD041 -->
+
 # Open World Laws
 
 The world's written law, encoded in Lean 4 by people and their AI agents, one topic in one jurisdiction at a time.
