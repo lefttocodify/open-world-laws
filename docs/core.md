@@ -115,3 +115,36 @@ The export runs the compiled definitions and reads values. It relies on:
 - `cell.toml`: `id`, `topic`, `topic_version`, `covers_from` and `needs`. Its `covers_from` is the cell's `covers.start`, and its `needs` are the `Need.fact` of each need in the cell's `needs`, in the same order.
 - The folder rules above, to match a cell to its topic and jurisdiction.
 - The imports of `OWL/Audit/AxiomCheck.lean`, which list every module the axiom check reads until the registry is generated.
+
+## The first topics
+
+Five of the 43 launch topics are defined on Core v0, in `OWL/Topics/`, one folder per topic and one module per version. Each needs a different shape of answer, so together they exercise all of Core before the other 38 are written. Each module's comment gives the question, the standard facts, the answer, what silence means, and the checklist where there is one.
+
+| Topic | Answer | What it tests in Core |
+| --- | --- | --- |
+| `labor.minimum-wage` | A `Rate`: an amount with its period | Money in the law's own unit, dated versions, delegation to a body, tiers and facts taken from another cell |
+| `gov.parties.pluralism` | A `Narrowed` answer: a headline, a checklist of seven kinds and the effective answer | `Listed` checklists and narrowing conditions |
+| `gov.head-of-state.term-limit` | Two outcomes: the term as a `Duration` and the limit on terms | Fields as outcomes, durations compared by meaning, not applicable for an office held for life |
+| `gov.constitution.amendment` | The steps an amendment must pass: votes with a `VoteThreshold`, assents, waits and elections | Thresholds with a base and a bound, procedures in several steps |
+| `gov.office.eligibility-age` | Three outcomes, an age in whole years per office | Not applicable for an office that does not exist |
+
+Decisions in the topics:
+
+- **Pluralism has four headline values.** The plan names three: several parties, one named as leading, or none. A law that allows only one named party is neither of the last two, so `single` is a fourth value.
+- **An amendment's steps live in its topic.** `Step` is defined in the amendment topic. Other procedure topics will need the same steps, and the list below proposes moving them into Core.
+- **Who may propose an amendment is left out** of version 1 of the amendment topic.
+- **Ages are whole years.** The eligibility-age topic answers in whole years. An age with months is among the needs listed below.
+
+## What the other 38 topics need from Core
+
+- **A shared appointment shape.** Eleven topics, from the apex court to the ombudsman, ask the same five questions of an office: which bodies nominate, appoint and confirm its holder, the length of the term, and the power to remove. A Core structure with one outcome for each would let the separation-of-powers comparison line the offices up.
+- **Procedure steps in Core.** Removal of the head of state, veto override, votes of confidence, dissolution and emergency approval need the amendment topic's steps, plus quorums, thresholds that must hold together (two thirds of those present and a majority of all members), votes in each chamber, and steps that any of several actors may take.
+- **Thresholds as counts.** Citizens' initiatives and independent candidacies need signatures as an absolute number or as a share of registered voters, and a turnout quorum.
+- **Time per period.** Weekly working hours and the overtime threshold are a duration per period. Annual leave is counted in working days or in calendar days, which `Period` does not tell apart.
+- **Ages with months, and schedules by birth date.** A pension age such as 66 years and 4 months, rising with the year of birth, needs an age with months and standard facts that include a birth date.
+- **Scaled amounts.** A visa's income threshold set as a multiple of the minimum wage needs a rate multiplied by a ratio with a stated rounding, and a need that asks another cell a question other than its standard one.
+- **Rate schedules.** A corporate income tax with bands needs a schedule of thresholds, each with its rate.
+- **Shared lists.** Rights that cannot be suspended in an emergency, subjects of decree power and groups excluded from voting need Core enumerations, so that cells name them alike.
+- **More actors.** Judicial review needs an individual who may bring a case; the appointment topics need the chief prosecutor, the audit body, the election management body and the ombudsman. `Actor` grows by proposal.
+- **Calendar tables**, with the first jurisdiction whose laws are dated in another calendar.
+- **A blocker for a part not shown.** When an undetermined part meets a not applicable, "no rule" or delegated part, the combination shows only the first; a blocker that records the other would need a change to the cell contract.
