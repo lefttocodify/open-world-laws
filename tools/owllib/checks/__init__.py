@@ -13,7 +13,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from owllib.checks import hashes, lint, number, quote, schema, scope, signoff
+from owllib.checks import conformance, hashes, lint, number, quote, schema, scope, signoff
 from owllib.checks.base import NOT_BUILT, Context, Outcome, Spec, outcome
 from owllib.currencies import CurrencyError
 from owllib.gitdata import GitError
@@ -50,9 +50,8 @@ CHECKS: dict[str, Spec] = {
         ),
         Spec(
             "conformance",
-            "the cell exports a Cell of its topic and its jurisdiction",
-            None,
-            waits_for="the topics in OWL/Topics/ and the build of a cell in the check stage",
+            "each cell is the cell its folder and cell.toml say, of a topic version on main",
+            conformance.check,
         ),
     )
 }

@@ -107,18 +107,18 @@ class Repository(unittest.TestCase):
 
 
 class HonestPullRequests(Repository):
-    def test_a_cell_passes_and_waits_for_a_person(self) -> None:
+    def test_a_cell_that_passes_every_check_merges_on_its_own(self) -> None:
         request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
         found = self.checks(request)
-        statuses = {item.name: item.status for item in found}
-        self.assertEqual(statuses["scope"], PASSED)
-        self.assertEqual(statuses["schema"], PASSED)
-        self.assertEqual(statuses["signoff"], PASSED)
+        self.assertEqual({item.status for item in found}, {PASSED}, found)
         decided = verdict.judge(request, found, "success", merged=5)
         self.assertEqual(decided.state, verdict.SUCCESS)
-        self.assertFalse(decided.automatic)
-        self.assertIn("not built yet: conformance", decided.waiting)
-        self.assertEqual(decided.outputs(), {"state": "success", "automatic": "no", "kind": "cell"})
+        self.assertTrue(decided.automatic)
+        self.assertEqual(
+            decided.outputs(), {"state": "success", "automatic": "yes", "kind": "cell"}
+        )
+        newcomer = verdict.judge(request, found, "success", merged=1)
+        self.assertFalse(newcomer.automatic)
 
     def test_without_the_lint_report_the_checks_that_read_it_fail(self) -> None:
         request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
@@ -126,12 +126,12 @@ class HonestPullRequests(Repository):
             self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
         )
         missing = (f"there is no lint report at {verdict.MISSING_REPORT}",)
-        for name in ("lint", "quote", "number"):
+        for name in ("lint", "quote", "number", "conformance"):
             item = next(item for item in found if item.name == name)
             self.assertEqual(item.status, FAILED)
             self.assertEqual(item.problems, missing)
         decided = verdict.judge(request, found, "success", merged=5)
-        self.assertEqual(decided.description(), "Failed: lint, quote, number")
+        self.assertEqual(decided.description(), "Failed: lint, quote, number, conformance")
 
     def test_what_the_lint_rejected_fails_the_verdict(self) -> None:
         request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
