@@ -42,7 +42,7 @@ It has three jobs.
 
 zizmor, which checks every workflow, reports any use of `pull_request_target`. That one finding is ignored on the trigger's line, with the reason.
 
-The tests in `tools/owllib/tests/test_owl_verdict.py` and `tools/ci/tests/test_jobs.py` try each of these. They send pull requests that change the checks, loosen a schema, bring a symbolic link or a hidden file, or put headings, output lines and commands in their description. They also try an account name that is a search query, a head that was not fetched, and an edit to a closed pull request.
+The tests in `tools/owllib/tests/test_owl_verdict.py` and `tools/ci/tests/test_jobs.py` try each of these. They send pull requests that change the checks, loosen a schema, bring a symbolic link or a hidden file, or put headings, output lines and commands in their description. They also try an account name that is a search query, a head that was not fetched, an edit to a closed pull request, and a cell that also changes the build tooling.
 
 ### Why the Lean job's result is evidence, not proof
 
@@ -52,15 +52,26 @@ That code can still write the build folder, which holds the compiled audit and t
 
 This is safe for now because nothing merges on its own while a check is not built, and the Lean lint is not built yet: every pull request is read by a person before it merges. The lint will read a cell's files as text, before anything is compiled, and keep them to a syntax that runs no code at build time. Once it does, the build's result is as strong as the lint.
 
+### A pull request that changes the build tooling
+
+The `lean` job always takes the build tooling from `main`: `lakefile.toml`, `lakefile.lean`, `lake-manifest.json`, `lean-toolchain` and everything under `OWL/Audit/` (`is_tooling` in `owllib.verdict`). So it builds a pull request that changes the tooling on a mix of `main`'s tooling and the pull request's other Lean files, and that mix need not build. A change to Core's names together with the audit or the export that reads them is one example. The verdict therefore does not judge the `lean` job's result on such a pull request:
+
+- the pull request passes or fails on the other checks alone;
+- the summary reports the `lean` job's result as not judged, and lists the tooling the pull request changes;
+- "it changes the build tooling" is among the reasons a person merges it, and it never merges on its own, whatever kind it declares.
+
+The untrusted `build` job of the check stage builds the pull request's own tooling, and stays required. A pull request of a kind that merges on its own (a cell, a review, a refresh or an amendment) is kept to one cell's folder by the scope check, so a change to the tooling fails that check.
+
 ### Why a commit status
 
 A `pull_request_target` workflow reports its jobs on `main`'s commit, not on the pull request's, so branch protection cannot require them. The `verdict` job therefore sets a commit status named `verdict` on the pull request's head itself. Branch protection should require it from GitHub Actions only, so that no other app can set it. A fork's own workflows get a read-only token and cannot set statuses.
 
 ### Who merges
 
-The verdict passes a pull request when no check failed and the `lean` job succeeded. The pull request merges with no person only when, in addition:
+The verdict passes a pull request when no check failed and the `lean` job succeeded, or, when the pull request changes the build tooling, when no check failed. The pull request merges with no person only when, in addition:
 
 - its description declares a kind that merges automatically: a cell, a review, a refresh or an amendment;
+- it does not change the build tooling;
 - every check is built: a check that is not built yet keeps every pull request out of automatic merge;
 - it is not a draft;
 - its author has had at least 2 pull requests merged before.

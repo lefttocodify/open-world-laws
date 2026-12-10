@@ -25,7 +25,7 @@ from owllib.checks.base import FAILED, PASSED, Outcome
 from owllib.github import GitHub, GitHubError
 from owllib.tests import owl_testing
 from owllib.tests.owl_github import REPOSITORY, FakeGitHub
-from owllib.verdict import Request, VerdictError
+from owllib.verdict import Examined, Request, VerdictError
 
 HEAD = "ab" * 20
 EXAMPLES = owl_testing.TOOLS / "schemas" / "examples"
@@ -99,14 +99,16 @@ def quietly(job: Any, *arguments: Any, **options: Any) -> tuple[int, str]:  # no
 
 
 class Verdict(Runner):
-    def verdict(self, found: Sequence[Outcome], **extra: str) -> tuple[int, str]:
-        """Run the verdict job with checks that find `found`."""
+    def verdict(
+        self, found: Sequence[Outcome], tooling: Sequence[str] = (), **extra: str
+    ) -> tuple[int, str]:
+        """Run the verdict job with checks that find `found`, on a change to `tooling`."""
         arguments = argparse.Namespace(root=self.place, cache=str(self.place / "cache"))
 
-        def checker(root: Path, request: Request, cache: Path) -> list[Outcome]:
+        def checker(root: Path, request: Request, cache: Path) -> Examined:
             del root, cache
             self.assertEqual(request.head, HEAD)
-            return list(found)
+            return Examined(tuple(found), tuple(tooling))
 
         return quietly(
             jobs.command_verdict,
@@ -146,6 +148,19 @@ class Verdict(Runner):
         self.assertIn("#12 is closed", printed)
         self.assertEqual(self.github.calls, [])
         self.assertEqual(self.outputs(), ["state=failure", "automatic=no", "kind=maintenance"])
+
+    def test_a_change_to_the_build_tooling_is_left_to_a_person(self) -> None:
+        status, _ = self.verdict(
+            [Outcome("scope", PASSED)], tooling=["lakefile.toml"], LEAN_RESULT="failure"
+        )
+        self.assertEqual(status, 0)
+        posted = self.github.statuses[0]
+        self.assertEqual(posted["state"], "success")
+        self.assertIn("it changes the build tooling", posted["description"])
+        self.assertEqual(self.outputs(), ["state=success", "automatic=no", "kind=cell"])
+        summary = (self.place / "summary").read_text()
+        self.assertIn("not judged, since it changes the build tooling", summary)
+        self.assertIn("- lakefile.toml", summary)
 
     def test_a_failing_check_or_lean_result_gives_a_failure_status(self) -> None:
         status, _ = self.verdict([Outcome("scope", FAILED, ("outside",))], LEAN_RESULT="success")
@@ -206,7 +221,7 @@ class Verdict(Runner):
             arguments,
             self.environ(LEAN_RESULT="success"),
             github=broken,
-            checker=lambda root, request, cache: [Outcome("scope", PASSED)],
+            checker=lambda root, request, cache: Examined((Outcome("scope", PASSED),)),
         )
         self.assertEqual(status, jobs.FAILED)
         self.assertIn("HTTP 500", printed)

@@ -154,6 +154,19 @@ class HostilePullRequests(Repository):
             scope.problems, ("outside any cell's folder: tools/owllib/checks/scope.py",)
         )
 
+    def test_a_cell_that_changes_the_build_tooling_still_fails_scope(self) -> None:
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML, "lakefile.toml": 'name = "X"\n'})
+        found = verdict.examine(
+            self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
+        )
+        scope = next(item for item in found.outcomes if item.name == "scope")
+        self.assertEqual(scope.problems, ("outside any cell's folder: lakefile.toml",))
+        self.assertEqual(found.tooling, ("lakefile.toml",))
+        decided = verdict.judge(request, found.outcomes, "success", merged=9, tooling=found.tooling)
+        self.assertEqual(decided.state, verdict.FAILURE)
+        self.assertEqual(decided.description(), "Failed: scope")
+        self.assertFalse(decided.automatic)
+
     def test_a_schema_the_pull_request_loosens_is_not_the_one_applied(self) -> None:
         request = self.pull(
             {
@@ -198,6 +211,49 @@ class HostilePullRequests(Repository):
             self.checks(missing)
         with self.assertRaises(VerdictError):
             verdict.stage(self.root, missing, Path(self.folder.name) / "lean")
+
+
+class Tooling(Repository):
+    def test_the_build_tooling_a_pull_request_changes_is_found(self) -> None:
+        request = self.pull(
+            {
+                f"{CELL}/Encoding.lean": "-- the cell\n",
+                "lakefile.toml": 'name = "Other"\n',
+                "OWL/Audit/Main.lean": None,
+                "OWL/Audit/Lint.lean": "-- a lint that reads Core's names\n",
+                "OWL/Core.lean": "-- Core, renamed\n",
+                "README.md": "changed\n",
+            },
+            body="# Pull request\n",
+        )
+        tooling = ("OWL/Audit/Lint.lean", "OWL/Audit/Main.lean", "lakefile.toml")
+        self.assertEqual(verdict.tooling_changes(self.root, request), tooling)
+        found = verdict.examine(
+            self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
+        )
+        self.assertEqual(found.tooling, tooling)
+        decided = verdict.judge(request, found.outcomes, "failure", merged=9, tooling=found.tooling)
+        self.assertNotIn("Lean build or audit (failure)", decided.failed)
+        self.assertIn("it changes the build tooling", decided.waiting)
+
+    def test_only_the_tooling_counts_and_an_undone_change_does_not(self) -> None:
+        owl_testing.commit(self.root, {"lakefile.toml": 'name = "Other"\n'}, "chore: try" + SIGNED)
+        request = self.pull(
+            {"lakefile.toml": 'name = "OpenWorldLaws"\n', f"{CELL}/cell.toml": CELL_TOML}
+        )
+        self.assertEqual(verdict.tooling_changes(self.root, request), ())
+        for path, counts in {
+            "lakefile.toml": True,
+            "lakefile.lean": True,
+            "lake-manifest.json": True,
+            "lean-toolchain": True,
+            "OWL/Audit/Main.lean": True,
+            "OWL/AuditNotes.lean": False,
+            "OWL/Core.lean": False,
+            "tools/lakefile.toml": False,
+        }.items():
+            with self.subTest(path):
+                self.assertEqual(verdict.is_tooling(path), counts)
 
 
 class Staging(Repository):
@@ -317,6 +373,25 @@ class Decisions(unittest.TestCase):
                 self.assertFalse(decided.automatic)
                 self.assertEqual(decided.outputs()["automatic"], "no")
                 self.assertLessEqual(len(decided.description()), verdict.DESCRIPTION_LIMIT)
+
+    def test_a_change_to_the_build_tooling_leaves_the_lean_job_unjudged(self) -> None:
+        tooling = ("OWL/Audit/Main.lean", "lakefile.toml")
+        for lean in ("failure", "success", "cancelled", "skipped", "Success"):
+            with self.subTest(lean):
+                decided = verdict.judge(self.request, self.built, lean, 9, tooling=tooling)
+                self.assertEqual(decided.state, verdict.SUCCESS)
+                self.assertFalse(decided.automatic)  # a cell, every check built: still a person
+                self.assertEqual(decided.waiting, ("it changes the build tooling",))
+                self.assertEqual(
+                    decided.description(),
+                    "Passed; a person merges it: it changes the build tooling",
+                )
+                summary = decided.summary(7, "0" * 40)
+                self.assertIn("not judged, since it changes the build tooling", summary)
+                self.assertIn("- OWL/Audit/Main.lean\n- lakefile.toml", summary)
+        failed = verdict.judge(self.request, outcomes(FAILED, *[PASSED] * 7), "failure", 9, tooling)
+        self.assertEqual(failed.description(), "Failed: scope")
+        self.assertEqual(verdict.judge(self.request, self.built, "failure", 9).state, "failure")
 
     def test_it_fails_on_any_failed_check_or_any_lean_result_but_success(self) -> None:
         for lean in ("failure", "cancelled", "skipped", "", "Success", "unknown"):
