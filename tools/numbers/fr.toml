@@ -1,0 +1,127 @@
+# French: how texts in French state numbers, read by the number check.
+# The format is contract numbers/1, explained in tools/schemas/README.md.
+# The table changes by proposal.
+schema = "numbers/1"
+language = "fr"
+digits = [
+  { decimal = ",", thousands = [" ", "\u00a0", "\u202f", "\u2009", ".", "'", "\u2019"] },
+  { decimal = ".", thousands = ["'", "\u2019", " ", "\u00a0", "\u202f", "\u2009"] },
+]
+phrases = [
+  { words = "unanimité", num = 1, den = 1, bound = "at-least" },
+  { words = "unanime", num = 1, den = 1, bound = "at-least" },
+  { words = "unanimes", num = 1, den = 1, bound = "at-least" },
+  { words = "unanimement", num = 1, den = 1, bound = "at-least" },
+]
+
+[cardinals]
+joiners = ["et"]
+ones = []
+hundreds = { cent = 100, cents = 100 }
+
+[cardinals.scales]
+mille = 1_000
+million = 1_000_000
+millions = 1_000_000
+milliard = 1_000_000_000
+milliards = 1_000_000_000
+
+[cardinals.words]
+"zéro" = 0
+un = 1
+une = 1
+deux = 2
+trois = 3
+quatre = 4
+cinq = 5
+six = 6
+sept = 7
+huit = 8
+neuf = 9
+dix = 10
+onze = 11
+douze = 12
+treize = 13
+quatorze = 14
+quinze = 15
+seize = 16
+vingt = 20
+trente = 30
+quarante = 40
+cinquante = 50
+soixante = 60
+septante = 70
+quatre-vingt = 80
+quatre-vingts = 80
+huitante = 80
+octante = 80
+nonante = 90
+
+[fractions]
+alone = ["moitié", "tiers", "quart"]
+percent = ["pour cent", "pour 100"]
+
+[fractions.words]
+demi = 2
+demie = 2
+"moitié" = 2
+tiers = 3
+quart = 4
+quarts = 4
+"cinquième" = 5
+"cinquièmes" = 5
+"sixième" = 6
+"sixièmes" = 6
+"septième" = 7
+"septièmes" = 7
+"huitième" = 8
+"huitièmes" = 8
+"neuvième" = 9
+"neuvièmes" = 9
+"dixième" = 10
+"dixièmes" = 10
+"centième" = 100
+"centièmes" = 100
+
+[majority]
+words = ["majorité", "majorité absolue", "majorité simple"]
+qualified = ["majorité qualifiée", "majorité renforcée", "majorité spéciale"]
+of = ["de", "des", "d", "du"]
+none = ["majorité relative"]
+
+[bounds]
+skip = ["la", "le", "les", "l"]
+phrases = [
+  { words = "plus de", bound = "more-than", place = "before" },
+  { words = "plus d", bound = "more-than", place = "before" },
+  { words = "supérieur à", bound = "more-than", place = "before" },
+  { words = "supérieure à", bound = "more-than", place = "before" },
+  { words = "supérieurs à", bound = "more-than", place = "before" },
+  { words = "supérieures à", bound = "more-than", place = "before" },
+  { words = "au moins", bound = "at-least", place = "either" },
+  { words = "au minimum", bound = "at-least", place = "either" },
+  { words = "pas moins de", bound = "at-least", place = "before" },
+  { words = "pas moins d", bound = "at-least", place = "before" },
+  { words = "au moins égal à", bound = "at-least", place = "before" },
+  { words = "au moins égale à", bound = "at-least", place = "before" },
+  { words = "égal ou supérieur à", bound = "at-least", place = "before" },
+  { words = "égale ou supérieure à", bound = "at-least", place = "before" },
+  { words = "égaux ou supérieurs à", bound = "at-least", place = "before" },
+  { words = "égales ou supérieures à", bound = "at-least", place = "before" },
+  { words = "ou plus", bound = "at-least", place = "after" },
+  { words = "pas plus de", bound = "at-most", place = "before" },
+  { words = "pas plus d", bound = "at-most", place = "before" },
+  { words = "au plus", bound = "at-most", place = "either" },
+  { words = "au maximum", bound = "at-most", place = "either" },
+  { words = "égal ou inférieur à", bound = "at-most", place = "before" },
+  { words = "égale ou inférieure à", bound = "at-most", place = "before" },
+  { words = "égaux ou inférieurs à", bound = "at-most", place = "before" },
+  { words = "égales ou inférieures à", bound = "at-most", place = "before" },
+  { words = "ou moins", bound = "at-most", place = "after" },
+  { words = "moins de", bound = "less-than", place = "before" },
+  { words = "moins d", bound = "less-than", place = "before" },
+  { words = "inférieur à", bound = "less-than", place = "before" },
+  { words = "inférieure à", bound = "less-than", place = "before" },
+  { words = "inférieurs à", bound = "less-than", place = "before" },
+  { words = "inférieures à", bound = "less-than", place = "before" },
+]

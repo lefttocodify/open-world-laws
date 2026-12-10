@@ -41,9 +41,9 @@ CHECKS: dict[str, Spec] = {
         ),
         Spec(
             "number",
-            "figures in determined answers appear in a cited quote, or are flagged",
+            "every amount in a cell appears in a quote it rests on, in digits or in words",
             None,
-            waits_for="the export of each cell's citations and answers as data",
+            waits_for="the export of each cell's amounts and the quotes they rest on",
         ),
         Spec(
             "conformance",
