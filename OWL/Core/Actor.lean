@@ -11,9 +11,10 @@ comparison of the separation of powers could not be computed.
 The list names the branches of government and the bodies the appointment topics ask about: the
 chief prosecutor, the ombudsman, the audit body and the body that runs elections. It also names
 who else takes part in procedures: a single minister, the regions of a federal or regional state,
-the ordinary courts, political parties and any person acting for themselves. A body that is none
-of the named ones is an `independentBody`, such as a judicial appointments commission, or `other`,
-with its name as the text gives it. The list grows by proposal.
+a body that meets only to elect, the ordinary courts, political parties and any person acting for
+themselves. A body that is none of the named ones is an `independentBody`, such as a judicial
+appointments commission, or `other`, with its name as the text gives it. The list grows by
+proposal.
 
 What a later lint relies on: an actor in a cell is one of the constructors, written out, with a
 string literal for a name.
@@ -40,6 +41,8 @@ inductive Actor where
   /-- The jurisdictions one tier below, such as states, provinces or regions, acting through their
   own legislatures or governments. -/
   | regions
+  /-- A body that meets only to elect, such as an electoral college or a federal convention. -/
+  | electoralCollege
   /-- The highest court, or the constitutional court. -/
   | apexCourt
   /-- The ordinary courts: any court other than the apex court. -/
