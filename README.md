@@ -76,6 +76,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the scripts CI runs: `checks.py` for the checks, `jobs.py` for the jobs of the trusted workflows (claims, the verdict and the publish stage) |
 | `texts-pin.toml` | The commit of the text mirror that the checks read, and the SHA-256 of its manifest |
 | `site/` | The site: one static page for now, without the map |
+| `brand/` | The logo and the icons, in every form. [brand/README.md](brand/README.md) lists the files, the colours and the type |
 | `docs/style.md` | How code, documents and commits are written |
 | `docs/ci.md` | How CI runs: the check stage, the verdict and the publish stage, and what the owner switches on |
 | `.github/` | CI, the issue forms, the pull request templates and the code owners |
