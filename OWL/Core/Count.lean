@@ -11,8 +11,9 @@ signatures or 50 deputies, or a share of a base, such as one tenth of the member
 of and whether it must be reached or passed.
 
 A `Size` is how many members a body has, as the law fixes it: exactly, at least, at most, or
-between two numbers. Where a constitution sets a range and a statute the exact number, the cell
-gives the exact number and cites both.
+between two numbers. A body of no members is no body, so every number in a size is above zero,
+with a proof that `decide` finds. Where a constitution sets a range and a statute the exact
+number, the cell gives the exact number and cites both.
 
 What a later lint relies on: a count is a literal constructor application with a numeral or a
 literal threshold, and a size is a literal constructor application with numerals, so the number
@@ -37,14 +38,15 @@ def Count.equal : Count → Count → Bool
 
 /-- How many members a body has, as the law fixes it. -/
 inductive Size where
-  /-- Exactly this many. -/
-  | exactly (n : Nat)
-  /-- At least this many, with no maximum. -/
-  | atLeast (n : Nat)
-  /-- At most this many. -/
-  | atMost (n : Nat)
-  /-- From `least` to `most`, both included. -/
-  | between (least most : Nat) (ordered : least < most := by decide)
+  /-- Exactly this many, above zero. -/
+  | exactly (n : Nat) (positive : 0 < n := by decide)
+  /-- At least this many, above zero, with no maximum. -/
+  | atLeast (n : Nat) (positive : 0 < n := by decide)
+  /-- At most this many, above zero. -/
+  | atMost (n : Nat) (positive : 0 < n := by decide)
+  /-- From `least` to `most`, both included, `least` above zero and below `most`. -/
+  | between (least most : Nat) (positive : 0 < least := by decide)
+      (ordered : least < most := by decide)
   deriving DecidableEq, Repr
 
 namespace Size
@@ -52,10 +54,10 @@ namespace Size
 /-- Whether a body of `n` members has a size the law allows. -/
 def allows (s : Size) (n : Nat) : Bool :=
   match s with
-  | .exactly m => n == m
-  | .atLeast m => m ≤ n
-  | .atMost m => n ≤ m
-  | .between least most _ => least ≤ n && n ≤ most
+  | .exactly m _ => n == m
+  | .atLeast m _ => m ≤ n
+  | .atMost m _ => n ≤ m
+  | .between least most _ _ => least ≤ n && n ≤ most
 
 /-- A chamber of between 300 and 400 members may have 350, and not 299. -/
 theorem between_three_and_four_hundred :

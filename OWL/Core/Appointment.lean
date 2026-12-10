@@ -18,15 +18,17 @@ branch's holders, and whether one branch alone can remove them.
   where none must. `term` is a `Tenure`. `remove` lists the ways a holder may be removed before
   the term ends: each is a procedure, open to any reason or only to a cause the law states, and
   the list is empty where the law rules removal out.
-- `Route`: a number of seats on a body filled one way, for a court or an election body whose
-  members come by different routes.
+- `Route`: the seats on a body filled one way, for a court or an election body whose members
+  come by different routes. How many seats a route fills is an outcome of a `Size`, because a law
+  may set only a maximum, as for a court of a chief justice and at most so many other judges,
+  leave the number to another body, or set none.
 
 The steps of a procedure compare in order; the ways to remove a holder, like the movers of a
 nomination, compare as sets.
 
 What a later lint relies on: an appointment in a cell is a literal `Appointment` instance whose
 fields are outcomes of literal nominations, steps, tenures and removals, and a route is a literal
-`Route` instance with a numeral for `seats`.
+`Route` instance whose `seats` is an outcome of a literal size.
 -/
 
 namespace OWL
@@ -106,19 +108,18 @@ instance : Same Appointment :=
 
 /-- Seats on a body filled one way. -/
 structure Route where
-  /-- How many seats are filled this way. -/
-  seats : Nat
+  /-- How many seats are filled this way: a size, or why the law does not fix one here. -/
+  seats : Outcome Size
   /-- How the holders of these seats are chosen, serve and leave. -/
   appointment : Appointment
-  /-- A route fills at least one seat. -/
-  positive : 0 < seats := by decide
   deriving DecidableEq, Repr
 
-/-- The blockers of a route are those of its appointment. -/
-instance : HasBlockers Route := ⟨fun r => blockersOf r.appointment⟩
+/-- The blockers of a route are those of its seats and of its appointment. -/
+instance : HasBlockers Route := ⟨fun r => blockersOf r.seats ++ blockersOf r.appointment⟩
 
-/-- Two routes mean the same when they fill as many seats, in the same way. -/
-instance : Same Route := ⟨fun a b => a.seats == b.seats && Same.same a.appointment b.appointment⟩
+/-- Two routes mean the same when their seats and their appointments do. -/
+instance : Same Route :=
+  ⟨fun a b => Same.same a.seats b.seats && Same.same a.appointment b.appointment⟩
 
 namespace Removal
 
