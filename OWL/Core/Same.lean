@@ -15,7 +15,7 @@ For outcomes, two answers are the same when they have the same case and:
 - both undetermined, for the same kinds of reason: each blocker of one has a blocker of the same
   kind in the other (`Blocker.sameKind`);
 - both not applicable, or both "no rule";
-- both delegated, to the same tier or body.
+- both delegated, to the same tier, to the same body, or both to every tier below.
 
 Core gives instances for Lean's own types, for lists, options and outcomes, and for its shared
 vocabulary, where a ratio, a duration and a vote threshold compare by value. A topic gives one

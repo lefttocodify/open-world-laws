@@ -39,7 +39,7 @@ This is Core v0. Its names can still change, by proposal, until Core 1.0.
 | `Cell` | `Cell`, `Placed`, `Need.fill` | One jurisdiction's law on one topic, by date; a cell with its needs filled; the composition of cells. |
 | `Listed` | `Listed` | A type whose values can all be listed, such as a topic's narrowing checklist. |
 | `Narrowed` | `Effect`, `Accounted`, `Narrowed` | The answer for a topic whose headline other laws can narrow: the headline, every kind on the checklist accounted for, and the effective answer. |
-| `Interaction` | `Mode`, `Interaction`, `Mode.allows` | How a higher tier's rule binds a lower tier, recorded with its citation. |
+| `Interaction` | `Mode`, `Interaction`, `Mode.allows`, `Target.reaches` | How a higher tier's rule binds a lower tier, recorded with its citation; and which jurisdictions a rule left to the tiers below reaches. |
 
 Each module's comment says what a later lint will rely on in that module.
 
@@ -107,6 +107,7 @@ Where the plan's sketch did not compile as needed, or two requirements pulled ag
 - **Who the actors are.** `Actor` names a single `minister` without a portfolio: the citation says which, and a comparison of who may instruct a prosecutor or appoint a judge turns on the minister being one person of the executive, not on the portfolio's name in each language. `regions` stands for the tier below acting through its own bodies, as in a federation's ratification of an amendment, and `electoralCollege` for a body that meets only to elect. A group of members, such as fifty deputies, is not an actor but a `Mover`: a body and a count.
 - **Coverage has an optional end.** `Cell.covers` is an `InForce` and so may have a stop. The `cell.toml` contract has only `covers_from`, so until it gains an end date, a cell's `covers` has none.
 - **Tiers below by id.** An interaction record whose `lower` is `"*"` reaches every jurisdiction whose id continues the upper tier's with `/` or `-`: `ZZ/harbour` under `ZZ`, `US-WA` under `US`. Membership of a union is not read from ids, so a union's records name each member.
+- **A rule left to every tier below.** A federation that leaves the age of majority to its states delegates it to no one tier, so `Target` has a third case, `below`: every jurisdiction below this one by id, each setting the rule for itself. It is read as interaction records read ids, and `Target.reaches` says which jurisdictions a delegated answer's target is: from `ZZ`, `.below` reaches `ZZ/harbour`. Two answers delegated to `below` mean the same.
 
 ## The axiom audit
 
@@ -135,6 +136,7 @@ The lint reads cells as syntax, without running them. It relies on these forms, 
 - `Encoding.lean` defines `cell : Cell <topic>`, naming the topic by its full name, such as `OWL.Topics.Labor.MinimumWage.V1.topic`, as a literal structure instance whose `jurisdiction`, `covers` and `needs` match `cell.toml`.
 - Citations are literal `Cite` instances with five string literals, inline or as a definition of their own. A long quote may continue on the next line with a backslash, as Lean string literals allow, so the lint reads string literals as Lean does.
 - Amounts are literal `Money`, `Rate`, `Ratio`, `Duration` and `VoteThreshold` instances with numerals, and dates are literal `Date` instances with numerals.
+- The target of a delegated outcome is a literal constructor application: `.tier` or `.body` with a string literal, or `.below`.
 - Counts and sizes are literal constructor applications with numerals or a literal threshold, such as `.number 500000`, `.share { share := { num := 1, den := 10 }, base := .allMembers, bound := .atLeast }` and `.between 300 400`.
 - A tenure is a literal `Tenure` instance whose term is a literal duration and whose retirement is a literal age, such as `{ term := some { count := 9, unit := .year }, limit := .total 1 }`, and a limit is a literal constructor application with a numeral, such as `.total 2`.
 - An appointment is a literal `Appointment` instance whose fields are outcomes of literal nominations, steps, tenures and removals, such as `nominate := .determined (.only [.actor .judicialCouncil]) [a12]`, and a route is a literal `Route` instance with a numeral for `seats`.
@@ -158,7 +160,7 @@ The export runs the compiled definitions and reads values. It relies on:
 - `Topic`: `id`, `version`, `title`, `question`, `silence`, `Facts`, `standard`, `Answer`.
 - `Cell`: `jurisdiction`, `covers`, `needs`, `Local`, `fromStandard`, `versions`; `Cell.id`, `Cell.version?`, `Cell.fire`, `Cell.answer` and `Cell.standard`, which gives the branch that fired and the outcome.
 - `Rule`: `inForce`, `general`, `exceptions`, `precedence`, `Rule.branches`; `Branch`: `name`, `summary`, `basis`, `searched`; `Precedence`: `prevails`, `over`, `basis`.
-- The constructors and field names of `Outcome`, `Blocker`, `Unwritten`, `Target`, `Effect` and `Accounted`, which become the `case` values and keys of the cell contract, and the fields of `Cite`, whose `source` is written as `jurisdiction`.
+- The constructors and field names of `Outcome`, `Blocker`, `Unwritten`, `Target`, `Effect` and `Accounted`, which become the `case` values and keys of the cell contract, and the fields of `Cite`, whose `source` is written as `jurisdiction`. A target of every tier below is written `{"case": "below"}`.
 - The constructors of `Actor`, whose kebab-case names are the `case` values of an actor in the cell contract, such as `chief-prosecutor` and `independent-body`, and in the same way those of `Right`, `Matter` and `Group`, such as `habeas-corpus`, `under-guardianship` and `other` with its `name`.
 - `blockersOf`, `gapsOf`, `isPartial` and `humanPoints` for flags and human points; `Same.same` for grouping equal answers.
 - `Listed.all` and `Narrowed.accounted` for a checklist, in order.
@@ -224,7 +226,7 @@ Before the types above were fixed, each of the other 38 launch topics was sketch
 | `gov.powers.decree` | `Matter` for the subjects allowed or excluded, `Duration`, `Step` for ratification |
 | `gov.powers.incompatibility` | `Actor` for offices that may not be held together |
 | `civic.voting-age`, `civic.age-of-criminal-responsibility` | `Age` |
-| `civic.age-of-majority` | `Age`, delegated where a tier below sets it |
+| `civic.age-of-majority` | `Age`, delegated to `.below` where the tiers below set it |
 | `civic.direct-democracy` | `Count` for signatures, `Matter` for subjects excluded and for changes that must go to a referendum, `Step` with a `quorum` for turnout |
 | `civic.compulsory-voting` | A yes-or-no outcome, `Money` for a fine, `Group` and `Age` for exemptions |
 | `civic.voting-exclusions` | `Group` |
