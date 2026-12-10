@@ -44,7 +44,15 @@ class Hash(unittest.TestCase):
     def test_every_snapshot_of_the_fixture(self) -> None:
         result = self.check(*owl_testing.SNAPSHOTS)
         self.assertTrue(result.passed, result.problems)
-        self.assertEqual(result.notes, ("6 snapshots match the pinned mirror's manifest",))
+        self.assertEqual(result.notes, ("30 snapshots match the pinned mirror's manifest",))
+
+    def test_a_snapshot_taken_down_matches_without_its_text(self) -> None:
+        self.assertTrue(self.check(owl_testing.TAKEN_DOWN).passed)
+        target = self.mirror / owl_testing.TAKEN_DOWN
+        target.write_bytes(target.read_bytes() + b"The text, put back.\n")
+        result = self.check(owl_testing.TAKEN_DOWN)
+        self.assertEqual(result.status, FAILED)
+        self.assertTrue(any("still holds a text" in problem for problem in result.problems))
 
     def test_no_snapshot_named(self) -> None:
         result = self.check()

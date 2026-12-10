@@ -1,0 +1,5 @@
+# These files are copies of snapshot files from the text mirror: law text, kept
+# byte for byte, which is not Markdown to be linted. The mirror's own lint skips
+# them in the same way.
+config:
+  default: false

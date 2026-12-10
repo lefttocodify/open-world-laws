@@ -6,7 +6,8 @@ its manifest.json must hash to the pin's manifest_sha256. Then each snapshot nam
 must be listed in that manifest, and the file read from the mirror must hash to its
 entry's file_sha256 and its text to text_sha256, its front matter must give the
 entry's fields, and its text must be in the stored form of its normalisation
-version.
+version. A snapshot whose text was taken down must hold no text, and its front
+matter still gives the hash of the text it held.
 
 With no snapshot named, only the manifest is checked. The snapshots a cell cites
 will be named for it once each cell's citations are exported as data.

@@ -31,7 +31,7 @@ These hold in every contract, in all three repositories.
 
 The commit of the text mirror, `lefttocodify/open-world-texts`, that every check reads. It lives in `texts-pin.toml` at the root of each repository that reads the mirror. `owl setup` fetches that commit, and every quote check compares quotes with the text found there, so a check never needs the network and gives the same result on every machine.
 
-The pin moves forward through a pull request of its own. Because the mirror is append-only, a newer pin never changes a file that a cell already cites.
+The pin moves forward through a pull request of its own. The mirror is append-only, so a newer pin never changes a file that a cell already cites, with one exception: a takedown cuts a file's text out and keeps its front matter, with the link and the hashes. A quote check against such a file fails, since nothing is left to confirm the quote.
 
 | Field | Type | Meaning |
 | --- | --- | --- |

@@ -18,6 +18,12 @@ from owllib.tests.test_owl_schema import BASE, CELL, CELL_PATH, HARBOUR, RELATIO
 
 ROOT = owl_testing.TOOLS.parent
 HARBOUR_PATH = "OWL/World/ZZ/Harbour/jurisdiction.toml"
+# The Harbour City example, citing a section the mirror does not hold.
+UNHELD = HARBOUR.replace('provision = "cities-act/2"', 'provision = "cities-act/9"')
+# A relation that rests on the section whose text was taken down.
+TAKEN_DOWN = RELATION.replace('"wage-act/3"', '"archives-act/4"').replace(
+    '"2026-01-01"', '"2024-07-01"'
+)
 
 
 class Quote(unittest.TestCase):
@@ -50,11 +56,24 @@ class Quote(unittest.TestCase):
         self.assertEqual(result.status, PASSED, result.problems)
         self.assertEqual(result.notes, ("1 quote in the registry checked",))
 
-    def test_a_citation_the_mirror_does_not_hold(self) -> None:
+    def test_the_harbour_example_quotes_its_snapshot(self) -> None:
         result = self.check({HARBOUR_PATH: HARBOUR})
+        self.assertEqual(result.status, PASSED, result.problems)
+
+    def test_a_citation_the_mirror_does_not_hold(self) -> None:
+        result = self.check({HARBOUR_PATH: UNHELD})
         self.assertEqual(result.status, FAILED)
         self.assertIn(
-            "cites ZZ/cities-act/2@2026-01-01.en.md, which the pinned text mirror does not hold",
+            "cites ZZ/cities-act/9@2026-01-01.en.md, which the pinned text mirror does not hold",
+            result.problems[0],
+        )
+
+    def test_a_quote_from_a_text_taken_down(self) -> None:
+        result = self.check({HARBOUR_PATH: harbour(TAKEN_DOWN)})
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(len(result.problems), 1)
+        self.assertIn(
+            "cites ZZ/archives-act/4@2024-07-01.en.md, whose text was taken down on 2026-12-10",
             result.problems[0],
         )
 
@@ -69,7 +88,7 @@ class Quote(unittest.TestCase):
         self.assertIn("the quotes in cells wait for the export", result.notes[1])
 
     def test_a_failing_registry_quote_fails_even_beside_a_cell(self) -> None:
-        result = self.check({CELL_PATH: CELL, HARBOUR_PATH: HARBOUR})
+        result = self.check({CELL_PATH: CELL, HARBOUR_PATH: UNHELD})
         self.assertEqual(result.status, FAILED)
 
     def test_every_entry_with_all(self) -> None:
