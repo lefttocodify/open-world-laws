@@ -1,0 +1,9 @@
+# Zedland's cell for the residence naturalisation requires. Zedland and its law
+# are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.citizenship.naturalisation"
+topic = "civic.citizenship.naturalisation"
+topic_version = 1
+covers_from = "1999-10-01"
+languages = ["en"]
+needs = []
