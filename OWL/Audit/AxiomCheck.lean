@@ -9,6 +9,7 @@ import OWL.World.ZZ.Interactions
 import OWL.World.ZZ.Cells.GovConstitutionAmendment.Cases
 import OWL.World.ZZ.Cells.GovHeadOfStateTermLimit.Cases
 import OWL.World.ZZ.Cells.GovOfficeEligibilityAge.Cases
+import OWL.World.ZZ.Cells.GovPartiesPluralism.Cases
 import OWL.World.ZZ.Cells.LaborMinimumWage.Cases
 
 /-!
