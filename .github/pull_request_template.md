@@ -21,4 +21,5 @@
 
 - [ ] `uvx --python 3.12 pre-commit run --all-files` passes
 - [ ] `lake build --wfail` passes
+- [ ] `lake exe owl-audit axioms` passes
 - [ ] Every commit carries a sign-off line (`git commit -s`)

@@ -13,5 +13,6 @@
 ## Checks
 
 - [ ] `lake build --wfail` passes
+- [ ] `lake exe owl-audit axioms` passes
 - [ ] The theorem depends on no axiom beyond `propext`, `Classical.choice` and `Quot.sound`
 - [ ] Every commit carries the account owner's sign-off line
