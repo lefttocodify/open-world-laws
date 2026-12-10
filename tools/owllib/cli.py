@@ -158,6 +158,7 @@ def command_check(arguments: argparse.Namespace) -> int:
         snapshots=arguments.targets,
         mirror_folder=arguments.mirror,
         cache=arguments.cache,
+        everything=arguments.all,
     )
     print(f"owl check: the commits from {base[:12]} to {head[:12]}")
     if uncommitted:
@@ -206,6 +207,9 @@ def build_parser() -> argparse.ArgumentParser:
     check.add_argument("--head", default="HEAD", help="the commit to check (default: HEAD)")
     check.add_argument("--mirror", type=Path, help="read the mirror from a folder, not the cache")
     check.add_argument("--cache", type=Path, help="where setup keeps the mirror")
+    check.add_argument(
+        "--all", action="store_true", help="schema: check every declaration, not only changed ones"
+    )
     check.set_defaults(handler=command_check)
 
     for name, pending in PENDING.items():

@@ -38,6 +38,11 @@ class Outcome:
         return self.status == PASSED
 
 
+def counted(count: int, singular: str, plural: str) -> str:
+    """Write a count with its noun in the right number: 1 commit, 2 commits."""
+    return f"{count} {singular if count == 1 else plural}"
+
+
 def outcome(name: str, problems: Sequence[str], notes: Sequence[str] = ()) -> Outcome:
     """Return a check's outcome: passed when there is no problem, failed otherwise."""
     return Outcome(name, FAILED if problems else PASSED, tuple(problems), tuple(notes))
@@ -57,6 +62,8 @@ class Context:
         snapshots: Sequence[str] = (),
         mirror_folder: Path | None = None,
         cache: Path | None = None,
+        everything: bool = False,
+        pinned: pin.Pin | None = None,
     ) -> None:
         """Check the commits from `base` (excluded) to `head` in `repository`.
 
@@ -69,6 +76,9 @@ class Context:
             snapshots: mirror paths of snapshots named for the hash check.
             mirror_folder: read the mirror from this folder, not from the cache.
             cache: the cache that holds the pinned mirror.
+            everything: check every file a check applies to, not only those changed.
+            pinned: read the mirror at this pin, not at the one in root's
+                texts-pin.toml.
         """
         self.root = root
         self.repository = repository
@@ -78,6 +88,8 @@ class Context:
         self.snapshots = tuple(snapshots)
         self.mirror_folder = mirror_folder
         self.cache = cache
+        self.everything = everything
+        self.pinned = pinned
         self._mirror: mirror.Mirror | None = None
 
     @cached_property
@@ -101,7 +113,7 @@ class Context:
         return self.repository.commits(self.base, self.head)
 
     def mirror(self) -> mirror.Mirror:
-        """Return the text mirror at the commit the pin in `root` names.
+        """Return the text mirror at the pinned commit: `pinned`, or the pin in `root`.
 
         Raises:
             mirror.MirrorError: the pinned commit is not in the cache, or nothing is
@@ -110,7 +122,7 @@ class Context:
         """
         if self._mirror is None:
             self._mirror = mirror.open_pinned(
-                pin.read(self.root), folder=self.mirror_folder, cache=self.cache
+                self.pinned or pin.read(self.root), folder=self.mirror_folder, cache=self.cache
             )
         return self._mirror
 
