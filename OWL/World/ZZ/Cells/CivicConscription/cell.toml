@@ -1,0 +1,8 @@
+# Zedland's conscription cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.conscription"
+topic = "civic.conscription"
+topic_version = 1
+covers_from = "1990-07-01"
+languages = ["en"]
+needs = []
