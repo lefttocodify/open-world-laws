@@ -1,0 +1,29 @@
+# A made-up registry entry for Harbour City, ZZ/harbour, a city in Zedland. Its
+# publisher and its domain are invented, and so is the cities act it cites: the
+# text mirror does not hold it.
+schema = "jurisdiction/1"
+id = "ZZ/harbour"
+name = "Harbour City"
+native_names = [{ language = "en", name = "Harbour City" }]
+aliases = []
+wikidata = ""
+own_law = true
+calendar = "gregory"
+languages = [{ language = "en", authentic = true }]
+blocked = [
+  { topic = "civic.voting-age", reason = "The council publishes no official text of its election rules yet." },
+]
+population = []
+
+[[relations]]
+relation = "part-of"
+jurisdiction = "ZZ"
+basis = [
+  { jurisdiction = "ZZ", provision = "cities-act/2", version = "2026-01-01", language = "en", quote = "Harbour City is a city of Zedland." },
+]
+
+[[publishers]]
+name = "Harbour City Council"
+tier = "official"
+domains = ["council.harbour.zz.example"]
+licence = "cc-by-4.0"

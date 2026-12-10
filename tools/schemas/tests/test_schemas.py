@@ -74,7 +74,9 @@ class TestSchemas(unittest.TestCase):
         cls.schemas = load_schemas()
 
     def test_the_contracts_are_all_here(self) -> None:
-        self.assertLessEqual({"texts-pin", "board", "cell", "matrix"}, set(self.schemas))
+        self.assertLessEqual(
+            {"texts-pin", "jurisdiction", "board", "cell", "matrix"}, set(self.schemas)
+        )
 
     def test_each_names_itself_the_same_way(self) -> None:
         for name, schema in self.schemas.items():
