@@ -1,9 +1,17 @@
-"""What the tests of owllib share: the mirror fixture, small git repositories and worlds.
+"""What the tests of owllib share: the mirror fixtures, small git repositories and worlds.
 
 fixtures/texts/ holds the invented Zedland files of the real text mirror, copied
 byte for byte from the commit below: manifest.json, the manifest's parts and files
-of entries for ZZ and ZZ/harbour, and the six snapshot files they list. Tests read
-it at its own pin, FIXTURE_PIN, and never at the one in texts-pin.toml, which moves.
+of entries for ZZ and ZZ/harbour, and the thirty snapshot files they list. Its parts
+follow texts-manifest-jurisdiction/2, so its lines follow texts-snapshot-entry/2 and
+texts-capture-entry/1. One of its snapshots was taken down, and holds its front
+matter only. Tests read it at its own pin, FIXTURE_PIN, and never at the one in
+texts-pin.toml, which moves.
+
+fixtures/texts-82fc4de/ holds the same files as the mirror held them at commit
+82fc4de, with six snapshot files. Its parts follow texts-manifest-jurisdiction/1, and
+its lines texts-snapshot-entry/1: it shows that the reader still reads the first
+versions.
 """
 
 from __future__ import annotations
@@ -19,24 +27,33 @@ from owllib.pin import Pin
 
 TOOLS = Path(__file__).resolve().parents[2]
 
-FIXTURE = Path(__file__).resolve().parent / "fixtures" / "texts"
+FIXTURES = Path(__file__).resolve().parent / "fixtures"
+
+
+def snapshot_files(root: Path) -> tuple[str, ...]:
+    """Return the paths of the snapshot files in a copy of the mirror, sorted."""
+    return tuple(sorted(path.relative_to(root).as_posix() for path in root.rglob("*@*.md")))
+
+
+FIXTURE = FIXTURES / "texts"
 # The mirror commit the fixture was copied from, and the SHA-256 of its manifest.json.
-FIXTURE_COMMIT = "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284"
-FIXTURE_MANIFEST_SHA256 = "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
+FIXTURE_COMMIT = "349d05dd4997067a55c2ba55bd432cf75f4877df"
+FIXTURE_MANIFEST_SHA256 = "a84854cc38e1d0bc3f2d435eea4c177453e748671145099c1c7acee8589c5d85"
 FIXTURE_PIN = Pin(
     repo="lefttocodify/open-world-texts",
     commit=FIXTURE_COMMIT,
     manifest_sha256=FIXTURE_MANIFEST_SHA256,
-    pinned_at="2026-12-10T04:18:58Z",
+    pinned_at="2026-12-10T13:19:31Z",
 )
-SNAPSHOTS = (
-    "ZZ/wage-act/3@2026-01-01.en.md",
-    "ZZ/wage-act/3@2026-01-01.fr.md",
-    "ZZ/wage-act/3@2027-01-01.en.md",
-    "ZZ/wage-act/4@2026-01-01.en.md",
-    "ZZ/wage-act/5@2026-07-01.en.md",
-    "ZZ--harbour/wage-bylaw/2@2026-07-01.en.md",
-)
+SNAPSHOTS = snapshot_files(FIXTURE)
+# The snapshot whose text was taken down, and the day.
+TAKEN_DOWN = "ZZ/archives-act/4@2024-07-01.en.md"
+TAKEN_DOWN_ON = "2026-12-10"
+
+# The copy from commit 82fc4de1e09ea3b97150933a5ac86d7c1c0a1284, in the first versions.
+FIRST_VERSIONS = FIXTURES / "texts-82fc4de"
+FIRST_VERSIONS_MANIFEST_SHA256 = "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
+FIRST_VERSIONS_SNAPSHOTS = snapshot_files(FIRST_VERSIONS)
 AUTHOR = "Test Author"
 AUTHOR_EMAIL = "test@example.org"
 

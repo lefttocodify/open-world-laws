@@ -3,7 +3,9 @@
 Quotes live in two places. A jurisdiction.toml rests each relation on citations of
 the law that states it, and each citation names a snapshot of the text mirror and
 quotes it. The check reads those now, in each jurisdiction.toml the change adds or
-modifies, or in every one with --all, against the pinned mirror.
+modifies, or in every one with --all, against the pinned mirror. A citation of a
+snapshot whose text was taken down fails: the mirror keeps only its link and its
+hashes, so nothing can confirm the quote.
 
 The quotes in a cell's Lean files reach the check through the export of each
 cell's citations as data, which comes with the lint. Until then, a change that
@@ -36,8 +38,14 @@ def citation_problems(citation: Mapping[str, object], context: Context) -> list[
     key = SnapshotKey(*(str(citation[field]) for field in FIELDS[:-1]))
     path = snapshot_path(key)
     reader = context.mirror()
-    if reader.find(key) is None:
+    entry = reader.find(key)
+    if entry is None:
         return [f"cites {path}, which the pinned text mirror does not hold"]
+    if entry.taken_down is not None:
+        return [
+            f"cites {path}, whose text was taken down on {entry.taken_down}: the pinned "
+            "text mirror keeps only its link and its hashes, so the quote cannot be checked"
+        ]
     text = reader.read_snapshot(path).text.decode("utf-8")
     if str(citation["quote"]) not in text:
         return [f"the quote it gives from {path} is not in that snapshot, word for word"]

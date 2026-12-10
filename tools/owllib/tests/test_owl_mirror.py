@@ -13,11 +13,37 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from owllib import mirror
 from owllib.mirror import FolderSource, Mirror, MirrorError, SnapshotKey
 from owllib.tests import owl_testing
-from owllib.tests.owl_testing import FIXTURE, FIXTURE_MANIFEST_SHA256, SNAPSHOTS
+from owllib.tests.owl_testing import (
+    FIRST_VERSIONS,
+    FIRST_VERSIONS_MANIFEST_SHA256,
+    FIRST_VERSIONS_SNAPSHOTS,
+    FIXTURE,
+    FIXTURE_MANIFEST_SHA256,
+    SNAPSHOTS,
+    TAKEN_DOWN,
+    TAKEN_DOWN_ON,
+)
+
+WAGE = "ZZ/wage-act/3@2026-01-01.en.md"
+# Its capture failed at import, and was made the next day.
+FRENCH = "ZZ/wage-act/3@2026-01-01.fr.md"
 
 
 def fixture_mirror(root: Path = FIXTURE) -> Mirror:
     return Mirror(FolderSource(root), FIXTURE_MANIFEST_SHA256)
+
+
+def first_versions_mirror() -> Mirror:
+    return Mirror(FolderSource(FIRST_VERSIONS), FIRST_VERSIONS_MANIFEST_SHA256)
+
+
+def entry_line(root: Path, path: str) -> dict[str, object]:
+    """Return the manifest's line for a snapshot, as a JSON object."""
+    provision = mirror.parse_snapshot_path(path).provision
+    folder = path.split("/", maxsplit=1)[0]
+    shard = root / "manifest" / folder / "snapshots" / f"{mirror.shard(provision)}.jsonl"
+    values: list[dict[str, object]] = [json.loads(line) for line in shard.read_text().splitlines()]
+    return next(value for value in values if value["path"] == path)
 
 
 class Fixture(unittest.TestCase):
@@ -26,7 +52,9 @@ class Fixture(unittest.TestCase):
         self.assertEqual(mirror.sha256(manifest), FIXTURE_MANIFEST_SHA256)
 
     def test_the_whole_manifest_matches_its_hashes(self) -> None:
-        self.assertEqual(fixture_mirror().verify(), 10)
+        # 30 snapshot entries, 9 norm entries and 1 capture entry.
+        self.assertEqual(len(SNAPSHOTS), 30)
+        self.assertEqual(fixture_mirror().verify(), 40)
 
 
 class Manifest(unittest.TestCase):
@@ -45,7 +73,7 @@ class Manifest(unittest.TestCase):
         parts = fixture_mirror().manifest().jurisdictions
         self.assertEqual(
             [(part.jurisdiction, part.folder, part.snapshots, part.norms) for part in parts],
-            [("ZZ", "ZZ", 5, 4), ("ZZ/harbour", "ZZ--harbour", 1, 0)],
+            [("ZZ", "ZZ", 26, 9), ("ZZ/harbour", "ZZ--harbour", 4, 0)],
         )
 
     def test_a_jurisdiction_the_mirror_does_not_hold(self) -> None:
@@ -75,7 +103,7 @@ class Lookup(unittest.TestCase):
         key = SnapshotKey("ZZ", "wage-act/3", "2026-01-01", "fr")
         entry = fixture_mirror().find(key)
         assert entry is not None
-        self.assertEqual(entry.path, "ZZ/wage-act/3@2026-01-01.fr.md")
+        self.assertEqual(entry.path, FRENCH)
         self.assertEqual(entry.fields["norm"], "ZZ-A-2025-7")
 
     def test_a_child_jurisdiction(self) -> None:
@@ -101,10 +129,162 @@ class Lookup(unittest.TestCase):
         self.assertIsNone(reader.current_norm("ZZ", "ZZ-A-1999-1"))
 
     def test_reading_a_snapshot(self) -> None:
-        snapshot = fixture_mirror().read_snapshot("ZZ/wage-act/3@2026-01-01.en.md")
+        snapshot = fixture_mirror().read_snapshot(WAGE)
         self.assertIn(b"The minimum wage is 12.50 per hour.", snapshot.text)
         self.assertEqual(snapshot.front_matter["act"], "ZZ-A-2025-7")
         self.assertEqual(snapshot.front_matter["sha256"], snapshot.entry.text_sha256)
+        self.assertIsNone(snapshot.entry.taken_down)
+
+    def test_the_statuses_that_version_2_adds(self) -> None:
+        reader = fixture_mirror()
+        for path, status in (
+            ("ZZ/archives-act/3@2024-07-01.en.md", "annulled"),
+            ("ZZ/archives-act/5@2024-07-01.en.md", "spent"),
+        ):
+            with self.subTest(status=status):
+                snapshot = reader.read_snapshot(path)
+                self.assertEqual(snapshot.front_matter["status"], status)
+                self.assertEqual(snapshot.entry.fields["status"], status)
+
+
+class FirstVersions(unittest.TestCase):
+    """Parts and entries of the first versions, which the reader reads beside the new."""
+
+    def test_the_whole_manifest_matches_its_hashes(self) -> None:
+        self.assertEqual(first_versions_mirror().verify(), 10)
+
+    def test_a_part_of_each_version(self) -> None:
+        first = first_versions_mirror().part("ZZ")
+        second = fixture_mirror().part("ZZ")
+        assert first is not None
+        assert second is not None
+        self.assertEqual((first.snapshot_version, first.capture_files), (1, ()))
+        self.assertEqual(second.snapshot_version, 2)
+        self.assertEqual(
+            [item.path for item in second.capture_files], ["manifest/ZZ/captures/03.jsonl"]
+        )
+
+    def test_every_snapshot_of_the_first_versions(self) -> None:
+        reader = first_versions_mirror()
+        self.assertEqual(len(FIRST_VERSIONS_SNAPSHOTS), 6)
+        for path in FIRST_VERSIONS_SNAPSHOTS:
+            with self.subTest(path=path):
+                snapshot = reader.read_snapshot(path)
+                self.assertEqual(snapshot.entry.path, path)
+                self.assertIsNone(snapshot.entry.taken_down)
+                self.assertNotIn("taken_down", snapshot.entry.fields)
+
+    def test_the_same_text_in_both(self) -> None:
+        first = first_versions_mirror().read_snapshot(WAGE)
+        second = fixture_mirror().read_snapshot(WAGE)
+        self.assertEqual(first.text, second.text)
+        self.assertIsNone(second.entry.fields["taken_down"])
+
+    def test_a_part_of_a_version_the_reader_does_not_read(self) -> None:
+        data = (FIXTURE / "manifest/ZZ.json").read_bytes()
+        later = data.replace(b"texts-manifest-jurisdiction/2", b"texts-manifest-jurisdiction/3")
+        with self.assertRaisesRegex(MirrorError, "is not a texts-manifest-jurisdiction/1 or"):
+            mirror.parse_part(later, "manifest/ZZ.json")
+
+    def test_a_part_with_the_lists_of_the_other_version(self) -> None:
+        second = json.loads((FIXTURE / "manifest/ZZ.json").read_bytes())
+        first = json.loads((FIRST_VERSIONS / "manifest/ZZ.json").read_bytes())
+        cases = {
+            "version 2 without its captures": {
+                key: value for key, value in second.items() if key != "capture_files"
+            },
+            "version 1 with captures": {**first, "capture_files": []},
+        }
+        for name, value in cases.items():
+            with self.subTest(case=name), self.assertRaisesRegex(MirrorError, "the keys are not"):
+                mirror.parse_part(json.dumps(value).encode(), "test")
+
+    def test_an_entry_read_as_the_other_version(self) -> None:
+        second = entry_line(FIXTURE, WAGE)
+        first = entry_line(FIRST_VERSIONS, WAGE)
+        self.assertEqual(mirror.parse_snapshot_entry(second, "test", version=2).path, WAGE)
+        self.assertEqual(mirror.parse_snapshot_entry(first, "test", version=1).path, WAGE)
+        for value, version in ((second, 1), (first, 2)):
+            with self.subTest(version=version), self.assertRaises(MirrorError):
+                mirror.parse_snapshot_entry(value, "test", version=version)
+        with self.assertRaisesRegex(MirrorError, "not a version it reads"):
+            mirror.parse_snapshot_entry(second, "test", version=3)
+
+
+class TakenDown(unittest.TestCase):
+    def test_a_snapshot_taken_down_is_link_only(self) -> None:
+        reader = fixture_mirror()
+        entry = reader.snapshot_entry(TAKEN_DOWN)
+        assert entry is not None
+        self.assertEqual(entry.taken_down, TAKEN_DOWN_ON)
+        self.assertTrue(entry.url.startswith("https://"))
+        data = (FIXTURE / TAKEN_DOWN).read_bytes()
+        self.assertTrue(data.endswith(b"\n---\n"))
+        self.assertEqual(reader.verify_file(TAKEN_DOWN, data), [])
+        with self.assertRaisesRegex(mirror.TakenDownError, f"taken down on {TAKEN_DOWN_ON}"):
+            reader.read_snapshot(TAKEN_DOWN)
+
+    def test_its_front_matter_still_gives_the_hash_of_the_text_it_held(self) -> None:
+        entry = fixture_mirror().snapshot_entry(TAKEN_DOWN)
+        assert entry is not None
+        parts = mirror.split((FIXTURE / TAKEN_DOWN).read_bytes())
+        fields, problems = mirror.parse_front_matter(parts.front_matter)
+        self.assertEqual(problems, [])
+        self.assertEqual(parts.text, b"")
+        self.assertEqual(fields["sha256"], entry.text_sha256)
+        self.assertNotEqual(entry.text_sha256, mirror.sha256(b""))
+
+    def test_a_file_that_still_holds_its_text(self) -> None:
+        data = (FIXTURE / TAKEN_DOWN).read_bytes() + b"The text.\n"
+        problems = fixture_mirror().verify_file(TAKEN_DOWN, data)
+        self.assertTrue(any("still holds a text" in problem for problem in problems))
+
+    def test_a_text_gone_without_a_takedown(self) -> None:
+        parts = mirror.split((FIXTURE / WAGE).read_bytes())
+        problems = fixture_mirror().verify_file(WAGE, b"---\n" + parts.front_matter + b"---\n")
+        self.assertTrue(any("the text's SHA-256" in problem for problem in problems))
+        self.assertIn("the text is empty", problems)
+
+    def test_a_day_that_is_not_a_date(self) -> None:
+        value = entry_line(FIXTURE, TAKEN_DOWN)
+        self.assertEqual(
+            mirror.parse_snapshot_entry(value, "test", version=2).taken_down, TAKEN_DOWN_ON
+        )
+        for day in ("2026-02-30", "10 December 2026", 20261210):
+            with self.subTest(day=day), self.assertRaises(MirrorError):
+                mirror.parse_snapshot_entry({**value, "taken_down": day}, "test", version=2)
+
+
+class Captures(unittest.TestCase):
+    def test_a_capture_made_after_the_import(self) -> None:
+        reader = fixture_mirror()
+        entry = reader.snapshot_entry(FRENCH)
+        assert entry is not None
+        self.assertEqual(entry.fields["capture"], "failed")
+        raw = entry.fields["raw_sha256"]
+        assert isinstance(raw, str)
+        captures = reader.captures("ZZ", raw)
+        self.assertEqual([capture.captured_at for capture in captures], ["2026-12-10T06:00:00Z"])
+        self.assertTrue(captures[0].capture_url.startswith("https://web.archive.org/"))
+        self.assertEqual(captures[0].url, "https://laws.zz.example/acts/2025/7/fr")
+
+    def test_no_capture(self) -> None:
+        reader = fixture_mirror()
+        self.assertEqual(reader.captures("ZZ", "0" * 64), [])
+        self.assertEqual(reader.captures("ES", "0" * 64), [])
+        entry = first_versions_mirror().snapshot_entry(FRENCH)
+        assert entry is not None
+        raw = entry.fields["raw_sha256"]
+        assert isinstance(raw, str)
+        self.assertEqual(first_versions_mirror().captures("ZZ", raw), [])
+
+    def test_a_capture_entry_with_a_field_missing(self) -> None:
+        line = (FIXTURE / "manifest/ZZ/captures/03.jsonl").read_text().splitlines()[0]
+        value = json.loads(line)
+        self.assertEqual(mirror.parse_capture_entry(value, "test").jurisdiction, "ZZ")
+        del value["captured_at"]
+        with self.assertRaises(MirrorError):
+            mirror.parse_capture_entry(value, "test")
 
 
 class Tampering(unittest.TestCase):
@@ -116,15 +296,14 @@ class Tampering(unittest.TestCase):
         self.folder.cleanup()
 
     def test_a_changed_snapshot_text(self) -> None:
-        path = "ZZ/wage-act/3@2026-01-01.en.md"
-        target = self.root / path
+        target = self.root / WAGE
         target.write_bytes(target.read_bytes().replace(b"12.50", b"21.50"))
         reader = fixture_mirror(self.root)
-        problems = reader.verify_file(path, target.read_bytes())
+        problems = reader.verify_file(WAGE, target.read_bytes())
         self.assertTrue(any("the file's SHA-256" in problem for problem in problems))
         self.assertTrue(any("the text's SHA-256" in problem for problem in problems))
         with self.assertRaises(MirrorError):
-            reader.read_snapshot(path)
+            reader.read_snapshot(WAGE)
 
     def test_a_changed_front_matter_field(self) -> None:
         path = "ZZ/wage-act/4@2026-01-01.en.md"
@@ -134,7 +313,7 @@ class Tampering(unittest.TestCase):
 
     def test_a_changed_manifest(self) -> None:
         target = self.root / mirror.MANIFEST
-        target.write_bytes(target.read_bytes().replace(b'"snapshots": 5', b'"snapshots": 6'))
+        target.write_bytes(target.read_bytes().replace(b'"snapshots": 26', b'"snapshots": 27'))
         with self.assertRaisesRegex(MirrorError, "not .* as the pin says"):
             fixture_mirror(self.root).manifest()
 
@@ -149,6 +328,12 @@ class Tampering(unittest.TestCase):
         target.write_bytes(target.read_bytes().replace(b"Minimum wage", b"Maximum wage"))
         with self.assertRaisesRegex(MirrorError, "as listed"):
             fixture_mirror(self.root).snapshot_entries("ZZ", "wage-act/3")
+
+    def test_a_changed_file_of_captures(self) -> None:
+        target = self.root / "manifest/ZZ/captures/03.jsonl"
+        target.write_bytes(target.read_bytes().replace(b"06:00:00Z", b"07:00:00Z"))
+        with self.assertRaisesRegex(MirrorError, "as listed"):
+            fixture_mirror(self.root).verify()
 
     def test_a_missing_snapshot_file(self) -> None:
         path = "ZZ/wage-act/5@2026-07-01.en.md"
@@ -165,9 +350,9 @@ class Tampering(unittest.TestCase):
     def test_a_symbolic_link_is_not_read(self) -> None:
         outside = Path(self.folder.name) / "outside.md"
         outside.write_bytes(b"---\n")
-        link = self.root / "ZZ/wage-act/6@2026-01-01.en.md"
+        link = self.root / "ZZ/wage-act/9@2026-01-01.en.md"
         link.symlink_to(outside)
-        self.assertIsNone(FolderSource(self.root).read("ZZ/wage-act/6@2026-01-01.en.md"))
+        self.assertIsNone(FolderSource(self.root).read("ZZ/wage-act/9@2026-01-01.en.md"))
 
 
 class Fetch(unittest.TestCase):
@@ -193,10 +378,14 @@ class Fetch(unittest.TestCase):
         git_dir = mirror.cache_repository(self.cache, "lefttocodify/open-world-texts")
         source = mirror.fetch(git_dir, self.remote.as_uri(), self.commit)
         reader = Mirror(source, FIXTURE_MANIFEST_SHA256)
-        self.assertEqual(reader.verify(), 10)
+        self.assertEqual(reader.verify(), 40)
         for path in SNAPSHOTS:
             with self.subTest(path=path):
-                self.assertEqual(reader.read_snapshot(path).entry.path, path)
+                if path == TAKEN_DOWN:
+                    with self.assertRaises(mirror.TakenDownError):
+                        reader.read_snapshot(path)
+                else:
+                    self.assertEqual(reader.read_snapshot(path).entry.path, path)
         self.assertTrue(mirror.has_commit(git_dir, self.commit))
         again = mirror.fetch(git_dir, "file:///nowhere", self.commit)
         self.assertEqual(again.read(mirror.MANIFEST), (FIXTURE / mirror.MANIFEST).read_bytes())
@@ -239,7 +428,7 @@ class SnapshotPaths(unittest.TestCase):
 
 class FrontMatter(unittest.TestCase):
     def setUp(self) -> None:
-        data = (FIXTURE / SNAPSHOTS[0]).read_bytes()
+        data = (FIXTURE / WAGE).read_bytes()
         self.parts = mirror.split(data)
 
     def test_a_real_file(self) -> None:
@@ -289,14 +478,16 @@ class FrontMatter(unittest.TestCase):
 
 class Entries(unittest.TestCase):
     def test_an_entry_with_a_field_of_the_wrong_type(self) -> None:
-        line = (FIXTURE / "manifest/ZZ/snapshots/91.jsonl").read_text().splitlines()[0]
-        entry = json.loads(line)
+        entry = entry_line(FIXTURE, "ZZ/wage-act/5@2026-07-01.en.md")
+        self.assertEqual(
+            mirror.parse_snapshot_entry(entry, "test", version=2).version, "2026-07-01"
+        )
         entry["extract"] = True
         with self.assertRaises(MirrorError):
-            mirror.parse_snapshot_entry(entry, "test")
+            mirror.parse_snapshot_entry(entry, "test", version=2)
         del entry["extract"]
         with self.assertRaises(MirrorError):
-            mirror.parse_snapshot_entry(entry, "test")
+            mirror.parse_snapshot_entry(entry, "test", version=2)
 
 
 if __name__ == "__main__":

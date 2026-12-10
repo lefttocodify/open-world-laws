@@ -5,15 +5,26 @@ version of one provision in one language, at
 
     <folder>/<provision>@<version>.<language>.md
 
-and the manifest lists every snapshot file and every norm entry with its hashes:
+and the manifest lists every snapshot file, every norm entry and every capture entry
+with its hashes:
 
     manifest.json                            the licences, and each jurisdiction's part
     manifest/<folder>.json                   a jurisdiction's part: its files of entries
     manifest/<folder>/snapshots/<xx>.jsonl   snapshot entries, one per snapshot file
     manifest/<folder>/norms/<xx>.jsonl       norm entries, one per fetch of a norm
+    manifest/<folder>/captures/<xx>.jsonl    capture entries, one per later capture
 
 <xx> is the first two hexadecimal characters of the SHA-256 of the entry's
-provision id, or of its norm id.
+provision id, of its norm id, or of its raw_sha256.
+
+Each part of the contract has its own version, and the reader reads the old
+versions beside the new. A jurisdiction's part names its version, which says what
+its lines follow: texts-manifest-jurisdiction/1 lists snapshot entries of
+texts-snapshot-entry/1, and texts-manifest-jurisdiction/2 lists snapshot entries of
+texts-snapshot-entry/2 and capture entries of texts-capture-entry/1. Version 2 of a
+snapshot entry adds taken_down: the day the file's text was taken down, or null. A
+snapshot taken down is link-only: its file holds its front matter only, and the
+reader gives its entry, with its link and its hashes, but no text.
 
 Every read is checked against a chain of hashes that starts at the pin. The pin
 gives the SHA-256 of manifest.json, manifest.json gives that of each part, each
@@ -43,7 +54,12 @@ from owllib.pin import Pin
 
 MANIFEST = "manifest.json"
 MANIFEST_SCHEMA = "texts-manifest/1"
-PART_SCHEMA = "texts-manifest-jurisdiction/1"
+# Each version of a jurisdiction's part that the reader reads: the version of
+# texts-snapshot-entry that its snapshot files hold, and the lists of files it gives.
+PART_VERSIONS: dict[str, tuple[int, tuple[str, ...]]] = {
+    "texts-manifest-jurisdiction/1": (1, ("snapshot_files", "norm_files")),
+    "texts-manifest-jurisdiction/2": (2, ("snapshot_files", "norm_files", "capture_files")),
+}
 
 SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
 DATE = r"[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
@@ -111,7 +127,7 @@ _TEXT = (str,)
 _TEXT_OR_NULL = (str, type(None))
 _FLAG = (bool,)
 _NUMBER = (int,)
-SNAPSHOT_ENTRY: dict[str, tuple[type, ...]] = {
+SNAPSHOT_ENTRY_1: dict[str, tuple[type, ...]] = {
     "path": _TEXT,
     "jurisdiction": _TEXT,
     "licence_class": _TEXT,
@@ -125,6 +141,18 @@ SNAPSHOT_ENTRY: dict[str, tuple[type, ...]] = {
         }[kind]
         for name, kind in FIELDS
     },
+}
+# Each version of texts-snapshot-entry: version 2 adds taken_down.
+SNAPSHOT_ENTRIES: dict[int, dict[str, tuple[type, ...]]] = {
+    1: SNAPSHOT_ENTRY_1,
+    2: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
+}
+CAPTURE_ENTRY: dict[str, tuple[type, ...]] = {
+    "jurisdiction": _TEXT,
+    "raw_sha256": _TEXT,
+    "url": _TEXT,
+    "capture_url": _TEXT,
+    "captured_at": _TEXT,
 }
 NORM_ENTRY: dict[str, tuple[type, ...]] = {
     "jurisdiction": _TEXT,
@@ -150,13 +178,17 @@ class MirrorError(Exception):
     """The mirror cannot be read, or what was read does not match its hashes."""
 
 
+class TakenDownError(MirrorError):
+    """The snapshot is link-only: its text was taken down, and its file holds none."""
+
+
 def sha256(data: bytes) -> str:
     """Return the SHA-256 of some bytes, as 64 lowercase hexadecimal characters."""
     return hashlib.sha256(data).hexdigest()
 
 
 def shard(key: str) -> str:
-    """Return the file of entries a provision id or a norm id belongs to."""
+    """Return the file of entries a provision id, a norm id or a raw_sha256 belongs to."""
     return sha256(key.encode("utf-8"))[:2]
 
 
@@ -598,8 +630,20 @@ class Part:
 
     jurisdiction: str
     folder: str
+    snapshot_version: int
+    """The version of texts-snapshot-entry that its snapshot files hold."""
     snapshot_files: tuple[EntryFile, ...]
     norm_files: tuple[EntryFile, ...]
+    capture_files: tuple[EntryFile, ...]
+    """Empty in a part of version 1, which lists no capture entries."""
+
+    def files(self, kind: str) -> tuple[EntryFile, ...]:
+        """Return the files of one kind of entry: snapshots, norms or captures."""
+        return {
+            "snapshots": self.snapshot_files,
+            "norms": self.norm_files,
+            "captures": self.capture_files,
+        }[kind]
 
 
 @dataclass(frozen=True)
@@ -618,6 +662,21 @@ class SnapshotEntry:
     text_sha256: str
     fields: Mapping[str, object]
     """Every field of the entry, under the names the manifest gives them."""
+    taken_down: str | None = None
+    """The day the file's text was taken down, or None. Such a snapshot is link-only:
+    its file holds its front matter only, and text_sha256 is the hash of the text it
+    held."""
+
+
+@dataclass(frozen=True)
+class CaptureEntry:
+    """A capture of a page in a public web archive, made after the import that fetched it."""
+
+    jurisdiction: str
+    raw_sha256: str
+    url: str
+    capture_url: str
+    captured_at: str
 
 
 @dataclass(frozen=True)
@@ -740,35 +799,59 @@ def parse_manifest(data: bytes) -> Manifest:
 
 
 def parse_part(data: bytes, where: str) -> Part:
-    """Read a jurisdiction's part, manifest/<folder>.json.
+    """Read a jurisdiction's part, manifest/<folder>.json, of a version the reader reads.
 
     Raises:
-        MirrorError: it is not a texts-manifest-jurisdiction/1 document.
+        MirrorError: it is not a texts-manifest-jurisdiction document of such a version.
     """
     value = _object(data, where)
-    keys = {"schema", "jurisdiction", "folder", "snapshot_files", "norm_files"}
-    if value.get("schema") != PART_SCHEMA or set(value) != keys:
-        raise MirrorError(f"{where} is not a {PART_SCHEMA} document")
+    schema = value.get("schema")
+    version = PART_VERSIONS.get(schema) if isinstance(schema, str) else None
+    if version is None:
+        known = " or ".join(PART_VERSIONS)
+        raise MirrorError(f"{where} is not a {known} document")
+    snapshot_version, lists = version
+    if set(value) != {"schema", "jurisdiction", "folder", *lists}:
+        raise MirrorError(f"{where}: the keys are not those {schema} lists")
     file_keys = {"path": _TEXT, "file_sha256": _TEXT, "entries": _NUMBER}
-    lists: list[tuple[EntryFile, ...]] = []
-    for key in ("snapshot_files", "norm_files"):
+    found: dict[str, tuple[EntryFile, ...]] = {}
+    for key in lists:
         files: list[EntryFile] = []
         for item in _items(value, key, where):
             _typed(item, file_keys, f"{where}: a file of entries")
             files.append(
                 EntryFile(_text(item, "path"), _text(item, "file_sha256"), _count(item, "entries"))
             )
-        lists.append(tuple(files))
-    return Part(_text(value, "jurisdiction"), _text(value, "folder"), lists[0], lists[1])
+        found[key] = tuple(files)
+    return Part(
+        jurisdiction=_text(value, "jurisdiction"),
+        folder=_text(value, "folder"),
+        snapshot_version=snapshot_version,
+        snapshot_files=found["snapshot_files"],
+        norm_files=found["norm_files"],
+        capture_files=found.get("capture_files", ()),
+    )
 
 
-def parse_snapshot_entry(value: dict[str, object], where: str) -> SnapshotEntry:
-    """Read one line of a file of snapshot entries.
+def _date_or_none(value: dict[str, object], key: str, where: str) -> str | None:
+    item = value.get(key)
+    if item is None:
+        return None
+    if not isinstance(item, str) or not is_date(item):
+        raise MirrorError(f"{where}: '{key}' is not a real date")
+    return item
+
+
+def parse_snapshot_entry(value: dict[str, object], where: str, *, version: int) -> SnapshotEntry:
+    """Read one line of a file of snapshot entries, of the version its part names.
 
     Raises:
-        MirrorError: it is not a texts-snapshot-entry/1 entry.
+        MirrorError: it is not a texts-snapshot-entry of that version.
     """
-    _typed(value, SNAPSHOT_ENTRY, where)
+    spec = SNAPSHOT_ENTRIES.get(version)
+    if spec is None:
+        raise MirrorError(f"{where}: texts-snapshot-entry/{version} is not a version it reads")
+    _typed(value, spec, where)
     texts = {key: item for key, item in value.items() if isinstance(item, str)}
     required = (
         "path",
@@ -796,6 +879,23 @@ def parse_snapshot_entry(value: dict[str, object], where: str) -> SnapshotEntry:
         file_sha256=texts["file_sha256"],
         text_sha256=texts["text_sha256"],
         fields=dict(value),
+        taken_down=_date_or_none(value, "taken_down", where),
+    )
+
+
+def parse_capture_entry(value: dict[str, object], where: str) -> CaptureEntry:
+    """Read one line of a file of capture entries.
+
+    Raises:
+        MirrorError: it is not a texts-capture-entry/1 entry.
+    """
+    _typed(value, CAPTURE_ENTRY, where)
+    return CaptureEntry(
+        jurisdiction=_text(value, "jurisdiction"),
+        raw_sha256=_text(value, "raw_sha256"),
+        url=_text(value, "url"),
+        capture_url=_text(value, "capture_url"),
+        captured_at=_text(value, "captured_at"),
     )
 
 
@@ -821,8 +921,9 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
     The file must hash to the entry's file_sha256 and its text to text_sha256; its
     front matter must give every field of the entry; its path must say the same
     provision, version and language; and its text must be in the stored form of
-    its normalisation version. No problem means the file is the one the pinned
-    mirror lists.
+    its normalisation version. A file whose text was taken down holds no text, and
+    its front matter still gives the hash of the text it held. No problem means the
+    file is the one the pinned mirror lists.
     """
     problems: list[str] = []
     actual = sha256(data)
@@ -834,11 +935,19 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
         parts = split(data)
     except MirrorError as error:
         return [*problems, str(error)]
-    text_hash = sha256(parts.text)
-    if text_hash != entry.text_sha256:
-        problems.append(
-            f"the text's SHA-256 is {text_hash}, but its manifest entry gives {entry.text_sha256}"
-        )
+    if entry.taken_down is not None:
+        if parts.text:
+            problems.append(
+                f"its manifest entry says its text was taken down on {entry.taken_down}, "
+                "but the file still holds a text"
+            )
+    else:
+        text_hash = sha256(parts.text)
+        if text_hash != entry.text_sha256:
+            problems.append(
+                f"the text's SHA-256 is {text_hash}, "
+                f"but its manifest entry gives {entry.text_sha256}"
+            )
     fields, found = parse_front_matter(parts.front_matter)
     problems.extend(found)
     if not found:
@@ -849,7 +958,7 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
             if fields[name] != entry.fields.get(RENAMED.get(name, name))
         )
         normalisation = fields["norm"]
-        if isinstance(normalisation, int):
+        if isinstance(normalisation, int) and entry.taken_down is None:
             problems.extend(text_problems(parts.text, normalisation, parts.text_line))
     key = parse_snapshot_path(entry.path)
     said = (entry.jurisdiction, entry.provision, entry.version, entry.language)
@@ -934,9 +1043,8 @@ class Mirror:
         part = self.part(jurisdiction)
         if part is None:
             return []
-        files = part.snapshot_files if kind == "snapshots" else part.norm_files
         path = f"manifest/{ids.mirror_folder(jurisdiction)}/{kind}/{shard(key)}.jsonl"
-        listed = next((item for item in files if item.path == path), None)
+        listed = next((item for item in part.files(kind) if item.path == path), None)
         if listed is None:
             return []
         lines = self._checked(path, listed.file_sha256).split(b"\n")
@@ -949,8 +1057,11 @@ class Mirror:
 
     def snapshot_entries(self, jurisdiction: str, provision: str) -> list[SnapshotEntry]:
         """Return every snapshot entry of one provision: each version, each language."""
+        part = self.part(jurisdiction)
+        if part is None:
+            return []
         entries = [
-            parse_snapshot_entry(value, where)
+            parse_snapshot_entry(value, where, version=part.snapshot_version)
             for value, where in self._lines(jurisdiction, "snapshots", provision)
         ]
         return [
@@ -999,6 +1110,24 @@ class Mirror:
         entries = self.norm_entries(jurisdiction, norm)
         return entries[-1] if entries else None
 
+    def captures(self, jurisdiction: str, raw_sha256: str) -> list[CaptureEntry]:
+        """Return the captures made after the import of one raw copy, oldest first.
+
+        A part of version 1 lists none.
+        """
+        entries = [
+            parse_capture_entry(value, where)
+            for value, where in self._lines(jurisdiction, "captures", raw_sha256)
+        ]
+        return sorted(
+            (
+                entry
+                for entry in entries
+                if (entry.jurisdiction, entry.raw_sha256) == (jurisdiction, raw_sha256)
+            ),
+            key=lambda entry: (entry.captured_at, entry.capture_url),
+        )
+
     def verify_file(self, path: str, data: bytes) -> list[str]:
         """Say how a file differs from the snapshot the pinned mirror lists at `path`.
 
@@ -1014,6 +1143,8 @@ class Mirror:
         """Read a snapshot file and check it against its manifest entry.
 
         Raises:
+            TakenDownError: the snapshot is link-only, since its text was taken down. Its
+                entry, from snapshot_entry, still gives its link and its hashes.
             MirrorError: the snapshot is not listed, missing, or does not match.
         """
         entry = self.snapshot_entry(path)
@@ -1023,6 +1154,11 @@ class Mirror:
         problems = entry_problems(entry, data)
         if problems:
             raise MirrorError(f"{path}: {'; '.join(problems)}")
+        if entry.taken_down is not None:
+            raise TakenDownError(
+                f"{path}: its text was taken down on {entry.taken_down}; "
+                "the mirror keeps its link and its hashes only"
+            )
         parts = split(data)
         fields, _ = parse_front_matter(parts.front_matter)
         return Snapshot(entry, fields, parts.text)
@@ -1038,7 +1174,7 @@ class Mirror:
             part = self.part(ref.jurisdiction)
             if part is None:
                 raise MirrorError(f"{ref.path} could not be read")
-            for item in (*part.snapshot_files, *part.norm_files):
+            for item in (*part.snapshot_files, *part.norm_files, *part.capture_files):
                 data = self._checked(item.path, item.file_sha256)
                 if data.count(b"\n") != item.entries:
                     raise MirrorError(f"{item.path} does not hold the {item.entries} lines listed")

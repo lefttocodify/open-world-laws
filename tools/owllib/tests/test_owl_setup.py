@@ -87,7 +87,7 @@ class Setup(unittest.TestCase):
         steps = self.steps(ready())
         self.assertTrue(all(step.ok for step in steps.values()), steps)
         self.assertIn("someone", steps["GitHub"].detail)
-        self.assertIn("10 entries", steps["text mirror"].detail)
+        self.assertIn("40 entries", steps["text mirror"].detail)
 
     def test_the_wrong_lean(self) -> None:
         answers = ready() | {"lean --version": Result(0, LEAN.replace("4.36.0", "4.35.0"))}

@@ -19,16 +19,16 @@
       "jurisdiction": "ZZ",
       "folder": "ZZ",
       "path": "manifest/ZZ.json",
-      "file_sha256": "ef11100c241602403aaa3b8b7881a4d2af388b6170084e7d0529de613ad6beba",
-      "snapshots": 5,
-      "norms": 4
+      "file_sha256": "6ba1d6de254d0d91ffd91bf3efb35ed1a9e3e36c6e93aeaddf53742745e26b4f",
+      "snapshots": 26,
+      "norms": 9
     },
     {
       "jurisdiction": "ZZ/harbour",
       "folder": "ZZ--harbour",
       "path": "manifest/ZZ--harbour.json",
-      "file_sha256": "2a402fc94fa396fde7ac6d4c43cdf82e4ba20dda551b0cae276747b1eb03e789",
-      "snapshots": 1,
+      "file_sha256": "5048b0a1db8263a842c63a522bf8b28090f19824e9cc38164b31b6bd66aa219d",
+      "snapshots": 4,
       "norms": 0
     }
   ]
