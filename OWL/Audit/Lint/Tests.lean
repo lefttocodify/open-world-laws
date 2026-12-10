@@ -139,4 +139,56 @@ def second : Rule Local Answer :=
 end OWL.World.ZZ.Cells.Test
 "#
 
+-- Core requires a schedule's first band to start at zero, so no text states that zero, written
+-- out or named. A zero anywhere else is a figure.
+/--
+info: ratio 20/100, money 10000000 ZZD, ratio 25/100
+ratio 20/100, money 10000000 ZZD, ratio 25/100
+money 0 ZZD
+-/
+#guard_msgs in
+#eval figures r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL OWL.Topics.Tax.CorporateIncomeRate.V1
+
+/-- Act 1, section 4. -/
+def s4 : Cite :=
+  { source := "ZZ", provision := "act/4", version := "2020-01-01", language := "en"
+    quote := "Tax is charged at 20 per cent of the first 100,000.00, and at 25 per cent of the \
+      rest." }
+
+/-- Nothing. -/
+def zero : Money := { minor := 0, currency := "ZZD" }
+
+/-- The first band, from a zero that is named. -/
+def lower : Band := { above := zero, rate := { num := 20, den := 100 } }
+
+/-- The second band. -/
+def upper : Band :=
+  { above := { minor := 10000000, currency := "ZZD" }, rate := { num := 25, den := 100 } }
+
+/-- The two bands, written out. -/
+def written : Outcome Answer :=
+  .determined
+    { rates :=
+        { bands :=
+            [{ above := { minor := 0, currency := "ZZD" }, rate := { num := 20, den := 100 } },
+              { above := { minor := 10000000, currency := "ZZD" }
+                rate := { num := 25, den := 100 } }]
+          marginal := true } }
+    [s4]
+
+/-- The two bands, named. -/
+def named : Outcome Answer :=
+  .determined { rates := { bands := [lower, upper], marginal := true } } [s4]
+
+/-- A fee of nothing, from the same zero: a figure. -/
+def free : Outcome Money := .determined zero [s4]
+
+end OWL.World.ZZ.Cells.Test
+"#
+
 end OWL.Audit.Lint.Tests
