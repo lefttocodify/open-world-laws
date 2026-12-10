@@ -1,6 +1,6 @@
 # Templates
 
-The files that a new cell and a new source guide start from. Each is named after the file it makes, with `.tmpl` added, so that no check reads a template as a file of the kind it makes.
+The files that a new cell and a new source guide start from: `owl new-cell` and `owl new-guide` fill them in, with the code in [tools/owllib/scaffold.py](../tools/owllib/scaffold.py). Each is named after the file it makes, with `.tmpl` added, so that no check reads a template as a file of the kind it makes.
 
 | Folder | Makes |
 | --- | --- |

@@ -11,13 +11,19 @@ You have the provisions the cell rests on, with their exact words, and the searc
 
 ## Steps
 
-1. Make the folder. `owl new-cell` is not built yet, so make it by hand. The cell `ZZ/harbour:labor.annual-leave` is in `OWL/World/ZZ/Harbour/Cells/LaborAnnualLeave/`, and its namespace is `OWL.World.ZZ.Harbour.Cells.LaborAnnualLeave` ([docs/cells.md](../../docs/cells.md#the-folder)). It holds exactly five files: `cell.toml`, `Local.lean`, `Encoding.lean`, `Cases.lean` and `NOTES.md`, and the lint rejects the folder while one is missing. Copy the files of the worked cell nearest in shape, and change everything in them: the topic, the names, the citations, the dates and the comments. Leave `Cases.lean` as a frame for now, with its import of the cell's `Encoding`, its module comment, the namespace and the `open` line, and no case: [write-cases](../write-cases/SKILL.md) writes the cases.
+1. Choose the first day the cell covers: the first day the encoding speaks for, such as the day the first text it cites came into force, or, for a cell that rests on searches alone, the first day they speak for, such as the day the jurisdiction came into being. Harbour City's cells start on 1 January 2026, when the city was made. Then make the folder:
 
-2. Write `cell.toml` under the contract `cell-toml/1` ([tools/schemas/README.md](../../tools/schemas/README.md#cell-toml1-a-cells-declaration)): `schema`, `id`, `topic`, `topic_version`, `covers_from`, `languages` and `needs`. `covers_from` is the first day the encoding speaks for, such as the day the first text it cites came into force, or, for a cell that rests on searches alone, the first day they speak for, such as the day the jurisdiction came into being: Harbour City's cells start on 1 January 2026, when the city was made. `languages` lists the languages of the texts the cell cites; a cell that cites none still lists one, the language of the texts it searched. Say in `NOTES.md` why you chose each.
+   ```sh
+   owl new-cell ZZ/harbour:labor.annual-leave --from 2026-01-01
+   ```
+
+   It writes the five files, `cell.toml`, `Local.lean`, `Encoding.lean`, `Cases.lean` and `NOTES.md`, in `OWL/World/ZZ/Harbour/Cells/LaborAnnualLeave/`, under the namespace `OWL.World.ZZ.Harbour.Cells.LaborAnnualLeave` ([docs/cells.md](../../docs/cells.md#the-folder)). They pass the lint except where the law goes: `Encoding.lean` names `writeTheCitation` and `writeTheOutcome`, which the lint reports until you write the law in their place. `Cases.lean` holds no case: [write-cases](../write-cases/SKILL.md) writes the cases. `owl new-cell` refuses a folder that is there already, a topic that is not defined, a jurisdiction that is not registered or has no law of its own, and one with no `SOURCES.md`.
+
+2. Read `cell.toml`, under the contract `cell-toml/1` ([tools/schemas/README.md](../../tools/schemas/README.md#cell-toml1-a-cells-declaration)). `languages` lists the languages of the texts the cell cites: `owl new-cell` writes the languages that `jurisdiction.toml` marks as authentic, or those you name with `--language`, once for each, so keep only those the cell cites. A cell that cites none still lists one, the language of the texts it searched. `needs` lists the cell's needs, in the order `def cell` gives them (step 4). Say in `NOTES.md` why you chose the first day and the languages.
 
 3. Write `Local.lean`: `structure Local` with a field for each fact the jurisdiction's rule turns on beyond the topic's standard facts, and an `inductive` type of the cell's own where a fact takes one of a few values. With no such fact, `Local` has no field. A need's answer is a field too, of type `Outcome Answer`.
 
-4. Write `Encoding.lean`:
+4. Write `Encoding.lean`, in place of `writeTheCitation`, `writeTheOutcome` and the comment that explains them:
    - a `def` of type `Cite` for each citation, written out field by field, its quote copied exactly from the snapshot, at least 20 characters long. A quote too long for a line of 100 characters continues on the next line after a `\`;
    - an `abbrev` for the searches that a branch or an answer rests on, and one for each need;
    - a `def` of type `Rule Local Answer` for each version, with its `inForce` dates, its general branch, and its exceptions and precedence entries if the text has them;
@@ -25,7 +31,7 @@ You have the provisions the cell rests on, with their exact words, and the searc
 
    Give each branch a name in kebab case, a one-line summary, its basis, and the outcome the text gives: `determined` with its citations; `undetermined` with its blockers, such as a `human` blocker that cites the words and names the standard; `notApplicable`, `noRule` with its searches, or `delegated` with its target. [AGENTS.md](../../AGENTS.md#outcomes-and-blockers) says which to use. Never pick the likely reading of an open text.
 
-5. Write `NOTES.md`, with a title and these sections: "What the text says", "Choices", "Searches" and "Left to a person". For Zedland or Harbour City, say under the title that the place and its law are invented, and say it in the module comment of each Lean file and in a comment in `cell.toml`.
+5. Write `NOTES.md`. The template gives its title and its sections, "What the text says", "Choices", "Searches" and "Left to a person", each with a line that says what to write there. For Zedland or Harbour City, the template says under the title that the place and its law are invented, and says it in the module comment of each Lean file and in a comment in `cell.toml`: keep each of those sentences. Change every other comment the template wrote that the cell makes wrong.
 
 6. Run the lint, then the build:
 

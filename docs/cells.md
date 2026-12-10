@@ -22,7 +22,7 @@ Each Lean file is a module named after its path, and the three share one namespa
 
 In every cell here, a Lean file opens with its imports, then a module comment, `/-! … -/`, that says what the file holds and that the law is invented, then `namespace` and the namespace. Each declaration has a doc comment, `/-- … -/`, and the file ends with `end` and the namespace. `Encoding.lean` and `Cases.lean` open `OWL` and the topic's namespace, as `open OWL OWL.Topics.Labor.MinimumWage.V1`. Lines are 100 characters or fewer ([style.md](style.md#lean)).
 
-The build finds a new cell by itself: `lakefile.toml` builds every module under `OWL/World/`. A cell's pull request changes nothing outside its folder.
+`owl new-cell <cell id> --from <first day>` writes the folder's five files from the templates in `templates/cell/`, with these names filled in. The build finds a new cell by itself: `lakefile.toml` builds every module under `OWL/World/`. A cell's pull request changes nothing outside its folder.
 
 ### `cell.toml`
 

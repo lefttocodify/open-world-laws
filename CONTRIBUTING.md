@@ -59,6 +59,8 @@ tools/owl next --jurisdiction ES                    # the cells that can be clai
 tools/owl claim ES:labor.minimum-wage               # claim one
 tools/owl status                                    # your claims and pull requests
 tools/owl release ES:labor.minimum-wage --reason "..."  # give a claim up, and say why
+tools/owl new-guide ES                              # a source guide, from the template
+tools/owl new-cell ZZ/harbour:labor.annual-leave --from 2026-01-01  # a new cell, from the template
 ```
 
 - `setup` keeps the text mirror at the pinned commit in a cache outside the repository: `OWL_CACHE` if set, or the user cache folder. It checks the mirror's manifest against the SHA-256 in `texts-pin.toml`.
@@ -66,7 +68,8 @@ tools/owl release ES:labor.minimum-wage --reason "..."  # give a claim up, and s
 - `request-source` opens the text mirror's form with the jurisdiction, the link and what you give with `--provisions` and `--why` filled in. The link must be on a domain of one of the jurisdiction's approved publishers.
 - `next` lists the cells that can be claimed: registered, with law of their own, not blocked, not merged and not claimed. With `--jurisdiction`, the place's own cells come first, then those of the places below it.
 - `claim` opens a claim issue as the claim form does, with the form's two commitments ticked in your name. `release` gives a claim up with the reason, which stays on the issue for the next person. `status` shows your claims, with when each lapses, and your pull requests.
-- `new-cell`, `new-guide`, `submit`, `review-next`, `review` and `refresh` are not built yet, and each says what it waits for.
+- `new-cell` writes a new cell's five files from the templates in `templates/cell/`, with its id, namespace, topic, first day and languages filled in. Where the law goes, `Encoding.lean` names `writeTheCitation` and `writeTheOutcome`, which the lint reports until the law is written in their place, and `Cases.lean` holds no case. `new-guide` writes a jurisdiction's `SOURCES.md` from `templates/source-guide/`, with the publishers, languages and calendar its `jurisdiction.toml` records. Both refuse to write over a file that is there.
+- `submit`, `review-next`, `review` and `refresh` are not built yet, and each says what it waits for.
 
 ## Claims
 

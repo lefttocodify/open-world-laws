@@ -13,7 +13,13 @@ A jurisdiction's folder under `OWL/World/` has a `jurisdiction.toml` but no `SOU
 
 1. Read the two worked guides, `OWL/World/ZZ/SOURCES.md` and `OWL/World/ZZ/Harbour/SOURCES.md`, and the jurisdiction's `jurisdiction.toml`. The worked guides are of invented places; a real place's guide says nothing of the kind.
 
-2. Write `SOURCES.md` in the jurisdiction's folder. `owl new-guide` is not built yet, so write it by hand. The checklist of the pull request template, `.github/PULL_REQUEST_TEMPLATE/source-guide.md`, says what it records:
+2. Make `SOURCES.md` in the jurisdiction's folder from the template, and write it:
+
+   ```sh
+   owl new-guide <jurisdiction id>
+   ```
+
+   It fills in the publishers, languages and calendar that `jurisdiction.toml` records, and puts a line that starts with "Write" wherever you have to write: replace each. The checklist of the pull request template, `.github/PULL_REQUEST_TEMPLATE/source-guide.md`, says what the guide records:
    - the publishers, the patterns of their links, and how to get a permanent dated link;
    - the citation form, and how to turn it into a provision id, such as `wage-act/3`;
    - the authentic languages, the calendar in use, and the licence class of the texts.
