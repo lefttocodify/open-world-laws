@@ -248,6 +248,50 @@ class Verdict(Runner):
         self.assertEqual(self.outputs(), [])
 
 
+class Pending(Runner):
+    def pending(self, github: Any = None) -> tuple[int, str]:  # noqa: ANN401
+        """Run the pending job."""
+        return quietly(
+            jobs.command_pending,
+            argparse.Namespace(),
+            self.environ(),
+            github=github or self.calls,
+        )
+
+    def test_the_head_is_marked_pending_before_anything_is_judged(self) -> None:
+        status, _ = self.pending()
+        self.assertEqual(status, 0)
+        self.assertEqual(len(self.github.statuses), 1)
+        posted = self.github.statuses[0]
+        self.assertEqual((posted["sha"], posted["state"]), (HEAD, "pending"))
+        self.assertEqual(posted["context"], "verdict")
+        self.assertEqual(posted["description"], jobs.PENDING_DESCRIPTION)
+        self.assertEqual(posted["target_url"], f"https://github.com/{REPOSITORY}/actions/runs/99")
+
+    def test_a_closed_pull_request_keeps_its_status(self) -> None:
+        self.event(pull_event(state="closed"))
+        status, printed = self.pending()
+        self.assertEqual(status, 0)
+        self.assertIn("#12 is closed", printed)
+        self.assertEqual(self.github.statuses, [])
+
+    def test_an_event_it_cannot_trust_or_a_failure_to_post_fails_the_job(self) -> None:
+        def broken(_: str) -> GitHub:
+            def runner(arguments: Sequence[str], stdin: str | None) -> Any:  # noqa: ANN401
+                del arguments, stdin
+                raise GitHubError("gh: HTTP 500")
+
+            return GitHub(REPOSITORY, runner)
+
+        status, printed = self.pending(broken)
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("HTTP 500", printed)
+        self.event({"pull_request": "not a pull request"})
+        status, _ = self.pending()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(self.github.statuses, [])
+
+
 class Merge(Runner):
     def merge(self, **extra: str) -> tuple[int, str]:
         """Run the merge job."""
