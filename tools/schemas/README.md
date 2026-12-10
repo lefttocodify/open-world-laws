@@ -316,7 +316,7 @@ Answers and facts are Lean values, written as JSON by one rule, so that the expo
 | Core's `Rate` | A structure | `{"amount": {"minor": 1250, "currency": "ZZD"}, "per": "hour"}` |
 | Core's `Ratio` | A structure | `{"num": 2, "den": 3}` |
 | Core's `Duration` | A structure | `{"count": 5, "unit": "year"}` |
-| Core's `VoteThreshold` | A structure | `{"share": {"num": 2, "den": 3}, "base": "all-members"}` |
+| Core's `VoteThreshold` | A structure. `bound` is `at-least` for "at least the share" and `more-than` for "more than the share". | `{"share": {"num": 2, "den": 3}, "base": "all-members", "bound": "at-least"}` |
 | Core's `Actor` | An inductive type with fields | `{"case": "head-of-state"}`, `{"case": "independent-body", "name": "Electoral Board"}` |
 | Core's `Cite` | A `citation`, below | |
 | Core's `Narrowed` | An object: `headline` and `effective` are outcomes, and `conditions` lists every kind on the topic's checklist, in order, as `{"kind": ..., "accounted": ...}`. `accounted` is `{"case": "found", "effect": "narrows", "basis": [...]}`, where `effect` is `narrows`, `suspends` or `overrides`, or `{"case": "searched", "terms": [...]}`. | |
@@ -720,13 +720,14 @@ Each entry of `rule`. One dated version of the cell's rule.
 
 #### `branch`
 
-One branch of a rule: its name, when it applies in words, and what it rests on.
+One branch of a rule: its name, when it applies in words, and what it rests on. A branch rests on citations, on searches where no text says anything, or on both; never on neither, which Core's `Branch` also refuses.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `name` | string | The branch's name, which cases and answers refer to. |
 | `summary` | string | A short plain-language summary of when the branch applies, written in the encoding, for display only. |
-| `basis` | array of `citation` | The citations the branch rests on. |
+| `basis` | array of `citation` | The citations the branch rests on; empty only when it rests on searches. |
+| `searched` | array of string | Where no text says anything, the searches the branch rests on: the indexes searched and the terms used, as the encoding states them; empty when it rests on citations alone. |
 
 #### `precedence`
 
@@ -755,7 +756,7 @@ Each entry of `cases`. One worked example: a theorem the Lean kernel has checked
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `theorem` | string | The theorem's full Lean name. |
+| `theorem` | string | The theorem's full Lean name, which starts with its module's: `OWL.World`, the jurisdiction's folders, `Cells` and the cell's folder, as in `OWL.World.ZZ.Cells.LaborMinimumWage.standard_worker_gets_statutory_rate`. |
 | `doc` | string | Its doc comment: what the case shows. |
 | `statement` | string | Its statement, as Lean prints it. |
 | `origin` | one of `author`, `review` | Who wrote it: author, in the cell's Cases.lean, or review, in a folder under reviews/. |

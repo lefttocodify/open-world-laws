@@ -369,10 +369,10 @@
       ]
     },
     "branch": {
-      "description": "One branch of a rule: its name, when it applies in words, and what it rests on.",
+      "description": "One branch of a rule: its name, when it applies in words, and what it rests on: citations, searches where no text says anything, or both, never neither.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "summary", "basis"],
+      "required": ["name", "summary", "basis", "searched"],
       "properties": {
         "name": {
           "description": "The branch's name, which cases and answers refer to.",
@@ -385,12 +385,33 @@
           "minLength": 1
         },
         "basis": {
-          "description": "The citations the branch rests on.",
+          "description": "The citations the branch rests on; empty only when it rests on searches.",
           "type": "array",
           "items": {
             "$ref": "#/$defs/citation"
-          },
-          "minItems": 1
+          }
+        },
+        "searched": {
+          "description": "Where no text says anything, the searches the branch rests on: the indexes searched and the terms used, as the encoding states them; empty when it rests on citations alone.",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "basis": {
+            "maxItems": 0
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "searched": {
+            "minItems": 1
+          }
         }
       }
     },
@@ -426,7 +447,7 @@
       "required": ["theorem", "doc", "statement", "origin", "review"],
       "properties": {
         "theorem": {
-          "description": "The theorem's full Lean name.",
+          "description": "The theorem's full Lean name, which starts with its module's: OWL.World, the jurisdiction's folders, Cells and the cell's folder.",
           "type": "string",
           "minLength": 1
         },
