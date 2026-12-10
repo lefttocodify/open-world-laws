@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lefttocodify.com/schemas/currencies/1.schema.json",
+  "title": "currencies/1",
+  "description": "The currencies that Core's Money values carry, and how many digits each one's minor unit has. The table is tools/currencies.toml. The number check reads it from the tools that run it, never from the change it checks, to turn an amount in minor units into the figure a quote states; the export copies the entries a file uses into that file's currencies.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "minor_digits"],
+  "properties": {
+    "schema": {
+      "description": "The contract: currencies/1.",
+      "const": "currencies/1"
+    },
+    "fixture": {
+      "description": "Only in a made-up file, such as the example in this repository: says what is made up. The table itself never has it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "minor_digits": {
+      "description": "Each currency code, ISO 4217's or an invented one such as ZZD, with how many digits its minor unit has: with 2, minor 1250 is 12.50.",
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[A-Z]{3}$"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4
+      }
+    }
+  }
+}

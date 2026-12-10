@@ -147,6 +147,11 @@ repos:
         name: Validate the lint report examples (contract lint-report/1)
         files: ^tools/schemas/examples/lint-report[^/]*\.json$
         args: [--schemafile, tools/schemas/lint-report.schema.json]
+      - id: check-jsonschema
+        name: Validate the table of currencies (contract currencies/1)
+        files: ^(tools/currencies\.toml|tools/schemas/examples/currencies[^/]*\.toml)$
+        types_or: [toml]
+        args: [--schemafile, tools/schemas/currencies.schema.json]
 
   - repo: https://github.com/AleksaC/hadolint-py
     rev: 6e7504451511eaeb62a3e7f14d63b0296cbf86eb  # frozen: v2.15.1
