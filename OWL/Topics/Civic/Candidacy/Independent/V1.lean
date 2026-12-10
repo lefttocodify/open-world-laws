@@ -14,18 +14,20 @@ The topic `civic.candidacy.independent`.
   where the voters elect them, the lower chamber of a legislature with two or the only chamber of
   one, and the upper chamber. Each is a `Standing`:
   - `independent`: a person may stand without a party. `nominate` is who must put the name
-    forward, any one of them, as Core's `Mover`s, such as 200 voters of the constituency or 20
-    members of the legislature; `deposit` is the sum the candidate must pay; and `vetting` lists
-    the bodies that check nominations, each either bound to accept one that meets the written
-    requirements or free to refuse a candidate on its own judgment.
+    forward, any one of them, as Core's `Mover`s, such as 200 voters of the constituency, 20
+    members of the legislature, or the candidate alone, Core's `person` acting for themselves;
+    `deposit` is the sum the candidate must pay; and `vetting` lists the bodies that check
+    nominations, each either bound to accept one that meets the written requirements or free to
+    refuse a candidate on its own judgment.
   - `partyOnly`: only a party, or parties together, may put a candidate forward.
 - Silence: where the voters do not elect the office, such as a head of state who is a monarch or
   is chosen by the legislature, or a chamber that is appointed or does not exist, that field is
   `notApplicable`, citing the text that sets up what exists instead. A rule on nominations that
   names only parties as those who may nominate is `partyOnly`, citing it. Within `independent`, a
-  nomination the candidate makes alone is `noRule` for `nominate`, no written deposit is `noRule`
-  for `deposit`, and a rule on nominations that names no body to check them makes `vetting` an
-  empty list, citing it. Where no written rule says who may stand at all, the field is `noRule`.
+  rule that lets the candidate put forward their own name gives `.actor .person` among the movers
+  of `nominate`, citing it; no written deposit is `noRule` for `deposit`; and a rule on
+  nominations that names no body to check them makes `vetting` an empty list, citing it. Where no
+  written rule says who may stand at all, the field is `noRule`.
 - Checklist: none.
 - Left out of version 1: the rules for a candidate a party nominates; where a chamber is filled
   partly in seats a person stands for alone and partly from party lists, the list seats, which only
@@ -109,8 +111,8 @@ abbrev topic : Topic :=
     title := "Independent candidacy"
     question := "Can a citizen stand for election without a party, and what does it take?"
     silence := "An office the voters do not elect is notApplicable. A nomination rule naming only \
-      parties is partyOnly. No written deposit, or no one but the candidate to nominate, is \
-      noRule for that part."
+      parties is partyOnly. A candidate who may put forward their own name is the mover \
+      person. No written deposit is noRule for it."
     Facts := NoFacts
     standard := {}
     Answer := Answer }
