@@ -1,5 +1,10 @@
+import OWL.Core.Date
+import OWL.Core.InForce
+import OWL.Core.Cite
+
 /-!
 # Core
 
-The shared types that every topic and every cell builds on. None is defined yet.
+The shared types that every topic and every cell builds on, one idea per module. Core never
+imports Lean's meta-programming library.
 -/
