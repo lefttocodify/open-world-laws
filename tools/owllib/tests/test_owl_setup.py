@@ -166,13 +166,13 @@ class CommandLine(unittest.TestCase):
 
     def test_the_entry_point_runs(self) -> None:
         result = subprocess.run(
-            [sys.executable, str(owl_testing.TOOLS / "owl"), "submit"],
+            [sys.executable, str(owl_testing.TOOLS / "owl"), "refresh"],
             capture_output=True,
             text=True,
             check=False,
         )
         self.assertEqual(result.returncode, cli.NOT_BUILT)
-        self.assertIn("owl submit is not built yet", result.stdout)
+        self.assertIn("owl refresh is not built yet", result.stdout)
 
 
 if __name__ == "__main__":

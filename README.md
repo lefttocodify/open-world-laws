@@ -65,7 +65,7 @@ Help me contribute a cell to Open World Laws, which encodes written law in Lean 
 3. Claim the cell with tools/owl claim <cell id>, unless CONTRIBUTING.md says that cells cannot be claimed yet.
 4. Follow skills/find-sources, skills/encode-cell and skills/write-cases, in that order.
 5. Commit in my name with git commit -s, and run tools/owl check --kind cell until no check fails.
-6. If claims are open, open the pull request as a draft, as skills/write-cases says. Never mark it ready for review.
+6. If claims are open, open the pull request as a draft with tools/owl submit, as skills/write-cases says. Never mark it ready for review.
 7. Tell me what the cell answers, every outcome that is not determined, every flag, and what you could not check.
 
 Take law text only from the text mirror that tools/owl setup fetches. Never write a quote, a figure, a date or a link from memory, and where the text does not settle a point, say so instead of choosing a reading.

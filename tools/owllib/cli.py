@@ -24,6 +24,7 @@ from owllib import (
     pin,
     request,
     scaffold,
+    submission,
     world,
 )
 from owllib.checks import base as check_base
@@ -45,11 +46,6 @@ class Pending:
 
 
 PENDING: dict[str, Pending] = {
-    "submit": Pending(
-        "Open the pull request as a draft, with its template filled in",
-        "the checks of owl check that are not built yet (lint, quote, number, "
-        "conformance), and the check that refuses tools older than main's",
-    ),
     "review-next": Pending(
         "Be assigned a cell to cross-read",
         "the assignment of cross-reads, and the format of a cell's reviews/ folder",
@@ -268,6 +264,31 @@ def command_new_guide(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def command_submit(arguments: argparse.Namespace) -> int:
+    """Check the branch, push it, and open its pull request as a draft, its template filled in."""
+    repository = Repository(arguments.root)
+    try:
+        head = repository.resolve("HEAD")
+        base = (
+            repository.merge_base(repository.resolve(arguments.base), head)
+            if arguments.base
+            else default_base(repository, head)
+        )
+    except GitError as error:
+        print(f"owl submit: {error}")
+        return FAILED
+    context = check_base.Context(arguments.root, repository, base, head, cache=arguments.cache)
+    return submission.submit(
+        context,
+        github(),
+        kind=arguments.kind,
+        model=arguments.model,
+        title=arguments.title,
+        dry_run=arguments.dry_run,
+        run_checks=lambda checked: checks.run(checked, []),
+    )
+
+
 def command_pending(arguments: argparse.Namespace) -> int:
     """Say that a command is not built yet, and what it waits for."""
     pending = PENDING[arguments.command]
@@ -389,6 +410,26 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
     )
     new_guide.add_argument("jurisdiction", help="the jurisdiction id, such as US-WA/seattle")
     new_guide.set_defaults(handler=command_new_guide)
+
+    submit = commands.add_parser(
+        "submit",
+        help="push the branch and open its pull request as a draft, its template filled in",
+        description=command_submit.__doc__,
+    )
+    submit.add_argument(
+        "--kind", choices=tuple(KINDS), help="the kind of pull request (default: the one it fits)"
+    )
+    submit.add_argument(
+        "--model",
+        help="the agent and the model (default: each commit's Assisted-by or Co-Authored-By line)",
+    )
+    submit.add_argument("--title", help="the title (default: the first commit's subject)")
+    submit.add_argument("--base", help="the commit to compare with (default: main)")
+    submit.add_argument("--cache", type=Path, help="where setup keeps the mirror")
+    submit.add_argument(
+        "--dry-run", action="store_true", help="print the pull request; push and open nothing"
+    )
+    submit.set_defaults(handler=command_submit)
 
     for name, pending in PENDING.items():
         command = commands.add_parser(
