@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import checks
 
+AUDIT_LAKEFILE = 'name = "X"\n\n[[lean_exe]]\nname = "owl-audit"\nroot = "OWL.Audit.Main"\n'
+
 
 class Recorder:
     """A runner that records each command and fails the ones it is told to."""
@@ -79,6 +81,30 @@ class Build(unittest.TestCase):
         self.assertEqual(command[command.index("--network") + 1], "none")
         self.assertEqual(command[-4:], ("owl-build", "lake", "build", "--wfail"))
 
+    def test_audit_on_this_machine(self) -> None:
+        command = checks.build_command(Path(), None, checks.AXIOM_AUDIT)
+        self.assertEqual(command, ("lake", "exe", "owl-audit", "axioms"))
+
+    def test_audit_in_an_image_has_no_network(self) -> None:
+        command = checks.build_command(Path("/repo"), "owl-build", checks.AXIOM_AUDIT)
+        self.assertEqual(command[command.index("--network") + 1], "none")
+        self.assertEqual(command[-5:], ("owl-build", "lake", "exe", "owl-audit", "axioms"))
+
+    def test_audit_is_declared_in_the_lakefile(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            self.assertFalse(checks.has_audit(root))
+            write(root / "lakefile.lean", "-- a Lean configuration is not read\n")
+            self.assertFalse(checks.has_audit(root))
+            write(root / "lakefile.toml", 'name = "X"\n')
+            self.assertFalse(checks.has_audit(root))
+            write(root / "lakefile.toml", 'name = "X"\n[[lean_exe]]\nname = "other"\nroot = "M"\n')
+            self.assertFalse(checks.has_audit(root))
+            write(root / "lakefile.toml", "name = [\n")
+            self.assertFalse(checks.has_audit(root))
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            self.assertTrue(checks.has_audit(root))
+
 
 class CheckTree(unittest.TestCase):
     def test_no_lake_package_means_no_build(self) -> None:
@@ -96,6 +122,39 @@ class CheckTree(unittest.TestCase):
             runner = Recorder(failing=["pre-commit", "unittest", "lake"])
             failed = quietly(checks.check_tree, root, None, runner)
         self.assertEqual(failed, ["lint", "unit tests in tools/lint/tests", "build"])
+
+    def test_the_audit_runs_after_the_build(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            runner = Recorder()
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, [])
+        self.assertEqual(runner.commands, [checks.LINT, checks.LAKE_BUILD, checks.AXIOM_AUDIT])
+
+    def test_a_failed_audit_is_named(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            failed = quietly(checks.check_tree, root, None, Recorder(failing=["owl-audit"]))
+        self.assertEqual(failed, ["axiom audit"])
+
+    def test_no_audit_after_a_failed_build(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            runner = Recorder(failing=["build"])
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, ["build"])
+        self.assertNotIn(checks.AXIOM_AUDIT, runner.commands)
+
+    def test_no_audit_where_the_package_does_not_declare_it(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", 'name = "X"\n')
+            runner = Recorder()
+            quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(runner.commands, [checks.LINT, checks.LAKE_BUILD])
 
 
 class Replay(unittest.TestCase):

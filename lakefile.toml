@@ -6,8 +6,6 @@ defaultTargets = ["Core", "Topics", "World", "Queries", "Audit"]
 autoImplicit = false
 relaxedAutoImplicit = false
 
-# The owl-audit executable is added with its first module: Lake fails on a
-# target whose module does not exist yet.
 [[lean_lib]]
 name = "Core"
 roots = ["OWL.Core"]
@@ -32,3 +30,11 @@ globs = ["OWL.Queries.+"]
 [[lean_lib]]
 name = "Audit"
 globs = ["OWL.Audit.+"]
+
+# The checks as one program, run after the build: `lake exe owl-audit axioms`.
+# It needs the libraries it reads, so `lake exe` builds them first and the
+# program never reads a compiled file older than its source.
+[[lean_exe]]
+name = "owl-audit"
+root = "OWL.Audit.Main"
+needs = ["Core", "Topics", "World", "Queries"]

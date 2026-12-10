@@ -38,6 +38,7 @@ uvx --python 3.12 pre-commit install                               # once: check
 uvx --python 3.12 pre-commit run --all-files                       # every lint
 uv run --python 3.12 --no-project python tools/ci/checks.py tests  # the unit tests
 lake build --wfail                                                 # the Lean build, warnings as errors
+lake exe owl-audit axioms                                          # the axiom audit, after the build
 ```
 
 CI runs the same checks on every pull request, and runs them again on each of its commits, so every commit must build and pass on its own. Commit messages follow the format in [docs/style.md](docs/style.md#the-message), and `tools/lint/commit_msg.py` checks them.
