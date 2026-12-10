@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "NA"
+name = "Namibia"
+native_names = [
+  { language = "af", name = "Namibië" },
+  { language = "de", name = "Namibia" },
+  { language = "en", name = "Namibia" },
+]
+aliases = []
+wikidata = "Q1030"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

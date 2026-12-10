@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "AZ"
+name = "Azerbaijan"
+native_names = [
+  { language = "az", name = "Azərbaycan" },
+]
+aliases = []
+wikidata = "Q227"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

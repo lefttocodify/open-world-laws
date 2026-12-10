@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "PN"
+name = "Pitcairn Islands"
+native_names = [
+  { language = "en", name = "Pitcairn Islands" },
+  { language = "pih", name = "Pitkern Ailen" },
+]
+aliases = []
+wikidata = "Q35672"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

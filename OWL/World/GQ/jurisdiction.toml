@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "GQ"
+name = "Equatorial Guinea"
+native_names = [
+  { language = "es", name = "Guinea Ecuatorial" },
+  { language = "fr", name = "Guinée équatoriale" },
+  { language = "pt", name = "Guiné Equatorial" },
+]
+aliases = []
+wikidata = "Q983"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

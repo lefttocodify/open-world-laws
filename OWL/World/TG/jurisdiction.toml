@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "TG"
+name = "Togo"
+native_names = [
+  { language = "ee", name = "Togo" },
+]
+aliases = []
+wikidata = "Q945"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "TN"
+name = "Tunisia"
+native_names = [
+  { language = "ar", name = "تونس" },
+  { language = "en", name = "Tunisia" },
+  { language = "ms", name = "Tunisia" },
+]
+aliases = []
+wikidata = "Q948"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

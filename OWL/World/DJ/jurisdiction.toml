@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "DJ"
+name = "Djibouti"
+native_names = [
+  { language = "ar", name = "جيبوتي" },
+  { language = "fr", name = "Djibouti" },
+  { language = "so", name = "Jabuuti" },
+]
+aliases = []
+wikidata = "Q977"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

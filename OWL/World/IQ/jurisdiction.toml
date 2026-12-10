@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "IQ"
+name = "Iraq"
+native_names = [
+  { language = "ar", name = "العراق" },
+  { language = "en", name = "Iraq" },
+  { language = "ms", name = "Iraq" },
+]
+aliases = []
+wikidata = "Q796"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

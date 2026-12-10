@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "LU"
+name = "Luxembourg"
+native_names = [
+  { language = "de", name = "Luxemburg" },
+  { language = "fr", name = "Luxembourg" },
+  { language = "lb", name = "Lëtzebuerg" },
+]
+aliases = []
+wikidata = "Q32"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

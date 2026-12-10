@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "BH"
+name = "Bahrain"
+native_names = [
+  { language = "ar", name = "البحرين" },
+]
+aliases = []
+wikidata = "Q398"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

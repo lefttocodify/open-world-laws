@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "EG"
+name = "Egypt"
+native_names = [
+  { language = "ar", name = "مصر" },
+  { language = "en", name = "Egypt" },
+  { language = "ms", name = "Mesir" },
+]
+aliases = []
+wikidata = "Q79"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

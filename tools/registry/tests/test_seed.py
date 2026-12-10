@@ -272,5 +272,18 @@ class SeedFile(unittest.TestCase):
                 seed.read_seed(path)
 
 
+class Registry(unittest.TestCase):
+    """The registry in this repository keeps every entry the seed holds, at the top level."""
+
+    def test_every_iso_3166_1_entry_has_its_own_top_level_folder(self) -> None:
+        root = seed.SEED_FILE.parents[2]
+        self.assertEqual(seed.missing_entries(root, seed.read_seed()), [])
+        for entry in seed.read_seed():
+            with self.subTest(entry.id):
+                data = tomllib.loads(seed.entry_path(root, entry.id).read_text("utf-8"))
+                self.assertEqual(data["id"], entry.id)
+                self.assertEqual(data["wikidata"], entry.wikidata)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "AW"
+name = "Aruba"
+native_names = [
+  { language = "nl", name = "Aruba" },
+  { language = "pap", name = "Aruba" },
+]
+aliases = []
+wikidata = "Q21203"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

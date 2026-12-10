@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "PG"
+name = "Papua New Guinea"
+native_names = [
+  { language = "en", name = "Papua New Guinea" },
+  { language = "tpi", name = "Papua Niugini" },
+]
+aliases = []
+wikidata = "Q691"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

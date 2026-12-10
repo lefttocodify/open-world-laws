@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "GL"
+name = "Greenland"
+native_names = [
+  { language = "da", name = "Grønland" },
+  { language = "kl", name = "Kalaallit Nunaat" },
+  { language = "nb", name = "Grønland" },
+]
+aliases = []
+wikidata = "Q223"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

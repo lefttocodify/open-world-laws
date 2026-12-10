@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "BS"
+name = "The Bahamas"
+native_names = [
+  { language = "en", name = "The Bahamas" },
+]
+aliases = []
+wikidata = "Q778"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

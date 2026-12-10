@@ -1,0 +1,19 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "BO"
+name = "Bolivia"
+native_names = [
+  { language = "ay", name = "Wuliwya" },
+  { language = "es", name = "Bolivia" },
+  { language = "gn", name = "Volívia" },
+  { language = "qu", name = "Wuliwya" },
+]
+aliases = []
+wikidata = "Q750"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

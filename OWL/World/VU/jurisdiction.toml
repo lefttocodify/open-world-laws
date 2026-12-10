@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "VU"
+name = "Vanuatu"
+native_names = [
+  { language = "bi", name = "Vanuatu" },
+  { language = "en", name = "Vanuatu" },
+  { language = "fr", name = "Vanuatu" },
+]
+aliases = []
+wikidata = "Q686"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

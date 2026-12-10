@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "RS"
+name = "Serbia"
+native_names = [
+  { language = "sr", name = "Србија" },
+]
+aliases = []
+wikidata = "Q403"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "PH"
+name = "Philippines"
+native_names = [
+  { language = "en", name = "Philippines" },
+  { language = "tl", name = "Pilipinas" },
+]
+aliases = []
+wikidata = "Q928"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

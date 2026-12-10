@@ -1,0 +1,19 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "RW"
+name = "Rwanda"
+native_names = [
+  { language = "en", name = "Rwanda" },
+  { language = "fr", name = "Rwanda" },
+  { language = "rw", name = "Rwanda" },
+  { language = "sw", name = "Rwanda" },
+]
+aliases = []
+wikidata = "Q1037"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

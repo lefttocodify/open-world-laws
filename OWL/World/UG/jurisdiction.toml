@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "UG"
+name = "Uganda"
+native_names = [
+  { language = "en", name = "Uganda" },
+  { language = "sw", name = "Uganda" },
+]
+aliases = []
+wikidata = "Q1036"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

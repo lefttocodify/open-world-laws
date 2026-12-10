@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "NG"
+name = "Nigeria"
+native_names = [
+  { language = "ha", name = "Najeriya" },
+  { language = "ig", name = "Naijiria" },
+  { language = "yo", name = "Nàìjíríà" },
+]
+aliases = []
+wikidata = "Q1033"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

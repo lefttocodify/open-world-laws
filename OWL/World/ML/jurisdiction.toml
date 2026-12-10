@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "ML"
+name = "Mali"
+native_names = [
+  { language = "bm", name = "Mali" },
+]
+aliases = []
+wikidata = "Q912"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

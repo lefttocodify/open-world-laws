@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "CW"
+name = "Curaçao"
+native_names = [
+  { language = "nl", name = "Curaçao" },
+  { language = "pap", name = "Kòrsou" },
+]
+aliases = []
+wikidata = "Q25279"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

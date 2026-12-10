@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "DM"
+name = "Dominica"
+native_names = [
+  { language = "en", name = "Dominica" },
+  { language = "lb", name = "Dominica" },
+]
+aliases = []
+wikidata = "Q784"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

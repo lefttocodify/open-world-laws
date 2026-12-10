@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "TR"
+name = "Turkey"
+native_names = [
+  { language = "tr", name = "Türkiye" },
+]
+aliases = []
+wikidata = "Q43"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

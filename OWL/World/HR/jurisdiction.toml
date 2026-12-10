@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "HR"
+name = "Croatia"
+native_names = [
+  { language = "hr", name = "Hrvatska" },
+]
+aliases = []
+wikidata = "Q224"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

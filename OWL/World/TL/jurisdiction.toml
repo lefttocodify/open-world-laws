@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "TL"
+name = "Timor-Leste"
+native_names = [
+  { language = "pt", name = "Timor-Leste" },
+  { language = "tet", name = "Timor-Leste" },
+]
+aliases = []
+wikidata = "Q574"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "GY"
+name = "Guyana"
+native_names = [
+  { language = "en", name = "Guyana" },
+]
+aliases = []
+wikidata = "Q734"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

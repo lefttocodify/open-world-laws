@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "LY"
+name = "Libya"
+native_names = [
+  { language = "ar", name = "ليبيا" },
+]
+aliases = []
+wikidata = "Q1016"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "VA"
+name = "Vatican City"
+native_names = [
+  { language = "la", name = "Civitas Vaticana" },
+]
+aliases = []
+wikidata = "Q237"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

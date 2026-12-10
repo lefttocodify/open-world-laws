@@ -1,0 +1,19 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "SG"
+name = "Singapore"
+native_names = [
+  { language = "en", name = "Singapore" },
+  { language = "ms", name = "Singapura" },
+  { language = "ta", name = "சிங்கப்பூர்" },
+  { language = "zh", name = "新加坡" },
+]
+aliases = []
+wikidata = "Q334"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

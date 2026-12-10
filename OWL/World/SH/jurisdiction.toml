@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "SH"
+name = "Saint Helena, Ascension and Tristan da Cunha"
+native_names = [
+  { language = "en", name = "Saint Helena, Ascension and Tristan da Cunha" },
+]
+aliases = []
+wikidata = "Q192184"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "SA"
+name = "Saudi Arabia"
+native_names = [
+  { language = "ar", name = "السعودية" },
+  { language = "en", name = "Saudi Arabia" },
+  { language = "ms", name = "Arab Saudi" },
+]
+aliases = []
+wikidata = "Q851"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MT"
+name = "Malta"
+native_names = [
+  { language = "mt", name = "Malta" },
+]
+aliases = []
+wikidata = "Q233"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

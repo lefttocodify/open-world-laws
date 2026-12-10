@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "SB"
+name = "Solomon Islands"
+native_names = [
+  { language = "en", name = "Solomon Islands" },
+]
+aliases = []
+wikidata = "Q685"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "BJ"
+name = "Benin"
+native_names = [
+  { language = "fr", name = "Bénin" },
+]
+aliases = []
+wikidata = "Q962"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

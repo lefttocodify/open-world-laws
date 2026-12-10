@@ -1,0 +1,18 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "LB"
+name = "Lebanon"
+native_names = [
+  { language = "ar", name = "لبنان" },
+  { language = "en", name = "Lebanon" },
+  { language = "ms", name = "Lubnan" },
+]
+aliases = []
+wikidata = "Q822"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

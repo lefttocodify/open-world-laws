@@ -1,0 +1,19 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MR"
+name = "Mauritania"
+native_names = [
+  { language = "ar", name = "موريتانيا" },
+  { language = "ff", name = "Muritani" },
+  { language = "fr", name = "Mauritanie" },
+  { language = "wo", name = "Gànnaar" },
+]
+aliases = []
+wikidata = "Q1025"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

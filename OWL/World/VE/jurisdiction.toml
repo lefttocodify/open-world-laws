@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "VE"
+name = "Venezuela"
+native_names = [
+  { language = "es", name = "Venezuela" },
+]
+aliases = []
+wikidata = "Q717"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

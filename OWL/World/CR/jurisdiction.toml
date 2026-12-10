@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "CR"
+name = "Costa Rica"
+native_names = [
+  { language = "es", name = "Costa Rica" },
+]
+aliases = []
+wikidata = "Q800"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

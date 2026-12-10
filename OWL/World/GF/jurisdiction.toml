@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "GF"
+name = "French Guiana"
+native_names = [
+  { language = "fr", name = "Guyane" },
+]
+aliases = []
+wikidata = "Q3769"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

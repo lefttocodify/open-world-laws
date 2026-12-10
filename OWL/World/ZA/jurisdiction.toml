@@ -1,0 +1,26 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "ZA"
+name = "South Africa"
+native_names = [
+  { language = "af", name = "Suid-Afrika" },
+  { language = "en", name = "South Africa" },
+  { language = "nr", name = "Isewula Afrika" },
+  { language = "nso", name = "Afrika Borwa" },
+  { language = "ss", name = "IRiphabhulikhi yeNingizimu Afrika" },
+  { language = "st", name = "Afrika Borwa" },
+  { language = "tn", name = "Aferika Borwa" },
+  { language = "ts", name = "Afrika-Dzonga" },
+  { language = "ve", name = "Afurika Tshipembe" },
+  { language = "xh", name = "UMzantsi Afrika" },
+  { language = "zu", name = "IRiphabliki yaseNingizimu Afrika" },
+]
+aliases = []
+wikidata = "Q258"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

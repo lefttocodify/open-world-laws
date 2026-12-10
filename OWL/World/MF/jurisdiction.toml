@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MF"
+name = "Saint-Martin"
+native_names = [
+  { language = "fr", name = "Saint-Martin" },
+]
+aliases = []
+wikidata = "Q126125"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

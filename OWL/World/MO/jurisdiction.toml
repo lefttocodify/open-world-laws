@@ -1,0 +1,17 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "MO"
+name = "Macau"
+native_names = [
+  { language = "pt", name = "Macau" },
+  { language = "zh", name = "澳門" },
+]
+aliases = []
+wikidata = "Q14773"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

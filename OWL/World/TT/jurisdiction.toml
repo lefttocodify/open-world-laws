@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "TT"
+name = "Trinidad and Tobago"
+native_names = [
+  { language = "en", name = "Trinidad and Tobago" },
+]
+aliases = []
+wikidata = "Q754"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

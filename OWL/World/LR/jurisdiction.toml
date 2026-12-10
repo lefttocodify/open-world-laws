@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "LR"
+name = "Liberia"
+native_names = [
+  { language = "en", name = "Liberia" },
+]
+aliases = []
+wikidata = "Q1014"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

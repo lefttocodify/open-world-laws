@@ -1,0 +1,16 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "ST"
+name = "São Tomé and Príncipe"
+native_names = [
+  { language = "pt", name = "São Tomé e Príncipe" },
+]
+aliases = []
+wikidata = "Q1039"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

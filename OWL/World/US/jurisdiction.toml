@@ -1,0 +1,23 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+schema = "jurisdiction/1"
+id = "US"
+name = "United States"
+native_names = [
+  { language = "ch", name = "Estados Unidus" },
+  { language = "chr", name = "ᏌᏊᎢᏳᎾᎵᏍᏔᏅᏍᎦᏚᎩ" },
+  { language = "en", name = "United States" },
+  { language = "es", name = "Estados Unidos" },
+  { language = "haw", name = "‘Amelika Hui Pū ‘ia" },
+  { language = "ik", name = "Tannapta Nunaat" },
+  { language = "nv", name = "Wááshindoon Bikéyah Ałhidadiidzooígíí" },
+  { language = "sm", name = "Iunaite Sitete o Amerika" },
+]
+aliases = []
+wikidata = "Q30"
+own_law = true
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []

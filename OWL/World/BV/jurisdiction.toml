@@ -1,0 +1,19 @@
+# Seeded by tools/registry/seed.py from Wikidata (CC0 1.0); see NOTICE.
+# own_law is false: no permanent population, and no body of its own that makes law for it.
+schema = "jurisdiction/1"
+id = "BV"
+name = "Bouvet Island"
+native_names = [
+  { language = "lb", name = "Bouvetinsel" },
+  { language = "nb", name = "Bouvetøya" },
+  { language = "nn", name = "Bouvetøya" },
+]
+aliases = []
+wikidata = "Q23408"
+own_law = false
+calendar = ""
+languages = []
+relations = []
+publishers = []
+blocked = []
+population = []
