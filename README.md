@@ -87,6 +87,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `docs/style.md` | How code, documents and commits are written |
 | `docs/ci.md` | How CI runs: the check stage, the verdict and the publish stage, and what the owner switches on |
 | `.github/` | CI, the issue forms, the pull request templates and the code owners |
+| `AGENTS.md` | The rules for an AI agent that works in this repository. `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` point coding tools to it |
 
 ## Limits
 
