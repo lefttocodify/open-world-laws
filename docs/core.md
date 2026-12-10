@@ -23,7 +23,7 @@ This is Core v0. Its names can still change, by proposal, until Core 1.0.
 | `Duration` | `Duration`, `TimeRate` | A length of time in the law's own unit, and a length of time per period, such as 40 hours a week or 30 days a year. |
 | `Age` | `Age`, `Age.inMonths`, `Cohort`, `Cohort.outcome` | An age in whole years and months, such as 66 years and 4 months; and a schedule of ages by date of birth, each row citing its text. |
 | `Vote` | `VoteBase`, `Bound`, `VoteThreshold`, `VoteThreshold.passes` | The majority a decision needs: a share, what it is a share of, and whether it must be reached or passed. |
-| `Actor` | `Actor` | One list of the bodies the launch topics refer to, so comparisons can line them up. |
+| `Actor` | `Actor` | One list of the bodies the launch topics refer to, so comparisons can line them up: the branches of government, the offices the appointment topics ask about, and who else takes part in procedures. |
 | `Ident` | `Ident.kebab`, `Ident.topicId` | The spelling rules for branch names and topic ids, checked inside Lean. |
 | `Rule` | `Branch`, `Exception`, `Precedence`, `Rule`, `Rule.fire`, `Rule.branches` | One dated version of a cell's rule, as data: a general branch and named exceptions, each citing its text, with the precedence the text gives. |
 | `Topic` | `NoFacts`, `Topic` | The standard question, its facts, what silence means, and the shape of the answer. |
@@ -84,6 +84,7 @@ Where the plan's sketch did not compile as needed, or two requirements pulled ag
 - **A branch may rest on searches.** A "no rule" answer in a place whose law is silent on the point has no text to cite, so a branch may rest on the searches that found nothing instead: where, and for what, in the same words as the answer's own list of searches. Searches named once for both are declared with `abbrev`, like needs, so that the proofs `Branch.grounded` and the answer's `made` see through the name to the list.
 - **Rounding is stated, never assumed.** An amount set as a multiple of another, such as twice the minimum wage, is computed by `Money.scale` or `Rate.scale` with a `Rounding` the cell writes down: a step of the minor unit and a direction. Money stays in whole minor units. Where the law states no rounding for a minimum a person must reach, rounding up to the minor unit loses nothing, since an amount in whole minor units reaches the exact minimum exactly when it reaches the rounded one.
 - **Working days are a unit of their own.** Annual leave is thirty calendar days in one law and twenty-two working days in another. `Period.workingDay` counts the second, and a duration in working days never converts into calendar days or weeks, because how many working days make a week differs from law to law. A query that compares the two states how many it assumes.
+- **Who the actors are.** `Actor` names a single `minister` without a portfolio: the citation says which, and a comparison of who may instruct a prosecutor or appoint a judge turns on the minister being one person of the executive, not on the portfolio's name in each language. `regions` stands for the tier below acting through its own bodies, as in a federation's ratification of an amendment.
 - **Coverage has an optional end.** `Cell.covers` is an `InForce` and so may have a stop. The `cell.toml` contract has only `covers_from`, so until it gains an end date, a cell's `covers` has none.
 - **Tiers below by id.** An interaction record whose `lower` is `"*"` reaches every jurisdiction whose id continues the upper tier's with `/` or `-`: `ZZ/harbour` under `ZZ`, `US-WA` under `US`. Membership of a union is not read from ids, so a union's records name each member.
 
@@ -132,6 +133,7 @@ The export runs the compiled definitions and reads values. It relies on:
 - `Cell`: `jurisdiction`, `covers`, `needs`, `Local`, `fromStandard`, `versions`; `Cell.id`, `Cell.version?`, `Cell.fire`, `Cell.answer` and `Cell.standard`, which gives the branch that fired and the outcome.
 - `Rule`: `inForce`, `general`, `exceptions`, `precedence`, `Rule.branches`; `Branch`: `name`, `summary`, `basis`, `searched`; `Precedence`: `prevails`, `over`, `basis`.
 - The constructors and field names of `Outcome`, `Blocker`, `Unwritten`, `Target`, `Effect` and `Accounted`, which become the `case` values and keys of the cell contract, and the fields of `Cite`, whose `source` is written as `jurisdiction`.
+- The constructors of `Actor`, whose kebab-case names are the `case` values of an actor in the cell contract, such as `chief-prosecutor` and `independent-body`.
 - `blockersOf`, `gapsOf`, `isPartial` and `humanPoints` for flags and human points; `Same.same` for grouping equal answers.
 - `Listed.all` and `Narrowed.accounted` for a checklist, in order.
 - `Interaction`: `topic`, `upper`, `lower`, `mode`, `basis`, `inForce`; `Interaction.governs`, `Mode.allows`.
@@ -174,6 +176,5 @@ Decisions in the topics:
 - **Procedure steps in Core.** Removal of the head of state, veto override, votes of confidence, dissolution and emergency approval need the amendment topic's steps, plus quorums, thresholds that must hold together (two thirds of those present and a majority of all members), votes in each chamber, and steps that any of several actors may take.
 - **Thresholds as counts.** Citizens' initiatives and independent candidacies need signatures as an absolute number or as a share of registered voters, and a turnout quorum.
 - **Shared lists.** Rights that cannot be suspended in an emergency, subjects of decree power and groups excluded from voting need Core enumerations, so that cells name them alike.
-- **More actors.** Judicial review needs an individual who may bring a case; the appointment topics need the chief prosecutor, the audit body, the election management body and the ombudsman. `Actor` grows by proposal.
 - **Calendar tables**, with the first jurisdiction whose laws are dated in another calendar.
 - **A blocker for a part not shown.** When an undetermined part meets a not applicable, "no rule" or delegated part, the combination shows only the first; a blocker that records the other would need a change to the cell contract.
