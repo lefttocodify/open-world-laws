@@ -1,0 +1,8 @@
+# Zedland's head-of-state removal cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.head-of-state.removal"
+topic = "gov.head-of-state.removal"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = []
