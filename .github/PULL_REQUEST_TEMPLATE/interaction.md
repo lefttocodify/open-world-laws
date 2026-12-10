@@ -17,4 +17,5 @@
 ## Checks
 
 - [ ] `lake build --wfail` passes
+- [ ] `lake exe owl-audit axioms` passes
 - [ ] Every commit carries the account owner's sign-off line
