@@ -123,6 +123,11 @@ repos:
         types_or: [toml]
         args: [--schemafile, tools/schemas/cell-toml.schema.json]
       - id: check-jsonschema
+        name: Validate the number tables (contract numbers/1)
+        files: ^(tools/numbers/[^/]+\.toml|tools/schemas/examples/numbers[^/]*\.toml)$
+        types_or: [toml]
+        args: [--schemafile, tools/schemas/numbers.schema.json]
+      - id: check-jsonschema
         name: Validate the board examples (contract board/1)
         files: ^tools/schemas/examples/board[^/]*\.json$
         args: [--schemafile, tools/schemas/board.schema.json]

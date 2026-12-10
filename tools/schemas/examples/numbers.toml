@@ -1,0 +1,38 @@
+# A made-up short table for English, to show the format. The table that the
+# number check reads is tools/numbers/en.toml.
+schema = "numbers/1"
+language = "en"
+digits = [
+  { decimal = ".", thousands = [","] },
+]
+phrases = [
+  { words = "unanimously", num = 1, den = 1, bound = "at-least" },
+  { words = "twice", num = 2, den = 1, bound = "" },
+]
+
+[cardinals]
+joiners = ["and"]
+ones = ["a"]
+hundreds = { hundred = 100 }
+scales = { thousand = 1_000 }
+words = { one = 1, two = 2, three = 3, five = 5, twenty = 20 }
+
+[fractions]
+alone = ["half"]
+percent = ["per cent"]
+words = { half = 2, third = 3, thirds = 3, fifths = 5 }
+
+[majority]
+words = ["majority"]
+qualified = ["qualified majority"]
+of = ["of"]
+none = ["relative majority"]
+
+[bounds]
+skip = ["the"]
+phrases = [
+  { words = "more than", bound = "more-than", place = "before" },
+  { words = "at least", bound = "at-least", place = "before" },
+  { words = "or more", bound = "at-least", place = "after" },
+  { words = "no more than", bound = "at-most", place = "before" },
+]
