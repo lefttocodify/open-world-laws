@@ -8,8 +8,8 @@
     "ledger_commit": "bf9528f20a2a193ea9e99492d99e08d414b9c865",
     "texts_pin": {
       "repo": "lefttocodify/open-world-texts",
-      "commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
-      "manifest_sha256": "c6f9fbac5476a9e29e6682777fdbd47ad3b42d9e902d62553100e43fceb9ea24"
+      "commit": "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284",
+      "manifest_sha256": "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
     }
   },
   "notice": "Not legal advice and not an official statement of any law. This project encodes what written texts say. It says nothing about how courts or officials apply them.",

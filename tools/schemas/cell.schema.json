@@ -1097,7 +1097,7 @@
         "status",
         "text_sha256",
         "raw_sha256",
-        "archive_url",
+        "capture_url",
         "text"
       ],
       "properties": {
@@ -1217,7 +1217,7 @@
             }
           ]
         },
-        "archive_url": {
+        "capture_url": {
           "description": "The public web-archive capture of the page; null while there is none.",
           "anyOf": [
             {
