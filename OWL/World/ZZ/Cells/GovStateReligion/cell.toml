@@ -1,0 +1,8 @@
+# Zedland's state-religion cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.state-religion"
+topic = "gov.state-religion"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = []
