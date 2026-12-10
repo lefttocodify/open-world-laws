@@ -12,7 +12,7 @@ Zedland and its law are invented.
 ## Choices
 
 - The Government is the `cabinet`, the only mover of a nomination. The President appoints after consulting the Judicial Council, so the steps are a consultation and then the President's decision; the Council's opinion does not bind.
-- Article 61 points at the term of a judge of the Supreme Court, so the cell takes Zedland's apex-court answer as a fact. Both routes to the Supreme Court serve the same term, so the cell takes the first route's, and adds that it ends with the Government, `endsWith := some .cabinet`. The term cites article 61 first.
+- Article 61 points at the term of a judge of the Supreme Court, so the cell takes Zedland's apex-court answer as a fact. Both routes to the Supreme Court serve the same term, so the apex-court answer's `tenure` gives it, taken with `Outcome.bind`, and the cell adds that it ends with the Government, `endsWith := some .cabinet`. The term cites article 61 first.
 - Without the apex-court cell, the term is undetermined with the fact blocker `cell:ZZ:gov.judiciary.apex-court`. An apex-court answer that itself lacks the judge-selection cell passes that cell's fact blocker through, so the term shows what is missing two cells away.
 - Dismissal for serious misconduct, on the Government's proposal, is a removal for cause in two steps.
 - The Minister of Justice is a `minister`. General instructions on policy are `general`, and "no one may instruct" in a case is an empty `inCase`, citing it. That general instructions must be in writing is left out by version 1 of the topic.
