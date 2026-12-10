@@ -1,0 +1,8 @@
+# Zedland's sales-tax cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:tax.vat-standard-rate"
+topic = "tax.vat-standard-rate"
+topic_version = 1
+covers_from = "2010-01-01"
+languages = ["en"]
+needs = []
