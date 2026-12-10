@@ -1,0 +1,160 @@
+# The lint
+
+`lake exe owl-audit lint` reads every Lean file under `OWL/` as text and checks it against the rules of what the file is: a cell's file, a jurisdiction's `Interactions.lean`, a file of Core or of a topic, or a query. It parses the files with Lean's own parser and never elaborates, compiles or runs them. Everything it allows is listed in a table, and anything a table does not list is rejected, with the file, the line, the column and the rule broken.
+
+It also writes what it read in each cell, as a report under the contract `lint-report/1` (`tools/schemas/README.md`): the header, every citation, amount, date, branch, exception, precedence entry, outcome, version and case, each with where it is written. The checks that need any of that read the report, so the lint is the one program that reads Lean syntax.
+
+```sh
+lake exe owl-audit lint [--root DIR] [--report FILE] [--library DIR] [--names DIR]
+```
+
+- `--root`: the checkout to read, `.` by default.
+- `--report`: where to write the report. Without it, none is written.
+- `--library`: the build whose syntax every file is parsed with. By default, the build the program belongs to: `lib/lean` beside the program's `bin`.
+- `--names`: the build whose Core and topics the names, topics and imports of cells are resolved against. By default, the same as `--library`.
+
+It prints each problem as `file:line:column: [rule] message`, then a count. It exits with 0 when it finds nothing, 1 when it finds a problem, and 2 when it could not run, so a lint that could not run is never taken for one that ran.
+
+The code is in `OWL/Audit/Lint/`: the tables in `Tables.lean`, the rules in `Check.lean`, the names in `Names.lean`, the files in `Tree.lean`, the report in `Facts.lean` and `Report.lean`.
+
+## Where it runs
+
+It runs wherever the axiom audit runs, and before any build of the files it reads.
+
+- **`owl check`** runs it as the check `lint`. It writes the files under `OWL/` of the commit it checks to a new folder, so files that are not committed are not read, and runs the lint of the repository it runs from over them. `owl check --lint-report FILE` reads a report instead.
+- **The check stage** (`ci.yml`): the `build` job runs it in the build image with no network before `lake build --wfail`, and keeps the report for the `check` job, which runs `owl check` with it. These jobs run the pull request's own lint, built with its own Core and topics; like everything in the check stage, their result is advice.
+- **Each commit on its own** (`tools/ci/checks.py replay`): before the build of each commit that has the lint. A commit the lint rejects is not built.
+- **The verdict** (`verdict.yml`, job `lean`): `main`'s lint, as the next section describes. The `verdict` job reads its report.
+
+## Syntax comes from `main`
+
+Lean parses a file with the syntax of the modules it imports, and loading a module runs its start-up code. So the lint loads syntax only from a build of `main`, and the program that loads it comes from that build too:
+
+1. The `lean` job checks out `main` and builds `owl-audit` there, with Core and the topics, before it fetches anything of the pull request.
+2. It writes `main`'s files with the pull request's changes under `OWL/` to a new folder (`jobs.py stage`).
+3. It runs that program over the folder, with no network, the folder and `main`'s checkout mounted read-only (`jobs.py lint`). The program loads Lean's library from the toolchain and Core and the topics from `main`'s build, and reads the pull request's files only as text.
+4. It keeps the report, then builds the folder, and the job stops at the first step that fails, so a file the lint rejected is never compiled.
+
+### A pull request that changes Core or a topic
+
+Its files of Core and the topics are held to the library rules below. They allow no command, attribute or modifier that adds syntax or runs code while the package builds, so the pull request's syntax is `main`'s, and `main`'s build parses every file of it as Lean will.
+
+Its cells may use names that its Core or topics add, such as a new version of a topic. `main`'s build does not know them, so when the pull request changes a file of Core or of a topic:
+
+- the lint runs first as above, and if it rejects any file of Core or of the topics, the job stops and nothing is built;
+- otherwise the job builds the pull request's Core and topics alone, with `main`'s lakefile and toolchain, with no network;
+- the lint reads everything again with `--names` naming that build: names, topics and the modules a cell may import come from it, and syntax still from `main`'s build.
+
+Loading that build runs no code of the pull request's, since the library rules keep start-up code out of Core and the topics. What is left is the trust any program puts in a compiled file it loads; [Open](#open) says so.
+
+Such a pull request is a maintenance pull request, which a person merges.
+
+## The files it reads
+
+The lint reads the tree under `OWL/`, except `OWL/Audit/`, which is the lint itself and always comes from `main`. It gives each file a role, or rejects it with the rule `file`. It never follows a link, and rejects one.
+
+| Where | File | Role | Read as |
+| --- | --- | --- | --- |
+| `OWL/` | `Core.lean` | `library` | Lean, library rules |
+| `OWL/Core/`, `OWL/Topics/` | any `.lean` | `library` | Lean, library rules |
+| `OWL/Queries/` | any `.lean` | `query` | Lean, library rules |
+| a jurisdiction's folder under `OWL/World/` | `jurisdiction.toml` | `registry` | not parsed |
+| | `SOURCES.md` | `sources` | not parsed |
+| | `Interactions.lean` | `interactions` | Lean, cell rules |
+| a cell's folder, `<jurisdiction>/Cells/<Topic>/` | `cell.toml` | `cell-toml` | TOML, against the header |
+| | `NOTES.md` | `notes` | not parsed |
+| | `Local.lean` | `local` | Lean, cell rules |
+| | `Encoding.lean` | `encoding` | Lean, cell rules |
+| | `Cases.lean` | `cases` | Lean, cell rules |
+| a folder under the cell's `reviews/` | `Cases.lean` | `review-cases` | Lean, cell rules |
+| | `NOTES.md` | `review-notes` | not parsed |
+
+A cell's folder must hold all five of its files. Any other file under `OWL/World/`, or anywhere else under `OWL/`, is rejected: the lint does not know it. A new kind of file needs a line in `Tree.lean`, and a sentence here.
+
+The format of a cell's `reviews/` folder is not settled. The lint accepts the two files above, and reads a review's `Cases.lean` as one more file of cases, in the cell's namespace, which may import the cell's `Local` and `Encoding`.
+
+## The rules for a cell
+
+A cell's `Local.lean`, `Encoding.lean` and `Cases.lean`, the `Cases.lean` of its reviews, and a jurisdiction's `Interactions.lean` are held to these rules.
+
+**Imports** (rule `import`). Plain `import` lines only: no `module`, `prelude`, `public`, `meta` or `all`. `Local.lean` imports `OWL.Core` and topics; `Encoding.lean` also its own `Local`, which it must import; `Cases.lean` and a review's also its own `Local` and `Encoding`, and must import `Encoding`. `Interactions.lean` imports `OWL.Core` and topics. A topic is any module under `OWL.Topics` of the build the names come from. No cell imports `Lean`, another cell, a query or the audit.
+
+**Commands** (rules `command` and `namespace`). One `namespace`, the one the folder gives, such as `OWL.World.ZZ.Cells.LaborMinimumWage` (and `OWL.World.ZZ` for `Interactions.lean`), with every declaration inside it and nothing after its `end`. `open A B` of `OWL` and of namespaces under `OWL.Topics` that exist, without `hiding`, `renaming`, `scoped` or `( )`. Module and doc comments. Nothing else: `#eval`, `#print`, `macro`, `macro_rules`, `notation`, `infix`, `syntax`, `elab`, `initialize`, `run_cmd`, `set_option`, `open … in`, `section`, `variable`, `attribute`, `export`, `mutual`, `instance`, `axiom`, `opaque`, `example` and `class` are all rejected, as is any command not named here.
+
+**Declarations** (rules `command`, `declaration`, `modifier`, `deriving`). `Local.lean` declares the cell's types, with `structure` and `inductive`, and must declare `Local`. `Encoding.lean` declares values with `def` and `abbrev`, and must declare `cell`. Cases files add `theorem`. `Interactions.lean` declares values and must declare `interactions`. No declaration takes a modifier, only a doc comment: no attribute, `private`, `protected`, `noncomputable`, `unsafe`, `partial`, `nonrec`, `meta` or `public`. No definition takes parameters, universe parameters, `where`, `termination_by` or `decreasing_by`; a function is written `fun x _ => …`. A structure keeps Lean's constructor and extends nothing, and its fields are written `name : Type`, with no default. An inductive type's constructors take explicit arguments, `(name : Type)`. Types derive only `DecidableEq` and `Repr`, and a definition derives nothing.
+
+**Names** (rules `name` and `shadow`). A cell declares names of one plain word, which shadow no name it could already see, and declares each once. Every name it uses is its own, a variable bound by a `fun` around it, Core's or a topic's (under `OWL`), or one of Lean's in the table `leanNames`: `Bool`, `true`, `false`, `Nat`, `Int`, `String`, `List`, `Option`, `some` and `none`. A name must resolve to exactly one of those, as Lean would resolve it; `_root_` is rejected. A cell does not use `Listed`, which is for topics, nor a structure's constructor (`.mk` or `Foo.mk`): it writes `{ field := value, … }`.
+
+**Terms** (rule `term`). A term is built from the syntax kinds in `termKinds`: application, parentheses, tuples, type ascriptions, structure instances, lists, holes, the `·` of a section, arrows, `if then else`, comparisons, `&&`, `||`, `!`, `¬`, `∧`, `∨`, `+`, `-` and `*`. Every other form is rejected, among them `match`, `let`, `have`, `show`, `do`, `⟨…⟩`, `@`, named arguments, `sorry`, `..` and `with`. A structure instance names every field it gives, `field := value`, and may leave a field out only to take its default, which is how a proof field such as a date's `ok` or a money's `positive` is left to Core.
+
+**Arms** (rule `wildcard`). A definition by cases names one constructor in each arm, as `| .apprentice => …`. An arm `| _ => …`, or one whose pattern is a variable, answers for every kind it does not name, including kinds a later version of the topic adds, so it is rejected everywhere in a cell, not only in a checklist.
+
+**Proofs** (rules `proof` and `tactic`). A case is proved by `by decide` or `by decide +kernel`, and nothing else.
+
+**Literals** (rules `literal`, `basis`, `header`). The forms in the table `forms` are written out field by field, their text and number fields as literals and their periods written out, so the report can read them without running anything:
+
+| Form | Core's | Fields; literals in **bold** |
+| --- | --- | --- |
+| `cite` | `Cite` | **source**, **provision**, **version**, **language**, **quote** |
+| `date` | `Date` | **year**, **month**, **day**: a day of the calendar, in a year from 1 to 9999 |
+| `in-force` | `InForce` | start, optional stop: dates written out or named |
+| `money` | `Money` | **minor**, **currency** |
+| `rate` | `Rate`, `TimeRate` | amount, per *(a period)* |
+| `ratio` | `Ratio` | **num**, **den** |
+| `duration` | `Duration` | **count**, unit *(a period)* |
+| `age` | `Age` | **years**, optional **months** |
+| `rounding` | `Rounding` | **step**, mode |
+| `band` | `Band` | above, rate |
+| `schedule` | `Schedule` | bands, marginal |
+| `route` | `Route` | **seats**, appointment |
+| `vote-threshold` | `VoteThreshold` | share, base, bound |
+| `branch` | `Branch` | **name**, **summary**, basis, outcome, optional searched |
+| `exception` | `Exception` | **name**, **summary**, basis, outcome, applies, optional searched |
+| `precedence` | `Precedence` | **prevails**, **over**, basis |
+| `rule` | `Rule` | inForce, general, optional exceptions and precedence |
+| `cell` | `Cell` | **jurisdiction**, covers, Local, fromStandard, versions, optional needs |
+| `need` | `Need` | **jurisdiction**, topic, optional facts |
+| `interaction` | `Interaction` | **topic**, **upper**, **lower**, mode, basis, inForce |
+| `narrowed` | `Narrowed` | headline, conditions, effective |
+
+A period is a constructor of Core's `Period` written out where it is used, with a numeral for each field it takes: `.year`, `Period.week` or `.workingDay 6`, and not a definition of the cell's own or a variable. The lint reads the constructors and their fields from Core's build, so a period Core adds needs no change here; the report writes a period as `{"case", "per_week"}`, and one with a field other than `perWeek` is rejected until the contract can say it. The target of a delegated answer is written out the same way, with a string literal for each field: `.tier "ZZ/harbour"`, `.body "Agricultural Wages Board"` or `.below`. Structures with no literal field of their own, such as `Tenure`, `Appointment`, `Cohorts` and `Cohort`, need no form: the dates and ages inside a schedule by date of birth are forms of their own.
+
+A basis lists citations, each written out or named by a definition of the cell's own whose value is one; searches are string literals. `cell` is declared `def cell : Cell topic`, where `topic` is a topic's `topic`, written out field by field. A need names a topic's `topic`, and a cell names each other cell once. The header is held to `cell.toml` (rule `toml`): the id, the topic and its version, `covers_from` against the first day of `covers`, and the needs, in the same order.
+
+## The rules for Core, the topics and the queries
+
+These files are not cells: they define what cells use, and a person merges every change to them. The lint holds them to the rules that keep their syntax and their build safe, so that the lint parses them as Lean will, and building them runs no code of theirs.
+
+- **Imports** (rule `import`): Core and topics import only modules of Core and the topics in the same checkout; a query imports any module of the checkout but the audit. Plain `import` lines, as for cells.
+- **Commands** (rule `command`): declarations, module and doc comments, `namespace`, `section`, `end`, `variable`, `universe`, `deriving instance`, `attribute` with the attributes below, and `open A B` of namespaces under `OWL`, also before `in`. Nothing that adds syntax, runs code or changes how Lean checks: no `macro`, `syntax`, `notation`, `elab`, `initialize`, `#eval`, `run_cmd` or `set_option`, and no `open` of Lean's namespaces, which could switch on scoped syntax.
+- **Declarations** (rule `command`): `def`, `abbrev`, `theorem`, `structure`, `class`, `inductive` and `instance`. No `axiom`, `opaque` or `example`.
+- **Modifiers** (rule `modifier`): a doc comment, `private` and `protected`. No `noncomputable`, `meta`, `unsafe`, `partial` or `nonrec`.
+- **Attributes** (rule `attribute`): `simp`, `reducible`, `irreducible`, `inline`, `instance` and `match_pattern`. None of them runs code or adds syntax. `implemented_by`, `extern`, `csimp`, `init`, `export` and every other attribute are rejected.
+- **Tactics** (rule `tactic`): those in `libraryTactics`, proof steps the kernel checks. `native_decide` and `decide +native`, which trust compiled code, are rejected, and so is any tactic not in the list.
+- **Terms** (rule `term`): `sorry` is rejected.
+
+## Extending the tables
+
+Every list above is one table in `Tables.lean`, and no other part of the lint lists forms. A new Core structure that cells write as a literal, and that the report should see, is one entry in `forms`. A new constructor that carries citations is one entry in `constructors`. A new allowed term form, name, class, command, attribute or tactic is one entry in its table. Each change comes with a line here and, for a form the report records, with the contract `lint-report/1`.
+
+## Decisions
+
+These were open in the plan and in `docs/core.md`, and are settled here.
+
+- **The cell rules are stricter than `docs/core.md` asks.** Definitions take no parameters. Structures are written field by field, never with `⟨…⟩`, `.mk`, `with` or `..`. A wildcard arm is rejected everywhere in a cell. A cell's names shadow nothing. A cell uses Lean's names only from `leanNames`.
+- **Forms the merged cells use that `docs/core.md` does not state.** The lint allows them, and the merged cells win where the two differ:
+  - `def cell : Cell topic` after `open OWL OWL.Topics.<…>.V1`, as every merged cell writes it, as well as the topic's full name, which `docs/core.md` names. The lint resolves the name as Lean would and requires it to be exactly one topic's `topic`.
+  - A citation written out in a `Cases.lean`, such as Harbour City's `nationalRate`, which the report lists with the cell's citations.
+  - `abbrev` for a cell's needs and searches.
+  - A top-level definition by cases, such as `def conditions : Kind → Accounted` written with arms.
+- **Periods and targets are written where they are used.** `docs/core.md` asks for a period and a delegated answer's target written out; the lint also rejects one named through a definition of the cell's own, so a reader sees the unit beside the figure. The working days in a law's week are part of a duration's unit in the report, `per_week`, and not an amount, so the number check does not look for them in a quote.
+- **Unknown files.** Any file under `OWL/` that the lint does not know is rejected, not only under `OWL/World/`, and so is every link.
+- **`NOTES.md` is required** in a cell's folder, with the other four files.
+- **Need facts.** A need may ask about facts of its own (Core's `Need.facts`), which `cell.toml` does not record; the report says so with `own_facts`. A cell's needs name each cell once, as Core says; the lint rejects a second need of the same cell.
+- **A pull request that changes Core or a topic** is read with `main`'s syntax and, once its Core and topics pass the lint, with their names, as described above.
+- **Exit status 2** when the lint could not run, so no caller mistakes a crash for a finding.
+
+## Open
+
+- **A compiled file is trusted when it is loaded.** The lint loads Core and the topics from a build: `main`'s, and for a pull request that changes them, the pull request's own, built after its files passed the library rules. Lean reads a compiled file into memory as it is written; a file crafted to exploit that reader could run code in the lint. The files are made by Lean's compiler from files the lint accepted, in a container with no network, so this needs a flaw in Lean, not only a hostile file. The lint itself runs with no network, and only the report's folder is writable to it.
+- **The check stage builds its own lint.** In `ci.yml` and in replay, `lake exe owl-audit lint` builds the pull request's Core and topics before it reads anything. That is the pull request's own code in a job that holds nothing; the verdict's lint is the one that counts.

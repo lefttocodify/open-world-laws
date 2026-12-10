@@ -12,6 +12,7 @@
 
 ## Checks
 
+- [ ] `lake exe owl-audit lint` passes
 - [ ] `lake build --wfail` passes
 - [ ] `lake exe owl-audit axioms` passes
 - [ ] The theorem depends on no axiom beyond `propext`, `Classical.choice` and `Quot.sound`

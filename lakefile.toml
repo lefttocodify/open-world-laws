@@ -31,10 +31,14 @@ globs = ["OWL.Queries.+"]
 name = "Audit"
 globs = ["OWL.Audit.+"]
 
-# The checks as one program, run after the build: `lake exe owl-audit axioms`.
-# It needs the libraries it reads, so `lake exe` builds them first and the
-# program never reads a compiled file older than its source.
+# The checks as one program. `lake exe owl-audit lint` reads the other files as
+# text before anything builds them, with the syntax of Core and the topics, so
+# `lake exe` builds those two first and nothing else. `lake exe owl-audit
+# axioms` reads the compiled package, so it runs after `lake build`.
 [[lean_exe]]
 name = "owl-audit"
 root = "OWL.Audit.Main"
-needs = ["Core", "Topics", "World", "Queries"]
+needs = ["Core", "Topics"]
+# Loading the syntax of Core and the topics runs Lean's own start-up code, some of
+# it through Lean's interpreter, which needs the program's symbols exported.
+supportInterpreter = true
