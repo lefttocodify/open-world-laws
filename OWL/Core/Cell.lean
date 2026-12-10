@@ -24,9 +24,9 @@ the cell covers it returns the `outside-coverage` branch with a gap blocker, and
 extrapolates. `Cell.answer` answers the comparable question for given standard facts.
 
 A `Placed` cell has its needs filled on each date: this is how cells are composed. `Need.fill`
-takes a placed cell's answer to the standard question, and only from a cell of the jurisdiction
-the need names. Queries build placed cells from the registry of cells; a case can give the
-answers it needs directly in the cell's `Local` facts.
+takes a placed cell's answer for the facts the need asks about, and only from a cell of the
+jurisdiction the need names. Queries build placed cells from the registry of cells; a case can
+give the answers it needs directly in the cell's `Local` facts.
 
 What a later lint relies on: each cell's `Encoding.lean` defines `cell` as a literal structure
 instance of `Cell` applied to its topic by full name, whose `jurisdiction` and `covers` match its
@@ -118,9 +118,9 @@ def answer (p : Placed t) (d : Date) (f : t.Facts) : Outcome t.Answer :=
 
 end Placed
 
-/-- The answer a need takes from a placed cell on a date: its answer to the standard question,
-when it is a cell of the jurisdiction the need names, and the missing fact otherwise. -/
+/-- The answer a need takes from a placed cell on a date: its answer for the facts the need asks
+about, when it is a cell of the jurisdiction the need names, and the missing fact otherwise. -/
 def Need.fill (n : Need) (p : Placed n.topic) (d : Date) : Outcome n.topic.Answer :=
-  if p.cell.jurisdiction == n.jurisdiction then (p.standard d).2 else n.missing
+  if p.cell.jurisdiction == n.jurisdiction then p.answer d n.facts else n.missing
 
 end OWL
