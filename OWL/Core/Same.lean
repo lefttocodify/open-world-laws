@@ -72,6 +72,16 @@ the other. -/
 def reasons (xs ys : List Blocker) : Bool :=
   xs.all (fun x => ys.any (Blocker.sameKind x)) && ys.all (fun y => xs.any (Blocker.sameKind y))
 
+/-- Whether two outcomes mean the same as the module comment describes, with their values
+compared by `f`, such as `Same.sets` for a list whose order means nothing. -/
+def outcomesBy {α : Type} (f : α → α → Bool) : Outcome α → Outcome α → Bool
+  | .determined a _ _, .determined b _ _ => f a b
+  | .undetermined xs _, .undetermined ys _ => Same.reasons xs ys
+  | .notApplicable .., .notApplicable .. => true
+  | .noRule .., .noRule .. => true
+  | .delegated s _ _, .delegated t _ _ => decide (s = t)
+  | _, _ => false
+
 end Same
 
 /-- Lists mean the same when they have the same values, place by place. -/
@@ -86,13 +96,6 @@ instance {α : Type} [Same α] : Same (Option α) where
 
 /-- Outcomes mean the same as the module comment describes: same case, and the same values,
 kinds of reason or target. -/
-instance {α : Type} [Same α] : Same (Outcome α) where
-  same
-    | .determined a _ _, .determined b _ _ => Same.same a b
-    | .undetermined xs _, .undetermined ys _ => Same.reasons xs ys
-    | .notApplicable .., .notApplicable .. => true
-    | .noRule .., .noRule .. => true
-    | .delegated s _ _, .delegated t _ _ => decide (s = t)
-    | _, _ => false
+instance {α : Type} [Same α] : Same (Outcome α) := ⟨Same.outcomesBy Same.same⟩
 
 end OWL
