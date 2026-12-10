@@ -84,14 +84,12 @@ jobs:
           path: ${{ runner.temp }}/lint/lint-report.json
           if-no-files-found: ignore
           retention-days: 7
+      # As in the verdict: the build can write only .lake, and what it wrote is
+      # read again as data, by Lean's kernel and the axiom audit, read-only.
       - name: Build the package with warnings as errors, with no network
-        run: >-
-          docker run --rm --network none --user "$(id -u):$(id -g)"
-          --volume "$PWD:/work" --workdir /work owl-build lake build --wfail
-      - name: Check every declaration's axioms, with no network
-        run: >-
-          docker run --rm --network none --user "$(id -u):$(id -g)"
-          --volume "$PWD:/work" --workdir /work owl-build lake exe owl-audit axioms
+        run: python3 tools/ci/jobs.py build --staged "$PWD" --image owl-build
+      - name: Check the compiled files again with Lean's kernel and the audit, with no network
+        run: python3 tools/ci/jobs.py recheck --staged "$PWD" --image owl-build
 
   commits:
     name: commits

@@ -177,6 +177,41 @@ class CheckTree(unittest.TestCase):
         self.assertEqual(command[:5], ("docker", "run", "--rm", "--network", "none"))
         self.assertEqual(command[-5:], ("owl-build", "lake", "exe", "owl-audit", "lint"))
 
+    def test_the_kernel_replays_the_compiled_modules_before_the_audit(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / "OWL/Core.lean", "-- Core\n")
+            write(root / "OWL/World/ZZ/Cells/A/Encoding.lean", "-- a cell\n")
+            write(root / "OWL/Audit/Main.lean", "-- the audit\n")
+            runner = Recorder()
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, [])
+        kernel = (*checks.KERNEL_CHECK, "OWL.Core", "OWL.World")
+        self.assertEqual(
+            runner.commands, [checks.LINT, checks.LAKE_BUILD, kernel, checks.AXIOM_AUDIT]
+        )
+
+    def test_no_audit_after_the_kernel_rejects_a_declaration(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / "OWL/Core.lean", "-- Core\n")
+            runner = Recorder(failing=["leanchecker"])
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, ["kernel check"])
+        self.assertNotIn(checks.AXIOM_AUDIT, runner.commands)
+
+    def test_the_kernel_check_in_an_image_has_no_network(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "OWL/Core.lean", "-- Core\n")
+            kernel = checks.kernel_check(root)
+            assert kernel is not None
+            command = checks.build_command(root, "owl-build", kernel)
+        self.assertEqual(command[:5], ("docker", "run", "--rm", "--network", "none"))
+        self.assertEqual(command[-4:], ("lake", "env", "leanchecker", "OWL.Core"))
+
     def test_no_audit_where_the_package_does_not_declare_it(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

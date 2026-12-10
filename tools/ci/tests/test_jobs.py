@@ -22,6 +22,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import jobs
+from owllib import compiled
 from owllib.checks.base import FAILED, PASSED, Outcome
 from owllib.github import GitHub, GitHubError
 from owllib.tests import owl_testing
@@ -94,6 +95,11 @@ class Runner(unittest.TestCase):
     def calls(self, _: str) -> GitHub:
         """Return the fake's calls, for any repository."""
         return self.github.github()
+
+
+def volumes(command: Sequence[str]) -> list[str]:
+    """Return the folders a container command mounts, as `--volume` gives them."""
+    return [command[i + 1] for i, part in enumerate(command) if part == "--volume"]
 
 
 def quietly(job: Any, *arguments: Any, **options: Any) -> tuple[int, str]:  # noqa: ANN401
@@ -369,7 +375,7 @@ class Lint(Runner):
         self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
         self.assertIn(f"{self.main}:/main:ro", command)
         self.assertIn(f"{self.staged}:/work:ro", command)
-        self.assertEqual(command[command.index("owl-build") + 1], jobs.MAIN_LINT)
+        self.assertEqual(command[command.index("owl-build") + 1], jobs.MAIN_AUDIT)
         self.assertNotIn("--names", command)
         status, _ = self.lint([1], [owl_testing.LINT_REJECTED])
         self.assertEqual(status, 1)
@@ -386,8 +392,10 @@ class Lint(Runner):
         first, build, second = self.commands
         self.assertNotIn("--names", first)
         self.assertEqual(build[-4:], ["lake", "build", "Core", "Topics"])
-        self.assertIn(f"{self.staged}/lakefile.toml:/work/lakefile.toml:ro", build)
-        self.assertIn(f"{self.staged}/OWL/Audit:/work/OWL/Audit:ro", build)
+        self.assertEqual(
+            volumes(build), [f"{self.staged}:/work:ro", f"{self.staged}/.lake:/work/.lake"]
+        )
+        self.assertTrue((self.staged / ".lake").is_dir())
         self.assertEqual(second[second.index("--names") + 1], jobs.STAGED_LIBRARY)
         self.assertIn(f"{self.staged}:/work:ro", second)
 
@@ -491,6 +499,125 @@ class Image(Runner):
         status, printed = quietly(jobs.command_image_label, arguments, self.environ())
         self.assertEqual(status, 0)
         self.assertEqual(printed, f"owl.build-inputs={jobs.image_inputs(self.root)}\n")
+
+
+class Build(Runner):
+    def test_the_build_can_write_only_lake(self) -> None:
+        staged = self.place / "lean"
+        staged.mkdir()
+        commands: list[list[str]] = []
+
+        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
+            del extra
+            commands.append(list(command))
+            return 0
+
+        arguments = argparse.Namespace(staged=staged, image="owl-build")
+        status, _ = quietly(jobs.command_build, arguments, self.environ(), runner=runner)
+        self.assertEqual(status, 0)
+        [command] = commands
+        self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertEqual(volumes(command), [f"{staged}:/work:ro", f"{staged}/.lake:/work/.lake"])
+        self.assertEqual(command[-3:], ["lake", "build", "--wfail"])
+        self.assertTrue((staged / ".lake").is_dir())
+
+    def test_a_failed_build_fails(self) -> None:
+        arguments = argparse.Namespace(staged=self.place, image="owl-build")
+        status, _ = quietly(
+            jobs.command_build, arguments, self.environ(), runner=lambda command, extra: 1
+        )
+        self.assertEqual(status, jobs.FAILED)
+
+
+class Recheck(Runner):
+    """The re-check of what the build wrote, with a stand-in for the containers."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.main = self.place / "main"
+        self.staged = self.place / "lean"
+        for folder in (self.main, self.staged):
+            write(folder / "OWL/Core.lean", "-- Core\n")
+            write(folder / "OWL/Topics/Labor/MinimumWage/V1.lean", "-- a topic\n")
+            write(folder / "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean", "-- a cell\n")
+            write(folder / "OWL/Audit/Main.lean", "-- the audit\n")
+            for name in ("OWL/Core.olean", "OWL/Topics/Labor/MinimumWage/V1.olean"):
+                write(folder / compiled.LIBRARY / name, f"compiled {name}\n")
+        cell = "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.olean"
+        write(self.staged / compiled.LIBRARY / cell, "a cell, compiled\n")
+        self.commands: list[list[str]] = []
+        self.failing = ""
+        self.roots = ["OWL.Core", "OWL.Topics", "OWL.World"]
+
+    def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
+        """Record a command; fail the one that holds the failing word."""
+        self.assertEqual(extra, {})
+        self.commands.append(list(command))
+        return 1 if self.failing and self.failing in command else 0
+
+    def recheck(self, *, main: bool = True) -> tuple[int, str]:
+        arguments = argparse.Namespace(
+            main=self.main if main else None, staged=self.staged, image="owl-build"
+        )
+        return quietly(jobs.command_recheck, arguments, self.environ(), runner=self.runner)
+
+    def test_the_kernel_then_mains_audit_read_the_build_read_only(self) -> None:
+        status, printed = self.recheck()
+        self.assertEqual(status, 0, printed)
+        self.assertIn("compiled files are main's, byte for byte", printed)
+        kernel, audit = self.commands
+        self.assertEqual(kernel[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertEqual(volumes(kernel), [f"{self.staged}:/work:ro"])
+        self.assertEqual(
+            kernel[kernel.index("owl-build") + 1 :],
+            ["env", f"LEAN_PATH={jobs.STAGED_LIBRARY}", "leanchecker", *self.roots],
+        )
+        self.assertEqual(audit[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertEqual(volumes(audit), [f"{self.main}:/main:ro", f"{self.staged}:/work:ro"])
+        self.assertEqual(audit[audit.index("owl-build") + 1 :], [jobs.MAIN_AUDIT, "axioms"])
+
+    def test_a_compiled_core_that_is_not_mains_fails_before_anything_runs(self) -> None:
+        library = self.staged / compiled.LIBRARY
+        write(library / "OWL/Core.olean", "compiled by a build that ran code\n")
+        write(library / "OWL/Core/Extra.olean", "a module no source names\n")
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(self.commands, [])
+        self.assertIn(
+            f"::error::{compiled.LIBRARY}/OWL/Core.olean: differs from main's build", printed
+        )
+        self.assertIn(
+            f"::error::{compiled.LIBRARY}/OWL/Core/Extra.olean: written by the pull request's",
+            printed,
+        )
+
+    def test_a_changed_core_is_left_to_the_kernel_and_the_audit(self) -> None:
+        write(self.staged / "OWL/Core.lean", "-- Core, changed\n")
+        write(self.staged / compiled.LIBRARY / "OWL/Core.olean", "Core, changed, compiled\n")
+        status, _ = self.recheck()
+        self.assertEqual(status, 0)
+        self.assertEqual(len(self.commands), 2)
+
+    def test_without_main_the_checkouts_own_audit_runs_read_only(self) -> None:
+        write(self.staged / compiled.LIBRARY / "OWL/Core.olean", "the checkout's own\n")
+        status, _ = self.recheck(main=False)
+        self.assertEqual(status, 0)
+        audit = self.commands[-1]
+        self.assertEqual(volumes(audit), [f"{self.staged}:/work:ro"])
+        self.assertEqual(audit[-2:], [jobs.OWN_AUDIT, "axioms"])
+
+    def test_a_declaration_the_kernel_rejects_fails_before_the_audit(self) -> None:
+        self.failing = "leanchecker"
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(len(self.commands), 1)
+        self.assertIn("Lean's kernel rejected", printed)
+
+    def test_a_failed_audit_fails(self) -> None:
+        self.failing = jobs.MAIN_AUDIT
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("The axiom audit failed", printed)
 
 
 class Stage(Runner):

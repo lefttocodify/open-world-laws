@@ -19,8 +19,9 @@
         in the image with no network, and write its report to OUT/lint-report.json.
         Both folders are read-only to it. When the pull request changes Core or a
         topic and the lint finds nothing wrong in those files, it builds them in
-        the staged folder and reads everything again with their names, still with
-        main's syntax, since its cells may use what they add. Nothing else is built.
+        the staged folder, which is read-only to the build but for .lake, and
+        reads everything again with their names, still with main's syntax, since
+        its cells may use what they add. Nothing else is built.
 
     python3 tools/ci/jobs.py image --tag TAG
         Make the build image TAG: pull main's published image, with no
@@ -30,6 +31,19 @@
     python3 tools/ci/jobs.py image-label
         Print the label the image workflow writes on the image it publishes: the
         digest of the Dockerfile and lean-toolchain it was built from.
+
+    python3 tools/ci/jobs.py build --staged FOLDER --image IMAGE
+        Build the folder with warnings as errors, in the image with no network.
+        The folder is read-only to the build but for .lake, so its sources and
+        tooling stay as they were staged.
+
+    python3 tools/ci/jobs.py recheck --staged FOLDER [--main FOLDER] --image IMAGE
+        Check what the build wrote, as data, in the image with no network, with
+        both folders read-only. With --main, the compiled files of Core and the
+        topics must be main's, byte for byte, when the pull request does not
+        change them, and the axiom audit is the program main's checkout built.
+        Then Lean's kernel replays every compiled module but the audit's
+        (leanchecker), and the axiom audit walks every declaration.
 
     python3 tools/ci/jobs.py pending
         Set the commit status "verdict" on the head of the pull request in the
@@ -74,6 +88,7 @@ import json
 import os
 import subprocess
 import sys
+import time
 import tomllib
 from collections.abc import Callable, Mapping, Sequence
 from datetime import UTC, datetime
@@ -82,7 +97,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from owllib import claimjob, environment, exported, lintreport, verdict, world
+from owllib import claimjob, compiled, environment, exported, lintreport, verdict, world
 from owllib.gitdata import GitError
 from owllib.github import GitHub, GitHubError
 from owllib.verdict import Request, VerdictError
@@ -367,12 +382,15 @@ def export_command(root: Path, out: Path, image: str | None) -> list[str]:
 
 
 LINT_REPORT = "lint-report.json"
-# The program main's checkout builds, and the build of Core and the topics it reads
-# names from when a pull request changes them, as the containers see them.
-MAIN_LINT = "/main/.lake/build/bin/owl-audit"
+# The audit program main's checkout builds, the lint and the axiom audit, and the
+# build of Core and the topics it reads names from when a pull request changes
+# them, as the containers see them.
+MAIN_AUDIT = "/main/.lake/build/bin/owl-audit"
 STAGED_LIBRARY = "/work/.lake/build/lib/lean"
+# The audit program a checkout builds for itself, as the container sees it. Only
+# the check stage runs it, which runs the pull request's code anyway.
+OWN_AUDIT = "/work/.lake/build/bin/owl-audit"
 LIBRARY_PATHS = ("OWL/Core.lean", "OWL/Core/", "OWL/Topics/")
-TOOLING_MOUNTS = ("lakefile.toml", "lean-toolchain", "OWL/Audit")
 # The tag the image workflow publishes from main, the label it writes on the image,
 # and the files that label digests: those the image is built from.
 PUBLISHED_TAG = "main"
@@ -414,19 +432,33 @@ def lint_command(
     """Return the command that runs main's lint over the staged files, read-only."""
     if image is None:
         program = str(main / ".lake" / "build" / "bin" / "owl-audit")
-        library = str(staged / ".lake" / "build" / "lib" / "lean")
+        library = str(staged / compiled.LIBRARY)
         root, report = str(staged), str(out / LINT_REPORT)
     else:
-        program, library, root, report = MAIN_LINT, STAGED_LIBRARY, "/work", f"/out/{LINT_REPORT}"
+        program, library, root, report = MAIN_AUDIT, STAGED_LIBRARY, "/work", f"/out/{LINT_REPORT}"
     mounts = (f"{main}:/main:ro", f"{staged}:/work:ro", f"{out}:/out")
     extra = ["--names", library] if names else []
     return in_image(image, mounts, [program, "lint", "--root", root, "--report", report, *extra])
 
 
+def build_mounts(staged: Path) -> tuple[str, str]:
+    """Return the mounts of a build of the staged files: read-only, but for `.lake`.
+
+    The build writes its compiled files and nothing else, so the sources, the
+    lakefile, the toolchain and the audit's sources stay as they were staged.
+    The `.lake` folder must exist before the container starts.
+    """
+    return (f"{staged}:/work:ro", f"{staged / '.lake'}:/work/.lake")
+
+
 def library_build_command(staged: Path, image: str | None) -> list[str]:
-    """Return the command that builds the staged Core and topics, with main's tooling read-only."""
-    mounts = (f"{staged}:/work", *(f"{staged / path}:/work/{path}:ro" for path in TOOLING_MOUNTS))
-    return in_image(image, mounts, ["lake", "build", "Core", "Topics"])
+    """Return the command that builds the staged Core and topics."""
+    return in_image(image, build_mounts(staged), ["lake", "build", "Core", "Topics"])
+
+
+def build_command(staged: Path, image: str | None) -> list[str]:
+    """Return the command that builds the staged files, with warnings as errors."""
+    return in_image(image, build_mounts(staged), ["lake", "build", "--wfail"])
 
 
 def lint_once(runner: Runner, command: Sequence[str]) -> int | None:
@@ -468,11 +500,89 @@ def command_lint(
         print(f"::error::{problem}")
         return FAILED
     print("The pull request changes Core or the topics: building them, to read its cells again.")
+    (staged / ".lake").mkdir(exist_ok=True)
     if runner(library_build_command(staged, image), {}) != 0:
         print("::error::The pull request's Core and topics do not build.")
         return FAILED
     status = lint_once(runner, lint_command(main, staged, out, image, names=True))
     return FAILED if status is None else status
+
+
+def command_build(
+    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+) -> int:
+    """Build the staged files with warnings as errors, where the build can write only `.lake`."""
+    del environ
+    (arguments.staged / ".lake").mkdir(exist_ok=True)
+    return 0 if runner(build_command(arguments.staged, arguments.image), {}) == 0 else FAILED
+
+
+def kernel_command(staged: Path, roots: Sequence[str], image: str) -> list[str]:
+    """Return the command that replays the staged compiled files through Lean's kernel.
+
+    `leanchecker`, from the image's toolchain, replays every declaration of each
+    compiled module whose name starts with one of `roots`, against the modules it
+    imports, from a read-only mount.
+    """
+    command = ["env", f"LEAN_PATH={STAGED_LIBRARY}", "leanchecker", *roots]
+    return in_image(image, (f"{staged}:/work:ro",), command)
+
+
+def axioms_command(main: Path | None, staged: Path, image: str) -> list[str]:
+    """Return the command that runs the axiom audit over the staged build, read-only.
+
+    With `main`, it is main's program, built before any file of the pull request
+    was present, in a folder the build never saw; without it, the checkout's own.
+    """
+    if main is None:
+        return in_image(image, (f"{staged}:/work:ro",), [OWN_AUDIT, "axioms"])
+    return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, "axioms"])
+
+
+def timed(runner: Runner, command: Sequence[str]) -> tuple[int, float]:
+    """Run a command and return its status and the seconds it took."""
+    start = time.monotonic()
+    status = runner(command, {})
+    return status, time.monotonic() - start
+
+
+def command_recheck(
+    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+) -> int:
+    """Check what the build wrote, as data, with programs it could not reach.
+
+    When the pull request leaves Core and the topics as they are, their compiled
+    files must be main's, byte for byte. Then Lean's kernel replays every compiled
+    module but the audit's, and the axiom audit walks every declaration.
+    """
+    del environ
+    main, staged, image = arguments.main, arguments.staged, arguments.image
+    if main is not None and not changes_library(main, staged):
+        problems = compiled.library_differences(main / compiled.LIBRARY, staged / compiled.LIBRARY)
+        for problem in problems:
+            print(f"::error::{problem}")
+        if problems:
+            print(
+                "::error::The pull request leaves Core and the topics as they are, yet its build "
+                "wrote other compiled files for them than main's build."
+            )
+            return FAILED
+        print("Core and the topics: the build's compiled files are main's, byte for byte.")
+    roots = compiled.checked_roots(staged)
+    if not roots:
+        print("::error::There is no module under OWL/ to check.")
+        return FAILED
+    status, seconds = timed(runner, kernel_command(staged, roots, image))
+    if status != 0:
+        print("::error::Lean's kernel rejected a compiled declaration, or could not run.")
+        return FAILED
+    print(f"Lean's kernel replayed every declaration under {', '.join(roots)} in {seconds:.0f} s.")
+    status, seconds = timed(runner, axioms_command(main, staged, image))
+    if status != 0:
+        print("::error::The axiom audit failed, or could not run.")
+        return FAILED
+    print(f"The axiom audit read the compiled package in {seconds:.0f} s.")
+    return 0
 
 
 def published_image(environ: Mapping[str, str]) -> str | None:
@@ -625,6 +735,15 @@ def build_parser() -> argparse.ArgumentParser:
     image.set_defaults(handler=command_image)
     label = jobs.add_parser("image-label", help="print the label of the image main publishes")
     label.set_defaults(handler=command_image_label)
+    build = jobs.add_parser("build", help="build the staged files, which only .lake is written to")
+    build.add_argument("--staged", type=Path, required=True, help="the staged files")
+    build.add_argument("--image", required=True, help="the build image")
+    build.set_defaults(handler=command_build)
+    recheck = jobs.add_parser("recheck", help="check the compiled files again, as data")
+    recheck.add_argument("--main", type=Path, help="main's checkout, with its audit program")
+    recheck.add_argument("--staged", type=Path, required=True, help="the built files")
+    recheck.add_argument("--image", required=True, help="the build image")
+    recheck.set_defaults(handler=command_recheck)
     pending = jobs.add_parser("pending", help="mark the verdict pending before it is judged")
     pending.set_defaults(handler=command_pending)
     judge = jobs.add_parser("verdict", help="decide and report the verdict")
