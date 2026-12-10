@@ -4,6 +4,23 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Open World Laws</title>
+    <link rel="icon" href="favicon.ico" sizes="48x48">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#0B0A12">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Open World Laws">
+    <meta property="og:description" content="Open World Laws is being set up to encode the world’s written law in Lean 4, one topic in one jurisdiction at a time; nothing is encoded yet.">
+    <meta property="og:image" content="https://lefttocodify.com/social-card.png">
+    <meta property="og:image:width" content="1280">
+    <meta property="og:image:height" content="640">
+    <meta property="og:image:alt" content="Open World Laws: the world’s written law, in Lean 4">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Open World Laws">
+    <meta name="twitter:description" content="Open World Laws is being set up to encode the world’s written law in Lean 4, one topic in one jurisdiction at a time; nothing is encoded yet.">
+    <meta name="twitter:image" content="https://lefttocodify.com/social-card.png">
+    <meta name="twitter:image:alt" content="Open World Laws: the world’s written law, in Lean 4">
     <style>
       body {
         font-family: system-ui, sans-serif;
@@ -14,6 +31,8 @@
         color: #1a1a1a;
         background: #fafafa;
       }
+      h1 { margin: 0 0 2rem; }
+      h1 img { display: block; max-width: 100%; height: auto; }
       a { color: inherit; }
       small { color: #555; }
       @media (prefers-color-scheme: dark) {
@@ -23,7 +42,12 @@
     </style>
   </head>
   <body>
-    <h1>Open World Laws</h1>
+    <h1>
+      <picture>
+        <source srcset="logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="logo.svg" alt="Open World Laws" width="420" height="83">
+      </picture>
+    </h1>
     <p>Open World Laws is being set up to encode the world&rsquo;s written law in Lean 4, one topic in one jurisdiction at a time; nothing is encoded yet.</p>
     <p><a href="https://github.com/lefttocodify/open-world-laws">github.com/lefttocodify/open-world-laws</a></p>
     <p><small>Not legal advice and not an official statement of any law. This project encodes what written texts say. It says nothing about how courts or officials apply them. <a href="https://github.com/lefttocodify/open-world-laws/blob/main/DISCLAIMER.md">Disclaimer</a></small></p>
