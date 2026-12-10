@@ -9,11 +9,12 @@ from __future__ import annotations
 
 import argparse
 import sys
+import webbrowser
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from owllib import checks, environment, mirror
+from owllib import checks, environment, mirror, pin, request
 from owllib.checks import base as check_base
 from owllib.checks.scope import KINDS
 from owllib.gitdata import GitError, Repository
@@ -166,6 +167,36 @@ def command_check(arguments: argparse.Namespace) -> int:
     return report(checks.run(context, [arguments.name] if arguments.name else []))
 
 
+def command_request_source(arguments: argparse.Namespace) -> int:
+    """Check a request for law text against the registry; open the mirror's form, filled in."""
+    wanted = request.Request(
+        arguments.jurisdiction, arguments.link, arguments.norm, arguments.provisions, arguments.why
+    )
+    try:
+        repo = pin.read(arguments.root).repo
+        approved = request.publishers(arguments.root, wanted.jurisdiction)
+        request.check_link(wanted.link, wanted.jurisdiction, approved)
+    except (pin.PinError, request.RequestError) as error:
+        print(f"owl request-source: {error}")
+        return FAILED
+    address = request.form_address(repo, wanted)
+    print(address)
+    missing = [
+        name
+        for name, value in (("--provisions", wanted.provisions), ("--why", wanted.why))
+        if not value
+    ]
+    if missing:
+        print(f"The form asks for what you left out ({', '.join(missing)}); fill it in there.")
+    print(
+        "Read the form, tick its last box once you have looked for the text in the "
+        "mirror's manifest, and submit it."
+    )
+    if not arguments.no_browser and not webbrowser.open(address):
+        print("No browser opened; open the address above.")
+    return 0
+
+
 def command_pending(arguments: argparse.Namespace) -> int:
     """Say that a command is not built yet, and what it waits for."""
     pending = PENDING[arguments.command]
@@ -211,6 +242,21 @@ def build_parser() -> argparse.ArgumentParser:
         "--all", action="store_true", help="schema: check every declaration, not only changed ones"
     )
     check.set_defaults(handler=command_check)
+
+    source = commands.add_parser(
+        "request-source",
+        help="open the text mirror's form to ask for law text, filled in",
+        description=command_request_source.__doc__,
+    )
+    source.add_argument("jurisdiction", help="the jurisdiction id, such as ES or US-WA/seattle")
+    source.add_argument("link", help="the publisher's own page for the text")
+    source.add_argument("--norm", default="", help="the norm, for the title")
+    source.add_argument(
+        "--provisions", default="", help="the provisions you need, such as article 27"
+    )
+    source.add_argument("--why", default="", help="what you need the text for")
+    source.add_argument("--no-browser", action="store_true", help="print the address only")
+    source.set_defaults(handler=command_request_source)
 
     for name, pending in PENDING.items():
         command = commands.add_parser(
