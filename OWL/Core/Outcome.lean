@@ -12,8 +12,8 @@ something false.
 - `notApplicable`: the institution the question is about does not exist here, as the text that
   sets up what exists instead shows.
 - `noRule`: there is no written rule on this at this tier. The outcome lists the official indexes
-  searched and the terms used, and cites an authoritative statement that there is no rule where
-  one exists.
+  searched and the terms used, and cites what was read on the point and found silent: the nearest
+  provisions, or a statement by an authority that there is no rule, where one exists.
 - `delegated`: another tier or another body sets the rule, or every tier below this one sets it
   for itself, and the answer cites the text that leaves it to them.
 
@@ -50,8 +50,9 @@ inductive Outcome (α : Type) where
   sets up what exists instead. -/
   | notApplicable (why : String) (basis : List Cite) (cited : basis ≠ [] := by simp)
   /-- No written rule on this at this tier: `searched` lists the official indexes searched and
-  the terms used, and `evidence` cites an authoritative statement that there is no rule, where
-  one exists. -/
+  the terms used, and `evidence` cites what was read on the point and found silent, the nearest
+  provisions, or a statement by an authority that there is no rule, where one exists. It is empty
+  where there is neither. -/
   | noRule (searched : List String) (evidence : List Cite) (made : searched ≠ [] := by simp)
   /-- The rule is set by another tier or body; `basis` cites the text that leaves it to them. -/
   | delegated (to : Target) (basis : List Cite) (cited : basis ≠ [] := by simp)
