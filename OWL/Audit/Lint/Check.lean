@@ -156,22 +156,45 @@ def targetWritten (scope : Scope) (stx : Syntax) : Bool :=
 
 /-! ## Names -/
 
+/-- Check the words of a field access, such as `answer` in `cell.answer`, or of a leading-dot name,
+such as `hour` in `.hour`. Lean chooses the declaration each word means by the type of the value
+before it, which the lint does not know, so each must be a word that Core, a topic or the cell
+declares (`Scope.allows`). -/
+def checkWords (stx : Syntax) (words : List String) : CheckM Unit := do
+  let s := (← get).scope
+  for word in words do
+    unless s.allows word do
+      flag stx "name" s!"`.{word}` is not a name that Core, the topics or the cell declares; a \
+        field access or a leading-dot name ends in one of theirs, or in a numeral such as `.1`"
+
 /-- Check a name used in a term. -/
 def checkName (stx : Syntax) (id : Name) : CheckM Unit := do
   let s := (← get).scope
-  if s.isBound id then return
+  if s.isBound id then
+    checkWords stx (id.components.drop 1 |>.map (·.toString))
+    return
   if id.components.contains `_root_ then
     flag stx "name" s!"`{id}` reaches outside the namespaces a cell reads; drop `_root_`"
     return
   match s.resolve id with
   | [] => flag stx "name" s!"`{id}` names nothing in Lean's library, Core, the topics or the \
       cell's own files"
-  | [(n, _)] =>
+  | [(n, fields)] =>
     unless s.own.contains n do
       if let some why := libraryNameProblem s.env n then flag stx "name" why
+    checkWords stx fields
   | several =>
     flag stx "name" s!"`{id}` could mean any of {several.map (s!"`{·.1}`")}; Lean would choose \
       by type and the lint cannot, so rename the cell's own"
+
+/-- Check a leading-dot name, such as `.hour` or `.determined`: not a structure's constructor, and
+words the cell may end a name in. -/
+def checkDotIdent (stx : Syntax) : CheckM Unit := do
+  let id := (child stx 1).getId
+  if id.components.contains `mk then
+    flag stx "name" "`.mk` builds a structure without naming its fields; write \
+      `{ field := value, … }`"
+  else checkWords stx (id.components.map (·.toString))
 
 /-- Check a name a declaration introduces, and add it to the cell's names. A cell's names are plain
 words, and none may shadow a name it could otherwise mean. -/
@@ -191,6 +214,9 @@ def declare (stx : Syntax) (id : Name) (inside : Name := .anonymous) : CheckM Un
     | [] => pure ()
     | found =>
       flag stx "shadow" s!"`{id}` would shadow {found.map (s!"`{·}`")}; choose another name"
+  else if s.libraryWords.contains id.toString && !s.words.contains id.toString then
+    flag stx "shadow" s!"`{id}` is a word Lean's library uses for its own types, which a field \
+      access through it could reach; choose another name"
   if s.own.contains full then
     flag stx "name" s!"`{id}` is declared twice"
   modify fun st => { st with scope := { st.scope with own := st.scope.own.insert full } }
@@ -243,15 +269,15 @@ partial def checkTerm (stx : Syntax) : CheckM Unit := do
   | .ident _ _ id _ => checkName stx id
   | .node _ k args =>
     if literalKinds.contains k then return
-    if k == ``Lean.Parser.Term.dotIdent then
-      let id := (child stx 1).getId
-      if id.components.contains `mk then
-        flag stx "name" "`.mk` builds a structure without naming its fields; write \
-          `{ field := value, … }`"
+    if k == ``Lean.Parser.Term.dotIdent then checkDotIdent stx
     else if k == ``Lean.Parser.Term.structInst then checkInstance stx
     else if k == ``Lean.Parser.Term.fun then checkFun stx
     else if k == ``Lean.Parser.Term.byTactic then checkProof stx
-    else if k == ``Lean.Parser.Term.proj then checkTerm (child stx 0)
+    else if k == ``Lean.Parser.Term.proj then
+      checkTerm (child stx 0)
+      let field := child stx 2
+      unless field.getKind == `fieldIdx do
+        checkWords field (field.getId.components.map (·.toString))
     else if k == ``Lean.Parser.Term.optEllipsis then
       unless args.all (·.isNone) do
         flag stx "term" "`..` leaves fields to their defaults; write every field"
@@ -360,7 +386,7 @@ def checkArms (alts : Syntax) : CheckM Unit := do
   for alt in parts (child alts 0) do
     for patterns in parts (child alt 1) do
       for pattern in parts patterns do
-        if pattern.getKind == ``Lean.Parser.Term.dotIdent then pure ()
+        if pattern.getKind == ``Lean.Parser.Term.dotIdent then checkDotIdent pattern
         else if pattern.isAtom then pure ()
         else if pattern.getKind == ``Lean.Parser.Term.hole || pattern.isIdent then
           flag pattern "wildcard" "an arm answers for every case it does not name; name each \

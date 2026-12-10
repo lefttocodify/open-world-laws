@@ -161,12 +161,17 @@ structure Libraries where
   grammar : Environment
   /-- The build whose Core and topics names, topics and imports resolve against. -/
   names : Environment
+  /-- The words a field access or a leading-dot name may end in, from the build of `names`. -/
+  words : Std.HashSet String
+  /-- The words Lean's library declares for its types, from the same build. -/
+  libraryWords : Std.HashSet String
 
 /-- Read one file: parse it, check its imports and commands, and collect its definitions. -/
 def lintFile (libs : Libraries) (root : FilePath) (path : String) (role : Role) (ns : Name)
     (own : NameSet) (allowed : Name → Option String) (required : List Name) (declares : List Name) :
     IO FileResult := do
-  let scope : Scope := { env := libs.names, ns, own }
+  let scope : Scope :=
+    { env := libs.names, ns, own, words := libs.words, libraryWords := libs.libraryWords }
   let input ← try IO.FS.readFile (root / path) catch _ =>
     return { scope, problems := #[{ place := { file := path }, rule := "file",
                                     message := "the file is not UTF-8 text" }] }
@@ -298,7 +303,9 @@ def runLint (args : List String) : IO UInt32 := do
   let names ← match options.names with
     | some dir => loadSyntax dir
     | none => pure syntaxEnv
-  let libs : Libraries := { grammar := syntaxEnv, names }
+  let libs : Libraries :=
+    { grammar := syntaxEnv, names, words := ← declaredWords names
+      libraryWords := libraryWords names }
   let root := options.root
   let tree ← readTree root
   let mut problems := tree.problems

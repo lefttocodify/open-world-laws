@@ -15,6 +15,13 @@ namespaces around it, then at the name as written, then in the opened namespaces
 same, and goes further in one way: where a name could mean more than one declaration, Lean would
 choose by type, and the lint cannot, so it rejects the name. That is also how a cell's own
 declaration that would shadow one of Core's is caught.
+
+The words after the first, in `cell.answer` or `(cell.fire d f).2.isDetermined`, and the word of a
+leading-dot name such as `.hour`, are the one place where Lean chooses a declaration by the type of
+a value, which the lint does not know. So each such word must be one that Core, a topic or the cell
+itself declares (`declaredWords`), or a numeral such as the `1` of `.1`. A word that Lean's library
+also uses, such as `map`, still reaches Lean's declaration when the value is one of Lean's types;
+`docs/lint.md` says why that is left open.
 -/
 
 namespace OWL.Audit.Lint
@@ -33,6 +40,12 @@ structure Scope where
   own : NameSet := {}
   /-- Variables bound by the functions around the term being read. -/
   bound : List Name := []
+  /-- The words Core and the topics declare, which a field access or a leading-dot name may end
+  in: `declaredWords` of the build the names come from. -/
+  words : Std.HashSet String := {}
+  /-- The words Lean's library declares for its own types, such as `length` of `List.length`,
+  which a cell's own fields and constructors may not take: `libraryWords` of that build. -/
+  libraryWords : Std.HashSet String := {}
 
 /-- The namespace and every namespace around it, innermost first, ending with the root. -/
 def Scope.namespaces (s : Scope) : List Name :=
@@ -102,5 +115,49 @@ def libraryNameProblem (env : Environment) (n : Name) : Option String :=
 `OWL.Topics.Labor.MinimumWage.V1`. These are the namespaces a cell may open. -/
 def openable (env : Environment) (ns : Name) : Bool :=
   ns == `OWL || ((`OWL.Topics).isPrefixOf ns && env.isNamespace ns)
+
+/-- Whether Lean made a declaration itself, for a type or a proof, rather than an author writing
+it: recursors and the other eliminators, `noConfusion`, matchers, instances, theorems, and every
+name Lean marks as an internal detail. -/
+def generated (env : Environment) (n : Name) (info : ConstantInfo) : Bool :=
+  n.isInternalDetail || info matches .thmInfo _ || info matches .recInfo _ ||
+    isAuxRecursor env n || isNoConfusion env n || Meta.isMatcherCore env n ||
+    Meta.isInstanceCore env n
+
+/-- The words a field access or a leading-dot name may end in, from a build of Core and the topics:
+the last word of every constructor, structure field and documented declaration under `OWL` that
+Lean did not make itself (`generated`). Core and the topics give every declaration of theirs a doc
+comment, and Lean gives the declarations it makes for each type, such as `ctorIdx` and `repr`,
+none. -/
+def declaredWords (env : Environment) : IO (Std.HashSet String) := do
+  let mut words : Std.HashSet String := {}
+  for (n, info) in env.constants.toList do
+    unless (`OWL).isPrefixOf n do continue
+    let .str _ word := n | continue
+    if generated env n info then continue
+    if info matches .ctorInfo _ || env.isProjectionFn n || (← findDocString? env n).isSome then
+      words := words.insert word
+  return words
+
+/-- The words Lean's library declares for its own types, from a build: the last word of every
+declaration outside `OWL` that sits in a namespace, such as `length` of `List.length`, and that
+Lean did not make itself. A field access on a value of one of Lean's types reaches such a
+declaration. -/
+def libraryWords (env : Environment) : Std.HashSet String :=
+  env.constants.fold (init := {}) fun words n info =>
+    match n with
+    | .str (.str _ _) word =>
+      if (`OWL).isPrefixOf n || generated env n info then words else words.insert word
+    | _ => words
+
+/-- Whether a word may end a field access or a leading-dot name: Core or a topic declares it, or
+the cell's own files declare it as a field or a constructor of one of its types. A cell's own
+definition is never reached that way, so its name does not count. -/
+def Scope.allows (s : Scope) (word : String) : Bool := Id.run do
+  if s.words.contains word then return true
+  for n in s.own do
+    if let .str inside w := n then
+      if w == word && inside != s.ns then return true
+  return false
 
 end OWL.Audit.Lint
