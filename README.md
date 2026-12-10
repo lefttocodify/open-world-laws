@@ -44,7 +44,7 @@ An encoding never guesses. Where the law is vague on purpose, it says a person m
 
 ## Contribute
 
-Cells cannot be claimed yet: the claim workflow, the rest of the `owl` command and the agent kit come first. Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
+Cells cannot be claimed yet. The claim workflow is in place, switched off: claims open once the first topics are defined and the rest of the `owl` command and the agent kit are ready. Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
 
 ## Check it yourself
 
@@ -72,7 +72,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `tools/registry/` | The tool that seeded the jurisdiction registry, and the data it read |
 | `tools/owl`, `tools/owllib/` | The `owl` command, and the code it shares with CI: the reader of the text mirror and the checks |
 | `tools/numbers/` | How texts in English, French and Spanish write numbers in digits and in words, for the number check |
-| `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the script CI runs |
+| `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the scripts CI runs: `checks.py` for the checks, `jobs.py` for the claim job |
 | `texts-pin.toml` | The commit of the text mirror that the checks read, and the SHA-256 of its manifest |
 | `site/` | The site: one static page for now, without the map |
 | `docs/style.md` | How code, documents and commits are written |
