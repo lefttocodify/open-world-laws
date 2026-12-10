@@ -10,9 +10,8 @@ registered, has law of its own and does not block the topic; the topic's version
 has its module in OWL/Topics/; and the cell does not need itself.
 
 A jurisdiction.toml sits in the folder its id maps to; each relation names another
-registered jurisdiction, and each citation it rests on names a snapshot that the
-pinned text mirror holds, with a quote found word for word in it; and each
-publisher's licence is one the pinned mirror accepts.
+registered jurisdiction; and each publisher's licence is one the pinned mirror
+accepts. The quotes that relations rest on are the quote check's to read.
 """
 
 from __future__ import annotations
@@ -23,7 +22,7 @@ from collections.abc import Mapping, Sequence
 from owllib import ids, jsonschema
 from owllib.checks.base import Context, Outcome, counted, outcome
 from owllib.gitdata import Tree
-from owllib.mirror import MirrorError, SnapshotKey, snapshot_path
+from owllib.mirror import MirrorError
 from owllib.pin import PinError
 
 NAME = "schema"
@@ -64,7 +63,8 @@ def _strings(value: object) -> list[str]:
     return [item for item in value if isinstance(item, str)] if isinstance(value, list) else []
 
 
-def _tables(value: object) -> list[Mapping[str, object]]:
+def tables(value: object) -> list[Mapping[str, object]]:
+    """Return the tables in a TOML array, passing over anything else."""
     return [item for item in value if isinstance(item, Mapping)] if isinstance(value, list) else []
 
 
@@ -87,7 +87,7 @@ def cell_problems(path: str, cell: Document, tree: Tree) -> list[str]:
             problems.append(f"{jurisdiction} has no law of its own (own_law = false)")
         problems.extend(
             f"{jurisdiction} blocks {block.get('topic')}: {block.get('reason')}"
-            for block in _tables(entry.get("blocked"))
+            for block in tables(entry.get("blocked"))
             if block.get("topic") in ("*", named_topic)
         )
     if isinstance(version, int) and not tree.exists(ids.topic_module(named_topic, version)):
@@ -100,24 +100,6 @@ def cell_problems(path: str, cell: Document, tree: Tree) -> list[str]:
     return problems
 
 
-def citation_problems(citation: Mapping[str, object], context: Context) -> list[str]:
-    """Check that a citation names a snapshot of the pinned mirror, and quotes it."""
-    key = SnapshotKey(
-        str(citation["jurisdiction"]),
-        str(citation["provision"]),
-        str(citation["version"]),
-        str(citation["language"]),
-    )
-    path = snapshot_path(key)
-    reader = context.mirror()
-    if reader.find(key) is None:
-        return [f"cites {path}, which the pinned text mirror does not hold"]
-    text = reader.read_snapshot(path).text.decode("utf-8")
-    if str(citation["quote"]) not in text:
-        return [f"the quote it gives from {path} is not in that snapshot, word for word"]
-    return []
-
-
 def registry_problems(path: str, entry: Document, tree: Tree, context: Context) -> list[str]:
     """Check a valid jurisdiction.toml against the rules its schema cannot state."""
     jurisdiction = str(entry["id"])
@@ -125,20 +107,16 @@ def registry_problems(path: str, entry: Document, tree: Tree, context: Context) 
     expected = ids.registry_path(jurisdiction)
     if path != expected:
         problems.append(f"the entry for {jurisdiction} belongs at {expected}")
-    citations: list[Mapping[str, object]] = []
-    for relation in _tables(entry["relations"]):
+    for relation in tables(entry["relations"]):
         other = str(relation["jurisdiction"])
         if other == jurisdiction:
             problems.append(f"relation {relation['relation']} names {jurisdiction} itself")
         elif not tree.exists(ids.registry_path(other)):
             problems.append(f"relation {relation['relation']}: {other} is not registered")
-        citations.extend(_tables(relation["basis"]))
-    licences = sorted({str(publisher["licence"]) for publisher in _tables(entry["publishers"])})
-    if not citations and not licences:
+    licences = sorted({str(publisher["licence"]) for publisher in tables(entry["publishers"])})
+    if not licences:
         return problems
     try:
-        for citation in citations:
-            problems.extend(citation_problems(citation, context))
         reader = context.mirror()
         problems.extend(
             f"publisher licence {licence} is not one the pinned text mirror accepts"

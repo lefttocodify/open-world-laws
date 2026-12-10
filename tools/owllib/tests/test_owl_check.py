@@ -28,7 +28,7 @@ class Registry(unittest.TestCase):
                 self.assertTrue(spec.run is not None or spec.waits_for)
 
     def test_the_checks_still_to_come_are_listed(self) -> None:
-        for name in ("lint", "quote", "number", "conformance"):
+        for name in ("lint", "number", "conformance"):
             with self.subTest(check=name):
                 self.assertIsNone(checks.CHECKS[name].run)
 
@@ -64,9 +64,9 @@ class CommandLine(unittest.TestCase):
         self.assertIn("outside any cell's folder: tools/owl", output)
 
     def test_a_check_not_built_yet_does_not_fail(self) -> None:
-        status, output = self.owl("check", "quote")
+        status, output = self.owl("check", "number")
         self.assertEqual(status, 0)
-        self.assertIn("not built  quote: waits for", output)
+        self.assertIn("not built  number: waits for", output)
 
     def test_only_the_hash_check_takes_paths(self) -> None:
         status, output = self.owl("check", "scope", "ZZ/wage-act/3@2026-01-01.en.md")

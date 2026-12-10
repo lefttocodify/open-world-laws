@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from owllib.checks import hashes, schema, scope, signoff
+from owllib.checks import hashes, quote, schema, scope, signoff
 from owllib.checks.base import NOT_BUILT, Context, Outcome, Spec, outcome
 from owllib.gitdata import GitError
 from owllib.mirror import MirrorError
@@ -36,8 +36,8 @@ CHECKS: dict[str, Spec] = {
         Spec(
             "quote",
             "every quote occurs word for word in its snapshot, and is long enough",
-            None,
-            waits_for="the export of each cell's citations as data, which comes with the lint",
+            quote.check,
+            waits_for=f"{quote.WAITS_FOR}, for the quotes in cells",
         ),
         Spec(
             "number",

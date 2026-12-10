@@ -142,15 +142,9 @@ class Registry(SchemaTest):
             {"OWL/World/ZZ/Port/jurisdiction.toml": HARBOUR}, "belongs at OWL/World/ZZ/Harbour"
         )
 
-    def test_a_citation_the_mirror_does_not_hold(self) -> None:
-        self.assert_problem(
-            {"OWL/World/ZZ/Harbour/jurisdiction.toml": HARBOUR},
-            "cites ZZ/cities-act/2@2026-01-01.en.md, which the pinned text mirror does not hold",
-        )
-
-    def test_a_quote_that_is_not_in_the_snapshot(self) -> None:
-        text = harbour(RELATION.replace("12.50", "21.50"))
-        self.assert_problem({"OWL/World/ZZ/Harbour/jurisdiction.toml": text}, "word for word")
+    def test_quotes_are_left_to_the_quote_check(self) -> None:
+        result = self.check({"OWL/World/ZZ/Harbour/jurisdiction.toml": HARBOUR})
+        self.assertTrue(result.passed, result.problems)
 
     def test_a_relation_to_a_jurisdiction_not_registered(self) -> None:
         text = harbour(RELATION.replace('jurisdiction = "ZZ"\n\n', 'jurisdiction = "ES"\n\n', 1))

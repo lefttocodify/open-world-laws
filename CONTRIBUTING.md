@@ -57,7 +57,7 @@ tools/owl request-source ES <link>                  # ask the text mirror for la
 ```
 
 - `setup` keeps the text mirror at the pinned commit in a cache outside the repository: `OWL_CACHE` if set, or the user cache folder. It checks the mirror's manifest against the SHA-256 in `texts-pin.toml`.
-- `check` compares your branch with where it left `main`. Its checks are `scope` (the pull request changes only what its kind allows), `schema` (`cell.toml` and `jurisdiction.toml` follow their contracts), `signoff` and `hash`. The `lint`, `quote`, `number` and `conformance` checks are listed too, and say what they wait for. Name the kind of pull request with `--kind`, such as `--kind cell`; without it, `scope` says which kinds the change fits.
+- `check` compares your branch with where it left `main`. Its checks are `scope` (the pull request changes only what its kind allows), `schema` (`cell.toml` and `jurisdiction.toml` follow their contracts), `signoff`, `hash` and `quote`, which checks the quotes in `jurisdiction.toml` now and the quotes in cells once the export exists. The `lint`, `number` and `conformance` checks are listed too, and say what they wait for. Name the kind of pull request with `--kind`, such as `--kind cell`; without it, `scope` says which kinds the change fits.
 - `request-source` opens the text mirror's form with the jurisdiction, the link and what you give with `--provisions` and `--why` filled in. The link must be on a domain of one of the jurisdiction's approved publishers.
 - `next`, `claim`, `release`, `status`, `new-cell`, `new-guide`, `submit`, `review-next`, `review` and `refresh` are not built yet, and each says what it waits for.
 
