@@ -195,7 +195,51 @@ Decisions in the topics:
 - **Who may propose an amendment is left out** of version 1 of the amendment topic.
 - **Ages are `Age` values.** Every topic that asks for an age answers with Core's `Age`, the eligibility-age topic included, so an age in whole years and one with months compare alike.
 
-## What the other 38 topics need from Core
+## Core for the other 38 topics
+
+Before the types above were fixed, each of the other 38 launch topics was sketched against them, so that one Core serves all 43. The table gives the Core types each answer is sketched on; the topic's own module decides when it is written.
+
+| Topic | Core types its answer is sketched on |
+| --- | --- |
+| `gov.legislature.structure` | `Size` for each chamber's seats, `Tenure` for its term; an upper chamber that does not exist is not applicable |
+| `gov.head-of-state.selection` | `Selection` as the headline, with a checklist for bodies that vet or nominate candidates; `Mover` and `Count` for sponsors |
+| `gov.legislature.selection` | `Selection` and a number of seats, per chamber |
+| `gov.emergency-powers` | `Step` to declare, approve and renew, `Duration` for the longest an emergency may last, `Right` for the rights it cannot suspend |
+| `gov.judiciary.apex-court` | `Size` for the bench, a `Route` with its `Appointment` for each way judges are chosen |
+| `gov.head-of-state.removal` | `Step`, with `Mover` and `Count` for who may start a removal |
+| `gov.legislature.dissolution` | `Step` for who dissolves and on whose proposal, `Duration` for periods in which no dissolution is allowed |
+| `gov.elections.electoral-system` | A formula of the topic's own, and a `VoteThreshold` on the valid votes or the votes cast for the entry threshold |
+| `gov.state-religion` | Yes-or-no outcomes, the religion as the text names it, `Actor` for offices that require a belief |
+| `gov.legislature.gender-quota` | `Ratio` for the share of candidates or seats |
+| `gov.judiciary.judge-selection` | `Appointment`, with open application and the `examination` step |
+| `gov.prosecution.chief` | `Appointment`, with `Tenure.endsWith`, and `Actor` for who may instruct |
+| `gov.elections.management-body` | `Size`, and a `Route` with its `Appointment` for each way members are chosen, the `lot` step among them |
+| `gov.oversight.supreme-audit` | `Appointment`, and `Actor` for the reporting line |
+| `gov.oversight.ombudsman` | `Appointment`; "no rule" where no law sets up the office |
+| `gov.powers.judicial-review` | `Actor` for the court, `Mover` for who may bring a challenge, `person` and `courts` among them |
+| `gov.powers.veto` | `Step` for the override, `Duration` for the time limit |
+| `gov.powers.confidence` | `Step`, with `Mover` and `Count` for who may move the motion |
+| `gov.powers.decree` | `Matter` for the subjects allowed or excluded, `Duration`, `Step` for ratification |
+| `gov.powers.incompatibility` | `Actor` for offices that may not be held together |
+| `civic.voting-age`, `civic.age-of-criminal-responsibility` | `Age` |
+| `civic.age-of-majority` | `Age`, delegated where a tier below sets it |
+| `civic.direct-democracy` | `Count` for signatures, `Matter` for subjects excluded and for changes that must go to a referendum, `Step` with a `quorum` for turnout |
+| `civic.compulsory-voting` | A yes-or-no outcome, `Money` for a fine, `Group` and `Age` for exemptions |
+| `civic.voting-exclusions` | `Group` |
+| `civic.citizenship.by-birth`, `civic.citizenship.dual` | Enumerations and yes-or-no outcomes of the topics' own, with exceptions by nationality |
+| `civic.citizenship.naturalisation` | `Duration` of residence |
+| `civic.conscription` | `Duration` of service, `Age`, `Group` for exemptions |
+| `civic.candidacy.independent` | `Count` for signatures and `Money` for a deposit, per office as an `Actor` |
+| `labor.annual-leave` | `Duration` in calendar days or working days |
+| `labor.working-hours` | `TimeRate` for standard hours and the overtime threshold |
+| `labor.parental-leave` | `Duration` per parent, `Ratio` for the share of pay |
+| `labor.pension-age` | `Age`, and `Cohort` for a schedule by date of birth |
+| `mobility.digital-nomad-visa` | `Money` or `Rate` for an income threshold, scaled from the minimum wage by `Rate.scale` and a need with `facts` of its own |
+| `tax.vat-standard-rate` | `Ratio` |
+| `tax.corporate-income-rate` | `Ratio`, or a `Schedule` of bands |
+
+Left out of Core for now:
 
 - **Calendar tables**, with the first jurisdiction whose laws are dated in another calendar.
-- **A blocker for a part not shown.** When an undetermined part meets a not applicable, "no rule" or delegated part, the combination shows only the first; a blocker that records the other would need a change to the cell contract.
+- **A blocker for a part not shown.** When an undetermined part meets a not applicable, "no rule" or delegated part, the combination shows only the first; a blocker that records the other would need a change to the cell contract. None of the 38 topics needs it to be written honestly: each keeps its parts in outcomes of their own, as `Appointment` does, so a part with no rule stands beside an undetermined one instead of being combined with it.
+- **Thresholds that fall from ballot to ballot**, as where a legislature needs two thirds of its members in the first three ballots and three fifths after, are not a step of their own. A vote has one list of thresholds, so a cell writes the first ballots' in its general branch and the later ones as an exception on a local fact that says which ballot it is.
