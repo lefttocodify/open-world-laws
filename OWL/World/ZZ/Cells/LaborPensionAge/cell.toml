@@ -1,0 +1,8 @@
+# Zedland's pension-age cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:labor.pension-age"
+topic = "labor.pension-age"
+topic_version = 1
+covers_from = "2005-01-01"
+languages = ["en"]
+needs = []
