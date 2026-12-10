@@ -18,6 +18,7 @@ import OWL.Core.Actor
 import OWL.Core.Step
 import OWL.Core.Tenure
 import OWL.Core.Appointment
+import OWL.Core.Selection
 import OWL.Core.Ident
 import OWL.Core.Rule
 import OWL.Core.Topic
