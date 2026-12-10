@@ -16,7 +16,9 @@ and so on. A value a cell builds from its facts at run time, such as a rate it t
 cell, has no literal to read, and the report says nothing about it.
 
 A name that refers to one of the cell's own definitions is followed, so the amounts of a determined
-answer that names a threshold defined above it are that threshold's.
+answer that names a threshold defined above it are that threshold's. The name of a field in a
+structure instance, such as `term` in `{ term := t }`, is never followed, even when the cell has a
+definition of that name.
 -/
 
 namespace OWL.Audit.Lint
@@ -293,6 +295,12 @@ def dateText (fields : List (String × Syntax)) : Option String := do
     String.ofList (List.replicate (w - s.length) '0') ++ s
   return s!"{pad y 4}-{pad m 2}-{pad d 2}"
 
+/-- Whether a piece of syntax is the name of a field in a structure instance, such as `term` in
+`{ term := t }`. It names a field of the structure, never one of the cell's definitions, so it is
+never followed. -/
+def isFieldName (stx : Syntax) : Bool :=
+  stx.getKind == ``Lean.Parser.Term.structInstLVal
+
 /-- The cell's own definition a name refers to, from where it is written. -/
 def definitionOf (d : Definition) (id : Name) : FactM (Option Definition) := do
   if d.scope.isBound id then return none
@@ -437,6 +445,7 @@ their own, in the value and in the cell's definitions it names. Dates and citati
 amounts. -/
 partial def amountsIn (d : Definition) (stx : Syntax) (seen : NameSet := {}) :
     FactM (Array Nat × NameSet) := do
+  if isFieldName stx then return (#[], seen)
   if let some (form, _) := instanceOf stx then
     if amountForms.contains form.name then
       return (((← get).amountAt.get? (keyOf d stx)).toArray, seen)
@@ -629,6 +638,7 @@ partial def versionsOf (d : Definition) (stx : Syntax) : FactM Unit := do
 
 /-- The dates a case's statement names, written out or through the cell's definitions. -/
 partial def datesIn (d : Definition) (stx : Syntax) : FactM (Array String) := do
+  if isFieldName stx then return #[]
   if let some (form, fields) := instanceOf stx then
     if form.name == "date" then return (dateText fields).toArray
   if stx.isIdent then
@@ -657,7 +667,7 @@ partial def appliesCell (d : Definition) (cell : Name) (stx : Syntax) : Bool :=
     | [(n, [field])] => n == cell && uses.contains field.toName
     | [(n, [])] => n == `OWL.Cell.answer || n == `OWL.Cell.standard || n == `OWL.Cell.fire
     | _ => false
-  | .node _ _ args => args.any (appliesCell d cell)
+  | .node _ kind args => kind != ``Lean.Parser.Term.structInstLVal && args.any (appliesCell d cell)
   | _ => false
 
 /-- The proof a case is given: `decide` or `decide +kernel`. -/
