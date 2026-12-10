@@ -1,0 +1,9 @@
+# Harbour City's parental-leave cell. Zedland's Family Leave Act is a floor for the city.
+# Both places and their law are invented.
+schema = "cell-toml/1"
+id = "ZZ/harbour:labor.parental-leave"
+topic = "labor.parental-leave"
+topic_version = 1
+covers_from = "2026-01-01"
+languages = ["en"]
+needs = []
