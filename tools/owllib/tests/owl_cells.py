@@ -88,6 +88,7 @@ class ReportTest(unittest.TestCase):
         files: Mapping[str, str | bytes | None] | None = None,
         *,
         everything: bool = False,
+        kind: str | None = None,
     ) -> Outcome:
         """Commit `files`, or the cell, and run the check with `data`, or the example."""
         owl_testing.git(self.repo, "checkout", "--quiet", "--detach", self.base)
@@ -99,6 +100,7 @@ class ReportTest(unittest.TestCase):
             Repository(self.repo),
             self.base,
             head,
+            kind=kind,
             mirror_folder=owl_testing.FIXTURE,
             pinned=owl_testing.FIXTURE_PIN,
             everything=everything,

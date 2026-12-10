@@ -8,11 +8,12 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import checks, cli
-from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome, outcome
+from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome, Spec, outcome
 from owllib.gitdata import Repository
 from owllib.tests import owl_testing
 
@@ -39,10 +40,10 @@ class Registry(unittest.TestCase):
                 self.assertTrue(spec.summary)
                 self.assertTrue(spec.run is not None or spec.waits_for)
 
-    def test_the_checks_still_to_come_are_listed(self) -> None:
-        for name in ("conformance",):
+    def test_every_check_is_built(self) -> None:
+        for name, spec in checks.CHECKS.items():
             with self.subTest(check=name):
-                self.assertIsNone(checks.CHECKS[name].run)
+                self.assertIsNotNone(spec.run)
 
 
 class Outcomes(unittest.TestCase):
@@ -101,9 +102,12 @@ class CommandLine(unittest.TestCase):
         self.assertIn("outside any cell's folder: tools/owl", output)
 
     def test_a_check_not_built_yet_does_not_fail(self) -> None:
-        status, output = self.owl("check", "conformance")
+        later = Spec("later", "a check still to come", None, waits_for="its design")
+        with mock.patch.dict(checks.CHECKS, {"later": later}):
+            status, output = self.owl("check", "later")
         self.assertEqual(status, 0)
-        self.assertIn("not built  conformance: waits for", output)
+        self.assertIn("not built  later: waits for its design", output)
+        self.assertIn("0 passed, 0 flagged for a person, 0 failed, 1 not built yet", output)
 
     def test_only_the_hash_check_takes_paths(self) -> None:
         status, output = self.owl("check", "scope", "ZZ/wage-act/3@2026-01-01.en.md")
