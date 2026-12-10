@@ -107,6 +107,18 @@ repos:
         files: ^(texts-pin\.toml|tools/schemas/examples/texts-pin[^/]*\.toml)$
         types_or: [toml]
         args: [--schemafile, tools/schemas/texts-pin.schema.json]
+      - id: check-jsonschema
+        name: Validate the board examples (contract board/1)
+        files: ^tools/schemas/examples/board[^/]*\.json$
+        args: [--schemafile, tools/schemas/board.schema.json]
+      - id: check-jsonschema
+        name: Validate the cell examples (contract cell/1)
+        files: ^tools/schemas/examples/cell[^/]*\.json$
+        args: [--schemafile, tools/schemas/cell.schema.json]
+      - id: check-jsonschema
+        name: Validate the matrix examples (contract matrix/1)
+        files: ^tools/schemas/examples/matrix[^/]*\.json$
+        args: [--schemafile, tools/schemas/matrix.schema.json]
 
   - repo: https://github.com/AleksaC/hadolint-py
     rev: 6e7504451511eaeb62a3e7f14d63b0296cbf86eb  # frozen: v2.15.1

@@ -1,0 +1,140 @@
+{
+  "schema": "matrix/1",
+  "fixture": "Made up. ZZ and ZZ/harbour are invented jurisdictions, and every commit here is invented. Invented jurisdictions are never in the total, so every coverage count is zero.",
+  "generated_at": "2027-01-15T06:00:00Z",
+  "built_from": {
+    "repo": "lefttocodify/open-world-laws",
+    "commit": "ce148a43d2da35bdc84d1553c676f6d70ccb53ab",
+    "ledger_commit": "bf9528f20a2a193ea9e99492d99e08d414b9c865",
+    "texts_pin": {
+      "repo": "lefttocodify/open-world-texts",
+      "commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
+      "manifest_sha256": "c6f9fbac5476a9e29e6682777fdbd47ad3b42d9e902d62553100e43fceb9ea24"
+    }
+  },
+  "notice": "Not legal advice and not an official statement of any law. This project encodes what written texts say. It says nothing about how courts or officials apply them.",
+  "licence": {
+    "data": "CC-BY-4.0",
+    "attribution": "Open World Laws contributors, lefttocodify.com",
+    "law_text": "Law text quoted in this file is excluded from this licence and stays under its publisher's terms."
+  },
+  "topic": "labor.minimum-wage",
+  "topic_version": 1,
+  "topic_status": "provisional",
+  "title": "Minimum wage",
+  "question": "What is the statutory minimum wage for an adult worker?",
+  "method": "evaluated",
+  "as_of": "2027-01-15",
+  "standard_facts": {
+    "age": 30
+  },
+  "answer_type": {
+    "type": "structure",
+    "fields": [
+      {
+        "key": "rate",
+        "description": "The minimum, per hour, day, week, month or year, in the law's own unit.",
+        "shape": {
+          "type": "rate"
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "covered": 0,
+    "done": 0,
+    "open": 0,
+    "blocked": 0,
+    "other_versions": 0
+  },
+  "rows": [
+    {
+      "cell": "ZZ:labor.minimum-wage",
+      "jurisdiction": "ZZ",
+      "invented": true,
+      "scope_known": true,
+      "in_total": false,
+      "trust": {
+        "level": "L1",
+        "done": false,
+        "flags": [],
+        "marks": ["provisional", "dual-model"],
+        "placeholder": false,
+        "revision": 1,
+        "texts_commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
+        "last_checked": "2027-01-06T10:42:17Z",
+        "review_due": "2028-01-06",
+        "source_tier": "official"
+      },
+      "branch": "statutory-rate",
+      "outcome": {
+        "case": "determined",
+        "value": {
+          "rate": {
+            "amount": {
+              "minor": 1250,
+              "currency": "ZZD"
+            },
+            "per": "hour"
+          }
+        },
+        "basis": [
+          {
+            "jurisdiction": "ZZ",
+            "provision": "wage-act/3",
+            "version": "2026-01-01",
+            "language": "en",
+            "quote": "The minimum wage is 12.50 per hour."
+          }
+        ]
+      }
+    },
+    {
+      "cell": "ZZ/harbour:labor.minimum-wage",
+      "jurisdiction": "ZZ/harbour",
+      "invented": true,
+      "scope_known": true,
+      "in_total": false,
+      "trust": {
+        "level": "L1",
+        "done": false,
+        "flags": [],
+        "marks": ["provisional"],
+        "placeholder": false,
+        "revision": 1,
+        "texts_commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
+        "last_checked": "2027-01-14T15:08:51Z",
+        "review_due": "2028-01-14",
+        "source_tier": "official"
+      },
+      "branch": "city-rate",
+      "outcome": {
+        "case": "determined",
+        "value": {
+          "rate": {
+            "amount": {
+              "minor": 1500,
+              "currency": "ZZD"
+            },
+            "per": "hour"
+          }
+        },
+        "basis": [
+          {
+            "jurisdiction": "ZZ/harbour",
+            "provision": "wage-bylaw/2",
+            "version": "2026-07-01",
+            "language": "en",
+            "quote": "The minimum wage in the city is 15.00 per hour."
+          }
+        ]
+      }
+    }
+  ],
+  "currencies": [
+    {
+      "code": "ZZD",
+      "minor_digits": 2
+    }
+  ]
+}

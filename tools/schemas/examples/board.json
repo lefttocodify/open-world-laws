@@ -1,0 +1,540 @@
+{
+  "schema": "board/1",
+  "fixture": "Made up. ZZ (Zedland) and ZZ/harbour (Harbour City) are invented jurisdictions, and every account, commit, date and figure here is invented too. Invented jurisdictions are never in the total, so every count in totals and topics is zero.",
+  "generated_at": "2027-01-15T06:00:00Z",
+  "built_from": {
+    "repo": "lefttocodify/open-world-laws",
+    "commit": "ce148a43d2da35bdc84d1553c676f6d70ccb53ab",
+    "ledger_commit": "bf9528f20a2a193ea9e99492d99e08d414b9c865",
+    "texts_pin": {
+      "repo": "lefttocodify/open-world-texts",
+      "commit": "396d8d5df429bfee41fda165bbf7cf88622d9c4c",
+      "manifest_sha256": "c6f9fbac5476a9e29e6682777fdbd47ad3b42d9e902d62553100e43fceb9ea24"
+    }
+  },
+  "notice": "Not legal advice and not an official statement of any law. This project encodes what written texts say. It says nothing about how courts or officials apply them.",
+  "licence": {
+    "data": "CC-BY-4.0",
+    "attribution": "Open World Laws contributors, lefttocodify.com",
+    "law_text": "Law text quoted in this file is excluded from this licence and stays under its publisher's terms."
+  },
+  "totals": {
+    "cells": 0,
+    "done": 0,
+    "left": 0,
+    "country_tier": {
+      "cells": 0,
+      "done": 0
+    },
+    "levels": {
+      "l1": 0,
+      "l2": 0,
+      "l3": 0
+    },
+    "partial": 0,
+    "placeholder": 0,
+    "open": 0,
+    "claimed": 0,
+    "blocked": 0,
+    "scope_unknown": 0,
+    "jurisdictions": {
+      "in_total": 0,
+      "started": 0,
+      "completed": 0,
+      "without_own_law": 0
+    },
+    "freshness": {
+      "count": 0,
+      "of": 0
+    },
+    "review_backlog": {
+      "waiting": 0,
+      "median_wait_days": null
+    },
+    "human_points": 0,
+    "disputes": {
+      "open": 0,
+      "median_days_to_resolve": null
+    },
+    "corrections": {
+      "since_release": 0,
+      "last_release": null
+    },
+    "source_tiers": {
+      "official": 0,
+      "official_transcribed": 0,
+      "secondary": 0
+    },
+    "audit": null,
+    "today": {
+      "date": "2027-01-15",
+      "landed": 0
+    }
+  },
+  "topics": [
+    {
+      "topic": "civic.age-of-majority",
+      "topic_version": 1,
+      "topic_status": "provisional",
+      "title": "Age of majority",
+      "question": "At what age does a person become a legal adult?",
+      "launch": true,
+      "provisional_cap": 30,
+      "merged": 0,
+      "cells": 0,
+      "done": 0,
+      "levels": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "partial": 0,
+      "human_points": 0,
+      "population_covered": {
+        "count": 0,
+        "of": 0
+      }
+    },
+    {
+      "topic": "civic.voting-age",
+      "topic_version": 1,
+      "topic_status": "provisional",
+      "title": "Voting age",
+      "question": "What is the minimum age to vote in national elections?",
+      "launch": true,
+      "provisional_cap": 30,
+      "merged": 0,
+      "cells": 0,
+      "done": 0,
+      "levels": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "partial": 0,
+      "human_points": 0,
+      "population_covered": {
+        "count": 0,
+        "of": 0
+      }
+    },
+    {
+      "topic": "gov.head-of-state.term-limit",
+      "topic_version": 1,
+      "topic_status": "provisional",
+      "title": "Head of state term limit",
+      "question": "How long is the head of state's term, and how many terms may one person serve?",
+      "launch": true,
+      "provisional_cap": 30,
+      "merged": 0,
+      "cells": 0,
+      "done": 0,
+      "levels": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "partial": 0,
+      "human_points": 0,
+      "population_covered": {
+        "count": 0,
+        "of": 0
+      }
+    },
+    {
+      "topic": "labor.annual-leave",
+      "topic_version": 1,
+      "topic_status": "provisional",
+      "title": "Annual leave",
+      "question": "How much paid annual leave must an employer give a full-time worker?",
+      "launch": true,
+      "provisional_cap": 30,
+      "merged": 0,
+      "cells": 0,
+      "done": 0,
+      "levels": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "partial": 0,
+      "human_points": 0,
+      "population_covered": {
+        "count": 0,
+        "of": 0
+      }
+    },
+    {
+      "topic": "labor.minimum-wage",
+      "topic_version": 1,
+      "topic_status": "provisional",
+      "title": "Minimum wage",
+      "question": "What is the statutory minimum wage for an adult worker?",
+      "launch": true,
+      "provisional_cap": 30,
+      "merged": 0,
+      "cells": 0,
+      "done": 0,
+      "levels": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "partial": 0,
+      "human_points": 0,
+      "population_covered": {
+        "count": 0,
+        "of": 0
+      }
+    },
+    {
+      "topic": "labor.working-hours",
+      "topic_version": 1,
+      "topic_status": "provisional",
+      "title": "Working hours",
+      "question": "What are the standard weekly hours, and where does overtime start?",
+      "launch": true,
+      "provisional_cap": 30,
+      "merged": 0,
+      "cells": 0,
+      "done": 0,
+      "levels": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "partial": 0,
+      "human_points": 0,
+      "population_covered": {
+        "count": 0,
+        "of": 0
+      }
+    },
+    {
+      "topic": "tax.vat-standard-rate",
+      "topic_version": 1,
+      "topic_status": "provisional",
+      "title": "Standard VAT rate",
+      "question": "What is the standard rate of the general consumption tax?",
+      "launch": true,
+      "provisional_cap": 30,
+      "merged": 0,
+      "cells": 0,
+      "done": 0,
+      "levels": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "partial": 0,
+      "human_points": 0,
+      "population_covered": {
+        "count": 0,
+        "of": 0
+      }
+    }
+  ],
+  "jurisdictions": [
+    {
+      "jurisdiction": "ZZ",
+      "kind": "iso-3166-1",
+      "name": "Zedland",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Zedland"
+        }
+      ],
+      "aliases": [],
+      "wikidata": null,
+      "invented": true,
+      "own_law": true,
+      "blocked_reason": null,
+      "folder": "OWL/World/ZZ",
+      "source_guide": true,
+      "publishers": [
+        {
+          "name": "Zedland Office of Legislation",
+          "domains": ["laws.zz.example"],
+          "official": true
+        }
+      ],
+      "stewards": [
+        {
+          "account_id": 9000000005,
+          "login": "zz-steward"
+        }
+      ],
+      "population": {
+        "count": 1000000,
+        "source": "Zedland Statistics Office",
+        "as_of": "2026-07-01"
+      },
+      "human_points": 1,
+      "progress": {
+        "count": 2,
+        "of": 7
+      },
+      "cells": [
+        {
+          "cell": "ZZ:civic.age-of-majority",
+          "topic": "civic.age-of-majority",
+          "state": "L2",
+          "scope_known": true,
+          "in_total": false,
+          "done": false,
+          "since": "2027-01-11",
+          "flags": ["disputed"],
+          "marks": ["provisional"],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ:civic.voting-age",
+          "topic": "civic.voting-age",
+          "state": "L3",
+          "scope_known": true,
+          "in_total": false,
+          "done": true,
+          "since": "2027-01-13",
+          "flags": ["stale"],
+          "marks": ["provisional"],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ:gov.head-of-state.term-limit",
+          "topic": "gov.head-of-state.term-limit",
+          "state": "L2",
+          "scope_known": true,
+          "in_total": false,
+          "done": true,
+          "since": "2027-01-09",
+          "flags": [],
+          "marks": ["provisional"],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ:labor.annual-leave",
+          "topic": "labor.annual-leave",
+          "state": "open",
+          "scope_known": true,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": {
+            "account": {
+              "account_id": 9000000002,
+              "login": "zz-claimant"
+            },
+            "since": "2027-01-14"
+          },
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ:labor.minimum-wage",
+          "topic": "labor.minimum-wage",
+          "state": "L1",
+          "scope_known": true,
+          "in_total": false,
+          "done": false,
+          "since": "2027-01-06",
+          "flags": [],
+          "marks": ["provisional", "dual-model"],
+          "placeholder": false,
+          "human_points": 1,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ:labor.working-hours",
+          "topic": "labor.working-hours",
+          "state": "L1",
+          "scope_known": true,
+          "in_total": false,
+          "done": false,
+          "since": "2027-01-12",
+          "flags": ["partial"],
+          "marks": ["provisional"],
+          "placeholder": true,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ:tax.vat-standard-rate",
+          "topic": "tax.vat-standard-rate",
+          "state": "blocked",
+          "scope_known": true,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": "The only text of the invented tax code is under restricted terms, and no restricted source is imported yet."
+        }
+      ]
+    },
+    {
+      "jurisdiction": "ZZ/harbour",
+      "kind": "local",
+      "name": "Harbour City",
+      "native_names": [
+        {
+          "language": "en",
+          "name": "Harbour City"
+        }
+      ],
+      "aliases": [],
+      "wikidata": null,
+      "invented": true,
+      "own_law": true,
+      "blocked_reason": null,
+      "folder": "OWL/World/ZZ/Harbour",
+      "source_guide": true,
+      "publishers": [
+        {
+          "name": "Harbour City Council",
+          "domains": ["council.harbour.zz.example"],
+          "official": true
+        }
+      ],
+      "stewards": [],
+      "population": null,
+      "human_points": 0,
+      "progress": {
+        "count": 0,
+        "of": 1
+      },
+      "cells": [
+        {
+          "cell": "ZZ/harbour:civic.age-of-majority",
+          "topic": "civic.age-of-majority",
+          "state": "open",
+          "scope_known": false,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ/harbour:civic.voting-age",
+          "topic": "civic.voting-age",
+          "state": "open",
+          "scope_known": false,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ/harbour:gov.head-of-state.term-limit",
+          "topic": "gov.head-of-state.term-limit",
+          "state": "open",
+          "scope_known": false,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ/harbour:labor.annual-leave",
+          "topic": "labor.annual-leave",
+          "state": "open",
+          "scope_known": false,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ/harbour:labor.minimum-wage",
+          "topic": "labor.minimum-wage",
+          "state": "L1",
+          "scope_known": true,
+          "in_total": false,
+          "done": false,
+          "since": "2027-01-14",
+          "flags": [],
+          "marks": ["provisional"],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ/harbour:labor.working-hours",
+          "topic": "labor.working-hours",
+          "state": "open",
+          "scope_known": false,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        },
+        {
+          "cell": "ZZ/harbour:tax.vat-standard-rate",
+          "topic": "tax.vat-standard-rate",
+          "state": "open",
+          "scope_known": false,
+          "in_total": false,
+          "done": false,
+          "since": null,
+          "flags": [],
+          "marks": [],
+          "placeholder": false,
+          "human_points": 0,
+          "claim": null,
+          "blocked_reason": null
+        }
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "cell": "ZZ:civic.age-of-majority",
+      "revision": 2,
+      "merged_at": "2027-01-10T16:20:44Z",
+      "reason": "The age was read from the wrong paragraph: the invented civil code sets 18, not 21."
+    }
+  ]
+}
