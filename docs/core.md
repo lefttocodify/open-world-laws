@@ -19,6 +19,7 @@ This is Core v0. Its names can still change, by proposal, until Core 1.0.
 | `Period` | `Period` | The unit a rate is paid per or a duration is counted in, with calendar days and working days told apart. |
 | `Money` | `Money`, `Rate`, `Rate.compare?`, `Rounding`, `RoundingMode`, `Money.scale`, `Rate.scale` | An amount in the currency's minor unit, and an amount per period in the law's own unit; an amount multiplied by a ratio and rounded as stated. |
 | `Ratio` | `Ratio` | A share kept exact as a numerator and a denominator above zero. |
+| `Schedule` | `Band`, `Schedule`, `Schedule.rateFor?` | Rates by amount: bands in increasing order, each with its rate, applied to the part of the amount within the band or to the whole of it. |
 | `Duration` | `Duration`, `TimeRate` | A length of time in the law's own unit, and a length of time per period, such as 40 hours a week or 30 days a year. |
 | `Age` | `Age`, `Age.inMonths`, `Cohort`, `Cohort.outcome` | An age in whole years and months, such as 66 years and 4 months; and a schedule of ages by date of birth, each row citing its text. |
 | `Vote` | `VoteBase`, `Bound`, `VoteThreshold`, `VoteThreshold.passes` | The majority a decision needs: a share, what it is a share of, and whether it must be reached or passed. |
@@ -58,6 +59,8 @@ Each is a proof field filled by a tactic when the value is written out, so a cel
 - `Branch.grounded`: a branch cites a provision or lists a search.
 - `Precedence.cited`, `Interaction.cited`: each cites a provision.
 - `VoteThreshold.valid`: the share is above zero and not above one.
+- `Schedule.ok`: a schedule's bands start at zero, in increasing order, in one currency.
+- `Age.ok`: an age's months are fewer than twelve. `Rounding.positive`: a rounding's step is above zero.
 - `Rule.named`: branch names are kebab-case, unique in the rule and not reserved; summaries are written; each precedence entry names two different exceptions of the rule and is not contradicted by one the other way round.
 - `Topic.ok`: the id is a topic id, the version is at least 1, and the title, question and statement of silence are written.
 - `Cell.distinct`: a cell's needs do not name the cell itself and do not repeat.
@@ -111,6 +114,7 @@ The lint reads cells as syntax, without running them. It relies on these forms, 
 - `Encoding.lean` defines `cell : Cell <topic>`, naming the topic by its full name, such as `OWL.Topics.Labor.MinimumWage.V1.topic`, as a literal structure instance whose `jurisdiction`, `covers` and `needs` match `cell.toml`.
 - Citations are literal `Cite` instances with five string literals, inline or as a definition of their own. A long quote may continue on the next line with a backslash, as Lean string literals allow, so the lint reads string literals as Lean does.
 - Amounts are literal `Money`, `Rate`, `Ratio`, `Duration` and `VoteThreshold` instances with numerals, and dates are literal `Date` instances with numerals.
+- A schedule is a literal `Schedule` instance whose `bands` are literal `Band` instances, each with a literal amount and a literal ratio.
 - A rounding is a literal `Rounding` instance with a numeral for `step`, such as `{ step := 1, mode := .up }`.
 - Time rates are literal `TimeRate` instances whose `amount` is a literal `Duration`, such as `{ amount := { count := 40, unit := .hour }, per := .week }`.
 - Ages are literal `Age` instances with numerals, such as `{ years := 66, months := 4 }`; `months` is left out for whole years. A schedule by date of birth is a literal list of `Cohort` instances, each with a literal period, a literal age and citations written out or named.
@@ -131,7 +135,7 @@ The export runs the compiled definitions and reads values. It relies on:
 - `Listed.all` and `Narrowed.accounted` for a checklist, in order.
 - `Interaction`: `topic`, `upper`, `lower`, `mode`, `basis`, `inForce`; `Interaction.governs`, `Mode.allows`.
 - `Need.cell` and `Need.fact`, which is `cell:` and the cell id; `Placed` and `Need.fill` to compose cells.
-- Core's newer types, which the export writes by the cell contract's general rule, with no code of their own: `Age` (`years`, `months`), `Cohort` (`born`, `age`, `basis`), `TimeRate` (`amount`, `per`) and `Rounding` (`step`, `mode`, one of `down`, `up` and `nearest`). A period of `workingDay` is written `working-day`.
+- Core's newer types, which the export writes by the cell contract's general rule, with no code of their own: `Age` (`years`, `months`), `Cohort` (`born`, `age`, `basis`), `TimeRate` (`amount`, `per`), `Rounding` (`step`, `mode`, one of `down`, `up` and `nearest`), `Band` (`above`, `rate`) and `Schedule` (`bands`, `marginal`). A period of `workingDay` is written `working-day`.
 
 ### CI
 
@@ -169,7 +173,6 @@ Decisions in the topics:
 - **Procedure steps in Core.** Removal of the head of state, veto override, votes of confidence, dissolution and emergency approval need the amendment topic's steps, plus quorums, thresholds that must hold together (two thirds of those present and a majority of all members), votes in each chamber, and steps that any of several actors may take.
 - **Thresholds as counts.** Citizens' initiatives and independent candidacies need signatures as an absolute number or as a share of registered voters, and a turnout quorum.
 - **A need that asks another question.** A visa's income threshold set as a multiple of the minimum wage may need another cell's answer for facts other than its topic's standard ones.
-- **Rate schedules.** A corporate income tax with bands needs a schedule of thresholds, each with its rate.
 - **Shared lists.** Rights that cannot be suspended in an emergency, subjects of decree power and groups excluded from voting need Core enumerations, so that cells name them alike.
 - **More actors.** Judicial review needs an individual who may bring a case; the appointment topics need the chief prosecutor, the audit body, the election management body and the ombudsman. `Actor` grows by proposal.
 - **Calendar tables**, with the first jurisdiction whose laws are dated in another calendar.
