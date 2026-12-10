@@ -78,7 +78,23 @@ Where the plan's sketch did not compile as needed, or two requirements pulled ag
 - **Needs are declared with `abbrev`.** Like a topic, a need is declared with `abbrev`, so that instance search sees through it to the answer type it carries.
 - **Coverage has an optional end.** `Cell.covers` is an `InForce` and so may have a stop. The `cell.toml` contract has only `covers_from`, so until it gains an end date, a cell's `covers` has none.
 - **Tiers below by id.** An interaction record whose `lower` is `"*"` reaches every jurisdiction whose id continues the upper tier's with `/` or `-`: `ZZ/harbour` under `ZZ`, `US-WA` under `US`. Membership of a union is not read from ids, so a union's records name each member.
-- **The axiom check.** `OWL/Audit/AxiomCheck.lean`, in the `Audit` library, which `lake build` builds by default, fails the build when any declaration under `OWL` rests on an axiom other than `propext`, `Classical.choice` and `Quot.sound`, and prints the axioms of every documented theorem. It imports each library's modules by name until the registry of cells is generated.
+
+## The axiom audit
+
+`owl-audit` is the program in `OWL/Audit/` that reads the compiled package as data. Its first command is the axiom audit, which CI runs after the build, in the `build` job and on each replayed commit, in the build image with no network:
+
+```sh
+lake build --wfail
+lake exe owl-audit axioms
+```
+
+- **It finds the modules itself.** Every `.lean` file under `OWL/` is a module, named by its path. Nothing committed lists topics, cells or queries, so a pull request that adds a cell changes only the cell's folder.
+- **It refuses a module the build left out.** A module under `OWL/` with no compiled file under `.lake/build/lib/lean/` is reported, and the audit stops there. `lake exe` builds the libraries the program reads before it runs, as the `needs` of the executable in `lakefile.toml`.
+- **It checks every declaration by its module.** It loads the compiled environment of every module except the audit's own (`OWL.Audit`) and checks every declaration those modules define, whatever its name: a private declaration, one outside the `OWL` namespace and one Lean generates are all checked. Each must rest on `propext`, `Classical.choice` and `Quot.sound` only.
+- **It collects axioms from the declarations themselves.** It follows what each declaration's type and value mention, as Lean's own collector does, but does not read the lists of axioms that Lean stores in compiled files. Declarations that mention each other are grouped first, so each gets the axioms of its whole group.
+- **It prints what it finds.** The axioms of every theorem with a doc comment, then the totals; each finding names the declaration, its module and the axioms not allowed. The exit status is 0 when nothing is found and 1 otherwise; 2 means the command was not understood.
+
+The lint and the data export will be commands of the same program.
 
 ## Names that tools depend on
 
@@ -108,13 +124,16 @@ The export runs the compiled definitions and reads values. It relies on:
 - `Interaction`: `topic`, `upper`, `lower`, `mode`, `basis`, `inForce`; `Interaction.governs`, `Mode.allows`.
 - `Need.cell` and `Need.fact`, which is `cell:` and the cell id; `Placed` and `Need.fill` to compose cells.
 
+### CI
+
+- `lake exe owl-audit axioms`, run from the package root after `lake build`, and its exit status. `tools/ci/checks.py` runs it on each replayed commit whose `lakefile.toml` declares an executable named `owl-audit`.
+
 ### The `owl` command
 
 `owl` reads files and does not run Lean. It relies on:
 
 - `cell.toml`: `id`, `topic`, `topic_version`, `covers_from` and `needs`. Its `covers_from` is the cell's `covers.start`, and its `needs` are the `Need.fact` of each need in the cell's `needs`, in the same order.
 - The folder rules above, to match a cell to its topic and jurisdiction.
-- The imports of `OWL/Audit/AxiomCheck.lean`, which list every module the axiom check reads until the registry is generated.
 
 ## The first topics
 

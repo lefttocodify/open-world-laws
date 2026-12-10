@@ -5,9 +5,10 @@
 
     python tools/ci/checks.py replay --range BASE..HEAD [--image IMAGE]
         Check out each commit of the range in turn, oldest first, and run there the
-        lint, the unit tests and, where the commit has a Lake package, the build. With
-        --image the build runs in that container image, with no network; without it,
-        `lake build --wfail` runs on this machine.
+        lint, the unit tests and, where the commit has a Lake package, the build, then
+        the axiom audit where the package declares the owl-audit program. With --image
+        the build and the audit run in that container image, with no network; without
+        it, `lake build --wfail` and `lake exe owl-audit axioms` run on this machine.
 
 A pull request is replayed so that a commit which does not stand on its own fails.
 Ranges longer than REPLAY_LIMIT commits are not replayed, with a notice.
@@ -20,6 +21,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tomllib
 from collections.abc import Callable, Sequence
 from pathlib import Path
 
@@ -27,6 +29,8 @@ REPLAY_LIMIT = 30
 LINT = ("uvx", "--python", "3.12", "pre-commit", "run", "--all-files", "--show-diff-on-failure")
 LAKE_BUILD = ("lake", "build", "--wfail")
 LAKE_FILES = ("lakefile.toml", "lakefile.lean")
+AUDIT_PROGRAM = "owl-audit"
+AXIOM_AUDIT = ("lake", "exe", AUDIT_PROGRAM, "axioms")
 
 Runner = Callable[[Sequence[str], Path], int]
 
@@ -71,14 +75,31 @@ def has_lake_package(root: Path) -> bool:
     return any((root / name).is_file() for name in LAKE_FILES)
 
 
-def build_command(root: Path, image: str | None) -> tuple[str, ...]:
-    """Return the command that builds the Lake package in `root`.
+def has_audit(root: Path) -> bool:
+    """Return whether the Lake package in the folder declares the owl-audit program."""
+    path = root / "lakefile.toml"
+    if not path.is_file():
+        return False
+    try:
+        config = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return False
+    programs = config.get("lean_exe", [])
+    return isinstance(programs, list) and any(
+        isinstance(program, dict) and program.get("name") == AUDIT_PROGRAM for program in programs
+    )
 
-    With an image, the build runs in a container with no network, as the current
+
+def build_command(
+    root: Path, image: str | None, command: Sequence[str] = LAKE_BUILD
+) -> tuple[str, ...]:
+    """Return the command that runs a Lake command, by default the build, in `root`.
+
+    With an image, the command runs in a container with no network, as the current
     user, with the folder mounted at /work.
     """
     if image is None:
-        return LAKE_BUILD
+        return tuple(command)
     return (
         "docker",
         "run",
@@ -92,12 +113,16 @@ def build_command(root: Path, image: str | None) -> tuple[str, ...]:
         "--workdir",
         "/work",
         image,
-        *LAKE_BUILD,
+        *command,
     )
 
 
 def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]:
-    """Run the lint, the unit tests and the build in one checkout; return what failed."""
+    """Run the lint, the unit tests, the build and the audit in one checkout.
+
+    The axiom audit runs after a build that passed, where the package declares it.
+    Return what failed.
+    """
     failed: list[str] = []
     if runner(LINT, root) != 0:
         failed.append("lint")
@@ -106,6 +131,8 @@ def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]
         print("::notice::No Lake package at this commit, so there is nothing to build.")
     elif runner(build_command(root, image), root) != 0:
         failed.append("build")
+    elif has_audit(root) and runner(build_command(root, image, AXIOM_AUDIT), root) != 0:
+        failed.append("axiom audit")
     return failed
 
 

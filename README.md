@@ -54,6 +54,7 @@ With [elan](https://github.com/leanprover/elan) and [uv](https://docs.astral.sh/
 git clone https://github.com/lefttocodify/open-world-laws
 cd open-world-laws
 lake build --wfail                                                 # build the Lean package
+lake exe owl-audit axioms                                          # check every declaration's axioms
 uvx --python 3.12 pre-commit run --all-files                       # run every lint
 uv run --python 3.12 --no-project python tools/ci/checks.py tests  # run the unit tests
 ```
