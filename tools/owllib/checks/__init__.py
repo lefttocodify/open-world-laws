@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from owllib.checks import scope
+from owllib.checks import schema, scope
 from owllib.checks.base import NOT_BUILT, Context, Outcome, Spec, outcome
 from owllib.gitdata import GitError
 from owllib.mirror import MirrorError
@@ -20,12 +20,7 @@ CHECKS: dict[str, Spec] = {
     spec.name: spec
     for spec in (
         Spec("scope", "the pull request changes only what its kind allows", scope.check),
-        Spec(
-            "schema",
-            "cell.toml and jurisdiction.toml files follow their contracts",
-            None,
-            waits_for="the next commit",
-        ),
+        Spec("schema", "cell.toml and jurisdiction.toml follow their contracts", schema.check),
         Spec(
             "signoff",
             "every commit carries its author's sign-off",

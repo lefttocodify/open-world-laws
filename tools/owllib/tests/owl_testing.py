@@ -2,7 +2,8 @@
 
 fixtures/texts/ holds the invented Zedland files of the real text mirror, copied
 byte for byte from the commit below: manifest.json, the manifest's parts and files
-of entries for ZZ and ZZ/harbour, and the six snapshot files they list.
+of entries for ZZ and ZZ/harbour, and the six snapshot files they list. Tests read
+it at its own pin, FIXTURE_PIN, and never at the one in texts-pin.toml, which moves.
 """
 
 from __future__ import annotations
@@ -13,12 +14,20 @@ import subprocess
 from collections.abc import Mapping
 from pathlib import Path
 
+from owllib.pin import Pin
+
 TOOLS = Path(__file__).resolve().parents[2]
 
 FIXTURE = Path(__file__).resolve().parent / "fixtures" / "texts"
 # The mirror commit the fixture was copied from, and the SHA-256 of its manifest.json.
 FIXTURE_COMMIT = "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284"
 FIXTURE_MANIFEST_SHA256 = "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
+FIXTURE_PIN = Pin(
+    repo="lefttocodify/open-world-texts",
+    commit=FIXTURE_COMMIT,
+    manifest_sha256=FIXTURE_MANIFEST_SHA256,
+    pinned_at="2026-12-10T04:18:58Z",
+)
 SNAPSHOTS = (
     "ZZ/wage-act/3@2026-01-01.en.md",
     "ZZ/wage-act/3@2026-01-01.fr.md",
