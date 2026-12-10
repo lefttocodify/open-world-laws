@@ -1,0 +1,9 @@
+# A made-up declaration for Zedland's minimum-wage cell, the cell.toml in
+# OWL/World/ZZ/Cells/LaborMinimumWage/. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:labor.minimum-wage"
+topic = "labor.minimum-wage"
+topic_version = 1
+covers_from = "2026-01-01"
+languages = ["en"]
+needs = []

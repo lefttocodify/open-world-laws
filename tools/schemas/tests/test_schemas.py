@@ -57,6 +57,24 @@ def walk(schema: Json, where: str) -> Iterator[tuple[str, dict[str, Json]]]:
                 yield from walk(item, f"{where}/{key}/{name}")
 
 
+def contract_of(example: Path) -> str | None:
+    """Name the contract an example belongs to: the longest contract name it starts with.
+
+    An example is named <contract>.json, <contract>.toml, or the same with a hyphen and a
+    word before the suffix, so examples/cell-toml-harbour.toml belongs to cell-toml, not
+    to cell.
+    """
+    names = sorted(
+        (path.name.removesuffix(".schema.json") for path in SCHEMAS.glob("*.schema.json")),
+        key=len,
+        reverse=True,
+    )
+    for name in names:
+        if re.fullmatch(rf"{re.escape(name)}(-[a-z0-9-]+)?\.(json|toml)", example.name):
+            return name
+    return None
+
+
 def field_names(schema: dict[str, Json]) -> set[str]:
     names: set[str] = set()
     for _, node in walk(schema, "#"):
@@ -75,7 +93,7 @@ class TestSchemas(unittest.TestCase):
 
     def test_the_contracts_are_all_here(self) -> None:
         self.assertLessEqual(
-            {"texts-pin", "jurisdiction", "board", "cell", "matrix"}, set(self.schemas)
+            {"texts-pin", "jurisdiction", "cell-toml", "board", "cell", "matrix"}, set(self.schemas)
         )
 
     def test_each_names_itself_the_same_way(self) -> None:
@@ -143,15 +161,18 @@ class TestSchemas(unittest.TestCase):
         for name, schema in self.schemas.items():
             with self.subTest(name):
                 examples = [
-                    path
-                    for path in sorted(EXAMPLES.iterdir())
-                    if re.fullmatch(rf"{re.escape(name)}(-[a-z0-9-]+)?\.(json|toml)", path.name)
+                    path for path in sorted(EXAMPLES.iterdir()) if contract_of(path) == name
                 ]
                 self.assertTrue(examples, f"no example for {name}")
                 for path in examples:
                     text = path.read_text(encoding="utf-8")
                     data = tomllib.loads(text) if path.suffix == ".toml" else json.loads(text)
                     self.assertEqual(data["schema"], schema["title"], path.name)
+
+    def test_every_example_belongs_to_a_contract(self) -> None:
+        for path in sorted(EXAMPLES.iterdir()):
+            with self.subTest(path.name):
+                self.assertIn(contract_of(path), self.schemas)
 
     def test_readme_explains_every_field(self) -> None:
         readme = README.read_text(encoding="utf-8")

@@ -118,6 +118,11 @@ repos:
         types_or: [toml]
         args: [--schemafile, tools/schemas/jurisdiction.schema.json]
       - id: check-jsonschema
+        name: Validate the cell declarations (contract cell-toml/1)
+        files: ^(OWL/World/.+/Cells/[^/]+/cell\.toml|tools/schemas/examples/cell-toml[^/]*\.toml)$
+        types_or: [toml]
+        args: [--schemafile, tools/schemas/cell-toml.schema.json]
+      - id: check-jsonschema
         name: Validate the board examples (contract board/1)
         files: ^tools/schemas/examples/board[^/]*\.json$
         args: [--schemafile, tools/schemas/board.schema.json]
