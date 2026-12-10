@@ -1,5 +1,6 @@
 import Lean
 import OWL.Core
+import OWL.Topics.Labor.MinimumWage.V1
 
 /-!
 # The axiom check
