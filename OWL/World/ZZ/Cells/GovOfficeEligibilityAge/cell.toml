@@ -1,0 +1,8 @@
+# Zedland's eligibility-age cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.office.eligibility-age"
+topic = "gov.office.eligibility-age"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = []
