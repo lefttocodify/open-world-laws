@@ -113,6 +113,11 @@ repos:
         types_or: [toml]
         args: [--schemafile, tools/schemas/texts-pin.schema.json]
       - id: check-jsonschema
+        name: Validate the jurisdiction registry (contract jurisdiction/1)
+        files: ^(OWL/World/.+/jurisdiction\.toml|tools/schemas/examples/jurisdiction[^/]*\.toml)$
+        types_or: [toml]
+        args: [--schemafile, tools/schemas/jurisdiction.schema.json]
+      - id: check-jsonschema
         name: Validate the board examples (contract board/1)
         files: ^tools/schemas/examples/board[^/]*\.json$
         args: [--schemafile, tools/schemas/board.schema.json]

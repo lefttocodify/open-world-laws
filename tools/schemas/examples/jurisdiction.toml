@@ -1,0 +1,23 @@
+# A made-up registry entry for Zedland, ZZ, the jurisdiction the project reserves
+# for invented law. Its publisher, its domain and its population figure are
+# invented. The real entry is OWL/World/ZZ/jurisdiction.toml.
+schema = "jurisdiction/1"
+id = "ZZ"
+name = "Zedland"
+native_names = [{ language = "en", name = "Zedland" }, { language = "fr", name = "Zédlande" }]
+aliases = []
+wikidata = ""
+own_law = true
+calendar = "gregory"
+languages = [{ language = "en", authentic = true }, { language = "fr", authentic = true }]
+relations = []
+blocked = []
+population = [
+  { count = 2400000, source = "Zedland Office of Statistics, census", as_of = "2025-06-30" },
+]
+
+[[publishers]]
+name = "Zedland Office of Legislation"
+tier = "official"
+domains = ["laws.zz.example"]
+licence = "cc-by-4.0"
