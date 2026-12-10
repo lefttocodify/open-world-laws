@@ -1,0 +1,9 @@
+# Zedland's apex-court cell. It takes the retirement age of ordinary judges from Zedland's
+# judge-selection cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:gov.judiciary.apex-court"
+topic = "gov.judiciary.apex-court"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = ["cell:ZZ:gov.judiciary.judge-selection"]
