@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: >-
+  If you use the data or the code of Open World Laws, please cite it as below.
+  Reuse of the data under CC BY 4.0 credits "Open World Laws contributors,
+  lefttocodify.com".
+title: Open World Laws
+abstract: >-
+  The world's written law, encoded in Lean 4 by people and their AI agents,
+  one topic in one jurisdiction at a time. Not legal advice and not an official
+  statement of any law.
+type: dataset
+authors:
+  - name: Open World Laws contributors
+    website: "https://lefttocodify.com"
+repository-code: "https://github.com/lefttocodify/open-world-laws"
+url: "https://lefttocodify.com"
+license:
+  - Apache-2.0
+  - CC-BY-4.0
+keywords:
+  - law
+  - legislation
+  - comparative law
+  - Lean 4

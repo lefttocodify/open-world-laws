@@ -1,0 +1,32 @@
+Open World Laws
+Copyright 2026 Open World Laws contributors
+https://lefttocodify.com
+
+This repository holds two kinds of work, under two licences.
+
+Code is licensed under the Apache License, Version 2.0, in LICENSE.
+It covers the Lean sources (Core, Topics, Queries, and each cell's
+encoding and cases), the tools, the CI configuration, the build image
+and the site's code. Law text quoted in the code, such as the quotes
+in an encoding, is excluded from this grant and stays under its
+publisher's terms.
+
+Data and documentation are licensed under the Creative Commons
+Attribution 4.0 International Public License, in LICENSE-DATA. It
+covers each cell's metadata, notes and reviews, each jurisdiction's
+registry entry and source guide, the documentation, and the exported
+data. Law text quoted in them, such as the quotes in the exported
+data, is excluded from this grant and stays under its publisher's
+terms. Give credit as: Open World Laws contributors, lefttocodify.com
+
+The exported data is derived from the encodings, so everything in a
+cell folder is offered under both licences.
+
+The text mirror, lefttocodify/open-world-texts, holds the law text the
+cells cite and records each publisher's terms in its own NOTICE.
+
+The name Open World Laws and its logo are not licensed under either
+licence: see TRADEMARKS.md.
+
+Nothing here is legal advice or an official statement of any law: see
+DISCLAIMER.md.
