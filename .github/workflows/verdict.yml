@@ -9,6 +9,10 @@
 # no job checks them out, and no job with a secret or a write token builds or
 # runs anything they bring.
 #
+# - pending sets the commit status to pending on the pull request's head as the
+#   run starts, so that a merge never rests on an earlier run's verdict while
+#   this one reads a newer head or description. It can write commit statuses,
+#   nothing else.
 # - lean builds main's audit program before any file of the pull request is
 #   present, reads the pull request's Lean files with main's lint, keeps the
 #   lint's report, and only then builds main's tooling with those files and runs
@@ -37,6 +41,23 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  pending:
+    name: pending
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read # check out main
+      statuses: write # set the commit status "verdict" on the pull request's head
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Mark the verdict pending on the head, before anything is judged
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/jobs.py pending
+
   lean:
     name: lean
     runs-on: ubuntu-24.04
@@ -97,7 +118,7 @@ jobs:
 
   verdict:
     name: verdict
-    needs: lean
+    needs: [pending, lean]
     if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15

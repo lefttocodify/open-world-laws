@@ -22,6 +22,12 @@
         the staged folder and reads everything again with their names, still with
         main's syntax, since its cells may use what they add. Nothing else is built.
 
+    python3 tools/ci/jobs.py pending
+        Set the commit status "verdict" on the head of the pull request in the
+        event to pending, before anything is judged, so that a merge never rests
+        on a verdict older than the head and description this run reads. It
+        leaves a closed pull request alone.
+
     python3 tools/ci/jobs.py verdict --cache FOLDER --lint-report FILE
         Repeat the checks of owl check on the pull request in the event, with
         main's code and rules and the report that main's lint wrote in the Lean
@@ -79,6 +85,7 @@ ON = "on"
 EXPORT_PROGRAM = "owl-export"
 # The step outputs when the verdict decides nothing: no automatic merge.
 UNDECIDED = {"state": verdict.FAILURE, "automatic": verdict.NO, "kind": verdict.MAINTENANCE}
+PENDING_DESCRIPTION = "Checking the pull request as it is now."
 
 Runner = Callable[[Sequence[str], Mapping[str, str]], int]
 Checker = Callable[[Path, Request, Path, Path | None], verdict.Examined]
@@ -183,6 +190,44 @@ def check_pull(
     return verdict.examine(root, request, cache=cache, lint_report=lint_report)
 
 
+def run_link(environ: Mapping[str, str]) -> str:
+    """Return the link to this workflow run, which a commit status points to."""
+    return (
+        f"{environ.get('GITHUB_SERVER_URL', 'https://github.com')}/"
+        f"{environ.get('GITHUB_REPOSITORY', '')}/actions/runs/{environ.get('GITHUB_RUN_ID', '')}"
+    )
+
+
+def command_pending(
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    github: Callable[[str], GitHub] = GitHub,
+) -> int:
+    """Set the verdict's status on the pull request's head to pending, before it is judged.
+
+    A run starts on every push and every edit of the description, which can change
+    the kind the pull request declares. An earlier run's success would otherwise
+    stand while this run works, and a merge could rest on it.
+    """
+    del arguments
+    try:
+        request = read_event(environ)
+    except VerdictError as error:
+        print(f"jobs.py pending: {error}")
+        return FAILED
+    if request.closed:
+        print(f"#{request.number} is closed, so its status is left as it is")
+        return 0
+    try:
+        github(environ.get("GITHUB_REPOSITORY", "")).set_status(
+            request.head, "pending", verdict.CONTEXT, PENDING_DESCRIPTION, run_link(environ)
+        )
+    except GitHubError as error:
+        print(f"jobs.py pending: {error}")
+        return FAILED
+    return 0
+
+
 def command_verdict(
     arguments: argparse.Namespace,
     environ: Mapping[str, str],
@@ -207,10 +252,7 @@ def command_verdict(
         write_outputs(environ, UNDECIDED)
         return 0
     calls = github(repository)
-    link = (
-        f"{environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{repository}"
-        f"/actions/runs/{environ.get('GITHUB_RUN_ID', '')}"
-    )
+    link = run_link(environ)
     try:
         examined = checker(arguments.root, request, Path(arguments.cache), arguments.lint_report)
         known = verdict.LOGIN_RE.fullmatch(request.author) is not None
@@ -494,6 +536,8 @@ def build_parser() -> argparse.ArgumentParser:
     lint.add_argument("--out", type=Path, required=True, help="where to write the report")
     lint.add_argument("--image", help="run in this image, with no network")
     lint.set_defaults(handler=command_lint)
+    pending = jobs.add_parser("pending", help="mark the verdict pending before it is judged")
+    pending.set_defaults(handler=command_pending)
     judge = jobs.add_parser("verdict", help="decide and report the verdict")
     judge.add_argument(
         "--cache", default=os.environ.get("OWL_CACHE", ""), help="where to keep the mirror"
