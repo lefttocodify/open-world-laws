@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lefttocodify.com/schemas/texts-pin/1.schema.json",
+  "title": "texts-pin/1",
+  "description": "The commit of the text mirror that every check reads, kept in texts-pin.toml at the root of each repository that reads the mirror. All zeros in commit and manifest_sha256 means that no mirror commit is pinned yet.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "repo", "commit", "manifest_sha256", "pinned_at"],
+  "properties": {
+    "schema": {
+      "description": "The contract and its version: always texts-pin/1.",
+      "const": "texts-pin/1"
+    },
+    "repo": {
+      "description": "The text mirror on GitHub, as owner/name, such as lefttocodify/open-world-texts.",
+      "type": "string",
+      "pattern": "^[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?/[A-Za-z0-9._-]+$"
+    },
+    "commit": {
+      "description": "The mirror commit that checks read, as 40 lowercase hexadecimal characters. All zeros when nothing is pinned yet.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "manifest_sha256": {
+      "description": "The SHA-256 of the bytes of manifest.json at that commit, as 64 lowercase hexadecimal characters, so a reader can tell it fetched the right manifest. All zeros when nothing is pinned yet.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pinned_at": {
+      "description": "When the pin was last moved: RFC 3339 in UTC with Z, to the second.",
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    }
+  },
+  "allOf": [
+    {
+      "description": "A commit of all zeros pins nothing, so the manifest hash is all zeros too.",
+      "if": {
+        "required": ["commit"],
+        "properties": { "commit": { "const": "0000000000000000000000000000000000000000" } }
+      },
+      "then": {
+        "properties": {
+          "manifest_sha256": {
+            "const": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      }
+    },
+    {
+      "description": "A manifest hash of all zeros pins nothing, so the commit is all zeros too.",
+      "if": {
+        "required": ["manifest_sha256"],
+        "properties": {
+          "manifest_sha256": {
+            "const": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "then": {
+        "properties": { "commit": { "const": "0000000000000000000000000000000000000000" } }
+      }
+    }
+  ]
+}
