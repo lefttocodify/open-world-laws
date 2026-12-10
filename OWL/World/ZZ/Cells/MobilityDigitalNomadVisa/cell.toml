@@ -1,0 +1,9 @@
+# Zedland's remote-work-visa cell. It takes the minimum wage from Zedland's cell as a fact.
+# Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:mobility.digital-nomad-visa"
+topic = "mobility.digital-nomad-visa"
+topic_version = 1
+covers_from = "2018-07-01"
+languages = ["en"]
+needs = ["cell:ZZ:labor.minimum-wage"]
