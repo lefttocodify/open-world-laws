@@ -287,6 +287,8 @@ class Find(unittest.TestCase):
         self.assertEqual(result.reason, "no quote states 4; they state 5")
         result = find(Fraction(4), "", [Quote("en", "The President is elected.")])
         self.assertEqual(result.reason, "no quote states 4, nor any number")
+        result = find(Fraction(4), "", [Quote("en", A30), Quote("en", A30)])
+        self.assertEqual(result.reason, "no quote states 4; they state 5")
 
     def test_ambiguous_digits_need_a_person(self) -> None:
         self.assertEqual(found(1500, "", ("es", "una multa de 1.500 euros")), FOUND)

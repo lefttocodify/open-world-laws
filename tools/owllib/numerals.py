@@ -758,5 +758,7 @@ def find(value: Fraction, bound: str, quotes: Sequence[Quote]) -> Finding:
         return Finding(MISSING, f"the quote says {described(value, near[0].bound)}, not {wanted}")
     if not stated:
         return Finding(MISSING, f"no quote states {wanted}, nor any number")
-    numbers = ", ".join(described(mention.value, mention.bound) for mention in stated)
+    numbers = ", ".join(
+        dict.fromkeys(described(mention.value, mention.bound) for mention in stated)
+    )
     return Finding(MISSING, f"no quote states {wanted}; they state {numbers}")

@@ -117,7 +117,7 @@ class HonestPullRequests(Repository):
         decided = verdict.judge(request, found, "success", merged=5)
         self.assertEqual(decided.state, verdict.SUCCESS)
         self.assertFalse(decided.automatic)
-        self.assertIn("not built yet: number, conformance", decided.waiting)
+        self.assertIn("not built yet: conformance", decided.waiting)
         self.assertEqual(decided.outputs(), {"state": "success", "automatic": "no", "kind": "cell"})
 
     def test_without_the_lint_report_the_checks_that_read_it_fail(self) -> None:
@@ -126,12 +126,12 @@ class HonestPullRequests(Repository):
             self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
         )
         missing = (f"there is no lint report at {verdict.MISSING_REPORT}",)
-        for name in ("lint", "quote"):
+        for name in ("lint", "quote", "number"):
             item = next(item for item in found if item.name == name)
             self.assertEqual(item.status, FAILED)
             self.assertEqual(item.problems, missing)
         decided = verdict.judge(request, found, "success", merged=5)
-        self.assertEqual(decided.description(), "Failed: lint, quote")
+        self.assertEqual(decided.description(), "Failed: lint, quote, number")
 
     def test_what_the_lint_rejected_fails_the_verdict(self) -> None:
         request = self.pull({f"{CELL}/cell.toml": CELL_TOML})

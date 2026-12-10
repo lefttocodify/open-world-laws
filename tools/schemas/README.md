@@ -429,10 +429,12 @@ A phrase is one word or several, in lower case as texts write them, with single 
 For each amount, against the quotes it rests on:
 
 - **Found** when a quote states it with a bound that fits: the same bound, none, or an upper one, which the check does not compare. Only vote thresholds have a bound in a cell.
-- **Missing** when every quote is in a language with a table and none states it. The check fails, and says which numbers the quotes do state.
+- **Missing** when every quote is in a language with a table and none states it. The check flags it for a person and says which numbers the quotes do state. It does not fail, since a text can state a figure in a way no table reads, such as a sum the text reaches by arithmetic. The cell is kept out of automatic merge.
 - **Unverified** when a quote is in a language with no table, where the amount may be written in words, or when only another reading of ambiguous digits states it. A person reads the quote, and the cell is kept out of automatic merge.
 
-`examples/numbers.toml` is a short English table that shows the format. The number check reads cells' amounts from the export, which is not written yet; until it is, `owl check number` says it is not built.
+`examples/numbers.toml` is a short English table that shows the format.
+
+The number check reads each cell's amounts and quotes from the lint's report, `lint-report/1`. It looks for every figure of a determined answer in the quotes that the answer and its branch rest on. A sum of money is the figure its currency's minor digits make of it, from `tools/currencies.toml` under `currencies/1`; a sum in a currency the table lacks is flagged. A duration is its count, without the working days in the law's week, which are part of its unit. An age is its years, and its months when it has any. A numeral written on its own is itself.
 
 ## `currencies/1`: the minor units of currencies
 
