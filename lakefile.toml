@@ -1,0 +1,14 @@
+name = "OpenWorldLaws"
+defaultTargets = ["Core"]
+
+# Every variable is bound where it can be seen, in every module of the package.
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# Only Core has a module so far. The libraries Topics, World, Queries and Audit,
+# and the owl-audit executable, are added with their first module: Lake fails
+# on a library whose folder does not exist yet.
+[[lean_lib]]
+name = "Core"
+roots = ["OWL.Core"]
