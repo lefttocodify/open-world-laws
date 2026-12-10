@@ -166,15 +166,13 @@ structure Libraries where
   /-- The words Lean's library declares for its types, from the same build. -/
   libraryWords : Std.HashSet String
 
-/-- Read one file: parse it, check its imports and commands, and collect its definitions. -/
-def lintFile (libs : Libraries) (root : FilePath) (path : String) (role : Role) (ns : Name)
+/-- Read one file's text: parse it, check its imports and commands, and collect its definitions.
+-/
+def lintText (libs : Libraries) (path : String) (input : String) (role : Role) (ns : Name)
     (own : NameSet) (allowed : Name → Option String) (required : List Name) (declares : List Name) :
     IO FileResult := do
   let scope : Scope :=
     { env := libs.names, ns, own, words := libs.words, libraryWords := libs.libraryWords }
-  let input ← try IO.FS.readFile (root / path) catch _ =>
-    return { scope, problems := #[{ place := { file := path }, rule := "file",
-                                    message := "the file is not UTF-8 text" }] }
   let (header, commands, parseProblems, text) ← parseFile libs.grammar input path
   let file : FileText := { path, text, role }
   let tactics := tacticKinds libs.grammar
@@ -194,6 +192,17 @@ def lintFile (libs : Libraries) (root : FilePath) (path : String) (role : Role) 
   let problems := parseProblems ++ state.problems
   let definitions := if role.strict then definitionsOf file state.scope commands else #[]
   return { problems, scope := state.scope, definitions }
+
+/-- Read one file: its text, as `lintText` reads it. -/
+def lintFile (libs : Libraries) (root : FilePath) (path : String) (role : Role) (ns : Name)
+    (own : NameSet) (allowed : Name → Option String) (required : List Name) (declares : List Name) :
+    IO FileResult := do
+  let input ← try IO.FS.readFile (root / path) catch _ =>
+    let scope : Scope :=
+      { env := libs.names, ns, own, words := libs.words, libraryWords := libs.libraryWords }
+    return { scope, problems := #[{ place := { file := path }, rule := "file",
+                                    message := "the file is not UTF-8 text" }] }
+  lintText libs path input role ns own allowed required declares
 
 /-- The folder under `reviews/` a review's file is in, from its path. -/
 def reviewOf (path : String) : Option String :=
