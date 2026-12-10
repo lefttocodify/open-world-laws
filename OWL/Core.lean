@@ -4,6 +4,8 @@ import OWL.Core.Cite
 import OWL.Core.Blocker
 import OWL.Core.Outcome
 import OWL.Core.Combine
+import OWL.Core.Gaps
+import OWL.Core.Same
 
 /-!
 # Core
