@@ -1,0 +1,8 @@
+# Zedland's cell for citizenship by birth. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.citizenship.by-birth"
+topic = "civic.citizenship.by-birth"
+topic_version = 1
+covers_from = "1999-10-01"
+languages = ["en"]
+needs = []
