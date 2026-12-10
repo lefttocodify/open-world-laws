@@ -8,7 +8,7 @@ The world's written law, encoded in Lean 4 by people and their AI agents, one to
 
 ## Status
 
-The project is being set up, and nothing is encoded yet. This repository holds the build files, an empty Core that builds, the contracts between the project's parts, and the checks that every change must pass. The map, the count of cells left to codify, the `owl` command, the prompt for agents and the worked example in `OWL/World/ZZ/` are not available yet.
+The project is being set up, and nothing is encoded yet. This repository holds the build files, an empty Core that builds, the jurisdiction registry, the contracts between the project's parts, the checks that every change must pass and the first commands of `owl`. The map, the count of cells left to codify, the rest of the `owl` command, the prompt for agents and the worked example in `OWL/World/ZZ/` are not available yet.
 
 ## What this is
 
@@ -44,7 +44,7 @@ An encoding never guesses. Where the law is vague on purpose, it says a person m
 
 ## Contribute
 
-Cells cannot be claimed yet: the claim workflow, the `owl` command and the agent kit come first. Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
+Cells cannot be claimed yet: the claim workflow, the rest of the `owl` command and the agent kit come first. Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
 
 ## Check it yourself
 
@@ -70,6 +70,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `OWL/Topics/`, `OWL/Queries/`, `OWL/Audit/` | The topics, one folder per topic and one module per version; the questions asked across jurisdictions; and `owl-audit`, the program that checks every declaration's axioms. The lint and the data export are not written yet |
 | `tools/schemas/` | The contracts between the project's parts, each with a made-up example |
 | `tools/registry/` | The tool that seeded the jurisdiction registry, and the data it read |
+| `tools/owl`, `tools/owllib/` | The `owl` command, and the code it shares with CI: the reader of the text mirror and the checks |
 | `tools/lint/`, `tools/ci/` | The commit-message and Lean style checks, and the script CI runs |
 | `texts-pin.toml` | The commit of the text mirror that the checks read, and the SHA-256 of its manifest |
 | `site/` | The site: one static page for now, without the map |
