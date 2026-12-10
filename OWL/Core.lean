@@ -6,6 +6,12 @@ import OWL.Core.Outcome
 import OWL.Core.Combine
 import OWL.Core.Gaps
 import OWL.Core.Same
+import OWL.Core.Period
+import OWL.Core.Money
+import OWL.Core.Ratio
+import OWL.Core.Duration
+import OWL.Core.Vote
+import OWL.Core.Actor
 
 /-!
 # Core
