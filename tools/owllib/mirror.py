@@ -39,6 +39,7 @@ from pathlib import Path
 from typing import Protocol
 
 from owllib import ids
+from owllib.pin import Pin
 
 MANIFEST = "manifest.json"
 MANIFEST_SCHEMA = "texts-manifest/1"
@@ -314,6 +315,44 @@ def fetch(git_dir: Path, url: str, commit: str) -> GitSource:
     if not has_commit(git_dir, commit):
         raise MirrorError(f"{url} did not give commit {commit}")
     return GitSource(git_dir, commit)
+
+
+def open_pinned(
+    pinned: Pin,
+    *,
+    folder: Path | None = None,
+    cache: Path | None = None,
+    url: str | None = None,
+    fetch_missing: bool = False,
+) -> Mirror:
+    """Open the text mirror at the commit the pin names.
+
+    With a folder, read the files in it, such as a checkout of the mirror.
+    Otherwise read the pinned commit from the cache, and fetch it first when it is
+    missing and `fetch_missing` is set: from `url`, or OWL_TEXTS_URL, or the pin's
+    repository on GitHub. Either way every read is checked against the pin.
+
+    Raises:
+        MirrorError: nothing is pinned, or the commit is not in the cache and is not
+            to be fetched, or cannot be.
+    """
+    if not pinned.is_set:
+        raise MirrorError("texts-pin.toml pins no mirror commit yet")
+    if folder is not None:
+        return Mirror(FolderSource(folder), pinned.manifest_sha256)
+    git_dir = cache_repository(cache or cache_home(), pinned.repo)
+    source: Source
+    if has_commit(git_dir, pinned.commit):
+        source = GitSource(git_dir, pinned.commit)
+    elif fetch_missing:
+        address = url or os.environ.get("OWL_TEXTS_URL") or pinned.url
+        source = fetch(git_dir, address, pinned.commit)
+    else:
+        raise MirrorError(
+            f"the pinned mirror commit {pinned.commit[:12]} is not in the cache; "
+            "run tools/owl setup"
+        )
+    return Mirror(source, pinned.manifest_sha256)
 
 
 # Snapshot files.

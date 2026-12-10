@@ -1,0 +1,32 @@
+#!/usr/bin/env python3
+"""owl, the Open World Laws command: `tools/owl --help` lists what it does.
+
+Its code is in tools/owllib, beside this file. It needs Python 3.11 or newer, with
+the standard library only, and git; some commands also need Lean and the GitHub CLI.
+"""
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import owllib
+
+
+def run() -> int:
+    """Check the Python version, then hand the command line to owllib."""
+    if sys.version_info < owllib.MINIMUM_PYTHON:
+        wanted = ".".join(str(part) for part in owllib.MINIMUM_PYTHON)
+        found = ".".join(str(part) for part in sys.version_info[:2])
+        sys.stderr.write(
+            f"owl needs Python {wanted} or newer, and this is {found}. With uv:\n"
+            "  uv run --python 3.12 --no-project python tools/owl <command>\n"
+        )
+        return 2
+    from owllib import cli  # noqa: PLC0415  (its modules need the newer Python)
+
+    return cli.main()
+
+
+if __name__ == "__main__":
+    sys.exit(run())
