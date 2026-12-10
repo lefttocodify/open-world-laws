@@ -8,6 +8,7 @@ import OWL.Core.Gaps
 import OWL.Core.Same
 import OWL.Core.Period
 import OWL.Core.Money
+import OWL.Core.Schedule
 import OWL.Core.Ratio
 import OWL.Core.Duration
 import OWL.Core.Age
