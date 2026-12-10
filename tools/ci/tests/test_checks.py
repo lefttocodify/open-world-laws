@@ -5,7 +5,6 @@ from __future__ import annotations
 import contextlib
 import io
 import json
-import subprocess
 import sys
 import tempfile
 import unittest
@@ -225,7 +224,7 @@ class Replay(unittest.TestCase):
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
         self.root = Path(self.folder.name)
-        self.git("init", "--quiet", "--initial-branch=main")
+        self.git("init", "--quiet", "--initial-branch=main", str(self.root))
         self.git("config", "user.name", "Ada Example")
         self.git("config", "user.email", "ada@example.org")
         self.git("config", "commit.gpgsign", "false")
@@ -235,9 +234,7 @@ class Replay(unittest.TestCase):
         self.folder.cleanup()
 
     def git(self, *arguments: str) -> str:
-        return subprocess.run(
-            ["git", *arguments], cwd=self.root, check=True, capture_output=True, text=True
-        ).stdout
+        return checks.git(self.root, *arguments)
 
     def commit(self, name: str) -> str:
         write(self.root / name, name)

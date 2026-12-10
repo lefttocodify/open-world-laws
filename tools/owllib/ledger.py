@@ -21,7 +21,6 @@ and says so.
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 import tempfile
 from collections.abc import Mapping, Sequence
@@ -30,6 +29,7 @@ from pathlib import Path
 from typing import Any
 
 from owllib import ids, jsonschema
+from owllib.gitdata import clean_environment
 
 TOOLS = Path(__file__).resolve().parents[1]
 SCHEMA = TOOLS / "schemas" / "ledger.schema.json"
@@ -330,9 +330,7 @@ def _git(root: Path, *arguments: str, index: Path | None = None, stdin: bytes = 
     Raises:
         LedgerError: git failed.
     """
-    environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", **COMMITTER}
-    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE"):
-        environment.pop(name, None)
+    environment = {**clean_environment(), "GIT_TERMINAL_PROMPT": "0", **COMMITTER}
     if index is not None:
         environment["GIT_INDEX_FILE"] = str(index)
     result = subprocess.run(

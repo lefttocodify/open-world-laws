@@ -50,6 +50,7 @@ from pathlib import Path
 from typing import Protocol
 
 from owllib import ids
+from owllib.gitdata import clean_environment
 from owllib.pin import Pin
 
 MANIFEST = "manifest.json"
@@ -247,8 +248,7 @@ def git(git_dir: Path | None, *arguments: str) -> bytes:
         MirrorError: git failed.
     """
     command = ["git", *([f"--git-dir={git_dir}"] if git_dir is not None else []), *arguments]
-    environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
-    environment.pop("GIT_DIR", None)
+    environment = {**clean_environment(), "GIT_TERMINAL_PROMPT": "0"}
     result = subprocess.run(command, capture_output=True, check=False, env=environment)
     if result.returncode != 0:
         message = result.stderr.decode("utf-8", "replace").strip()

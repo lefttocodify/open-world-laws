@@ -11,6 +11,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
+from collections.abc import Mapping
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -25,6 +26,20 @@ AUTHOR_RE = re.compile(r"author (?P<name>.*) <(?P<email>[^<>]*)> [0-9]+ [+-][0-9
 
 class GitError(Exception):
     """git failed, or gave something this module cannot read."""
+
+
+def clean_environment(environ: Mapping[str, str] | None = None) -> dict[str, str]:
+    """Return the environment with no variable whose name starts with GIT_.
+
+    A git hook, and a command that `git rebase --exec` runs, inherit GIT_DIR,
+    GIT_INDEX_FILE and others that name the repository being worked on. A git
+    command run under them acts on that repository wherever it runs: `git init`
+    in a scratch folder turns it into a bare repository, and `git config` there
+    writes its configuration. So every git command of the tools and of their
+    tests runs with this environment, and names the folder it works in.
+    """
+    source = os.environ if environ is None else environ
+    return {name: value for name, value in source.items() if not name.startswith("GIT_")}
 
 
 @dataclass(frozen=True)
@@ -75,9 +90,7 @@ class Repository:
         Raises:
             GitError: git failed.
         """
-        environment = {**os.environ, "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
-        for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_EXTERNAL_DIFF"):
-            environment.pop(name, None)
+        environment = {**clean_environment(), "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
         result = subprocess.run(
             ["git", "-C", str(self.root), "--no-pager", *arguments],
             capture_output=True,

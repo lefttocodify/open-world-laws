@@ -16,13 +16,13 @@ versions.
 
 from __future__ import annotations
 
-import os
 import shutil
 import subprocess
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 
 from owllib import ids
+from owllib.gitdata import clean_environment
 from owllib.pin import Pin
 
 TOOLS = Path(__file__).resolve().parents[2]
@@ -63,10 +63,13 @@ LINT_REJECTED = TOOLS / "schemas" / "examples" / "lint-report-rejected.json"
 LINT_REJECTED_CELL = "OWL/World/ZZ/Cells/LaborAnnualLeave"
 
 
+GIT = ("git", "-c", "commit.gpgsign=false", "-c", "init.defaultBranch=main")
+
+
 def git(root: Path, *arguments: str, env: dict[str, str] | None = None) -> str:
-    """Run git in a test repository and return what it prints."""
+    """Run git on the test repository in `root`, with no inherited GIT_ variable."""
     environment = {
-        **os.environ,
+        **clean_environment(),
         "GIT_AUTHOR_NAME": AUTHOR,
         "GIT_AUTHOR_EMAIL": AUTHOR_EMAIL,
         "GIT_COMMITTER_NAME": AUTHOR,
@@ -75,9 +78,8 @@ def git(root: Path, *arguments: str, env: dict[str, str] | None = None) -> str:
         "GIT_COMMITTER_DATE": "2026-12-09T09:00:00Z",
         **(env or {}),
     }
-    environment.pop("GIT_DIR", None)
     return subprocess.run(
-        ["git", "-c", "commit.gpgsign=false", "-c", "init.defaultBranch=main", *arguments],
+        [*GIT, "-C", str(root), *arguments],
         cwd=root,
         env=environment,
         check=True,
@@ -93,7 +95,7 @@ def init(root: Path) -> Path:
     to the repository while a test removes it. The test repositories turn it off.
     """
     root.mkdir(parents=True, exist_ok=True)
-    git(root, "init", "--quiet")
+    git(root, "init", "--quiet", str(root))
     git(root, "config", "maintenance.auto", "false")
     git(root, "config", "gc.auto", "0")
     return root
@@ -152,3 +154,36 @@ def make_world(
         files[f"{ids.cell_folder(cell)}/{ids.CELL_FILE}"] = f'id = "{cell}"\n'
     write(root, files)
     return root
+
+
+class Sentinel:
+    """A repository with a linked worktree, which no test may change.
+
+    A git hook in the worktree inherits `variables()`; `files()` is everything a
+    stray git command could change.
+    """
+
+    def __init__(self, folder: Path) -> None:
+        self.main = folder / "main"
+        self.tree = folder / "tree"
+        init(self.main)
+        git(self.main, "commit", "--quiet", "--allow-empty", "--message", "sentinel")
+        git(self.main, "worktree", "add", "--quiet", "--detach", str(self.tree))
+        self.git_dir = Path(git(self.tree, "rev-parse", "--absolute-git-dir").strip())
+
+    def variables(self) -> dict[str, str]:
+        """Return what a git hook in the sentinel's worktree inherits."""
+        return {
+            "GIT_DIR": str(self.git_dir),
+            "GIT_WORK_TREE": str(self.tree),
+            "GIT_INDEX_FILE": str(self.git_dir / "index"),
+        }
+
+    def files(self) -> dict[str, bytes]:
+        """Return every file of the sentinel's git folder, with its contents."""
+        folder = self.main / ".git"
+        return {
+            path.relative_to(folder).as_posix(): path.read_bytes()
+            for path in sorted(folder.rglob("*"))
+            if path.is_file()
+        }

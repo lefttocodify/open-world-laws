@@ -43,7 +43,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from owllib import checks as owl_checks
 from owllib import cli, compiled, environment, verdict
 from owllib.checks.base import Context
-from owllib.gitdata import GitError, Repository
+from owllib.gitdata import GitError, Repository, clean_environment
 
 REPLAY_LIMIT = 30
 LINT = ("uvx", "--python", "3.12", "pre-commit", "run", "--all-files", "--show-diff-on-failure")
@@ -59,15 +59,23 @@ Runner = Callable[[Sequence[str], Path], int]
 
 
 def run(command: Sequence[str], cwd: Path) -> int:
-    """Run a command in a folder, let it print, and return its exit status."""
+    """Run a command in a folder, let it print, and return its exit status.
+
+    It runs with no GIT_ variable, so that unit tests started from a git hook or
+    `git rebase --exec` never reach the repository they run in.
+    """
     sys.stdout.flush()
-    return subprocess.run(list(command), cwd=cwd, check=False).returncode
+    return subprocess.run(list(command), cwd=cwd, check=False, env=clean_environment()).returncode
 
 
 def git(root: Path, *arguments: str) -> str:
-    """Run git in a folder and return what it prints."""
+    """Run git on the repository in a folder, with no GIT_ variable, and return what it prints."""
     return subprocess.run(
-        ["git", *arguments], cwd=root, check=True, capture_output=True, text=True
+        ["git", "-C", str(root), *arguments],
+        check=True,
+        capture_output=True,
+        text=True,
+        env=clean_environment(),
     ).stdout
 
 
