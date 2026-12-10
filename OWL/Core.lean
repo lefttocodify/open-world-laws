@@ -13,6 +13,7 @@ import OWL.Core.Ratio
 import OWL.Core.Duration
 import OWL.Core.Age
 import OWL.Core.Vote
+import OWL.Core.Count
 import OWL.Core.Actor
 import OWL.Core.Ident
 import OWL.Core.Rule

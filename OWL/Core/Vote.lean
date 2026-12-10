@@ -6,7 +6,11 @@ import OWL.Core.Ratio
 A `VoteThreshold` is the majority a decision needs: a share, what it is a share of, and whether
 the share must be reached or passed. "At least two thirds of all members" and "more than half of
 the votes cast" differ in all three, and the third matters: with 100 votes cast, half is 50 votes,
-and more than half is 51.
+and more than half is 51. The base tells the votes cast from the valid votes, since an electoral
+threshold of 3 per cent of the valid votes is not one of the votes cast.
+
+The same type serves wherever the law sets a share of a base: the turnout a referendum needs, or
+the share of the registered voters whose signatures start one.
 
 Its last field is a proof that the share is above zero and not above one.
 
@@ -20,6 +24,8 @@ namespace OWL
 inductive VoteBase where
   /-- The votes cast. -/
   | votesCast
+  /-- The valid votes: the votes cast, less those that are void. -/
+  | validVotes
   /-- The members present. -/
   | membersPresent
   /-- All members of the body, present or not. -/
