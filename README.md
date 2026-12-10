@@ -86,6 +86,7 @@ These are the checks CI runs on every change. The build uses the Lean version pi
 | `brand/` | The logo and the icons, in every form. [brand/README.md](brand/README.md) lists the files, the colours and the type |
 | `docs/style.md` | How code, documents and commits are written |
 | `docs/ci.md` | How CI runs: the check stage, the verdict and the publish stage, and what the owner switches on |
+| `docs/cells.md` | How to write a cell, by example from Zedland's and Harbour City's cells, and the mistakes the checks reject most often |
 | `.github/` | CI, the issue forms, the pull request templates and the code owners |
 | `AGENTS.md` | The rules for an AI agent that works in this repository. `CLAUDE.md`, `GEMINI.md` and `.github/copilot-instructions.md` point coding tools to it |
 
