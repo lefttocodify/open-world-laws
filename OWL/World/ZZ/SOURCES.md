@@ -24,14 +24,22 @@ A provision is a numbered section of an act or a numbered article of the constit
 | Courts Act 2000 | `courts-act` | statute | 1 January 2001 |
 | Electoral Commission Act 2000 | `electoral-commission-act` | statute | 1 January 2001 |
 | Civil Status Act 2003 | `civil-status-act` | statute | 1 July 2003 |
+| Pensions Act 2004 | `pensions-act` | statute | 1 January 2005 |
 | Elections Act 2005 | `elections-act` | statute | 1 July 2005 |
 | Youth Justice Act 2008 | `youth-justice-act` | statute | 1 September 2008 |
+| Sales Tax Act 2009 | `sales-tax-act` | statute | 1 January 2010 |
 | Emergency Powers Act 2010 | `emergency-act` | statute | 1 June 2010 |
+| Working Time Act 2011 | `working-time-act` | statute | 1 April 2011 |
 | Referendums Act 2012 | `referendums-act` | statute | 1 September 2012 |
+| Company Tax Act 2014 | `company-tax-act` | statute | 1 January 2015 |
 | Political Parties Act 2015 | `party-act` | statute | 1 January 2016 |
+| Family Leave Act 2016 | `family-leave-act` | statute | 1 April 2016 |
+| Residence Act 2018 | `residence-act` | statute | 1 July 2018 |
 | Wage Act 2025 | `wage-act` | statute | 1 January 2026 |
 | Cities Act 2025 | `cities-act` | statute | 1 January 2026 |
 
 The Wage Amendment Act 2026 changes section 3 of the Wage Act from 1 January 2027. The mirror holds the consolidated text of that version, which is not authentic.
 
 The National Service Amendment Act 2014 inserts section 4 of the National Service Act from 1 January 2015, and the Cities Act 2025 changes section 4 of the Civil Status Act from 1 January 2026, leaving the age of majority to each city. The mirror holds the consolidated texts of those versions, which are not authentic.
+
+From 1 July 2026 an act of that year changes section 2 of the Residence Act 2018 and inserts section 9, which sets up the remote work permit. The mirror holds the consolidated texts of those versions, which are not authentic.
