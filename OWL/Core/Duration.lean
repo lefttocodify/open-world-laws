@@ -1,4 +1,5 @@
 import OWL.Core.Period
+import OWL.Core.Ratio
 
 /-!
 # Durations
@@ -7,7 +8,14 @@ A `Duration` is a length of time in the law's own unit, such as a term of five y
 durations mean the same when they are in the same unit and equal, or when one converts exactly
 into the other: hours, calendar days and weeks convert among themselves, and so do months and
 years. A month never converts into days, because months differ in length, so a duration in days
-and one in months are never the same; nor does a working day convert into anything.
+and one in months are never the same. Nor does a working day convert into anything: two durations
+in working days mean the same only when their counts are equal and so are the working days in
+their weeks.
+
+`Duration.weeks?` gives a duration as a number of weeks, for a query that compares annual leave
+across laws: a working day is one of the working days in the law's week, so twenty-four working
+days of a six-day week and twenty of a five-day week are both four weeks. Months and years have
+none, since a month is no whole number of weeks.
 
 A `TimeRate` is a length of time per period, such as 40 hours a week of work or 30 calendar days
 a year of leave. Two time rates mean the same when their lengths do and they are per the same
@@ -36,7 +44,7 @@ def hours? (d : Duration) : Option Nat :=
   match d.unit with
   | .hour => some d.count
   | .day => some (24 * d.count)
-  | .workingDay => none
+  | .workingDay .. => none
   | .week => some (168 * d.count)
   | .month => none
   | .year => none
@@ -56,12 +64,35 @@ def equal (a b : Duration) : Bool :=
   | _, _, some x, some y => x == y
   | _, _, _, _ => false
 
-/-- Twenty-two working days are twenty-two working days, and never a number of calendar days or
-weeks. -/
+/-- The duration as a number of weeks, when its unit is an hour, a calendar day, a working day or
+a week: a working day is one of the working days in the law's week. -/
+def weeks? (d : Duration) : Option Ratio :=
+  match d.unit with
+  | .hour => some { num := d.count, den := 168 }
+  | .day => some { num := d.count, den := 7 }
+  | .workingDay perWeek ok => some { num := d.count, den := perWeek, positive := ok.1 }
+  | .week => some { num := d.count, den := 1 }
+  | .month => none
+  | .year => none
+
+/-- Twenty-two working days are twenty-two working days of the same week, never as many of a
+different week, and never a number of calendar days or weeks. -/
 theorem working_days_stay_working_days :
-    equal { count := 22, unit := .workingDay } { count := 22, unit := .workingDay } = true ∧
-    equal { count := 5, unit := .workingDay } { count := 1, unit := .week } = false ∧
+    equal { count := 22, unit := .workingDay 5 } { count := 22, unit := .workingDay 5 } = true ∧
+    equal { count := 22, unit := .workingDay 5 } { count := 22, unit := .workingDay 6 } = false ∧
+    equal { count := 5, unit := .workingDay 5 } { count := 1, unit := .week } = false ∧
     equal { count := 7, unit := .day } { count := 1, unit := .week } = true := by
+  decide
+
+/-- Twenty-four working days of a six-day week and twenty of a five-day week are both four weeks,
+though neither duration is the same as the other. -/
+theorem four_weeks_of_working_days :
+    ({ count := 24, unit := .workingDay 6 } : Duration).weeks?.map
+        (Ratio.equal · { num := 4, den := 1 }) = some true ∧
+    ({ count := 20, unit := .workingDay 5 } : Duration).weeks?.map
+        (Ratio.equal · { num := 4, den := 1 }) = some true ∧
+    equal { count := 24, unit := .workingDay 6 }
+        { count := 20, unit := .workingDay 5 } = false := by
   decide
 
 end Duration
