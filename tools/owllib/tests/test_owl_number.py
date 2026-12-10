@@ -102,6 +102,19 @@ class NumberCheck(owl_cells.ReportTest):
         self.assertEqual(result.status, FLAGGED)
         self.assertIn("the quote says more than 1/2, not at least 1/2", result.flags[0])
 
+    def test_a_limit_of_one_term_is_found_in_a_single_term(self) -> None:
+        data = report()
+        cell = cell_of(data)
+        cell["amounts"][RATE_2026] = {"form": "number", "value": 1, "at": owl_cells.place(78)}
+        for quote, status in (
+            ("The President may serve a single term of six years.", PASSED),
+            ("The President may not be elected again.", FLAGGED),
+        ):
+            with self.subTest(quote):
+                cell["citations"][WAGE_EN]["quote"] = quote
+                cell["citations"][WAGE_FR] = cell["citations"][WAGE_EN]
+                self.assertEqual(self.run_check(data).status, status)
+
     def test_only_determined_answers_are_read(self) -> None:
         data = report()
         cell = cell_of(data)

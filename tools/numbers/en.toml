@@ -12,6 +12,7 @@ phrases = [
   { words = "unanimous", num = 1, den = 1, bound = "at-least" },
   { words = "unanimously", num = 1, den = 1, bound = "at-least" },
   { words = "once", num = 1, den = 1, bound = "" },
+  { words = "single", num = 1, den = 1, bound = "" },
   { words = "twice", num = 2, den = 1, bound = "" },
   { words = "thrice", num = 3, den = 1, bound = "" },
 ]
