@@ -75,7 +75,7 @@ def fromBylaw : Rule Local Answer :=
             { nominate := .determined (.only [.actor .headOfGovernment]) [b2]
               appoint := .determined [.vote .legislature [twoThirdsOfAllMembers]] [b2]
               confirm := .determined [] [b2]
-              term := .delegated (.body "council") [b3]
+              term := .delegated (.body .legislature) [b3]
               remove := .determined [.forCause [.vote .legislature [twoThirdsOfAllMembers]]]
                 [b4] }
             [b1, b2, b3, b4] } }

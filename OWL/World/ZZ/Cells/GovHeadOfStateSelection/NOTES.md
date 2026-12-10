@@ -10,7 +10,7 @@ Zedland and its law are invented.
 ## Choices
 
 - The voters elect the President, so `method` is `direct` throughout.
-- Before 1 July 2005 no act set how candidates were nominated. Article 33 leaves it to the Assembly, by an act, so `nominate` and `vetting` are delegated to the Assembly, citing article 33. A rule that the Assembly had not yet made is still the Assembly's to make, not a gap in the encoding and not "no rule".
+- Before 1 July 2005 no act set how candidates were nominated. Article 33 leaves it to the Assembly, by an act, so `nominate` and `vetting` are delegated to the Assembly, `.body .legislature`, citing article 33. A rule that the Assembly had not yet made is still the Assembly's to make, not a gap in the encoding and not "no rule".
 - From 1 July 2005, 5,000 voters nominate a candidate. The members of the electorate are the registered voters, so the mover is `.members .electorate (.number 5000)`.
 - The Electoral Commission checks the signatures and must accept a nomination with enough valid ones. That is a check that the conditions are met, with no discretion, so no body vets the candidates, and `vetting` is the empty list, citing that sentence.
 - Article 32 sets the age of 40 for the office; the eligibility-age cell records it.

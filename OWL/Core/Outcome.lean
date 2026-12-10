@@ -1,3 +1,4 @@
+import OWL.Core.Actor
 import OWL.Core.Blocker
 
 /-!
@@ -23,7 +24,9 @@ and a "no rule" answer lists at least one search. The proofs are found by `simp`
 written out, so a cell never writes one by hand, and the export leaves them out.
 
 What a later lint relies on: an outcome in a cell is a literal constructor application whose
-citations are `Cite` values written out or named, and whose amounts are numerals.
+citations are `Cite` values written out or named, whose amounts are numerals, and whose target is
+written out: `.tier` with a string literal, `.body` with an actor written out, such as
+`.body .legislature` or `.body (.other "wage board")`, or `.below`.
 -/
 
 namespace OWL
@@ -32,8 +35,9 @@ namespace OWL
 inductive Target where
   /-- Another jurisdiction, such as a region, a city or a union, by its id. -/
   | tier (jurisdiction : String)
-  /-- A body of this jurisdiction, such as a wage board, as the text names it. -/
-  | body (name : String)
+  /-- A body of this jurisdiction, such as a wage board, as Core's `Actor`: one the list names,
+  such as `.legislature`, or `.other` or `.independentBody` with the name the text gives it. -/
+  | body (actor : Actor)
   /-- Every jurisdiction below this one by id, each for itself, as a federation leaves the age of
   majority to its states: from `ZZ`, every jurisdiction whose id continues `ZZ` with `/` or `-`,
   such as `ZZ/harbour`. `Target.reaches` says which. -/

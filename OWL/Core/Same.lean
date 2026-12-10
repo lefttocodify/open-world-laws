@@ -53,6 +53,8 @@ instance : Same String := Same.byEq String
 instance : Same Unit := Same.byEq Unit
 /-- Dates mean the same when they are the same day. -/
 instance : Same Date := Same.byEq Date
+/-- Actors mean the same when they are equal. -/
+instance : Same Actor := Same.byEq Actor
 
 namespace Same
 

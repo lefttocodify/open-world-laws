@@ -28,8 +28,8 @@ theorem nomination_left_to_the_assembly :
     (cell.standard day2003).1 = "before-the-act" ∧
     (cell.standard day2003).2.value?.map (fun a => Same.same a
       { method := a.method
-        nominate := .delegated (.body "Assembly") [a33act]
-        vetting := .delegated (.body "Assembly") [a33act] }) = some true := by
+        nominate := .delegated (.body .legislature) [a33act]
+        vetting := .delegated (.body .legislature) [a33act] }) = some true := by
   decide +kernel
 
 /-- Since the Act, the signatures of 5,000 voters nominate a candidate. -/

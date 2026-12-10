@@ -13,7 +13,7 @@ Harbour City, Zedland and their law are invented.
 
 - The cell covers the city from 1 January 2026, when the Cities Act made it a city. Before the bylaw came into force on 1 September 2026, the answer is "no rule", resting on the searches below.
 - The council is the city's legislature, `legislature`, and the mayor heads its government, `headOfGovernment`.
-- Each appointment's term is the council's to set, so `term` is delegated to the council, citing section 3.
+- Each appointment's term is the council's to set, so `term` is delegated to the council, `.body .legislature`, since the council is the city's legislature, citing section 3.
 - Removal for serious misconduct, by two thirds of all councillors, is a removal for cause.
 - Zedland has no ombudsman, so this answer shows an office that the national cell cannot.
 

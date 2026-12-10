@@ -35,7 +35,7 @@ theorem council_appoints_on_the_mayors_proposal :
 /-- The term is the council's to set at each appointment: delegated to it, citing the bylaw. -/
 theorem term_is_left_to_the_council :
     (cell.standard october2026).2.value?.map (·.term) =
-      some (.delegated (.body "council") [b3]) := by
+      some (.delegated (.body .legislature) [b3]) := by
   decide +kernel
 
 /-- A delegated term is a finished answer: nothing is left open or to a person. -/
