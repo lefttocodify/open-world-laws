@@ -100,12 +100,12 @@ def givenFields (info : ConstructorVal) : List Name :=
     | _ => []
   go 0 info.type
 
-/-- A constructor of the inductive type `type` written out, such as `.below`, `.workingDay 6` or
-`Target.tier "ZZ"`, in parentheses or not: the constructor's last name, and the literal written
-for each of its `givenFields`, in order. `none` for any other term, among them a constructor
-named through a definition of the cell's own, or given a variable. -/
-partial def writtenOut (scope : Scope) (type : Name) (stx : Syntax) :
-    Option (String × List (Name × Syntax)) := do
+/-- A constructor of the inductive type `type` applied, such as `.below`, `.workingDay 6` or
+`Target.tier "ZZ"`, in parentheses or not: the constructor's full name and what it is given, in
+order. `none` for any other term, among them a constructor named through a definition of the
+cell's own. -/
+def appliedConstructor (scope : Scope) (type : Name) (stx : Syntax) :
+    Option (ConstructorVal × Array Syntax) := do
   let stx := unparen stx
   let (head, args) :=
     if stx.getKind == ``Lean.Parser.Term.app then (child stx 0, parts (child stx 1))
@@ -119,10 +119,19 @@ partial def writtenOut (scope : Scope) (type : Name) (stx : Syntax) :
     else none
   let .ctorInfo info ← scope.env.find? ctor | none
   guard (info.induct == type)
+  return (info, args)
+
+/-- A constructor of the inductive type `type` written out, such as `.below`, `.workingDay 6` or
+`Target.tier "ZZ"`, in parentheses or not: the constructor's last name, and the literal written
+for each of its `givenFields`, in order. `none` for any other term, among them a constructor
+named through a definition of the cell's own, or given a variable. -/
+def writtenOut (scope : Scope) (type : Name) (stx : Syntax) :
+    Option (String × List (Name × Syntax)) := do
+  let (info, args) ← appliedConstructor scope type stx
   let fields := givenFields info
   guard (fields.length == args.size)
   guard (args.all fun a => a.isNatLit?.isSome || a.isStrLit?.isSome)
-  return (ctor.getString!, fields.zip args.toList)
+  return (info.name.getString!, fields.zip args.toList)
 
 /-- A constructor's name as the report writes it, in kebab case: `workingDay` is `working-day`. -/
 def kebab (word : String) : String :=
@@ -148,11 +157,26 @@ def periodUnit? (scope : Scope) (stx : Syntax) : Option PeriodUnit := do
   | _ => none
 
 /-- Whether a term writes out a delegated answer's target: a constructor of Core's `Target` with a
-string literal for each field, such as `.tier "ZZ"`, `.body "wage board"` or `.below`. -/
+string literal for each field, such as `.tier "ZZ"` or `.below`, or `.body` with an actor written
+out, a constructor of Core's `Actor` with a string literal for each field, such as
+`.body .legislature` or `.body (.other "wage board")`. Until Core's `Target.body` takes an actor,
+`.body` with a string literal, `.body "wage board"`, is written out too. -/
 def targetWritten (scope : Scope) (stx : Syntax) : Bool :=
-  match writtenOut scope `OWL.Target stx with
-  | some (_, given) => given.all fun (_, value) => value.isStrLit?.isSome
+  match appliedConstructor scope `OWL.Target stx with
+  | some (info, #[actor]) =>
+    if info.name == `OWL.Target.body && !actor.isStrLit?.isSome then
+      match writtenOut scope `OWL.Actor actor with
+      | some (_, given) => given.all fun (_, value) => value.isStrLit?.isSome
+      | none => false
+    else literals
+  | some _ => literals
   | none => false
+where
+  /-- Whether the target is a constructor of `Target` with a string literal for each field. -/
+  literals : Bool :=
+    match writtenOut scope `OWL.Target stx with
+    | some (_, given) => given.all fun (_, value) => value.isStrLit?.isSome
+    | none => false
 
 /-! ## Names -/
 

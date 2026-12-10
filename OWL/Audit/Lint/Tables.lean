@@ -239,7 +239,7 @@ structure Constructor where
   /-- The argument that holds a single citation, for a human blocker. -/
   cite : Option Nat := none
   /-- The argument that holds the target, for `delegated`: a constructor of Core's `Target`
-  written out with a string literal for each field, such as `.tier "ZZ"` or `.below`. -/
+  written out, such as `.tier "ZZ"`, `.body .legislature` or `.below` (`targetWritten`). -/
   target : Option Nat := none
 deriving Inhabited
 

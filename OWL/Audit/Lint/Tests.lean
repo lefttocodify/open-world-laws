@@ -1,16 +1,18 @@
 import OWL.Audit.Lint
+import OWL.Core
 
 /-!
 # Tests of what the lint reads
 
 Each test lints the text of a cell's `Encoding.lean`, written out below, with the syntax and names
-this module imports, and logs the figures that the report gives each determined answer: the
-figures the number check looks for in the answer's quotes. `#guard_msgs` compares them with the
-figures written above the test, so the build fails when the lint reads other figures.
+this module imports, and logs what the lint finds that bears on the test: the figures the report
+gives each determined answer, which the number check looks for in the answer's quotes, or the
+definitions whose delegated answer's target it rejects. `#guard_msgs` compares it with what is
+written above the test, so the build fails when the lint reads otherwise.
 
-The texts need not build, since the lint reads them as syntax. A test leaves out what the figures
-do not turn on, such as the cell's `Local` and `cell`, so the lint finds problems in each text; the
-tests do not look at those.
+The texts need not build, since the lint reads them as syntax. A test leaves out what does not
+bear on it, such as the cell's `Local` and `cell`, so the lint finds other problems in each text;
+the tests do not look at those.
 -/
 
 namespace OWL.Audit.Lint.Tests
@@ -25,21 +27,38 @@ def shown : Amount → String
   | .age years months => s!"age {years} {months}"
   | .number value => s!"number {value}"
 
-/-- Log the figures of each determined answer in the text of a cell's `Encoding.lean`, as the lint
-reads them: a line for each answer, in the order written. The text is read with this module's
-syntax and names, and with no words for field accesses, which only the checks use. -/
-def figures (text : String) : CommandElabM Unit := do
+/-- Lint the text of a cell's `Encoding.lean`, with this module's syntax and names and with no
+words for field accesses, which only the checks use; return its definitions and facts. -/
+def lintEncoding (text : String) : CommandElabM (Array Definition × Facts) := do
   let env ← getEnv
   let libs : Libraries := { grammar := env, names := env, words := {}, libraryWords := {} }
   let ns := `OWL.World.ZZ.Cells.Test
   let result ← lintText libs "OWL/World/ZZ/Cells/Test/Encoding.lean" text .encoding ns {}
     (fun _ => none) [] []
-  let facts := factsOf result.definitions (ns ++ `cell) (fun _ => none)
+  return (result.definitions, factsOf result.definitions (ns ++ `cell) (fun _ => none))
+
+/-- Log the figures of each determined answer in the text of a cell's `Encoding.lean`, as the lint
+reads them: a line for each answer, in the order written. -/
+def figures (text : String) : CommandElabM Unit := do
+  let (_, facts) ← lintEncoding text
   let lines := facts.outcomes.filter (·.case == "determined") |>.map fun o =>
     if o.amounts.isEmpty then "no figures" else
       ", ".intercalate (o.amounts.toList.map fun i =>
         (facts.amounts[i]?.map (shown ·.amount)).getD "nothing")
   logInfo m!"{"\n".intercalate lines.toList}"
+
+/-- Log the definitions whose delegated answer's target the lint rejects, in the order written. -/
+def targets (text : String) : CommandElabM Unit := do
+  let (definitions, facts) ← lintEncoding text
+  let rejected := facts.problems.filter (·.message.startsWith "a delegated answer's target")
+  let owner (p : Problem) : String := Id.run do
+    let mut found := ("?", 0)
+    for d in definitions do
+      if found.2 ≤ d.place.line && d.place.line ≤ p.place.line then
+        found := (d.name.getString!, d.place.line)
+    return found.1
+  logInfo <| if rejected.isEmpty then "every target is written out"
+    else s!"rejected: {", ".intercalate (rejected.toList.map owner)}"
 
 -- The multiplier of a rounded amount is a figure; the rounding's step is not, written out or
 -- named, since a rounding is the cell's own statement of how it computes.
@@ -187,6 +206,97 @@ def named : Outcome Answer :=
 
 /-- A fee of nothing, from the same zero: a figure. -/
 def free : Outcome Money := .determined zero [s4]
+
+end OWL.World.ZZ.Cells.Test
+"#
+
+-- A target is another tier with its id, every tier below, or a body: an actor written out, a
+-- constructor of Core's `Actor` with a string literal for each field, or, until Core's
+-- `Target.body` takes an actor, a string literal.
+/-- info: every target is written out -/
+#guard_msgs in
+#eval targets r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- Act 1, section 2. -/
+def s2 : Cite :=
+  { source := "ZZ", provision := "act/2", version := "2020-01-01", language := "en"
+    quote := "The rate is set as section 2 says." }
+
+/-- The legislature. -/
+def legislature : Outcome Ratio := .delegated (.body .legislature) [s2]
+
+/-- An actor the text names. -/
+def board : Outcome Ratio := .delegated (.body (.other "Agricultural Wages Board")) [s2]
+
+/-- An independent body the text names. -/
+def commission : Outcome Ratio :=
+  .delegated (.body (.independentBody "Judicial Appointments Commission")) [s2]
+
+/-- A body by its name alone. -/
+def assembly : Outcome Ratio := .delegated (.body "Assembly") [s2]
+
+/-- Another tier. -/
+def harbour : Outcome Ratio := .delegated (.tier "ZZ/harbour") [s2]
+
+/-- Every tier below. -/
+def tiers : Outcome Ratio := .delegated .below [s2]
+
+/-- Core's names in full. -/
+def full : Outcome Ratio := .delegated (Target.body Actor.legislature) [s2]
+
+end OWL.World.ZZ.Cells.Test
+"#
+
+-- A target that is not written out where it is used is rejected: one the cell names, a variable,
+-- an application of the cell's own definition, an actor the cell names or given a variable, a
+-- tier given a variable, and a mover's constructor, which is no actor.
+/--
+info: rejected: named, given, applied, actorNamed, actorGiven, tierGiven, mover
+-/
+#guard_msgs in
+#eval targets r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- Act 1, section 2. -/
+def s2 : Cite :=
+  { source := "ZZ", provision := "act/2", version := "2020-01-01", language := "en"
+    quote := "The rate is set as section 2 says." }
+
+/-- A target of the cell's own. -/
+def target : Target := .body .legislature
+
+/-- An actor of the cell's own. -/
+def chamber : Actor := .legislature
+
+/-- A target the cell names. -/
+def named : Outcome Ratio := .delegated target [s2]
+
+/-- A variable. -/
+def given : Target → Outcome Ratio := fun t => .delegated t [s2]
+
+/-- The cell's own definition, applied. -/
+def applied : Outcome Ratio := .delegated (pick 1) [s2]
+
+/-- An actor the cell names. -/
+def actorNamed : Outcome Ratio := .delegated (.body chamber) [s2]
+
+/-- An actor given a variable. -/
+def actorGiven : String → Outcome Ratio := fun name => .delegated (.body (.other name)) [s2]
+
+/-- A tier given a variable. -/
+def tierGiven : String → Outcome Ratio := fun id => .delegated (.tier id) [s2]
+
+/-- A mover's constructor. -/
+def mover : Outcome Ratio := .delegated (.body (.actor .person)) [s2]
 
 end OWL.World.ZZ.Cells.Test
 "#
