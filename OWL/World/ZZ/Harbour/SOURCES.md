@@ -8,7 +8,7 @@ Harbour City Council publishes its bylaws at `council.harbour.zz.example`, under
 
 ## How texts are cut
 
-A provision is a numbered section of a bylaw. Provision ids are the bylaw's short name and the number: `wage-bylaw/2`.
+A provision is a numbered section of a bylaw. Provision ids are the bylaw's short name and the number: `wage-bylaw/2`, `ombudsman-bylaw/3`.
 
 ## Bylaws the cells rely on
 
@@ -16,6 +16,7 @@ A provision is a numbered section of a bylaw. Provision ids are the bylaw's shor
 | --- | --- | --- |
 | Majority Bylaw 2026 | `majority-bylaw` | 1 January 2026 |
 | Minimum Wage Bylaw 2026 | `wage-bylaw` | 1 July 2026 |
+| Ombudsman Bylaw 2026 | `ombudsman-bylaw` | 1 September 2026 |
 
 ## Relation to Zedland
 
