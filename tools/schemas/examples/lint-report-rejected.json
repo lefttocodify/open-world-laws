@@ -1,0 +1,115 @@
+{
+  "schema": "lint-report/1",
+  "fixture": "Made up. ZZ (Zedland) is an invented jurisdiction, and this annual-leave cell breaks three of the lint's rules on purpose.",
+  "passed": false,
+  "problems": [
+    {
+      "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Cases.lean",
+      "line": 12,
+      "column": 1,
+      "rule": "command",
+      "message": "a cell's file holds only its namespace, `open`, definitions and theorems; `#eval` is not allowed"
+    },
+    {
+      "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
+      "line": 31,
+      "column": 34,
+      "rule": "literal",
+      "message": "`unit` of a duration is a constructor of `Period` written out, with a numeral for the working days in a week, such as `.year` or `.workingDay 6`"
+    },
+    {
+      "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/cell.toml",
+      "line": 0,
+      "column": 0,
+      "rule": "toml",
+      "message": "cell.toml says `covers_from = \"2026-01-01\"` and the cell covers from 2026-02-01"
+    }
+  ],
+  "files": [
+    {
+      "path": "OWL/World/ZZ/Cells/LaborAnnualLeave/Cases.lean",
+      "role": "cases"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
+      "role": "encoding"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborAnnualLeave/Local.lean",
+      "role": "local"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborAnnualLeave/NOTES.md",
+      "role": "notes"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborAnnualLeave/cell.toml",
+      "role": "cell-toml"
+    }
+  ],
+  "cells": [
+    {
+      "folder": "OWL/World/ZZ/Cells/LaborAnnualLeave",
+      "namespace": "OWL.World.ZZ.Cells.LaborAnnualLeave",
+      "header": {
+        "id": "ZZ:labor.annual-leave",
+        "jurisdiction": "ZZ",
+        "topic": "labor.annual-leave",
+        "topic_version": 1,
+        "topic_module": "OWL.Topics.Labor.AnnualLeave.V1",
+        "covers": {
+          "start": "2026-02-01",
+          "stop": null
+        },
+        "needs": [],
+        "at": {
+          "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
+          "line": 40,
+          "column": 5
+        }
+      },
+      "citations": [],
+      "amounts": [
+        {
+          "form": "duration",
+          "count": 24,
+          "unit": {
+            "case": "working-day",
+            "per_week": 6
+          },
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
+            "line": 28,
+            "column": 20
+          }
+        },
+        {
+          "form": "duration",
+          "count": 22,
+          "unit": null,
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
+            "line": 31,
+            "column": 20
+          }
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-02-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
+            "line": 42,
+            "column": 18
+          }
+        }
+      ],
+      "branches": [],
+      "precedence": [],
+      "outcomes": [],
+      "versions": [],
+      "cases": []
+    }
+  ],
+  "interactions": []
+}

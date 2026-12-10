@@ -1,0 +1,660 @@
+{
+  "schema": "lint-report/1",
+  "fixture": "Made up. ZZ (Zedland) is an invented jurisdiction and its law is invented. The report is the lint's, over a tree that holds only Zedland's minimum-wage cell and its Interactions.lean, so the other files of the repository are left out.",
+  "passed": true,
+  "problems": [],
+  "files": [
+    {
+      "path": "OWL/Core.lean",
+      "role": "library"
+    },
+    {
+      "path": "OWL/Topics/Labor/MinimumWage/V1.lean",
+      "role": "library"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+      "role": "cases"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+      "role": "encoding"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborMinimumWage/Local.lean",
+      "role": "local"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborMinimumWage/NOTES.md",
+      "role": "notes"
+    },
+    {
+      "path": "OWL/World/ZZ/Cells/LaborMinimumWage/cell.toml",
+      "role": "cell-toml"
+    },
+    {
+      "path": "OWL/World/ZZ/Interactions.lean",
+      "role": "interactions"
+    },
+    {
+      "path": "OWL/World/ZZ/SOURCES.md",
+      "role": "sources"
+    },
+    {
+      "path": "OWL/World/ZZ/jurisdiction.toml",
+      "role": "registry"
+    }
+  ],
+  "cells": [
+    {
+      "folder": "OWL/World/ZZ/Cells/LaborMinimumWage",
+      "namespace": "OWL.World.ZZ.Cells.LaborMinimumWage",
+      "header": {
+        "id": "ZZ:labor.minimum-wage",
+        "jurisdiction": "ZZ",
+        "topic": "labor.minimum-wage",
+        "topic_version": 1,
+        "topic_module": "OWL.Topics.Labor.MinimumWage.V1",
+        "covers": {
+          "start": "2026-01-01",
+          "stop": null
+        },
+        "needs": [],
+        "at": {
+          "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+          "line": 97,
+          "column": 5
+        }
+      },
+      "citations": [
+        {
+          "name": "s3",
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/3",
+          "version": "2026-01-01",
+          "language": "en",
+          "quote": "The minimum wage is 12.50 per hour.",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 19,
+            "column": 3
+          }
+        },
+        {
+          "name": "s3fr",
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/3",
+          "version": "2026-01-01",
+          "language": "fr",
+          "quote": "Le salaire minimum est de 12,50 par heure.",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 24,
+            "column": 3
+          }
+        },
+        {
+          "name": "s3from2027",
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/3",
+          "version": "2027-01-01",
+          "language": "en",
+          "quote": "The minimum wage is 13.00 per hour.",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 29,
+            "column": 3
+          }
+        },
+        {
+          "name": "s4",
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/4",
+          "version": "2026-01-01",
+          "language": "en",
+          "quote": "An apprentice may be paid a lower rate where reasonable.",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 34,
+            "column": 3
+          }
+        },
+        {
+          "name": "s7",
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/7",
+          "version": "2026-01-01",
+          "language": "en",
+          "quote": "The minimum wage of an agricultural worker is set by the Agricultural Wages Board.",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 39,
+            "column": 3
+          }
+        },
+        {
+          "name": "s7order",
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/7",
+          "version": "2026-01-01",
+          "language": "en",
+          "quote": "Section 4 does not apply to an agricultural worker.",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 44,
+            "column": 3
+          }
+        }
+      ],
+      "amounts": [
+        {
+          "form": "money",
+          "minor": 1250,
+          "currency": "ZZD",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 78,
+            "column": 45
+          }
+        },
+        {
+          "form": "money",
+          "minor": 1300,
+          "currency": "ZZD",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 91,
+            "column": 45
+          }
+        },
+        {
+          "form": "money",
+          "minor": 1250,
+          "currency": "ZZD",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 19,
+            "column": 34
+          }
+        },
+        {
+          "form": "money",
+          "minor": 1250,
+          "currency": "ZZD",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 25,
+            "column": 41
+          }
+        },
+        {
+          "form": "money",
+          "minor": 1250,
+          "currency": "ZZD",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 43,
+            "column": 34
+          }
+        },
+        {
+          "form": "money",
+          "minor": 1300,
+          "currency": "ZZD",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 49,
+            "column": 34
+          }
+        }
+      ],
+      "dates": [
+        {
+          "date": "2026-01-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 71,
+            "column": 18
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 72,
+            "column": 22
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 85,
+            "column": 27
+          }
+        },
+        {
+          "date": "2026-01-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 99,
+            "column": 26
+          }
+        },
+        {
+          "date": "2026-06-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 14,
+            "column": 24
+          }
+        },
+        {
+          "date": "2026-01-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 31,
+            "column": 20
+          }
+        },
+        {
+          "date": "2025-12-31",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 36,
+            "column": 20
+          }
+        },
+        {
+          "date": "2025-12-31",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 37,
+            "column": 28
+          }
+        },
+        {
+          "date": "2026-12-31",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 42,
+            "column": 18
+          }
+        },
+        {
+          "date": "2027-01-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 48,
+            "column": 18
+          }
+        },
+        {
+          "date": "2027-03-01",
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 74,
+            "column": 16
+          }
+        }
+      ],
+      "branches": [
+        {
+          "name": "apprentice",
+          "kind": "exception",
+          "summary": "The worker is an apprentice.",
+          "basis": [3],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 49,
+            "column": 3
+          }
+        },
+        {
+          "name": "agriculture",
+          "kind": "exception",
+          "summary": "The worker works in agriculture.",
+          "basis": [4],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 58,
+            "column": 3
+          }
+        },
+        {
+          "name": "statutory-rate",
+          "kind": "general",
+          "summary": "Any worker no exception covers.",
+          "basis": [0, 1],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 74,
+            "column": 7
+          }
+        },
+        {
+          "name": "statutory-rate",
+          "kind": "general",
+          "summary": "Any worker no exception covers.",
+          "basis": [2],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 87,
+            "column": 7
+          }
+        }
+      ],
+      "precedence": [
+        {
+          "prevails": "agriculture",
+          "over": "apprentice",
+          "basis": [5],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 66,
+            "column": 3
+          }
+        }
+      ],
+      "outcomes": [
+        {
+          "case": "undetermined",
+          "branch": 0,
+          "basis": [],
+          "amounts": [],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 54,
+            "column": 7
+          }
+        },
+        {
+          "case": "human",
+          "branch": 0,
+          "basis": [3],
+          "amounts": [],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 54,
+            "column": 22
+          }
+        },
+        {
+          "case": "delegated",
+          "branch": 1,
+          "basis": [4],
+          "amounts": [],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 62,
+            "column": 27
+          }
+        },
+        {
+          "case": "determined",
+          "branch": 2,
+          "basis": [0, 1],
+          "amounts": [0],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 78,
+            "column": 11
+          }
+        },
+        {
+          "case": "determined",
+          "branch": 3,
+          "basis": [2],
+          "amounts": [1],
+          "searched": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 91,
+            "column": 11
+          }
+        }
+      ],
+      "versions": [
+        {
+          "name": "in2026",
+          "in_force": {
+            "start": "2026-01-01",
+            "stop": "2026-12-31"
+          },
+          "general": 2,
+          "exceptions": [0, 1],
+          "precedence": [0],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 70,
+            "column": 3
+          }
+        },
+        {
+          "name": "from2027",
+          "in_force": {
+            "start": "2027-01-01",
+            "stop": null
+          },
+          "general": 3,
+          "exceptions": [0, 1],
+          "precedence": [0],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+            "line": 85,
+            "column": 3
+          }
+        }
+      ],
+      "cases": [
+        {
+          "theorem": "standard_worker_gets_statutory_rate",
+          "doc": "The standard worker gets the statutory rate, and the case pins the amount.",
+          "proof": "decide",
+          "origin": "author",
+          "review": null,
+          "strings": ["ZZD"],
+          "evaluates": true,
+          "dates": ["2026-06-01"],
+          "amounts": [2],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 17,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "statutory_rate_cites_both_languages",
+          "doc": "The answer cites section 3 in both authentic languages.",
+          "proof": "decide +kernel",
+          "origin": "author",
+          "review": null,
+          "strings": ["ZZD"],
+          "evaluates": true,
+          "dates": ["2026-06-01"],
+          "amounts": [3],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 23,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "first_day_of_coverage_gets_statutory_rate",
+          "doc": "The first day of coverage already has the statutory rate.",
+          "proof": "decide",
+          "origin": "author",
+          "review": null,
+          "strings": ["statutory-rate"],
+          "evaluates": true,
+          "dates": ["2026-01-01"],
+          "amounts": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 30,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "day_before_coverage_is_a_gap",
+          "doc": "The day before coverage is a gap, never a guess.",
+          "proof": "decide +kernel",
+          "origin": "author",
+          "review": null,
+          "strings": ["outside-coverage"],
+          "evaluates": true,
+          "dates": ["2025-12-31", "2025-12-31"],
+          "amounts": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 35,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "last_day_of_2026_keeps_the_old_rate",
+          "doc": "The last day of 2026 keeps the rate of 2026.",
+          "proof": "decide",
+          "origin": "author",
+          "review": null,
+          "strings": ["ZZD"],
+          "evaluates": true,
+          "dates": ["2026-12-31"],
+          "amounts": [4],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 41,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "amended_rate_from_2027",
+          "doc": "The amended rate applies from 1 January 2027.",
+          "proof": "decide",
+          "origin": "author",
+          "review": null,
+          "strings": ["ZZD"],
+          "evaluates": true,
+          "dates": ["2027-01-01"],
+          "amounts": [5],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 47,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "apprentice_needs_a_person",
+          "doc": "The case names the branch it expects to fire, and the apprentice rate is left to a person.",
+          "proof": "decide",
+          "origin": "author",
+          "review": null,
+          "strings": ["apprentice"],
+          "evaluates": true,
+          "dates": ["2026-06-01", "2026-06-01"],
+          "amounts": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 53,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "apprentice_rate_is_one_human_point",
+          "doc": "The apprentice branch leaves exactly one point to a person: what is reasonable.",
+          "proof": "decide +kernel",
+          "origin": "author",
+          "review": null,
+          "strings": ["reasonable", "The Act sets no apprentice rate."],
+          "evaluates": true,
+          "dates": ["2026-06-01", "2026-06-01"],
+          "amounts": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 59,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "agricultural_worker_is_left_to_the_board",
+          "doc": "An agricultural worker's rate is delegated to the Agricultural Wages Board.",
+          "proof": "decide +kernel",
+          "origin": "author",
+          "review": null,
+          "strings": ["Agricultural Wages Board"],
+          "evaluates": true,
+          "dates": ["2026-06-01"],
+          "amounts": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 66,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "agricultural_apprentice_follows_section_7",
+          "doc": "An agricultural apprentice falls under section 7, which the text says prevails.",
+          "proof": "decide",
+          "origin": "author",
+          "review": null,
+          "strings": ["agriculture", "agriculture"],
+          "evaluates": true,
+          "dates": ["2026-06-01", "2027-03-01"],
+          "amounts": [],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean",
+            "line": 72,
+            "column": 9
+          }
+        }
+      ]
+    }
+  ],
+  "interactions": [
+    {
+      "file": "OWL/World/ZZ/Interactions.lean",
+      "namespace": "OWL.World.ZZ",
+      "citations": [
+        {
+          "name": "wageAct6",
+          "jurisdiction": "ZZ",
+          "provision": "wage-act/6",
+          "version": "2026-01-01",
+          "language": "en",
+          "quote": "A city may set a minimum wage higher than the rate in section 3.",
+          "at": {
+            "file": "OWL/World/ZZ/Interactions.lean",
+            "line": 16,
+            "column": 3
+          }
+        }
+      ],
+      "records": [
+        {
+          "topic": "labor.minimum-wage",
+          "upper": "ZZ",
+          "lower": "*",
+          "mode": "floor",
+          "basis": [0],
+          "in_force": {
+            "start": "2026-01-01",
+            "stop": null
+          },
+          "at": {
+            "file": "OWL/World/ZZ/Interactions.lean",
+            "line": 21,
+            "column": 5
+          }
+        }
+      ]
+    }
+  ]
+}
