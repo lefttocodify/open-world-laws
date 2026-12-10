@@ -12,9 +12,9 @@ The list names the branches of government and the bodies the appointment topics 
 chief prosecutor, the ombudsman, the audit body and the body that runs elections. It also names
 who else takes part in procedures: a single minister, the regions of a federal or regional state,
 a body that meets only to elect, the ordinary courts, political parties and any person acting for
-themselves. A body that is none of the named ones is an `independentBody`, such as a judicial
-appointments commission, or `other`, with its name as the text gives it. The list grows by
-proposal.
+themselves, such as a candidate who puts forward their own name. A body that is none of the named
+ones is an `independentBody`, such as a judicial appointments commission, or `other`, with its name
+as the text gives it. The list grows by proposal.
 
 What a later lint relies on: an actor in a cell is one of the constructors, written out, with a
 string literal for a name.
@@ -61,7 +61,8 @@ inductive Actor where
   | electorate
   /-- Political parties, or those the text names, such as the parties in the legislature. -/
   | parties
-  /-- Any person acting for themselves, such as one who brings a case to a court. -/
+  /-- Any person acting for themselves, such as one who brings a case to a court, or a candidate
+  who puts forward their own name. -/
   | person
   /-- A body independent of the others, such as a judicial appointments commission, as the text
   names it. -/
