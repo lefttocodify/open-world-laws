@@ -13,10 +13,11 @@ A `Cell` is one jurisdiction's law on one topic, by date. It holds:
   answers taken from other cells into those terms;
 - the dated `versions` of its rule.
 
-A cell carries two proofs, found by `decide`. The versions follow one another day after day with
-no gap and no overlap, and together cover every day the cell covers. The needs do not name the
-cell itself and do not repeat; this one compares strings, so the kernel evaluates it
-(`decide +kernel`).
+A cell carries two proofs, found by `decide +kernel`, which leaves the evaluation to Lean's kernel.
+The versions follow one another day after day with no gap and no overlap, and together cover every
+day the cell covers; a law amended every year for decades has dozens of versions, and the plain
+`decide` exhausts the elaborator's recursion limit at a few hundred. The needs do not name the cell
+itself and do not repeat, which compares strings.
 
 `Cell.fire` answers in the cell's own terms and names the branch that fired; outside the dates
 the cell covers it returns the `outside-coverage` branch with a gap blocker, and never
@@ -55,7 +56,7 @@ structure Cell (t : Topic) where
   /-- The dated versions of the rule, in order. -/
   versions : List (Rule Local t.Answer)
   /-- The proof that the versions follow one another and cover every day the cell covers. -/
-  timeline : InForce.chain covers (versions.map (·.inForce)) = true := by decide
+  timeline : InForce.chain covers (versions.map (·.inForce)) = true := by decide +kernel
   /-- The proof that the needs do not name this cell and do not repeat. -/
   distinct : Cell.needsOk (jurisdiction ++ ":" ++ t.id) (needs.map Need.cell) = true := by
     decide +kernel
