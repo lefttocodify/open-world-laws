@@ -1,0 +1,8 @@
+# Zedland's direct-democracy cell. Zedland and its law are invented.
+schema = "cell-toml/1"
+id = "ZZ:civic.direct-democracy"
+topic = "civic.direct-democracy"
+topic_version = 1
+covers_from = "2001-01-01"
+languages = ["en"]
+needs = []
