@@ -10,9 +10,12 @@ branch and named exceptions, each citing the text it rests on. Because the branc
 tools can enumerate them, cases can say which branch they expect, a mutation check can change one
 branch and see which cases fail, and the site can show the rule without a separate description.
 
-A `Branch` has a name, a short plain-language summary of when it applies, for display only, the
-citations it rests on, and its outcome. An `Exception` is a branch with the condition under which
-it applies. The general branch applies whenever no exception does.
+A `Branch` has a name, a short plain-language summary of when it applies, for display only, what
+it rests on, and its outcome. A branch rests on the citations of the text that says what it says.
+Where no text says anything, as for a "no rule" answer in a place whose law is silent on the point,
+it rests instead on the searches that found nothing: where, and for what. An `Exception` is a
+branch with the condition under which it applies. The general branch applies whenever no exception
+does.
 
 Where two exceptions can apply at once, a `Precedence` entry says which prevails and cites the
 text that says so. `Rule.fire` picks the exception that the precedence entries say prevails over
@@ -26,13 +29,16 @@ evaluation to Lean's kernel so that a long summary cannot exhaust the elaborator
 limit. The names are sound when every branch name is
 kebab-case, unique within the rule and not one of the names Core reserves (`conflict` and
 `outside-coverage`); every summary is written; and every precedence entry names two different
-exceptions of the rule and is not contradicted by an entry the other way round. Each branch and
-each precedence entry carries a proof that it cites something.
+exceptions of the rule and is not contradicted by an entry the other way round. Each branch carries
+a proof that it cites a provision or lists a search, and each precedence entry a proof that it
+cites something. Searches named once, to be used both by a branch and by its "no rule" outcome,
+are declared with `abbrev`, so that these proofs see through the name to the list.
 
 What a later lint relies on: a rule is a literal structure instance. Branch names and summaries
-are string literals, citations are `Cite` values written out or named, amounts in outcomes are
-numerals, and `applies` and `outcome` are `fun` expressions over the date and the local facts,
-which read only those and the cell's own definitions.
+are string literals, citations are `Cite` values written out or named, searches are string
+literals written out or named with `abbrev`, amounts in outcomes are numerals, and `applies` and
+`outcome` are `fun` expressions over the date and the local facts, which read only those and the
+cell's own definitions.
 -/
 
 namespace OWL
@@ -45,8 +51,10 @@ structure Branch (L A : Type) where
   summary : String
   /-- The citations the branch rests on. -/
   basis : List Cite
-  /-- The proof that the branch cites something. -/
-  cited : basis ≠ [] := by simp
+  /-- Where no text says anything, the searches the branch rests on: where, and for what. -/
+  searched : List String := []
+  /-- The proof that the branch rests on something: a citation or a search. -/
+  grounded : basis ≠ [] ∨ searched ≠ [] := by simp
   /-- What the branch says on a date, for the local facts. -/
   outcome : Date → L → Outcome A
 

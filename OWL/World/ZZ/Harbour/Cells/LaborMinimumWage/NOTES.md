@@ -9,7 +9,7 @@ Harbour City and its law are invented.
 
 ## Choices
 
-- From 1 January to 30 June 2026 the city had no minimum wage of its own: `noRule`, citing section 1 as the statement that the bylaw's rate is the first.
+- From 1 January to 30 June 2026 the city had no minimum wage of its own. No text of that time says so, so the branch cites none: it rests on the search of the council's bylaws, named once as `searches`. Its `noRule` answer lists the same search and keeps section 1 as evidence, the later statement that the bylaw's rate is the first.
 - A share fisher's pay rests on the custom of the harbour, which is not written law: an `outside` blocker of kind custom. It is a finished answer.
 - An apprentice gets the national minimum wage. The cell does not import Zedland's cell: it names the answer it needs, `cell:ZZ:labor.minimum-wage`, and receives it as a fact in `Local`. Without it, the apprentice's answer is a fact blocker naming that cell.
 - Section 3 and section 4 can both apply to an apprentice who is a share fisher, and the bylaw does not say which prevails. The rule records no precedence, so the answer is the conflict gap.

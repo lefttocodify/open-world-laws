@@ -43,7 +43,14 @@ def b4 : Cite :=
   { source := "ZZ/harbour", provision := "wage-bylaw/4", version := "2026-07-01", language := "en"
     quote := "The minimum wage of an apprentice in the city is the national minimum wage." }
 
-/-- Before the bylaw: no rule of the city's own. -/
+/-- Where the city's own law was searched for a minimum wage before the bylaw, and for what.
+Declared with `abbrev`, so that the proofs that a branch and an answer rest on something see
+through the name to the list. -/
+abbrev searches : List String :=
+  ["council.harbour.zz.example, bylaws of every year: wage, pay, minimum"]
+
+/-- Before the bylaw: no rule of the city's own. The branch cites no text, since none speaks
+before the bylaw; it rests on the searches. Its answer keeps section 1 as evidence. -/
 def beforeBylaw : Rule Local Answer :=
   { inForce :=
       { start := { year := 2026, month := 1, day := 1 }
@@ -51,9 +58,9 @@ def beforeBylaw : Rule Local Answer :=
     general :=
       { name := "no-city-rate"
         summary := "Any worker, before the bylaw."
-        basis := [b1]
-        outcome := fun _ _ =>
-          .noRule ["council.harbour.zz.example, bylaws of every year: wage, pay, minimum"] [b1] } }
+        basis := []
+        searched := searches
+        outcome := fun _ _ => .noRule searches [b1] } }
 
 /-- A share fisher is paid by the custom of the harbour, which is not written law. -/
 def shareFisher : Exception Local Answer :=
