@@ -356,7 +356,7 @@ def command_upload(
         print(f"::error::{error}")
         return FAILED
     if plan is None:
-        missing = ", ".join(sorted({*exported.STORAGE, exported.BUCKET} - set(environ)))
+        missing = ", ".join(exported.missing_settings(environ))
         print(f"::notice title=Nothing uploaded::The storage settings are not set yet: {missing}.")
         return 0
     return 0 if runner(plan.command, plan.environment) == 0 else FAILED
