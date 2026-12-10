@@ -22,6 +22,7 @@ A proposal is a file in `rfcs/`, open for comment for 14 days, and then decided 
 - any change to Core's public types;
 - the trust levels and the review rules;
 - the list of accepted licences for law text;
+- the number tables in `tools/numbers/`, which say how the number check reads the numbers in each language's texts;
 - the neutrality policy, and any jurisdiction outside ISO 3166-1.
 
 A topic proposal includes the full definition: the question, the answer type, the standard facts, what silence means, and a narrowing checklist where other laws can limit the headline answer.
@@ -52,11 +53,11 @@ Decisions on disputes and on proposals are public and kept in the repository.
 ## When something goes wrong
 
 - A hostile or wrong merge is reverted by a maintainer, and the ledger entries it produced are withdrawn in the same change.
-- One switch pauses every automatic merge.
+- One switch pauses automatic merge: while it is off, no pull request is set to merge on its own, and a maintainer stops any that already were.
 - The keys that the merging app and the site's hosting use can be rotated from a written runbook, and are rotated after any suspected leak.
 - The `owl` command refuses to submit from a copy of the tools older than the one on `main`, so a stale fork cannot get round a fixed check.
 
-The switch, the runbook and the version check in `owl` arrive with the CI stages and the `owl` command, which are not built yet. Until then, nothing merges automatically and maintainers merge by hand.
+The switch is the repository variable `OWL_AUTOMERGE`, which [docs/ci.md](docs/ci.md) describes. The runbook and the version check in `owl` are not written yet. Until every check is built and the switch is on, nothing merges automatically and maintainers merge by hand.
 
 ## Personal data
 
