@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-from owllib.checks import schema, scope, signoff
+from owllib.checks import hashes, schema, scope, signoff
 from owllib.checks.base import NOT_BUILT, Context, Outcome, Spec, outcome
 from owllib.gitdata import GitError
 from owllib.mirror import MirrorError
@@ -25,8 +25,7 @@ CHECKS: dict[str, Spec] = {
         Spec(
             "hash",
             "each snapshot named is in the pinned mirror and matches its manifest entry",
-            None,
-            waits_for="the next commit",
+            hashes.check,
         ),
         Spec(
             "lint",
