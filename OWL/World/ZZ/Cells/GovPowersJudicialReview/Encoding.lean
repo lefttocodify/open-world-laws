@@ -7,7 +7,8 @@ Article 55 of the constitution lets the Supreme Court declare a law contrary to 
 void, and article 56 lets the President refer a law to it before promulgating it. Under article
 57 a law in force may be challenged by a court in a case before it, by at least twenty members of
 the Assembly, and by any other person the Supreme Court Act allows. That Act is not in the text
-mirror, so who may challenge a law in force is a gap. The law is invented.
+mirror, so who may challenge a law in force is the two movers the article names, and the others
+are a gap. The law is invented.
 -/
 
 namespace OWL.World.ZZ.Cells.GovPowersJudicialReview
@@ -42,10 +43,13 @@ def since2001 : Rule Local Answer :=
           .determined
             { courts := .determined [{ court := .apexCourt, remedy := .annul }] [a55]
               before := .determined [.actor .headOfState] [a56]
-              after := .undetermined
-                [.gap "the other persons whom the Supreme Court Act allows to challenge a law in \
-                  force, beside a court in a case and twenty members of the Assembly: the Act \
-                  is not in the text mirror"] }
+              after := .determined
+                { named := [.actor .courts, .members .legislature (.number 20)]
+                  rest := .undetermined
+                    [.gap "the other persons whom the Supreme Court Act allows to challenge a law \
+                      in force, beside a court in a case and twenty members of the Assembly: the \
+                      Act is not in the text mirror"] }
+                [a57] }
             [a55, a56, a57] } }
 
 /-- Zedland's judicial-review cell. -/
