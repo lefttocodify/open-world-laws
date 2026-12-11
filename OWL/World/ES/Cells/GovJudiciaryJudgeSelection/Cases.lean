@@ -72,22 +72,35 @@ theorem sixty_eight_in_1988 :
       some (some { retirement := some { years := 68 } }) := by
   decide +kernel
 
-/-- From 1 January 1989 to 21 November 1992 the age is a gap, since a law that the mirror does
-not hold set the schedule. A candidate still applies, and the Consejo still appoints and
-separates. -/
-theorem the_law_of_1988_is_a_gap_from_1989_to_21_november_1992 :
+/-- In January and February 1989 the age is a gap: the provision that replaced the schedule from
+1 January 1989 is in the mirror only from 1 March 1989. A candidate still applies, and the Consejo
+still appoints and separates. -/
+theorem the_law_of_1988_is_a_gap_in_january_and_february_1989 :
     (cell.standard { year := 1989, month := 1, day := 1 }).1 = "juez" ∧
     (cell.standard { year := 1989, month := 1, day := 1 }).2.value?.map (·.term) =
       some (.undetermined [law1988]) ∧
-    (cell.standard { year := 1992, month := 11, day := 21 }).2.value?.map (·.term) =
+    (cell.standard { year := 1989, month := 2, day := 28 }).2.value?.map (·.term) =
       some (.undetermined [law1988]) ∧
-    (cell.standard { year := 1992, month := 11, day := 21 }).2.value?.map (·.nominate.value?) =
+    (cell.standard { year := 1989, month := 2, day := 28 }).2.value?.map (·.nominate.value?) =
       some (some .application) ∧
-    (cell.standard { year := 1992, month := 11, day := 21 }).2.value?.map (·.appoint.value?) =
+    (cell.standard { year := 1989, month := 2, day := 28 }).2.value?.map (·.appoint.value?) =
       some (some [.examination .judicialCouncil, .decision .judicialCouncil]) ∧
-    (cell.standard { year := 1992, month := 11, day := 21 }).2.value?.map (·.remove.value?) =
+    (cell.standard { year := 1989, month := 2, day := 28 }).2.value?.map (·.remove.value?) =
       some (some [.forCause [.decision .judicialCouncil]]) ∧
     isPartial (cell.standard { year := 1989, month := 1, day := 1 }).2 = true := by
+  decide +kernel
+
+/-- Sixty-eight from 1 March 1989, the day the mirror dates the Organic Law 7/1988's first
+additional provision, to 21 November 1992, the day before the Organic Law 7/1992 repealed it. -/
+theorem sixty_eight_from_1_march_1989_to_21_november_1992 :
+    (cell.standard { year := 1989, month := 3, day := 1 }).1 = "juez" ∧
+    (cell.standard { year := 1989, month := 3, day := 1 }).2.value?.map (·.term.value?) =
+      some (some { retirement := some { years := 68 } }) ∧
+    (cell.standard { year := 1992, month := 11, day := 21 }).2.value?.map (·.term.value?) =
+      some (some { retirement := some { years := 68 } }) ∧
+    (cell.standard { year := 1992, month := 11, day := 21 }).2.value?.map (·.appoint.value?) =
+      some (some [.examination .judicialCouncil, .decision .judicialCouncil]) ∧
+    isPartial (cell.standard { year := 1989, month := 3, day := 1 }).2 = false := by
   decide +kernel
 
 /-- Seventy from 22 November 1992 to 23 December 2000, the last day on which the Consejo names
