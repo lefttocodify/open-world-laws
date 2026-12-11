@@ -11,7 +11,6 @@ commit = "433b98029043207da86a59f450660b0ee5bfcac9"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -176,3 +175,136 @@ jurisdiction = "ES"
 provision = "boe-a-1994-10830/articulo-46"
 version = "1994-05-10"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-67"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It bars membership of both chambers at once; it does not bear on seats or terms, and the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "2026-05-20"
+found_by = "reviewer"
+why = "It gives Ibiza and Formentera a Senator each; the cell's notes describe it and say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-78"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It keeps a Diputación Permanente of each chamber after the mandate ends or the chamber is dissolved; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-115"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It lets the President of the Government propose the dissolution of either chamber or of both, which ends the mandate early; the cell's notes name it only inside the quote of the eighth transitional provision."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It bars the dissolution of the Congress during a state of emergency; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-22"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It ends a Diputado's seat when the mandate expires or the chamber is dissolved; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-22"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "It says the same in new words; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentayuno"
+version = "2026-07-03"
+found_by = "reviewer"
+why = "It names Ibiza and Formentera as two constituencies for the Senate; the cell's notes say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentaycinco"
+version = "2026-07-03"
+found_by = "reviewer"
+why = "It gives Ibiza and Formentera a Senator each; the cell's notes say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentayseis"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It says how the Senators of each constituency are elected and replaced; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-transitoria-primera"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It delays the incompatibilities of Diputados and Senators to the first elections; it does not bear on seats or terms, and the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It repeals the electoral rules of 1977, which the mirror does not hold; the cell's notes quote it for the gap before 21 June 1985."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-1"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "Its paragraph 2 knows of Senators designated for a period that is not the Senate's legislature; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-1"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "It keeps that paragraph; the cell's notes quote the article from its first wording and do not name this one."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-18"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It ends every Senator's seat when the legislature ends or the chamber is dissolved, and a designated Senator's also when the assembly says so; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-18"
+version = "2008-05-13"
+found_by = "reviewer"
+why = "It changes only the article it sends to for the Diputación Permanente; the cell's notes do not name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-18"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "It adds causes of loss and of suspension and keeps the two that bear on the term; the cell's notes do not name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-46"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It fills the vacancies of the Senate's Diputación Permanente; it does not bear on seats or terms, and the cell's notes do not name it."
