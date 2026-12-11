@@ -67,3 +67,72 @@ Thirty-nine cases, written from the text alone:
 - the steps, where the cell gives them: no six months for the Congress on 27 May 2006, six months on 28 May 2006 and at the end of 2026, a vote of the Congress that more than half carry at the end of 2026, and other steps for a proposal that would raise the budget's credits or lower its revenue than for one that would not (5).
 
 Before the encoding was opened the cases were checked against three stand-ins of the reader's own for the cell: all thirty-nine hold against one that answers as the reader reads the text; four fail against one whose whole answer is undetermined before 16 April 1984, the four that pin the first day; and twenty-two fail against one made wrong on purpose.
+
+## After the encoding was read
+
+All thirty-nine cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases, `55588b1`, was made before the encoding was opened, and it is the first of this review's two commits.
+
+The cell answers as the cases expected. It has three versions, from 29 December 1978, 16 April 1984 and 28 May 2006. On every day an initiative that goes to the voters and a referendum that voters force are `noRule`, and the changes that must go to the voters are a revision of the whole Constitution and a change to each of the three parts that article 168.1 names. From 16 April 1984 the proposal that the Congress takes up needs 500,000 signatures, gathered in six months and from 28 May 2006 in nine, and from that day its steps open with six months for the Congress. On the years from 1984 to 2006 the cell's answer takes the same side as the cases: it gives the device from 16 April 1984, with the vote alone as its step. Its notes say that no text obliged the Congress to put the proposal on its agenda before 28 May 2006, and that the topic's words for this device, that the legislature must take the proposal up and vote on it, are met by a text only from that day. So the point that the reader's notes mark as open is open in the cell's notes too, and neither the cell nor the cases answer `noRule` for those years.
+
+Five things in the cell's answer are pinned by no case of the reader's. They make no case fail, and the reader's notes had left each open or said nothing of it:
+
+- Before 16 April 1984. The cell writes the whole proposal of the voters as delegated to the legislature, on the first sentence of article 87.3. The reader left open whether the initiative could be used before the organic law. The two cases on 15 April 1984 hold because the cell gives no signatures and no period that day.
+- The matters excluded. The cell lists seventeen, the same from 16 April 1984 on. It reads the matters of an organic law through every article of the Constitution that leaves a matter to one, and adds those that article 87.3, article 2 of the Organic Law 3/1984 and article 166 name. The cases pin four of the seventeen: taxation, the budget, rights and elections. They do not pin the regions, defence, the institutions, the courts, treaties, amnesty and pardon, a change to any part of the Constitution, or the six matters that the cell names in the text's words.
+- The steps. The cell gives one vote of the Congress, by more than half of the members present with more than half of all members as a quorum, after six months from 28 May 2006 whose lapse it writes as unstated. The steps end at that vote. The Government's thirty days, the hearing of the promoters' delegate from 1 April 2015 and what follows the vote are left to the cell's notes. The cases say that there is such a vote and such six months, and hold for other ways of writing each.
+- A proposal that would raise the budget's credits or lower its revenue. The cell gives it an exception from 16 April 1984, whose steps open with a decision of the Government. The reader's one case on it says only that its steps are not those of another proposal.
+- The name of the third part that goes to the voters, which the cell writes in the words of article 168.1, «Capítulo segundo, Sección primera del Título I».
+
+Two things the reader saw in the text that the cell's notes do not take up. Neither changes a part of the answer:
+
+- Article 5.2 of the Organic Law 3/1984 lists causes, other than the excluded matters, for which the Mesa of the Congress does not admit a proposal: that it deals with matters that have nothing in common, that a bill or proposal on the same object is already at the stage of amendments in either chamber, and that it repeats a popular initiative of the same legislature. Until 27 May 2006 a non-legislative motion already passed by a chamber on the same matter was one too. They are not matters in the topic's sense. The cell's notes name paragraph 1 of the article and not these.
+- Article 4 of the Organic Law 3/1984 says that, if the proposal is lodged outside the sessions, the periods begin to count in the next one. The cell's notes leave to a person whether the months without sessions count toward the six months of article 13.1 and do not name article 4. It does not settle that point: it speaks of the day of lodging.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites fifty quotes from 42 snapshots. Nineteen of the 42 are on the reader's list. Fifty snapshots are on one list only, and `review.toml` says of each why it bears on the rule or does not.
+
+Twenty-three are the cell's alone, all of the Constitution in its wording of 29 December 1978: articles 8, 54, 55, 57, 69, 93, 104, 107, 116, 122, 136, 141, 144, 147, 148, 149, 150, 157, 161, 162 and 165, the fourth additional provision and the fifth transitional provision. Each leaves a matter to an organic law, and the cell cites it for the matters excluded. The reader did not read through the Constitution for those matters, and said so before the encoding was read. After it was read, the reader searched the snapshots of the Constitution for `ley(es)? org[aá]nicas?`: 33 snapshots have the words, and the cell cites or its notes name each of them but the repealing provision, where the words are part of the name of a law of 1967. The reader read the 23 at the lines that the cell quotes and not in full.
+
+Twenty-seven are the reader's alone. The cell's notes quote or name twelve of them and come to the same view of each: article 2 of the Civil Code, article 167 of the Constitution, articles 2 and 6 of the Organic Law 2/1980, articles 1, 12 and 14 of the Organic Law 3/1984, both wordings of its article 5, by paragraph 1, and its article 13 in the wording of 2015, article 126 of the Standing Orders of the Congress in the wording of 2025, and article 157 of those of the Senate. Six more are of the Organic Law 2/1980, of which the notes say only that the first search finds its provisions: articles 1, 4, 7 and 10, the additional provision and the fourth final provision. The notes do not name nine: articles 23, 29, 89 and 169 of the Constitution; articles 79, 108 and 147 of the Standing Orders of the Congress; and articles 4 and 6 of the Organic Law 3/1984. None of the fifteen changes a part of the answer.
+
+The cell's notes also quote what neither list holds: the final provision of the Constitution, its article 135 in the wording of 27 September 2011, and articles 67 and 90 of the Standing Orders of the Congress. Read for this review, each has the words the notes quote.
+
+## Citations
+
+Each of the cell's fifty quotes was searched for, whole, in its snapshot at the pinned commit `9d06deb7375a`. Forty-nine are there once as written. The fiftieth, `l2`, is the whole of article 2 of the Organic Law 3/1984, whose five items the snapshot holds on lines of their own; it is there once when the line breaks are read as spaces.
+
+- `c87law`, `c87signatures` and `c87excluded`: the three sentences of article 87.3 of the Constitution. They support that the initiative is left to an organic law, the 500,000 signatures and the matters that the Constitution itself excludes.
+- `c92` and `c166`: article 92.2 and article 166. They are the evidence beside the searches for the two `noRule` answers: the referendum is called by the King, and the popular initiative is not among those that may propose a reform. `c166` also supports that the Constitution is an excluded matter.
+- `c168revision` and `c168referendum`: paragraphs 1 and 3 of article 168. They support the four changes that must go to the voters.
+- `c79quorum` and `c79majority`: paragraphs 1 and 2 of article 79. They support the quorum and the majority of the vote.
+- `c81`, and the 26 quotes from `c8` to `cdt5` other than `c131`, `c134` and `c134consent`: each has the words by which its article leaves a matter to an organic law, and supports the matter that the cell's notes read it to.
+- `c131` and `c134`: the opening of article 131.1 and article 134.1, the two articles that article 2 of the Organic Law 3/1984 names. `c134consent`: article 134.6, which supports the Government's decision in the exception.
+- `l2`: article 2 of the Organic Law 3/1984, which supports the excluded matters from 16 April 1984.
+- `l3y1984` and `l3y2006`: article 3.1 in its two wordings, the same words in both, for the 500,000 signatures. `l7y1984` and `l7y2006`: article 7.3 in its two wordings, for the six months and the nine months. `l13y1984` and `l13y2006`: article 13.1 in its first two wordings, for the vote and for the six months before it; the words of the second are once in the wording of 1 April 2015 too.
+- `r126`, `r126consent`, `r126silence` and `r127`: paragraphs 5, 2 and 3 of article 126 and article 127 of the Standing Orders of the Congress. They support the vote on taking the proposal into consideration, the sending to the Government, and that a proposal of popular initiative follows that procedure. The three quotes of article 126 are once in its wording of 31 July 2025 too.
+
+Each version cites each provision in the wording in force on its first day.
+
+The two searches that the encoding lists were made at the pin of that time, `b09dbad`, over 29 norms. They were run again at that pin and at `9d06deb7375a`, over 33 norms, and name the same snapshots at both: 41 for the words of the first, 10 for the forms of «iniciativa popular» and 48 for «firmas». They are the snapshots that the cell's notes describe. Of the Organic Law 2/1980, of which the notes say that the first search finds every provision, it finds 21 of the 27 snapshots.
+
+## The mutation check
+
+`owl review --mutants` found seventeen places to change and made eight changes: the half of each of the two thresholds of the vote, to the whole; the first day of the cell, one day later; the condition of the exception in each of its two versions, turned round; the 500,000 signatures of the exception in each version, one up; and the six months of the exception's period in the first, one up. All eight were caught. The check runs the cell's cases and this review's against each change.
+
+This review's thirty-nine cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, twenty-three in all: the first day of each of the three versions one day later; the half of each threshold to the whole; the condition of each exception turned round; the 500,000 signatures one up, in each of the four places; and each of the four periods and the two six months for the Congress one up and one down. They notice thirteen. The ten they do not notice are all in the exception for a proposal that would raise the budget's credits or lower its revenue: its condition turned round in either version, and its signatures, its period and its six months for the Congress changed. The reader's one case on such a proposal compares only its steps with those of another proposal, at the end of 2026. Cases that evaluate the cell for such a proposal and pin its signatures, its period and its six months, and a case that the steps of the standard proposal hold no decision of the Government, would have caught them.
+
+The cell's own cases, run alone in the same way, notice all twenty-three.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The laws that changed the Organic Law 3/1984 in 2006 and in 2015. The mirror does not hold them, and the days of the later wordings are the mirror's.
+- The first day of the Organic Law 3/1984 beyond the mirror's record and article 2.1 of the Civil Code.
+- The Standing Orders of the Congress before 24 February 1982, which the mirror does not hold, and the articles of the Standing Orders of the Senate on the proposals of law that reach it, which were not read.
+- The 23 provisions that only the cell cites, beyond the lines it quotes.
+- Whether an article of the Constitution leaves a matter to an organic law without those words.
+- Articles 9, 10 and 15 of the Organic Law 3/1984 and the second wording of its article 8, articles 506 bis and 521 bis of the Penal Code, article 21 of the Law 50/1997, and the other provisions that the searches name and the notes above do not list as read.

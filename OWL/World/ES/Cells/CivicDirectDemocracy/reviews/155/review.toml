@@ -11,7 +11,6 @@ commit = "bf2c66a3373b89612ebb94c6a87b97feb86cf28c"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -290,3 +289,353 @@ jurisdiction = "ES"
 provision = "boe-a-1994-10830/articulo-157"
 version = "1994-05-10"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-2"
+version = "1974-07-29"
+found_by = "reviewer"
+why = "It brings a law into force twenty days after its publication, which gives the first day of the Organic Law 3/1984; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-23"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It gives citizens the right to take part in public affairs directly or through representatives and sets up no device; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-29"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It gives the right of petition, which forces no vote; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-89"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It leaves the handling of proposals of law to the Standing Orders of the chambers; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraph 3 sends a reform to a referendum only when a tenth of the members of a chamber ask; the cell's notes quote it and say that the topic leaves it out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-169"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It bars the start of a reform in time of war or of a state of article 116; it does not bear on the answer, and the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-1"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It puts every kind of referendum under that law; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-2"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It leaves the authorisation of a referendum to the State and its call to the King; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-4"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It bars a referendum during the states of exception and siege and near an election; it does not bear on the answer, and the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-6"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It has the consultative referendum authorised by the Congress at the request of the President of the Government; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-7"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It has the constitutional referendums called once the Cortes Generales give notice of the reform, and voters ask for none; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-10"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It is on the referendum that changes a Statute of Autonomy, a regional vote; the cell's notes name article 152.2 of the Constitution and not this article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/disposicion-adicional"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It keeps municipal consultations outside that law, and they are local votes; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/disposicion-final-cuarta"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It brings that law into force the day after its publication; no version of the cell turns on that day, and the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It has decisions taken by simple majority of the members present; the cell rests the vote on article 79 of the Constitution, and its notes do not name this article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-108"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It lists the citizens among those with the legislative initiative before the Congress; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-126"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "It says the same as the first wording in new words; the cell's notes say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It is the Congress's part in a revision under article 168, which ends in the notice for the referendum; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-1"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "It says who may use the popular initiative; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-4"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "It has the proposal lodged with the Mesa of the Congress and says when the periods begin if it is lodged outside the sessions; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-5"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "It has the Mesa admit the proposal or not within fifteen days and lists the causes for which it is not admitted; the cell's notes name its paragraph 1."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-5"
+version = "2006-05-28"
+found_by = "reviewer"
+why = "It drops one cause for which a proposal is not admitted and rewords another; the cell's notes name paragraph 1 and not the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-6"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "It gives the promoters a remedy before the Constitutional Court against a refusal to admit; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-12"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "It has the Junta Electoral Central count the signatures, which the topic leaves out; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-13"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It calls the promoters' delegate before the committee and keeps paragraph 1; the cell's notes describe it and say that the hearing is not a step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-14"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "It keeps the proposal alive when the chambers are dissolved; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-157"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It lets a tenth of the Senators ask for the referendum of article 167.3; the cell's notes name it among what the first search finds."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-8"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 2 leaves the bases of the military organisation to an organic law, so it bears on the excluded matters; the reader did not read through the Constitution for them."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-54"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves the Defensor del Pueblo to an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-55"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 2 lets an organic law say when certain rights may be suspended for named persons, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 5 has abdications, renunciations and doubts in the succession to the Crown settled by an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 2 has the Senators of each province elected in the terms of an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-93"
+version = "1978-12-29"
+found_by = "author"
+why = "It lets an organic law authorise treaties that give powers to an international organisation, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-104"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 2 leaves the security forces to an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-107"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves the Consejo de Estado to an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 1 leaves the states of alarm, exception and siege to an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-122"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves the courts, the judges and the Consejo General del Poder Judicial to the organic law of the judiciary, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-136"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 4 leaves the Tribunal de Cuentas to an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-141"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 1 has a change of the limits of a province passed by organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-144"
+version = "1978-12-29"
+found_by = "author"
+why = "It lets the Cortes Generales act by organic law on the forming of Comunidades Autónomas, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-147"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 3 has the reform of a Statute of Autonomy passed by organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-148"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 1 leaves the powers over the local police to the terms of an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-149"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 1 puts the police of the Comunidades Autónomas within an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-150"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 2 lets the State transfer or delegate powers to the Comunidades Autónomas by organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-157"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 3 lets an organic law rule the financial powers of the Comunidades Autónomas, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-161"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 1 lets organic laws give the Constitutional Court other matters, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-162"
+version = "1978-12-29"
+found_by = "author"
+why = "Its paragraph 2 leaves to the organic law who may bring the other cases before the Constitutional Court, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-165"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves the Constitutional Court to an organic law, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-adicional-cuarta"
+version = "1978-12-29"
+found_by = "author"
+why = "It keeps the Audiencias Territoriales of a Comunidad Autónoma within the organic law of the judiciary, so it bears on the excluded matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-quinta"
+version = "1978-12-29"
+found_by = "author"
+why = "It has Ceuta and Melilla become Comunidades Autónomas by an organic law, so it bears on the excluded matters."
