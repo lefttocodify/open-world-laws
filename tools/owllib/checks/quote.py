@@ -11,21 +11,26 @@ quotes in Lean files from the lint's report, never from the files themselves.
 A quote is looked for in the matching form of the mirror's contract, owllib.mirror's
 `occurs`: both sides in NFC, every run of white space one space, nothing else
 folded. It fails when the snapshot it names is not in the pinned mirror; when the
-mirror holds no text for it, because the text was taken down or its licence is
-restricted, so nothing can confirm the quote; when it is not in the snapshot's text;
-and when its matching form has fewer than MINIMUM characters.
+snapshot is a marker, which holds no wording; when the mirror holds no text for it,
+because the text was taken down or its licence is restricted, so nothing can confirm
+the quote; when it is not in the snapshot's text; and when its matching form has
+fewer than MINIMUM characters.
 
 A citation that a version of a cell's rule, or an interaction record, rests on is
 also read against the dates the mirror gives, and flagged for a person, never failed:
 
 - when the wording it names was not in force at any time while what rests on it
-  holds: it came into force after that ends, or a later wording of the provision in
-  the same language had replaced it by the day that starts;
+  holds: it came into force after that ends, or the provision's next version in the
+  same language had ended it by the day that starts. Where that next version is a
+  marker, the flag says so: from the marker's day until the version after it, the
+  mirror holds no wording of the provision;
 - when the publisher marked the provision repealed, annulled or spent on the day the
-  text was retrieved, and what rests on it still holds on that day or later.
+  text was retrieved, and what rests on it still holds on that day or later. A
+  marker's status, not-held, is the mirror's and never counts as the provision's.
 
 Evidence that there is no rule is exempt from both, since it may cite a statement
-made at any time (owllib.checks.cells.version_citations).
+made at any time (owllib.checks.cells.version_citations). A citation of a marker
+already fails, and is not flagged as well.
 """
 
 from __future__ import annotations
@@ -45,7 +50,8 @@ MINIMUM = 20
 OPEN = "open"
 NOT_IN_FORCE = frozenset({"repealed", "annulled", "spent"})
 """The statuses of a provision, as its publisher states them, that say it no longer
-has effect: annulled when a court struck it down, spent when its effect is exhausted."""
+has effect: annulled when a court struck it down, spent when its effect is exhausted.
+A marker's not-held is not among them: it is the mirror's, not the publisher's."""
 
 
 def quote_problems(key: SnapshotKey, quote: str, context: Context) -> list[str]:
@@ -67,6 +73,12 @@ def quote_problems(key: SnapshotKey, quote: str, context: Context) -> list[str]:
     entry = reader.find(key)
     if entry is None:
         return [*problems, f"cites {path}, which the pinned text mirror does not hold"]
+    if entry.marker:
+        return [
+            *problems,
+            f"cites {path}, a marker: the pinned text mirror holds no wording of the "
+            f"provision {reader.days_not_held(entry)}, so there is nothing to quote",
+        ]
     if entry.taken_down is not None:
         return [
             *problems,
@@ -106,18 +118,29 @@ def key_of(citation: lintreport.Citation) -> SnapshotKey:
     )
 
 
-def replaced_on(entry: SnapshotEntry, context: Context) -> str | None:
-    """Return the day the next wording of the provision, in the same language, came in.
+def ended(entry: SnapshotEntry, start: str, what: str, context: Context) -> list[str]:
+    """Flag a wording that the provision's next version had ended by `start`, if one did.
+
+    A marker ends a wording as any later version does, but holds no wording itself, so
+    the flag then says from which day the mirror holds none.
 
     Raises:
         MirrorError: the pinned mirror cannot be read.
     """
-    later = [
-        other.version
-        for other in context.mirror().snapshot_entries(entry.jurisdiction, entry.provision)
-        if other.language == entry.language and other.version > entry.version
+    reader = context.mirror()
+    following = reader.next_version(entry)
+    if following is None or following.version > start:
+        return []
+    if following.marker:
+        return [
+            f"cites {entry.path}, a wording that a marker ends on {following.version}: the "
+            f"pinned text mirror holds no wording of the provision "
+            f"{reader.days_not_held(following)}, and {what} starts on {start}"
+        ]
+    return [
+        f"cites {entry.path}, a wording that a later one replaced on {following.version}, by "
+        f"the time {what} starts on {start}"
     ]
-    return min(later, default=None)
 
 
 def dated(
@@ -125,26 +148,24 @@ def dated(
 ) -> list[str]:
     """Flag a citation whose wording was not in force while `what`, which rests on it, holds.
 
+    A citation of a marker is not read here: quote_problems fails it.
+
     Raises:
         MirrorError: the pinned mirror cannot be read.
     """
     key = key_of(citation)
     entry = context.mirror().find(key)
-    if entry is None:
+    if entry is None or entry.marker:
         return []
     path = snapshot_path(key)
     flags: list[str] = []
-    replaced = replaced_on(entry, context)
     if holds.stop is not None and key.version > holds.stop:
         flags.append(
             f"cites {path}, a wording in force from {key.version}, after {what} ends on "
             f"{holds.stop}"
         )
-    elif replaced is not None and holds.start is not None and replaced <= holds.start:
-        flags.append(
-            f"cites {path}, a wording that a later one replaced on {replaced}, by the time "
-            f"{what} starts on {holds.start}"
-        )
+    elif holds.start is not None:
+        flags.extend(ended(entry, holds.start, what, context))
     status = entry.fields.get("status")
     retrieved = entry.fields.get("retrieved")
     still = holds.stop is None or (isinstance(retrieved, str) and holds.stop >= retrieved)

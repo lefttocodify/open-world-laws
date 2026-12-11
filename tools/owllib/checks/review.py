@@ -11,7 +11,8 @@ check reads the record, the lint's report and the history of main, and says:
 - the record names the cell whose folder holds it, and its assignment is the folder's
   name;
 - the cell is on main, and the commit read is one of main's: the base or an ancestor;
-- each provision the reader lists is a snapshot in the pinned mirror, listed once;
+- each provision the reader lists is a snapshot in the pinned mirror, listed once,
+  and not a marker, which holds no wording;
 - the reader's provisions are compared with those the cell's Encoding.lean cites on
   main, by jurisdiction, provision and version, so two languages of one version are
   one provision: `unmatched` holds exactly those that one side alone has, each once,
@@ -176,19 +177,28 @@ def snapshot(table: Mapping[str, object]) -> SnapshotKey:
 def provision_problems(record: Record, context: Context) -> list[str]:
     """Check that each provision the reader lists is a snapshot in the mirror, listed once.
 
+    A marker is a snapshot that holds no wording, so the reader cannot have read it.
+
     Raises:
         MirrorError: the pinned mirror cannot be read.
         PinError: the pin cannot be read.
     """
     problems: list[str] = []
     seen: set[SnapshotKey] = set()
+    reader = context.mirror()
     for table in tables(record, "provisions"):
         key = snapshot(table)
         if key in seen:
             problems.append(f"provisions lists {snapshot_path(key)} twice")
         seen.add(key)
-        if context.mirror().find(key) is None:
+        entry = reader.find(key)
+        if entry is None:
             problems.append(f"provisions lists {snapshot_path(key)}, which the pinned mirror lacks")
+        elif entry.marker:
+            problems.append(
+                f"provisions lists {snapshot_path(key)}, a marker: the pinned mirror holds no "
+                f"wording of the provision {reader.days_not_held(entry)}"
+            )
     return problems
 
 

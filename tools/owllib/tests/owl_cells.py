@@ -70,9 +70,14 @@ def citation(provision: str, version: str, quote: str, line: int = 200) -> dict[
 
 
 class ReportTest(unittest.TestCase):
-    """A repository whose main holds Zedland and the topic, and a change on top."""
+    """A repository whose main holds Zedland and the topic, and a change on top.
+
+    The check reads the mirror fixture `texts` at its pin, `pinned`.
+    """
 
     check_name = ""
+    texts = owl_testing.FIXTURE
+    pinned = owl_testing.FIXTURE_PIN
 
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
@@ -101,8 +106,8 @@ class ReportTest(unittest.TestCase):
             self.base,
             head,
             kind=kind,
-            mirror_folder=owl_testing.FIXTURE,
-            pinned=owl_testing.FIXTURE_PIN,
+            mirror_folder=self.texts,
+            pinned=self.pinned,
             everything=everything,
             lint_report=path,
         )
