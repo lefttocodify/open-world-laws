@@ -516,11 +516,12 @@
               "minLength": 1
             },
             "basis": {
-              "description": "The citations that show it.",
+              "description": "The citations that show it. Never empty.",
               "type": "array",
               "items": {
                 "$ref": "#/$defs/citation"
-              }
+              },
+              "minItems": 1
             }
           }
         },
@@ -535,11 +536,12 @@
               "const": "no-rule"
             },
             "searched": {
-              "description": "The official indexes searched and the search terms used.",
+              "description": "The official indexes searched and the search terms used. Never empty.",
               "type": "array",
               "items": {
                 "type": "string"
-              }
+              },
+              "minItems": 1
             },
             "evidence": {
               "description": "What was read on the point and found silent: the nearest provisions, or a statement by an authority that there is no rule, where one exists. Empty where there is neither.",
@@ -565,11 +567,12 @@
               "description": "Who sets the rule."
             },
             "basis": {
-              "description": "The citations that leave it to them.",
+              "description": "The citations that leave it to them. Never empty.",
               "type": "array",
               "items": {
                 "$ref": "#/$defs/citation"
-              }
+              },
+              "minItems": 1
             }
           }
         }
