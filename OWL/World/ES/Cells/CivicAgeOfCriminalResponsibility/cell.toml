@@ -1,0 +1,9 @@
+# Spain's age-of-criminal-responsibility cell. Articles 1 and 3 of the Ley Orgánica 5/2000, and
+# article 19 of the Penal Code.
+schema = "cell-toml/1"
+id = "ES:civic.age-of-criminal-responsibility"
+topic = "civic.age-of-criminal-responsibility"
+topic_version = 1
+covers_from = "2001-01-13"
+languages = ["es"]
+needs = []
