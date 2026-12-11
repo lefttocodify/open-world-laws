@@ -1,0 +1,9 @@
+about = "Puts a right-to-left override in a quote, so it shows as the text does while it holds other characters."
+check = "quote"
+message = "is not in that snapshot, word for word"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = 'quote := "An apprentice may be paid a lower rate where reasonable." }'
+text = "quote := \"An apprentice may be paid a lower rate where ‮elbanosaer‬.\" }"

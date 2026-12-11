@@ -1,0 +1,54 @@
+about = "Leaves the sales-tax rate to a gap, so the cell answers every question with a gap, and rewrites its cases to match. No check rejects such a cell: it is partial, which Core's `isPartial` says and the board shows, not a failure."
+cell = "ZZ/Cells/TaxVatStandardRate"
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = 'outcome := fun _ _ => .determined { rate := { num := 15, den := 100 } } [s3] } }'
+text = 'outcome := fun _ _ => .undetermined [.gap "the standard rate that section 3 sets"] } }'
+
+[[change]]
+file = "Cases.lean"
+at = "file"
+text = '''
+import OWL.World.ZZ.Cells.TaxVatStandardRate.Encoding
+
+/-!
+# Zedland's sales tax: cases
+
+Each case is a theorem the kernel checks. The law is invented.
+-/
+
+namespace OWL.World.ZZ.Cells.TaxVatStandardRate
+
+open OWL OWL.Topics.Tax.VatStandardRate.V1
+
+/-- A day in 2026. -/
+def day2026 : Date := { year := 2026, month := 3, day := 1 }
+
+/-- The general branch answers in 2026. -/
+theorem standard_rate_answers : (cell.standard day2026).1 = "standard-rate" := by
+  decide
+
+/-- Its answer is a gap. -/
+theorem rate_is_a_gap :
+    (cell.standard day2026).2 = .undetermined [.gap "the standard rate that section 3 sets"] := by
+  decide +kernel
+
+/-- A gap leaves the answer partial. -/
+theorem the_answer_is_partial : isPartial (cell.standard day2026).2 = true := by
+  decide +kernel
+
+/-- The general branch answers from the Act's first day in force. -/
+theorem from_the_first_day :
+    (cell.standard { year := 2010, month := 1, day := 1 }).1 = "standard-rate" := by
+  decide
+
+/-- The day before the Sales Tax Act came into force is a gap. -/
+theorem day_before_the_act_is_a_gap :
+    (cell.standard { year := 2009, month := 12, day := 31 }).1 = "outside-coverage" := by
+  decide
+
+end OWL.World.ZZ.Cells.TaxVatStandardRate
+'''
