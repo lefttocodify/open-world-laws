@@ -1,0 +1,9 @@
+# Spain's conscription cell. The Constitution, article 30; the Organic Law 5/2005 of National
+# Defence, article 29; the Law 39/2007 of the military career, articles 122, 123 and 136.
+schema = "cell-toml/1"
+id = "ES:civic.conscription"
+topic = "civic.conscription"
+topic_version = 1
+covers_from = "2008-01-01"
+languages = ["es"]
+needs = []
