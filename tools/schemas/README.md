@@ -579,13 +579,15 @@ Answers and facts are Lean values, written as JSON by one rule, so that the expo
 | `List α` | An array | `[]` |
 | A structure | An object, one key per field, named in `snake_case`. Proofs are left out. | `{"apprentice": false}` |
 | An inductive type whose constructors have no fields | The constructor's name in kebab-case | `"hour"`, `"votes-cast"` |
-| Any other inductive type, `Outcome` and `Blocker` among them | An object: `case` names the constructor in kebab-case, and its fields sit beside it | `{"case": "gap", "what": "the youth rate"}` |
+| Any other inductive type, `Outcome` and `Blocker` among them | An object: `case` names the constructor in kebab-case, and its fields sit beside it. Proofs are left out, such as a determined outcome's proof that its basis is not empty, or the two proofs of `Nomination.only` that its movers are not empty and not the candidate alone. | `{"case": "gap", "what": "the youth rate"}` |
 | Core's `Money` | A structure | `{"minor": 1250, "currency": "ZZD"}` |
 | Core's `Rate` | A structure | `{"amount": {"minor": 1250, "currency": "ZZD"}, "per": "hour"}` |
 | Core's `Ratio` | A structure | `{"num": 2, "den": 3}` |
 | Core's `Duration` | A structure | `{"count": 5, "unit": "year"}` |
 | Core's `VoteThreshold` | A structure. `bound` is `at-least` for "at least the share" and `more-than` for "more than the share". | `{"share": {"num": 2, "den": 3}, "base": "all-members", "bound": "at-least"}` |
 | Core's `Actor` | An inductive type with fields | `{"case": "head-of-state"}`, `{"case": "independent-body", "name": "Electoral Board"}` |
+| Core's `Among` | An inductive type with fields: `only` or `all-but`, with `items` | `{"case": "all-but", "items": [{"case": "tax"}, {"case": "budget"}]}` |
+| Core's `OpenList` | A structure: `named`, the items the text names, and `rest`, an outcome of a list | `{"named": [{"case": "actor", "actor": {"case": "courts"}}], "rest": {"case": "undetermined", "blockers": [{"case": "gap", "what": "the act that names the others"}]}}` |
 | Core's `Cite` | A `citation`, below | |
 | Core's `Narrowed` | An object: `headline` and `effective` are outcomes, and `conditions` lists every kind on the topic's checklist, in order, as `{"kind": ..., "accounted": ...}`. `accounted` is `{"case": "found", "effect": "narrows", "basis": [...]}`, where `effect` is `narrows`, `suspends` or `overrides`, or `{"case": "searched", "terms": [...]}`. | |
 
@@ -634,7 +636,7 @@ One constructor of a variant.
 | --- | --- | --- |
 | `case` | string | The value of case: the constructor's Lean name in kebab-case. |
 | `description` | string | The constructor's doc comment in the Lean source, or empty. |
-| `fields` | array of `field` | Its fields, in order; empty for a constructor without fields. |
+| `fields` | array of `field` | Its fields, in order, proofs left out; empty for a constructor without fields. |
 
 ### Objects used in several files
 
