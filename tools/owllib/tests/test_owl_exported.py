@@ -92,6 +92,57 @@ class Folders(unittest.TestCase):
                 self.assertIn(expected, problems)
 
 
+class BeforeTheLedger(unittest.TestCase):
+    """What the export writes when the ledger does not say, or a cell cites nothing."""
+
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.folder = Path(self.temporary.name)
+        self.board, self.cell, self.matrix = (
+            example("board.json"),
+            example("cell.json"),
+            example("matrix.json"),
+        )
+
+    def tearDown(self) -> None:
+        self.temporary.cleanup()
+
+    def problems(self) -> str:
+        """Write the three files where the export writes them, and return the problems."""
+        files = {"board.json": self.board, "cell.json": self.cell, "matrix.json": self.matrix}
+        for name, data in files.items():
+            path = self.folder / PLACES[name]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data), encoding="utf-8")
+        return "\n".join(exported.check(self.folder).problems)
+
+    def test_a_cell_the_ledger_has_not_recorded_is_merged_and_its_trust_unknown(self) -> None:
+        unknown = {
+            "level": None,
+            "revision": None,
+            "texts_commit": None,
+            "last_checked": None,
+            "review_due": None,
+        }
+        for data in (self.board, self.cell, self.matrix):
+            data["built_from"]["ledger_commit"] = None
+        self.cell["trust"].update(unknown)
+        self.matrix["rows"][0]["trust"].update(unknown)
+        self.cell["contributors"], self.cell["revisions"] = [], []
+        self.board["jurisdictions"][0]["cells"][0].update(state="merged", since=None)
+        totals = self.board["totals"]
+        totals["levels"]["unrecorded"] = 1
+        totals["claimed"] = None
+        totals["today"]["landed"] = None
+        self.assertEqual(self.problems(), "")
+
+    def test_a_cell_that_cites_nothing_has_no_source_tier(self) -> None:
+        self.cell["sources"] = []
+        self.cell["trust"]["source_tier"] = None
+        self.matrix["rows"][0]["trust"]["source_tier"] = None
+        self.assertEqual(self.problems(), "")
+
+
 class Outcomes(unittest.TestCase):
     """Outcomes as a cell file and a matrix row write them: targets, and lists never empty."""
 

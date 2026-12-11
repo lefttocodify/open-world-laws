@@ -149,6 +149,10 @@ repos:
         files: ^tools/schemas/examples/ledger[^/]*\.json$
         args: [--schemafile, tools/schemas/ledger.schema.json]
       - id: check-jsonschema
+        name: Validate the claims examples (contract claims/1)
+        files: ^tools/schemas/examples/claims[^/]*\.json$
+        args: [--schemafile, tools/schemas/claims.schema.json]
+      - id: check-jsonschema
         name: Validate the lint report examples (contract lint-report/1)
         files: ^tools/schemas/examples/lint-report[^/]*\.json$
         args: [--schemafile, tools/schemas/lint-report.schema.json]

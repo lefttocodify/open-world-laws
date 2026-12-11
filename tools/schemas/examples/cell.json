@@ -89,7 +89,9 @@
             "minor": 1250,
             "currency": "ZZD"
           },
-          "per": "hour"
+          "per": {
+            "case": "hour"
+          }
         }
       },
       "basis": [
@@ -193,18 +195,18 @@
       "review": null
     },
     {
-      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.Review1.adult_worker_in_march",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.adult_worker_in_march",
       "doc": "From section 3: an adult worker in March 2026 is owed 12.50 per hour.",
       "statement": "(cell.answer { year := 2026, month := 3, day := 15 } standardWorker).value? = some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := Period.hour } }",
       "origin": "review",
-      "review": "2027-01-06-dual-model"
+      "review": "12"
     },
     {
-      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.Review1.apprentice_rate_is_left_to_a_person",
+      "theorem": "OWL.World.ZZ.Cells.LaborMinimumWage.apprentice_rate_is_left_to_a_person",
       "doc": "From section 4: an apprentice's rate is left to a person.",
       "statement": "(cell.fire { year := 2026, month := 3, day := 15 } { apprentice := true }).snd.isDetermined = false",
       "origin": "review",
-      "review": "2027-01-06-dual-model"
+      "review": "12"
     }
   ],
   "sources": [
