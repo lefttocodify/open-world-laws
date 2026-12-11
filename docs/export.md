@@ -27,6 +27,8 @@ The `data` job of the publish stage runs it after each merge, with `jobs.py data
 3. It runs the export in the build image with no network. The checkout is the working folder, so the build can write `.lake`; the mirror and the ledger are read-only, and `OUT` is the only other folder it can write.
 4. It checks every file the export wrote against its contract with `owllib.exported`, and the upload job checks them again.
 
+The check stage's `build` job runs the same command on each pull request, after the build and the re-check, with the pull request's own code ([docs/ci.md](ci.md#the-check-stage)). So a cell whose files a contract does not allow fails before it merges, and does not stop the publish stage on `main`.
+
 To run it the same way on your machine, without the image: `GITHUB_REPOSITORY=lefttocodify/open-world-laws python3 tools/ci/jobs.py data --out OUT --inputs INPUTS --cache ~/.cache/open-world-laws`, with `OUT` and `INPUTS` empty.
 
 ## What it runs
