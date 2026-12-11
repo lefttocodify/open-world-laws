@@ -40,6 +40,7 @@ def claim(  # noqa: PLR0913  (each is one field of the claim)
     comments: Sequence[Comment] = (),
     is_open: bool = True,
     body: str = "",
+    author_id: int = 0,
 ) -> Issue:
     """Return a claim issue opened some days ago."""
     return Issue(
@@ -51,6 +52,7 @@ def claim(  # noqa: PLR0913  (each is one field of the claim)
         is_open=is_open,
         labels=frozenset(labels),
         comments=tuple(comments),
+        author_id=author_id,
     )
 
 
@@ -212,6 +214,61 @@ class Pending(Decisions):
             now=NOW,
         )
         self.assertIn("holds 10 claims, the most an account may hold", actions[0].comment)
+
+
+class Invited(Decisions):
+    """While claims are open to invited accounts only, for the closed beta."""
+
+    def plan_invited(self, issues: Sequence[Issue], invited: Iterable[int]) -> list[claims.Action]:
+        return claims.plan(
+            REPOSITORY,
+            issues,
+            (),
+            world=self.world,
+            records=self.record,
+            bots=[BOT],
+            now=NOW,
+            invited=frozenset(invited),
+        )
+
+    def test_an_invited_accounts_claim_is_granted(self) -> None:
+        actions = self.plan_invited([claim(1, author_id=11)], {11, 12})
+        self.assertEqual([(action.number, action.what) for action in actions], [(1, "grant")])
+
+    def test_any_other_accounts_claim_is_refused_and_told_why(self) -> None:
+        (action,) = self.plan_invited([claim(1, author="ben", author_id=22)], {11})
+        self.assertEqual((action.what, action.close), ("refuse", claims.NOT_PLANNED))
+        self.assertEqual(action.add, (claims.REFUSED,))
+        self.assertIn(
+            "in the closed beta, cells can be claimed only by invited accounts, and @ben is not "
+            "one. Claims open to every account later.",
+            action.comment,
+        )
+        self.assertNotIn(claims.NEXT_HINT, action.comment)
+        self.assertEqual(self.looked_up, [])
+
+    def test_an_account_whose_id_is_not_known_is_not_invited(self) -> None:
+        for invited in ({11}, {0, 11}):
+            with self.subTest(invited=invited):
+                (action,) = self.plan_invited([claim(1)], invited)
+                self.assertEqual(action.what, "refuse")
+
+    def test_an_empty_list_refuses_every_claim(self) -> None:
+        (action,) = self.plan_invited([claim(1, author_id=11)], ())
+        self.assertEqual(action.what, "refuse")
+
+    def test_a_refused_claim_holds_no_cell(self) -> None:
+        early = claim(1, author="ben", author_id=22, days=1)
+        actions = self.plan_invited([early, claim(2, author_id=11)], {11})
+        self.assertEqual(
+            {action.number: action.what for action in actions}, {1: "refuse", 2: "grant"}
+        )
+
+    def test_a_claim_granted_before_keeps_its_lease(self) -> None:
+        self.assertEqual(self.plan_invited([granted(1, author="ben", days=1)], {11}), [])
+
+    def test_with_no_list_every_account_may_claim(self) -> None:
+        self.assertEqual(self.only([claim(1, author_id=22)]).what, "grant")
 
 
 class Markers(Decisions):

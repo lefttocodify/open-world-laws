@@ -50,17 +50,25 @@ def comment_from(data: Mapping[str, Any]) -> Comment:
     )
 
 
+def account_id(user: Mapping[str, Any]) -> int:
+    """Return an account's numeric id as the REST API gives it, or 0 where none is given."""
+    number = user.get("id")
+    return number if isinstance(number, int) and not isinstance(number, bool) and number > 0 else 0
+
+
 def issue_from(data: Mapping[str, Any], comments: Iterable[Mapping[str, Any]] = ()) -> Issue:
     """Read an issue as the REST API gives it, with its comments."""
+    user = data.get("user") or {}
     return Issue(
         number=int(data["number"]),
         title=str(data.get("title") or ""),
         body=str(data.get("body") or ""),
-        author=str((data.get("user") or {}).get("login") or ""),
+        author=str(user.get("login") or ""),
         created_at=claims.parse_time(str(data["created_at"])),
         is_open=data.get("state") == "open",
         labels=labels_of(data),
         comments=tuple(comment_from(comment) for comment in comments),
+        author_id=account_id(user),
     )
 
 
@@ -206,9 +214,13 @@ def run(  # noqa: PLR0913  (each is one input of the job)
     bots: Sequence[str],
     now: datetime,
     dry_run: bool,
+    invited: frozenset[int] | None = None,
     write: Callable[[str], None] = print,
 ) -> int:
     """Run the claim job on a checkout of main and return its exit status.
+
+    `invited` holds the numeric ids of the accounts that may claim, while claims are
+    open to invited accounts only; None opens them to every account.
 
     Raises:
         world.WorldError: main's registry or cells cannot be read.
@@ -224,6 +236,7 @@ def run(  # noqa: PLR0913  (each is one input of the job)
         records=records(github),
         bots=bots,
         now=now,
+        invited=invited,
     )
     for action in actions:
         kind = "pull request" if action.pull_request else "issue"

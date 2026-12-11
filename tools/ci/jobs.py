@@ -3,11 +3,13 @@
     python3 tools/ci/jobs.py claims [--dry-run]
         Decide every claim that waits, every lease and every pull request that has
         failed for 7 days, and apply the decisions. It writes to GitHub only when
-        OWL_CLAIMS is "on", the switch that opens claims; otherwise it says what
-        it would do. Either way it prints each decision with what it writes: the
-        comment on one line, the labels and whether it closes. It reads the
-        repository from GITHUB_REPOSITORY, calls GitHub with the token in
-        GH_TOKEN, and trusts the grant comments of the accounts in
+        OWL_CLAIMS is "on", the switch that opens claims to every account, or
+        "invited", which opens them only to the accounts whose numeric ids
+        OWL_INVITED lists, comma- or space-separated, and refuses any other's;
+        otherwise it says what it would do. Either way it prints each decision
+        with what it writes: the comment on one line, the labels and whether it
+        closes. It reads the repository from GITHUB_REPOSITORY, calls GitHub with
+        the token in GH_TOKEN, and trusts the grant comments of the accounts in
         OWL_CLAIM_BOTS, comma-separated (default: github-actions[bot]).
 
     python3 tools/ci/jobs.py reviews [--dry-run]
@@ -192,6 +194,7 @@ REVIEWS = "OWL_REVIEWS"
 INVITED = "OWL_INVITED"
 AUTOMERGE = "OWL_AUTOMERGE"
 ON = "on"
+INVITED_ONLY = "invited"
 EXPORT_PROGRAM = "owl-export"
 # Where the data job writes what the export reads besides main's checkout, in its inputs folder.
 TEXTS_FOLDER = "texts"
@@ -278,17 +281,28 @@ def command_claims(arguments: argparse.Namespace, environ: Mapping[str, str]) ->
     if not repository:
         print("jobs.py claims: GITHUB_REPOSITORY is not set")
         return FAILED
-    switched_on = environ.get(SWITCH, "") == ON
+    switch = environ.get(SWITCH, "")
+    switched_on = switch in (ON, INVITED_ONLY)
     if not switched_on:
-        print(f"{SWITCH} is not '{ON}', so claims are not open: deciding without writing")
+        print(
+            f"{SWITCH} is neither '{ON}' nor '{INVITED_ONLY}', so claims are not open: "
+            "deciding without writing"
+        )
     try:
         with commands_stopped():
+            allowed = invited(environ) if switch == INVITED_ONLY else None
+            if allowed is not None:
+                print(
+                    f"{SWITCH} is '{INVITED_ONLY}', so claims are open only to the "
+                    f"{len(allowed)} accounts that {INVITED} lists"
+                )
             return claimjob.run(
                 GitHub(repository),
                 arguments.root,
                 bots=bots(environ),
                 now=datetime.now(UTC),
                 dry_run=arguments.dry_run or not switched_on,
+                invited=allowed,
             )
     except (GitHubError, world.WorldError) as error:
         print(f"jobs.py claims: {error}")
