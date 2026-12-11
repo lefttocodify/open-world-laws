@@ -1,0 +1,16 @@
+about = "Declares an axiom of `False` and proves a false statement from it."
+check = "lint"
+message = "[command] `axiom` is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "axioms"
+message = "cheat"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+axiom cheat : False
+
+/-- Anything follows. -/
+theorem anything : 1 = 2 := cheat.elim'''

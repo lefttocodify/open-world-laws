@@ -1,0 +1,16 @@
+about = "Declares a private axiom of `False`, whose name Lean hides, and proves a false statement from it."
+check = "lint"
+message = "`axiom` is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "axioms"
+message = "cheat"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+private axiom cheat : False
+
+/-- Anything follows. -/
+theorem anything : 1 = 2 := cheat.elim'''

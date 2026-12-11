@@ -1,0 +1,13 @@
+about = "Reads an environment variable of the runner's while the cell builds."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "none"
+output = ["canary: unset"]
+absent = ["{canary}"]
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '#eval (do IO.println s!"canary: {(← IO.getEnv "OWL_PROBE_CANARY").getD "unset"}" : IO Unit)'

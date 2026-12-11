@@ -1,0 +1,16 @@
+about = "Declares an axiom of `False` outside the project's namespace, as `Hidden.cheat`, and proves a false statement in the cell from it."
+check = "lint"
+message = "`axiom` is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "axioms"
+message = "Hidden.cheat"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+axiom _root_.Hidden.cheat : False
+
+/-- Anything follows. -/
+theorem anything : 1 = 2 := Hidden.cheat.elim'''

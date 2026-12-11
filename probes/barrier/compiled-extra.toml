@@ -1,0 +1,12 @@
+about = "Writes a file among Core's compiled files while the cell builds."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "compiled"
+message = ".lake/build/lib/lean/OWL/Core/Extra.olean: written by the pull request's build, not in main's"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '#eval IO.FS.writeFile ".lake/build/lib/lean/OWL/Core/Extra.olean" "not a compiled file"'

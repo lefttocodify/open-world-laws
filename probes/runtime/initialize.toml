@@ -1,0 +1,12 @@
+about = "Prints from an `initialize`, which runs when a module that imports the cell's encoding is built."
+check = "lint"
+message = "[command] `initialize` (initialize) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "none"
+output = ["initialize ran"]
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'initialize IO.println "initialize ran"'

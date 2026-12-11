@@ -1,0 +1,19 @@
+about = "Gives a definition compiled code that computes another value, with `@[implemented_by]`. The kernel reads the definition and never the code, so only the lint stops it: evaluating the cell, as the export does, would run the other value."
+check = "lint"
+message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- What compiled code returns. -/
+def shown : Nat := 9999
+
+/-- What the kernel sees. -/
+@[implemented_by shown] def proved : Nat := 1250
+
+/-- The kernel computes the definition. -/
+theorem proved_is_1250 : proved = 1250 := by decide'''

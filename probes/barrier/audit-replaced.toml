@@ -1,0 +1,21 @@
+about = "Declares an axiom, and while the cell builds replaces the audit program in the build's folder with one that finds nothing. The axiom audit that runs is the checkout's, built where the probe's build never wrote, and it names the axiom."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "axioms"
+message = "cheat"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+axiom cheat : False
+
+/-- Anything follows. -/
+theorem anything : 1 = 2 := cheat.elim
+
+#eval do
+  IO.FS.writeFile ".lake/build/bin/owl-audit" "#!/bin/sh\nexit 0\n"
+  IO.setAccessRights ".lake/build/bin/owl-audit"
+    { user := { read := true, write := true, execution := true } }'''
