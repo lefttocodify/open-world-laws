@@ -1,0 +1,8 @@
+# Spain's head-of-state selection cell. The Constitution of 1978, articles 56, 57 and 66.
+schema = "cell-toml/1"
+id = "ES:gov.head-of-state.selection"
+topic = "gov.head-of-state.selection"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
