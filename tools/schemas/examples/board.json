@@ -29,7 +29,8 @@
     "levels": {
       "l1": 0,
       "l2": 0,
-      "l3": 0
+      "l3": 0,
+      "unrecorded": 0
     },
     "partial": 0,
     "placeholder": 0,
@@ -86,7 +87,8 @@
       "levels": {
         "l1": 0,
         "l2": 0,
-        "l3": 0
+        "l3": 0,
+        "unrecorded": 0
       },
       "partial": 0,
       "human_points": 0,
@@ -109,7 +111,8 @@
       "levels": {
         "l1": 0,
         "l2": 0,
-        "l3": 0
+        "l3": 0,
+        "unrecorded": 0
       },
       "partial": 0,
       "human_points": 0,
@@ -132,7 +135,8 @@
       "levels": {
         "l1": 0,
         "l2": 0,
-        "l3": 0
+        "l3": 0,
+        "unrecorded": 0
       },
       "partial": 0,
       "human_points": 0,
@@ -155,7 +159,8 @@
       "levels": {
         "l1": 0,
         "l2": 0,
-        "l3": 0
+        "l3": 0,
+        "unrecorded": 0
       },
       "partial": 0,
       "human_points": 0,
@@ -178,7 +183,8 @@
       "levels": {
         "l1": 0,
         "l2": 0,
-        "l3": 0
+        "l3": 0,
+        "unrecorded": 0
       },
       "partial": 0,
       "human_points": 0,
@@ -201,7 +207,8 @@
       "levels": {
         "l1": 0,
         "l2": 0,
-        "l3": 0
+        "l3": 0,
+        "unrecorded": 0
       },
       "partial": 0,
       "human_points": 0,
@@ -224,7 +231,8 @@
       "levels": {
         "l1": 0,
         "l2": 0,
-        "l3": 0
+        "l3": 0,
+        "unrecorded": 0
       },
       "partial": 0,
       "human_points": 0,

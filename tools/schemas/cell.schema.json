@@ -174,12 +174,11 @@
       "minItems": 1
     },
     "sources": {
-      "description": "Every snapshot the cell cites.",
+      "description": "Every snapshot the cell cites; empty when it cites none.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/source"
-      },
-      "minItems": 1
+      }
     },
     "notes": {
       "description": "NOTES.md, the author's reading notes, as Markdown; null if the file is empty. The site shows them as the author's.",
@@ -194,20 +193,18 @@
       ]
     },
     "contributors": {
-      "description": "Every ledger entry for the cell.",
+      "description": "Every ledger entry for the cell; empty while the ledger holds no entry for it.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/contributor"
-      },
-      "minItems": 1
+      }
     },
     "revisions": {
-      "description": "Every revision, oldest first.",
+      "description": "Every revision, oldest first; empty while the ledger holds no entry for the cell.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/revision"
-      },
-      "minItems": 1
+      }
     },
     "currencies": {
       "description": "How to show each currency that a value in this file uses.",
@@ -485,8 +482,15 @@
           "description": "The commit of the main repository that the export ran on."
         },
         "ledger_commit": {
-          "$ref": "#/$defs/commit",
-          "description": "The commit of the ledger branch that the export read."
+          "description": "The commit of the ledger branch that the export read, or null when it read no ledger, as before the branch exists.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/commit"
+            }
+          ]
         },
         "texts_pin": {
           "$ref": "#/$defs/texts_pin",
@@ -1412,7 +1416,7 @@
       "enum": ["provisional", "stable"]
     },
     "trust": {
-      "description": "Where a merged cell stands, from the ledger. No file a contributor edits holds any of it.",
+      "description": "Where a merged cell stands, from the ledger. No file a contributor edits holds any of it. While the ledger holds no entry for the cell, the fields it gives are null.",
       "type": "object",
       "additionalProperties": false,
       "required": [
@@ -1429,8 +1433,15 @@
       ],
       "properties": {
         "level": {
-          "$ref": "#/$defs/level",
-          "description": "The cell's trust level."
+          "description": "The cell's trust level, or null while the ledger holds no entry for the cell.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/level"
+            }
+          ]
         },
         "done": {
           "description": "Whether the cell counts as done: at L2 or above, and not partial, disputed or under re-review.",
@@ -1457,20 +1468,41 @@
           "type": "boolean"
         },
         "revision": {
-          "description": "The revision of the cell that the level belongs to.",
-          "type": "integer",
-          "minimum": 1
+          "description": "The revision of the cell that the level belongs to, or null while the ledger holds no entry for the cell.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1
+            }
+          ]
         },
         "texts_commit": {
-          "$ref": "#/$defs/commit",
-          "description": "The text-mirror commit that this revision was checked against."
+          "description": "The text-mirror commit that this revision was checked against, or null while the ledger holds no entry for the cell.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/commit"
+            }
+          ]
         },
         "last_checked": {
-          "$ref": "#/$defs/time",
-          "description": "When the trusted CI stage last checked this revision."
+          "description": "When the trusted CI stage last checked this revision, or null while the ledger holds no entry for the cell.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/time"
+            }
+          ]
         },
         "review_due": {
-          "description": "When the topic's review period runs out for this revision, or null if the topic sets none.",
+          "description": "When the topic's review period runs out for this revision; null if the topic sets none, and while the ledger holds no entry for the cell.",
           "anyOf": [
             {
               "type": "null"
@@ -1481,8 +1513,15 @@
           ]
         },
         "source_tier": {
-          "$ref": "#/$defs/source_tier",
-          "description": "The lowest tier among the snapshots the cell cites."
+          "description": "The lowest tier among the snapshots the cell cites, or null when it cites none, as a cell that rests on searches alone.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/source_tier"
+            }
+          ]
         }
       }
     },

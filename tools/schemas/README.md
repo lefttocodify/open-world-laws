@@ -14,6 +14,7 @@ Each contract is a JSON Schema (draft 2020-12) in `<name>.schema.json`, with at 
 | `numbers/1` | `numbers.schema.json` | `examples/numbers.toml` | Maintainers, by proposal: `tools/numbers/<language>.toml` | The number check, in `owl check` and the verdict |
 | `currencies/1` | `currencies.schema.json` | `examples/currencies.toml` | Maintainers, by pull request: `tools/currencies.toml` | The number check, in `owl check` and the verdict; the export |
 | `ledger/1` | `ledger.schema.json` | `examples/ledger.json` | The trusted stage of CI, after a merge, on the `ledger` branch | The export |
+| `claims/1` | `claims.schema.json` | `examples/claims.json` | Nothing yet: the claims granted on open cells, until the claim workflow records them in the ledger | The export |
 | `board/1` | `board.schema.json` | `examples/board.json` | The export, in the main repository | The site |
 | `cell/1` | `cell.schema.json` | `examples/cell.json` | The export | The site |
 | `matrix/1` | `matrix.schema.json` | `examples/matrix.json` | The export | The site, and anyone who downloads a comparison |
@@ -543,14 +544,34 @@ The writer refuses a change that does not fit the history: a second `new`, a rev
 
 ### Left out of version 1
 
-- **Claims and disputes.** The export section below expects them in the ledger. The claim workflow keeps claims in issues and their labels for now, and there is no dispute check yet; both come to the ledger in a later version.
+- **Claims and disputes.** The claim workflow keeps claims in issues and their labels for now, and the export reads them from a file of their own, `claims/1` below. There is no dispute check yet. Both come to the ledger in a later version.
 - **Flags and marks.** The export computes them from the cell, the topic and the credit: `dual-model`, for one, comes from a `second-model` entry.
+
+## `claims/1`: the granted claims
+
+The claims granted on open cells, as one file, which the export copies into the board. The claim workflow keeps each claim in an issue, and records a grant there; until it records claims in the ledger, they reach the export in this file. Nothing writes it yet, so the export runs without it, and the board then says that claims are unknown.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `schema` | `"claims/1"` | The contract and its version. |
+| `fixture` | string | Only in a made-up file, such as the example here: says what is made up. |
+| `claims` | array of `granted_claim` | Every granted claim that is held: not released, lapsed or done. A cell is held by one claim at most. |
+
+### `granted_claim`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `cell` | cell id | The cell claimed. |
+| `account` | `account` | The account that holds it. |
+| `since` | date | When it was granted. |
+
+`account` is the definition of the export contracts below. `examples/claims.json` holds one made-up claim, the one on Zedland's annual-leave cell in `examples/board.json`.
 
 ## The export: `board/1`, `cell/1` and `matrix/1`
 
 The files the site is built from. The export, a Lean program in `OWL/Audit/` that runs in the build job of the `publish` stage, writes them. The deploy job, which runs no Lean, validates each file against its schema before it uploads it, and each monthly data release carries a copy.
 
-The export reads three things and nothing else: the main repository at one commit (the compiled cells and topic definitions, the jurisdiction registry and the list of stewards), the `ledger` branch at one commit (levels, flags, revisions, credit, claims and disputes), and the text mirror at the pinned commit. Nothing in these files is written by hand. Every number the site shows is computed once, here, so two pages cannot disagree about a count. The site needs no other file, except the corpus audit's own files for its statute health tab.
+The export reads four things and nothing else: the main repository at one commit (the compiled cells and topic definitions, the jurisdiction registry and the list of stewards), the `ledger` branch at one commit (levels, revisions, credit and corrections), the claims (`claims/1`), and the text mirror at the pinned commit. Nothing in these files is written by hand. Where the ledger or the claims were not read, as before the ledger branch exists, the files say that what they hold is unknown, as the fields below describe, and never put a guess in its place. Every number the site shows is computed once, here, so two pages cannot disagree about a count. The site needs no other file, except the corpus audit's own files for its statute health tab.
 
 ### Files
 
@@ -601,7 +622,7 @@ What the file was generated from. With these, anyone can generate it again.
 | --- | --- | --- |
 | `repo` | string | The main repository on GitHub, as owner/name. |
 | `commit` | commit | The commit of the main repository that the export ran on. |
-| `ledger_commit` | commit | The commit of the ledger branch that the export read. |
+| `ledger_commit` | commit or null | The commit of the ledger branch that the export read, or null when it read no ledger, as before the branch exists. |
 | `texts_pin` | `texts_pin` | The text-mirror pin at that commit. |
 
 #### `texts_pin`
@@ -642,9 +663,10 @@ Answers and facts are Lean values, written as JSON by one rule, so that the expo
 | An inductive type whose constructors have no fields | The constructor's name in kebab-case | `"hour"`, `"votes-cast"` |
 | Any other inductive type, `Outcome` and `Blocker` among them | An object: `case` names the constructor in kebab-case, and its fields sit beside it. Proofs are left out, such as a determined outcome's proof that its basis is not empty, or the two proofs of `Nomination.only` that its movers are not empty and not the candidate alone. | `{"case": "gap", "what": "the youth rate"}` |
 | Core's `Money` | A structure | `{"minor": 1250, "currency": "ZZD"}` |
-| Core's `Rate` | A structure | `{"amount": {"minor": 1250, "currency": "ZZD"}, "per": "hour"}` |
+| Core's `Rate` | A structure. `per` is a `Period`. | `{"amount": {"minor": 1250, "currency": "ZZD"}, "per": {"case": "hour"}}` |
 | Core's `Ratio` | A structure | `{"num": 2, "den": 3}` |
-| Core's `Duration` | A structure | `{"count": 5, "unit": "year"}` |
+| Core's `Duration` | A structure. `unit` is a `Period`. | `{"count": 5, "unit": {"case": "year"}}` |
+| Core's `Period` | An inductive type with fields, since one constructor has one: `{"case": "working-day", "per_week": 5}` is a working day in a week of five | `{"case": "hour"}` |
 | Core's `VoteThreshold` | A structure. `bound` is `at-least` for "at least the share" and `more-than` for "more than the share". | `{"share": {"num": 2, "den": 3}, "base": "all-members", "bound": "at-least"}` |
 | Core's `Actor` | An inductive type with fields | `{"case": "head-of-state"}`, `{"case": "independent-body", "name": "Electoral Board"}` |
 | Core's `Among` | An inductive type with fields: `only` or `all-but`, with `items` | `{"case": "all-but", "items": [{"case": "tax"}, {"case": "budget"}]}` |
@@ -721,20 +743,20 @@ A count out of a total, kept as two integers so that no share is rounded.
 
 #### `trust`
 
-Where a merged cell stands, from the ledger. No file a contributor edits holds any of it.
+Where a merged cell stands, from the ledger. No file a contributor edits holds any of it. While the ledger holds no entry for the cell, as before the ledger branch exists or just after a merge, the fields it gives are null.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `level` | level | The cell's trust level. |
+| `level` | level or null | The cell's trust level, or null while the ledger holds no entry for the cell. |
 | `done` | boolean | Whether the cell counts as done: at L2 or above, and not partial, disputed or under re-review. |
 | `flags` | array of flag | The flags that apply, in the order the flag list gives. |
 | `marks` | array of mark | The marks that apply. |
 | `placeholder` | boolean | Whether the cell answers every question with a gap. A placeholder is also partial. |
-| `revision` | integer | The revision of the cell that the level belongs to. |
-| `texts_commit` | commit | The text-mirror commit that this revision was checked against. |
-| `last_checked` | time | When the trusted CI stage last checked this revision. |
-| `review_due` | date or null | When the topic's review period runs out for this revision, or null if the topic sets none. |
-| `source_tier` | source tier | The lowest tier among the snapshots the cell cites. |
+| `revision` | integer or null | The revision of the cell that the level belongs to, or null while the ledger holds no entry for the cell. |
+| `texts_commit` | commit or null | The text-mirror commit that this revision was checked against, or null while the ledger holds no entry for the cell. |
+| `last_checked` | time or null | When the trusted CI stage last checked this revision, or null while the ledger holds no entry for the cell. |
+| `review_due` | date or null | When the topic's review period runs out for this revision; null if the topic sets none, and while the ledger holds no entry for the cell. |
+| `source_tier` | source tier or null | The lowest tier among the snapshots the cell cites, or null when it cites none, as a cell that rests on searches alone. |
 
 #### `citation`
 
@@ -813,7 +835,7 @@ How to show amounts in one currency.
 
 ### `board/1`: the board
 
-One file. It lists every topic and every jurisdiction in the registry, and under each jurisdiction one cell per topic, merged or not. A cell is in one of five states, `open`, `blocked`, `L1`, `L2` or `L3`; flags and marks sit beside the state and never replace it.
+One file. It lists every topic and every jurisdiction in the registry, and under each jurisdiction one cell per topic, merged or not. A cell is in one of six states, `open`, `blocked`, `merged`, `L1`, `L2` or `L3`; flags and marks sit beside the state and never replace it. `merged` is a merged cell that the ledger holds no level for yet, as before the ledger branch exists.
 
 A cell is **in the total**, the number the headline is measured against, when its scope is known and its jurisdiction is not invented. Every cell of an ISO 3166-1 entry has a known scope from the start. Any other cell's scope becomes known when its parent's cell answers `delegated`, or when an interaction record says that the topic is set or varied at that tier; until then it is counted in `scope_unknown`. A jurisdiction without law of its own has no cells. Invented jurisdictions, such as `ZZ`, are never in the total, so the counts measure real law only; that is why every count in the example is zero.
 
@@ -842,7 +864,7 @@ Every count the site shows about the whole board, computed once, here. Each coun
 | `partial` | integer | Merged cells that are partial. |
 | `placeholder` | integer | Merged cells that are placeholders. |
 | `open` | integer | Cells with nothing merged that are not blocked. |
-| `claimed` | integer | Of the open cells, how many are claimed. |
+| `claimed` | integer or null | Of the open cells, how many are claimed; null when the export read no claims, and then every cell's claim is null. |
 | `blocked` | integer | Cells that are blocked. |
 | `scope_unknown` | integer | Cells outside the total because their scope is not known yet: below country tier, or of a supranational body. |
 | `jurisdictions` | object | Counts of jurisdictions. |
@@ -868,7 +890,7 @@ Every count the site shows about the whole board, computed once, here. Each coun
 | `audit` | `audit` or null | The latest monthly audit sample, or null before the first. |
 | `today` | object | The day the file was generated, in UTC. |
 | `today`.`date` | date | The date of generated_at. |
-| `today`.`landed` | integer | Cells merged for the first time on that date. |
+| `today`.`landed` | integer or null | Cells merged for the first time on that date; null when the export read no ledger. |
 
 #### `level_counts`
 
@@ -879,6 +901,7 @@ Merged cells by level.
 | `l1` | integer | Cells at L1. |
 | `l2` | integer | Cells at L2. |
 | `l3` | integer | Cells at L3. |
+| `unrecorded` | integer | Cells whose level the ledger does not record yet: their state is `merged`. |
 
 #### `audit`
 
@@ -944,21 +967,21 @@ Each entry of a jurisdiction's `cells`. One cell: one topic in one jurisdiction,
 | --- | --- | --- |
 | `cell` | cell id | The cell id. |
 | `topic` | topic id | The topic. |
-| `state` | one of `open`, `blocked`, `L1`, `L2`, `L3` | The one state the board shows: open, blocked, L1, L2 or L3. |
-| `scope_known` | boolean | Whether the cell is known to be in scope: always for an ISO 3166-1 entry or an invented jurisdiction; for any other, once its parent's cell answers delegated or an interaction record says the topic is set or varied at that tier. |
+| `state` | one of `open`, `blocked`, `merged`, `L1`, `L2`, `L3` | The one state the board shows: open, blocked, merged, L1, L2 or L3. merged: the cell is merged and the ledger holds no level for it yet. |
+| `scope_known` | boolean | Whether the cell is known to be in scope: always for an ISO 3166-1 entry, ZZ among them; for any other, once its parent's cell answers delegated or an interaction record says the topic is set or varied at that tier. |
 | `in_total` | boolean | Whether the cell is in the total: its scope is known and its jurisdiction is not invented. |
 | `done` | boolean | Whether the cell is done: at L2 or above, and not partial, disputed or under re-review. |
-| `since` | date or null | For a merged cell, the date it reached its level; null otherwise. |
+| `since` | date or null | For a merged cell, the date it reached its level; null otherwise, and while the ledger holds no entry for the cell. |
 | `flags` | array of flag | A merged cell's flags; empty otherwise. |
 | `marks` | array of mark | A merged cell's marks; empty otherwise. |
 | `placeholder` | boolean | Whether the merged cell answers every question with a gap. |
 | `human_points` | integer | Human blockers in the merged cell's encoding. |
-| `claim` | `claim` or null | The claim on an open cell, or null. |
+| `claim` | `claim` or null | The claim on an open cell, or null: when it has none, and when the export read no claims. |
 | `blocked_reason` | string or null | Why the cell is blocked, when its state is blocked; null otherwise. |
 
 #### `claim`
 
-A granted claim on an open cell, as the claim workflow recorded it in the ledger.
+A granted claim on an open cell, as the claims file the export read gives it (`claims/1`).
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -1032,10 +1055,10 @@ One file for each merged cell, with everything its page shows. The rule is rende
 | `rule` | array of `rule_version` | The rule's dated versions, oldest first. |
 | `human_points` | array of `human_point` | Every point the encoding leaves to a person. |
 | `cases` | array of `case` | The worked examples. |
-| `sources` | array of `source` | Every snapshot the cell cites. |
+| `sources` | array of `source` | Every snapshot the cell cites; empty when it cites none, as a cell that rests on searches alone. |
 | `notes` | string or null | NOTES.md, the author's reading notes, as Markdown; null if the file is empty. The site shows them as the author's. |
-| `contributors` | array of `contributor` | Every ledger entry for the cell. |
-| `revisions` | array of `revision` | Every revision, oldest first. |
+| `contributors` | array of `contributor` | Every ledger entry for the cell; empty while the ledger holds no entry for it. |
+| `revisions` | array of `revision` | Every revision, oldest first; empty while the ledger holds no entry for the cell. |
 | `currencies` | array of `currency` | How to show each currency that a value in this file uses. |
 
 #### `answer`
@@ -1105,6 +1128,8 @@ Each entry of `cases`. One worked example: a theorem the Lean kernel has checked
 | `statement` | string | Its statement, as Lean prints it. |
 | `origin` | one of `author`, `review` | Who wrote it: author, in the cell's Cases.lean, or review, in a folder under reviews/. |
 | `review` | string or null | For a review case, the folder under reviews/ it is in; null otherwise. |
+
+A review's folder is named after the issue that assigned the review, by its number alone, such as `reviews/12/`, and its `Cases.lean` declares its cases in the cell's namespace. A merged review holds only cases that pass. The cases of a review do not by themselves mean a second reading: what kind of reading it was, and the level it gives the cell, are the ledger's, in `trust` and `contributors`.
 
 #### `source`
 
@@ -1214,14 +1239,15 @@ Where the design left a point open, version 1 settles it as follows. Each can ch
 - **The total.** `left` counts every cell in the total, including the cells below country tier whose scope is known. `country_tier` gives the same count for ISO 3166-1 entries alone, for a headline that leaves the tiers below out.
 - **Invented jurisdictions.** Invented jurisdictions, such as `ZZ`, are exported, so that the worked example has its pages, but they are marked `invented` and never counted. A jurisdiction's own `progress` still counts its cells, because its page shows them.
 - **Scope.** Each cell says whether its scope is known, so the site can show "scope unknown" without working it out.
-- **Claims and disputes come from the ledger.** The board shows claims and dispute counts, and the files are generated from the repository and the ledger alone. The claim workflow and the dispute check therefore record each grant, release, expiry, check and resolution in the ledger.
+- **Claims and disputes.** The board shows claims and dispute counts. Disputes are to come from the ledger, and until the claim workflow records its grants, releases and expiries there too, claims come from a file of their own, `claims/1`. No dispute is recorded anywhere yet, so the board counts none.
+- **Before the ledger.** The export runs before the ledger branch exists, and a cell can merge before the trusted stage writes its entry. Such a cell is `merged` on the board, with null in every field the ledger gives and no revisions or contributors; it is not done and is in no level's count, but in `unrecorded`.
 - **Accounts.** An account is its numeric GitHub id, with the login beside it for display. The login is null once its owner has asked for it to be removed; the id keeps the credit.
 - **The dual-model check.** The second model's work is a ledger entry with the role `second-model`, so the site never shows it as a second reading.
 - **Values.** Every inductive type with fields, `Outcome` included, is written with a `case` key, so one rule covers them all. Core's `Cite` keeps its jurisdiction in a field named `source`; JSON names it `jurisdiction`, the name every contract uses for it.
 - **Money.** Values keep Core's form, the amount in minor units and a currency code. `currencies` says how to show it, from ISO 4217's minor units; the invented `ZZD` has two.
 - **Fixed text.** The notice and the licence terms are constants in the schemas, so no file can leave them out.
 - **Self-contained schemas.** Each schema holds every definition it uses, so each file can be validated alone. A definition used by several schemas is repeated, and a unit test checks that the copies are the same.
-- **Review cases.** Cases from a review are listed like the author's, as theorems, with the folder under `reviews/` that holds them.
+- **Review cases.** Cases from a review are listed like the author's, as theorems, with the folder under `reviews/` that holds them. They do not by themselves mean a second reading.
 
 ### Left out of version 1
 

@@ -1,0 +1,14 @@
+{
+  "schema": "claims/1",
+  "fixture": "Made up. ZZ and the account are invented.",
+  "claims": [
+    {
+      "cell": "ZZ:labor.annual-leave",
+      "account": {
+        "account_id": 9000000002,
+        "login": "zz-claimant"
+      },
+      "since": "2027-01-14"
+    }
+  ]
+}

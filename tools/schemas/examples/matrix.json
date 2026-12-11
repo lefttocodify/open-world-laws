@@ -75,7 +75,9 @@
               "minor": 1250,
               "currency": "ZZD"
             },
-            "per": "hour"
+            "per": {
+              "case": "hour"
+            }
           }
         },
         "basis": [
@@ -116,7 +118,9 @@
               "minor": 1500,
               "currency": "ZZD"
             },
-            "per": "hour"
+            "per": {
+              "case": "hour"
+            }
           }
         },
         "basis": [
