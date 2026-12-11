@@ -47,3 +47,47 @@ Ten cases were written from the text alone, before the encoding was read:
 - 28 December 1978 is before the cell, and 29 December 1978 is not;
 - 13 August 1980, the days of the Constitution's four later wordings, and a day in 2026, give the answer of the first day;
 - the cell's own facts change nothing.
+
+## After the encoding was read
+
+All ten cases hold, and they are in `Cases.lean` as they were written, save one name. The case on the override was first named `nothing_to_override`. The lint, run before the encoding was opened, said that the name was declared twice, which told the reader that the cell's own cases have one of that name and nothing else about it. The case was renamed `nothing_for_the_cortes_to_override`, with its statement and its comment unchanged, and the commit of the blind cases, which was not yet pushed, was amended so that it passes the lint.
+
+## Mismatches
+
+None.
+
+The cell answers an empty list of kinds, an override that is not applicable, and fifteen days as the text counts them, each on article 91, as the reader's cases expected. On the unit of the fifteen days the cell's notes give the reason the reader gave: article 90.3 says «veinte días naturales» where the Constitution means calendar days, article 91 does not, and no provision in the mirror says how a period of days is counted.
+
+One slip in the cell's notes, which changes nothing in the encoding: under "Searches" they give the sanction of a statute of autonomy as "articles 151.4 and 152.2". Article 151 has three paragraphs, and the words «el Rey lo sancionará y lo promulgará como ley» are in its paragraph 2, number 4.º.
+
+One point where the cell and the reader read the text alike, which a person may want to look at since both readings are of one model family: the fifteen days of article 91 are written for the sanction, and the promulgation follows in the same sentence with no period of its own. Both took fifteen days as the topic's `time`, as the topic's own test of a monarch who must sanction within fifteen days does.
+
+## Provisions that only one side found
+
+The cell cites articles 56 and 91, and the reader listed both. The reader also listed articles 62, 64 and 90 and the final provision, which the cell does not cite. `review.toml` says of each why it does not bear on the answer. The cell's notes read articles 62 and 90 and the final provision and come to the same view of them.
+
+## Citations
+
+Each of the cell's two quotes was searched for, whole, in its snapshot at the pinned commit `1c07a1104f0f`, and each is there once:
+
+- `a56`, the first words of article 56.1. It supports that the King is the head of state, whom the topic asks about. It is in the branch's basis and in the basis of the whole answer.
+- `a91`, article 91, whole. It supports each of the three outcomes: the duty to sanction and promulgate every law that the Cortes Generales pass, so no veto and nothing to override, and the period of fifteen days.
+
+The words «veinte días naturales», which the cell's notes quote from article 90.3, are in its snapshot.
+
+The two searches that the cell's notes report were run again at `1c07a1104f0f`, in both norms, term by term, and each named what the notes say. `sanci` also names article 90, for the words «para sanción», which the notes count among the hits on the point.
+
+## The mutation check
+
+`owl review --mutants` found two places to change and made three changes, and all three were caught:
+
+- the first day, one day later. Among this review's cases, `eve_of_the_constitution_is_before_the_veto_cell` and `no_veto_on_the_day_of_publication` no longer hold under it.
+- the fifteen days, one up and one down. Among this review's cases, `fifteen_days_as_the_text_counts_them` no longer holds under either.
+
+The mutation check does not change the unit of the days; this review's cases pin it, in `fifteen_days_as_the_text_counts_them` and in `fifteen_days_are_not_made_calendar_or_working_days`.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated text, and each says `authentic: false`.
+- Whether a text outside the two norms in the mirror says how the fifteen days are counted, from when they run or what follows if they pass. The standing orders of the chambers and any law on the publication of laws are not in the mirror, and nothing outside the mirror was read.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The unit of the days came to the reader with the assignment, which names `unqualifiedDay`, so the two readings agreeing on it shows little.
