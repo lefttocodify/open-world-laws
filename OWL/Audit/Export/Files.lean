@@ -235,6 +235,8 @@ structure Merged where
   isPartial : Bool
   /-- Whether it is a placeholder. -/
   placeholder : Bool
+  /-- Whether it settles some answer, as `settlesOutcome` reads what its branches say. -/
+  settles : Bool
   /-- Its flags, in the order of the flag list. -/
   flags : Array String
   /-- Its marks. -/
@@ -282,7 +284,7 @@ def newest (m : Merged) : Option Json :=
 /-- Where the cell stands, as `trust` writes it. -/
 def trust (m : Merged) : Json :=
   Json.mkObj [("level", optionText m.level), ("done", .bool m.done), ("flags", texts m.flags),
-    ("marks", texts m.marks), ("placeholder", .bool m.placeholder),
+    ("marks", texts m.marks), ("placeholder", .bool m.placeholder), ("settles", .bool m.settles),
     ("revision", m.ledgerField "revision"), ("texts_commit", m.ledgerField "texts_commit"),
     ("last_checked", m.ledgerField "last_checked"), ("review_due", m.ledgerField "review_due"),
     ("source_tier", optionText m.sourceTier)]
@@ -308,6 +310,38 @@ def sinceOf (entry : Json) (level : String) : Option String := do
     text c "role" == role && field c "revision" == number
   let dates := reviews.map (text · "date") |>.qsort (fun a b => decide (a < b))
   return dates[0]?.getD merged
+
+mutual
+
+/-- Whether an outcome settles an answer, with `item` the shape of its value: undetermined never
+does, determined does when its value settles some part, and the other three always do. -/
+partial def settlesOutcome (item : Json) (outcome : Json) : Bool :=
+  match text outcome "case" with
+  | "undetermined" => false
+  | "determined" => settlesValue item (field outcome "value")
+  | _ => true
+
+/-- Whether a value of a shape settles some part. A value that holds no outcome settles, and so
+do an empty list and a missing option; one that holds outcomes settles when some part of it does,
+as the headline or the effective answer of a narrowed answer. -/
+partial def settlesValue (shape : Json) (value : Json) : Bool :=
+  let anyField (fields : Array Json) := fields.isEmpty || fields.any fun f =>
+    settlesValue (field f "shape") (field value (text f "key"))
+  match text shape "type" with
+  | "outcome" => settlesOutcome (field shape "item") value
+  | "option" => value == .null || settlesValue (field shape "item") value
+  | "list" => match value with
+    | .arr values => values.isEmpty || values.any (settlesValue (field shape "item"))
+    | _ => true
+  | "narrowed" => settlesOutcome (field shape "headline") (field value "headline") ||
+    settlesOutcome (field shape "effective") (field value "effective")
+  | "structure" => anyField (items shape "fields")
+  | "variant" => match (items shape "cases").find? (text · "case" == text value "case") with
+    | some c => anyField (items c "fields")
+    | none => true
+  | _ => true
+
+end
 
 /-- The currency codes of every amount of money in a value: each object with exactly the keys
 `minor` and `currency`, as Core's `Money` is written. -/
@@ -368,6 +402,7 @@ def mergedOf (ctx : Context) (topics : Array TopicDef) (run : CellRun) : IO Merg
     run, place, toml, entry, sources, level, isPartial, flags := flags.toArray,
     notes := if notes.trimAscii.isEmpty then .null else .str notes,
     placeholder := field run.run "placeholder" == .bool true,
+    settles := (items run.run "outcomes").any (settlesOutcome run.topic.answerShape),
     marks := #["provisional"] ++ (if dual then #["dual-model"] else #[]),
     done := (level == some "L2" || level == some "L3") && !isPartial,
     humanPoints := (items run.run "human_points").size, sourceTier := lowest,

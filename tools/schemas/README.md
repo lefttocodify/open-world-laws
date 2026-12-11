@@ -776,6 +776,7 @@ Where a merged cell stands, from the ledger. No file a contributor edits holds a
 | `flags` | array of flag | The flags that apply, in the order the flag list gives. |
 | `marks` | array of mark | The marks that apply. |
 | `placeholder` | boolean | Whether the cell answers every question with a gap. A placeholder is also partial. |
+| `settles` | boolean | Optional; the export always writes it. Whether the cell settles some answer: some branch of some version of its rule, read for the standard facts as `human_points` reads it, gives determined, not-applicable, no-rule or delegated, and not a determined value whose every part is undetermined. The trusted stage records it with each revision in the ledger. A placeholder never settles one. |
 | `revision` | integer or null | The revision of the cell that the level belongs to, or null while the ledger holds no entry for the cell. |
 | `texts_commit` | commit or null | The text-mirror commit that this revision was checked against, or null while the ledger holds no entry for the cell. |
 | `last_checked` | time or null | When the trusted CI stage last checked this revision, or null while the ledger holds no entry for the cell. |

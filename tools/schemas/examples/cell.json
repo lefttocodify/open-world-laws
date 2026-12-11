@@ -41,6 +41,7 @@
     "flags": [],
     "marks": ["provisional", "dual-model"],
     "placeholder": false,
+    "settles": true,
     "revision": 1,
     "texts_commit": "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284",
     "last_checked": "2027-01-06T10:42:17Z",
