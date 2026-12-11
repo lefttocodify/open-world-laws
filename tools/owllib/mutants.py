@@ -20,7 +20,11 @@ at a place the report gives:
   cell's versions to follow one another with no gap, from the cell's first day, so the
   day that joins it moves with it: the last day of the version before, or, for the first
   version, the cell's own first day. A first version that begins before the cell's first
-  day is left as it is, since no case can see it.
+  day is left as it is, since no case can see it;
+- the condition of each exception, negated: the report gives where the body of the `fun`
+  that its `applies` is written, and the copy writes `!(` before it and `)` after it. An
+  exception whose `applies` is written otherwise, such as the name of a definition, has no
+  condition to negate, and the log says so.
 
 Each place is changed once before any is changed twice, in the order the file writes them,
 and a cell is changed at most 8 times. A cell with fewer places has each of them changed,
@@ -47,7 +51,16 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from owllib.checks.base import counted
-from owllib.lintreport import LAKE, Cell, LintReportError, Place, Report, lint_folder
+from owllib.lintreport import (
+    LAKE,
+    Branch,
+    Cell,
+    LintReportError,
+    Place,
+    Report,
+    Span,
+    lint_folder,
+)
 
 MOST = 8
 """The most changes made to one cell."""
@@ -65,6 +78,10 @@ DATE = "date"
 STEP = {"money": "minor", "ratio": "num", "duration": "count", "age": "years", "number": "value"}
 """The field that one unit of each form of amount changes."""
 DATE_FIELDS = ("year", "month", "day")
+CONDITION = "condition"
+EXCEPTION = "exception"
+NEGATED = ("!(", ")")
+"""What a copy writes before an exception's condition and after it, to negate it."""
 
 CAUGHT = "caught"
 SURVIVED = "survived"
@@ -86,13 +103,19 @@ class MutantError(Exception):
 
 @dataclass(frozen=True)
 class Edit:
-    """One literal changed at a place the report gives: its form, and its value before and after."""
+    """One piece of Encoding.lean changed at a place the report gives.
+
+    A literal, with its form and its value before and after; or an exception's condition, as
+    it is written and negated.
+    """
 
     place: Place
     form: str
-    """The amount's form, such as money, or `date`."""
+    """The amount's form, such as money; `date`; or `condition`."""
     before: str
     after: str
+    name: str = ""
+    """For a condition, the name of its exception."""
 
 
 @dataclass(frozen=True)
@@ -111,6 +134,11 @@ class Change:
     def shown(self) -> str:
         """Write the change on one line, with its place."""
         edit = self.edit
+        if edit.form == CONDITION:
+            return (
+                f"{edit.place.shown()}: condition of {edit.name}, {flat(edit.before)} → "
+                f"{flat(edit.after)}"
+            )
         if edit.form != DATE:
             return (
                 f"{edit.place.shown()}: {edit.form} {STEP[edit.form]} {edit.before} → {edit.after}"
@@ -141,6 +169,8 @@ class Result:
     endings: tuple[Ending, ...] = ()
     unjudged: str | None = None
     """Why no change of the cell could be judged, when none could."""
+    unnegated: tuple[Branch, ...] = ()
+    """The exceptions whose condition no copy can negate, since the report does not place it."""
 
     @property
     def word(self) -> str:
@@ -156,10 +186,16 @@ class Result:
         """Return the log: the cell, then each change and how it ended."""
         if self.unjudged is not None:
             return [f"{self.folder}: no change was judged: {self.unjudged}"]
+        skipped = [
+            f"  {'skipped':<9} {branch.at.shown()}: the condition of {branch.name} is not "
+            "written as a fun, so no copy negates it"
+            for branch in self.unnegated
+        ]
         if not self.endings:
             return [
-                f"{self.folder}: its {ENCODING} writes no amount and no first day of a version: "
-                "nothing to change"
+                f"{self.folder}: its {ENCODING} writes no amount, no first day of a version and "
+                "no condition of an exception that a copy can negate: nothing to change",
+                *skipped,
             ]
         lines = [
             f"{self.folder}: {counted(self.places, 'place', 'places')} to change, "
@@ -169,6 +205,7 @@ class Result:
             reason = f": {ending.reason}" if ending.reason else ""
             label = ending.ending.upper() if ending.ending == SURVIVED else ending.ending
             lines.append(f"  {label:<9} {ending.change.shown()}{reason}")
+        lines += skipped
         tally = ", ".join(
             f"{sum(ending.ending == name for ending in self.endings)} {name}"
             for name in (CAUGHT, SURVIVED, INVALID, NOT_MADE)
@@ -189,16 +226,37 @@ def word(results: Sequence[Result]) -> str:
     return next((name for name in (SURVIVED, UNJUDGED, CAUGHT) if name in found), NOTHING)
 
 
-def offset(text: str, place: Place) -> int:
+def flat(text: str) -> str:
+    """Return a text on one line, each run of spaces and line breaks made one space."""
+    return " ".join(text.split())
+
+
+def offset(text: str, place: Place, *, end: bool = False) -> int:
     """Return where a place, line and column from 1, is in a text.
+
+    With `end`, the place may also be just after the last character of its line, as the
+    end of a span is.
 
     Raises:
         MutantError: the text has no such place.
     """
     lines = text.split("\n")
-    if not 1 <= place.line <= len(lines) or not 1 <= place.column <= len(lines[place.line - 1]):
+    width = len(lines[place.line - 1]) + (1 if end else 0) if 1 <= place.line <= len(lines) else 0
+    if not 1 <= place.column <= width:
         raise MutantError(f"{place.shown()} is not in the file")
     return sum(len(line) + 1 for line in lines[: place.line - 1]) + place.column - 1
+
+
+def span_text(text: str, span: Span) -> str:
+    """Return the text that a span covers.
+
+    Raises:
+        MutantError: the span is not in the text, or ends where it starts or before.
+    """
+    start, end = offset(text, span.start), offset(text, span.end, end=True)
+    if end <= start:
+        raise MutantError(f"{span.start.shown()}: the span ends where it starts or before")
+    return text[start:end]
 
 
 def string_end(text: str, start: int) -> int:
@@ -357,11 +415,47 @@ def first_days(cell: Cell, text: str) -> list[Change]:
     return changes
 
 
+def conditions(cell: Cell, text: str) -> list[Change]:
+    """Return a change for each exception's condition that the report places: negated.
+
+    Raises:
+        MutantError: the report places a condition outside the file.
+    """
+    encoding = f"{cell.folder}/{ENCODING}"
+    opening, closing = NEGATED
+    changes: list[Change] = []
+    for branch in cell.branches:
+        span = branch.condition
+        if branch.kind != EXCEPTION or span is None or span.start.file != encoding:
+            continue
+        before = span_text(text, span)
+        negated = f"{opening}{before}{closing}"
+        changes.append(Change(Edit(span.start, CONDITION, before, negated, branch.name)))
+    return changes
+
+
+def unnegated(cell: Cell) -> tuple[Branch, ...]:
+    """Return the exceptions of Encoding.lean whose condition the report does not place.
+
+    Their `applies` is not written `fun … => …`: it names a definition, say. No copy can
+    negate such a condition.
+    """
+    encoding = f"{cell.folder}/{ENCODING}"
+    return tuple(
+        branch
+        for branch in cell.branches
+        if branch.kind == EXCEPTION and branch.condition is None and branch.at.file == encoding
+    )
+
+
 def plan(cell: Cell, text: str) -> tuple[list[Change], int]:
     """Return the changes to make to a cell, at most 8, and how many places it has.
 
     `text` is the cell's Encoding.lean. Each place is changed once, in the order the file
     writes them, before any is changed a second time.
+
+    Raises:
+        MutantError: the report places a condition outside the file.
     """
     encoding = f"{cell.folder}/{ENCODING}"
     places: list[tuple[Place, list[Change]]] = []
@@ -375,6 +469,7 @@ def plan(cell: Cell, text: str) -> tuple[list[Change], int]:
             steps.append(Change(Edit(amount.at, amount.form, str(value), str(value - 1))))
         places.append((amount.at, steps))
     places += [(change.edit.place, [change]) for change in first_days(cell, text)]
+    places += [(change.edit.place, [change]) for change in conditions(cell, text)]
     places.sort(key=lambda item: (item[0].line, item[0].column))
     rounds = max((len(steps) for _, steps in places), default=0)
     ordered = [steps[i] for i in range(rounds) for _, steps in places if i < len(steps)]
@@ -401,6 +496,11 @@ def edited(text: str, edit: Edit) -> str:
         MutantError: the literal at the place is not the one the report describes.
     """
     start = offset(text, edit.place)
+    if edit.form == CONDITION:
+        end = start + len(edit.before)
+        if text[start:end] != edit.before:
+            raise MutantError(f"the condition of {edit.name} is not at {edit.place.shown()}")
+        return text[:start] + edit.after + text[end:]
     if edit.form == "number":
         match = NUMERAL_RE.match(text, start)
         if match is None or int(match[0]) != int(edit.before):
@@ -431,13 +531,31 @@ def changed(text: str, change: Change) -> str:
     return text
 
 
-def took(report: Report, folder: str, change: Change) -> bool:
-    """Say whether the report of a changed copy shows each edit of the change at its place."""
+def took(report: Report, folder: str, change: Change, text: str) -> bool:
+    """Say whether the report of a changed copy shows each edit of the change at its place.
+
+    `text` is the copy's Encoding.lean, where a negated condition is read at the span that
+    the report gives it.
+    """
     cell = report.cell(folder)
     if cell is None:
         return False
 
+    def reads(span: Span) -> str | None:
+        try:
+            return span_text(text, span)
+        except MutantError:
+            return None
+
     def shows(edit: Edit) -> bool:
+        if edit.form == CONDITION:
+            return any(
+                branch.name == edit.name
+                and branch.condition is not None
+                and branch.condition.start == edit.place
+                and reads(branch.condition) == edit.after
+                for branch in cell.branches
+            )
         if edit.form == DATE:
             return any(dated.at == edit.place and dated.date == edit.after for dated in cell.dates)
         return any(
@@ -516,7 +634,7 @@ def judge(  # noqa: PLR0913  (each is one input of the judgement)
             report = lint(copy)
         except MutantError as error:
             return Ending(change, NOT_MADE, str(error))
-        if not took(report, folder, change):
+        if not took(report, folder, change, written):
             return Ending(change, NOT_MADE, "the lint does not read the change at its place")
         encoding, cases = modules
         if build(copy, encoding).status != 0:
@@ -524,6 +642,25 @@ def judge(  # noqa: PLR0913  (each is one input of the judgement)
         return Ending(change, CAUGHT if build(copy, cases).status != 0 else SURVIVED)
     finally:
         shutil.rmtree(copy, ignore_errors=True)
+
+
+def read_base(base: Path, folder: str, lint: Linter) -> tuple[Cell, str]:
+    """Return the cell as the lint reads it in the base copy, and its Encoding.lean.
+
+    Raises:
+        MutantError: the lint cannot read the cell, or rejects one of its files.
+    """
+    try:
+        report = lint(base)
+    except MutantError as error:
+        raise MutantError(f"the lint could not read the cell: {error}") from error
+    cell = report.cell(folder)
+    if cell is None:
+        raise MutantError("the lint's report has no cell in this folder")
+    rejected = [p for p in report.problems if p.place.file.startswith(f"{folder}/")]
+    if rejected:
+        raise MutantError(f"the lint rejects the cell's files: {rejected[0].shown()}")
+    return cell, (base / folder / ENCODING).read_text(encoding="utf-8")
 
 
 def mutate(source: Path, folder: str, work: Path, *, lint: Linter, build: Builder) -> Result:
@@ -540,19 +677,18 @@ def mutate(source: Path, folder: str, work: Path, *, lint: Linter, build: Builde
     base = work / "base"
     copy_sources(source, base)
     try:
-        report = lint(base)
+        cell, text = read_base(base, folder, lint)
     except MutantError as error:
-        return Result(folder, unjudged=f"the lint could not read the cell: {error}")
-    cell = report.cell(folder)
-    if cell is None:
-        return Result(folder, unjudged="the lint's report has no cell in this folder")
-    rejected = [p for p in report.problems if p.place.file.startswith(f"{folder}/")]
-    if rejected:
-        return Result(folder, unjudged=f"the lint rejects the cell's files: {rejected[0].shown()}")
-    text = (base / folder / ENCODING).read_text(encoding="utf-8")
-    changes, places = plan(cell, text)
+        return Result(folder, unjudged=str(error))
+    try:
+        changes, places = plan(cell, text)
+    except MutantError as error:
+        return Result(
+            folder, unjudged=f"the lint's report does not fit the cell's {ENCODING}: {error}"
+        )
+    skipped = unnegated(cell)
     if not changes:
-        return Result(folder, places)
+        return Result(folder, places, unnegated=skipped)
     modules = (
         [module(f"{folder}/{ENCODING}")],
         [module(path) for path in case_files(base, folder)],
@@ -579,7 +715,7 @@ def mutate(source: Path, folder: str, work: Path, *, lint: Linter, build: Builde
         )
         for number, change in enumerate(changes, start=1)
     )
-    return Result(folder, places, endings)
+    return Result(folder, places, endings, unnegated=skipped)
 
 
 def tail(text: str) -> str:

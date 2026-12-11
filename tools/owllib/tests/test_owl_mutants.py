@@ -3,7 +3,8 @@
 The cell is Zedland's minimum-wage cell: its Encoding.lean as the repository holds it, and
 the example report of lint-report/1, which the lint wrote over it. Zedland and its law are
 invented. No test runs the lint or lake: a fake lint reads each amount and date back from
-a copy's text at the places the example gives, and a fake build answers as a test says.
+a copy's text at the places the example gives, and the end of each negated condition, and a
+fake build answers as a test says.
 """
 
 from __future__ import annotations
@@ -22,8 +23,8 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import cli, lintreport, mutants
-from owllib.lintreport import Place
-from owllib.mutants import Built, Change, Edit, MutantError
+from owllib.lintreport import Place, Span
+from owllib.mutants import CONDITION, Built, Change, Edit, MutantError
 from owllib.tests import owl_cells
 
 FOLDER = owl_cells.FOLDER
@@ -33,6 +34,8 @@ CELLS = f"{FOLDER}/Cases.lean"
 REVIEW = f"{FOLDER}/reviews/1/Cases.lean"
 MODULE = "OWL.World.ZZ.Cells.LaborMinimumWage"
 CELL_ID = "ZZ:labor.minimum-wage"
+APPRENTICE = "l.apprentice"
+AGRICULTURE = "l.sector == .agriculture"
 
 
 def at(line: int, column: int, file: str = ENCODING) -> Place:
@@ -49,7 +52,8 @@ def example(change: Callable[[dict[str, Any]], None] | None = None) -> lintrepor
 
 
 def numbers(cell: dict[str, Any], values: Sequence[int]) -> None:
-    """Make the encoding's amounts numbers, on lines 10 on, and leave out its versions.
+    """Make the encoding's amounts numbers, on lines 10 on, and leave out its versions and
+    the places of its conditions.
 
     Outcomes and cases point at the first two amounts by index, so those stay where they
     are in the list: they become the first two numbers, or move to Cases.lean.
@@ -62,6 +66,14 @@ def numbers(cell: dict[str, Any], values: Sequence[int]) -> None:
         cell["amounts"][index] = amounts.pop(0) if amounts else moved
     cell["amounts"] += amounts
     cell["versions"] = []
+    unplace(cell)
+
+
+def unplace(cell: dict[str, Any], name: str | None = None) -> None:
+    """Give one exception's condition no place, or every exception's, as for a named applies."""
+    for branch in cell["branches"]:
+        if name is None or branch["name"] == name:
+            branch["condition"] = None
 
 
 def literal_at(text: str, place: dict[str, Any]) -> str:
@@ -89,16 +101,26 @@ def read_back(text: str) -> dict[str, Any]:
             literal = literal_at(text, dated["at"])
             year, month, day = (field(literal, name) for name in mutants.DATE_FIELDS)
             dated["date"] = f"{year:04}-{month:02}-{day:02}"
+    for branch in cell["branches"]:
+        span = branch["condition"]
+        if span is not None:
+            start, end = lintreport.place(span["start"]), lintreport.place(span["end"])
+            before = mutants.span_text(TEXT, Span(start, end))
+            negated = f"!({before})"
+            if text.startswith(negated, mutants.offset(text, start)):
+                span["end"] = {**span["end"], "column": span["end"]["column"] + 3}
     return data
 
 
 class Plan(unittest.TestCase):
-    def test_the_minimum_wage_cell_has_four_places_and_six_changes(self) -> None:
+    def test_the_minimum_wage_cell_has_six_places_and_eight_changes(self) -> None:
         changes, places = mutants.plan(example(), TEXT)
-        self.assertEqual(places, 4)
+        self.assertEqual(places, 6)
         self.assertEqual(
             [change.shown() for change in changes],
             [
+                f"{ENCODING}:52:27: condition of apprentice, {APPRENTICE} → !({APPRENTICE})",
+                f"{ENCODING}:61:27: condition of agriculture, {AGRICULTURE} → !({AGRICULTURE})",
                 f"{ENCODING}:71:18: first day 2026-01-01 → 2026-01-02, the cell's first day "
                 "with it",
                 f"{ENCODING}:78:45: money minor 1250 → 1251",
@@ -161,10 +183,37 @@ class Plan(unittest.TestCase):
 
         changes, places = mutants.plan(example(named), TEXT)
         self.assertNotIn(at(85, 27), [c.edit.place for c in changes])
-        self.assertEqual(places, 3)
+        self.assertEqual(places, 5)
 
     def test_a_cell_with_no_amount_and_no_version_has_nothing_to_change(self) -> None:
         self.assertEqual(mutants.plan(example(lambda cell: numbers(cell, [])), TEXT), ([], 0))
+
+    def test_each_exceptions_condition_is_negated_where_the_report_places_it(self) -> None:
+        changes, _ = mutants.plan(example(), TEXT)
+        self.assertEqual(
+            [change.edit for change in changes if change.edit.form == CONDITION],
+            [
+                Edit(at(52, 27), CONDITION, APPRENTICE, f"!({APPRENTICE})", "apprentice"),
+                Edit(at(61, 27), CONDITION, AGRICULTURE, f"!({AGRICULTURE})", "agriculture"),
+            ],
+        )
+        self.assertEqual([c.joined for c in changes if c.edit.form == CONDITION], [None, None])
+
+    def test_a_condition_the_report_does_not_place_is_not_negated(self) -> None:
+        cell = example(lambda data: unplace(data, "agriculture"))
+        changes, places = mutants.plan(cell, TEXT)
+        self.assertEqual(places, 5)
+        self.assertEqual([c.edit.name for c in changes if c.edit.form == CONDITION], ["apprentice"])
+        self.assertEqual([branch.name for branch in mutants.unnegated(cell)], ["agriculture"])
+        self.assertEqual(mutants.unnegated(example()), ())
+
+    def test_a_condition_placed_outside_the_file_is_refused(self) -> None:
+        def outside(cell: dict[str, Any]) -> None:
+            span = cell["branches"][0]["condition"]
+            span["start"]["line"] = span["end"]["line"] = 999
+
+        with self.assertRaisesRegex(MutantError, "is not in the file"):
+            mutants.plan(example(outside), TEXT)
 
 
 class Changing(unittest.TestCase):
@@ -208,12 +257,39 @@ class Changing(unittest.TestCase):
                 edit = Edit(at(1, 1, "x"), form, before, after)
                 self.assertEqual(mutants.edited(text, edit), expected)
 
+    def test_a_condition_is_negated_in_place_on_one_line_or_several(self) -> None:
+        one = Edit(at(52, 27), CONDITION, APPRENTICE, f"!({APPRENTICE})", "apprentice")
+        self.assertEqual(
+            mutants.edited(TEXT, one),
+            TEXT.replace(f"=> {APPRENTICE}\n", f"=> !({APPRENTICE})\n", 1),
+        )
+        text = "  applies := fun _ l =>\n    l.age < 18 ||\n      l.trainee\n  outcome := x"
+        before = "l.age < 18 ||\n      l.trainee"
+        self.assertEqual(mutants.span_text(text, Span(at(2, 5, "x"), at(3, 16, "x"))), before)
+        several = Edit(at(2, 5, "x"), CONDITION, before, f"!({before})", "young")
+        self.assertEqual(
+            mutants.edited(text, several),
+            "  applies := fun _ l =>\n    !(l.age < 18 ||\n      l.trainee)\n  outcome := x",
+        )
+
+    def test_a_span_ends_at_most_just_after_its_lines_last_character(self) -> None:
+        self.assertEqual(mutants.span_text("ab\ncd", Span(at(2, 1, "x"), at(2, 3, "x"))), "cd")
+        for end, reason in ((at(2, 4, "x"), "is not in the file"), (at(2, 1, "x"), "ends")):
+            with self.subTest(reason), self.assertRaisesRegex(MutantError, reason):
+                mutants.span_text("ab\ncd", Span(at(2, 1, "x"), end))
+        with self.assertRaisesRegex(MutantError, "is not in the file"):
+            mutants.offset("ab\ncd", at(2, 3, "x"))
+
     def test_a_literal_that_is_not_the_reports_is_refused(self) -> None:
         for edit, reason in (
             (Edit(at(78, 45), "money", "1300", "1301"), "does not write minor := 1300 once"),
             (Edit(at(78, 44), "money", "1250", "1251"), "not a structure literal's brace"),
             (Edit(at(999, 1), "money", "1250", "1251"), "is not in the file"),
             (Edit(at(91, 46), "number", "1300", "1301"), "is not at"),
+            (
+                Edit(at(52, 27), CONDITION, "l.trainee", "!(l.trainee)", "apprentice"),
+                "the condition of apprentice is not at",
+            ),
         ):
             with self.subTest(reason), self.assertRaisesRegex(MutantError, reason):
                 mutants.edited(TEXT, edit)
@@ -234,12 +310,27 @@ class Changing(unittest.TestCase):
 class Reading(unittest.TestCase):
     def test_a_change_took_only_where_the_report_reads_it(self) -> None:
         changes, _ = mutants.plan(example(), TEXT)
+        before = lintreport.parse(read_back(TEXT))
         for change in changes:
             with self.subTest(change.shown()):
-                after = lintreport.parse(read_back(mutants.changed(TEXT, change)))
-                self.assertTrue(mutants.took(after, FOLDER, change))
-                self.assertFalse(mutants.took(lintreport.parse(read_back(TEXT)), FOLDER, change))
-                self.assertFalse(mutants.took(after, "OWL/World/ZZ/Cells/Other", change))
+                new = mutants.changed(TEXT, change)
+                after = lintreport.parse(read_back(new))
+                self.assertTrue(mutants.took(after, FOLDER, change, new))
+                self.assertFalse(mutants.took(before, FOLDER, change, TEXT))
+                self.assertFalse(mutants.took(after, "OWL/World/ZZ/Cells/Other", change, new))
+
+    def test_a_negated_condition_took_only_as_its_own_exceptions(self) -> None:
+        [change] = [c for c in mutants.plan(example(), TEXT)[0] if c.edit.name == "apprentice"]
+        new = mutants.changed(TEXT, change)
+
+        def renamed(text: str) -> dict[str, Any]:
+            data = read_back(text)
+            owl_cells.cell_of(data)["branches"][0]["name"] = "trainee"
+            return data
+
+        self.assertFalse(mutants.took(lintreport.parse(renamed(new)), FOLDER, change, new))
+        moved = lintreport.parse(read_back(new))
+        self.assertFalse(mutants.took(moved, FOLDER, change, TEXT))
 
     def test_modules_are_named_as_lake_builds_them(self) -> None:
         self.assertEqual(mutants.module(REVIEW), f"{MODULE}.reviews.«1».Cases")
@@ -292,17 +383,22 @@ class Mutating(unittest.TestCase):
     def test_every_change_is_built_in_a_copy_of_its_own_with_every_case(self) -> None:
         result = self.mutate()
         self.assertEqual(result.word, mutants.CAUGHT)
-        self.assertEqual([e.ending for e in result.endings], [mutants.CAUGHT] * 6)
+        self.assertEqual([e.ending for e in result.endings], [mutants.CAUGHT] * 8)
         cases = (f"{MODULE}.Cases", f"{MODULE}.reviews.«1».Cases")
         self.assertEqual(self.builds[:2], [("base", (f"{MODULE}.Encoding",)), ("base", cases)])
         self.assertEqual(self.builds[2:4], [("1", (f"{MODULE}.Encoding",)), ("1", cases)])
-        self.assertEqual(self.linted, ["base", "1", "2", "3", "4", "5", "6"])
+        self.assertEqual(self.linted, ["base", "1", "2", "3", "4", "5", "6", "7", "8"])
         self.assertEqual((self.source / ENCODING).read_text(encoding="utf-8"), TEXT)
         self.assertEqual(sorted(p.name for p in self.work.iterdir()), ["base"])
         base = self.work / "base"
         self.assertFalse((base / "tools").exists())
         self.assertTrue((base / ".lake/build/lib/lean/OWL/Core.olean").is_file())
-        self.assertEqual(result.lines()[-1], "  6 caught")
+        self.assertEqual(result.lines()[-1], "  8 caught")
+        self.assertIn(
+            f"  caught    {ENCODING}:52:27: condition of apprentice, {APPRENTICE} → "
+            f"!({APPRENTICE})",
+            result.lines(),
+        )
 
     def test_a_change_that_every_case_lets_through_survived(self) -> None:
         survivor = f"{ENCODING}:78:45: money minor 1250 → 1251"
@@ -318,7 +414,7 @@ class Mutating(unittest.TestCase):
         result = self.mutate()
         self.assertEqual(result.word, mutants.SURVIVED)
         self.assertIn(f"  SURVIVED  {survivor}", result.lines())
-        self.assertIn("  5 caught, 1 survived", result.lines())
+        self.assertIn("  7 caught, 1 survived", result.lines())
         self.assertEqual(mutants.word([result, mutants.Result(FOLDER)]), mutants.SURVIVED)
 
     def test_a_change_the_lint_does_not_read_was_not_made(self) -> None:
@@ -334,9 +430,9 @@ class Mutating(unittest.TestCase):
         result = self.mutate()
         self.assertEqual({e.ending for e in result.endings}, {mutants.INVALID})
         self.assertEqual(result.endings[0].reason, "the encoding does not build with it")
-        self.assertIn("  6 invalid", result.lines())
+        self.assertIn("  8 invalid", result.lines())
         self.assertEqual(result.word, mutants.NOTHING)
-        self.assertEqual(len(self.builds), 2 + 6)
+        self.assertEqual(len(self.builds), 2 + 8)
 
     def test_an_invalid_change_leaves_the_others_to_decide(self) -> None:
         def fails(folder: Path, modules: Sequence[str]) -> bool:
@@ -346,7 +442,7 @@ class Mutating(unittest.TestCase):
         self.fails = fails
         result = self.mutate()
         self.assertEqual([e.ending for e in result.endings].count(mutants.INVALID), 1)
-        self.assertIn("  5 caught, 1 invalid", result.lines())
+        self.assertIn("  7 caught, 1 invalid", result.lines())
         self.assertEqual(result.word, mutants.CAUGHT)
 
     def test_cases_that_do_not_hold_as_they_are_judge_nothing(self) -> None:
@@ -385,6 +481,43 @@ class Mutating(unittest.TestCase):
             result.unjudged, "the lint could not read the cell: the lint stopped in base"
         )
 
+    def test_a_condition_no_copy_can_negate_is_said_and_flags_nothing(self) -> None:
+        def named(text: str) -> dict[str, Any]:
+            data = read_back(text)
+            unplace(owl_cells.cell_of(data), "agriculture")
+            return data
+
+        self.lint_reads = named
+        result = self.mutate()
+        self.assertEqual(result.word, mutants.CAUGHT)
+        self.assertEqual(len(result.endings), 7)
+        self.assertEqual(result.lines()[0], f"{FOLDER}: 5 places to change, 7 changes")
+        self.assertEqual(
+            result.lines()[-2:],
+            [
+                f"  skipped   {ENCODING}:58:3: the condition of agriculture is not written as a "
+                "fun, so no copy negates it",
+                "  7 caught",
+            ],
+        )
+
+    def test_a_report_that_does_not_fit_the_encoding_judges_nothing(self) -> None:
+        def outside(text: str) -> dict[str, Any]:
+            data = read_back(text)
+            span = owl_cells.cell_of(data)["branches"][0]["condition"]
+            span["start"]["line"] = span["end"]["line"] = 999
+            return data
+
+        self.lint_reads = outside
+        result = self.mutate()
+        self.assertEqual(result.word, mutants.UNJUDGED)
+        self.assertEqual(
+            result.unjudged,
+            f"the lint's report does not fit the cell's Encoding.lean: {ENCODING}:999:27 is "
+            "not in the file",
+        )
+        self.assertEqual(self.builds, [])
+
     def test_a_cell_with_nothing_to_change_is_not_a_flag(self) -> None:
         def empty(text: str) -> dict[str, Any]:
             data = read_back(text)
@@ -396,6 +529,11 @@ class Mutating(unittest.TestCase):
         self.assertEqual(result.word, mutants.NOTHING)
         self.assertEqual(self.builds, [])
         self.assertIn("nothing to change", result.lines()[0])
+        said = " the condition of {} is not written as a fun, so no copy negates it"
+        self.assertEqual(
+            [line.split(":")[-1] for line in result.lines()[1:]],
+            [said.format("apprentice"), said.format("agriculture")],
+        )
 
     def test_the_work_folder_starts_empty(self) -> None:
         self.work.mkdir()
