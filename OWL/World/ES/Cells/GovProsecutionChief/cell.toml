@@ -1,0 +1,9 @@
+# Spain's chief-prosecutor cell. The Constitution of 1978, article 124, and the Organic Statute of
+# the Public Prosecution Service, Law 50/1981, articles 8, 11, 29, 31 and 55.
+schema = "cell-toml/1"
+id = "ES:gov.prosecution.chief"
+topic = "gov.prosecution.chief"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
