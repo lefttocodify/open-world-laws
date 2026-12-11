@@ -14,12 +14,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import checks
+from owllib import compiled
 
 AUDIT_LAKEFILE = 'name = "X"\n\n[[lean_exe]]\nname = "owl-audit"\nroot = "OWL.Audit.Main"\n'
 
 
 class Recorder:
-    """A runner that records each command and fails the ones it is told to."""
+    """A runner that records each command and fails the ones it is told to.
+
+    A build that passes writes the package's library folder, as Lake would.
+    """
 
     def __init__(self, failing: Sequence[str] = ()) -> None:
         self.commands: list[tuple[str, ...]] = []
@@ -27,7 +31,11 @@ class Recorder:
 
     def __call__(self, command: Sequence[str], cwd: Path) -> int:
         self.commands.append(tuple(command))
-        return 1 if any(word in command for word in self.failing) else 0
+        if any(word in command for word in self.failing):
+            return 1
+        if tuple(command) == checks.LAKE_BUILD:
+            (cwd / compiled.LIBRARY / "OWL").mkdir(parents=True, exist_ok=True)
+        return 0
 
 
 def write(path: Path, text: str = "") -> None:
@@ -209,6 +217,19 @@ class CheckTree(unittest.TestCase):
             failed = quietly(checks.check_tree, root, None, runner)
         self.assertEqual(failed, ["kernel check"])
         self.assertNotIn(checks.AXIOM_AUDIT, runner.commands)
+
+    def test_a_library_folder_with_more_than_the_package_stops_the_replay(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / compiled.LIBRARY / "Init/Prelude.olean", "named like Lean's own\n")
+            runner = Recorder()
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                failed = checks.check_tree(root, None, runner)
+        self.assertEqual(failed, ["library folder"])
+        self.assertEqual(runner.commands, [checks.LINT, checks.LAKE_BUILD])
+        self.assertIn(f"::error::{compiled.LIBRARY}/Init: not the package's OWL", output.getvalue())
 
     def test_the_kernel_check_in_an_image_has_no_network(self) -> None:
         command = checks.build_command(Path("/repo"), "owl-build", checks.KERNEL_CHECK)

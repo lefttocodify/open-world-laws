@@ -631,28 +631,49 @@ def say_failure(what: str, ended: Ended) -> None:
     print(f"::error::{annotation(told)}")
 
 
+def library_failed(main: Path | None, staged: Path) -> bool:
+    """Print what in the build's library folder fails the re-check; say whether anything did.
+
+    The folder must hold only the package's compiled files. When the pull request
+    leaves Core and the topics as they are, their compiled files must be main's,
+    byte for byte. The build named the files, so their names are escaped.
+    """
+    problems = compiled.library_problems(staged)
+    for problem in problems:
+        print(f"::error::{annotation(problem)}")
+    if problems:
+        print(
+            "::error::The build's library folder holds more than the package's own compiled "
+            "files, which the kernel replay checks."
+        )
+        return True
+    if main is None or changes_library(main, staged):
+        return False
+    problems = compiled.library_differences(main / compiled.LIBRARY, staged / compiled.LIBRARY)
+    for problem in problems:
+        print(f"::error::{annotation(problem)}")
+    if problems:
+        print(
+            "::error::The pull request leaves Core and the topics as they are, yet its build "
+            "wrote other compiled files for them than main's build."
+        )
+        return True
+    print("Core and the topics: the build's compiled files are main's, byte for byte.")
+    return False
+
+
 def command_recheck(
     arguments: argparse.Namespace, environ: Mapping[str, str], reporter: Reporter = run_reporting
 ) -> int:
     """Check what the build wrote, as data, with programs it could not reach.
 
-    When the pull request leaves Core and the topics as they are, their compiled
-    files must be main's, byte for byte. Then Lean's kernel replays every compiled
-    module but the audit's, and the axiom audit walks every declaration.
+    First the library folder (library_failed). Then Lean's kernel replays every
+    compiled module but the audit's, and the axiom audit walks every declaration.
     """
     del environ
     main, staged, image = arguments.main, arguments.staged, arguments.image
-    if main is not None and not changes_library(main, staged):
-        problems = compiled.library_differences(main / compiled.LIBRARY, staged / compiled.LIBRARY)
-        for problem in problems:
-            print(f"::error::{problem}")
-        if problems:
-            print(
-                "::error::The pull request leaves Core and the topics as they are, yet its build "
-                "wrote other compiled files for them than main's build."
-            )
-            return FAILED
-        print("Core and the topics: the build's compiled files are main's, byte for byte.")
+    if library_failed(main, staged):
+        return FAILED
     ended = reporter(kernel_command(main, staged, image))
     if ended.status == 1:
         say_failure(

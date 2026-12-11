@@ -588,6 +588,18 @@ class Recheck(Runner):
             printed,
         )
 
+    def test_a_library_folder_with_more_than_the_package_fails_before_anything_runs(self) -> None:
+        library = self.staged / compiled.LIBRARY
+        write(library / "Init/Prelude.olean", "named like Lean's own\n")
+        write(library / "Evil\n::notice::forged.olean", "named to forge a command\n")
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(self.commands, [])
+        self.assertIn(f"::error::{compiled.LIBRARY}/Init: not the package's OWL folder", printed)
+        self.assertIn(f"::error::{compiled.LIBRARY}/Evil%0A::notice::forged.olean: not", printed)
+        self.assertNotIn("\n::notice::", printed)
+        self.assertIn("holds more than the package's own compiled files", printed)
+
     def test_a_changed_core_is_left_to_the_kernel_and_the_audit(self) -> None:
         write(self.staged / "OWL/Core.lean", "-- Core, changed\n")
         write(self.staged / compiled.LIBRARY / "OWL/Core.olean", "Core, changed, compiled\n")
