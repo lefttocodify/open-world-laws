@@ -85,3 +85,67 @@ Twenty-five cases, written from the text alone and committed with the provisions
 - The wording of 6 August 2024 changes no part of the answer.
 
 No case says that the answer leaves nothing open, and none looks at the name of a branch or at the words of a gap.
+
+## After the encoding was read
+
+All twenty-five cases hold, and they are in `Cases.lean` as they were committed before the encoding was read, in the commit before the one that records the review. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell has three versions. Until 1 February 1982 only the Government puts a name forward, the steps that appoint are the hearing of the Consejo General del Poder Judicial and the King's decision, no step confirms, and the term, the removal and both lists of instructions are each undetermined with a gap that names the Statute of 21 June 1926. From 2 February 1982 the appointment is the same, the term is `noRule`, the one way to remove is at will, by the Government's proposal, the Council's hearing and the King's decision, and both lists of instructions are empty. From 11 October 2007 the term is four years, with one mandate in a lifetime, ending with the Government; the one way to remove is for cause, by the Council of Ministers' decision; and the rest is the same. The reader's cases expected the same: the removal of the first wording is the second of the three forms with the hearing that the cases allow, and the removal of the wording of 2007 is the first of the three forms that the cases allow.
+
+On the points the reader's notes left open, the cell's notes come to the same view on the time before 2 February 1982, on the hearing before a removal under the first wording of article 29.1, on the holder's own request and the end of the Government, on the exception to the single mandate, on article 55 and the requests of articles 8 to 11, on the ruling of article 28, on the hearing of the candidate before a committee of the Congress, and on the wordings of 6 August 2024.
+
+One point the reader's notes left open is not in the cell's notes. It makes no case fail, and the reader does not settle it:
+
+- The foreign-policy guidelines of article 13.3 of the Organic Statute, from 11 October 2007. In that wording the technical secretariat of the holder's office takes the service's work on international judicial cooperation «en el marco de las directrices de política exterior emanadas del Gobierno». The cell's list of general instructions is empty from that day, and its notes say that no text gives anyone outside the service an order or an indication to the holder. They do not name article 13, and the cell's four searches do not use `directrices`: the terms of its search for who may direct the holder, run again, name no wording of article 13. The guidelines are the Government's, they are general, and they bind the work of one unit of the holder's office in one field; the text does not call them instructions and does not address them to the holder. Whether they put the Government in the list of general instructions from 11 October 2007, the text does not say in terms. The reader's case on that list in 2026 holds for an empty list and for the Government alone.
+
+It goes to the coordinator with this review.
+
+## Provisions that only one side found
+
+The cell cites fifteen quotes from nine snapshots: article 124 of the Constitution; articles 8 and 55 of the Organic Statute; its articles 11 and 29, each in the wordings of 2 February 1982 and 11 October 2007; and its article 31 and its ninth transitional provision in the wording of 11 October 2007. The reader listed all nine. The reader alone listed twenty-five more, and `review.toml` says of each why it bears on the rule or does not: the Constitution's final provision; of the Organic Statute, article 29 in the wording of 2024, article 31 in its first two wordings, article 28 in its three wordings, article 9 and article 2 in two wordings each, articles 7, 22 and 27, article 13 in the wording of 2007, article 25 in two wordings and the second final provision; and of the Organic Law of the Judiciary, article 108 in two wordings, article 560 in three and article 570 bis in two.
+
+The cell's notes say what most of them say and come to the same view. They do not name the Constitution's final provision or article 13 of the Organic Statute, and they name its article 22 only among the hits of a search; article 13 is the point above. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list: the third paragraph of the Constitution's repealing provision, article 10 of the Organic Statute and article 127 of the Organic Law of the Judiciary. The reader read article 10 before the cases, and article 127 at the line that names the holder. The reader did not read the repealing provision before the cases; read for this review, its snapshot has the sentence the cell's notes quote.
+
+## Citations
+
+Each of the cell's fifteen quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`. Thirteen are there once as written. Two, `s31causes` and `s55`, are there once when a run of white space is read as one space: the first runs over the lettered causes of article 31.1, and the second over the second and third paragraphs of article 55, which the snapshots set in paragraphs of their own.
+
+- `a124` and `a124law`: the fourth and third paragraphs of article 124 of the Constitution. They support the Government's proposal, the Council's hearing and the King's appointment, and that a law sets the service's statute.
+- `s29`: article 29.1 in the wording of 2 February 1982. It supports the removal by the King on the Government's proposal with the Council heard, and it is the evidence of the term's `noRule`. It is in no later wording.
+- `s29y2007` and `s29hearing`: article 29.1 and 29.2 in the wording of 11 October 2007. They support the appointment, and that the committee of the Congress hears the candidate and does not vote. Both are once in the wording of 6 August 2024 too, so that wording needs no version.
+- `s31term`, `s31causes`, `s31renew` and `s31council`: article 31.1, 31.2 and 31.3 in the wording of 11 October 2007. They support the four years, the causes and the end with the Government, the single mandate, and the Council of Ministers' finding.
+- `t9`: the ninth transitional provision. It supports the reading of the single mandate as one in a lifetime.
+- `s55`, `s8` and `s8resolve`: the second and third paragraphs of article 55, article 8.1 and the second paragraph of article 8.2. They support the empty lists of instructions.
+- `s11` and `s11y2007`: article 11 in each wording, each in its own wording alone. They support that a regional government's request is resolved by the holder.
+
+The four searches that the cell's notes report were run again at `a23bcefb8931`, the first and the fourth on whole words. They name what the notes say they name. The first, in the Organic Statute, names article 29 alone before 11 October 2007, and from that day article 31, the ninth transitional provision and articles 5, 22 and 36, with article 41 from 3 April 2025. The second, `Fiscal General del Estado` in all 28 norms, names the provisions the notes list. The third names article 55 alone for `indicaciones`, articles 9 and 31 for `Consejo de Ministros`, and for the other terms the articles the notes group. The fourth names provisions of the Organic Statute alone.
+
+## The mutation check
+
+`owl review --mutants` found five places to change and made seven changes. Six were caught and one is invalid:
+
+- the first day of each of the three versions, one day later: caught, three times;
+- the four years, one up and one down: caught, twice;
+- the single mandate, two for one: caught;
+- the single mandate, none for one: invalid, since the encoding does not build with it.
+
+The check runs the cell's cases and this review's against each change.
+
+This review's cases alone were then run against copies of the encoding in a folder outside the checkout, each with one of the six valid changes. They notice all six.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The days the Organic Statute and its wordings of 2007 and 2024 came into force. No provision of it in the mirror says; the mirror's record gives 2 February 1982 for the first wording, and its snapshots are dated 11 October 2007 and 6 August 2024. The cell's notes say the same.
+- The Statute of 21 June 1926, the regulation that the first final provision of the Organic Statute sends to, and the Organic Law 4/1987 that its article 22 names. The mirror holds none of them, so what the first says of the term, the removal and the instructions before 2 February 1982 could not be read.
+- Whether the guidelines of article 13.3 of the Organic Statute are general instructions to the holder. The text does not say in terms, and the reader does not settle it.
+- Whether a removal under the wording of 2007 ends with an act of the King. The text no longer says who decrees the end; the cell's notes say that no text in the mirror gives the removal to the King, and the reader's cases hold either way.
+- The hits of the searches beyond the provisions named above.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cited articles from `cell.toml`, the form of several parts of the answer from the six conventions given with the assignment, and, from the lint's refusal of a name before the cases were committed, that the cell has a case on the Council of Ministers' removal for cause from 11 October 2007.

@@ -11,7 +11,6 @@ commit = "09bd207bd67ee395259e61c98a0bf70cfd887b9a"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -218,3 +217,178 @@ jurisdiction = "ES"
 provision = "boe-a-1985-12666/aq"
 version = "2022-07-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes do not name it and take the day from the snapshot's version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-29"
+version = "2024-08-06"
+found_by = "reviewer"
+why = "The wording of 2024 adds to its first paragraph who may not be proposed and keeps the words the cell quotes; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-31"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "Its first wording is on incompatibilities, pay and the situation of a holder who comes from the service, and sets no term; the cell's notes say so, and the term's noRule rests on the searches."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-31"
+version = "1988-03-30"
+found_by = "reviewer"
+why = "The wording of 1988 changes the name of that situation alone; the cell's notes say that it sets no term."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-28"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "Its first wording has the Minister of Justice rule on whether the holder must abstain from a case; the cell's notes read the ruling as no instruction."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-28"
+version = "2007-10-11"
+found_by = "reviewer"
+why = "From 11 October 2007 the Junta de Fiscales de Sala rules on the holder's abstention; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-28"
+version = "2024-08-06"
+found_by = "reviewer"
+why = "The wording of 2024 sets how the Junta decides on the holder's abstention; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-9"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "It has the holder report to the Government each year and inform it when it asks and no legal obstacle stands; the cell's notes read it as a report and no instruction."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-9"
+version = "2003-06-26"
+found_by = "reviewer"
+why = "The wording of 2003 adds that the report is presented to the Cortes Generales and keeps the second paragraph; the cell's notes quote that paragraph for both wordings."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-2"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "Its first paragraph sets the service with functional autonomy within the judicial power; the cell's notes quote those words."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-2"
+version = "2007-10-11"
+found_by = "reviewer"
+why = "The wording of 2007 adds that the service is a body of constitutional relevance with legal personality and keeps the functional autonomy; the cell's notes say that both wordings have those words."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-7"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "It has the service act with full objectivity and independence; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-13"
+version = "2007-10-11"
+found_by = "reviewer"
+why = "Its third paragraph puts the work of the holder's technical secretariat on international judicial cooperation within the foreign-policy guidelines that come from the Government; the cell's notes do not name it, and the cell's searches for who may direct the holder do not use that word."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-22"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "Its second paragraph makes the holder the head of the service, who gives its orders and instructions; the cell's notes name the article among the hits of a search."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-25"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "It lets the holder give subordinates orders and instructions, general or on a specific matter; the cell's notes say that the first wording has the words they quote from the wording of 2007."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-25"
+version = "2007-10-11"
+found_by = "reviewer"
+why = "The wording of 2007 has the holder hear the Junta de Fiscales de Sala before an instruction on a matter that touches a member of the Government; the cell's notes quote the wording for the Statute's own words for a binding direction."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-27"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "It says what a prosecutor does with an order or instruction held to be unlawful or improper; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/disposicion-final-segunda"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "It repeals the Statute of 1926, the law that the cell's gap names before 2 February 1982; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoocho"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "Its fourth paragraph has the Council heard before the appointment; the cell's notes quote it and say that it adds nothing to article 124.4 of the Constitution."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoocho"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "The wording of 1994 keeps that paragraph; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossesenta"
+version = "2013-06-30"
+found_by = "reviewer"
+why = "From 30 June 2013 its first paragraph lists among the Council's attributions to be heard by the Government before the appointment; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossesenta"
+version = "2019-01-18"
+found_by = "reviewer"
+why = "The wording of 2019 keeps that attribution; the cell's notes name the article from 30 June 2013."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossesenta"
+version = "2021-06-16"
+found_by = "reviewer"
+why = "The wording of 2021 keeps that attribution; the cell's notes name the article from 30 June 2013."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aq"
+version = "2021-03-31"
+found_by = "reviewer"
+why = "It is article 570 bis, which from 31 March 2021 keeps the hearing among the acts of a Council whose term has run out; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aq"
+version = "2022-07-29"
+found_by = "reviewer"
+why = "The wording of 2022 keeps the hearing as the second attribution of such a Council; the cell's notes say so."
