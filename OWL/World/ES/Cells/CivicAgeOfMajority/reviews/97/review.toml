@@ -11,7 +11,6 @@ commit = "d065cdd86e001f1caa882e473da09d19a4fa4f13"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -122,3 +121,38 @@ jurisdiction = "ES"
 provision = "boe-a-1978-31229/disposicion-final"
 version = "1978-12-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-317"
+version = "1889-08-16"
+found_by = "reviewer"
+why = "In the wording in force on 17 November 1978 it keeps limits on the emancipated minor until the age of majority, which shows that emancipation is a first stage and the topic's answer is the age of the last; the cell's notes read it so and the answer does not need a citation of it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-323"
+version = "1981-06-08"
+found_by = "reviewer"
+why = "From 8 June 1981 it keeps the same limits on the emancipated minor and on one with the benefit of majority until the age of majority; the cell's notes read it so and the answer does not need a citation of it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-247"
+version = "2021-09-03"
+found_by = "reviewer"
+why = "From 3 September 2021 it keeps the same limits on the emancipated minor until the age of majority; the cell's notes read it so and the answer does not need a citation of it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the day from which the cell cites article 12; the cell's notes read it, and the cell takes the day from the snapshot's version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-149"
+version = "1978-12-29"
+found_by = "author"
+why = "Rule 8.ª of its first paragraph keeps civil legislation for the State without prejudice to the foral or special civil laws where they exist, which the cell cites for the exception of a Spaniard under such a law; the reader read it and did not list it, since it says who may legislate and not which age applies."
