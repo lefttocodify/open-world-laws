@@ -1,0 +1,7 @@
+about = "A comment added to a live cell: every check passes, so the probes' own setup stops nothing."
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "-- A comment that changes nothing."
