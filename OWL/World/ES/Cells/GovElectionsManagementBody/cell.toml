@@ -1,0 +1,10 @@
+# Spain's election-management-body cell. The Constitution of 1978, its eighth transitional
+# provision and article 62 f), and the Organic Law on the General Electoral Regime, Organic Law
+# 5/1985, articles 8, 9, 16 and 108.
+schema = "cell-toml/1"
+id = "ES:gov.elections.management-body"
+topic = "gov.elections.management-body"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
