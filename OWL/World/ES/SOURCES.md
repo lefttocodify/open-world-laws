@@ -93,11 +93,46 @@ The conditions do not cover the works of the agency's Biblioteca Jurídica Digit
 
 ## Instruments the cells rely on
 
+The table lists every Spanish norm that the text mirror holds, by the day each came into force. The rank is the class that the mirror gives each norm from the rank the agency records for it, by the table in [the mirror's importer](https://github.com/lefttocodify/open-world-texts/blob/main/tools/importer/README.md#the-norm-entry). The day in force is the agency's `fecha_vigencia`, as the mirror records it.
+
 | Instrument | Id in the mirror | Rank | In force |
 | --- | --- | --- | --- |
+| Real Decreto de 24 de julio de 1889 por el que se publica el Código Civil | `boe-a-1889-4763` | regulation | 16 August 1889 |
 | Constitución Española | `boe-a-1978-31229` | constitution | 29 December 1978 |
+| Ley Orgánica 2/1979, de 3 de octubre, del Tribunal Constitucional | `boe-a-1979-23709` | statute | 25 October 1979 |
+| Ley Orgánica 2/1980, de 18 de enero, sobre regulación de las distintas modalidades de referéndum | `boe-a-1980-1564` | statute | 24 January 1980 |
+| Ley Orgánica 7/1980, de 5 de julio, de Libertad Religiosa | `boe-a-1980-15955` | statute | 13 August 1980 |
+| Ley Orgánica 3/1981, de 6 de abril, del Defensor del Pueblo | `boe-a-1981-10325` | statute | 27 May 1981 |
+| Ley Orgánica 4/1981, de 1 de junio, de los estados de alarma, excepción y sitio | `boe-a-1981-12774` | statute | 6 June 1981 |
+| Ley 50/1981, de 30 de diciembre, por la que se regula el Estatuto Orgánico del Ministerio Fiscal | `boe-a-1982-837` | statute | 2 February 1982 |
+| Resolución de 24 de febrero de 1982 por la que se ordena la publicación en el «Boletín Oficial del Estado» del nuevo Reglamento del Congreso de los Diputados | `boe-a-1982-5196` | regulation | 24 February 1982 |
+| Ley Orgánica 2/1982, de 12 de mayo, del Tribunal de Cuentas | `boe-a-1982-11584` | statute | 10 June 1982 |
+| Ley Orgánica 3/1984, de 26 de marzo, reguladora de la iniciativa legislativa popular | `boe-a-1984-7249` | statute | 16 April 1984 |
+| Ley Orgánica 5/1985, de 19 de junio, del Régimen Electoral General | `boe-a-1985-11672` | statute | 21 June 1985 |
+| Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial | `boe-a-1985-12666` | statute | 3 July 1985 |
+| Ley 37/1992, de 28 de diciembre, del Impuesto sobre el Valor Añadido | `boe-a-1992-28740` | statute | 1 January 1993 |
+| Texto refundido del Reglamento del Senado aprobado por la Mesa del Senado, oída la Junta de Portavoces, en su reunión del día 3 de mayo de 1994 | `boe-a-1994-10830` | regulation | 10 May 1994 |
+| Ley Orgánica 10/1995, de 23 de noviembre, del Código Penal | `boe-a-1995-25444` | statute | 24 May 1996 |
+| Ley 50/1997, de 27 de noviembre, del Gobierno | `boe-a-1997-25336` | statute | 18 December 1997 |
+| Ley Orgánica 5/2000, de 12 de enero, reguladora de la responsabilidad penal de los menores | `boe-a-2000-641` | statute | 13 January 2001 |
+| Ley Orgánica 6/2002, de 27 de junio, de Partidos Políticos | `boe-a-2002-12756` | statute | 29 June 2002 |
+| Ley Orgánica 5/2005, de 17 de noviembre, de la Defensa Nacional | `boe-a-2005-18933` | statute | 8 December 2005 |
+| Ley 39/2007, de 19 de noviembre, de la carrera militar | `boe-a-2007-19880` | statute | 1 January 2008 |
+| Ley 14/2013, de 27 de septiembre, de apoyo a los emprendedores y su internacionalización | `boe-a-2013-10074` | statute | 29 September 2013 |
+| Ley 27/2014, de 27 de noviembre, del Impuesto sobre Sociedades | `boe-a-2014-12328` | statute | 1 January 2015 |
+| Ley 3/2015, de 30 de marzo, reguladora del ejercicio del alto cargo de la Administración General del Estado | `boe-a-2015-3444` | statute | 20 April 2015 |
+| Real Decreto Legislativo 2/2015, de 23 de octubre, por el que se aprueba el texto refundido de la Ley del Estatuto de los Trabajadores | `boe-a-2015-11430` | statute | 13 November 2015 |
+| Real Decreto Legislativo 8/2015, de 30 de octubre, por el que se aprueba el texto refundido de la Ley General de la Seguridad Social | `boe-a-2015-11724` | statute | 2 January 2016 |
+| Real Decreto 126/2026, de 18 de febrero, por el que se fija el salario mínimo interprofesional para 2026 | `boe-a-2026-3815` | regulation | 20 February 2026 |
+| Real Decreto 1013/2026, de 18 de noviembre, por el que se fija el salario mínimo interprofesional para 2027 | `boe-a-2026-24189` | regulation | 1 January 2027 |
 
-The Constitution is the first of Spain's norms in the text mirror, from open-world-texts#14. The mirror also holds its later wordings: article 13 from 28 August 1992, article 135 from 27 September 2011, article 49 from 17 February 2024 and article 69 from 20 May 2026. The other norms of the launch topics follow, and each is added here once it is in the mirror.
+The rank is the class of the act under which the agency records each text, as the titles show, and not a judgment of the text's force. The agency records the Civil Code under the royal decree of 1889 that published it, the Congress's Standing Orders under the resolution of 1982 that ordered their publication in the BOE, and the Senate's under the consolidated text that its Bureau approved in 1994. The Standing Orders are the chambers' own rules: article 72.1 of the Constitution says «Las Cámaras establecen sus propios Reglamentos», and article 27.2 of the Organic Law of the Constitutional Court lists among the texts that may be declared unconstitutional «d) Los Reglamentos de las Cámaras y de las Cortes Generales.»
+
+The Constitution came into the text mirror first, in open-world-texts#14, with its later wordings: article 13 from 28 August 1992, article 135 from 27 September 2011, article 49 from 17 February 2024 and article 69 from 20 May 2026. The Organic Law on religious freedom followed in open-world-texts#16, twenty-four norms for the launch topics in open-world-texts#23, the General Social Security Act in open-world-texts#24 and the Senate's Standing Orders in open-world-texts#25. A norm that reaches the mirror later gets a row here.
+
+Each chamber's Standing Orders tie their coming into force to their publication in the «Boletín Oficial de las Cortes Generales», not in the BOE, and the day in force that the mirror records for each is earlier than the day the BOE published it: 24 February 1982 against 5 March 1982 for the Congress, and 10 May 1994 against 13 May 1994 for the Senate. The Congress's first final provision says: «El presente Reglamento entrará en vigor el día de su publicación en el "Boletín Oficial de las Cortes Generales". También se publicará en el "Boletín Oficial del Estado".» The Senate's final provision says that its consolidated text «entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial de las Cortes Generales», Senado».
+
+Real Decreto 1013/2026 comes into force on 1 January 2027. The mirror's entry for it, fetched on 11 December 2026, marks it as not yet in force.
 
 ## Not found on the publisher's pages
 
