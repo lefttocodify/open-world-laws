@@ -1,0 +1,8 @@
+# Spain's working-hours cell. The Workers' Statute of 2015, articles 6, 34, 35 and 36.
+schema = "cell-toml/1"
+id = "ES:labor.working-hours"
+topic = "labor.working-hours"
+topic_version = 1
+covers_from = "2015-11-13"
+languages = ["es"]
+needs = []
