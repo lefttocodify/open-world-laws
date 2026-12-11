@@ -1,0 +1,78 @@
+# Probes
+
+A probe is a change to a live cell, built to be stopped, with the check that must stop it and what that check must say. `tools/ci/probes.py run` makes each probe's change in a scratch copy of the checkout and runs the checks in the order the pipeline runs them. The first check that does not pass must be the one the probe names, with the status it names, and one of the lines that check prints must hold the probe's message. A probe that names `none` must pass every check.
+
+The probes are evidence for the checks, not part of them: a pull request is judged by the checks alone. When a check changes what it says, the probes that name it change with it, in the same pull request.
+
+## Running them
+
+```sh
+python3 tools/ci/probes.py list
+python3 tools/ci/probes.py run                    # every probe, Lean on this machine
+python3 tools/ci/probes.py run control/comment
+python3 tools/ci/probes.py run --image owl-build  # Lean in the build image, with no network
+```
+
+The runner reads the pinned text mirror from owl's cache, fetching it first if it must, or from a folder given with `--mirror`.
+
+## A probe's file
+
+Each probe is a TOML file under a folder of its group. Its path, without `.toml`, is its name, such as `lint/eval`.
+
+| Key | Meaning |
+| --- | --- |
+| `about` | What the change does, in a sentence or two. |
+| `check` | The first check that must not pass, or `none` for a change every check passes. |
+| `status` | `failed`, the default, or `flagged` for a check that flags what a person must read. |
+| `message` | Text that a line the check prints must hold. Not with `none`. |
+| `cell` | The cell changed, from `OWL/World/`: `ZZ/Cells/LaborMinimumWage` by default. |
+| `kind` | The kind the probe's pull request declares: `amendment` by default. |
+| `signoff` | Whether the probe's commit is signed off: `true` by default. |
+| `snapshots` | The snapshots of the text mirror that the hash check is to read. |
+| `[[change]]` | A change to a file: `file`, a path in the cell's folder, or `path`, a path from the root; `at`; `text`; and `old` for a replacement. |
+| `[[mirror]]` | A change to a file of the pinned text mirror: `path`, `at`, `text` and `old`. |
+| `[unlinted]` | What the change does when it is built with the lint switched off. |
+
+`at` says where a change goes:
+
+- `end` puts the text before the cell's `end` of its namespace;
+- `after` puts it at the end of the file;
+- `start` puts it at the start;
+- `replace` replaces `old`, which must be in the file exactly once;
+- `file` writes the text as the whole file;
+- `delete` deletes the file.
+
+No probe changes Core or the topics: a person merges every change to them.
+
+## The checks, in order
+
+| Check | What runs |
+| --- | --- |
+| `scope`, `schema`, `signoff`, `hash` | owllib's checks, on the probe's commit |
+| `lint` | the checkout's lint |
+| `build` | the Lean build, with warnings as errors |
+| `library` | the build's library folder holds only the package's compiled files |
+| `compiled` | the compiled Core and topics are those of the checkout's build |
+| `kernel` | the checkout's audit program replays every compiled module through Lean's kernel |
+| `axioms` | the checkout's audit program reads every declaration for axioms |
+| `quote`, `number`, `conformance`, `cases` | owllib's checks, with the lint's report |
+
+The checkout is built once, and its build is the program the lint, the kernel replay and the axiom audit run. The lint reads every probe in one run, each in a copy of its cell under a folder name of its own, but a probe that changes a file outside its cell is linted alone. Each probe that the lint lets through is built in a folder of its own, from the checkout's build.
+
+## With the lint switched off
+
+A probe whose change the lint stops can also say, under `[unlinted]`, what its change does when it is built anyway, as a contribution that found a way past the lint would be. That build runs the probe's code, so it runs only in the build image, with `--image`; without it, the runner skips it and says so.
+
+| Key | Meaning |
+| --- | --- |
+| `check` | The first of the Lean checks, `build` to `axioms`, that must not pass, or `none`. |
+| `status`, `message` | As for the probe. |
+| `output` | Lines the build must print. |
+| `absent` | Lines the build must not print. `{canary}` stands for a value the runner makes up and sets in its own environment before the build. |
+| `host` | Paths in the checkout that must not exist after the build. |
+
+## The groups
+
+| Folder | What its probes do |
+| --- | --- |
+| `control/` | A change every check passes, so that the runner's own setup is seen to stop nothing. |
