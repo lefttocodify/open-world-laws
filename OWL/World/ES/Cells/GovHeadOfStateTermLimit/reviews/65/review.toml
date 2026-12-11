@@ -1,0 +1,41 @@
+# Review 65 of Spain's head of state term limit cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.head-of-state.term-limit"
+assignment = 65
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "42074c72a8499f304048dc767fcc85ee21383d1c"
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-56"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-59"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
