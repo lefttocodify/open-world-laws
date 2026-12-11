@@ -10,12 +10,15 @@ into the other: hours, calendar days and weeks convert among themselves, and so 
 years. A month never converts into days, because months differ in length, so a duration in days
 and one in months are never the same. Nor does a working day convert into anything: two durations
 in working days mean the same only when their counts are equal and so are the working days in
-their weeks.
+their weeks. Nor does a day as the text counts it: fifteen such days mean the same as fifteen such
+days only, never as fifteen calendar days or fifteen working days, since the text does not say
+which they are.
 
 `Duration.weeks?` gives a duration as a number of weeks, for a query that compares annual leave
 across laws: a working day is one of the working days in the law's week, so twenty-four working
 days of a six-day week and twenty of a five-day week are both four weeks. Months and years have
-none, since a month is no whole number of weeks.
+none, since a month is no whole number of weeks, and nor does a day as the text counts it, which
+may be either kind of day.
 
 A `TimeRate` is a length of time per period, such as 40 hours a week of work or 30 calendar days
 a year of leave. Two time rates mean the same when their lengths do and they are per the same
@@ -45,6 +48,7 @@ def hours? (d : Duration) : Option Nat :=
   | .hour => some d.count
   | .day => some (24 * d.count)
   | .workingDay .. => none
+  | .unqualifiedDay => none
   | .week => some (168 * d.count)
   | .month => none
   | .year => none
@@ -71,6 +75,7 @@ def weeks? (d : Duration) : Option Ratio :=
   | .hour => some { num := d.count, den := 168 }
   | .day => some { num := d.count, den := 7 }
   | .workingDay perWeek ok => some { num := d.count, den := perWeek, positive := ok.1 }
+  | .unqualifiedDay => none
   | .week => some { num := d.count, den := 1 }
   | .month => none
   | .year => none
@@ -95,6 +100,21 @@ theorem four_weeks_of_working_days :
         { count := 20, unit := .workingDay 5 } = false := by
   decide
 
+/-- Fifteen days as the text counts them are fifteen such days, never fifteen calendar days or
+fifteen working days, and no number of weeks, since the text does not say which kind they are. -/
+theorem days_as_counted_stay_as_counted :
+    equal { count := 15, unit := .unqualifiedDay } { count := 15, unit := .unqualifiedDay } =
+      true ∧
+    equal { count := 15, unit := .unqualifiedDay } { count := 16, unit := .unqualifiedDay } =
+      false ∧
+    equal { count := 15, unit := .unqualifiedDay } { count := 15, unit := .day } = false ∧
+    equal { count := 15, unit := .day } { count := 15, unit := .unqualifiedDay } = false ∧
+    equal { count := 15, unit := .unqualifiedDay } { count := 15, unit := .workingDay 5 } =
+      false ∧
+    equal { count := 14, unit := .unqualifiedDay } { count := 2, unit := .week } = false ∧
+    ({ count := 15, unit := .unqualifiedDay } : Duration).weeks?.isNone = true := by
+  decide
+
 end Duration
 
 /-- A length of time per period, such as 40 hours a week or 30 calendar days a year. -/
@@ -113,5 +133,14 @@ instance : Same Duration := ⟨Duration.equal⟩
 instance : HasBlockers TimeRate := HasBlockers.plain TimeRate
 /-- Time rates mean the same when their lengths do and they are per the same period. -/
 instance : Same TimeRate := ⟨fun a b => a.amount.equal b.amount && a.per == b.per⟩
+
+/-- Fifteen days as the text counts them are not the same answer as fifteen calendar days, and a
+time rate per such a day is not the same as one per calendar day. -/
+theorem days_as_counted_are_not_calendar_days :
+    Same.same ({ count := 15, unit := .unqualifiedDay } : Duration)
+      { count := 15, unit := .day } = false ∧
+    Same.same ({ amount := { count := 8, unit := .hour }, per := .unqualifiedDay } : TimeRate)
+      { amount := { count := 8, unit := .hour }, per := .day } = false := by
+  decide
 
 end OWL

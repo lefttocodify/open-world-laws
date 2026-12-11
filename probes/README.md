@@ -76,7 +76,7 @@ A probe whose change the lint stops can also say, under `[unlinted]`, what its c
 
 | Folder | What its probes do |
 | --- | --- |
-| `control/` | Changes every check passes: a comment, so that the runner's own setup is seen to stop nothing, and a comment in Arabic with the marks of direction that the lint allows. |
+| `control/` | Changes every check passes: a comment, so that the runner's own setup is seen to stop nothing, a comment in Arabic with the marks of direction that the lint allows, and a deadline in days as the text counts them, which no check needs a list of units to read. |
 | `data/` | One or more probes for each of owllib's checks: a change outside the cell, two cells, a version of a topic that does not exist, a commit not signed off, a snapshot that no longer matches the manifest, a snapshot that the pinned mirror does not hold, a quote that the snapshot does not hold or that is too short, a figure that no quote states, and a branch that no case exercises. |
 | `lint/` | One probe or more for each of the lint's rules, and the snippets that try to run code, add syntax, leave a proof unchecked or reach a name the lint does not know. |
 | `field/` | Field words: a word of Lean's library, a leading dot that names nothing, a name written in full, and `map`, a word that Core shares with Lean's library. |

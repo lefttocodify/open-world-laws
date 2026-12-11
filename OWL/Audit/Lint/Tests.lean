@@ -6,9 +6,10 @@ import OWL.Core
 
 Each test lints the text of a cell's `Encoding.lean`, written out below, with the syntax and names
 this module imports, and logs what the lint finds that bears on the test: the figures the report
-gives each determined answer, which the number check looks for in the answer's quotes, or the
-definitions whose delegated answer's target it rejects. `#guard_msgs` compares it with what is
-written above the test, so the build fails when the lint reads otherwise.
+gives each determined answer, which the number check looks for in the answer's quotes, the
+definitions whose delegated answer's target it rejects, or the unit of each duration.
+`#guard_msgs` compares it with what is written above the test, so the build fails when the lint
+reads otherwise.
 
 The texts need not build, since the lint reads them as syntax. A test leaves out what does not
 bear on it, such as the cell's `Local` and `cell`, so the lint finds other problems in each text;
@@ -488,6 +489,61 @@ def named : Exception Local Answer :=
   { name := "named", summary := "Apprentices, by a name.", basis := [s1]
     applies := isApprentice
     outcome := fun _ _ => .determined { num := 1, den := 4 } [s1] }
+
+end OWL.World.ZZ.Cells.Test
+"#
+
+/-- Log the unit of each duration in the text of a cell's `Encoding.lean`, as the report writes
+it, in the order written. -/
+def units (text : String) : CommandElabM Unit := do
+  let (_, facts) ← lintEncoding text
+  let lines := facts.amounts.toList.filterMap fun a =>
+    match a.amount with
+    | .duration count unit => some s!"{count} {(periodJson unit).compress}"
+    | _ => none
+  logInfo ("\n".intercalate lines)
+
+-- The lint reads a period's constructors from Core, with no list of its own, so a day as the text
+-- counts it is read as the others are, written with a leading dot or Core's name, and one named
+-- through a definition of the cell's own is not read.
+/--
+info: 15 {"case":"unqualified-day","per_week":null}
+15 {"case":"unqualified-day","per_week":null}
+30 {"case":"day","per_week":null}
+20 {"case":"working-day","per_week":5}
+15 null
+-/
+#guard_msgs in
+#eval units r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- Act 1, section 1. -/
+def s1 : Cite :=
+  { source := "ZZ", provision := "act/1", version := "2020-01-01", language := "en"
+    quote := "The President promulgates a law within 15 days. Leave is 30 calendar days, or 20 \
+      working days." }
+
+/-- A day as the text counts it, by a name of the cell's own. -/
+def counted : Period := .unqualifiedDay
+
+/-- Fifteen days, as the text counts them. -/
+def time : Outcome Duration := .determined { count := 15, unit := .unqualifiedDay } [s1]
+
+/-- The same, with Core's name for the unit. -/
+def timeNamed : Outcome Duration := .determined { count := 15, unit := Period.unqualifiedDay } [s1]
+
+/-- Thirty calendar days. -/
+def leave : Outcome Duration := .determined { count := 30, unit := .day } [s1]
+
+/-- Twenty working days of a five-day week. -/
+def working : Outcome Duration := .determined { count := 20, unit := .workingDay 5 } [s1]
+
+/-- Fifteen days, by the cell's own name for the unit. -/
+def timeByName : Outcome Duration := .determined { count := 15, unit := counted } [s1]
 
 end OWL.World.ZZ.Cells.Test
 "#
