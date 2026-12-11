@@ -82,6 +82,19 @@ def command_setup(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def command_mirror(arguments: argparse.Namespace) -> int:
+    """Print the folder that holds the text mirror at the pinned commit, as setup fetched it."""
+    cache = arguments.cache or mirror.cache_home()
+    try:
+        pinned = pin.read(arguments.root)
+        mirror.open_pinned(pinned, cache=cache)
+    except (pin.PinError, mirror.MirrorError) as error:
+        print(f"owl mirror: {error}", file=sys.stderr)
+        return FAILED
+    print(mirror.cache_repository(cache, pinned.repo))
+    return 0
+
+
 def default_base(repository: Repository, head: str) -> str:
     """Return where a branch left main: its merge base with origin/main, or with main.
 
@@ -315,6 +328,16 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         "--cache", type=Path, help="where to keep the mirror (default: OWL_CACHE or ~/.cache)"
     )
     setup.set_defaults(handler=command_setup)
+
+    texts = commands.add_parser(
+        "mirror",
+        help="print the folder that holds the pinned text mirror",
+        description=command_mirror.__doc__,
+    )
+    texts.add_argument(
+        "--cache", type=Path, help="where setup keeps the mirror (default: OWL_CACHE or ~/.cache)"
+    )
+    texts.set_defaults(handler=command_mirror)
 
     check = commands.add_parser(
         "check",

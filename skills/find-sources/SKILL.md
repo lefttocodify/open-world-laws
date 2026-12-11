@@ -11,10 +11,10 @@ You have chosen a cell, read its topic's module and the jurisdiction's `SOURCES.
 
 ## Steps
 
-1. Name the mirror and the pinned commit. The mirror is the folder that `owl setup` printed on its line `text mirror`; by default `~/.cache/open-world-laws/texts/lefttocodify--open-world-texts.git`, or under `OWL_CACHE` or `XDG_CACHE_HOME` when one is set. It is a bare git repository, so it is read with git:
+1. Name the mirror and the pinned commit. The mirror is the folder that `owl setup` printed at the end of its line `text mirror`, such as `~/.cache/open-world-laws/texts/lefttocodify--open-world-texts.git`, or `/data/owl/texts/lefttocodify--open-world-texts.git` where `OWL_CACHE=/data/owl` is set. `owl mirror` prints it again without setting up; give it the same `--cache` if setup had one. It is a bare git repository, so it is read with git:
 
    ```sh
-   mirror=~/.cache/open-world-laws/texts/lefttocodify--open-world-texts.git
+   mirror=$(owl mirror)
    commit=$(sed -n 's/^commit = "\(.*\)"/\1/p' texts-pin.toml)
    ```
 
