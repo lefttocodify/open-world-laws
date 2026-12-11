@@ -73,6 +73,22 @@ def next_cells(  # noqa: PLR0913  (each is one input of the command)
     if not current.topics:
         write("No topic is defined in OWL/Topics/ yet, so there is no cell to claim.")
         return 0
+    unopened = current.unopened_places(jurisdiction)
+    if jurisdiction in unopened:
+        write(
+            f"{jurisdiction} has no source guide yet, so nobody can write its cells and none can "
+            f"be claimed: it must be opened first, as {world.OPENING} says."
+        )
+    others = len([place for place in unopened if place != jurisdiction])
+    if others:
+        one = others == 1
+        noun = "place" if one else "places"
+        where = f"registered {noun}" if jurisdiction is None else f"{noun} below {jurisdiction}"
+        write(
+            f"{others} {where} with law of {'its' if one else 'their'} own "
+            f"{'has' if one else 'have'} no source guide yet; {'it' if one else 'each'} must be "
+            f"opened first, as {world.OPENING} says."
+        )
     try:
         taken = claimed(open_claims(github))
     except GitHubError as error:
@@ -89,9 +105,11 @@ def next_cells(  # noqa: PLR0913  (each is one input of the command)
 
 def claim(root: Path, github: GitHub, cell: str, notes: str, write: Write = print) -> int:
     """Open a claim on a cell, after the checks that can be made here."""
-    problem = world.read(root).refusal(cell)
+    current = world.read(root)
+    problem = current.refusal(cell)
     if problem is not None:
-        write(f"owl claim: {problem}")
+        opening = f", as {world.OPENING} says" if current.must_open(cell) else ""
+        write(f"owl claim: {problem}{opening}")
         return FAILED
     holder = claimed(open_claims(github)).get(cell)
     if holder is not None:

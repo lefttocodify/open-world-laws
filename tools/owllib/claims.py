@@ -10,7 +10,8 @@ is waiting, so a run that GitHub drops from its queue loses nothing:
 - a granted claim that its claimant closed is released, and the cell is open again.
 - every pending claim, oldest first, is granted or refused. The earliest claim on a
   cell wins, and an account holds at most 3 claims at once, or 10 once it has 5
-  merged cells and 1 merged cross-read.
+  merged cells and 1 merged cross-read. A claim on a cell of a place with no source
+  guide is refused, and points to the skill that opens a place.
 - an open pull request whose checks have failed for 7 days is closed.
 
 In the closed beta, claims can be open to invited accounts only: then a pending claim
@@ -36,7 +37,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
 
 from owllib import ids
-from owllib.world import World
+from owllib.world import OPENING, World
 
 CLAIM = "claim"
 GRANTED = "claim: granted"
@@ -303,6 +304,12 @@ def grant_message(repository: str, cell: str, now: datetime) -> str:
     )
 
 
+def opening_hint(repository: str) -> str:
+    """Return the hint of a refusal on a cell whose place must be opened first."""
+    link = f"https://github.com/{repository}/blob/main/{OPENING}"
+    return f"[{OPENING}]({link}) says how to open it. {NEXT_HINT}"
+
+
 def refusal(issue: Issue, reason: str, *, hint: str = NEXT_HINT) -> Action:
     """Return the action that refuses a claim."""
     return Action(
@@ -350,7 +357,8 @@ def decide_pending(  # noqa: PLR0913  (each is one input of the decision)
             continue
         problem = world.refusal(cell)
         if problem is not None:
-            actions.append(refusal(issue, problem))
+            hint = opening_hint(repository) if world.must_open(cell) else NEXT_HINT
+            actions.append(refusal(issue, problem, hint=hint))
             continue
         holder = holdings.cells.get(cell)
         if holder is not None:
