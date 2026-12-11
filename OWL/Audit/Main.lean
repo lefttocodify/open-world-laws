@@ -1,6 +1,7 @@
 import OWL.Audit.Axioms
 import OWL.Audit.Kernel
 import OWL.Audit.Lint
+import OWL.Audit.Score
 
 /-!
 # owl-audit
@@ -25,6 +26,9 @@ with status 1 when it finds a problem, and 2 when it could not run.
   a few processes. `OWL.Audit.Kernel` says why.
 - `axioms`: every declaration rests only on `propext`, `Classical.choice` and `Quot.sound`. It reads
   the compiled files, so the package is built first.
+- `score FILE`: each case in a file of cases, such as a review's `Cases.lean`, is run against the
+  cell, and each that fails is shown with the cell's answer. It loads the cell from the build, so
+  the cell is built first. `OWL.Audit.Score` says how.
 
 The data export will be a command beside them.
 -/
@@ -44,6 +48,7 @@ def commands : List (String × (List String → IO UInt32)) :=
       | _ => do
         IO.eprintln "usage: owl-audit axioms"
         return 2),
+   ("score", Score.runScore),
    ("kernel", fun
       | [] => runKernel kernelParts
       | ["--parts", n] => match n.toNat? with
