@@ -211,8 +211,7 @@ end OWL.World.ZZ.Cells.Test
 "#
 
 -- A target is another tier with its id, every tier below, or a body: an actor written out, a
--- constructor of Core's `Actor` with a string literal for each field, or, until Core's
--- `Target.body` takes an actor, a string literal.
+-- constructor of Core's `Actor` with a string literal for each field.
 /-- info: every target is written out -/
 #guard_msgs in
 #eval targets r#"
@@ -237,9 +236,6 @@ def board : Outcome Ratio := .delegated (.body (.other "Agricultural Wages Board
 def commission : Outcome Ratio :=
   .delegated (.body (.independentBody "Judicial Appointments Commission")) [s2]
 
-/-- A body by its name alone. -/
-def assembly : Outcome Ratio := .delegated (.body "Assembly") [s2]
-
 /-- Another tier. -/
 def harbour : Outcome Ratio := .delegated (.tier "ZZ/harbour") [s2]
 
@@ -254,9 +250,10 @@ end OWL.World.ZZ.Cells.Test
 
 -- A target that is not written out where it is used is rejected: one the cell names, a variable,
 -- an application of the cell's own definition, an actor the cell names or given a variable, a
--- tier given a variable, and a mover's constructor, which is no actor.
+-- tier given a variable, a mover's constructor, which is no actor, and a body by its name alone,
+-- as Core 0.9 took it.
 /--
-info: rejected: named, given, applied, actorNamed, actorGiven, tierGiven, mover
+info: rejected: named, given, applied, actorNamed, actorGiven, tierGiven, mover, nameAlone
 -/
 #guard_msgs in
 #eval targets r#"
@@ -297,6 +294,9 @@ def tierGiven : String → Outcome Ratio := fun id => .delegated (.tier id) [s2]
 
 /-- A mover's constructor. -/
 def mover : Outcome Ratio := .delegated (.body (.actor .person)) [s2]
+
+/-- A body by its name alone, as Core 0.9 took it. -/
+def nameAlone : Outcome Ratio := .delegated (.body "Assembly") [s2]
 
 end OWL.World.ZZ.Cells.Test
 "#

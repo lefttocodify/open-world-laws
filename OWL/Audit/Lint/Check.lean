@@ -159,12 +159,12 @@ def periodUnit? (scope : Scope) (stx : Syntax) : Option PeriodUnit := do
 /-- Whether a term writes out a delegated answer's target: a constructor of Core's `Target` with a
 string literal for each field, such as `.tier "ZZ"` or `.below`, or `.body` with an actor written
 out, a constructor of Core's `Actor` with a string literal for each field, such as
-`.body .legislature` or `.body (.other "wage board")`. Until Core's `Target.body` takes an actor,
-`.body` with a string literal, `.body "wage board"`, is written out too. -/
+`.body .legislature` or `.body (.other "wage board")`. A body by its name alone, as Core 0.9
+took it, such as `.body "wage board"`, is not. -/
 def targetWritten (scope : Scope) (stx : Syntax) : Bool :=
   match appliedConstructor scope `OWL.Target stx with
   | some (info, #[actor]) =>
-    if info.name == `OWL.Target.body && !actor.isStrLit?.isSome then
+    if info.name == `OWL.Target.body then
       match writtenOut scope `OWL.Actor actor with
       | some (_, given) => given.all fun (_, value) => value.isStrLit?.isSome
       | none => false
