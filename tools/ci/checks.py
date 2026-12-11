@@ -41,7 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from owllib import checks as owl_checks
-from owllib import cli, environment, verdict
+from owllib import cli, compiled, environment, verdict
 from owllib.checks.base import Context
 from owllib.gitdata import GitError, Repository, clean_environment
 
@@ -158,8 +158,9 @@ def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]
 
     The Lean lint reads the Lean files before anything builds them, and the build
     runs only once it passed. After a build that passed, where the package declares
-    the audit program, Lean's kernel replays the compiled modules and then the axiom
-    audit runs. Return what failed.
+    the audit program, the library folder must hold only the package's compiled
+    files, then Lean's kernel replays them and the axiom audit runs. Return what
+    failed.
     """
     failed: list[str] = []
     if runner(LINT, root) != 0:
@@ -172,6 +173,10 @@ def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]
         failed.append("Lean lint")
     elif runner(build_command(root, image), root) != 0:
         failed.append("build")
+    elif audit and (problems := compiled.library_problems(root)):
+        for problem in problems:
+            print(f"::error::{problem}")
+        failed.append("library folder")
     elif audit and runner(build_command(root, image, KERNEL_CHECK), root) != 0:
         failed.append("kernel check")
     elif audit and runner(build_command(root, image, AXIOM_AUDIT), root) != 0:

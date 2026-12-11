@@ -85,5 +85,73 @@ class Library(unittest.TestCase):
         )
 
 
+class LibraryFolder(unittest.TestCase):
+    """The library folder holds only the package's compiled files, which the replay checks."""
+
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name) / "package"
+        self.library = self.root / compiled.LIBRARY
+        for name in ("OWL/Core.olean", "OWL/Core.trace", "OWL/World/ZZ/Cells/A/Encoding.olean"):
+            write(self.library / name, b"compiled")
+        self.outside = Path(self.folder.name) / "outside"
+        write(self.outside / "Lemmas.olean", b"compiled elsewhere")
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def problems(self) -> list[str]:
+        return compiled.library_problems(self.root)
+
+    def test_the_packages_own_files_pass(self) -> None:
+        self.assertEqual(self.problems(), [])
+
+    def test_anything_beside_the_package_at_the_top_is_named(self) -> None:
+        write(self.library / "Init/Prelude.olean", b"a module named like Lean's own")
+        write(self.library / "Evil.olean", b"a module the replay would not check")
+        write(self.library / "OWL.olean", b"a module named like the package")
+        (self.library / "Lemmas").symlink_to(self.outside, target_is_directory=True)
+        library = compiled.LIBRARY
+        self.assertEqual(
+            self.problems(),
+            [
+                f"{library}/{name}: not the package's OWL folder, so the kernel replay would "
+                "not check it"
+                for name in ("Evil.olean", "Init", "Lemmas", "OWL.olean")
+            ],
+        )
+
+    def test_a_link_or_a_pipe_in_the_package_is_named_not_followed(self) -> None:
+        cells = self.library / "OWL/World/ZZ/Cells"
+        (cells / "Linked").symlink_to(self.outside, target_is_directory=True)
+        (cells / "A/Lemmas.olean").symlink_to(self.outside / "Lemmas.olean")
+        os.mkfifo(cells / "A/Pipe.olean")
+        self.assertEqual(
+            self.problems(),
+            [
+                f"{compiled.LIBRARY}/OWL/World/ZZ/Cells/{name}: neither a plain file nor a folder"
+                for name in ("A/Lemmas.olean", "A/Pipe.olean", "Linked")
+            ],
+        )
+
+    def test_the_package_folder_itself_may_not_be_a_link(self) -> None:
+        (self.library / "OWL").rename(self.outside / "OWL")
+        (self.library / "OWL").symlink_to(self.outside / "OWL", target_is_directory=True)
+        self.assertEqual(
+            self.problems(), [f"{compiled.LIBRARY}/OWL: neither a plain file nor a folder"]
+        )
+
+    def test_a_library_folder_reached_through_a_link_is_refused(self) -> None:
+        build = self.root / ".lake/build"
+        build.rename(self.outside / "build")
+        build.symlink_to(self.outside / "build", target_is_directory=True)
+        self.assertEqual(self.problems(), [".lake/build: not a folder"])
+
+    def test_a_missing_library_folder_is_named(self) -> None:
+        empty = Path(self.folder.name) / "empty"
+        empty.mkdir()
+        self.assertEqual(compiled.library_problems(empty), [".lake: missing"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,9 +1,10 @@
 """The package's compiled files, read as data after a build that may have run code.
 
 The Lean job re-checks what the build wrote with programs the build could not
-reach. This module tells it, from files alone, whether the compiled files of
-Core and the topics are byte for byte those of another build, `main`'s, for a
-pull request that does not change them.
+reach. This module tells it, from files alone, whether the build's library
+folder holds only the package's own compiled files, which the kernel replay
+checks, and whether the compiled files of Core and the topics are byte for byte
+those of another build, `main`'s, for a pull request that does not change them.
 
 It never follows a link and never opens anything but a plain file. A link, a
 pipe or a device where a compiled file should be is reported, not read.
@@ -64,6 +65,45 @@ def library_digests(library: Path) -> tuple[dict[str, str], list[str]]:
         if in_library(name):
             visit(child, name)
     return digests, strange
+
+
+def library_problems(root: Path) -> list[str]:
+    """Say what in the library folder of the package at `root` is not the package's own.
+
+    LIBRARY under `root`, and each folder on the way to it, must be a folder, not a
+    link. At its top it may hold only SOURCES, a folder. Anything else there, such
+    as a folder `Init` or a compiled file, is a module that the kernel replay would
+    not check. Below, everything must be a plain file or a folder: a link, a pipe
+    or a device is named and not followed. Each problem names a path under `root`.
+    """
+    problems: list[str] = []
+
+    def visit(path: Path) -> None:
+        mode = path.lstat().st_mode
+        if stat.S_ISDIR(mode):
+            for child in sorted(path.iterdir()):
+                visit(child)
+        elif not stat.S_ISREG(mode):
+            problems.append(f"{path.relative_to(root)}: neither a plain file nor a folder")
+
+    library = root
+    for part in LIBRARY.parts:
+        library /= part
+        try:
+            mode = library.lstat().st_mode
+        except FileNotFoundError:
+            return [f"{library.relative_to(root)}: missing"]
+        if not stat.S_ISDIR(mode):
+            return [f"{library.relative_to(root)}: not a folder"]
+    for child in sorted(library.iterdir()):
+        if child.name == SOURCES:
+            visit(child)
+        else:
+            problems.append(
+                f"{child.relative_to(root)}: not the package's {SOURCES} folder, so the kernel "
+                "replay would not check it"
+            )
+    return problems
 
 
 def library_differences(main: Path, staged: Path) -> list[str]:
