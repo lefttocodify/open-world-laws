@@ -14,7 +14,11 @@ pull request is data:
   Lean files (see `stage`). Its result reaches the verdict as one word. A pull
   request that changes that build tooling is built by the job on a mix of main's
   tooling and its own Lean files, so the job's result is not judged: a person
-  merges it, whatever kind it declares.
+  merges it, whatever kind it declares;
+- on a review pull request, the mutation check runs in a job of the same kind,
+  which changes copies of each reviewed cell and runs its cases against each
+  (owllib.mutants). Its result reaches the verdict as one word, which can make the
+  pull request wait for a person and never makes it fail.
 
 The verdict repeats the mechanical checks of owl check with main's code, and says
 whether the pull request passed and whether it may merge with no person, in words
@@ -36,9 +40,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from owllib import checks
+from owllib import checks, mutants
 from owllib.checks import base as check_base
-from owllib.checks.scope import KINDS, SAFE_PATH_RE, kind_from_body
+from owllib.checks.scope import KINDS, SAFE_PATH_RE, cell_of, kind_from_body
 from owllib.gitdata import REGULAR, GitError, Repository
 from owllib.pin import Pin
 
@@ -61,7 +65,10 @@ DESCRIPTION_LIMIT = 140
 # Where the verdict looks for the lint's report when it is given none: nowhere, so
 # the checks that need it fail rather than run Lean in the job that holds a token.
 MISSING_REPORT = Path("/nonexistent/lint-report.json")
-OUTPUT_RE = re.compile(r"(?:state=(?:success|failure)|automatic=(?:yes|no)|kind=[a-z-]+)")
+OUTPUT_RE = re.compile(
+    r"(?:state=(?:success|failure)|automatic=(?:yes|no)|kind=[a-z-]+"
+    r"|word=(?:caught|survived|nothing|unjudged))"
+)
 # What the Lean job takes from main whatever the pull request holds: the package's
 # build files and the audit program, the build tooling. Everything else under OWL/ is
 # the pull request's.
@@ -71,6 +78,10 @@ TOOLING_FILES = frozenset(
 )
 TOOLING_FOLDERS = ("OWL/Audit/",)
 TOOLING_REASON = "it changes the build tooling"
+REVIEW = "review"
+MUTANTS = "mutants"
+"""The mutation check's name among the outcomes, as its job is named."""
+REVIEWS = "reviews"
 
 
 class VerdictError(ValueError):
@@ -146,6 +157,35 @@ def declared_kind(body: str) -> tuple[str, bool]:
 def lean_result(text: str) -> str:
     """Return the Lean job's result if it is one GitHub gives, and 'unknown' otherwise."""
     return text if text in LEAN_RESULTS else UNKNOWN
+
+
+def mutation(kind: str, result: str, word: str) -> tuple[check_base.Outcome, ...]:
+    """Return the mutation check's outcome, from its job's result and the word it gave.
+
+    The job runs on a review pull request only, and never fails one. A change that
+    every case let through, a change it could not judge, and a job that did not end
+    with a word are each flagged for a person.
+    """
+    if kind != REVIEW:
+        return ()
+    log = "the log of the mutants job"
+    if lean_result(result) != SUCCESS:
+        flag = f"the mutation check did not end ({lean_result(result)}): a person reads {log}"
+    elif word == mutants.SURVIVED:
+        flag = (
+            "a change to a reviewed cell survived every case: "
+            f"{log} names each such change and its place, and a person decides whether a "
+            "case is missing"
+        )
+    elif word == mutants.UNJUDGED:
+        flag = f"the mutation check could not judge every change: {log} says why"
+    elif word == mutants.CAUGHT:
+        return (check_base.Outcome(MUTANTS, check_base.PASSED, notes=("every change caught",)),)
+    elif word == mutants.NOTHING:
+        return (check_base.Outcome(MUTANTS, check_base.PASSED, notes=("nothing to change",)),)
+    else:
+        flag = f"the mutation check gave no word: a person reads {log}"
+    return (check_base.Outcome(MUTANTS, check_base.FLAGGED, flags=(flag,)),)
 
 
 def plain(text: str) -> str:
@@ -245,12 +285,14 @@ class Verdict:
         return "\n".join(lines) + "\n"
 
 
-def judge(
+def judge(  # noqa: PLR0913  (each is one input the verdict reads)
     request: Request,
     outcomes: Sequence[check_base.Outcome],
     lean: str,
     merged: int,
     tooling: Sequence[str] = (),
+    *,
+    mutated: tuple[str, str] = ("skipped", ""),
 ) -> Verdict:
     """Decide the verdict from the checks' outcomes, the Lean job's result and the author.
 
@@ -264,8 +306,12 @@ def judge(
     files, a mix that need not build. Such a pull request passes or fails on the
     other checks alone, and a person merges it, whatever kind it declares. The
     untrusted build of the check stage builds its own tooling.
+
+    On a review pull request, `mutated` holds the mutation job's result and the word
+    it gave, which become one more outcome (`mutation`).
     """
     kind, declared = declared_kind(request.body)
+    outcomes = (*outcomes, *mutation(kind, *mutated))
     lean = lean_result(lean)
     failed = [item.name for item in outcomes if item.status == check_base.FAILED]
     if lean != SUCCESS and not tooling:
@@ -461,3 +507,29 @@ def stage(root: Path, request: Request, target: Path) -> list[str]:
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_bytes(content)
     return []
+
+
+def reviewed_cells(root: Path, request: Request) -> tuple[str, ...]:
+    """Return the folder of each cell whose reviews the pull request changes.
+
+    The change runs from where the head left main to the head, and only paths the
+    stage writes count: a plain name under a cell's `reviews/`.
+
+    Raises:
+        VerdictError: the head was not fetched.
+        GitError: git cannot read the commits.
+    """
+    repository = Repository(root)
+    head = head_of(repository, request)
+    base = repository.merge_base(repository.resolve("HEAD"), head)
+    found: set[str] = set()
+    for change in repository.changes(base, head):
+        place = cell_of(change.path)
+        if (
+            place is not None
+            and place[1].startswith(f"{REVIEWS}/")
+            and SAFE_PATH_RE.fullmatch(change.path)
+            and "/." not in f"/{change.path}"
+        ):
+            found.add(place[0])
+    return tuple(sorted(found))

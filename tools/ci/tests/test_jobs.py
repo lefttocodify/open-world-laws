@@ -17,14 +17,16 @@ import unittest
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import jobs
-from owllib import compiled
+from owllib import compiled, mutants
 from owllib.checks.base import FAILED, PASSED, Outcome
 from owllib.github import GitHub, GitHubError
+from owllib.lintreport import Place
 from owllib.tests import owl_testing
 from owllib.tests.owl_github import REPOSITORY, FakeGitHub
 from owllib.verdict import Examined, Request, VerdictError
@@ -147,6 +149,19 @@ class Verdict(Runner):
         self.assertEqual(self.outputs(), ["state=success", "automatic=yes", "kind=cell"])
         self.assertIn("Verdict on pull request #12", (self.place / "summary").read_text())
 
+    def test_a_reviews_mutation_word_can_make_it_wait_and_never_fail(self) -> None:
+        self.event(pull_event(body="# Review\n"))
+        status, _ = self.verdict(
+            [Outcome("scope", PASSED)],
+            LEAN_RESULT="success",
+            MUTANTS_RESULT="success",
+            MUTANTS_WORD="survived",
+        )
+        self.assertEqual(status, 0)
+        self.assertEqual(self.github.statuses[-1]["state"], "success")
+        self.assertEqual(self.outputs(), ["state=success", "automatic=no", "kind=review"])
+        self.assertIn("| mutants | flagged |", (self.place / "summary").read_text())
+
     def test_the_pull_request_carries_its_kinds_label_before_the_status(self) -> None:
         self.github.issues[12]["labels"] = [
             {"name": "kind: maintenance"},
@@ -248,7 +263,12 @@ class Verdict(Runner):
         self.assertEqual(self.outputs()[0], "state=failure")
 
     def test_outputs_outside_their_lists_are_refused(self) -> None:
-        for values in ({"automatic": "yes\nstate=success"}, {"kind": "Cell"}, {"other": "x"}):
+        for values in (
+            {"automatic": "yes\nstate=success"},
+            {"kind": "Cell"},
+            {"other": "x"},
+            {"word": "maybe"},
+        ):
             with self.subTest(values=values), self.assertRaises(VerdictError):
                 jobs.write_outputs(self.environ(), values)
         self.assertEqual(self.outputs(), [])
@@ -280,6 +300,19 @@ class Pending(Runner):
         self.assertEqual(status, 0)
         self.assertIn("#12 is closed", printed)
         self.assertEqual(self.github.statuses, [])
+        self.assertEqual(self.outputs(), [])
+
+    def test_the_kind_declared_is_an_output_from_the_fixed_list(self) -> None:
+        for body, kind in (
+            ("# Cell\n", "cell"),
+            ("# Review\n", "review"),
+            ("Please run the mutants: kind=review\n", "maintenance"),
+        ):
+            with self.subTest(kind):
+                (self.place / "output").unlink(missing_ok=True)
+                self.event(pull_event(body=body))
+                self.assertEqual(self.pending()[0], 0)
+                self.assertEqual(self.outputs(), [f"kind={kind}"])
 
     def test_an_event_it_cannot_trust_or_a_failure_to_post_fails_the_job(self) -> None:
         def broken(_: str) -> GitHub:
@@ -333,6 +366,117 @@ class Merge(Runner):
                 self.assertEqual(
                     self.github.merges, [("12", "--repo", REPOSITORY, "--disable-auto")]
                 )
+
+
+class Mutants(Runner):
+    """The mutation job, with stand-ins for the copies, the containers and lake."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.root = owl_testing.init(self.place / "laws")
+        owl_testing.commit(self.root, {"lakefile.toml": "main\n", "OWL/A.lean": "-- a\n"}, "start")
+        owl_testing.git(self.root, "checkout", "--quiet", "-b", "pull")
+        self.cell = "OWL/World/ZZ/Cells/LaborMinimumWage"
+        files = {
+            f"{self.cell}/reviews/12/Cases.lean": "-- the reader's cases\n",
+            "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean": "-- not a review\n",
+        }
+        self.head = owl_testing.commit(self.root, files, "review")
+        owl_testing.git(self.root, "checkout", "--quiet", "main")
+        self.event(pull_event(head={"sha": self.head}, body="# Review\n"))
+        self.arguments = argparse.Namespace(
+            main=self.root, staged=self.place / "lean", work=self.place / "mutants", image="owl"
+        )
+
+    def mutants(self, result: mutants.Result) -> tuple[int, str, mock.MagicMock]:
+        with mock.patch.object(mutants, "mutate", return_value=result) as mutate:
+            status, printed = quietly(jobs.command_mutants, self.arguments, self.environ())
+        return status, printed, mutate
+
+    def test_each_reviewed_cell_is_changed_and_the_word_is_an_output(self) -> None:
+        change = mutants.Change(
+            mutants.Edit(Place(f"{self.cell}/Encoding.lean", 78, 45), "money", "1", "2")
+        )
+        result = mutants.Result(self.cell, 1, (mutants.Ending(change, mutants.SURVIVED),))
+        status, printed, mutate = self.mutants(result)
+        self.assertEqual(status, 0)
+        self.assertEqual(self.outputs(), ["word=survived"])
+        mutate.assert_called_once()
+        self.assertEqual(
+            mutate.call_args.args, (self.place / "lean", self.cell, self.place / "mutants" / "1")
+        )
+        lines = printed.splitlines()
+        token = lines[0].removeprefix("::stop-commands::")
+        self.assertRegex(token, r"\A[0-9a-f]{32}\Z")
+        self.assertIn(f"::{token}::", lines)
+        stopped = lines[1 : lines.index(f"::{token}::")]
+        self.assertIn(f"  SURVIVED  {change.shown()}", stopped)
+        self.assertEqual(lines[-1], "The mutation check's word for the verdict: survived")
+
+    def test_a_closed_pull_request_changes_nothing(self) -> None:
+        self.event(pull_event(head={"sha": self.head}, body="# Review\n", state="closed"))
+        status, _, mutate = self.mutants(mutants.Result(self.cell))
+        self.assertEqual(status, 0)
+        mutate.assert_not_called()
+        self.assertEqual(self.outputs(), ["word=nothing"])
+
+    def test_a_head_that_was_not_fetched_fails_and_writes_no_word(self) -> None:
+        self.event(pull_event(head={"sha": "cd" * 20}, body="# Review\n"))
+        status, printed, mutate = self.mutants(mutants.Result(self.cell))
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("was not fetched", printed)
+        mutate.assert_not_called()
+        self.assertEqual(self.outputs(), [])
+
+    def test_the_lint_reads_a_copy_with_mains_program_read_only(self) -> None:
+        copy = self.place / "copy"
+        commands: list[list[str]] = []
+
+        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
+            del extra
+            commands.append(list(command))
+            out = next(part.split(":")[0] for part in volumes(command) if part.endswith(":/out"))
+            shutil.copy(owl_testing.LINT_PASSED, Path(out) / jobs.LINT_REPORT)
+            return 0
+
+        report = jobs.copy_lint(self.root, "owl", runner)(copy)
+        self.assertTrue(report.cells)
+        [command] = commands
+        self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertIn(f"{self.root}:/main:ro", volumes(command))
+        self.assertIn(f"{copy}:/work:ro", volumes(command))
+        self.assertEqual(command[command.index("owl") + 1 :][:2], [jobs.MAIN_AUDIT, "lint"])
+
+    def test_a_lint_that_cannot_run_or_writes_no_report_is_the_copys_error(self) -> None:
+        for status in (2, 0):
+
+            def runner(
+                command: Sequence[str], extra: Mapping[str, str], ended: int = status
+            ) -> int:
+                del command, extra
+                return ended
+
+            with self.subTest(status=status), self.assertRaises(mutants.MutantError):
+                jobs.copy_lint(self.root, "owl", runner)(self.place)
+
+    def test_a_copy_is_built_in_the_image_with_no_network(self) -> None:
+        commands: list[list[str]] = []
+
+        def capturer(command: Sequence[str]) -> mutants.Built:
+            commands.append(list(command))
+            return mutants.Built(1, "error: the end")
+
+        built = jobs.copy_build("owl", capturer)(self.place / "copy", ["A.B", "A.C"])
+        self.assertEqual(built, mutants.Built(1, "error: the end"))
+        [command] = commands
+        self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertEqual(volumes(command), [f"{self.place / 'copy'}:/work"])
+        self.assertEqual(command[-5:], ["lake", "build", "--wfail", "A.B", "A.C"])
+
+    def test_a_program_that_cannot_start_is_a_failed_build(self) -> None:
+        built = jobs.capture([str(self.place / "no-such-program")])
+        self.assertEqual(built.status, jobs.FAILED)
+        self.assertIn("could not start", built.said)
 
 
 class Lint(Runner):

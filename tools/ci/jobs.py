@@ -48,6 +48,16 @@
         The folder is read-only to the build but for .lake, so its sources and
         tooling stay as they were staged.
 
+    python3 tools/ci/jobs.py mutants --main FOLDER --staged FOLDER --work FOLDER --image IMAGE
+        The mutation check, on a review pull request. For each cell whose reviews
+        the pull request changes, make copies of the staged files in WORK, each
+        with one change to the cell's Encoding.lean, read each with main's lint,
+        and build each with the cell's cases and its reviews', in the image with
+        no network (owllib.mutants). Write the step output word, one of caught,
+        survived, nothing and unjudged, which the verdict turns into a flag for a
+        person when a change survived or could not be judged, and never into a
+        failure. The log names each change and how it ended.
+
     python3 tools/ci/jobs.py recheck --staged FOLDER [--main FOLDER] --image IMAGE
         Check what the build wrote, as data, in the image with no network, with
         both folders read-only. With --main, the compiled files of Core and the
@@ -62,13 +72,15 @@
     python3 tools/ci/jobs.py pending
         Set the commit status "verdict" on the head of the pull request in the
         event to pending, before anything is judged, so that a merge never rests
-        on a verdict older than the head and description this run reads. It
-        leaves a closed pull request alone.
+        on a verdict older than the head and description this run reads, and
+        write the kind it declares as the step output kind. It leaves a closed
+        pull request alone.
 
     python3 tools/ci/jobs.py verdict --cache FOLDER --lint-report FILE
         Repeat the checks of owl check on the pull request in the event, with
         main's code and rules and the report that main's lint wrote in the Lean
-        job, take the Lean job's result from LEAN_RESULT, give
+        job, take the Lean job's result from LEAN_RESULT and, on a review, the
+        mutation job's result and word from MUTANTS_RESULT and MUTANTS_WORD, give
         the pull request the label of the kind it declares, and set the commit
         status "verdict" on its head. The Lean job's result is not judged when
         the pull request changes the build tooling, which a person then merges.
@@ -112,6 +124,7 @@ import signal
 import subprocess
 import sys
 import tarfile
+import tempfile
 import time
 import tomllib
 from collections import deque
@@ -131,6 +144,7 @@ from owllib import (
     exported,
     lintreport,
     mirror,
+    mutants,
     pin,
     verdict,
     world,
@@ -342,6 +356,7 @@ def command_pending(
     if request.closed:
         print(f"#{request.number} is closed, so its status is left as it is")
         return 0
+    write_outputs(environ, {"kind": verdict.declared_kind(request.body)[0]})
     try:
         github(environ.get("GITHUB_REPOSITORY", "")).set_status(
             request.head, "pending", verdict.CONTEXT, PENDING_DESCRIPTION, run_link(environ)
@@ -387,6 +402,7 @@ def command_verdict(
             environ.get("LEAN_RESULT", ""),
             merged,
             tooling=examined.tooling,
+            mutated=(environ.get("MUTANTS_RESULT", ""), environ.get("MUTANTS_WORD", "")),
         )
         add, remove = decided.labels(calls.labels(request.number))
         for label in remove:
@@ -764,6 +780,90 @@ def command_build(
     return 0 if runner(build_command(arguments.staged, arguments.image), {}) == 0 else FAILED
 
 
+Capturer = Callable[[Sequence[str]], mutants.Built]
+
+
+def capture(command: Sequence[str]) -> mutants.Built:
+    """Run a command, without a shell, and return its status and the end of what it wrote."""
+    try:
+        done = subprocess.run(
+            command, capture_output=True, text=True, errors="replace", check=False
+        )
+    except OSError as error:
+        return mutants.Built(FAILED, f"{command[0]} could not start: {error}")
+    return mutants.Built(done.returncode, mutants.tail(done.stdout + done.stderr))
+
+
+def copy_lint(main: Path, image: str, runner: Runner = run) -> mutants.Linter:
+    """Return main's lint over a copy, in the image with no network: both read-only."""
+
+    def lint(copy: Path) -> lintreport.Report:
+        with tempfile.TemporaryDirectory(prefix="owl-lint-") as temporary:
+            out = Path(temporary)
+            status = runner(lint_command(main, copy, out, image), {})
+            if status not in (0, 1):
+                raise mutants.MutantError(f"main's lint could not run (status {status})")
+            try:
+                return lintreport.load(out / LINT_REPORT)
+            except lintreport.LintReportError as error:
+                raise mutants.MutantError(str(error)) from error
+
+    return lint
+
+
+def copy_build(image: str, capturer: Capturer = capture) -> mutants.Builder:
+    """Return a build of modules in a copy, in the image with no network, with warnings as errors.
+
+    The copy is the job's own, made for the build, so the build may write all of it.
+    """
+
+    def build(copy: Path, modules: Sequence[str]) -> mutants.Built:
+        return capturer(in_image(image, (f"{copy}:/work",), [*mutants.BUILD, *modules]))
+
+    return build
+
+
+def command_mutants(
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    runner: Runner = run,
+    capturer: Capturer = capture,
+) -> int:
+    """Change copies of each cell whose reviews the pull request changes, and run its cases.
+
+    It writes one word, the step output `word`, and fails only when it cannot read the
+    pull request. What it prints comes after a `stop-commands` workflow command, since
+    a build's last lines are the pull request's text.
+    """
+    try:
+        request = read_event(environ)
+        folders = () if request.closed else verdict.reviewed_cells(arguments.main, request)
+    except (VerdictError, GitError) as error:
+        print(f"jobs.py mutants: {error}")
+        return FAILED
+    results: list[mutants.Result] = []
+    with commands_stopped():
+        if not folders:
+            print("The pull request changes no cell's reviews, or is closed: nothing to change.")
+        for number, folder in enumerate(folders, start=1):
+            try:
+                result = mutants.mutate(
+                    arguments.staged,
+                    folder,
+                    arguments.work / str(number),
+                    lint=copy_lint(arguments.main, arguments.image, runner),
+                    build=copy_build(arguments.image, capturer),
+                )
+            except mutants.MutantError as error:
+                result = mutants.Result(folder, unjudged=str(error))
+            print("\n".join(result.lines()))
+            results.append(result)
+    word = mutants.word(results)
+    write_outputs(environ, {"word": word})
+    print(f"The mutation check's word for the verdict: {word}")
+    return 0
+
+
 def kernel_command(main: Path | None, staged: Path, image: str) -> list[str]:
     """Return the command that replays the staged compiled files through Lean's kernel.
 
@@ -1127,7 +1227,7 @@ def command_upload(
     return 0 if runner(plan.command, plan.environment) == 0 else FAILED
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement per argument)
     """Return the parser of the jobs' command line."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
     parser.add_argument("--root", type=Path, default=ROOT, help=argparse.SUPPRESS)
@@ -1156,6 +1256,12 @@ def build_parser() -> argparse.ArgumentParser:
     build.add_argument("--staged", type=Path, required=True, help="the staged files")
     build.add_argument("--image", required=True, help="the build image")
     build.set_defaults(handler=command_build)
+    mutate = jobs.add_parser("mutants", help="change copies of each reviewed cell, and build each")
+    mutate.add_argument("--main", type=Path, required=True, help="main's checkout, with its build")
+    mutate.add_argument("--staged", type=Path, required=True, help="the staged files")
+    mutate.add_argument("--work", type=Path, required=True, help="an empty folder for the copies")
+    mutate.add_argument("--image", required=True, help="the build image")
+    mutate.set_defaults(handler=command_mutants)
     recheck = jobs.add_parser("recheck", help="check the compiled files again, as data")
     recheck.add_argument("--main", type=Path, help="main's checkout, with its audit program")
     recheck.add_argument("--staged", type=Path, required=True, help="the built files")
