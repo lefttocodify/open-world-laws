@@ -243,6 +243,60 @@
         }
       }
     },
+    "actor": {
+      "description": "Core's Actor, written as the general rule writes an inductive type with fields: case names the constructor in kebab-case, and a body the list does not name carries the name the text gives it.",
+      "oneOf": [
+        {
+          "description": "An actor that Core's list names.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["case"],
+          "properties": {
+            "case": {
+              "description": "The actor.",
+              "enum": [
+                "head-of-state",
+                "head-of-government",
+                "cabinet",
+                "minister",
+                "lower-chamber",
+                "upper-chamber",
+                "legislature",
+                "regions",
+                "electoral-college",
+                "apex-court",
+                "courts",
+                "judicial-council",
+                "chief-prosecutor",
+                "ombudsman",
+                "audit-body",
+                "election-body",
+                "electorate",
+                "parties",
+                "person"
+              ]
+            }
+          }
+        },
+        {
+          "description": "A body the list does not name: independent-body for one independent of the others, such as a judicial appointments commission, and other for any other.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["case", "name"],
+          "properties": {
+            "case": {
+              "description": "Which kind of body.",
+              "enum": ["independent-body", "other"]
+            },
+            "name": {
+              "description": "The body, as the text names it.",
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
+    },
     "answer": {
       "description": "The cell's answer to the topic's standard question, on one date. It was computed by running the compiled encoding: evaluated, not proved.",
       "type": "object",
@@ -821,7 +875,7 @@
               }
             },
             "evidence": {
-              "description": "Citations of an authoritative statement that there is no rule, where one exists.",
+              "description": "What was read on the point and found silent: the nearest provisions, or a statement by an authority that there is no rule, where one exists. Empty where there is neither.",
               "type": "array",
               "items": {
                 "$ref": "#/$defs/citation"
@@ -1292,16 +1346,27 @@
           "description": "A body of this jurisdiction, such as a wage board.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["case", "name"],
+          "required": ["case", "actor"],
           "properties": {
             "case": {
               "description": "A body.",
               "const": "body"
             },
-            "name": {
-              "description": "The body, as the text names it.",
-              "type": "string",
-              "minLength": 1
+            "actor": {
+              "$ref": "#/$defs/actor",
+              "description": "The body, as an actor."
+            }
+          }
+        },
+        {
+          "description": "Every jurisdiction below this one by id, each for itself, as a federation leaves the age of majority to its states: from ZZ, every jurisdiction whose id continues ZZ with / or -, such as ZZ/harbour.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["case"],
+          "properties": {
+            "case": {
+              "description": "Every tier below.",
+              "const": "below"
             }
           }
         }

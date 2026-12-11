@@ -92,6 +92,57 @@ class Folders(unittest.TestCase):
                 self.assertIn(expected, problems)
 
 
+class Targets(unittest.TestCase):
+    """A delegated answer's target, as a cell file and a matrix row write it."""
+
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.folder = Path(self.temporary.name)
+
+    def tearDown(self) -> None:
+        self.temporary.cleanup()
+
+    def problems(self, target: object) -> str:
+        """Write the examples with their answer delegated to target, and return the problems."""
+        cell, matrix = example("cell.json"), example("matrix.json")
+        basis = cell["answer"]["outcome"]["basis"]
+        outcome = {"case": "delegated", "to": target, "basis": basis}
+        cell["answer"]["outcome"] = outcome
+        matrix["rows"][0]["outcome"] = outcome
+        files = {"board.json": example("board.json"), "cell.json": cell, "matrix.json": matrix}
+        for name, data in files.items():
+            path = self.folder / PLACES[name]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(data), encoding="utf-8")
+        return "\n".join(exported.check(self.folder).problems)
+
+    def test_a_target_is_a_tier_a_body_or_every_tier_below(self) -> None:
+        for target in (
+            {"case": "tier", "jurisdiction": "ZZ/harbour"},
+            {"case": "body", "actor": {"case": "legislature"}},
+            {"case": "body", "actor": {"case": "other", "name": "Agricultural Wages Board"}},
+            {"case": "body", "actor": {"case": "independent-body", "name": "Judicial Council"}},
+            {"case": "below"},
+        ):
+            with self.subTest(target):
+                self.assertEqual(self.problems(target), "")
+
+    def test_a_body_is_an_actor_the_contract_knows(self) -> None:
+        for target in (
+            {"case": "body", "name": "Agricultural Wages Board"},
+            {"case": "body", "actor": "legislature"},
+            {"case": "body", "actor": {"case": "wage-board"}},
+            {"case": "body", "actor": {"case": "other"}},
+            {"case": "body", "actor": {"case": "other", "name": ""}},
+            {"case": "body", "actor": {"case": "legislature", "name": "Assembly"}},
+            {"case": "below", "jurisdiction": "ZZ"},
+        ):
+            with self.subTest(target):
+                problems = self.problems(target)
+                self.assertIn(PLACES["cell.json"], problems)
+                self.assertIn(PLACES["matrix.json"], problems)
+
+
 class Upload(unittest.TestCase):
     def setUp(self) -> None:
         self.settings = {
