@@ -57,7 +57,7 @@ Decisions on disputes and on proposals are public and kept in the repository.
 - The keys that the merging app and the site's hosting use can be rotated from a written runbook, and are rotated after any suspected leak.
 - The `owl` command refuses to submit from a copy of the tools older than the one on `main`, so a stale fork cannot get round a fixed check.
 
-The switch is the repository variable `OWL_AUTOMERGE`, which [docs/ci.md](docs/ci.md) describes. The runbook and the version check in `owl` are not written yet. Until every check is built and the switch is on, nothing merges automatically and maintainers merge by hand.
+The switch is the repository variable `OWL_AUTOMERGE`, which [docs/ci.md](docs/ci.md) describes. `owl submit` holds the version check: it refuses a branch whose `tools/` folder is not `main`'s. The runbook is not written yet. Until every check is built and the switch is on, nothing merges automatically and maintainers merge by hand.
 
 ## Personal data
 
