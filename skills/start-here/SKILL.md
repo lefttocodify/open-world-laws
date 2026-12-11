@@ -37,7 +37,7 @@ At the start of a contribution, in a fresh checkout or before a new cell. Read [
    owl next --jurisdiction ZZ/harbour
    ```
 
-   A cell id is the jurisdiction id, a colon and the topic id, such as `ZZ/harbour:labor.annual-leave`. `--topic` lists one topic's cells.
+   A cell id is the jurisdiction id, a colon and the topic id, such as `ZZ/harbour:labor.annual-leave`. `owl next` lists 20 cells at most: its last line says how many can be claimed, and when it left some out, the `--limit` that lists them all. `--topic` lists one topic's cells.
 
 5. Find the jurisdiction's folder, as [docs/cells.md](../../docs/cells.md#the-folder) says: `ZZ/harbour` is `OWL/World/ZZ/Harbour/`. If it holds no `SOURCES.md`, the jurisdiction needs a source guide first: follow [write-source-guide](../write-source-guide/SKILL.md) instead, and stop there. Otherwise read its `SOURCES.md` and `jurisdiction.toml`.
 
