@@ -32,6 +32,7 @@
     "rule",
     "human_points",
     "cases",
+    "reviews",
     "sources",
     "notes",
     "contributors",
@@ -172,6 +173,14 @@
         "$ref": "#/$defs/case"
       },
       "minItems": 1
+    },
+    "reviews": {
+      "description": "Every review of the cell on main: one for each folder under its reviews/, sorted by number; empty when it has none.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/review"
+      },
+      "uniqueItems": true
     },
     "sources": {
       "description": "Every snapshot the cell cites; empty when it cites none.",
@@ -1028,6 +1037,23 @@
             "$ref": "#/$defs/citation"
           },
           "minItems": 1
+        }
+      }
+    },
+    "review": {
+      "description": "One review of the cell on main: a folder under its reviews/, with the number it is named after and the kind of reading its review.toml gives. The level is the ledger's, in trust: a dual-model reading never gives one.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["number", "kind"],
+      "properties": {
+        "number": {
+          "description": "The number the folder is named after: that of the issue that assigned the review.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "kind": {
+          "description": "The kind of reading, as the review's review.toml gives it: cross-read, by an account that did not write the cell; or dual-model, by a second model run from the author's own account.",
+          "enum": ["cross-read", "dual-model"]
         }
       }
     },

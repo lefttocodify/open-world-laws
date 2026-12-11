@@ -43,7 +43,7 @@ structure TopicDef where
   /-- The shape of the answer. -/
   answerShape : Json
 
-/-- What running a cell gave, and what its compiled modules say about it. -/
+/-- What running a cell gave, what its compiled modules say about it, and its reviews. -/
 structure CellRun where
   /-- The cell's folder, such as `OWL/World/ZZ/Cells/LaborMinimumWage`. -/
   folder : String
@@ -61,6 +61,8 @@ structure CellRun where
   cases : Array Json
   /-- Every snapshot it cites: jurisdiction, provision, version and language. -/
   cites : Array (String × String × String × String)
+  /-- Its reviews, as cell/1 writes them; none where it has no `reviews/` folder. -/
+  reviews : Array Json := #[]
 
 /-- Run an expression of type `String`. -/
 def evalString (e : Expr) : GenM String := do
@@ -254,6 +256,34 @@ def casesOf (ns topicNs : Name) : MetaM (Array Json) := do
         ("origin", .str (if module == author then "author" else "review")), ("review", review)])
   return found
 
+/-- A cell's reviews, as cell/1 writes them, from what each folder under its `reviews/` holds: the
+folder's name and its `review.toml`. Each is written with the number the folder is named after,
+that of the issue that assigned the review, and the kind of reading the record gives, sorted by
+number. -/
+def reviewsJson (records : Array (String × Json)) : Except String (Array Json) := do
+  let found ← records.mapM fun (folder, record) => do
+    let number := folder.toNat?.getD 0
+    unless number > 0 && toString number == folder do
+      throw s!"reviews/{folder} is not named by the number of the issue that assigned it"
+    let kind := text record "kind"
+    unless kind == "cross-read" || kind == "dual-model" do
+      throw s!"reviews/{folder}/review.toml gives the kind {kind.quote}, not cross-read or \
+        dual-model"
+    return (number, Json.mkObj [("number", natJson number), ("kind", .str kind)])
+  return (found.qsort (·.1 < ·.1)).map (·.2)
+
+/-- What each folder under a cell's `reviews/` holds: its name, and its `review.toml` as JSON.
+A cell with no `reviews/` folder has none. -/
+def reviewRecords (folder : FilePath) : IO (Array (String × Json)) := do
+  let reviews := folder / "reviews"
+  unless ← reviews.isDir do return #[]
+  let mut found := #[]
+  for entry in ← reviews.readDir do
+    let path := reviews / entry.fileName
+    if (← path.symlinkMetadata).type == .dir then
+      found := found.push (entry.fileName, ← readToml (path / "review.toml"))
+  return found
+
 /-- The folders of every cell: each `Cells/<Topic>/` folder under `OWL/World/` that holds an
 `Encoding.lean`, as paths from the root, sorted. -/
 def cellFolders : IO (Array String) := do
@@ -285,10 +315,13 @@ def runCell (cells : Std.HashMap String Name) (topics : Array TopicDef) (folder 
   cites := citesInJson run cites
   let localShape ← shapeOf (← mkAppM ``OWL.Cell.Local #[cellExpr])
   let cases ← casesOf ns topic.const.getPrefix
+  let reviews ← match reviewsJson (← reviewRecords (FilePath.mk folder)) with
+    | .ok found => pure found
+    | .error why => throwError "{folder}/{why}"
   return {
     folder, id := text run "jurisdiction" ++ ":" ++ topic.id,
     jurisdiction := text run "jurisdiction", topic, run, localShape, cases,
-    cites := cites.qsort citeBefore }
+    cites := cites.qsort citeBefore, reviews }
 
 /-- The topics whose scope the interaction records set at each jurisdiction on the export's date,
 as pairs of topic id and jurisdiction id. -/

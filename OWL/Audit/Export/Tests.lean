@@ -11,10 +11,12 @@ The second test prints the cases of Core's `Period` as the shape of a time rate 
 are also the `case` values the export writes for a period. The first writes the board of a small
 made-up registry with `boardFile`, and prints the counts of merged and done cells, and of the
 disputes the ledger records. The third reads made-up outcomes with `settlesOutcome`, the fourth
-reads the day a made-up cell reached its level with `sinceOf`, and the last writes the source record
+reads the day a made-up cell reached its level with `sinceOf`, the fifth writes the source record
 of section 1 of Zedland's Lighthouses Act, from the text mirror's own invented example, with
 `sourceRecord`, and prints whether it gives `first_published`: only a wording the mirror holds as
-its gazette first published it does.
+its gazette first published it does. The last ones print the reviews a cell file lists for made-up
+records under a cell's `reviews/`, and why the export refuses a folder or a kind of reading it does
+not know.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
 two topics:
@@ -257,5 +259,35 @@ info: first_published true, no first_published, no first_published
 -/
 #guard_msgs in
 #eval firstPublished
+
+/-- Log the reviews a cell file lists for made-up records, each the name of a folder under the
+cell's `reviews/` and its `review.toml`, or why the export refuses them. -/
+def reviewsListed (records : Array (String × Json)) : CommandElabM Unit :=
+  logInfo <| match reviewsJson records with
+    | .ok found => (Json.arr found).compress
+    | .error why => why
+
+/-- A made-up `review.toml`, with the kind of reading it gives. -/
+def reviewRecord (kind : String) : Json :=
+  Json.mkObj [("schema", "review/1"), ("kind", .str kind)]
+
+-- The reviews come in the order of the numbers their folders are named after, not of the names.
+/--
+info: [{"kind":"dual-model","number":9},{"kind":"cross-read","number":12}]
+-/
+#guard_msgs in
+#eval reviewsListed #[("12", reviewRecord "cross-read"), ("9", reviewRecord "dual-model")]
+
+/-- info: [] -/
+#guard_msgs in
+#eval reviewsListed #[]
+
+/-- info: reviews/012 is not named by the number of the issue that assigned it -/
+#guard_msgs in
+#eval reviewsListed #[("012", reviewRecord "cross-read")]
+
+/-- info: reviews/7/review.toml gives the kind "expert", not cross-read or dual-model -/
+#guard_msgs in
+#eval reviewsListed #[("7", reviewRecord "expert")]
 
 end OWL.Audit.Export.Tests

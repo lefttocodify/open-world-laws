@@ -1144,6 +1144,7 @@ One file for each merged cell, with everything its page shows. The rule is rende
 | `rule` | array of `rule_version` | The rule's dated versions, oldest first. |
 | `human_points` | array of `human_point` | Every point the encoding leaves to a person. |
 | `cases` | array of `case` | The worked examples. |
+| `reviews` | array of `review` | Every review of the cell on main, one for each folder under its `reviews/`, by number; empty when it has none. |
 | `sources` | array of `source` | Every snapshot the cell cites; empty when it cites none, as a cell that rests on searches alone. |
 | `notes` | string or null | NOTES.md, the author's reading notes, as Markdown; null if the file is empty. The site shows them as the author's. |
 | `contributors` | array of `contributor` | Every ledger entry for the cell; empty while the ledger holds no entry for it. |
@@ -1218,7 +1219,18 @@ Each entry of `cases`. One worked example: a theorem the Lean kernel has checked
 | `origin` | one of `author`, `review` | Who wrote it: author, in the cell's Cases.lean, or review, in a folder under reviews/. |
 | `review` | string or null | For a review case, the folder under reviews/ it is in; null otherwise. |
 
-A review's folder is named after the issue that assigned the review, by its number alone, such as `reviews/12/`, and its `Cases.lean` declares its cases in the cell's namespace. A merged review holds only cases that pass. The cases of a review do not by themselves mean a second reading: what kind of reading it was, and the level it gives the cell, are the ledger's, in `trust` and `contributors`.
+A review's folder is named after the issue that assigned the review, by its number alone, such as `reviews/12/`, and its `Cases.lean` declares its cases in the cell's namespace. A merged review holds only cases that pass. The cases of a review do not by themselves mean a second reading: what kind of reading it was is in `reviews`, and the level it gives the cell is the ledger's, in `trust` and `contributors`.
+
+#### `review`
+
+Each entry of `reviews`. One review of the cell on main: a folder under its `reviews/`, whatever revision it read.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `number` | integer | The number the folder is named after: that of the issue that assigned the review, which its `review.toml` gives as `assignment`. |
+| `kind` | `cross-read` or `dual-model` | The kind of reading, as its `review.toml` gives it: a cross-read, by an account that did not write the cell, or a dual-model reading, by a second model run from the author's own account. |
+
+A review is listed once it is on main, whether or not the ledger has recorded it. The level is still the ledger's alone, in `trust`, and a dual-model reading never gives one.
 
 #### `source`
 
@@ -1368,6 +1380,7 @@ Where the design left a point open, version 1 settles it as follows. Each can ch
 - **Fixed text.** The notice and the licence terms are constants in the schemas, so no file can leave them out.
 - **Self-contained schemas.** Each schema holds every definition it uses, so each file can be validated alone. A definition used by several schemas is repeated, and a unit test checks that the copies are the same.
 - **Review cases.** Cases from a review are listed like the author's, as theorems, with the folder under `reviews/` that holds them. They do not by themselves mean a second reading.
+- **Reviews.** `reviews` lists each review folder on main with the kind of reading its `review.toml` gives, so a page can say whether a cell has been reviewed, and how, before the ledger records the review. It gives no level.
 
 ### Left out of version 1
 
