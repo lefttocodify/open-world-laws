@@ -69,3 +69,62 @@ Twenty-two cases, written from the text alone and committed with the provisions 
 - The seats of the Senate, three cases: where the cell gives a size, it is not one exact number, on 21 June 1985, on 19 May 2026 and on 3 July 2026.
 
 No case names a branch, the words of a blocker or a citation, and none gives the Senate a number of seats.
+
+## After the encoding was read
+
+All twenty-two cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases, `831c897`, was made before the encoding was opened, and it is the first of this review's two commits.
+
+The cell answers as the cases expected. It has two versions. Until 20 June 1985 the seats of the Congress are undetermined, with a gap that names the electoral rules of 1977, so the two cases on those days hold because the cell gives no seats. From 21 June 1985 the Congress has exactly 350 seats. On every day each chamber's term is four years, with no age and no limit of terms, and the upper chamber is described and not written as absent.
+
+Three things in the cell's answer are pinned by no case of the reader's. They make no case fail, and each is a point the reader's notes had left open:
+
+- The seats of the Senate. The cell writes them as undetermined on every day, with two gaps and a fact: the norms that fix which the provinces are, the Statutes of Autonomy, and the population of each Comunidad Autónoma, by the census of article 165.4 from 21 June 1985. Until 20 June 1985 it adds the gap for the electoral rules of 1977. The reader's notes left open whether the seats are `noRule`, a size or undetermined. The three cases on the point say only that they are not one exact number, and they hold because the cell gives no size.
+- What else ends a mandate. The cell's tenure has the four years and nothing that ends with an actor, and its notes say that the end of the mandate by dissolution is left to the notes.
+- The Senators that the Comunidades Autónomas designate. The cell gives the Senate's term as four years for every Senator, on article 69.6, and its notes say that the period of a designation is set by the Statutes of Autonomy, which the mirror does not hold. The gap for the Statutes is on the seats and not on the term. The reader's two cases on the Senate's term hold for four years and for an answer that gives no term.
+
+One thing the reader saw in the text that the cell's notes do not take up. It changes no part of the answer:
+
+- The cell's first search looks for a list of the provinces and finds none, and the cell's gap names the norms that fix which the provinces are. Article 162 of the Organic Law 5/1985 does give their number: of 350 Diputados, two go to each province, one each to Ceuta and Melilla, and «Los doscientos cuarenta y ocho Diputados restantes» are shared out by population, which leaves a hundred for the provinces, two each. The number of Senators still cannot be read from the text: no provision in the mirror says how many of the provinces are island provinces, which elect by island and not four each, or which the Comunidades Autónomas are.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites fifteen quotes from eight snapshots: articles 66, 68, 69 and 141 of the Constitution and its eighth transitional provision, each in the wording of 29 December 1978, and articles 161, 162 and 165 of the Organic Law 5/1985 in the wording of 21 June 1985. The reader listed all eight. The reader alone listed nineteen more, and `review.toml` says of each why it bears on the rule or does not.
+
+The cell's notes quote or name eight of the nineteen and come to the same view of each: the wordings of 2026 of article 69 of the Constitution and of articles 161 and 165 of the Organic Law 5/1985, that law's repealing and final provisions, and articles 1 and 18 of the Standing Orders of the Senate in their first wording, and article 115 of the Constitution inside a quote. They do not name eleven: articles 67, 78 and 116 of the Constitution, article 22 of the Standing Orders of the Congress in two wordings, article 166 and the first transitional provision of the Organic Law 5/1985, and, of the Standing Orders of the Senate, the later wordings of articles 1 and 18 and article 46. None of the eleven changes a part of the answer. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list, in the mirror: the first transitional provision of the Organic Law 2/1980 on referendums, which names the electoral rules of 1977 as the ones applicable until the electoral law, and the final provision of the Constitution. Read for this review, each has the words the notes quote.
+
+## Citations
+
+Each of the cell's fifteen quotes was searched for, whole, in its snapshot at the pinned commit `9d06deb7375a`. All fifteen are there once as written.
+
+- `c66`: article 66.1 of the Constitution. It supports two chambers.
+- `c68seats`, `c68population` and `c68term`: paragraph 1, the last sentence of paragraph 2 and paragraph 4 of article 68. They support the range of 300 to 400 Diputados, that the Congress is the chamber shared out by population, and the four years.
+- `c69territory`, `c69provinces`, `c69islands`, `c69cities`, `c69designated` and `c69term`: paragraphs 1, 2, 4, 5 and 6 of article 69 and part of paragraph 3. They support that the Senate is the other chamber, the parts that make up its number, and the four years. Each is once in the wording of 20 May 2026 too: the quote of paragraph 3 stops before the list of islands that the new wording changes.
+- `c141`: the second sentence of article 141.1. It supports that the provinces are presupposed and their limits left to an organic law.
+- `cdt8`: paragraph 3 of the eighth transitional provision, to the words «las normas vigentes con anterioridad». It supports that elections followed the earlier rules until the law developed articles 68 and 69.
+- `l161`: the first sentence of article 161.1 of the Organic Law 5/1985; `l162`: article 162.1; `l165`: the last sentence of article 165.4. They support the provincial constituencies, the 350 Diputados and the census that counts the designated Senators. The quotes of articles 161 and 165 are once in the wordings of 3 July 2026 too.
+
+Each version cites each provision in the wording in force on its first day.
+
+The three searches that the cell's notes report were made at the pin of that time, `b09dbad`, over 29 norms. They were run again at that pin and at `9d06deb7375a`, over 33 norms. At the old pin each names what the notes say. At the new pin the first and the third name the same, and the second names one provision more, the single article of the law published as BOE-A-2015-8167, for the Tribunal Superior de Justicia de Andalucía; it lists no Comunidad Autónoma. No Statute of Autonomy and no list of provinces is among the 33 norms.
+
+## The mutation check
+
+`owl review --mutants` found seven places to change and made eight changes: the first day of each of the two versions, one day later; the 350 seats, one up; and the four years of each chamber in each version, one up, and those of the Congress in the first version one down as well. All eight were caught. The check runs the cell's cases and this review's against each change.
+
+This review's twenty-two cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change: the two first days one day later, the 350 seats one up and one down, and each of the four terms one year up and one year down, twelve in all. They notice ten. They do not notice the Senate's term in the first version, up or down: the reader's two cases on the Senate's term are on 21 June 1985 and at the end of 2026. A case that says that the Senators serve four years on 29 December 1978, where the cell gives the term, would have caught both.
+
+The cell's own cases, run alone in the same way, notice all twelve.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The electoral rules of 1977, the Statutes of Autonomy and the norms that fix the provinces. The mirror holds none of them, and the reader read none anywhere else.
+- How many members the chambers that approved the Constitution had, and the day they were dissolved.
+- The days of the wordings of 2026, which are the mirror's.
+- Article 155 and the seventh additional provision of the Organic Law 5/1985 beyond the lines named above, and the other provisions that the searches name and the notes above do not list as read.
