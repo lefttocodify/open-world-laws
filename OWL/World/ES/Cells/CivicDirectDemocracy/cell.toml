@@ -1,0 +1,11 @@
+# Spain's direct democracy cell. The Constitution of 1978, articles 79, 87, 92, 134, 166 and 168
+# and the articles that leave a matter to an organic law; the Organic Law 3/1984 on the popular
+# legislative initiative, articles 2, 3, 7 and 13; and the Congress's Standing Orders of 1982,
+# articles 126 and 127.
+schema = "cell-toml/1"
+id = "ES:civic.direct-democracy"
+topic = "civic.direct-democracy"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
