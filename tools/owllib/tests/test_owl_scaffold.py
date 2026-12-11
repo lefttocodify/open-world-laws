@@ -1,4 +1,4 @@
-"""Tests for owl new-cell and owl new-guide, which fill in the templates in templates/."""
+"""Tests for owl new-cell, owl review and owl new-guide, which fill in templates/."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from owllib import cli, ids, scaffold
+from owllib import cli, ids, jsonschema, scaffold
 from owllib.tests import owl_testing
 
 REPOSITORY = owl_testing.TOOLS.parent
@@ -59,6 +59,19 @@ name = "Antarctica"
 own_law = false
 """
 ANNUAL_LEAVE = "/-!\n# Annual leave, version 1\n\nThe topic.\n-/\n"
+REVIEWED = "ZZ/harbour:labor.minimum-wage"
+REVIEWED_FOLDER = "OWL/World/ZZ/Harbour/Cells/LaborMinimumWage"
+REVIEW_FOLDER = f"{REVIEWED_FOLDER}/reviews/41"
+REVIEW_FILES = ("Cases.lean", "NOTES.md", "review.toml")
+READ_AT = "1" * 40
+MERGED_CELL = """schema = "cell-toml/1"
+id = "ZZ/harbour:labor.minimum-wage"
+topic = "labor.minimum-wage"
+topic_version = 1
+covers_from = "2026-01-01"
+languages = ["en"]
+needs = []
+"""
 
 
 class Rendering(unittest.TestCase):
@@ -256,6 +269,97 @@ class NewCell(World):
         status, output = self.owl("new-cell", CELL, "--from", "2026-01-01")
         self.assertEqual(status, cli.FAILED)
         self.assertEqual(output, f"owl new-cell: {FOLDER}/ is there already\n")
+
+
+class NewReview(World):
+    def setUp(self) -> None:
+        super().setUp()
+        owl_testing.write(self.root, {f"{REVIEWED_FOLDER}/cell.toml": MERGED_CELL})
+
+    def record(self) -> dict[str, object]:
+        return tomllib.loads(self.read(f"{REVIEW_FOLDER}/review.toml"))
+
+    def test_the_three_files(self) -> None:
+        written = scaffold.new_review(self.root, REVIEWED, 41, "Claude Opus 5.5", READ_AT)
+        self.assertEqual(written, [f"{REVIEW_FOLDER}/{name}" for name in REVIEW_FILES])
+        record = self.record()
+        self.assertEqual(
+            record,
+            {
+                "schema": "review/1",
+                "cell": REVIEWED,
+                "assignment": 41,
+                "kind": "cross-read",
+                "model": "Claude Opus 5.5",
+                "commit": READ_AT,
+                "provisions": [],
+                "unmatched": [],
+                "mismatches": [],
+            },
+        )
+        contract = REPOSITORY / "tools" / "schemas" / "review.schema.json"
+        self.assertEqual(jsonschema.Validator(jsonschema.load(contract)).errors(record), [])
+        namespace = "OWL.World.ZZ.Harbour.Cells.LaborMinimumWage"
+        cases = self.read(f"{REVIEW_FOLDER}/Cases.lean")
+        self.assertTrue(cases.startswith(f"import {namespace}.Encoding\n"))
+        self.assertIn(f"namespace {namespace}\n", cases)
+        self.assertIn("open OWL OWL.Topics.Labor.MinimumWage.V1\n", cases)
+        self.assertIn(f"    owl review {REVIEWED} --assignment 41 --score\n", cases)
+        self.assertFalse([line for line in cases.splitlines() if line.startswith("theorem")])
+        for name in REVIEW_FILES:
+            with self.subTest(file=name):
+                text = self.read(f"{REVIEW_FOLDER}/{name}")
+                self.assertIn(INVENTED, text)
+                self.assertNotIn("{{", text)
+                self.assertTrue(text.endswith("\n") and not text.endswith("\n\n"))
+
+    def test_a_dual_model_reading_by_a_model_whose_name_needs_escaping(self) -> None:
+        scaffold.new_review(self.root, REVIEWED, 41, 'A "new" model\\', READ_AT, dual_model=True)
+        record = self.record()
+        self.assertEqual((record["kind"], record["model"]), ("dual-model", 'A "new" model\\'))
+
+    def test_refusals(self) -> None:
+        cases = {
+            ("ZZ:labor.minimum-wage", 41, "M", READ_AT): "is not a merged cell",
+            ("ZZ/harbour-labor.minimum-wage", 41, "M", READ_AT): "is not a cell id",
+            (REVIEWED, 0, "M", READ_AT): "the number of an issue",
+            (REVIEWED, 41, " ", READ_AT): "--model",
+            (REVIEWED, 41, "M", "main"): "is not a commit",
+        }
+        for (cell, assignment, model, commit), reason in cases.items():
+            with (
+                self.subTest(cell=cell, assignment=assignment, model=model, commit=commit),
+                self.assertRaisesRegex(scaffold.ScaffoldError, reason),
+            ):
+                scaffold.new_review(self.root, cell, assignment, model, commit)
+        self.assertFalse((self.root / REVIEW_FOLDER).exists())
+
+    def test_a_review_that_is_there_already(self) -> None:
+        owl_testing.write(self.root, {f"{REVIEW_FOLDER}/NOTES.md": "# Notes\n"})
+        with self.assertRaisesRegex(scaffold.ScaffoldError, "is there already"):
+            scaffold.new_review(self.root, REVIEWED, 41, "M", READ_AT)
+        self.assertEqual(self.read(f"{REVIEW_FOLDER}/NOTES.md"), "# Notes\n")
+
+    def test_a_cell_whose_declaration_gives_no_topic_version(self) -> None:
+        owl_testing.write(self.root, {f"{REVIEWED_FOLDER}/cell.toml": f'id = "{REVIEWED}"\n'})
+        with self.assertRaisesRegex(scaffold.ScaffoldError, "gives no topic_version"):
+            scaffold.new_review(self.root, REVIEWED, 41, "M", READ_AT)
+
+    def test_the_command(self) -> None:
+        owl_testing.init(self.root)
+        read_at = owl_testing.commit(self.root, {}, "main")
+        model = ("--model", "Claude Opus 5.5")
+        status, output = self.owl("review", REVIEWED, "--assignment", "41", *model)
+        self.assertEqual(status, 0, output)
+        self.assertIn(f"{REVIEW_FOLDER}/review.toml", output)
+        self.assertIn(f"The cell is read at {read_at[:12]}, where your branch left main.", output)
+        self.assertEqual(self.record()["commit"], read_at)
+        status, output = self.owl("review", REVIEWED, "--assignment", "41", *model)
+        self.assertEqual(status, cli.FAILED)
+        self.assertEqual(output, f"owl review: {REVIEW_FOLDER}/ is there already\n")
+        status, output = self.owl("review", REVIEWED, "--assignment", "42")
+        self.assertEqual(status, cli.FAILED)
+        self.assertEqual(output, "owl review: name the model that does the reading, with --model\n")
 
 
 class NewGuide(World):

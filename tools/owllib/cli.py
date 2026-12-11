@@ -24,6 +24,7 @@ from owllib import (
     pin,
     request,
     scaffold,
+    scoring,
     submission,
     world,
 )
@@ -48,11 +49,7 @@ class Pending:
 PENDING: dict[str, Pending] = {
     "review-next": Pending(
         "Be assigned a cell to cross-read",
-        "the assignment of cross-reads, and the format of a cell's reviews/ folder",
-    ),
-    "review": Pending(
-        "Run the cross-read of the cell you were assigned",
-        "the assignment of cross-reads, and the format of a cell's reviews/ folder",
+        "the issue form that asks for a cross-read, and the job that assigns one",
     ),
     "refresh": Pending(
         "Show which of a cell's provisions have a newer version in the mirror",
@@ -277,6 +274,58 @@ def command_new_guide(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def command_review(arguments: argparse.Namespace) -> int:
+    """Write the three files of a review of a merged cell, or run its cases with --score.
+
+    The review is read at the commit where your branch left main. With --score, the
+    cell's encoding is built and the review's cases run against it: each that fails is
+    listed with what the encoding answered, and a mismatch is drafted for review.toml.
+    """
+    if arguments.score:
+        return review_score(arguments)
+    if arguments.model is None:
+        print("owl review: name the model that does the reading, with --model")
+        return FAILED
+    repository = Repository(arguments.root)
+    try:
+        commit = default_base(repository, repository.resolve("HEAD"))
+        written = scaffold.new_review(
+            arguments.root,
+            arguments.cell,
+            arguments.assignment,
+            arguments.model,
+            commit,
+            dual_model=arguments.dual_model,
+        )
+    except (GitError, scaffold.ScaffoldError, world.WorldError) as error:
+        print(f"owl review: {error}")
+        return FAILED
+    print("\n".join(written))
+    print(
+        f"The cell is read at {commit[:12]}, where your branch left main. Before you open its "
+        "Encoding.lean, Cases.lean and NOTES.md, list in review.toml the provisions you find, "
+        "and write your cases in Cases.lean. Then run them: owl review "
+        f"{arguments.cell} --assignment {arguments.assignment} --score"
+    )
+    return 0
+
+
+def review_score(arguments: argparse.Namespace) -> int:
+    """Run a review's cases against the encoding; list them and draft each mismatch."""
+    try:
+        scores = scoring.score(arguments.root, arguments.cell, arguments.assignment)
+    except scoring.ScoreError as error:
+        print(f"owl review: {error}")
+        return FAILED
+    print("\n".join(scoring.listing(scores)))
+    found = scoring.mismatches(scores)
+    if found:
+        print(f"\n{scoring.DRAFT_NOTE}")
+        for case in found:
+            print(f"\n{scoring.draft(case)}")
+    return 0 if all(case.holds for case in scores) else FAILED
+
+
 def command_submit(arguments: argparse.Namespace) -> int:
     """Check the branch, push it, and open its pull request as a draft, its template filled in."""
     repository = Repository(arguments.root)
@@ -433,6 +482,34 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
     )
     new_guide.add_argument("jurisdiction", help="the jurisdiction id, such as US-WA/seattle")
     new_guide.set_defaults(handler=command_new_guide)
+
+    review = commands.add_parser(
+        "review",
+        help="write a review's three files from the template, or run its cases with --score",
+        description=command_review.__doc__,
+    )
+    review.add_argument("cell", help="the merged cell read, such as ZZ:labor.minimum-wage")
+    review.add_argument(
+        "--assignment",
+        type=int,
+        required=True,
+        metavar="N",
+        help="the number of the issue that assigned the reading, which names the review's folder",
+    )
+    review.add_argument(
+        "--model", help="the model that does the reading, as your commits' trailers name it"
+    )
+    review.add_argument(
+        "--dual-model",
+        action="store_true",
+        help="a dual-model reading, from the cell's author's account, which a maintainer assigns",
+    )
+    review.add_argument(
+        "--score",
+        action="store_true",
+        help="run the review's cases against the encoding, and draft each mismatch",
+    )
+    review.set_defaults(handler=command_review)
 
     submit = commands.add_parser(
         "submit",

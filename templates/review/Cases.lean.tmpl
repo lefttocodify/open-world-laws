@@ -1,0 +1,27 @@
+import {{namespace}}.Encoding
+
+/-!
+# {{owner}} {{subject}}: the cases of review {{assignment}}
+
+Each case is a theorem that the kernel checks, written from the text before the cell's
+`Encoding.lean`, `Cases.lean` and `NOTES.md` were read.
+{{invented}}
+-/
+
+namespace {{namespace}}
+
+open OWL {{topic_module}}
+
+/-
+Write at least eight cases here, from the text alone, then delete this comment. Each is a
+`theorem` proved by `decide` or `decide +kernel`, with a name the cell's own files do not use:
+the standard question on a date of each version of the law, each exception and each boundary.
+Then run them against the encoding:
+
+    owl review {{cell}} --assignment {{assignment}} --score
+
+A case the encoding fails is a mismatch, recorded in `review.toml`. It stays here only if the
+encoding is fixed.
+-/
+
+end {{namespace}}
