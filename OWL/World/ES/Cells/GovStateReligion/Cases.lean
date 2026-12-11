@@ -39,14 +39,17 @@ theorem no_state_religion_in_1979 :
   decide +kernel
 
 /-- Under the Constitution alone, whether an office could require its holder to profess a
-religion is left to a person. -/
-theorem a_belief_for_an_office_was_left_to_a_person :
+religion is left to a person, and Law 44/1967, in force then, is missing from the mirror. -/
+theorem a_belief_for_an_office_was_open_in_1979 :
     (cell.standard day1979).2.value?.map (·.tests.stops) =
       some [.human a16declare "obligado a declarar sobre su ideología, religión o creencias"
         "Whether articles 14 and 16.2, with article 23.2, forbid an office to require its \
           holder to profess a religion: no article requires a belief for any office, and none \
-          forbids such a requirement in so many words."] ∧
-    isPartial (cell.standard day1979).2 = false := by
+          forbids such a requirement in so many words.",
+        .gap "Law 44/1967 of 28 June, which was in force until the repealing provision of the \
+          Organic Law on religious freedom repealed it, and which the text mirror does not \
+          hold"] ∧
+    isPartial (cell.standard day1979).2 = true := by
   decide +kernel
 
 /-- The first day the Constitution was in force is covered. -/

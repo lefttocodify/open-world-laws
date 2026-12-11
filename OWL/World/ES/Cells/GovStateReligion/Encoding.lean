@@ -6,7 +6,8 @@ import OWL.World.ES.Cells.GovStateReligion.Local
 Article 16.3 of the Constitution says that no confession has the character of the State, so the
 State has no religion. Until the Organic Law on religious freedom came into force on 13 August
 1980, no text in the mirror requires a belief for any office, and none forbids such a requirement
-in so many words: whether articles 14 and 16.2, with article 23.2, forbid it is left to a person.
+in so many words: whether articles 14 and 16.2, with article 23.2, forbid it is left to a person,
+and Law 44/1967, in force until then, is not in the mirror.
 From that day, article 1.2 of the Organic Law forbids anyone to rely on religious grounds to keep
 anyone from holding a public office, and its article 1.3 repeats that no confession has the
 character of the State.
@@ -60,7 +61,7 @@ def l1state : Cite :=
     quote := "Ninguna confesión tendrá carácter estatal." }
 
 /-- The rule under the Constitution alone: no state confession, and whether an office may require
-a belief left to a person. -/
+a belief left to a person, with a law of the time missing from the mirror. -/
 def since1978 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1978, month := 12, day := 29 }
@@ -76,7 +77,10 @@ def since1978 : Rule Local Answer :=
                 [.human a16declare "obligado a declarar sobre su ideología, religión o creencias"
                   "Whether articles 14 and 16.2, with article 23.2, forbid an office to require \
                     its holder to profess a religion: no article requires a belief for any \
-                    office, and none forbids such a requirement in so many words."] }
+                    office, and none forbids such a requirement in so many words.",
+                  .gap "Law 44/1967 of 28 June, which was in force until the repealing \
+                    provision of the Organic Law on religious freedom repealed it, and which \
+                    the text mirror does not hold"] }
             [a16state, a16declare, a14, a23] } }
 
 /-- The rule since the Organic Law on religious freedom came into force: no state confession, and
