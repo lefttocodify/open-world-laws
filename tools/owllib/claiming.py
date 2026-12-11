@@ -81,7 +81,9 @@ def next_cells(  # noqa: PLR0913  (each is one input of the command)
     cells = [cell for cell in current.open_cells(jurisdiction, topic) if cell not in taken]
     for cell in cells[:limit]:
         write(cell)
-    write(f"{min(limit, len(cells))} of {len(cells)} cells that can be claimed")
+    shown = min(limit, len(cells))
+    rest = f"; add --limit {len(cells)} to list them all" if shown < len(cells) else ""
+    write(f"{shown} of {len(cells)} cells that can be claimed{rest}")
     return 0
 
 

@@ -67,7 +67,10 @@ class Next(Commands):
         _, output = self.owl("next", "--jurisdiction", "ZZ", "--limit", "1")
         self.assertEqual(
             output.splitlines(),
-            ["ZZ:gov.head-of-state.term-limit", "1 of 2 cells that can be claimed"],
+            [
+                "ZZ:gov.head-of-state.term-limit",
+                "1 of 2 cells that can be claimed; add --limit 2 to list them all",
+            ],
         )
 
     def test_filters_that_name_nothing(self) -> None:
