@@ -1,0 +1,10 @@
+# Spain's voting-age cell. The Constitution of 1978, articles 1, 12, 56, 57 and 69, its eighth
+# transitional provision and its repealing provision, and the Organic Law on the General Electoral
+# Regime, Organic Law 5/1985, articles 1, 2 and 85.
+schema = "cell-toml/1"
+id = "ES:civic.voting-age"
+topic = "civic.voting-age"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
