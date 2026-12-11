@@ -35,12 +35,56 @@ theorem three_ways :
                 .decision .headOfState] } ]) := by
   decide +kernel
 
-/-- Three bars: a pending motion of censure, a year since the last dissolution, and a state of
-alarm, exception or siege. -/
+/-- Until 17 December 1997, three bars: a pending motion of censure, a year since the last
+dissolution, and a state of alarm, exception or siege. -/
 theorem three_bars :
-    ((cell.standard day2026).2.value?.map (·.bars.value?)) =
+    ((cell.standard { year := 1997, month := 12, day := 17 }).2.value?.map (·.bars.value?)) =
       some (some
         [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency]) := by
+  decide +kernel
+
+/-- From 18 December 1997, a fourth bar: an acting President of the Government may not propose a
+dissolution. -/
+theorem four_bars :
+    ((cell.standard day2026).2.value?.map (·.bars.value?)) =
+      some (some
+        [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency,
+          .other "Presidente del Gobierno en funciones"]) := by
+  decide +kernel
+
+/-- From 24 February 1982 the ways cite article 147.2 of the Congress's Standing Orders, and the
+day before they do not. -/
+theorem the_congress_standing_orders_from_24_february_1982 :
+    (cell.standard { year := 1982, month := 2, day := 24 }).1 = "congress" ∧
+    (cell.standard { year := 1982, month := 2, day := 24 }).2.value?.map (·.ways) =
+      some (.determined threeWays [a115, a99, a168, rc147, a62]) ∧
+    (cell.standard { year := 1982, month := 2, day := 23 }).2.value?.map (·.ways) =
+      some (.determined threeWays [a115, a99, a168, a62]) := by
+  decide +kernel
+
+/-- From 10 May 1994 the ways cite article 158.3 of the Senate's Standing Orders as well, and the
+day before they do not. -/
+theorem the_senate_standing_orders_from_10_may_1994 :
+    (cell.standard { year := 1994, month := 5, day := 10 }).1 = "congress" ∧
+    (cell.standard { year := 1994, month := 5, day := 10 }).2.value?.map (·.ways) =
+      some (.determined threeWays [a115, a99, a168, rc147, rs158, a62]) ∧
+    (cell.standard { year := 1994, month := 5, day := 9 }).2.value?.map (·.ways) =
+      some (.determined threeWays [a115, a99, a168, rc147, a62]) := by
+  decide +kernel
+
+/-- From 18 December 1997 the bars cite article 21.4 a) of the Act on the Government, and the day
+before there are three, citing the Constitution alone. -/
+theorem the_act_on_the_government_from_18_december_1997 :
+    (cell.standard { year := 1997, month := 12, day := 18 }).1 = "congress" ∧
+    (cell.standard { year := 1997, month := 12, day := 18 }).2.value?.map (·.bars) =
+      some (.determined
+        [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency,
+          .other "Presidente del Gobierno en funciones"]
+        [a115motion, a115year, a116, gov21]) ∧
+    (cell.standard { year := 1997, month := 12, day := 17 }).2.value?.map (·.bars) =
+      some (.determined
+        [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency]
+        [a115motion, a115year, a116]) := by
   decide +kernel
 
 /-- Nothing in the answer is left open or to a person. -/
