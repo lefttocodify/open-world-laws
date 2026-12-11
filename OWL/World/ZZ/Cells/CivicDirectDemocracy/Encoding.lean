@@ -7,8 +7,9 @@ From 2001 the constitution sends one kind of change to the voters, an amendment 
 and gives them no way to force a vote. From 1 September 2012 the Referendums Act 2012 lets 50,000
 voters force a referendum on an Act within 100 days of its publication, except an Act about taxes
 or the budget, and lets 10,000 voters make the Assembly vote on a proposal of theirs within six
-months. No text lets voters put a proposal of their own to a vote of the voters. The law is
-invented.
+months. The Act does not say whether the 100 days are calendar days or working days, and no text
+says how a period of days is counted, so they are days as the text counts them. No text lets
+voters put a proposal of their own to a vote of the voters. The law is invented.
 -/
 
 namespace OWL.World.ZZ.Cells.CivicDirectDemocracy
@@ -93,7 +94,7 @@ def sinceReferendumsAct : Rule Local Answer :=
               referendum :=
                 .determined
                   { signatures := .determined (.number 50000) [r2petition]
-                    period := .determined { count := 100, unit := .day } [r2petition]
+                    period := .determined { count := 100, unit := .unqualifiedDay } [r2petition]
                     steps :=
                       .determined
                         [.vote .electorate

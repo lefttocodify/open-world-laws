@@ -13,7 +13,7 @@ Zedland and its law are invented.
 
 - The rule has two dated versions: the constitution alone from 1 January 2001, and the Referendums Act with it from 1 September 2012.
 - `mandatory` is an amendment to Part 1, citing article 92, in both versions. The matter is the constitution with the extent `part`, named "Part 1" in the constitution's own words; the texts in the mirror do not say what Part 1 holds.
-- Section 2 is a `referendum`. Its period is 100 days, counted from the Act's publication. The vote that follows repeals the Act, so its threshold is the one for repeal: more than half of the votes cast. Taxes and the budget are the matters excluded, citing section 3.
+- Section 2 is a `referendum`. Its period is 100 days, counted from the Act's publication. Section 2 does not say whether they are calendar days or working days, and no Zedland text says how a period of days is counted, so they are `unqualifiedDay`, days as the text counts them. The cell does not choose the likely reading, and the answer records no blocker for the unit, since the unit says that the text leaves it open. The vote that follows repeals the Act, so its threshold is the one for repeal: more than half of the votes cast. Taxes and the budget are the matters excluded, citing section 3.
 - Section 4 is an `agenda` device. The Act gives no time to gather the signatures, so `period` is `noRule`, resting on the searches and keeping section 4 as evidence. Its steps are a deadline of 6 months and the Assembly's vote. Section 4 puts a duty on the Assembly and states no consequence if it does not vote in time, so the cell records the deadline's lapse as `unstated`. Section 3 limits only section 2, so no matter is excluded.
 - The Assembly is the legislature and its only chamber, so its vote is by `legislature`.
 - No text lets voters put a proposal of their own to a vote of the voters, so `initiative` is `noRule` in both versions. Since 2012 it keeps sections 2 and 4 as evidence: they give voters a referendum on the Assembly's Acts and a proposal to the Assembly, not a vote on their own proposal.
@@ -22,6 +22,7 @@ Zedland and its law are invented.
 
 - Zedland's constitution and acts in force at `laws.zz.example`, for "referendum", "initiative", "petition", "signatures" and "proposal": before 2012 no text lets voters force a vote, and since then only the Referendums Act does.
 - The Referendums Act 2012 and the acts in force, for a time to gather the signatures of a proposal under section 4: none is set.
+- Text mirror, ZZ at 1c07a11, every text: day, calendar, working day, business day, clear day, computation, reckon, interpretation, holiday, Saturday, Sunday, counted. No text says whether a period counted in days is in calendar days or in working days, or how such a period is counted. Section 3 of the Working Time Act 2011 says what a working day is, for the leave it gives.
 
 ## Left to a person
 

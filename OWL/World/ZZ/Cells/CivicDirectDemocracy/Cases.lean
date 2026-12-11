@@ -16,12 +16,12 @@ def day2010 : Date := { year := 2010, month := 3, day := 1 }
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
-/-- A referendum on an Act since the Referendums Act: 50,000 signatures within 100 days, a vote
-of the voters that repeals the Act by more than half of the votes cast, and never on taxes or
-the budget. -/
+/-- A referendum on an Act since the Referendums Act: 50,000 signatures within 100 days as the
+text counts them, a vote of the voters that repeals the Act by more than half of the votes cast,
+and never on taxes or the budget. -/
 def referendum2012 : Device :=
   { signatures := .determined (.number 50000) [r2petition]
-    period := .determined { count := 100, unit := .day } [r2petition]
+    period := .determined { count := 100, unit := .unqualifiedDay } [r2petition]
     steps :=
       .determined
         [.vote .electorate
@@ -57,7 +57,7 @@ theorem referendum_since_2012 :
 theorem excluded_in_any_order :
     Same.same referendum2012
       { signatures := .determined (.number 50000) [r2petition]
-        period := .determined { count := 100, unit := .day } [r2petition]
+        period := .determined { count := 100, unit := .unqualifiedDay } [r2petition]
         steps :=
           .determined
             [.vote .electorate
