@@ -28,6 +28,7 @@ OPTIONAL = {
     "#/$defs/totals/properties/jurisdictions": {"with_merged_cells"},
     "#/$defs/board_jurisdiction": {"merged_cells"},
     "#/$defs/trust": {"settles"},
+    "#/$defs/source": {"first_published"},
 }
 
 # Keywords whose values are schemas that declare data. The conditional keywords (if, then,

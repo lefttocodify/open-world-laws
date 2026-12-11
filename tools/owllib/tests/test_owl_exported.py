@@ -150,6 +150,17 @@ class BeforeTheLedger(unittest.TestCase):
         self.cell["sources"][0]["title"] = ""
         self.assertIn(f"{PLACES['cell.json']}: sources[0].title", self.problems())
 
+    def test_a_first_published_wording_says_so(self) -> None:
+        self.assertNotIn("first_published", self.cell["sources"][0])
+        self.cell["sources"][0]["first_published"] = True
+        self.assertEqual(self.problems(), "")
+
+    def test_first_published_is_never_false(self) -> None:
+        for value in (False, None, "true"):
+            with self.subTest(value=value):
+                self.cell["sources"][0]["first_published"] = value
+                self.assertIn(f"{PLACES['cell.json']}: sources[0].first_published", self.problems())
+
 
 class MergedCells(unittest.TestCase):
     """The board's counts of merged cells, which board/1 gained within its version."""

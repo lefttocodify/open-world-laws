@@ -10,8 +10,11 @@ checkout.
 The second test prints the cases of Core's `Period` as the shape of a time rate lists them, which
 are also the `case` values the export writes for a period. The first writes the board of a small
 made-up registry with `boardFile`, and prints the counts of merged and done cells, and of the
-disputes the ledger records. The third reads made-up outcomes with `settlesOutcome`, and the last
-reads the day a made-up cell reached its level with `sinceOf`.
+disputes the ledger records. The third reads made-up outcomes with `settlesOutcome`, the fourth
+reads the day a made-up cell reached its level with `sinceOf`, and the last writes the source record
+of section 1 of Zedland's Lighthouses Act, from the text mirror's own invented example, with
+`sourceRecord`, and prints whether it gives `first_published`: only a wording the mirror holds as
+its gazette first published it does.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
 two topics:
@@ -227,5 +230,32 @@ info: L1 since 2027-01-06, L2 since 2027-01-20
 -/
 #guard_msgs in
 #eval reachedOn
+
+/-- The manifest entry of section 1 of Zedland's Lighthouses Act, in part, as the text mirror's own
+invented example gives it: a wording that the mirror holds as the gazette first published it. -/
+def keepers : List (String × Json) :=
+  [("provision", .str "lighthouses-act/1"), ("version", .str "1976-03-01"),
+    ("language", .str "en"), ("norm", .str "ZZ-A-1976-5"), ("title", .str "Lighthouse keepers"),
+    ("status", .str "in-force"), ("first_published", .bool true)]
+
+/-- Log whether the source record gives `first_published`: for the entry above, for the same entry
+as a consolidated text's, which does not give it, and for one that gives it false, which the
+mirror's contract never writes. -/
+def firstPublished : CommandElabM Unit := do
+  let given (fields : List (String × Json)) : String :=
+    let record := sourceRecord "ZZ" "lighthouses-act/1" "1976-03-01" "en" (Json.mkObj fields)
+      .null .null
+    match record.getObjVal? "first_published" with
+    | .ok value => s!"first_published {value.compress}"
+    | .error _ => "no first_published"
+  let consolidated := keepers.filter (·.1 != "first_published")
+  logInfo (", ".intercalate
+    [given keepers, given consolidated, given (consolidated ++ [("first_published", .bool false)])])
+
+/--
+info: first_published true, no first_published, no first_published
+-/
+#guard_msgs in
+#eval firstPublished
 
 end OWL.Audit.Export.Tests

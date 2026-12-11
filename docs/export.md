@@ -81,7 +81,7 @@ Each cell is placed as `OWL.Placed` places it: each answer it needs is the answe
 | Claims | The claims file | `totals.claimed` and every claim are null. |
 | Names, aliases, Wikidata item, publishers, blocks, population, source guide | The registry, under `OWL/World/` | Always read. |
 | Minor units of currencies | `tools/currencies.toml` | Always read. A currency it does not list fails the cell. |
-| Sources: title, publisher, links, licence, tier, status, hashes, text | The mirror | Always read. A cited snapshot the mirror does not hold fails the cell. |
+| Sources: title, publisher, links, licence, tier, status, hashes, text, and whether a wording is as first published | The mirror | Always read. A cited snapshot the mirror does not hold fails the cell. |
 
 The ledger branch does not exist yet, and nothing writes a claims file yet, so the files the publish stage writes say both are unknown. A cell the trusted stage has not recorded yet, as just after its merge, is `merged` in the same way while the ledger exists.
 
@@ -123,6 +123,8 @@ Within version 1, `trust` in `cell/1` and `matrix/1` then gained `settles`, whic
 Within version 1, a source's `title` in `cell/1` may then be null too, as `norm`, `gazette`, `raw_sha256` and `capture_url` already may. The export copies it from the mirror's entry for the snapshot, whose contract gives a provision's heading as the publisher gives it and null where it has none, and the articles of Spain's Constitution have none. `cell/1` had required a string, so the first Spanish cells to merge made the data job fail on `main`. A file written before the change is still valid, and a reader of `cell/1` must allow for a source with no title.
 
 A period then gained a case, from Core 0.11: a day as the text counts it, `Period.unqualifiedDay`, written `{"case": "unqualified-day"}` by the one rule, as `working-day` is, in a duration's `unit`, and so in a time rate's `amount`. It is never a rate's or a time rate's `per`, which the lint refuses, since a rate per day counts no days. It adds no key. A cell uses it where neither the text nor a provision the cell cites says whether the days a duration counts are calendar days or working days ([docs/core.md](core.md#decisions-made-in-core-v0)). A shape that lists a period's cases, such as that of a time rate's `per`, lists it too, since Core's type allows it there, though no cell writes it there.
+
+Within version 1, a source in `cell/1` then gained an optional key, `first_published`, given only as true, as the text mirror's contract `texts-snapshot-entry/4` gives it: for a wording that the mirror holds as its official gazette first published it, not from a consolidated text. The export copies it from the mirror's entry for the snapshot, and writes nothing for any other source, so a file written before it is still valid. Such a wording shows only that, from the norm's first day until the provision's next version in the mirror, the publisher's record of the norm lists no later change that names the provision; a change by a norm that does not name it is not shown. So the site shows it as "as first published; the publisher's record lists no later change naming the provision", in these words, and never as the wording in force on a day.
 
 ## How long it takes
 
