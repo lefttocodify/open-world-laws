@@ -169,7 +169,7 @@ Where something is written. Every entry the report lists about a cell has one, a
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `path` | string | The file. |
-| `role` | string | What the file is: `library` (Core or a topic), `query`, `local`, `encoding` or `cases` (a cell's `Local.lean`, `Encoding.lean` or `Cases.lean`), `review-cases` (a `Cases.lean` under a cell's `reviews/`), `interactions`, `cell-toml`, `notes`, `review-notes`, `registry` (`jurisdiction.toml`) or `sources` (`SOURCES.md`). Only the Lean files are parsed. |
+| `role` | string | What the file is: `library` (Core or a topic), `query`, `local`, `encoding` or `cases` (a cell's `Local.lean`, `Encoding.lean` or `Cases.lean`), `review-cases` (a `Cases.lean` under a cell's `reviews/`), `interactions`, `cell-toml`, `notes`, `review-notes`, `review-toml` (a `review.toml` under a cell's `reviews/`), `registry` (`jurisdiction.toml`) or `sources` (`SOURCES.md`). Only the Lean files are parsed. |
 
 ### `lint_cell`
 

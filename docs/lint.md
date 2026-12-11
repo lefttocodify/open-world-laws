@@ -66,12 +66,13 @@ The lint reads the tree under `OWL/`, except `OWL/Audit/`, which is the lint its
 | | `Local.lean` | `local` | Lean, cell rules |
 | | `Encoding.lean` | `encoding` | Lean, cell rules |
 | | `Cases.lean` | `cases` | Lean, cell rules |
-| a folder under the cell's `reviews/` | `Cases.lean` | `review-cases` | Lean, cell rules |
+| a folder under the cell's `reviews/` | `review.toml` | `review-toml` | not parsed |
+| | `Cases.lean` | `review-cases` | Lean, cell rules |
 | | `NOTES.md` | `review-notes` | not parsed |
 
 A cell's folder must hold all five of its files. Any other file under `OWL/World/`, or anywhere else under `OWL/`, is rejected: the lint does not know it. A new kind of file needs a line in `Tree.lean`, and a sentence here.
 
-The format of a cell's `reviews/` folder is not settled. The lint accepts the two files above, and reads a review's `Cases.lean` as one more file of cases, in the cell's namespace, which may import the cell's `Local` and `Encoding`.
+The lint accepts the three files above in each folder under a cell's `reviews/`. It reads a review's `Cases.lean` as one more file of cases, in the cell's namespace, which may import the cell's `Local` and `Encoding`, and it does not parse `review.toml`.
 
 ## The rules for a cell
 

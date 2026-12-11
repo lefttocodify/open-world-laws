@@ -144,8 +144,8 @@
           "minLength": 1
         },
         "role": {
-          "description": "What the file is: library (Core or a topic), query, local, encoding or cases (a cell's Local.lean, Encoding.lean or Cases.lean), review-cases (a Cases.lean under a cell's reviews/), interactions, cell-toml, notes, review-notes, registry (jurisdiction.toml) or sources (SOURCES.md). Only the Lean files are parsed.",
-          "enum": ["library", "query", "local", "encoding", "cases", "review-cases", "interactions", "cell-toml", "notes", "review-notes", "registry", "sources"]
+          "description": "What the file is: library (Core or a topic), query, local, encoding or cases (a cell's Local.lean, Encoding.lean or Cases.lean), review-cases (a Cases.lean under a cell's reviews/), interactions, cell-toml, notes, review-notes, review-toml (a review.toml under a cell's reviews/), registry (jurisdiction.toml) or sources (SOURCES.md). Only the Lean files are parsed.",
+          "enum": ["library", "query", "local", "encoding", "cases", "review-cases", "interactions", "cell-toml", "notes", "review-notes", "review-toml", "registry", "sources"]
         }
       }
     },
