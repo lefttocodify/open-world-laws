@@ -87,3 +87,71 @@ Twenty-four cases, written from the text alone and committed with the provisions
 - The day before the Constitution was published is outside the cell's coverage.
 
 No case says that the answer leaves nothing open, and none looks at the name of a branch.
+
+## After the encoding was read
+
+All twenty-four cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers, in each of its three versions, the Government's initiative and a vote of the Congress by more than half of the members present with a quorum of more than half of all members, for the declaration and for the extension; thirty days as the text counts them for one declaration and sixty in all; and only liberty, habeas corpus, the home, privacy, movement, expression, assembly and strike. The versions differ in their citations alone. Once the Congress is dissolved, the vote is the standing committee's by the same majority and quorum from 24 February 1982, and before that day the declaration and the extension are undetermined with a `gap` blocker on the provisional standing orders of 1977, while the lengths and the rights stay as they are. The reader's cases expected the same.
+
+On the points the reader's notes left open, the cell's notes come to the same view on the one extension and the sixty days, on their unit, on the count of the thirty days, on the decree as an act the law obliges, on the rights that Core names more widely than the text, on the standing committee before and after 24 February 1982, and on the time before 6 June 1981. The cell lists habeas corpus beside liberty for article 17, and its notes say that Core's `habeasCorpus` is wider than article 17.4; the case on the rights holds on its second form.
+
+One thing for a person, not a mismatch:
+
+- The public-order law of 1959 in the first version. The repealing provision of the Organic Law 4/1981 repeals articles 25 to 51 of that law from 6 June 1981, and the mirror does not hold it. The cell's first version, from 29 December 1978 to 5 June 1981, answers every part as determined on the Constitution's own words, and the reader's cases, written before the encoding was read, did the same. The cell's notes name the repeal among the hits of a search and say nothing of that law under what is left to a person. What those articles said, whether they stood beside article 116 of the Constitution until they were repealed, and so whether the first version leaves written law unread, the reader could not tell from the mirror and did not decide.
+
+## Provisions that only one side found
+
+The cell cites twelve quotes from eight snapshots: articles 55, 79 and 116 of the Constitution, articles 13, 14 and 15 of the Organic Law 4/1981, and articles 78 and 79 of the Standing Orders of the Congress in their wording of 1982. The reader listed all eight. The reader alone listed thirty-eight more, and `review.toml` says of each why it bears on the rule or does not: articles 17 to 21, 28, 37 and 78 of the Constitution, its final provision and its repealing provision; articles 1, 16 to 18, 20 to 23 and 32 of the Organic Law 4/1981 and its repealing and final provisions; articles 57, 58, 90, 162, 163 and 165 of the Standing Orders of the Congress, their first final provision and their repealing provision, with the wordings of 2025 of articles 57, 162, 163 and 165 and the wordings of 2011 and 2025 of article 79; and article 5 of the Government Act in its three wordings.
+
+The cell's notes say what each of them says and come to the same view, but for two that they do not name: the repealing provision of the Constitution, which bears on the point above, and article 58 of the Standing Orders of the Congress, which applies the plenary's rules to the standing committee. The cell's notes reach the standing committee's quorum and majority through the words of articles 78.1 and 79.1 themselves, so the answer does not need article 58; review 109 said the same of the decree cell. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list: articles 63, 117 and 169 of the Constitution, on war, military jurisdiction and reform, and its articles 30 and 135, which their searches for other words named; articles 2 and 24 to 31 of the Organic Law 4/1981, which the reader read and did not list, and its articles 4 to 11, on the state of alarm, of which the reader read two at their last lines; articles 122, 123 and 164 of the Standing Orders of the Congress; article 69 of the Standing Orders of the Senate, article 5 of the Civil Code, article 185 of the Organic Law of the Judiciary and article 80 of the Organic Law of the Constitutional Court, on how periods of days are counted; and the provisions on effects and on the state of siege in the organic laws on referendums, the Defensor del Pueblo, the judiciary and national defence, which the reader read at the lines the searches named.
+
+## Citations
+
+Each of the cell's twelve quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`, and each is there once:
+
+- `a116`: the first sentence of article 116.3 of the Constitution. It supports the Government's declaration and the Congress's prior authorisation. As the cell's notes say, it does not name who asks.
+- `a116length`: the second sentence of article 116.3. It supports the thirty days, the extension by the same requirements and, with one extension, the sixty days, a figure that is in no quote, as the cell's notes say.
+- `a116dissolved`: the second paragraph of article 116.5. It supports the standing committee's taking on of the Congress's powers.
+- `a79quorum` and `a79majority`: article 79.1, whole, and article 79.2 up to «miembros presentes». They support the quorum and the majority of the Congress's vote.
+- `a55` and `a55keep`: the two sentences of article 55.1. They support the list of rights and the keeping of article 17.3.
+- `lo13`: the end of article 13.1 of the Organic Law 4/1981. It supports the Government's request.
+- `lo14`: article 14, whole. It supports that the decree follows the authorisation as an act the law obliges.
+- `lo15`: article 15.3, up to «la prórroga de aquél». It supports the Government's request for the extension.
+- `rc79`: article 79.1 of the Standing Orders of the Congress in its wording of 24 February 1982, up to «del órgano correspondiente». It supports the standing committee's majority. Its words are once in the wordings of 1 September 2011 and 31 July 2025, so the cell needs no later version, as its notes say.
+- `rc78`: article 78.1, whole, in its only wording. It supports the standing committee's quorum.
+
+The searches that the cell's notes report were run again at `a23bcefb8931`. In all 28 norms, `estado de excepción`, `estados de excepción`, `estado de alarma`, `estado de sitio`, `excepción y sitio`, `Diputación Permanente`, `ciento dieciséis` and `116 de la Constitución` name the provisions the notes list. In the five norms the notes name, `emergencia`, `catástrofe`, `calamidad`, `guerra`, `orden público`, `suspen`, `prorrog` and `prórroga` name the provisions the notes list, and `mayoría` names no provision of the Organic Law 4/1981. Of the terms on counting days, `plazos señalados por días`, `de fecha a fecha` and `hábil` name article 5 of the Civil Code, article 90 of the Standing Orders of the Congress and article 69 of the Standing Orders of the Senate, which say what the notes say, as do article 185 of the Organic Law of the Judiciary and article 80 of the Organic Law of the Constitutional Court; the other hits of those terms were counted by norm and not read one by one. `mayoría simple` names the provisions the notes list; the lines of the Standing Orders of the Congress were read, and those of the other norms were not.
+
+## The mutation check
+
+`owl review --mutants` found nine places to change and made eight changes, the most it makes for one cell. All eight were caught:
+
+- the half of the majority of the members present, numerator one up: caught;
+- the half of the quorum, numerator one up: caught;
+- the thirty days, one up: caught;
+- the sixty days, one up: caught;
+- the condition of the exception for a dissolved Congress, negated, in the versions before 24 February 1982 and in the version from that day: caught, twice;
+- the first day of the first version, one day later: caught;
+- the first day of the second version, one day later: caught.
+
+The place it did not change is the first day of the third version.
+
+This review's cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, at all nine places. They notice seven. They do not notice two: the first day of the second version, one day later, since the answer is the same on both sides of 6 June 1981 and the versions differ in their citations alone; and the first day of the third version, one day later, since no case of the reader's is on a dissolved Congress on 24 February 1982. The cell's own cases were run the same way against those two changes: `the_organic_law_from_6_june_1981` notices the first and `the_standing_orders_from_24_february_1982` the second.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado and of the bulletin of the Cortes Generales. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The day the Standing Orders of the Congress came into force. Their first final provision ties it to a publication in the bulletin of the Cortes Generales, which the mirror does not hold; the mirror's record gives 24 February 1982.
+- The provisional standing orders of the Congress of 13 October 1977. The mirror does not hold them, so how the standing committee voted before 24 February 1982 could not be read; the cell and the reader both leave it as a gap.
+- The public-order law of 30 July 1959. The mirror does not hold it, so what its articles 25 to 51 said, and whether they bore on a state of exception between 29 December 1978 and 5 June 1981, could not be read.
+- Whether a new declaration may follow the sixty days. No text in the mirror says, the topic asks how long an emergency may last with every renewal, and neither the cell nor the reader went further.
+- The hits of the cell's searches on counting days and on `mayoría simple` beyond the provisions named above.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cited articles and the fact on dissolution from `cell.toml` and `Local.lean` before the search, and the five conventions from the assignment, which settle the two steps, the majority, the unit of the days and the naming of the rights; so on those points the cases test that the cell keeps to the conventions, and the points the reader came to alone are the one extension and the sixty days, the list of rights from article 55.1, the keeping of article 17.3, and what dissolution changes and leaves.
