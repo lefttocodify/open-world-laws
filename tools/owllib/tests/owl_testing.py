@@ -14,13 +14,17 @@ its lines texts-snapshot-entry/1: it shows that the reader still reads the first
 versions.
 
 fixtures/texts-markers/ holds the files of fixtures/texts and five snapshot files
-more, with its parts moved to texts-manifest-jurisdiction/3, as the mirror moved its
-own at commit 8fda205; its lines follow texts-snapshot-entry/3. Three of the five
-are Zedland's archives-act/6, copied byte for byte from that commit, with the lines
-that list them there: a wording, a marker, then a wording. Two were made up for
-these tests and are in no commit of the mirror: archives-act/8, a wording, then a
-marker as its last version. No commit of the mirror holds the whole fixture, so its
-pin names the commit it was made from, with the hash of its own manifest.json.
+more, with its parts moved to texts-manifest-jurisdiction/4, as the mirror's own are
+at commit da24ebd; its snapshot lines follow texts-snapshot-entry/3. Three of the
+five are Zedland's archives-act/6, copied byte for byte from that commit, with the
+lines that list them there: a wording, a marker, then a wording. Its one file of cut
+entries is copied from that commit too: the record of the Archives Act, ZZ-A-2024-12,
+which lists the wording of archives-act/6 that the marker stands for, which the page
+gives for 2026-01-01, and archives-act/7, which the cut left out whole. Two snapshot
+files were made up for these tests and are in no commit of the mirror:
+archives-act/8, a wording, then a marker as its last version, which the record does
+not list. No commit of the mirror holds the whole fixture, so its pin
+names the commit it was made from, with the hash of its own manifest.json.
 """
 
 from __future__ import annotations
@@ -64,14 +68,15 @@ FIRST_VERSIONS = FIXTURES / "texts-82fc4de"
 FIRST_VERSIONS_MANIFEST_SHA256 = "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
 FIRST_VERSIONS_SNAPSHOTS = snapshot_files(FIRST_VERSIONS)
 
-# The fixture with markers, in version 3, made from commit 8fda205 and fixtures/texts.
+# The fixture with markers and cut entries, in version 4, made from commit da24ebd and
+# fixtures/texts.
 MARKERS = FIXTURES / "texts-markers"
-MARKERS_MANIFEST_SHA256 = "ce8ac7914e75c78641706087dc5581afd20df733d304a585ba1f4e49ede36b20"
+MARKERS_MANIFEST_SHA256 = "efa3c5cb738a2c8e36c4de9076f8282c091878a82093f4a25d1266dae0a5bda2"
 MARKERS_PIN = Pin(
     repo="lefttocodify/open-world-texts",
-    commit="8fda2057b1a5e385d55bb6fdd6f04aef95d1c358",
+    commit="da24ebdf7c6fcb5a404e8bd1fad1172576783572",
     manifest_sha256=MARKERS_MANIFEST_SHA256,
-    pinned_at="2026-12-11T13:19:37Z",
+    pinned_at="2026-12-11T14:08:14Z",
 )
 MARKERS_SNAPSHOTS = snapshot_files(MARKERS)
 # A marker between two wordings of archives-act/6, and the wordings on either side.
@@ -81,6 +86,10 @@ AFTER_MARKER = "ZZ/archives-act/6@2026-01-01.en.md"
 # A wording of archives-act/8, and the marker that is its last version.
 BEFORE_LAST_MARKER = "ZZ/archives-act/8@2024-07-01.en.md"
 LAST_MARKER = "ZZ/archives-act/8@2026-07-01.en.md"
+# The Archives Act, whose record lists the wording a marker stands for, and the section
+# that its cut left out whole.
+ARCHIVES_ACT = "ZZ-A-2024-12"
+LEFT_OUT_WHOLE = "archives-act/7"
 AUTHOR = "Test Author"
 AUTHOR_EMAIL = "test@example.org"
 # Reports of the lint, from the examples of its contract: one that passed, and one that
