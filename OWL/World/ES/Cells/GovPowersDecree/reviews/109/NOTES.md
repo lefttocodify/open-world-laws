@@ -77,3 +77,69 @@ Fifteen cases, written from the text alone and committed with the provisions bef
 - The day before the Constitution was published is outside the cell's coverage.
 
 No case says that the answer leaves nothing open, and none looks at the name of a branch.
+
+## After the encoding was read
+
+All fifteen cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers, in both of its versions, one decision of the Government; every matter but the basic institutions, rights, the duties of Title I as an `other`, the regions and elections; and a deadline of thirty days as the text counts them, with the lapse `unstated`, then a vote of the Congress by more than half of the members present with a quorum of more than half of all members. Its exception for a dissolved Congress keeps the maker and the matters and, from 24 February 1982, has the standing committee vote by the same majority and quorum within the same thirty days. The reader's cases expected the same. The cell names the duties `deberes de los ciudadanos regulados en el Título I`, the same cut of the text's words as the reader's, so the case on matters holds on its second form.
+
+On the points the reader's notes left open, the cell's notes come to the same view and give the same reasons: the King's issuing under article 62 f) is an act the text obliges and not a step; article 86.2 puts a duty to decide in time and says nothing of what follows; the thirty days are the Constitution's, and article 90.1 of the Standing Orders is quoted and not taken as their count; the duties are not read through to taxation or defence; and the reservation for organic laws, with article 28.2 of the Organic Law of the Constitutional Court, binds every measure that is not an organic law and is left out, as the topic says.
+
+Two things the cell answers that no case of the reader's pins:
+
+- Before 24 February 1982, with the Congress dissolved, the cell answers the approval as undetermined, with a `gap` blocker that names the provisional standing orders of 13 October 1977. The reader's notes left the same time open for the same reason, and the reader wrote no case on a dissolved Congress before that day.
+- The standing committee is `other` with the name `Diputación Permanente`, and its vote is more than half of the members present with a quorum of more than half of all its members. The reader's notes said that no case names the standing committee or pins its majority. The cell's own case `the_standing_committee_votes_within_thirty_days` pins both.
+
+## Provisions that only one side found
+
+The cell cites eight quotes from five snapshots: articles 78, 79 and 86 of the Constitution and articles 78 and 79 of the Standing Orders of the Congress in their wording of 1982. The reader listed all five. The reader alone listed twenty-three more, and `review.toml` says of each why it bears on the rule or does not: articles 62, 64, 81 and 116 of the Constitution and its final provision; articles 57, 58, 90 and 151 of the Standing Orders, their repealing provision and first final provision, and the later wordings of articles 57, 79 and 151; article 5 of the Government Act in three wordings, its article 25 in the first, and its articles 24 and 26 from 2016; article 28 of the Organic Law of the Constitutional Court; and article 48 of the Standing Orders of the Senate from 2025.
+
+The cell's notes say what each of them says and come to the same view, but for three. They do not name article 64 of the Constitution, which the answer does not need. They do not name the wordings of 2016 and 2025 of article 5 of the Government Act, which keep paragraph 1 c). And they do not name article 58 of the Standing Orders of the Congress, «Será aplicable a las sesiones de la Diputación Permanente y a su funcionamiento lo establecido para el Pleno en el presente Reglamento»: the cell rests the standing committee's majority and quorum on articles 79.1 and 78.1, whose words «del órgano correspondiente» and «la Cámara y sus órganos» reach it, and article 58 leads to the same majority and quorum by another way. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list: article 78.3 of the Constitution, on the standing committees after the term ends; the articles of the Constitution that leave something to an organic law; the articles of Title I that set duties; article 21 of the Government Act, which the reader read and did not list; its article 23; and the provisions on counting days in the Senate's Standing Orders, the Civil Code, the organic law on the judiciary and the Organic Law of the Constitutional Court.
+
+## Citations
+
+Each of the cell's eight quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`, and each is there once:
+
+- `a86`: article 86.1 of the Constitution, whole. It supports the Government as the maker and the five matters.
+- `a86vote`: the first sentence of article 86.2. It supports the Congress as the body that votes and the thirty days.
+- `a86decide`: the second sentence of article 86.2, up to «derogación». It supports the duty to decide in time, with no words on what follows.
+- `a79quorum`: article 79.1, whole. It supports the quorum of more than half of the members.
+- `a79majority`: article 79.2, up to «presentes». It supports the majority of the members present.
+- `a78`: the words of article 78.2 on the powers under articles 86 and 116. They support the exception for a dissolved Congress.
+- `rc79`: article 79.1 of the Standing Orders of the Congress in its wording of 24 February 1982, up to «correspondiente». It supports the standing committee's majority. The same words are once in each of the wordings of 1 September 2011 and 31 July 2025, so the cell needs no later version, as its notes say.
+- `rc78`: article 78.1 of the Standing Orders in its only wording, whole. It supports the standing committee's quorum.
+
+The searches that the cell's notes report were run again at `a23bcefb8931` in all 28 norms. `decreto-ley`, `decretos-leyes`, `decreto ley`, `decretos leyes`, `convalida`, `fuerza de ley` and `legislación delegada` name the provisions the notes list. Of the terms on counting days, `plazos señalados por días` names article 90 of the Standing Orders of the Congress and article 5 of the Civil Code alone, `días naturales` names article 90 of the Constitution alone among its articles, and article 69.2 of the Standing Orders of the Senate in its wording of 15 November 2025 says what the notes say of Saturdays. `ley orgánica` and `leyes orgánicas` in the Constitution name the articles and provisions the notes list, and its repealing provision besides. The words on duties name, in articles 10 to 55, the articles the notes list and articles 17, 22, 36, 50, 52 and 53. The hits of the terms on counting days in the other norms, the repealing provision and those six articles were not read one by one.
+
+## The mutation check
+
+`owl review --mutants` found nine places to change and made eight changes, the most it makes for one cell. All eight were caught:
+
+- the half of the majority of the members present, numerator one up: caught;
+- the half of the quorum, numerator one up: caught;
+- the condition of the exception before 24 February 1982, negated: caught;
+- the condition of the exception from 24 February 1982, negated: caught;
+- the thirty days of the standing committee, one up: caught;
+- the cell's first day, 29 December 1978, one day later: caught;
+- the thirty days of the first version, one up: caught;
+- the first day of the second version, 24 February 1982, one day later: caught.
+
+The ninth place, the thirty days of the standard answer from 24 February 1982, was not changed.
+
+This review's cases alone were then run against copies of the encoding in a folder outside the checkout, each with one of these changes. They do not notice two of the eight: the thirty days of the first version one up, since no case of the reader's pins the deadline before 24 February 1982, and the first day of the second version one day later, since the standard answer is the same on both sides of that day. The cell's own cases `first_day_is_covered` and `the_standing_orders_from_24_february_1982` pin them. The reader's cases notice the change at the ninth place, in `congress_has_thirty_unqualified_days`.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado and of the bulletin of the Cortes Generales. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The day the Standing Orders of the Congress came into force. Their first final provision gives the day of their publication in the bulletin of the Cortes Generales, which the mirror does not hold; the mirror's record of the norm gives 24 February 1982 as the first day in force and 5 March 1982 as the day of publication in the official gazette.
+- The provisional standing orders of the Congress of 13 October 1977, in force until the Standing Orders of 1982 repealed them. The mirror does not hold them, so what they said of the vote on a decree-law, in the Congress or in its standing committee, could not be read.
+- What follows thirty days without a vote, beyond the text. The cell and the reader both answer `unstated` on the words of article 86.2; what the courts have made of a decree-law the Congress did not vote on in time is unwritten law, which neither read.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the five cited provisions and the fact of dissolution from `cell.toml` and `Local.lean` before the search, and the conventions from the assignment, among them the two that settle the vote's majority and the naming of a matter Core's list does not hold.
