@@ -6,7 +6,9 @@ import OWL.World.ZZ.Cells.GovEmergencyPowers.Local
 Article 70 of the constitution lets the Government declare a state of emergency, which lapses
 unless the Assembly approves it within seven days by a majority of all members. Under article 71
 it lasts 30 days, and the Assembly may renew it for further periods of 30 days, each time by at
-least three fifths of all members, with no limit on renewals. Article 72 keeps from suspension
+least three fifths of all members, with no limit on renewals. Neither article says whether its
+days are calendar days or working days, and no text says how a period of days is counted, so the
+seven days and the 30 days are days as the text counts them. Article 72 keeps from suspension
 the rights that the International Covenant on Civil and Political Rights protects from
 derogation; the Covenant is not in the text mirror, so which rights those are is a gap. The law
 is invented.
@@ -64,10 +66,10 @@ def since2001 : Rule Local Answer :=
           .determined
             { declare := .determined
                 [ .decision .cabinet,
-                  .deadline { count := 7, unit := .day } .fails,
+                  .deadline { count := 7, unit := .unqualifiedDay } .fails,
                   .vote .legislature [majorityOfAllMembers] ]
                 [a70, a70approve]
-              lasts := .determined { count := 30, unit := .day } [a71]
+              lasts := .determined { count := 30, unit := .unqualifiedDay } [a71]
               renew := .determined [.vote .legislature [threeFifthsOfAllMembers]] [a71renew]
               longest := .determined none [a71renew]
               rights := .undetermined
