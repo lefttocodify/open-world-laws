@@ -7,11 +7,12 @@
         Check out each commit of the range in turn, oldest first, and run there the
         lint, the unit tests and, where the commit has a Lake package, the Lean lint
         where the commit has one, the build, then, where the package declares the
-        owl-audit program, Lean's kernel over the compiled modules and the axiom
-        audit. The build runs only once the Lean lint passed. With --image the
-        Lean steps run in that container image, with no network; without it,
-        `lake exe owl-audit lint`, `lake build --wfail`, `lake exe owl-audit
-        kernel` and `lake exe owl-audit axioms` run on this machine.
+        owl-audit program, Lean's kernel over the compiled modules, the axiom
+        audit and the compiled-code audit. The build runs only once the Lean lint
+        passed. With --image the Lean steps run in that container image, with no
+        network; without it, `lake exe owl-audit lint`, `lake build --wfail`,
+        `lake exe owl-audit kernel`, `lake exe owl-audit axioms` and `lake exe
+        owl-audit code` run on this machine.
 
     python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER] [--lint-report FILE]
         Run owl check on the pull request of the event, as the check stage does: for
@@ -51,6 +52,7 @@ LAKE_BUILD = ("lake", "build", "--wfail")
 LAKE_FILES = ("lakefile.toml", "lakefile.lean")
 AUDIT_PROGRAM = "owl-audit"
 AXIOM_AUDIT = ("lake", "exe", AUDIT_PROGRAM, "axioms")
+CODE_AUDIT = ("lake", "exe", AUDIT_PROGRAM, "code")
 LEAN_LINT = ("lake", "exe", AUDIT_PROGRAM, "lint")
 KERNEL_CHECK = ("lake", "exe", AUDIT_PROGRAM, "kernel")
 LINT_SOURCE = "OWL/Audit/Lint.lean"
@@ -181,6 +183,8 @@ def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]
         failed.append("kernel check")
     elif audit and runner(build_command(root, image, AXIOM_AUDIT), root) != 0:
         failed.append("axiom audit")
+    elif audit and runner(build_command(root, image, CODE_AUDIT), root) != 0:
+        failed.append("compiled-code audit")
     return failed
 
 

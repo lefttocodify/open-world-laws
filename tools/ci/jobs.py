@@ -596,15 +596,29 @@ def kernel_command(main: Path | None, staged: Path, image: str) -> list[str]:
     return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, "kernel"])
 
 
-def axioms_command(main: Path | None, staged: Path, image: str) -> list[str]:
-    """Return the command that runs the axiom audit over the staged build, read-only.
+def audit_command(main: Path | None, staged: Path, image: str, audit: str) -> list[str]:
+    """Return the command that runs one of the audits over the staged build, read-only.
 
     With `main`, it is main's program, built before any file of the pull request
     was present, in a folder the build never saw; without it, the checkout's own.
     """
     if main is None:
-        return in_image(image, (f"{staged}:/work:ro",), [OWN_AUDIT, "axioms"])
-    return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, "axioms"])
+        return in_image(image, (f"{staged}:/work:ro",), [OWN_AUDIT, audit])
+    return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, audit])
+
+
+def axioms_command(main: Path | None, staged: Path, image: str) -> list[str]:
+    """Return the command that runs the axiom audit over the staged build, read-only."""
+    return audit_command(main, staged, image, "axioms")
+
+
+def code_command(main: Path | None, staged: Path, image: str) -> list[str]:
+    """Return the command that runs the compiled-code audit over the staged build, read-only.
+
+    The audit refuses a declaration that is compiled from anything but the
+    definition the kernel checked: the data export runs compiled code.
+    """
+    return audit_command(main, staged, image, "code")
 
 
 @dataclass(frozen=True)
@@ -719,43 +733,68 @@ def library_failed(main: Path | None, staged: Path) -> bool:
     return False
 
 
+@dataclass(frozen=True)
+class BuildReader:
+    """A program that reads the build as data, and what the job says of how it ended.
+
+    It failed when it ended with status 1, and could not run to its end with any
+    other status but 0. `passed` is said with the seconds it took.
+    """
+
+    command: Callable[[Path | None, Path, str], list[str]]
+    failed: str
+    stopped: str
+    passed: str
+
+
+# The programs that read the build, in the order they run.
+BUILD_READERS = (
+    BuildReader(
+        kernel_command,
+        "The kernel replay failed: Lean's kernel did not accept a compiled"
+        " declaration, a module has no compiled file, or a module imports one"
+        " that the replay does not check.",
+        "The kernel replay could not run to its end.",
+        "Lean's kernel replayed every compiled declaration in {:.0f} s.",
+    ),
+    BuildReader(
+        axioms_command,
+        "The axiom audit failed: a declaration rests on another axiom, or a"
+        " module has no compiled file.",
+        "The axiom audit could not run to its end.",
+        "The axiom audit read the compiled package in {:.0f} s.",
+    ),
+    BuildReader(
+        code_command,
+        "The compiled-code audit failed: a declaration is compiled from something"
+        " other than the definition the kernel checked, or a module has no"
+        " compiled file.",
+        "The compiled-code audit could not run to its end.",
+        "The compiled-code audit read the compiled package in {:.0f} s.",
+    ),
+)
+
+
 def command_recheck(
     arguments: argparse.Namespace, environ: Mapping[str, str], reporter: Reporter = run_reporting
 ) -> int:
     """Check what the build wrote, as data, with programs it could not reach.
 
     First the library folder (library_failed). Then Lean's kernel replays every
-    compiled module but the audit's, and the axiom audit walks every declaration.
+    compiled module but the audit's, the axiom audit walks every declaration, and
+    the compiled-code audit reads what each declaration is compiled from: BUILD_READERS,
+    each run only once the one before it passed.
     """
     del environ
     main, staged, image = arguments.main, arguments.staged, arguments.image
     if library_failed(main, staged):
         return FAILED
-    ended = reporter(kernel_command(main, staged, image))
-    if ended.status == 1:
-        say_failure(
-            "The kernel replay failed: Lean's kernel did not accept a compiled"
-            " declaration, a module has no compiled file, or a module imports one"
-            " that the replay does not check.",
-            ended,
-        )
-        return FAILED
-    if ended.status != 0:
-        say_failure("The kernel replay could not run to its end.", ended)
-        return FAILED
-    print(f"Lean's kernel replayed every compiled declaration in {ended.seconds:.0f} s.")
-    ended = reporter(axioms_command(main, staged, image))
-    if ended.status == 1:
-        say_failure(
-            "The axiom audit failed: a declaration rests on another axiom, or a"
-            " module has no compiled file.",
-            ended,
-        )
-        return FAILED
-    if ended.status != 0:
-        say_failure("The axiom audit could not run to its end.", ended)
-        return FAILED
-    print(f"The axiom audit read the compiled package in {ended.seconds:.0f} s.")
+    for reader in BUILD_READERS:
+        ended = reporter(reader.command(main, staged, image))
+        if ended.status != 0:
+            say_failure(reader.failed if ended.status == 1 else reader.stopped, ended)
+            return FAILED
+        print(reader.passed.format(ended.seconds))
     return 0
 
 
