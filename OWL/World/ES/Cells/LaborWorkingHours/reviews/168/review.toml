@@ -11,7 +11,6 @@ commit = "7969b78a81549b62fd6f1fa785611817c15bf0ec"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -68,3 +67,38 @@ jurisdiction = "ES"
 provision = "boe-a-2015-11430/articulo-36"
 version = "2015-11-13"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-40"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It has the public powers guarantee rest by limiting the working day and sets no figure; the cell's notes quote it and say the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-34"
+version = "2019-03-08"
+found_by = "reviewer"
+why = "It rewrites paragraph 8 and keeps paragraphs 1 to 3; the cell's notes name it and say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-34"
+version = "2019-03-13"
+found_by = "reviewer"
+why = "It rewrites paragraph 7 and adds paragraph 9 on the daily record, and keeps paragraphs 1 to 3; the cell's notes name it and say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-34"
+version = "2023-06-30"
+found_by = "reviewer"
+why = "It rewrites paragraph 8 and keeps paragraphs 1 to 3; the cell's notes name it and say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-34"
+version = "2026-11-26"
+found_by = "reviewer"
+why = "It touches paragraph 8 and keeps paragraphs 1 to 3; the cell's notes name it and say that the quoted words stand in it."
