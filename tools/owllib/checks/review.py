@@ -1,0 +1,359 @@
+"""The review check: each review of a merged cell is a whole record of its reading.
+
+A review is one folder under a merged cell's reviews/, named after the number of
+the issue that assigned it. It holds review.toml, the record of the reading under
+the contract review/1; Cases.lean, the blind cases that hold; and NOTES.md. The scope
+check keeps a review pull request to one new folder of a merged cell, the lint holds
+its cases to the rules of a cell's cases, and the build proves each of them. This
+check reads the record, the lint's report and the history of main, and says:
+
+- the folder holds its three files, and review.toml follows review/1;
+- the record names the cell whose folder holds it, and its assignment is the folder's
+  name;
+- the cell is on main, and the commit read is one of main's: the base or an ancestor;
+- each provision the reader lists is a snapshot in the pinned mirror, listed once;
+- the reader's provisions are compared with those the cell's Encoding.lean cites on
+  main, by jurisdiction, provision and version, so two languages of one version are
+  one provision: `unmatched` holds exactly those that one side alone has, each once,
+  with the side that has it and a reason;
+- the cases in Cases.lean, with the mismatches that left it, are at least MINIMUM;
+- each mismatch names its case once, relies on a provision the reader lists, and has
+  a reason; a case that ended `fixed` is a theorem of Cases.lean, where it holds once
+  the amendment is merged, and one `withdrawn` or ended in a `blocker` is not;
+- where the cell's folder outside reviews/ changed on main after the commit read, a
+  mismatch that changed the cell accounts for it, and where none does, the check
+  flags the review for a person, who sees whether the reading still holds. Where the
+  folder did not change, a mismatch that changed the cell is a problem: its amendment
+  is not on main yet.
+
+Three things need GitHub or the ledger, which no check reads yet: that the issue
+assigned this cell to the account that opens the pull request, that a cross-read's
+account did not write the cell, and that each pull request a mismatch names is merged
+and changed the cell. Until a check reads them, a review that a change adds is flagged
+for a person, who confirms them, so that no review merges without one.
+"""
+
+from __future__ import annotations
+
+import tomllib
+from collections.abc import Mapping, Sequence
+from dataclasses import dataclass
+
+from owllib import ids, jsonschema, lintreport
+from owllib.checks.base import Context, Outcome, counted, outcome
+from owllib.checks.scope import REVIEW_DEPTH, REVIEWS, cell_of, listing
+from owllib.gitdata import Entry, GitError
+from owllib.mirror import SnapshotKey, snapshot_path
+
+NAME = "review"
+CONTRACT = "tools/schemas/review.schema.json"
+RECORD = "review.toml"
+CASES = "Cases.lean"
+NOTES = "NOTES.md"
+FILES = (RECORD, CASES, NOTES)
+ENCODING = "Encoding.lean"
+MINIMUM = 8
+"""The fewest blind cases a review holds: those that hold, in Cases.lean, with the
+mismatches that left it."""
+REVIEW = "review"
+CROSS_READ = "cross-read"
+FIXED = "fixed"
+CHANGED_THE_CELL = frozenset({FIXED, "blocker"})
+"""The endings of a mismatch whose pull request changed the cell."""
+READER = "reviewer"
+AUTHOR = "author"
+
+Record = Mapping[str, object]
+Key = tuple[str, str, str]
+"""A provision as the reader's list and the cell's citations are compared: its
+jurisdiction, provision and version, in any language."""
+
+
+@dataclass(frozen=True)
+class Review:
+    """A review's folder: the cell's folder and the folder's name under reviews/."""
+
+    cell: str
+    name: str
+
+    @property
+    def folder(self) -> str:
+        """The review's own folder."""
+        return f"{self.cell}/{REVIEWS}/{self.name}"
+
+
+def reviews(context: Context) -> list[Review]:
+    """Return the reviews to check: those whose files the change touches, or all."""
+    tree = context.head_tree
+    paths = tree.entries if context.everything else [change.path for change in context.changes]
+    found: set[Review] = set()
+    for path in paths:
+        place = cell_of(path)
+        inner = place[1].split("/") if place is not None else []
+        if place is not None and len(inner) >= REVIEW_DEPTH and inner[0] == REVIEWS:
+            found.add(Review(place[0], inner[1]))
+    return sorted(
+        (review for review in found if tree.has_folder(review.folder)),
+        key=lambda review: (review.cell, review.name),
+    )
+
+
+def added(context: Context) -> set[Review]:
+    """Return the reviews whose record the change adds."""
+    return {
+        Review(place[0], inner[1])
+        for change in context.changes
+        if change.status == "A"
+        and (place := cell_of(change.path)) is not None
+        and len(inner := place[1].split("/")) == REVIEW_DEPTH
+        and inner[0] == REVIEWS
+        and inner[2] == RECORD
+    }
+
+
+def tables(record: Record, key: str) -> list[Mapping[str, object]]:
+    """Return the tables of one array of a record that follows review/1."""
+    value = record[key]
+    return [item for item in value if isinstance(item, Mapping)] if isinstance(value, list) else []
+
+
+def key_of(table: Mapping[str, object]) -> Key:
+    """Return the jurisdiction, provision and version a table names."""
+    return (str(table["jurisdiction"]), str(table["provision"]), str(table["version"]))
+
+
+def shown(key: Key) -> str:
+    """Write a provision as a citation names it: jurisdiction, provision and version."""
+    return f"{key[0]} {key[1]}@{key[2]}"
+
+
+def snapshot(table: Mapping[str, object]) -> SnapshotKey:
+    """Return the snapshot a provision of the record names."""
+    return SnapshotKey(*key_of(table), str(table["language"]))
+
+
+def provision_problems(record: Record, context: Context) -> list[str]:
+    """Check that each provision the reader lists is a snapshot in the mirror, listed once.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+        PinError: the pin cannot be read.
+    """
+    problems: list[str] = []
+    seen: set[SnapshotKey] = set()
+    for table in tables(record, "provisions"):
+        key = snapshot(table)
+        if key in seen:
+            problems.append(f"provisions lists {snapshot_path(key)} twice")
+        seen.add(key)
+        if context.mirror().find(key) is None:
+            problems.append(f"provisions lists {snapshot_path(key)}, which the pinned mirror lacks")
+    return problems
+
+
+def cited(cell: lintreport.Cell) -> set[Key]:
+    """Return the provisions the cell's Encoding.lean cites."""
+    encoding = f"{cell.folder}/{ENCODING}"
+    return {
+        (citation.jurisdiction, citation.provision, citation.version)
+        for citation in cell.citations
+        if citation.at.file == encoding
+    }
+
+
+def unmatched_problems(record: Record, cell: lintreport.Cell) -> list[str]:
+    """Check that `unmatched` holds exactly the provisions one side alone has."""
+    found = {key_of(table) for table in tables(record, "provisions")}
+    cites = cited(cell)
+    sides = dict.fromkeys(found - cites, READER) | dict.fromkeys(cites - found, AUTHOR)
+    problems: list[str] = []
+    recorded: set[Key] = set()
+    for table in tables(record, "unmatched"):
+        key, side = key_of(table), str(table["found_by"])
+        if key in recorded:
+            problems.append(f"unmatched lists {shown(key)} twice")
+            continue
+        recorded.add(key)
+        if key not in sides:
+            where = "both sides have" if key in found else "neither side has"
+            problems.append(f"unmatched lists {shown(key)}, which {where}")
+        elif side != sides[key]:
+            problems.append(
+                f"unmatched says the {side} found {shown(key)}, but only the {sides[key]} has it"
+            )
+        if not str(table["why"]).strip():
+            problems.append(f"unmatched gives no reason for {shown(key)}")
+    for key in sorted(set(sides) - recorded):
+        whose = "the reader's list" if sides[key] == READER else "the cell's Encoding.lean"
+        problems.append(f"only {whose} has {shown(key)}, and unmatched does not list it")
+    return problems
+
+
+def case_problems(record: Record, review: Review, cell: lintreport.Cell) -> list[str]:
+    """Count the blind cases, and check each mismatch against Cases.lean."""
+    theorems = {
+        case.theorem for case in cell.cases if case.origin == REVIEW and case.review == review.name
+    }
+    mismatches = tables(record, "mismatches")
+    listed = {snapshot(table) for table in tables(record, "provisions")}
+    problems: list[str] = []
+    named: set[str] = set()
+    for mismatch in mismatches:
+        case, ending = str(mismatch["case"]), str(mismatch["ending"])
+        if case in named:
+            problems.append(f"mismatches name the case {case} twice")
+        named.add(case)
+        if ending == FIXED and case not in theorems:
+            problems.append(
+                f"the case {case} ended fixed, so it stays in {CASES}, where it holds once the "
+                "amendment is merged"
+            )
+        if ending != FIXED and case in theorems:
+            problems.append(f"the case {case} ended {ending}, so it leaves {CASES}")
+        relied = mismatch["provision"]
+        if isinstance(relied, Mapping) and snapshot(relied) not in listed:
+            problems.append(
+                f"the case {case} relies on {snapshot_path(snapshot(relied))}, which provisions "
+                "does not list"
+            )
+        if not str(mismatch["reason"]).strip():
+            problems.append(f"the mismatch of {case} gives no reason")
+    left = sum(str(mismatch["ending"]) != FIXED for mismatch in mismatches)
+    total = len(theorems) + left
+    if total < MINIMUM:
+        problems.append(
+            f"{counted(total, 'blind case', 'blind cases')}: {len(theorems)} in {CASES} and "
+            f"{left} that left it; a review has at least {MINIMUM}"
+        )
+    return problems
+
+
+def cell_files(entries: Mapping[str, Entry], cell: str) -> dict[str, str]:
+    """Return the cell's files outside reviews/, each with its blob."""
+    inside, reviews_folder = f"{cell}/", f"{cell}/{REVIEWS}/"
+    return {
+        path: entry.blob
+        for path, entry in entries.items()
+        if path.startswith(inside) and not path.startswith(reviews_folder)
+    }
+
+
+def history_problems(
+    record: Record, review: Review, context: Context
+) -> tuple[list[str], list[str]]:
+    """Check the commit read against main, and what changed in the cell since; with flags."""
+    commit = str(record["commit"])
+    try:
+        resolved = context.repository.resolve(commit)
+        is_ancestor = context.repository.merge_base(resolved, context.base) == resolved
+    except GitError:
+        return [f"commit {commit} is not a commit of this repository"], []
+    if not is_ancestor:
+        return [f"commit {commit} is not on main: the cell is read at a commit of main"], []
+    read = cell_files(context.repository.tree(resolved).entries, review.cell)
+    now = cell_files(context.base_tree.entries, review.cell)
+    changed = sorted(path for path in read.keys() | now.keys() if read.get(path) != now.get(path))
+    changing = [
+        mismatch
+        for mismatch in tables(record, "mismatches")
+        if str(mismatch["ending"]) in CHANGED_THE_CELL
+    ]
+    if changed and not changing:
+        return [], [
+            f"the cell changed on main after commit {commit[:12]}, and no mismatch of this "
+            f"review changed it: a person sees whether the reading still holds "
+            f"({listing(changed)})"
+        ]
+    if not changed and changing:
+        return [
+            f"the case {mismatch['case']} ended {mismatch['ending']} in pull request "
+            f"#{mismatch['pull_request']}, but the cell is the same on main as at commit "
+            f"{commit[:12]}: merge the amendment first"
+            for mismatch in changing
+        ], []
+    return [], []
+
+
+def unseen(record: Record) -> str:
+    """Say what a person confirms for a review a change adds, which no check reads yet."""
+    who = (
+        "that the account did not write the cell"
+        if record["kind"] == CROSS_READ
+        else "that the account wrote the cell and that the record names the model that read it"
+    )
+    changes = sorted(
+        {
+            f"#{mismatch['pull_request']}"
+            for mismatch in tables(record, "mismatches")
+            if str(mismatch["ending"]) in CHANGED_THE_CELL
+        }
+    )
+    merged = (
+        f", and that pull request {changes[0]} was merged and changed the cell"
+        if len(changes) == 1
+        else f", and that pull requests {', '.join(changes)} were merged and changed the cell"
+        if changes
+        else ""
+    )
+    return (
+        f"a person confirms what needs GitHub or the ledger: that issue #{record['assignment']} "
+        f"assigned {record['cell']} to the account that opens this pull request, {who}{merged}"
+    )
+
+
+def review_problems(
+    review: Review, context: Context, validator: jsonschema.Validator, new: bool
+) -> tuple[list[str], list[str]]:
+    """Check one review; return its problems and flags."""
+    tree = context.head_tree
+    missing = [name for name in FILES if not tree.exists(f"{review.folder}/{name}")]
+    if missing:
+        return [f"holds no {', '.join(missing)}: a review holds {', '.join(FILES)}"], []
+    data = tree.read(f"{review.folder}/{RECORD}")
+    try:
+        record: Record = tomllib.loads((data or b"").decode("utf-8"))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return [f"{RECORD} is not a valid TOML file in UTF-8"], []
+    errors = validator.errors(dict(record))
+    if errors:
+        return [f"{RECORD}: {error}" for error in errors], []
+    problems: list[str] = []
+    if ids.cell_folder(str(record["cell"])) != review.cell:
+        problems.append(f"{RECORD} names the cell {record['cell']}, whose folder is elsewhere")
+    if str(record["assignment"]) != review.name:
+        problems.append(
+            f"the assignment is {record['assignment']}, so the review's folder is "
+            f"{review.cell}/{REVIEWS}/{record['assignment']}"
+        )
+    if not context.base_tree.exists(f"{review.cell}/{ids.CELL_FILE}"):
+        problems.append("the cell is not on main: a review reads a merged cell")
+        return problems, []
+    problems.extend(provision_problems(record, context))
+    cell = context.lint().cell(review.cell)
+    if cell is None:
+        problems.append("the lint's report says nothing about the cell")
+    else:
+        problems.extend(unmatched_problems(record, cell))
+        problems.extend(case_problems(record, review, cell))
+    more, flags = history_problems(record, review, context)
+    problems.extend(more)
+    if new:
+        flags.append(unseen(record))
+    return problems, flags
+
+
+def check(context: Context) -> Outcome:
+    """Check the reviews a change touches, or all of them."""
+    found = reviews(context)
+    if not found:
+        return outcome(NAME, [], ["no review to check"])
+    validator = jsonschema.Validator(jsonschema.load(context.root / CONTRACT))
+    new = added(context)
+    problems: list[str] = []
+    flags: list[str] = []
+    for review in found:
+        more, flagged = review_problems(review, context, validator, review in new)
+        problems.extend(f"{review.folder}: {problem}" for problem in more)
+        flags.extend(f"{review.folder}: {flag}" for flag in flagged)
+    notes: Sequence[str] = [f"{counted(len(found), 'review', 'reviews')} checked"]
+    return outcome(NAME, problems, notes, flags)

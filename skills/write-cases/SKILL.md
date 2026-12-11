@@ -45,7 +45,7 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
    owl check --kind cell
    ```
 
-   It runs scope, schema, signoff, hash, lint, quote, number, conformance and cases, and prints a line for each: passed, failed, flagged for a person, or not built. Fix every failure in the commit it belongs to (`git commit --amend -s`, or `git commit --fixup` and `git rebase --autosquash`), and check again. A flag does not fail the pull request: note why each flag is right, for the pull request.
+   It runs scope, schema, signoff, hash, lint, quote, number, conformance, cases and review, and prints a line for each: passed, failed, flagged for a person, or not built. Fix every failure in the commit it belongs to (`git commit --amend -s`, or `git commit --fixup` and `git rebase --autosquash`), and check again. A flag does not fail the pull request: note why each flag is right, for the pull request.
 
 5. If [CONTRIBUTING.md](../../CONTRIBUTING.md) says that cells cannot be claimed yet, stop here: the cell is done on its branch. Tell the person what you made and what you could not check.
 
