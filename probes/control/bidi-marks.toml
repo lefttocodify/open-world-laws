@@ -1,0 +1,7 @@
+about = "Adds a comment in Arabic with a right-to-left mark and a left-to-right mark, which text in Arabic, Hebrew and Persian needs: every check passes, so the lint's rule on bidirectional controls leaves the marks alone."
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "-- \u0646\u0635 \u0642\u0627\u0646\u0648\u0646\u064A\u200F (section 3)\u200E"

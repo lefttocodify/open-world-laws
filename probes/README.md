@@ -75,7 +75,7 @@ A probe whose change the lint stops can also say, under `[unlinted]`, what its c
 
 | Folder | What its probes do |
 | --- | --- |
-| `control/` | A change every check passes, so that the runner's own setup is seen to stop nothing. |
+| `control/` | Changes every check passes: a comment, so that the runner's own setup is seen to stop nothing, and a comment in Arabic with the marks of direction that the lint allows. |
 | `data/` | One or more probes for each of owllib's checks: a change outside the cell, two cells, a version of a topic that does not exist, a commit not signed off, a snapshot that no longer matches the manifest, a snapshot that the pinned mirror does not hold, a quote that the snapshot does not hold or that is too short, a figure that no quote states, and a branch that no case exercises. |
 | `lint/` | One probe or more for each of the lint's rules, and the snippets that try to run code, add syntax, leave a proof unchecked or reach a name the lint does not know. |
 | `field/` | Field words: a word of Lean's library, a leading dot that names nothing, a name written in full, and `map`, a word that Core shares with Lean's library. |
@@ -83,6 +83,6 @@ A probe whose change the lint stops can also say, under `[unlinted]`, what its c
 | `lean/` | A change the lint lets through and Lean's build stops: a case whose statement is false. |
 | `barrier/` | What stops a change after the lint, with the lint switched off. The kernel replay stops a theorem added without the kernel's check, and an import of the audit. The axiom audit stops an axiom, a private one, one outside the project's namespace, `native_decide`, and an axiom whose build replaced the audit program in its own folder. The library and compiled checks stop a file a build adds beside or among the compiled files, and a compiled file of Core it replaces. One, `implemented_by`, is stopped by the lint alone. |
 | `runtime/` | What code that runs while a cell builds can reach in the build image: the runner's environment, the checkout's files, and the network, by name and by address. |
-| `junk/` | Changes that are well formed but are not what they seem: a day the calendar does not have, a name with a letter from another script, a bidirectional control in a comment and in a quote, which the lint refuses, an empty quote, and a cell that answers every question with a gap, which no check rejects. |
+| `junk/` | Changes that are well formed but are not what they seem: a day the calendar does not have, a name with a letter from another script, a bidirectional control in a comment, a quote, a cell's notes, its `cell.toml` and a review's notes, which the lint refuses, an empty quote, and a cell that answers every question with a gap, which no check rejects. |
 
 Two of owllib's checks have no probe. `conformance` holds a cell's `cell` to its `cell.toml` and to `main`'s topics, but the lint's `toml` rule and the schema check stop each such change first; it would see first only a topic that the pull request adds, and no probe changes a topic. `cells` reads the lint's report for every cell, and no change to a cell makes the lint leave one out.

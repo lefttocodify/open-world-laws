@@ -1,0 +1,8 @@
+about = "Puts a right-to-left embedding in a comment of the cell's `cell.toml`, which the schema check does not read."
+check = "lint"
+message = "[bidi] U+202B RIGHT-TO-LEFT EMBEDDING is not allowed"
+
+[[change]]
+file = "cell.toml"
+at = "after"
+text = "# \u202Ba comment\u202C\n"
