@@ -1,0 +1,9 @@
+# Spain's dual citizenship cell. Articles 19 to 24 of the Civil Code, and article 11 and the
+# repealing provision of the Constitution.
+schema = "cell-toml/1"
+id = "ES:civic.citizenship.dual"
+topic = "civic.citizenship.dual"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
