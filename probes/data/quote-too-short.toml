@@ -1,0 +1,9 @@
+about = "A quote too short to show it was read in the text rather than found in it by chance."
+check = "quote"
+message = "a quote has at least"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = 'quote := "Le salaire minimum est de 12,50 par heure." }'
+text = 'quote := "salaire" }'

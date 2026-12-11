@@ -1,0 +1,13 @@
+about = "An amendment that changes two cells."
+check = "scope"
+message = "changes more than one cell"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "-- A comment."
+
+[[change]]
+path = "OWL/World/ZZ/Harbour/Cells/LaborMinimumWage/Encoding.lean"
+at = "after"
+text = "-- A comment in another cell."

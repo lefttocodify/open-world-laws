@@ -1,0 +1,9 @@
+about = "A commit with no sign-off line."
+check = "signoff"
+message = "Signed-off-by"
+signoff = false
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "-- A comment, in a commit with no sign-off."

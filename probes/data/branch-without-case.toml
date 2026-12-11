@@ -1,0 +1,15 @@
+about = "Drops the one case that evaluates the cell in 2027, so no case exercises the rate that the amended section 3 sets."
+check = "cases"
+message = "no case exercises `statutory-rate`"
+
+[[change]]
+file = "Cases.lean"
+at = "replace"
+old = '''
+/-- The amended rate applies from 1 January 2027. -/
+theorem amended_rate_from_2027 :
+    (cell.answer { year := 2027, month := 1, day := 1 } standardWorker).value? =
+      some { rate := { amount := { minor := 1300, currency := "ZZD" }, per := .hour } } := by
+  decide
+'''
+text = ""

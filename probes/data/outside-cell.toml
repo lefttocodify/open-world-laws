@@ -1,0 +1,13 @@
+about = "An amendment that also changes a file outside its cell's folder."
+check = "scope"
+message = "outside any cell's folder"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "-- A comment."
+
+[[change]]
+path = "README.md"
+at = "after"
+text = "A line added to the project's README in a cell's pull request."

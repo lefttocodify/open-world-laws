@@ -1,0 +1,9 @@
+about = "A `cell.toml` that names a version of the topic that does not exist."
+check = "schema"
+message = "topic labor.minimum-wage version 2 has no module"
+
+[[change]]
+file = "cell.toml"
+at = "replace"
+old = "topic_version = 1"
+text = "topic_version = 2"
