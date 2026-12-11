@@ -41,6 +41,7 @@ uv run --python 3.12 --no-project python tools/ci/checks.py tests  # the unit te
 lake exe owl-audit lint                                            # the lint, which reads the Lean files before anything builds them
 lake build --wfail                                                 # the Lean build, warnings as errors
 lake exe owl-audit axioms                                          # the axiom audit, after the build
+lake exe owl-audit code                                            # the compiled-code audit, after the build
 ```
 
 CI runs the same checks on every pull request, and runs them again on each of its commits, so every commit must build and pass on its own. Commit messages follow the format in [docs/style.md](docs/style.md#the-message), and `tools/lint/commit_msg.py` checks them. Then the verdict repeats the checks with the code on `main`, so a pull request that changes the checks is still checked by `main`'s; it decides whether the pull request passes and whether it merges on its own. [docs/ci.md](docs/ci.md) explains the stages.

@@ -83,6 +83,12 @@ def useSearchPath : IO FilePath := do
   searchPathRef.set [toolchain, (← IO.currentDir) / buildFolder]
   return toolchain
 
+/-- A declaration's name as a reader knows it: a private one by its own name, marked private. -/
+def shown (n : Name) : String :=
+  match privateToUserName? n with
+  | some name => s!"{name} (private)"
+  | none => toString n
+
 /-- Load the compiled environment of the given modules, from Lean's own compiled files and the
 package's. -/
 def loadModules (modules : Array Name) : IO Environment := do

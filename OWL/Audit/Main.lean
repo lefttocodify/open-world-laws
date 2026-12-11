@@ -1,4 +1,5 @@
 import OWL.Audit.Axioms
+import OWL.Audit.Code
 import OWL.Audit.Kernel
 import OWL.Audit.Lint
 import OWL.Audit.Score
@@ -13,6 +14,7 @@ lake exe owl-audit lint
 lake build --wfail
 lake exe owl-audit kernel
 lake exe owl-audit axioms
+lake exe owl-audit code
 ```
 
 `lake exe` builds the program, Core and the topics before it runs, and nothing else: the lint reads
@@ -26,6 +28,9 @@ with status 1 when it finds a problem, and 2 when it could not run.
   a few processes. `OWL.Audit.Kernel` says why.
 - `axioms`: every declaration rests only on `propext`, `Classical.choice` and `Quot.sound`. It reads
   the compiled files, so the package is built first.
+- `code`: every declaration is compiled from the definition the kernel checked, and from nothing
+  else. It reads the compiled files too. `OWL.Audit.Code` lists the ways Lean gives a declaration
+  other compiled code.
 - `score FILE`: each case in a file of cases, such as a review's `Cases.lean`, is run against the
   cell, and each that fails is shown with the cell's answer. It loads the cell from the build, so
   the cell is built first. `OWL.Audit.Score` says how.
@@ -47,6 +52,11 @@ def commands : List (String × (List String → IO UInt32)) :=
       | [] => runAxioms
       | _ => do
         IO.eprintln "usage: owl-audit axioms"
+        return 2),
+   ("code", fun
+      | [] => runCode
+      | _ => do
+        IO.eprintln "usage: owl-audit code"
         return 2),
    ("score", Score.runScore),
    ("kernel", fun

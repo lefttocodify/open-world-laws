@@ -81,6 +81,7 @@ cd open-world-laws
 lake exe owl-audit lint                                            # read every Lean file with the lint
 lake build --wfail                                                 # build the Lean package
 lake exe owl-audit axioms                                          # check every declaration's axioms
+lake exe owl-audit code                                            # check what every declaration is compiled from
 uvx --python 3.12 pre-commit run --all-files                       # run every lint
 uv run --python 3.12 --no-project python tools/ci/checks.py tests  # run the unit tests
 ```
