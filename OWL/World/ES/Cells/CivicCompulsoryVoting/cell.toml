@@ -1,0 +1,10 @@
+# Spain's compulsory voting cell. The Constitution of 1978, articles 23.1 and 68.5 and its eighth
+# transitional provision; and the Organic Law 5/1985 on the general electoral regime, articles 2
+# and 5.
+schema = "cell-toml/1"
+id = "ES:civic.compulsory-voting"
+topic = "civic.compulsory-voting"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []

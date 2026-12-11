@@ -1,0 +1,93 @@
+import OWL.World.ES.Cells.CivicCompulsoryVoting.Local
+
+/-!
+# Spain's compulsory voting: the encoding
+
+Article 23.1 of the Constitution gives citizens the right to take part in public affairs through
+representatives chosen by universal suffrage, and article 68.5 makes electors of the Spaniards in
+full use of their political rights. Until 20 June 1985 the eighth transitional provision held
+elections under the earlier electoral rules, which the text mirror does not hold, so until then
+the answer is a gap. From 21 June 1985 article 5 of the Organic Law on the General Electoral
+Regime says that no one may be forced in the exercise of the vote, so voting is voluntary.
+-/
+
+namespace OWL.World.ES.Cells.CivicCompulsoryVoting
+
+open OWL OWL.Topics.Civic.CompulsoryVoting.V1
+
+/-- Constitution, article 23.1: citizens take part in public affairs through representatives
+chosen by universal suffrage. -/
+def c23 : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-23", version := "1978-12-29"
+    language := "es"
+    quote := "Los ciudadanos tienen el derecho a participar en los asuntos públicos, directamente \
+      o por medio de representantes, libremente elegidos en elecciones periódicas por sufragio \
+      universal." }
+
+/-- Constitution, article 68.5: the electors are the Spaniards in full use of their political
+rights. -/
+def c68 : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-68", version := "1978-12-29"
+    language := "es"
+    quote := "Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos \
+      políticos." }
+
+/-- Constitution, eighth transitional provision, paragraph 3: until a law develops articles 68
+and 69, elections follow the rules in force before. -/
+def cdt8 : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/disposicion-transitoria-octava"
+    version := "1978-12-29", language := "es"
+    quote := "En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se \
+      hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación \
+      en las elecciones las normas vigentes con anterioridad" }
+
+/-- Organic Law 5/1985 on the general electoral regime, article 5: no one may be forced in the
+exercise of the vote. -/
+def l5 : Cite :=
+  { source := "ES", provision := "boe-a-1985-11672/articulo-5", version := "1985-06-21"
+    language := "es"
+    quote := "Nadie puede ser obligado o coaccionado bajo ningún pretexto en el ejercicio de su \
+      derecho de sufragio, ni a revelar su voto." }
+
+/-- The electoral law, article 2.1, as first worded: the vote belongs to the Spaniards of age
+whom article 3 does not leave out. -/
+def l2 : Cite :=
+  { source := "ES", provision := "boe-a-1985-11672/articulo-2", version := "1985-06-21"
+    language := "es"
+    quote := "El derecho de sufragio corresponde a los españoles mayores de edad que no estén \
+      comprendidos en ninguno de los supuestos previstos en el artículo siguiente." }
+
+/-- The earlier electoral rules, which the mirror does not hold. -/
+def decree1977 : Blocker :=
+  .gap "the Real Decreto-ley 20/1977 of 18 March on electoral rules, which the eighth \
+    transitional provision of the Constitution applied to elections until the Organic Law on the \
+    General Electoral Regime repealed it, and which the text mirror does not hold"
+
+/-- Before the electoral law: the earlier electoral rules are not in the mirror. -/
+def since1978 : Rule Local Answer :=
+  { inForce := { start := { year := 1978, month := 12, day := 29 },
+                 stop := some { year := 1985, month := 6, day := 20 } }
+    general :=
+      { name := "sufragio"
+        summary := "Any voter, before the electoral law of 1985."
+        basis := [c23, c68, cdt8]
+        outcome := fun _ _ => .undetermined [decree1977] } }
+
+/-- The electoral law: no one may be forced in the exercise of the vote. -/
+def since1985 : Rule Local Answer :=
+  { inForce := { start := { year := 1985, month := 6, day := 21 } }
+    general :=
+      { name := "sufragio"
+        summary := "Any voter, under the electoral law."
+        basis := [l5, l2, c23, c68]
+        outcome := fun _ _ => .determined { duty := .voluntary } [l5, l2, c23, c68] } }
+
+/-- Spain's compulsory voting cell. -/
+def cell : Cell topic :=
+  { jurisdiction := "ES"
+    covers := { start := { year := 1978, month := 12, day := 29 } }
+    Local := Local
+    fromStandard := fun _ _ => {}
+    versions := [since1978, since1985] }
+
+end OWL.World.ES.Cells.CivicCompulsoryVoting
