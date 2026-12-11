@@ -10,8 +10,9 @@ folders exist, so empty files stand for compiled ones. `#guard_msgs` checks what
 each import of a replayed module (`sourceOf`) and what it says of one it may not take
 (`Source.problem?`).
 
-The last tests check the order in which the parts take the modules (`replayOrder`), and how a part
-takes one (`claim`).
+The last tests check the order in which the parts take the modules (`replayOrder`), how a part
+takes one (`claim`), even one whose name prints as another's does, and how the replay finds a module
+that no part took (`untaken`).
 -/
 
 namespace OWL.Audit.Kernel.Tests
@@ -147,24 +148,69 @@ OWL.World.ZZ.Cells.B.Encoding
     `OWL.World.ZZ.Cells.B.reviews.«7».Cases]
   for module in replayOrder modules do IO.println module
 
--- A part takes a module by creating its file in the replay's folder of claims: the first part that
--- tries takes it, and a later one does not. A folder that does not exist is an error, not a module
--- another part took, so a part that cannot take modules fails rather than replays none.
+-- A part takes a module by creating the file of its place in the order, in the replay's folder of
+-- claims: the first part that tries takes it, and a later one does not. A folder that does not
+-- exist is an error, not a module another part took, so a part that cannot take modules fails
+-- rather than replays none.
 /--
 info: first: true
 again: false
 another: true
 in a folder that does not exist: an error
+files: [0, 1]
 -/
 #guard_msgs in
 #eval show IO Unit from IO.FS.withTempDir fun claims => do
-  IO.println s!"first: {← claim claims `OWL.World.ZZ.Cells.A.Cases}"
-  IO.println s!"again: {← claim claims `OWL.World.ZZ.Cells.A.Cases}"
-  IO.println s!"another: {← claim claims `OWL.World.ZZ.Cells.B.Cases}"
+  IO.println s!"first: {← claim claims 0}"
+  IO.println s!"again: {← claim claims 0}"
+  IO.println s!"another: {← claim claims 1}"
   try
-    let taken ← claim (claims / "absent") `OWL.World.ZZ.Cells.A.Cases
+    let taken ← claim (claims / "absent") 0
     IO.println s!"in a folder that does not exist: {taken}"
   catch _ =>
     IO.println "in a folder that does not exist: an error"
+  let files := (← claims.readDir).map (·.fileName) |>.qsort (· < ·)
+  IO.println s!"files: {files.toList}"
+
+/-- Two modules whose names are not the same but print alike: `Name.toString` cannot escape a
+component that holds `»`, so the compiled files `OWL/A/B».olean` and `OWL/A.B».olean` both print as
+`OWL.A.B»`. -/
+def alike : Array Name :=
+  #[Name.mkStr (Name.mkStr `OWL "A") "B»", Name.mkStr `OWL "A.B»"]
+
+-- Two modules whose names print alike still take a file each, since a file is named by the
+-- module's place in the order.
+/--
+info: OWL.A.B» and OWL.A.B»: the same name false, printed alike true
+OWL.A.B», at 0: taken true
+OWL.A.B», at 1: taken true
+files: [0, 1]
+-/
+#guard_msgs in
+#eval show IO Unit from IO.FS.withTempDir fun claims => do
+  let order := replayOrder alike
+  if let #[one, other] := order then
+    IO.println s!"{one} and {other}: the same name {one == other}, printed alike \
+      {one.toString == other.toString}"
+  for (module, index) in order.zipIdx do
+    IO.println s!"{module}, at {index}: taken {← claim claims index}"
+  let files := (← claims.readDir).map (·.fileName) |>.qsort (· < ·)
+  IO.println s!"files: {files.toList}"
+
+-- When the parts have ended, the replay looks for the file of each place in the order, and names
+-- the module at each place that has none. When the first of two modules that print alike was taken
+-- and the second was not, the second is found untaken, as a check by name would not find it.
+/--
+info: none untaken: []
+the second untaken: [(OWL.A.B», 1)]
+-/
+#guard_msgs in
+#eval show IO Unit from IO.FS.withTempDir fun claims => do
+  let order := replayOrder alike
+  discard <| claim claims 0
+  discard <| claim claims 1
+  IO.println s!"none untaken: {(← untaken claims order).toList}"
+  IO.FS.removeFile (claimFile claims 1)
+  IO.println s!"the second untaken: {(← untaken claims order).toList}"
 
 end OWL.Audit.Kernel.Tests

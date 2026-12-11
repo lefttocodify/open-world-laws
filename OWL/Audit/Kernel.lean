@@ -27,13 +27,16 @@ looks up every package on the search path, before it reads any module, by a name
 the cache holds no name from a compiled file.
 
 The parts share the modules as they go: when a part has replayed a module, it takes the next one
-that no part has taken. It takes it by creating a file named for the module, in a folder that the
-replay makes for that and deletes when it ends; the file system refuses to create it again, so no
-other part can take the same module. A few modules take most of the kernel's time, and sharing the
-modules out in advance, every fourth to each part, could leave one part with several of them, to run
-on long after the others had ended. The modules of cases come first, since their proofs by `decide`
-are most of the kernel's work, and a part that took one of them last would run on alone. When the
-parts have ended, the replay checks that each module was taken.
+that no part has taken. A few modules take most of the kernel's time, and sharing the modules out in
+advance, every fourth to each part, could leave one part with several of them, to run on long after
+the others had ended. The modules of cases come first, since their proofs by `decide` are most of
+the kernel's work, and a part that took one of them last would run on alone. The parent and every
+part compute this order from the same compiled files. A part takes a module by creating a file named
+for the module's place in the order, in a folder that the replay makes for that and deletes when it
+ends; the file system refuses to create it again, so no other part can take the same module. A file
+is named by the place and not by the module's name, since two modules' names can print alike
+(`claimFile`). When the parts have ended, the replay checks that there is a file for each place in
+the order.
 
 A module's imports are not replayed with it: the kernel takes the declarations they hold as they
 are. So each import of a replayed module must be one of Lean's own modules, whose package is in the
@@ -172,22 +175,31 @@ name. -/
 def replayOrder (modules : Array Name) : Array Name :=
   modules.filter isCases ++ modules.filter (!isCases ·)
 
-/-- The file in the folder `claims` whose creation takes the module `module` for a part. -/
-def claimFile (claims : FilePath) (module : Name) : FilePath :=
-  claims / module.toString
+/-- The file in the folder `claims` whose creation takes for a part the module at `index` in
+`replayOrder`, named by the index in digits. A file named by the module's name could stand for two
+modules, and leave the second never replayed with the last check passing: `Name.toString` cannot
+escape a component that holds `»`, so the compiled files `OWL/A/B».olean` and `OWL/A.B».olean`,
+whose names are not the same, both print as `OWL.A.B»`. -/
+def claimFile (claims : FilePath) (index : Nat) : FilePath :=
+  claims / toString index
 
-/-- Take the module `module` for this part, unless another part took it first: create its file in
-the folder `claims`, which the file system refuses to create when it exists. Say whether this part
-took it. Any other error, such as a folder that does not exist, is thrown, so that a part that
-cannot take modules fails rather than replays none. -/
-def claim (claims : FilePath) (module : Name) : IO Bool := do
+/-- Take the module at `index` in `replayOrder` for this part, unless another part took it first:
+create its file in the folder `claims`, which the file system refuses to create when it exists. Say
+whether this part took it. Any other error, such as a folder that does not exist, is thrown, so that
+a part that cannot take modules fails rather than replays none. -/
+def claim (claims : FilePath) (index : Nat) : IO Bool := do
   try
-    discard <| IO.FS.Handle.mk (claimFile claims module) .writeNew
+    discard <| IO.FS.Handle.mk (claimFile claims index) .writeNew
     return true
   catch error =>
     match error with
     | .alreadyExists .. => return false
     | _ => throw error
+
+/-- The modules of `order` that no part took, each with its index: those whose file is not in the
+folder `claims`. -/
+def untaken (claims : FilePath) (order : Array Name) : IO (Array (Name × Nat)) :=
+  order.zipIdx.filterM fun (_, index) => return !(← (claimFile claims index).pathExists)
 
 /-- Print a line and send it at once, so that the lines of parts that run together stay whole. -/
 def say (line : String) (error := false) : IO Unit := do
@@ -205,8 +217,8 @@ def replayPart (claims : FilePath) : IO UInt32 := do
   let modules ← compiledModules
   let replayed := modules.foldl NameSet.insert {}
   let mut rejected := 0
-  for module in replayOrder modules do
-    unless ← claim claims module do continue
+  for (module, index) in (replayOrder modules).zipIdx do
+    unless ← claim claims index do continue
     try
       let count ← replayModule searchPath toolchain replayed module
       say s!"{module}: {count} declarations replayed"
@@ -241,6 +253,7 @@ def runKernel (parts : Nat) : IO UInt32 := do
     IO.eprintln s!"{missing.size} of {sources.size} modules have no compiled file"
     return 1
   let modules ← compiledModules
+  let order := replayOrder modules
   let program ← IO.appPath
   IO.FS.withTempDir fun claims => do
     let count := min parts modules.size
@@ -258,10 +271,10 @@ def runKernel (parts : Nat) : IO UInt32 := do
         say said (error := true)
         status := 2
     if status != 2 then
-      let untaken ← modules.filterM fun module => return !(← (claimFile claims module).pathExists)
-      if let some first := untaken[0]? then
-        say s!"error: no part of the replay took {untaken.size} of the {modules.size} modules, \
-          such as {first}" (error := true)
+      let left ← untaken claims order
+      if let some (first, index) := left[0]? then
+        say s!"error: no part of the replay took {left.size} of the {order.size} modules, such as \
+          {first}, the module at {index} in the order" (error := true)
         status := 2
     if status == 0 then
       say s!"Lean's kernel accepted every declaration of {modules.size} modules, replayed in \
