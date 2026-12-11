@@ -1,0 +1,9 @@
+# Spain's parental-leave cell. The Workers' Statute of 2015, article 48 and its seventh and
+# thirteenth transitional provisions, and the General Social Security Act of 2015.
+schema = "cell-toml/1"
+id = "ES:labor.parental-leave"
+topic = "labor.parental-leave"
+topic_version = 1
+covers_from = "2015-11-13"
+languages = ["es"]
+needs = []
