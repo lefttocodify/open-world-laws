@@ -30,12 +30,16 @@ theorem no_prior_appeal_against_a_statute :
 
 /-- A statute in force may be challenged by the President of the Government, the Defensor del
 Pueblo, 50 Deputies, 50 Senators and the Autonomous Communities, and brought by a court in a case.
-The rest is the local authorities' conflict, which a mover cannot hold. -/
+The municipality or province that the statute alone addresses, and the Basque Juntas Generales and
+Diputaciones Forales, may bring it in a conflict. The rest is the conflict of the municipalities
+and provinces counted as shares, which a mover cannot hold. -/
 theorem who_may_challenge_a_statute :
     (cell.standard day2026).2.value?.map (·.after.value?.map (·.named)) =
       some (some
         [.actor .headOfGovernment, .actor .ombudsman, .members .lowerChamber (.number 50),
-          .members .upperChamber (.number 50), .actor .regions, .actor .courts]) ∧
+          .members .upperChamber (.number 50), .actor .regions, .actor .courts,
+          .actor (.other "municipio o provincia que sea destinatario único de la ley"),
+          .actor (.other "Juntas Generales"), .actor (.other "Diputaciones Forales")]) ∧
     (cell.standard day2026).2.value?.map (·.after.value?.map (·.rest.stops)) =
       some (some [localGap]) := by
   decide +kernel
@@ -68,19 +72,41 @@ theorem the_prior_appeal_returns_on_24_september_2015 :
       (·.before) = some (.noRule searches [lotc2y1999, lotc31]) := by
   decide +kernel
 
-/-- The local authorities' conflict comes in on 12 May 1999. -/
+/-- The local authorities' conflict comes in on 12 May 1999, with three more movers, and the
+municipalities and provinces counted as shares left as a gap. -/
 theorem local_authorities_from_12_may_1999 :
     (cell.standard { year := 1999, month := 5, day := 12 }).1 = "statute" ∧
     (cell.standard { year := 1999, month := 5, day := 12 }).2.value?.map
       (·.after.value?.map (·.named)) =
       some (some
         [.actor .headOfGovernment, .actor .ombudsman, .members .lowerChamber (.number 50),
-          .members .upperChamber (.number 50), .actor .regions, .actor .courts]) ∧
+          .members .upperChamber (.number 50), .actor .regions, .actor .courts,
+          .actor (.other "municipio o provincia que sea destinatario único de la ley"),
+          .actor (.other "Juntas Generales"), .actor (.other "Diputaciones Forales")]) ∧
     (cell.standard { year := 1999, month := 5, day := 12 }).2.value?.map
       (·.after.value?.map (·.rest.stops)) = some (some [localGap]) ∧
     (cell.standard { year := 1999, month := 5, day := 11 }).2.value?.map
+      (·.after.value?.map (·.named)) =
+      some (some
+        [.actor .headOfGovernment, .actor .ombudsman, .members .lowerChamber (.number 50),
+          .members .upperChamber (.number 50), .actor .regions, .actor .courts]) ∧
+    (cell.standard { year := 1999, month := 5, day := 11 }).2.value?.map
       (·.after.value?.map (·.rest)) =
       some (some (.determined [] [lotc29, lotc32, lotc32regions, lotc35])) := by
+  decide +kernel
+
+/-- From 12 March 2010 the Basque Juntas Generales and Diputaciones Forales may also bring a
+conflict in defence of foral autonomy: the movers are the same, and the citations add the fifth
+additional provision and the wording of article 35 of 26 May 2007. -/
+theorem foral_autonomy_from_12_march_2010 :
+    (cell.standard { year := 2010, month := 3, day := 12 }).1 = "statute" ∧
+    (cell.standard { year := 2010, month := 3, day := 12 }).2.value?.map (·.after) =
+      some (.determined { named := movers, rest := .undetermined [localGap] }
+        [a162, a163, lotc29, lotc32, lotc32regions, lotc35y2007, lotc75, lotc75who, lotcBasque,
+          lotcForal, lotcForalWho]) ∧
+    (cell.standard { year := 2010, month := 3, day := 11 }).2.value?.map (·.after) =
+      some (.determined { named := movers, rest := .undetermined [localGap] }
+        [a162, a163, lotc29, lotc32, lotc32regions, lotc35, lotc75, lotc75who, lotcBasque]) := by
   decide +kernel
 
 /-- The prior appeal against organic laws ends on 8 June 1985. -/
