@@ -5,7 +5,10 @@ makes copies of a cell, each with one change to the cell's `Encoding.lean`, and 
 copy with the cell's own cases and the cases of every review of the cell, the reader's
 included. A change after which a case no longer holds is caught. One that every case lets
 through survived: the cases do not pin what it changed, and a person decides whether a
-case is missing.
+case is missing. On a review pull request, the job `mutants` of the verdict workflow makes
+the same copies of each cell whose reviews the pull request changes, with the new review's
+cases among them, and gives the verdict one word (`word`). The verdict turns a survivor
+into a flag for a person, never into a failure.
 
 The places come from the lint's report, so nothing here reads Lean beyond the one literal
 at a place the report gives:

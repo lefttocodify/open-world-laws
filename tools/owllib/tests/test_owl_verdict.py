@@ -17,7 +17,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from owllib import verdict
+from owllib import mutants, verdict
 from owllib.checks.base import FAILED, FLAGGED, NOT_BUILT, PASSED, Outcome
 from owllib.tests import owl_testing
 from owllib.verdict import Request, VerdictError
@@ -329,6 +329,22 @@ class Staging(Repository):
         shutil.rmtree(target)
 
 
+class Reviewed(Repository):
+    def test_the_cells_whose_reviews_change_are_found(self) -> None:
+        other = "OWL/World/ZZ/Cells/LaborAnnualLeave"
+        request = self.pull(
+            {
+                f"{CELL}/reviews/7/review.toml": "kind = 'cross-read'\n",
+                f"{CELL}/reviews/7/Cases.lean": "-- the reader's cases\n",
+                f"{other}/Encoding.lean": "-- not a review\n",
+                f"{other}/reviews/.hidden/Cases.lean": "-- a hidden name\n",
+                "README.md": "changed\n",
+            },
+            body="# Review\n",
+        )
+        self.assertEqual(verdict.reviewed_cells(self.root, request), (CELL,))
+
+
 class Events(unittest.TestCase):
     def test_a_pull_request_is_read_from_its_event(self) -> None:
         request = Request.from_event(event(body=None, draft=True))
@@ -458,6 +474,66 @@ class Decisions(unittest.TestCase):
         for key, value in decided.outputs().items():
             self.assertRegex(f"{key}={value}", verdict.OUTPUT_RE)
             self.assertNotIn("\n", value)
+
+
+class Mutation(unittest.TestCase):
+    def setUp(self) -> None:
+        self.request = Request(7, "0" * 40, "# Review\n", "zz-author", draft=False)
+        self.built = outcomes(*[PASSED] * 8)
+
+    def test_the_word_becomes_an_outcome_of_a_review_only(self) -> None:
+        cases = {
+            ("success", "caught"): PASSED,
+            ("success", "nothing"): PASSED,
+            ("success", "survived"): FLAGGED,
+            ("success", "unjudged"): FLAGGED,
+            ("success", ""): FLAGGED,
+            ("success", "caught\nstate=success"): FLAGGED,
+            ("failure", "caught"): FLAGGED,
+            ("cancelled", ""): FLAGGED,
+            ("skipped", ""): FLAGGED,
+            ("", ""): FLAGGED,
+        }
+        for (result, word), status in cases.items():
+            with self.subTest(result=result, word=word):
+                [found] = verdict.mutation("review", result, word)
+                self.assertEqual((found.name, found.status), (verdict.MUTANTS, status))
+                self.assertNotIn("state=", " ".join((*found.flags, *found.notes)))
+        for kind in ("cell", "refresh", "amendment", "maintenance"):
+            with self.subTest(kind=kind):
+                self.assertEqual(verdict.mutation(kind, "success", "survived"), ())
+
+    def test_a_survivor_waits_for_a_person_and_never_fails(self) -> None:
+        decided = verdict.judge(
+            self.request, self.built, "success", merged=9, mutated=("success", "survived")
+        )
+        self.assertEqual(decided.state, verdict.SUCCESS)
+        self.assertFalse(decided.automatic)
+        self.assertEqual(decided.waiting, ("flagged for a person: mutants",))
+        summary = decided.summary(7, "0" * 40)
+        self.assertIn("| mutants | flagged |", summary)
+        self.assertIn("survived every case", summary)
+
+    def test_a_review_whose_every_change_was_caught_merges_on_its_own(self) -> None:
+        decided = verdict.judge(
+            self.request, self.built, "success", merged=9, mutated=("success", "caught")
+        )
+        self.assertTrue(decided.automatic)
+        self.assertIn("| mutants | passed |", decided.summary(7, "0" * 40))
+        unrun = verdict.judge(self.request, self.built, "success", merged=9)
+        self.assertEqual(unrun.waiting, ("flagged for a person: mutants",))
+
+    def test_another_kind_has_no_mutation_outcome(self) -> None:
+        cell = Request(7, "0" * 40, "# Cell\n", "zz-author", draft=False)
+        decided = verdict.judge(cell, self.built, "success", merged=9, mutated=("failure", ""))
+        self.assertTrue(decided.automatic)
+        self.assertNotIn("mutants", decided.summary(7, "0" * 40))
+
+    def test_the_word_is_an_output_from_a_fixed_list(self) -> None:
+        for word in mutants.WORDS:
+            self.assertIsNotNone(verdict.OUTPUT_RE.fullmatch(f"word={word}"))
+        for line in ("word=maybe", "word=caught\nstate=success", "word="):
+            self.assertIsNone(verdict.OUTPUT_RE.fullmatch(line))
 
 
 class Labels(unittest.TestCase):
