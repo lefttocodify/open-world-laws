@@ -1247,6 +1247,7 @@ Each entry of `sources`. One snapshot the cell cites, as the text mirror holds i
 | `raw_sha256` | SHA-256 or null | The hash of the page as fetched, which is its key in the evidence store; null where no copy was kept. |
 | `capture_url` | URL or null | The public web-archive capture of the page; null while there is none. |
 | `text` | string or null | The snapshot's text, for an open source; null for a restricted one, and for one whose text was taken down. It stays under its publisher's terms. |
+| `first_published` | `true`, or absent | Given only as true, for a wording that the text mirror holds as its official gazette first published it, not from a consolidated text; absent for every other source, and in a file written before the field. Such a wording is shown as "as first published; the publisher's record lists no later change naming the provision", and never as the wording in force on a day: from the norm's first day until the provision's next version in the mirror, the publisher's record of the norm lists no later change that names the provision, and a change by a norm that does not name it is not shown. |
 
 #### `contributor`
 

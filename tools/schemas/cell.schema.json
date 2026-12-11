@@ -1445,6 +1445,10 @@
               "minLength": 1
             }
           ]
+        },
+        "first_published": {
+          "description": "Given only as true, for a wording that the text mirror holds as its official gazette first published it, not from a consolidated text; absent for every other source, and in a file written before the field. Such a wording is shown as \"as first published; the publisher's record lists no later change naming the provision\", and never as the wording in force on a day: from the norm's first day until the provision's next version in the mirror, the publisher's record of the norm lists no later change that names the provision, and a change by a norm that does not name it is not shown.",
+          "const": true
         }
       }
     },

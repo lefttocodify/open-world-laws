@@ -166,6 +166,25 @@ def snapshotText (contents : String) : Option String := do
   | _ :: after@(_ :: _) => some ("\n---\n".intercalate after)
   | _ => none
 
+/-- A source as cell/1 writes it, from the snapshot's manifest entry, the capture of its page and
+its text. `first_published` is written only where the entry gives it, for a wording that the mirror
+holds as its official gazette first published it, so that the site can label it so; it is never
+false. -/
+def sourceRecord (jurisdiction provision version language : String) (entry capture body : Json) :
+    Json :=
+  let firstPublished : List (String × Json) :=
+    if field entry "first_published" == .bool true then [("first_published", .bool true)] else []
+  Json.mkObj ([("jurisdiction", .str jurisdiction), ("provision", .str provision),
+    ("version", .str version), ("language", .str language), ("norm", field entry "norm"),
+    ("title", field entry "title"), ("publisher", field entry "publisher"),
+    ("url", field entry "url"), ("retrieved", field entry "retrieved"),
+    ("tier", field entry "tier"), ("licence", field entry "licence"),
+    ("licence_class", field entry "licence_class"), ("verification", field entry "verification"),
+    ("authentic", field entry "authentic"), ("gazette", field entry "gazette"),
+    ("rank", field entry "rank"), ("status", field entry "status"),
+    ("text_sha256", field entry "text_sha256"), ("raw_sha256", field entry "raw_sha256"),
+    ("capture_url", capture), ("text", body)] ++ firstPublished)
+
 /-- One snapshot a cell cites, as cell/1 writes a source: its manifest entry, the newest capture of
 its page, and its text, which is null for a restricted source and for one taken down. -/
 def Mirror.source (mirror : Mirror) (jurisdiction provision version language : String) :
@@ -189,16 +208,7 @@ def Mirror.source (mirror : Mirror) (jurisdiction provision version language : S
       | some body => pure (Json.str body)
       | none => throw (IO.userError s!"{text entry "path"} has no front matter that closes")
     else pure .null
-  return Json.mkObj [("jurisdiction", .str jurisdiction), ("provision", .str provision),
-    ("version", .str version), ("language", .str language), ("norm", field entry "norm"),
-    ("title", field entry "title"), ("publisher", field entry "publisher"),
-    ("url", field entry "url"), ("retrieved", field entry "retrieved"),
-    ("tier", field entry "tier"), ("licence", field entry "licence"),
-    ("licence_class", field entry "licence_class"), ("verification", field entry "verification"),
-    ("authentic", field entry "authentic"), ("gazette", field entry "gazette"),
-    ("rank", field entry "rank"), ("status", field entry "status"),
-    ("text_sha256", field entry "text_sha256"), ("raw_sha256", field entry "raw_sha256"),
-    ("capture_url", capture), ("text", body)]
+  return sourceRecord jurisdiction provision version language entry capture body
 
 /-- The ledger's file for a cell, if the ledger was given and holds one. -/
 def readLedgerEntry (ledger : Option FilePath) (cell : String) : IO (Option Json) := do
