@@ -1,0 +1,106 @@
+# The export
+
+`lake exe owl-export` runs the compiled cells and writes the files the site is built from: `board.json`, one `cells/<jurisdiction id>/<topic id>.json` for each merged cell, and one `matrix/<topic id>/<version>.json` for each version of each topic, as the export contracts `board/1`, `cell/1` and `matrix/1` in `tools/schemas/README.md` fix them. The answers in them were computed by running the cells in Lean's interpreter, which is evaluation and not proof, so each says `"method": "evaluated"`. A cell's cases are the proved part.
+
+```sh
+lake exe owl-export OUT --texts DIR --repo OWNER/NAME --commit SHA \
+  [--ledger DIR --ledger-commit SHA] [--claims FILE] [--now YYYY-MM-DDTHH:MM:SSZ]
+```
+
+- `OUT`: the folder to write into, absent or empty.
+- `--texts`: a folder that holds the text mirror at the commit `texts-pin.toml` pins. The export reads the mirror's manifest, the parts and files of entries of each jurisdiction a cell cites, and the snapshot files the cells cite.
+- `--repo` and `--commit`: the main repository and the commit of the checkout, which every file records in `built_from`.
+- `--ledger` and `--ledger-commit`: a folder that holds the `ledger` branch (`ledger/1`), and its commit.
+- `--claims`: a file of the granted claims (`claims/1`).
+- `--now`: the time the files are generated at. The cells are asked about its date, in UTC. Without it, the clock gives it.
+
+It runs from the package root, and `lake exe` builds Core, the topics and the jurisdictions first. It prints how many cells it wrote, and each cell or file that failed, with the reason. It exits with 0 when every file was written, 1 when a cell or a file failed, and 2 when it was not understood or could not run. A cell that is in the folders and not in the files is always a failure.
+
+The code is in `OWL/Audit/Export/`: what runs in the interpreter in `Values.lean`, the one rule for every type in `Encode.lean`, the inputs in `Inputs.lean`, the topics and cells in `Cells.lean`, the files in `Files.lean`, and the program in `Main.lean`.
+
+## What it runs
+
+The export runs the compiled cells of the checkout it runs in, with that checkout's own code. Before it loads anything with its extensions, it reads every module it will load as the compiled-code audit does ([docs/ci.md](ci.md#the-re-check-of-the-compiled-files), step 4), with no extension loaded, and runs nothing when one holds an initialiser, `implemented_by`, `extern`, an unsafe or opaque declaration, or any other form that gives a declaration compiled code other than its checked definition. This matters here because Lean 4.36 switches initialisers on to load a module with its extensions, which the export must do to run the cells. So loading the cells runs no initialiser of theirs, and running them computes the definitions the kernel checked: the lint refuses each of those forms before the build, the re-check after it, and the export once more before it runs anything. Running a merged cell, which the verdict passed, could at worst make the export write wrong files, which the contract checks then read as data.
+
+## Topics and cells, found at run time
+
+Nothing committed lists the topics or the cells. The export finds them as the axiom audit finds modules:
+
+- a topic version is a constant of type `OWL.Topic` in a module under `OWL.Topics`;
+- a cell is a folder `Cells/<Topic>/` under `OWL/World/` that holds an `Encoding.lean`, and its `cell` in the namespace the folder gives;
+- a jurisdiction's interaction records are the `interactions` of its `Interactions.lean`.
+
+It loads the compiled modules of Core, the topics and the jurisdictions with their environment extensions, which runs their start-up code, so that the interpreter can run what they define. So a pull request that adds a cell changes only its folder.
+
+The registry of cells that queries are to import, generated from the folders, is not needed by the export, and this change does not generate it: a query still imports the cells it composes, as `OWL/Queries/ZZ/MinimumWage.lean` does. Generating it would put every cell in one module that each query imports, so a change to any cell would rebuild every query.
+
+## One rule for every type
+
+Answers, facts and the cells' own `Local` types are Lean values of types the export has never seen, so it writes each by one rule, the one `tools/schemas/README.md` gives. For each type it meets, it generates the function that writes its values:
+
+- a structure is an object with one key for each field, in snake_case;
+- an inductive type whose constructors have no fields is the constructor's name in kebab-case;
+- any other inductive type is an object whose `case` names the constructor in kebab-case, with its fields beside it;
+- Lean's `Bool`, `Nat`, `Int`, `String`, `Char`, lists, arrays and options, and Core's `Date`, `Cite` and `Narrowed`, have functions of their own in `Values.lean`, since the contract writes them in a form of their own.
+
+Proofs and instances are left out. A function, a type, an indexed family, or a field whose type depends on another field cannot be written, and the cell that holds one fails with a message that names the type. The generated functions are unsafe definitions added to the loaded environment, compiled, and run in the interpreter, so a type that holds itself, as a tree does, gets a function that calls itself. They are never written to a file, and nothing under `OWL/` outside the audit can import them.
+
+Shapes follow the same rule, with the doc comments of the fields and constructors as descriptions. A shape cannot describe a type that holds itself, and the export refuses one.
+
+## Running a cell
+
+Each cell is placed as `OWL.Placed` places it: each answer it needs is the answer of the cell the need names, itself placed in the same way, on each date; where no such cell is merged, or it implements another version of the topic, the answer is the fact blocker `cell:<id>`, as `Need.missing` gives it. Needs that form a cycle fail. Then, on the export's date:
+
+- **The answer** is what `Cell.fire` gives for the topic's standard facts, put in the cell's terms by its `fromStandard` with the needs filled.
+- **The rule** is every dated version, with its branches, exceptions and precedence.
+- **The points left to a person** are the human blockers in what each branch of each version says for the standard facts, on the day the version is read: the export's date when the version is in force then, and its first day otherwise. Each is listed once, with its branch.
+- **Partial** means the answer, or what a branch of the version in force says, holds a gap or a missing fact (`isPartial`). **A placeholder** is a cell whose every branch of the version in force says nothing but gaps.
+- **Delegated to** is each jurisdiction in the registry that a delegated answer reaches, as `Target.reaches` reads it.
+- **The citations** are every citation written with string literals in the cell's `Local.lean` and `Encoding.lean`, and every citation in what running it gave. Each is a source of the cell file, read from the mirror.
+- **The cases** are the theorems of the cell's `Cases.lean`, then those of each folder under `reviews/`, in the order of their numbers, each in the order its file declares them. A statement is printed as Lean prints it, in the cell's namespace with `OWL` and the topic's namespace open, on one line. The export reads nothing else in a review's folder.
+
+## What the inputs give, and what is unknown
+
+| What | From | When the input is absent |
+| --- | --- | --- |
+| Level, revision, mirror commit, last check, review date, revisions, credit, corrections | The ledger | Null, or empty for a list. The board's state is `merged`, counted in `unrecorded`; `today.landed` is null. |
+| Claims | The claims file | `totals.claimed` and every claim are null. |
+| Names, aliases, Wikidata item, publishers, blocks, population, source guide | The registry, under `OWL/World/` | Always read. |
+| Minor units of currencies | `tools/currencies.toml` | Always read. A currency it does not list fails the cell. |
+| Sources: title, publisher, links, licence, tier, status, hashes, text | The mirror | Always read. A cited snapshot the mirror does not hold fails the cell. |
+
+The ledger branch does not exist yet, and nothing writes a claims file yet, so the files the publish stage writes say both are unknown. A cell the trusted stage has not recorded yet, as just after its merge, is `merged` in the same way while the ledger exists.
+
+## Choices
+
+Each is a choice the contract left open, made here; a later version can change it.
+
+- **Invented jurisdictions** are `ZZ` and every jurisdiction whose id continues `ZZ` with `/` or `-`. The registry has no field for it.
+- **The kind of an id**: `EU` or `INT-…` is supranational; an id with `/` is local; one with `-` is ISO 3166-2; any other is ISO 3166-1.
+- **Scope** is known for every cell of an ISO 3166-1 entry, `ZZ` among them; for any other, when a merged cell's delegated answer reaches its jurisdiction, or an interaction record in force reaches it or names it as the higher tier for the topic. Harbour City's scope is known for the three topics Zedland's records name.
+- **Topic status.** No record says yet that a topic is stable, so every topic is provisional, with a cap of 30 for a launch topic and 12 for a later one (`GOVERNANCE.md`). The launch topics are the 43 defined on Core 0.9, listed in `Files.lean`.
+- **The board's topics** are one per topic, at its newest version; the matrices are one per version.
+- **Stewards**: no list of stewards is committed yet, so every jurisdiction's is empty.
+- **Flags**, in the order of the flag list: `partial` as above; `stale` when the ledger's review date is before the export's date; `restricted-source` when a cited snapshot is under a restricted licence; `checklist-behind` when a newer version of the topic is defined. No record of disputes or re-reviews exists yet, so no cell is `disputed` or `under-re-review`.
+- **Marks**: `provisional` on every cell, since every topic is; `dual-model` when the ledger credits a `second-model` entry on the newest revision.
+- **The date a level was reached**: for `L1`, the day the newest revision merged; for `L2` and `L3`, the day of the first cross-read or expert review the ledger credits on that revision, or the day it merged when it credits none.
+- **Fresh** means the ledger holds the cell and its review date is not before the export's date, or the topic sets none. **The review backlog's median wait** is in whole days since the date the level was reached, the mean of the two middle values for an even count, rounded down.
+- **Corrections** are the revisions the ledger records with a reason. No data release exists yet, so `last_release` is null and `since_release` counts every correction in the total. No audit sample exists yet, so `audit` is null; no dispute is recorded, so `disputes` counts none.
+- **Languages** are those the cell's `cell.toml` declares. **Notes** are null when `NOTES.md` holds only white space.
+- **Currencies** are those of every amount of money, an object with exactly the keys `minor` and `currency`, in a cell's answer, or in a matrix's standard facts and rows.
+- **The files** are JSON with two-space indentation and each object's keys in sorted order, so two runs on the same inputs and the same `--now` write the same bytes.
+
+## Changes to the contracts
+
+The export contracts stay at version 1 until the first release. To fit what the merged Core and the cells hold, this change made these changes, with the examples and tests:
+
+- **Before the ledger.** `built_from.ledger_commit` may be null; `trust`'s `level`, `revision`, `texts_commit` and `last_checked` may be null while the ledger holds no entry for a cell; a cell's `contributors` and `revisions` may be empty; the board has the state `merged` and the count `unrecorded` in `level_counts`; `today.landed` may be null.
+- **A cell that cites nothing.** Zedland's ombudsman cell rests on searches alone, so `sources` may be empty and `trust.source_tier` may be null.
+- **Claims.** A new contract, `claims/1`, for the claims the export reads; `totals.claimed` may be null when it read none.
+- **Periods.** Core's `Period` has a constructor with a field, `workingDay`, so by the one rule a rate's `per` and a duration's `unit` are written `{"case": "hour"}`. The README and the examples wrote `"hour"`.
+- **Scope.** The description of `scope_known` said it was always known for an invented jurisdiction; the example and the README's own account of the total treat Harbour City by the rules, and so does the export.
+- **Review cases.** A review's folder is named by the number of the issue that assigned it, its cases are in the cell's namespace, and they do not by themselves mean a second reading.
+
+## How long it takes
+
+On a laptop, after the build: 2.5 to 2.8 seconds for the 47 cells of Zedland and Harbour City, 43 topic versions and the board. Reading the compiled code first, as the compiled-code audit does, is about 0.3 seconds of it, and so is loading the compiled package to run it.
