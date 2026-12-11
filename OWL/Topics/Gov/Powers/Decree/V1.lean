@@ -37,7 +37,12 @@ answers with a decision, `allBut` the empty list and no steps to approve.
 
 Left out of version 1: delegated legislation under an enabling act; the condition, such as
 urgency, on which a decree may be made, and who judges it; whether a decree may amend an act; what
-becomes of the effects of a decree that lapses; and the decrees of a region or a city.
+becomes of the effects of a decree that lapses; the decrees of a region or a city; and the matters
+that the constitution keeps for another kind of law or procedure, such as an organic law, the
+budget act or the approval of a treaty, where the text on decrees does not name that kind of law.
+Such a reservation binds every measure that is not of that kind, a decree among them, and it is
+not a limit on decrees: `matters` holds what the text on decrees itself excludes, and the cell's
+notes say which reservations it found.
 -/
 
 namespace OWL.Topics.Gov.Powers.Decree.V1
