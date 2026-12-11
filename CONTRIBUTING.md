@@ -51,6 +51,7 @@ CI runs the same checks on every pull request, and runs them again on each of it
 
 ```sh
 tools/owl setup                                     # check Lean and the GitHub login; fetch the texts; build
+tools/owl mirror                                    # the folder that holds the pinned texts
 tools/owl check                                     # the checks that need no Lean, on your branch
 tools/owl check scope --kind cell                   # one check, for one kind of pull request
 tools/owl check hash ZZ/wage-act/3@2026-01-01.en.md # a snapshot of the text mirror, against its manifest
@@ -64,7 +65,7 @@ tools/owl new-cell ZZ/harbour:labor.annual-leave --from 2026-01-01  # a new cell
 tools/owl submit                                    # push, and open the pull request as a draft
 ```
 
-- `setup` keeps the text mirror at the pinned commit in a cache outside the repository: `OWL_CACHE` if set, or the user cache folder. It checks the mirror's manifest against the SHA-256 in `texts-pin.toml`.
+- `setup` keeps the text mirror at the pinned commit in a cache outside the repository: `OWL_CACHE` if set, or the user cache folder. It checks the mirror's manifest against the SHA-256 in `texts-pin.toml`. `mirror` prints that folder again, without setting up.
 - `check` compares your branch with where it left `main`. Its checks are `scope` (the pull request changes only what its kind allows), `schema` (`cell.toml` and `jurisdiction.toml` follow their contracts), `signoff`, `hash`, and `lint`, which runs `lake exe owl-audit lint` on the Lean files you committed; [docs/lint.md](docs/lint.md) says what it allows. Four checks read what the lint read: `quote` (every quote in `jurisdiction.toml`, a cell or an interaction record is in its snapshot, word for word, and at least 20 characters long), `number` (every figure of a determined answer is in a quote it rests on), `conformance` (the cell agrees with its folder, its `cell.toml` and `main`'s topics) and `cases` (at least 5 cases of your own, and a case for every branch that gives a determined answer). The number check reads numbers in English, French and Spanish quotes, in digits and in words, with the tables in `tools/numbers/`, which change by proposal; a figure it cannot find is flagged for a person, never failed. [docs/ci.md](docs/ci.md) says what each check decides. Name the kind of pull request with `--kind`, such as `--kind cell`; without it, `scope` says which kinds the change fits.
 - `request-source` opens the text mirror's form with the jurisdiction, the link and what you give with `--provisions` and `--why` filled in. The link must be on a domain of one of the jurisdiction's approved publishers.
 - `next` lists the cells that can be claimed: registered, with law of their own, not blocked, not merged and not claimed. With `--jurisdiction`, the place's own cells come first, then those of the places below it.

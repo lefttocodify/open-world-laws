@@ -30,6 +30,7 @@ Some coding tools read a file of their own instead of this one: [CLAUDE.md](CLAU
 | Command | Does |
 | --- | --- |
 | `owl setup` | Checks Lean, the pinned toolchain and the GitHub login, fetches the pinned text mirror into a cache outside the repository, and builds |
+| `owl mirror` | Prints the folder that holds the text mirror at the pinned commit, as `owl setup` fetched it |
 | `owl next --jurisdiction <id>` | Lists the cells that can be claimed: the place's own first, then those of the places below it |
 | `owl claim <cell id>`, `owl release <cell id> --reason "..."` | Opens a claim issue, or gives a claim up |
 | `owl status` | Shows your claims and pull requests |

@@ -13,7 +13,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from owllib import cli, environment
+from owllib import cli, environment, mirror, pin
 from owllib.environment import Result
 from owllib.tests import owl_testing
 
@@ -88,6 +88,24 @@ class Setup(unittest.TestCase):
         self.assertTrue(all(step.ok for step in steps.values()), steps)
         self.assertIn("someone", steps["GitHub"].detail)
         self.assertIn("40 entries", steps["text mirror"].detail)
+
+    def test_mirror_prints_the_folder_that_setup_fetched_into(self) -> None:
+        def owl_mirror() -> tuple[int, str, str]:
+            output, errors = io.StringIO(), io.StringIO()
+            arguments = ["--root", str(self.root), "mirror", "--cache", str(self.cache)]
+            with contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+                status = cli.main(arguments)
+            return status, output.getvalue(), errors.getvalue()
+
+        status, output, errors = owl_mirror()
+        self.assertEqual((status, output), (cli.FAILED, ""))
+        self.assertIn("run tools/owl setup", errors)
+        self.steps(ready())
+        status, output, errors = owl_mirror()
+        self.assertEqual((status, errors), (0, ""))
+        folder = mirror.cache_repository(self.cache, pin.read(self.root).repo)
+        self.assertEqual(output, f"{folder}\n")
+        self.assertTrue(mirror.has_commit(folder, self.commit))
 
     def test_the_wrong_lean(self) -> None:
         answers = ready() | {"lean --version": Result(0, LEAN.replace("4.36.0", "4.35.0"))}
