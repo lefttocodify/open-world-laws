@@ -45,15 +45,21 @@ also read against the dates the mirror gives, and flagged for a person, never fa
   mirror holds no wording of the provision;
 - when the publisher marked the provision repealed, annulled or spent on the day the
   text was retrieved, and what rests on it still holds on that day or later. A
-  marker's status, not-held, is the mirror's and never counts as the provision's.
+  marker's status, not-held, is the mirror's and never counts as the provision's;
+- when what rests on it holds on the day of a marker of the provision, in the same
+  language, and started before that day. The mirror holds no wording of the
+  provision from the marker's day until the provision's next version, so what rests
+  on it should end the day before. The flag names the first such marker, once for
+  each provision that what rests on it cites.
 
-Evidence that there is no rule is exempt from both, since it may cite a statement
-made at any time (owllib.checks.cells.version_citations). A citation of a marker
-already fails, and is not flagged as well.
+Evidence that there is no rule is exempt from all three, since it may cite a
+statement made at any time (owllib.checks.cells.version_citations). A citation of a
+marker already fails, and is not flagged as well.
 """
 
 from __future__ import annotations
 
+import datetime
 from collections.abc import Mapping
 
 from owllib import lintreport, mirror
@@ -206,6 +212,51 @@ def dated(
     return flags
 
 
+def day_before(day: str) -> str:
+    """Return the day before a date, both written YYYY-MM-DD."""
+    return (datetime.date.fromisoformat(day) - datetime.timedelta(days=1)).isoformat()
+
+
+def marked(
+    entry: SnapshotEntry, holds: lintreport.Period, what: str, context: Context
+) -> list[str]:
+    """Flag the first marker of a cited provision whose day falls while `what` holds.
+
+    Only a marker after the day `what` starts counts: `what` should then end the day
+    before it, since the mirror holds no wording of the provision from that day. A
+    marker on or before that day is for `ended`, when the wording cited is the one it
+    ends.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+    """
+    reader = context.mirror()
+    markers = sorted(
+        (
+            other
+            for other in reader.snapshot_entries(entry.jurisdiction, entry.provision)
+            if other.language == entry.language and other.marker and mirror.is_date(other.version)
+        ),
+        key=lambda other: other.version,
+    )
+    marker = next(
+        (
+            other
+            for other in markers
+            if holds.holds(other.version) and (holds.start is None or holds.start < other.version)
+        ),
+        None,
+    )
+    if marker is None:
+        return []
+    return [
+        f"cites {entry.shown}, of a provision with a marker of {marker.version}: the pinned "
+        f"text mirror holds no wording of the provision {reader.days_not_held(marker)}, and "
+        f"{what} holds on {marker.version}; it should end on {day_before(marker.version)}, "
+        "the day before the marker's" + "".join(f"; {said}" for said in reader.stands_for(marker))
+    ]
+
+
 def first_published_notes(cell: lintreport.Cell, context: Context) -> list[str]:
     """Note each first-published wording a cell cites, once, where it first cites it.
 
@@ -238,7 +289,8 @@ def lean_findings(
     """Check the citations of one cell or one Interactions.lean, and flag their dates.
 
     `rests` gives each thing that rests on citations: what it is, when it holds, and
-    the citations, by index.
+    the citations, by index. A marker of a provision is flagged once for each thing
+    that cites it, on its first citation of the provision that is not a marker.
 
     Raises:
         MirrorError: the pinned mirror cannot be read.
@@ -252,11 +304,17 @@ def lean_findings(
             for problem in quote_problems(key_of(citation), citation.quote, context)
         )
     for what, holds, indexes in rests:
+        provisions: set[tuple[str, str, str]] = set()
         for index in sorted(indexes):
             citation = citations[index]
-            flags.extend(
-                f"{citation.at.shown()}: {flag}" for flag in dated(citation, holds, what, context)
-            )
+            raised = dated(citation, holds, what, context)
+            key = key_of(citation)
+            entry = context.mirror().find(key)
+            provision = (key.jurisdiction, key.provision, key.language)
+            if entry is not None and not entry.marker and provision not in provisions:
+                provisions.add(provision)
+                raised += marked(entry, holds, what, context)
+            flags.extend(f"{citation.at.shown()}: {flag}" for flag in raised)
     return problems, list(dict.fromkeys(flags))
 
 

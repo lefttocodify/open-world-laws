@@ -67,6 +67,8 @@ MARKER_PROBLEM = (
     "wording of the provision from 2025-07-01 until its next version, of 2026-01-01, so there "
     "is nothing to quote"
 )
+# The days on which the marker of section 6 says the mirror holds no wording of it.
+SECTION_6_DAYS = "from 2025-07-01 until its next version, of 2026-01-01"
 # What the record of the Archives Act's cut, in the fixture with markers, says of the
 # section it left out whole.
 LEFT_OUT_WHOLE_PROBLEM = (
@@ -465,11 +467,116 @@ class MarkerQuotes(owl_cells.ReportTest):
             ),
         )
 
-    def test_the_wording_before_a_marker_for_a_version_that_starts_before_it(self) -> None:
-        for cited in (BEFORE_MARKER, BEFORE_LAST_MARKER):
+    def test_a_version_that_runs_on_past_a_marker_s_day(self) -> None:
+        # The version of 2026, moved to start on 2025-01-01, runs to 2026-12-31: past the
+        # marker of section 6 of 2025-07-01, and that of section 8 of 2026-07-01.
+        for cited, days, day, before in (
+            (BEFORE_MARKER, SECTION_6_DAYS, "2025-07-01", "2025-06-30"),
+            (BEFORE_LAST_MARKER, "from 2026-07-01 on", "2026-07-01", "2026-06-30"),
+        ):
             with self.subTest(provision=cited["provision"]):
                 result = self.rests_on(cited, STATUTORY_2026, start="2025-01-01")
-                self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+                self.assertEqual(result.status, FLAGGED, result.problems)
+                self.assertEqual(
+                    result.flags,
+                    (
+                        f"{owl_cells.ENCODING}:200:3: cites ZZ/{cited['provision']}@"
+                        f"{cited['version']}.en.md, of a provision with a marker of {day}: the "
+                        f"pinned text mirror holds no wording of the provision {days}, and the "
+                        f"version of the rule it supports holds on {day}; it should end on "
+                        f"{before}, the day before the marker's",
+                    ),
+                )
+
+    def test_a_version_that_ends_the_day_before_a_marker(self) -> None:
+        # The version's other citations, of wordings from 2026, are flagged as coming in
+        # after it ends; none of its flags is of the marker.
+        for stop in ("2025-06-30", "2024-12-31"):
+            with self.subTest(stop=stop):
+                data = report()
+                cell = cell_of(data)
+                cell["citations"].append(BEFORE_MARKER)
+                cell["branches"][STATUTORY_2026]["basis"].append(len(cell["citations"]) - 1)
+                cell["versions"][IN_2026]["in_force"] = {"start": "2024-07-01", "stop": stop}
+                result = self.run_check(data)
+                self.assertEqual(result.problems, ())
+                self.assertEqual([flag for flag in result.flags if "marker" in flag], [])
+
+    def test_the_wording_after_a_marker_in_a_version_that_runs_over_it(self) -> None:
+        result = self.rests_on(AFTER_MARKER, STATUTORY_2026, start="2025-01-01")
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites ZZ/archives-act/6@2026-01-01.en.md, of a "
+                "provision with a marker of 2025-07-01: the pinned text mirror holds no wording "
+                f"of the provision {SECTION_6_DAYS}, and the version of the rule it supports "
+                "holds on 2025-07-01; it should end on 2025-06-30, the day before the marker's",
+            ),
+        )
+
+    def test_a_marker_is_flagged_once_for_each_version(self) -> None:
+        data = report()
+        cell = cell_of(data)
+        cell["citations"] += [BEFORE_MARKER, {**AFTER_MARKER, "at": owl_cells.place(201)}]
+        count = len(cell["citations"])
+        cell["branches"][STATUTORY_2026]["basis"] += [count - 2, count - 1]
+        cell["versions"][IN_2026]["in_force"]["start"] = "2025-01-01"
+        result = self.run_check(data)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(len(result.flags), 1, result.flags)
+        self.assertTrue(
+            result.flags[0].startswith(
+                f"{owl_cells.ENCODING}:200:3: cites ZZ/archives-act/6@2024-07-01.en.md, of a "
+                "provision with a marker of 2025-07-01"
+            ),
+            result.flags[0],
+        )
+
+    def test_a_citation_of_a_marker_in_a_version_that_runs_over_it(self) -> None:
+        marker = citation("archives-act/6", "2025-07-01", "may charge a fee for each copy")
+        result = self.rests_on(marker, STATUTORY_2026, start="2025-01-01")
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(result.problems, (f"{owl_cells.ENCODING}:200:3: {MARKER_PROBLEM}",))
+        self.assertEqual(result.flags, ())
+
+    def test_evidence_of_no_rule_is_not_held_to_a_marker(self) -> None:
+        data = report()
+        cell = cell_of(data)
+        cell["citations"].append(BEFORE_MARKER)
+        cell["outcomes"].append(
+            {
+                "case": "no-rule",
+                "branch": STATUTORY_2026,
+                "basis": [len(cell["citations"]) - 1],
+                "amounts": [],
+                "searched": [],
+                "at": owl_cells.place(120),
+            }
+        )
+        cell["versions"][IN_2026]["in_force"]["start"] = "2025-01-01"
+        result = self.run_check(data)
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+
+    def test_a_record_that_runs_on_past_a_marker_s_day(self) -> None:
+        files = {owl_cells.INTERACTIONS: "-- records\n"}
+        data = report()
+        item = data["interactions"][0]
+        item["citations"][0].update(
+            provision="archives-act/6", version="2024-07-01", quote=BEFORE_MARKER["quote"]
+        )
+        item["records"][0]["in_force"] = {"start": "2024-07-01", "stop": None}
+        result = self.run_check(data, files)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.INTERACTIONS}:16:3: cites ZZ/archives-act/6@2024-07-01.en.md, of a "
+                "provision with a marker of 2025-07-01: the pinned text mirror holds no wording "
+                f"of the provision {SECTION_6_DAYS}, and the record it supports holds on "
+                "2025-07-01; it should end on 2025-06-30, the day before the marker's",
+            ),
+        )
 
     def test_the_wording_after_a_marker(self) -> None:
         result = self.rests_on(AFTER_MARKER, STATUTORY_2027)
@@ -592,8 +699,11 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
         return self.run_check(data)
 
     def test_a_first_published_wording_is_noted_and_fails_nothing(self) -> None:
-        result = self.rests_on([KEEPERS], "1976-03-01")
-        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+        # The version ends the day before the marker of section 1. The example cell's own
+        # citations, of wordings from 2026, are flagged as coming in after it ends.
+        result = self.rests_on([KEEPERS], "1976-03-01", stop="1982-05-09")
+        self.assertEqual(result.problems, ())
+        self.assertEqual([flag for flag in result.flags if "lighthouses-act" in flag], [])
         self.assertEqual(
             result.notes,
             (
@@ -635,6 +745,22 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
             ),
         )
 
+    def test_a_version_that_runs_on_past_the_marker_is_flagged_with_its_label(self) -> None:
+        changed = lighthouses_remarks()[0]
+        result = self.rests_on([KEEPERS], "1976-03-01")
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites {KEEPERS_SHOWN}, of a provision with a "
+                "marker of 1982-05-10: the pinned text mirror holds no wording of the provision "
+                "from 1982-05-10 on, and the version of the rule it supports holds on "
+                "1982-05-10; it should end on 1982-05-09, the day before the marker's; the "
+                "mirror's record of the norm ZZ-A-1976-5 lists the wording of lighthouses-act/1 "
+                f"as first published, from 1982-05-10, as left out (changed): {changed}",
+            ),
+        )
+
     def test_a_wording_after_the_version_ends_is_not_called_in_force(self) -> None:
         result = self.rests_on([KEEPERS], "1970-01-01", stop="1975-12-31")
         self.assertEqual(result.status, FLAGGED, result.problems)
@@ -649,6 +775,9 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
         )
 
     def test_a_wording_its_publisher_marked_repealed(self) -> None:
+        # A version that still holds when the text was retrieved runs on past the marker
+        # of section 3, too.
+        repealed = lighthouses_remarks()[2]
         result = self.rests_on([FOG_SIGNALS], "1976-03-01")
         self.assertEqual(result.status, FLAGGED, result.problems)
         self.assertEqual(
@@ -657,11 +786,23 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
                 f"{owl_cells.ENCODING}:200:3: cites {FOG_SIGNALS_SHOWN}, which its publisher "
                 "marked repealed when the text was retrieved on 2026-12-10, while the version of "
                 "the rule it supports still holds on that day or later",
+                f"{owl_cells.ENCODING}:200:3: cites {FOG_SIGNALS_SHOWN}, of a provision with a "
+                "marker of 1990-01-01: the pinned text mirror holds no wording of the provision "
+                "from 1990-01-01 on, and the version of the rule it supports holds on "
+                "1990-01-01; it should end on 1989-12-31, the day before the marker's; the "
+                "mirror's record of the norm ZZ-A-1976-5 lists the wording of lighthouses-act/3 "
+                f"as first published, from 1990-01-01, as left out (changed): {repealed}",
             ),
         )
 
     def test_no_message_calls_a_first_published_wording_in_force(self) -> None:
-        for start, stop in (("1970-01-01", "1975-12-31"), ("2026-01-01", "2026-12-31")):
+        # Two notes, a flag for each wording, and from 1976 or in 2026 the repeal of
+        # section 3.
+        for start, stop, count in (
+            ("1970-01-01", "1975-12-31", 4),
+            ("1976-03-01", "2026-12-31", 5),
+            ("2026-01-01", "2026-12-31", 5),
+        ):
             with self.subTest(start=start):
                 result = self.rests_on([KEEPERS, FOG_SIGNALS], start, stop)
                 lines = [
@@ -669,8 +810,7 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
                     for line in (*result.problems, *result.flags, *result.notes)
                     if "lighthouses-act" in line
                 ]
-                # Two notes, a flag for each wording, and in 2026 the repeal of section 3.
-                self.assertEqual(len(lines), 5 if start == "2026-01-01" else 4)
+                self.assertEqual(len(lines), count, lines)
                 for line in lines:
                     self.assertNotIn("in force", line)
 
