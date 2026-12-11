@@ -45,6 +45,14 @@ A cross-read is a second, independent reading of a merged cell, by an account th
 
    `--score` drafts a `[[mismatches]]` table for each. Copy it into `review.toml` and write in its date, its facts, the provision it relies on, its ending, the reason and, for `fixed` and `blocker`, the number of the pull request that changed the cell. The review builds and merges only once every mismatch has ended, and every amendment it names is on `main`.
 
+   Then see what the cases would miss:
+
+   ```sh
+   tools/owl review <cell id> --assignment <issue number> --mutants
+   ```
+
+   It makes copies of the cell, each with one change to its encoding: an amount one unit up or down, or a version's first day one day later. It runs the cell's cases and every review's against each, and lists each change that no case notices. Say in `NOTES.md` what the text says at the place of each.
+
 6. Compare your provisions with those the cell's `Encoding.lean` cites. List under `[[unmatched]]` each that only one side has, with `found_by`, `reviewer` or `author`, and one sentence on why it bears on the cell or does not. Two languages of one version of a provision count as one.
 
 7. Confirm, quote by quote, that each of the cell's citations quotes words that are in its snapshot and supports the part of the rule that rests on it. Write in `NOTES.md` what you found, and what you could not check.

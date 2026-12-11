@@ -116,6 +116,14 @@ class Amount:
 
 
 @dataclass(frozen=True)
+class Dated:
+    """A date written out, YYYY-MM-DD, and where."""
+
+    date: str
+    at: Place
+
+
+@dataclass(frozen=True)
 class Branch:
     """A branch or an exception of a rule.
 
@@ -233,7 +241,7 @@ class Cell:
     header: Header | None
     citations: tuple[Citation, ...]
     amounts: tuple[Amount, ...]
-    dates: tuple[str, ...]
+    dates: tuple[Dated, ...]
     branches: tuple[Branch, ...]
     precedence: tuple[Precedence, ...]
     outcomes: tuple[Outcome, ...]
@@ -337,7 +345,7 @@ def cell(data: Mapping[str, Any]) -> Cell:
         ),
         citations=tuple(citation(item) for item in data["citations"]),
         amounts=tuple(amount(item) for item in data["amounts"]),
-        dates=tuple(item["date"] for item in data["dates"]),
+        dates=tuple(Dated(item["date"], place(item["at"])) for item in data["dates"]),
         branches=tuple(
             Branch(
                 item["name"],
@@ -564,6 +572,16 @@ def run(root: Path, tree: Tree, program: Sequence[str] = LINT) -> Report:
         folder = Path(temporary) / "tree"
         folder.mkdir()
         write_lean_files(tree, folder)
+        return lint_folder(root, folder, program)
+
+
+def lint_folder(root: Path, folder: Path, program: Sequence[str] = LINT) -> Report:
+    """Run the lint of `root` over the files under OWL/ in a folder, and read its report.
+
+    Raises:
+        LintReportError: the lint could not run, or wrote no valid report.
+    """
+    with tempfile.TemporaryDirectory(prefix="owl-lint-") as temporary:
         report = Path(temporary) / "report.json"
         command = [*program, "--root", str(folder), "--report", str(report)]
         try:

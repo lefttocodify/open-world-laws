@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+import tempfile
 import webbrowser
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
@@ -21,7 +22,9 @@ from owllib import (
     checks,
     claiming,
     environment,
+    ids,
     mirror,
+    mutants,
     pin,
     request,
     scaffold,
@@ -283,9 +286,14 @@ def command_review(arguments: argparse.Namespace) -> int:
     The review is read at the commit where your branch left main. With --score, the
     cell's encoding is built and the review's cases run against it: each that fails is
     listed with what the encoding answered, and a mismatch is drafted for review.toml.
+    With --mutants, copies of the cell are made with one change each to its encoding,
+    and the cell's cases and its reviews' run against each: a change that no case
+    notices survived, and a person decides whether a case is missing.
     """
     if arguments.score:
         return review_score(arguments)
+    if arguments.mutants:
+        return review_mutants(arguments)
     if arguments.model is None:
         print("owl review: name the model that does the reading, with --model")
         return FAILED
@@ -327,6 +335,40 @@ def review_score(arguments: argparse.Namespace) -> int:
         for case in found:
             print(f"\n{scoring.draft(case)}")
     return 0 if all(case.holds for case in scores) else FAILED
+
+
+def review_mutants(arguments: argparse.Namespace) -> int:
+    """Change copies of the cell's encoding, and run its cases and its reviews' against each."""
+    try:
+        folder = ids.cell_folder(arguments.cell)
+        path = scoring.cases_path(arguments.cell, arguments.assignment)
+    except ids.IdError as error:
+        print(f"owl review: {error}")
+        return FAILED
+    if not (arguments.root / path).is_file():
+        print(
+            f"owl review: {path} is missing; owl review {arguments.cell} --assignment "
+            f"{arguments.assignment} --model <model> writes it"
+        )
+        return FAILED
+    print(
+        "Making copies of the cell, each with one change to its encoding, apart from this "
+        "checkout, and running the cell's cases and its reviews' against each"
+    )
+    with tempfile.TemporaryDirectory(prefix="owl-mutants-") as work:
+        try:
+            result = mutants.mutate(
+                arguments.root,
+                folder,
+                Path(work) / "copies",
+                lint=mutants.local_lint(arguments.root),
+                build=mutants.local_build,
+            )
+        except mutants.MutantError as error:
+            print(f"owl review: {error}")
+            return FAILED
+    print("\n".join(result.lines()))
+    return 0 if result.word in (mutants.CAUGHT, mutants.NOTHING) else FAILED
 
 
 def command_submit(arguments: argparse.Namespace) -> int:
@@ -514,10 +556,16 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         action="store_true",
         help="a dual-model reading, from the cell's author's account, which a maintainer assigns",
     )
-    review.add_argument(
+    run = review.add_mutually_exclusive_group()
+    run.add_argument(
         "--score",
         action="store_true",
         help="run the review's cases against the encoding, and draft each mismatch",
+    )
+    run.add_argument(
+        "--mutants",
+        action="store_true",
+        help="change copies of the encoding, and say which change no case notices",
     )
     review.set_defaults(handler=command_review)
 
