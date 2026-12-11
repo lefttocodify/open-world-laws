@@ -548,5 +548,164 @@ class RecordQuotes(owl_cells.ReportTest):
         self.assertEqual(result.status, PASSED, (result.problems, result.flags))
 
 
+# In the fixture with markers, the Lighthouses Act, held as its gazette first published it:
+# the wording of section 1 until the marker from 1982-05-10, and that of section 3, which
+# its publisher marked repealed, until the marker from 1990-01-01. Section 2 has only a
+# marker from the first day, 1976-03-01.
+KEEPERS = citation(
+    "lighthouses-act/1", "1976-03-01", "Each lighthouse has a keeper, whom the harbour authority"
+)
+FOG_SIGNALS = citation(
+    "lighthouses-act/3", "1976-03-01", "sounds its fog signal whenever its light cannot be seen"
+)
+KEEPERS_SHOWN = f"ZZ/lighthouses-act/1@1976-03-01.en.md ({mirror.FIRST_PUBLISHED})"
+FOG_SIGNALS_SHOWN = f"ZZ/lighthouses-act/3@1976-03-01.en.md ({mirror.FIRST_PUBLISHED})"
+ASKED = (
+    "which does not show a change by a norm that does not name the provision: say in "
+    "NOTES.md what the wording shows and what it does not"
+)
+
+
+def lighthouses_remarks() -> list[str]:
+    """Return the remarks of the Lighthouses Act's record, in its order."""
+    line = (owl_testing.MARKERS / "manifest/ZZ/cuts/79.jsonl").read_text().splitlines()[0]
+    return [str(item["remark"]) for item in json.loads(line)["left_out"]]
+
+
+class FirstPublishedQuotes(owl_cells.ReportTest):
+    """Citations of a first-published wording, which no message calls in force."""
+
+    check_name = "quote"
+    texts = owl_testing.MARKERS
+    pinned = owl_testing.MARKERS_PIN
+
+    def rests_on(
+        self, cited: list[dict[str, object]], start: str, stop: str | None = "2026-12-31"
+    ) -> Outcome:
+        """Run the check with `cited` added to 2026's general branch, held from `start`."""
+        data = report()
+        cell = cell_of(data)
+        for item in cited:
+            cell["citations"].append(item)
+            cell["branches"][STATUTORY_2026]["basis"].append(len(cell["citations"]) - 1)
+        cell["versions"][IN_2026]["in_force"].update(start=start, stop=stop)
+        return self.run_check(data)
+
+    def test_a_first_published_wording_is_noted_and_fails_nothing(self) -> None:
+        result = self.rests_on([KEEPERS], "1976-03-01")
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+        self.assertEqual(
+            result.notes,
+            (
+                "0 quotes in the registry, 7 in cells and 0 in interaction records checked",
+                f"{owl_cells.ENCODING}:200:3: cites {KEEPERS_SHOWN}, {ASKED}",
+            ),
+        )
+
+    def test_each_first_published_wording_is_noted_once(self) -> None:
+        later = {**KEEPERS, "at": owl_cells.place(210)}
+        fog = {**FOG_SIGNALS, "at": owl_cells.place(220)}
+        result = self.rests_on([KEEPERS, later, fog], "1976-03-01")
+        self.assertEqual(
+            result.notes[1:],
+            (
+                f"{owl_cells.ENCODING}:200:3: cites {KEEPERS_SHOWN}, {ASKED}",
+                f"{owl_cells.ENCODING}:220:3: cites {FOG_SIGNALS_SHOWN}, {ASKED}",
+            ),
+        )
+
+    def test_a_consolidated_wording_is_not_noted(self) -> None:
+        result = self.rests_on([AFTER_MARKER], "2026-01-01")
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+        self.assertEqual(len(result.notes), 1)
+
+    def test_the_wording_before_its_marker_is_flagged_with_its_label(self) -> None:
+        changed = lighthouses_remarks()[0]
+        result = self.rests_on([KEEPERS], "2026-01-01")
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites {KEEPERS_SHOWN}, a wording that a marker "
+                "ends on 1982-05-10: the pinned text mirror holds no wording of the provision "
+                "from 1982-05-10 on, and the version of the rule it supports starts on "
+                "2026-01-01; the mirror's record of the norm ZZ-A-1976-5 lists the wording of "
+                "lighthouses-act/1 as first published, from 1982-05-10, as left out (changed): "
+                f"{changed}",
+            ),
+        )
+
+    def test_a_wording_after_the_version_ends_is_not_called_in_force(self) -> None:
+        result = self.rests_on([KEEPERS], "1970-01-01", stop="1975-12-31")
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        # The example cell's own citations, of wordings from 2026, are flagged too.
+        self.assertEqual(
+            tuple(flag for flag in result.flags if "lighthouses-act" in flag),
+            (
+                f"{owl_cells.ENCODING}:200:3: cites {KEEPERS_SHOWN}, a wording that the mirror "
+                "holds from 1976-03-01, after the version of the rule it supports ends on "
+                "1975-12-31",
+            ),
+        )
+
+    def test_a_wording_its_publisher_marked_repealed(self) -> None:
+        result = self.rests_on([FOG_SIGNALS], "1976-03-01")
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites {FOG_SIGNALS_SHOWN}, which its publisher "
+                "marked repealed when the text was retrieved on 2026-12-10, while the version of "
+                "the rule it supports still holds on that day or later",
+            ),
+        )
+
+    def test_no_message_calls_a_first_published_wording_in_force(self) -> None:
+        for start, stop in (("1970-01-01", "1975-12-31"), ("2026-01-01", "2026-12-31")):
+            with self.subTest(start=start):
+                result = self.rests_on([KEEPERS, FOG_SIGNALS], start, stop)
+                lines = [
+                    line
+                    for line in (*result.problems, *result.flags, *result.notes)
+                    if "lighthouses-act" in line
+                ]
+                # Two notes, a flag for each wording, and in 2026 the repeal of section 3.
+                self.assertEqual(len(lines), 5 if start == "2026-01-01" else 4)
+                for line in lines:
+                    self.assertNotIn("in force", line)
+
+    def test_a_quote_not_in_a_first_published_wording(self) -> None:
+        wrong = {**KEEPERS, "quote": "Each lighthouse has two keepers."}
+        result = self.rests_on([wrong], "1976-03-01")
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(
+            result.problems,
+            (
+                f"{owl_cells.ENCODING}:200:3: the quote it gives from {KEEPERS_SHOWN} is not in "
+                "that snapshot, word for word, even with each run of white space read as one "
+                "space",
+            ),
+        )
+
+    def test_a_marker_from_the_first_day_says_what_it_stands_for(self) -> None:
+        corrected = lighthouses_remarks()[1]
+        marker = citation(
+            "lighthouses-act/2", "1976-03-01", "The keeper keeps a log of every ship that passes"
+        )
+        result = self.rests_on([marker], "1976-03-01")
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(
+            result.problems,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites ZZ/lighthouses-act/2@1976-03-01.en.md, a "
+                "marker: the pinned text mirror holds no wording of the provision from "
+                "1976-03-01 on, so there is nothing to quote; the mirror's record of the norm "
+                "ZZ-A-1976-5 lists the wording of lighthouses-act/2 as first published, from "
+                f"1976-03-01, as left out (corrected): {corrected}",
+            ),
+        )
+        self.assertEqual(len(result.notes), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
