@@ -92,3 +92,65 @@ Twenty-one cases, written from the text alone and committed with the provisions 
 - The day before the Constitution was published is outside the cell's coverage.
 
 No case says that the answer leaves nothing open, and none looks at the name of a branch or of the fourth bar.
+
+## After the encoding was read
+
+All twenty-one cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers, in each of its four versions, three ways: for any reason, the deliberation of the Council of Ministers as a consultation, the President of the Government's proposal and the King's decision; on a stated ground, the King's decision alone, for the failed investiture; and on a stated ground, a vote of the Congress and a vote of the Senate, each by at least two thirds of all its members, then the King's decision, for the revision. Its bars are the pending motion of censure, the year after the last dissolution and the state of emergency, and from 18 December 1997 a fourth, `other "Presidente del Gobierno en funciones"`. The versions before that day differ in their citations alone. The reader's cases expected the same.
+
+On the points the reader's notes left open, the cell's notes come to the same view on the King's act as a decision in each way, on the acts around it that the text obliges, on the base of the two thirds before each chamber's Standing Orders, on the Congress voting first, on the bars as one list that does not say which way each shuts, and on the time before the Government Act. The cell writes the deliberation as a consultation, so the cases on the President's way hold on their second form; it writes no quorum beside the two thirds, so the cases on the revision hold on their first.
+
+Nothing was found for a person beyond what the cell's own notes leave to one.
+
+## Provisions that only one side found
+
+The cell cites ten quotes from eight snapshots: articles 62, 99, 115, 116 and 168 of the Constitution, article 147 of the Standing Orders of the Congress in its wording of 1982, article 158 of the Standing Orders of the Senate in its wording of 1994 and article 21 of the Government Act. The reader listed all eight. The reader alone listed nineteen more, and `review.toml` says of each why it bears on the rule or does not: articles 64, 68, 101 and 113 of the Constitution, its eighth transitional provision and its final provision; articles 172 and 176 of the Standing Orders of the Congress in both their wordings, their first final provision and the wording of 2025 of article 147; the wording of 2025 of article 158 of the Standing Orders of the Senate and their final provision; article 2 of the Government Act; and article 167 of the electoral law with the three wordings of its article 42.
+
+The cell's notes say what each of them says and come to the same view, but for three that they do not name and the answer does not need: article 113 of the Constitution and article 176 of the Standing Orders of the Congress, on the motion of censure, and the first final provision of the Standing Orders of the Congress. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list: articles 2, 22, 32, 69, 78 and 169 of the Constitution and its seventh transitional provision; the repealing provision of the Standing Orders of the Congress and their articles 22, 27, 50, 57, 165 and 207; articles 18, 23, 27, 45, 46, 48, 56, 152 and 153 of the Standing Orders of the Senate and their first additional provision; articles 44 and 183 of the electoral law; and the hits of their searches in the other norms, some of which the reader read at the lines the searches named and did not list.
+
+## Citations
+
+Each of the cell's ten quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`. Nine are there once as written. The tenth, `gov21`, is there once when a run of white space is read as one space: it runs from the head of article 21.4 into its letter a), which the snapshot sets in two paragraphs.
+
+- `a115`: the first sentence of article 115.1 of the Constitution. It supports the deliberation, the proposal, the King's decree and the lack of a stated ground.
+- `a99`: article 99.5, whole. It supports the way of the failed investiture and its ground.
+- `a168`: article 168.1, whole. It supports the two votes and the dissolution that follows, and says nothing of what the two thirds are a share of.
+- `a62`: article 62 b), whole. It supports the King's act in the way of the revision.
+- `a115motion` and `a115year`: articles 115.2 and 115.3, each whole. They support the first two bars.
+- `a116`: the first clause of article 116.5. It supports the third bar.
+- `rc147`: the opening of the second sentence of article 147.2 of the Standing Orders of the Congress in its wording of 24 February 1982. It supports that the Congress's two thirds are of its members. Its words are once in the wording of 31 July 2025, so the cell needs no later version, as its notes say.
+- `rs158`: the first sentence of article 158.3 of the Standing Orders of the Senate in its wording of 10 May 1994. It supports that the Senate's two thirds are of the number of senators. Its words are once in the wording of 15 November 2025.
+- `gov21`: the head of article 21.4 of the Government Act and its letter a). It supports the fourth bar.
+
+The searches that the cell's notes report were run again at `a23bcefb8931` in all 28 norms. `disol` and `disuel` name, in the Constitution, the two Standing Orders, the Government Act, the electoral law and the organic laws on the Defensor del Pueblo, the popular legislative initiative and the states of alarm, exception and siege, the provisions the notes list. `principio de revisión`, `principio de reforma`, `dos tercios` and `dos terceras partes` name the provisions the notes list, and `en funciones` names article 101 of the Constitution and articles 16 and 21 of the Government Act among its hits. The hits of `disol` and `disuel` in the nine other norms the notes name, and the other hits of `en funciones` and of the two thirds, were counted by norm or listed by article and not read one by one.
+
+## The mutation check
+
+`owl review --mutants` found seven places to change and made eight changes, since the share of two thirds is changed both ways. All eight were caught:
+
+- the two thirds, numerator one up and one down: caught, twice;
+- the year after the last dissolution, one up, in the bars before 18 December 1997 and in the bars from that day: caught, twice;
+- the first day of each of the four versions, one day later: caught, four times.
+
+The check runs the cell's cases and those of both reviews, 74 and this one, against each change.
+
+This review's cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, the same eight. They notice six. They do not notice two: the first days of the second and third versions, each one day later, since the answer is the same on both sides of 24 February 1982 and of 10 May 1994 and those versions differ in their citations alone. The cell's own cases were run the same way against those two changes: `the_congress_standing_orders_from_24_february_1982` notices the first and `the_senate_standing_orders_from_10_may_1994` the second.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado and of the bulletins of the Cortes Generales. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The days the two chambers' Standing Orders came into force. Their final provisions tie them to a publication in the bulletins of the Cortes Generales, which the mirror does not hold; the mirror's records give 24 February 1982 and 10 May 1994.
+- The provisional standing orders of the Congress of 13 October 1977 and the Standing Orders of the Senate of 26 May 1982. The mirror does not hold them, so what they said of the two thirds of article 168.1 before 24 February 1982 and before 10 May 1994 could not be read; the cell's notes say the same.
+- When a motion of censure is in train, from what moment to what moment. No text in the mirror says, and the cell and the reader both take Core's bar for a pending motion.
+- Whether any text in force before 18 December 1997 and not in the mirror barred an acting President's proposal.
+- The hits of the cell's searches beyond the provisions named above.
+- The folder of review 74, which was not opened; so this file does not say how the two reviews' cases compare.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's and of review 74's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The same model family wrote review 74 and this review, in the same session. The reader knew the cited articles from `cell.toml`, the fourth bar and its first day from the assignment, and the earlier conventions on obliged acts, on the order of the chambers and on the base of a share.
