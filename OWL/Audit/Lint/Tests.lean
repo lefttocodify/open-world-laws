@@ -301,6 +301,72 @@ def nameAlone : Outcome Ratio := .delegated (.body "Assembly") [s2]
 end OWL.World.ZZ.Cells.Test
 "#
 
+/-- Log the problems of rule `deriving` that the lint finds in the text of a cell's `Local.lean`, a
+line each: the line, and the message up to its first colon. -/
+def derivings (text : String) : CommandElabM Unit := do
+  let env ← getEnv
+  let libs : Libraries := { grammar := env, names := env, words := {}, libraryWords := {} }
+  let result ← lintText libs "OWL/World/ZZ/Cells/Test/Local.lean" text .dimensions
+    `OWL.World.ZZ.Cells.Test {} (fun _ => none) [] []
+  let found := result.problems.filter (·.rule == "deriving")
+  logInfo <| if found.isEmpty then "every type derives as written" else
+    "\n".intercalate (found.toList.map fun p => s!"{p.place.line}: {(p.message.splitOn ":")[0]!}")
+
+-- A type that holds itself inside another type, in a constructor's argument or in a field, at any
+-- depth, derives nothing, since Lean 4.36 would derive its `Repr` with a `partial def`. A type
+-- that holds itself directly, and one that holds another such type, derive as written.
+/--
+info: 14: `Office` holds itself inside another type, so it derives nothing
+20: `Deputy` holds itself inside another type, so it derives nothing
+-/
+#guard_msgs in
+#eval derivings r#"
+import OWL.Core
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- A tree of offices. -/
+inductive Office where
+  /-- An office with none below it. -/
+  | single
+  /-- An office over others. -/
+  | over (below : Option (List Office))
+  deriving Repr
+
+/-- A chain of deputies. -/
+structure Deputy where
+  /-- The deputy's own deputy, if any. -/
+  next : Option Deputy
+  deriving DecidableEq
+
+/-- A count of terms. -/
+inductive Terms where
+  /-- The first term. -/
+  | first
+  /-- One term more. -/
+  | after (earlier : (Terms))
+  deriving DecidableEq, Repr
+
+/-- A tree that derives nothing. -/
+inductive Plain where
+  /-- A leaf. -/
+  | leaf
+  /-- A node over others. -/
+  | node (below : List Plain)
+
+/-- What the cell asks. -/
+structure Local where
+  /-- The office. -/
+  office : Office
+  /-- The trees. -/
+  trees : List Plain
+  deriving Repr
+
+end OWL.World.ZZ.Cells.Test
+"#
+
 /-- Log each bidirectional control the lint finds in a text, by its line, column and code point, or
 that it finds none. -/
 def controls (text : String) : CommandElabM Unit := do
