@@ -1,0 +1,769 @@
+# Review 140 of Spain's judge selection cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.judiciary.judge-selection"
+assignment = 140
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "2f87ea62fad7abf7f28f09cc615b517cbe250aba"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-117"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-122"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/articulo-1"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/articulo-15"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintinueve"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientotreintayuno"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientotreintaysiete"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/adoscientosnoventayocho"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/adoscientosnoventaynueve"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdos"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosnueve"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdieciseis"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdieciocho"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdiecinueve"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentayocho"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentaynueve"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentaycinco"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentaysiete"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayocho"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveinte"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveintiuno"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-derogatoria"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-final"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "2003-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "2015-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdos"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdos"
+version = "2004-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "2019-01-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "2004-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2004-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2012-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2019-01-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2021-06-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "2002-12-12"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "2004-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "2012-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentaynueve"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "1992-11-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "2015-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveintiuno"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveintiuno"
+version = "2004-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1992-11-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-trigesima-sexta"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientos"
+version = "2013-06-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientoscuatro"
+version = "2013-06-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientostreintaycuatro"
+version = "2013-06-30"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/articulo-1"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It calls the judges independent and irremovable, as article 117.1 of the Constitution does; the cell's notes do not name it and cite article 117.1."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/articulo-15"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It repeats article 117.2 of the Constitution for the causes and guarantees of this law; the cell's notes do not name it and cite article 117.2."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "Its item 9 gives the council's Plenary the power to agree the separation and retirement of judges; the cell's notes do not name it and rest the removal on articles 379 and 388."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintinueve"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It has the council's Plenary validly formed with at least fourteen of its members; the cell's notes do not name it, and the cell writes the council's acts as decisions."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientotreintayuno"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "Its item 3 gives the council's permanent committee the appointments that are wholly ruled and the forced retirement for age; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientotreintaysiete"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It has the council's bodies agree by the majority of the members present; the cell's notes do not name it, and the cell writes the council's acts as decisions."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/adoscientosnoventayocho"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It says that the judges of the Carrera Judicial hold the courts and names those who judge without belonging to it; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/adoscientosnoventaynueve"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It sets the three categories of the Carrera Judicial, of which Juez is one; the cell's notes name it and no version cites it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It composes the board that judges the examination; the cell's notes describe it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It has the Minister of Justice approve the rules of the examination and caps those who pass at the places called; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It caps those who pass the course at the vacancies; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosnueve"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It lets one who fails the course repeat it once; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdieciseis"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "Its first paragraph has the Jueces appointed by the council's order and its second the Magistrados by Royal Decree; the cell's notes do not name it and cite articles 307 and 634 for the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdieciocho"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It gives the oath before the first post; the cell's notes name it and say that the oath is not a step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdiecinueve"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It gives the days to take office; the cell's notes name it and say that the taking of office is not a step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentaycinco"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It has a judge retired only by age or by permanent incapacity; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It sets forced retirement at sixty-five, which the scale of the transitional provision 28 puts off; the cell's notes quote it and no version cites it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentaysiete"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It gives the retirement for permanent incapacity, on a proposal to the council; the cell's notes name it with the separations that the council resolves."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveinte"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It lists separation among the sanctions for very serious faults; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveintiuno"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It gives the sanction of separation to the council's Plenary; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-derogatoria"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It names the laws on the judiciary that it repeals, none of which the mirror holds; the cell's notes quote it for the gap before 3 July 1985."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-final"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "It keeps the open examination, moves the course to the council's centre and reserves a quarter of the places; the cell's notes quote it, and no version cites it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "It changes the members of the board that judges the examination; the cell's notes say that the later wordings change them."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "2000-12-24"
+found_by = "reviewer"
+why = "It has one board for both careers, named by the Comisión de Selección; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "2019-01-18"
+found_by = "reviewer"
+why = "It has the council, the chief prosecutor and the Ministry of Justice designate most of the board; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "It keeps the board named by the council; the cell's notes quote it, and the cell cites the wording of 1985."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "2000-12-24"
+found_by = "reviewer"
+why = "It sets up the Comisión de Selección and says who designates its members; the cell's notes quote it, and the cell cites article 306 for the commission."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "It has the council approve the rules and call the examination; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2019-01-18"
+found_by = "reviewer"
+why = "It keeps the appointment by the council's order in its seventh paragraph; the cell's notes say so, and the cell cites the wording of 2012."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2021-06-25"
+found_by = "reviewer"
+why = "It keeps the appointment by the council's order in its seventh paragraph; the cell's notes say so, and the cell cites the wording of 2012."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "It caps the list of those who pass the course at the vacancies; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "2002-12-12"
+found_by = "reviewer"
+why = "It drops the cap and has those who pass and find no post enter the career all the same; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "2004-01-15"
+found_by = "reviewer"
+why = "It keeps the list that the school sends the council and renames those who wait for a post; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosocho"
+version = "2012-12-29"
+found_by = "reviewer"
+why = "It keeps the list that the school sends the council and renames those who wait for a post again; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveintiuno"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "It gives the sanctions for very serious faults, separation among them, to the council's Plenary; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acuatrocientosveintiuno"
+version = "2004-01-15"
+found_by = "reviewer"
+why = "It adds that the Plenary acts on the proposal of the disciplinary committee; the cell's notes quote it and say that a proposal is not a step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1992-11-22"
+found_by = "reviewer"
+why = "Its first paragraph, the scale of retirement, is repealed in this wording; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientos"
+version = "2013-06-30"
+found_by = "reviewer"
+why = "Its fourth paragraph has the council's Plenary validly formed with ten members and the President; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientoscuatro"
+version = "2013-06-30"
+found_by = "reviewer"
+why = "It leaves separation out of the powers of the council's disciplinary committee; the cell's notes quote it."
+
+[[mismatches]]
+case = "r140_retirement_at_sixty_seven_on_1_january_1989"
+statement = "r140age r140y1989 67 = true"
+date = "1989-01-01"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected a retirement at sixty-seven on 1 January 1989, on the words of the transitional provision 28 in the mirror, «Durante 1989, los que vayan cumpliendo sesenta y siete años.» The cell answers that the tenure is undetermined from 1 January 1989 to 21 November 1992, with a gap that names the first additional provision of the Organic Law 7/1988 of 28 December, which the mirror does not hold. By the cell's notes that provision replaced the scale from 1 January 1989 without amending its words, so the consolidated text still shows them. The coordinator's convention for this cell, given before the cases, is that a part under a law that changed a regime without amending the words the mirror holds, when it is known to have done so, is a gap that names that law. The reader read only the mirror at the pin, which gives no sign of that law, and could not read what it says. Under the convention the cell's answer stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1985-07-03"
+language = "es"
+
+[[mismatches]]
+case = "r140_retirement_at_sixty_six_on_1_january_1990"
+statement = "r140age r140y1990 66 = true"
+date = "1990-01-01"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected a retirement at sixty-six on 1 January 1990, on the words of the transitional provision 28 in the mirror, «Durante 1990, los que vayan cumpliendo sesenta y seis años.» The cell answers that the tenure is undetermined from 1 January 1989 to 21 November 1992, with a gap that names the first additional provision of the Organic Law 7/1988 of 28 December, which the mirror does not hold. By the cell's notes that provision replaced the scale from 1 January 1989 without amending its words, so the consolidated text still shows them. The coordinator's convention for this cell, given before the cases, is that a part under a law that changed a regime without amending the words the mirror holds, when it is known to have done so, is a gap that names that law. The reader read only the mirror at the pin, which gives no sign of that law, and could not read what it says. Under the convention the cell's answer stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1985-07-03"
+language = "es"
+
+[[mismatches]]
+case = "r140_retirement_at_sixty_six_on_31_december_1990"
+statement = "r140age r140end1990 66 = true"
+date = "1990-12-31"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected a retirement at sixty-six on 31 December 1990, on the words of the transitional provision 28 in the mirror, «Durante 1990, los que vayan cumpliendo sesenta y seis años.» The cell answers that the tenure is undetermined from 1 January 1989 to 21 November 1992, with a gap that names the first additional provision of the Organic Law 7/1988 of 28 December, which the mirror does not hold. By the cell's notes that provision replaced the scale from 1 January 1989 without amending its words, so the consolidated text still shows them. The coordinator's convention for this cell, given before the cases, is that a part under a law that changed a regime without amending the words the mirror holds, when it is known to have done so, is a gap that names that law. The reader read only the mirror at the pin, which gives no sign of that law, and could not read what it says. Under the convention the cell's answer stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1985-07-03"
+language = "es"
+
+[[mismatches]]
+case = "r140_retirement_at_sixty_five_on_1_january_1991"
+statement = "r140age r140y1991 65 = true"
+date = "1991-01-01"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected a retirement at sixty-five on 1 January 1991, on the words of the transitional provision 28 in the mirror, «A partir del 1 de enero de 1991, la jubilación será a los sesenta y cinco años.» The cell answers that the tenure is undetermined from 1 January 1989 to 21 November 1992, with a gap that names the first additional provision of the Organic Law 7/1988 of 28 December, which the mirror does not hold. By the cell's notes that provision replaced the scale from 1 January 1989 without amending its words, so the consolidated text still shows them. The coordinator's convention for this cell, given before the cases, is that a part under a law that changed a regime without amending the words the mirror holds, when it is known to have done so, is a gap that names that law. The reader read only the mirror at the pin, which gives no sign of that law, and could not read what it says. Under the convention the cell's answer stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1985-07-03"
+language = "es"
+
+[[mismatches]]
+case = "r140_retirement_at_sixty_five_on_21_november_1992"
+statement = "r140age r140before1992 65 = true"
+date = "1992-11-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected a retirement at sixty-five on 21 November 1992, the day before the second wording of article 386, on the words of the transitional provision 28 in the mirror, «A partir del 1 de enero de 1991, la jubilación será a los sesenta y cinco años.» The cell answers that the tenure is undetermined from 1 January 1989 to 21 November 1992, with a gap that names the first additional provision of the Organic Law 7/1988 of 28 December, which the mirror does not hold. By the cell's notes that provision replaced the scale from 1 January 1989 without amending its words, so the consolidated text still shows them. The coordinator's convention for this cell, given before the cases, is that a part under a law that changed a regime without amending the words the mirror holds, when it is known to have done so, is a gap that names that law. The reader read only the mirror at the pin, which gives no sign of that law, and could not read what it says. Under the convention the cell's answer stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1985-07-03"
+language = "es"
