@@ -93,7 +93,7 @@ class Folders(unittest.TestCase):
 
 
 class BeforeTheLedger(unittest.TestCase):
-    """What the export writes when the ledger does not say, or a cell cites nothing."""
+    """What the export writes where the ledger or the mirror is silent, or a cell cites nothing."""
 
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
@@ -141,6 +141,14 @@ class BeforeTheLedger(unittest.TestCase):
         self.cell["trust"]["source_tier"] = None
         self.matrix["rows"][0]["trust"]["source_tier"] = None
         self.assertEqual(self.problems(), "")
+
+    def test_a_provision_with_no_heading_has_no_title(self) -> None:
+        self.cell["sources"][0]["title"] = None
+        self.assertEqual(self.problems(), "")
+
+    def test_a_title_is_never_empty(self) -> None:
+        self.cell["sources"][0]["title"] = ""
+        self.assertIn(f"{PLACES['cell.json']}: sources[0].title", self.problems())
 
 
 class MergedCells(unittest.TestCase):

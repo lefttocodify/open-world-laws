@@ -1171,7 +1171,7 @@ Each entry of `sources`. One snapshot the cell cites, as the text mirror holds i
 | `version` | date | The date this wording came into force. |
 | `language` | language tag | The language of the text, as a BCP 47 tag. |
 | `norm` | string or null | The act or other instrument the provision belongs to, under its publisher's identifier; null where the publisher gives none. |
-| `title` | string | The provision's title, as the publisher gives it. |
+| `title` | string or null | The provision's title, as the publisher gives it; null where the provision has none. |
 | `publisher` | string | The publisher's name. |
 | `url` | URL | The official page the text was taken from. |
 | `retrieved` | date | When the page was fetched. |
