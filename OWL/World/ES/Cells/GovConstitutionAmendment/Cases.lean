@@ -49,15 +49,18 @@ theorem the_joint_committee_text :
           .wait { count := 15, unit := .unqualifiedDay } ] := by
   decide +kernel
 
-/-- Under article 167.2, the Senate's absolute majority, then the Congress's two thirds. -/
-theorem the_senate_majority_then_the_congress_two_thirds :
+/-- Under article 167.2, the joint committee's text, the Senate's absolute majority, then the
+Congress's two thirds. -/
+theorem the_committee_text_then_the_senate_majority_then_the_congress_two_thirds :
     (cell.fire day2026 { part := .ordinary, passage := .override, referendum := false }).1 =
       "override" ∧
     (cell.fire day2026
         { part := .ordinary, passage := .override, referendum := false }).2.value?.map
           (·.steps) =
       some
-        [ .vote .upperChamber
+        [ .initiative
+            [.actor (.other "Comisión de composición paritaria de Diputados y Senadores")],
+          .vote .upperChamber
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }],
           .vote .lowerChamber
             [{ share := { num := 2, den := 3 }, base := .allMembers, bound := .atLeast }],
@@ -152,6 +155,19 @@ theorem the_standing_orders_of_the_senate_from_10_may_1994 :
         [a167, rc146, a167referendum] ∧
     (cell.fire { year := 1994, month := 5, day := 10 }
         { part := .ordinary, passage := .committee, referendum := false }).1 = "committee" := by
+  decide +kernel
+
+/-- From 10 May 1994 the way of article 167.2 also cites article 156.4 of the Senate's Standing
+Orders, and the day before it cites the Constitution alone. -/
+theorem the_override_cites_the_senate_from_10_may_1994 :
+    (cell.fire { year := 1994, month := 5, day := 10 }
+        { part := .ordinary, passage := .override, referendum := false }).2 =
+      .determined { steps := [jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
+        [a167committee, a167override, rs156override, a167referendum] ∧
+    (cell.fire { year := 1994, month := 5, day := 9 }
+        { part := .ordinary, passage := .override, referendum := false }).2 =
+      .determined { steps := [jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
+        [a167committee, a167override, a167referendum] := by
   decide +kernel
 
 /-- Nothing in the standard answer is left to a person. -/
