@@ -6,7 +6,6 @@ assignment = 74
 kind = "dual-model"
 model = "Claude Code with Claude Fable 5.2"
 commit = "fe6bdd644d89f90a32881f7593090c915dea305a"
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -69,3 +68,38 @@ jurisdiction = "ES"
 provision = "boe-a-1978-31229/disposicion-transitoria-octava"
 version = "1978-12-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-64"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 64.1 has the President of the Congress countersign the dissolution of article 99; the cell's notes read it and take a countersignature as part of the King's act, so it adds no step and the rule does not rest on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 68.4 ends the Congress's four years on the day of a dissolution, which shows that the end of the term is not itself a dissolution; it gives no one a power to dissolve and sets no bar."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-169"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 169 bars the start of a constitutional reform in time of war or during a state of article 116, which shuts the way of article 168.1 in those times; it is not written as a bar on a dissolution, and the cell's notes read it the same way."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell takes that day from the snapshots' version and cites no text for it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-octava"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Paragraph 2 let the President of the Government of the day use the power of article 115 in the thirty days after the promulgation, so the way of article 115.1 was open from the first day; it adds no way and no bar of its own."

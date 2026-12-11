@@ -59,3 +59,56 @@ Eleven cases were written from the text alone, before the encoding was read:
 - the day before the first day is outside what the cell covers, and the first day is not;
 - the days of the Constitution's four later wordings in the mirror leave the answer as it was;
 - the cell's rule turns on no fact of its own.
+
+## After the encoding was read
+
+All eleven cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell gives the three ways and the three bars that the reader's cases expected. On the points the reader left open, the cell says this:
+
+- Who dissolves under article 168.1. The cell ends that way with the King's `decision`, and rests it on article 62 b), which gives the King the dissolving of the Cortes Generales «en los términos previstos en la Constitución». Article 168.1 itself names no one. The reader wrote no case on it and reads article 62 b) as the cell does: it is the one provision that says who dissolves the Cortes, and article 168.1 provides for a dissolution of them.
+- The order of the two votes of article 168.1. The cell lists the vote of the Congress before that of the Senate, and its notes say, under "Left to a person", that the text does not give the order. The encoded answer is determined and carries no blocker for it, and Core compares the steps of a way in order. The reader's case holds for either order.
+- The countersignature of article 99.5. The cell's notes take the countersignatures of article 64.1 as part of the King's act, so the way of article 99.5 has one step. The reader's case holds with or without a step for it.
+- The bars of article 115, written for some ways and not for all. The cell's notes say the same, and that the topic's bars cannot carry the exception of article 115.3 for the way of article 99.5.
+
+On «mayoría de dos tercios de cada Cámara», the cell and the reader made the same reading, two thirds of all the members of each chamber, and each says that it is a reading: the text names the chamber and no smaller group. Both readings are of one model family, so their agreeing on this point is weaker evidence than it looks.
+
+## Provisions that only one side found
+
+The cell cites articles 62, 99, 115, 116 and 168, and the reader listed all five. The reader also listed articles 64, 68 and 169, the eighth transitional provision and the final provision, which the cell does not cite. `review.toml` says of each why it does or does not bear on the rule. The cell's notes read all five and come to the same view of them.
+
+## Citations
+
+Each of the cell's seven quotes was searched for, whole, in its snapshot at the pinned commit `1c07a1104f0f`, and each is there once:
+
+- `a62`, article 62 b). It supports that the King is the one who dissolves the Cortes Generales, which the way of article 168.1 rests on for its last step.
+- `a99`, article 99.5, whole. It supports the way on the stated ground of a failed investiture, and the King's decision as its one step.
+- `a115`, article 115.1, first sentence. It supports the way at discretion and its three steps in the order the sentence gives them: the deliberation, the proposal, the decree.
+- `a115motion`, article 115.2, whole. It supports the bar `motionPending`.
+- `a115year`, article 115.3, whole. It supports the bar of one year from the last dissolution, and holds the exception for article 99.5 that the answer cannot carry.
+- `a116`, article 116.5, the first clause of its first sentence. It supports the bar `emergency`.
+- `a168`, article 168.1, whole. It supports the way on the stated ground of a revision and the two votes of two thirds.
+
+The cell's notes name the mirror at `f0969ee`, the pin at which the cell was written. The Constitution's snapshots are the same at that commit and at `1c07a1104f0f`. The search that the notes report, `disol` and `disuel`, was run again at `1c07a1104f0f` and named the same snapshots of the Constitution: articles 2, 22, 32, 62, 64, 68, 69 in both wordings, 78, 99, 115, 116 and 168 and the seventh and eighth transitional provisions.
+
+The notes also say that the mirror holds only the Constitution for Spain. At `1c07a1104f0f` it holds the organic law on religious freedom too, in which the search found nothing.
+
+## The mutation check
+
+`owl review --mutants` found three places to change and made five changes, and each was caught:
+
+- the share of two thirds, with its numerator one up and one down. Article 168.1 says «mayoría de dos tercios». Among this review's cases, `revision_is_voted_by_two_thirds_of_each_chamber` no longer holds under either.
+- the year of the bar after a dissolution, one up and one down. Article 115.3 says «un año». Among this review's cases, `motion_year_and_emergency_bar_a_dissolution` and `the_year_runs_from_the_last_dissolution` no longer hold under either.
+- the first day, one day later. The final provision brings the Constitution into force on the day of its publication, which the mirror dates 29 December 1978. Among this review's cases, `cabinet_deliberates_before_the_proposal` and `eve_of_publication_has_no_answer` no longer hold under it.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated text, and each says `authentic: false`.
+- Whether a law outside the Constitution adds a way or a bar, such as the organic law on the states of alarm, exception and siege that article 116.1 calls for, the electoral law or the standing orders of the chambers. The mirror holds none of them, and nothing outside the mirror was read.
+- Which members «dos tercios de cada Cámara» counts. The text says no more than those words, and both readings took them as all the members.
+- That the mirror's date for the first wording, 29 December 1978, is the day of publication. The final provision gives no date, and the date is the mirror's.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cell's count of ways and of bars from the commit's subject line before the search.
