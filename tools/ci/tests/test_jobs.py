@@ -989,16 +989,40 @@ class Data(Runner):
         self.assertIn("3 data files checked, 0 problems", printed)
         self.assertEqual(self.outputs(), ["files=3"])
 
-    def test_the_ledger_is_read_only_to_the_export(self) -> None:
+    def test_the_ledger_and_its_points_are_read_only_to_the_export(self) -> None:
         (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
         ledger = self.place / "inputs" / "ledger"
-        self.inputs = jobs.ExportInputs(self.inputs.texts, REPOSITORY, HEAD, ledger, "cd" * 20)
+        scores = self.place / "inputs" / "points" / "points.json"
+        self.inputs = jobs.ExportInputs(
+            self.inputs.texts, REPOSITORY, HEAD, ledger, "cd" * 20, scores
+        )
         status, printed = self.data()
         self.assertEqual(status, 0, printed)
         command = self.commands[0][0]
         self.assertIn(f"{ledger}:/ledger:ro", command)
-        self.assertEqual(command[-4:], ["--ledger", "/ledger", "--ledger-commit", "cd" * 20])
-        self.assertIn(f"the ledger at {'cd' * 20}", printed)
+        self.assertIn(f"{scores.parent}:/points:ro", command)
+        self.assertEqual(
+            command[-6:],
+            [
+                "--ledger",
+                "/ledger",
+                "--ledger-commit",
+                "cd" * 20,
+                "--points",
+                "/points/points.json",
+            ],
+        )
+        self.assertIn(f"the ledger at {'cd' * 20}, with the points computed from it", printed)
+
+    def test_without_the_image_the_export_reads_the_points_where_they_are(self) -> None:
+        ledger = self.place / "inputs" / "ledger"
+        scores = self.place / "inputs" / "points" / "points.json"
+        inputs = jobs.ExportInputs(self.inputs.texts, REPOSITORY, HEAD, ledger, "cd" * 20, scores)
+        command = jobs.export_command(self.root, self.out, None, inputs)
+        self.assertEqual(
+            command[-6:],
+            ["--ledger", str(ledger), "--ledger-commit", "cd" * 20, "--points", str(scores)],
+        )
 
     def test_without_the_export_s_inputs_nothing_runs(self) -> None:
         (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
@@ -1164,6 +1188,21 @@ class Inputs(unittest.TestCase):
         self.assertEqual(inputs.ledger, self.into / "ledger")
         self.assertEqual(inputs.ledger_commit, ledger_commit)
         self.assertEqual((self.into / "ledger" / LEDGER_FILE).read_text(encoding="utf-8"), entry)
+        self.assertEqual(inputs.points, self.into / "points" / "points.json")
+        assert inputs.points is not None
+        computed = json.loads(inputs.points.read_text(encoding="utf-8"))
+        self.assertEqual(computed["schema"], "points/1")
+        self.assertEqual(computed["ledger_commit"], ledger_commit)
+        self.assertEqual(computed["accounts"], [], "Zedland's law is invented: no points")
+
+    def test_a_ledger_whose_points_cannot_be_computed(self) -> None:
+        ledger = owl_testing.init(self.base / "ledger")
+        entry = (EXAMPLES / "ledger.json").read_text(encoding="utf-8")
+        wrong = "cells/ZZ/labor.annual-leave.json"
+        owl_testing.commit(ledger, {wrong: entry}, "an entry at the wrong path")
+        owl_testing.git(ledger, "push", "--quiet", str(self.origin), "HEAD:refs/heads/ledger")
+        with self.assertRaisesRegex(jobs.InputError, "the points could not be computed"):
+            self.prepare()
 
     def test_a_pin_the_mirror_does_not_match(self) -> None:
         self.pin("1" * 64)

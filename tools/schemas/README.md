@@ -13,8 +13,10 @@ Each contract is a JSON Schema (draft 2020-12) in `<name>.schema.json`, with at 
 | `lint-report/1` | `lint-report.schema.json` | `examples/lint-report.json`, `examples/lint-report-rejected.json` | The lint, `lake exe owl-audit lint`, built from `main` | The checks that read what a cell says, in `owl check` and the verdict |
 | `numbers/1` | `numbers.schema.json` | `examples/numbers.toml` | Maintainers, by proposal: `tools/numbers/<language>.toml` | The number check, in `owl check` and the verdict |
 | `currencies/1` | `currencies.schema.json` | `examples/currencies.toml` | Maintainers, by pull request: `tools/currencies.toml` | The number check, in `owl check` and the verdict; the export |
-| `ledger/1` | `ledger.schema.json` | `examples/ledger.json` | The trusted stage of CI, after a merge, on the `ledger` branch | The export |
-| `ledger-jurisdiction/1` | `ledger-jurisdiction.schema.json` | `examples/ledger-jurisdiction.json` | The trusted stage of CI, after a merge, on the `ledger` branch | Nothing yet |
+| `ledger/1` | `ledger.schema.json` | `examples/ledger.json` | The trusted stage of CI, after a merge, on the `ledger` branch | The export, the points |
+| `ledger-jurisdiction/1` | `ledger-jurisdiction.schema.json` | `examples/ledger-jurisdiction.json` | The trusted stage of CI, after a merge, on the `ledger` branch | The points |
+| `points-formula/1` | `points-formula.schema.json` | `examples/points-formula.toml` | Maintainers, by pull request: `tools/points.toml` | The points |
+| `points/1` | `points.schema.json` | `examples/points.json` | The points, `tools/owllib/points.py`, run by the data job from the ledger | The export, which copies it into the board; `owl points` |
 | `claims/1` | `claims.schema.json` | `examples/claims.json` | Nothing yet: the claims granted on open cells, until the claim workflow records them in the ledger | The export |
 | `board/1` | `board.schema.json` | `examples/board.json` | The export, in the main repository | The site |
 | `cell/1` | `cell.schema.json` | `examples/cell.json` | The export | The site |
@@ -650,11 +652,101 @@ The claims granted on open cells, as one file, which the export copies into the 
 
 `account` is the definition of the export contracts below. `examples/claims.json` holds one made-up claim, the one on Zedland's annual-leave cell in `examples/board.json`.
 
+## `points-formula/1`: the points formula
+
+`tools/points.toml` holds the formula: how many points each rule gives. It is the one file that holds the numbers. `tools/owllib/points.py` computes the points from the ledger with it, and a test checks that `docs/points.md`, which says in plain words what earns points and when, gives the same numbers. A change to a number changes the file and that page together, in a pull request of its own. The points are computed again from the whole ledger each time, so a change applies to past work too.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `schema` | `"points-formula/1"` | The contract and its version. |
+| `fixture` | string | Only in a made-up file, such as the example here: says what is made up. The formula itself never has it. |
+| `points` | `formula` | How many points each rule gives. |
+
+`examples/points-formula.toml` gives every rule 1 point, to show the format.
+
+### `formula`
+
+How many points each rule gives: a whole number, 0 or more. A rule's points are pending from the day the ledger records the work, and paid from the day its condition is met.
+
+Most rules are paid when a revision is **settled at L2**: when a review that stands, by a reviewer or an expert who did not write the revision, raised it to `L2` or `L3`, and the ledger records that the revision settles some answer (`settles`). The day is the day of that review. A revision whose every answer is undetermined is not settled, and the work on it waits until a later revision is.
+
+| Field | Paid to | Paid when | What the ledger records for it |
+| --- | --- | --- | --- |
+| `cell` | The first `author` of revision 1 | Revision 1, or a later one, is settled at L2 | Revision 1 and its `author` entry, the reviews in `contributors`, and each revision's `settles` (`ledger/1`) |
+| `cross_read` | The `reviewer` whose review raised a revision to L2, unless an expert's review raised it first | The revision, or a later one, is settled at L2 | The `reviewer` entry, dated, and the revision's writers |
+| `refresh` | The first writer of a revision whose `change` is `refresh` | The revision, or a later one, is settled at L2 | The revision and its `refresher` entry |
+| `amendment` | The first writer of a revision whose `change` is `amendment` | The revision, or a later one, is settled at L2 | The revision and its `fixer` entry |
+| `scan` | The cell's author, with `cell` | With `cell` | A snapshot in revision 1's `sources` whose `tier` is `official-transcribed` |
+| `first_done` | The cell's author, with `cell` | With `cell`, and not before the first's `date` | A `first-done` entry in `firsts` whose revision stands |
+| `provision` | Once for each provision, the account in `requested_by` of its earliest version that an account asked for, by version and then language | The first revision that cites the provision is settled at L2 | The `sources` of each revision, with `requested_by` |
+| `dispute` | The account that opened the dispute | On `decided`, when its `outcome` is `upheld`; pending while `open` | `disputes`: a dispute rejected, or one opened by a writer of the revision disputed, pays nothing |
+| `source_guide` | The account of a jurisdiction's first `source-guide` work entry that stands | On its `merged_at` day | `work` in `ledger-jurisdiction/1` |
+| `interaction_record` | The account of each `interaction-record` work entry that stands | On its `merged_at` day | `work` in `ledger-jurisdiction/1` |
+| `importer` | Once for each publisher of a jurisdiction, the account of its first `importer` work entry that stands, by `merged_at` | The first revision that cites a snapshot of the jurisdiction from that `publisher`, with a `fetched_at` no earlier than the importer's `merged_at`, is settled at L2 | `work` entries of kind `importer`, entered by a maintainer's command, and the `publisher` and `fetched_at` of each snapshot in `sources` |
+
+Nothing pays for an entry that is `withdrawn`, which takes back what it paid, even once paid; for a cell, a snapshot or a work entry of an invented jurisdiction; for an `expert`'s review, a `second-model` reading, a `migration`, or the `importer` and `transcriber` credits on a cell; or for a review by a writer of the revision. The snapshot data cannot say which importer brought a snapshot in, so `importer` rests on the publisher's name and the fetch time, and a snapshot typed in by hand, with no `fetched_at`, pays no importer.
+
+The points read only what the ledger records. What a person has not entered yet, such as a revert not yet withdrawn, a dispute not yet recorded or decided, a first not yet recorded or an importer not yet entered, is not in the points until it is: it appears under no rule, never as zero points.
+
+## `points/1`: each account's points
+
+The points of every account, computed by `tools/owllib/points.py` from the ledger at one commit, with the formula, and from nothing else: no pull request and no call to GitHub. The same ledger and formula give the same file. The data job computes it from the ledger branch it fetched and gives it to the export, which copies `accounts` into the board's `contributors`; `owl points` prints it, and for one account each payment and why.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `schema` | `"points/1"` | The contract and its version. |
+| `fixture` | string | Only in a made-up file, such as the example here: says what is made up. The points job never writes it. |
+| `ledger_commit` | commit or null | The commit of the ledger branch the points were computed from, or null where the ledger was read from a folder that names none. |
+| `formula` | `formula` | The formula the points were computed with, as `points-formula/1` gives it. |
+| `accounts` | array of `contributor_points` | Every account with points paid or pending, in the board's order: by points paid, most first; then by the day of its last points paid, earliest first, with none last; then by account id. |
+
+### `contributor_points`
+
+One account's points.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `account` | `account` | The account, with the login that the newest ledger entry paying it records. |
+| `rank` | integer | Its place by points paid: 1 for the most. Accounts with the same points share a place, and the places after them are skipped. |
+| `paid` | integer | Its points paid. |
+| `pending` | integer | Its points recorded and not paid yet. |
+| `last_paid` | date or null | The day of its last points paid, or null when none are paid. |
+| `rules` | array of `rule_points` | Its points by rule, in the formula's order: only the rules under which the ledger records something for it. |
+| `firsts` | array of `first_reached` | The firsts that the cells it wrote reached, that stand: by day, then by cell, then first-done, completes-country and completes-topic. Only `first-done` earns points. |
+| `models` | array of `model_used` | Each agent and model it named for its credited work that stands, with how many ledger entries named them, most first. An entry that named neither is not counted. |
+
+### `rule_points`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `rule` | rule | The rule: a field of `formula`. |
+| `paid` | integer | The points paid under it. |
+| `pending` | integer | The points recorded under it and not paid yet. |
+
+### `first_reached`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `first` | one of `first-done`, `completes-country`, `completes-topic` | The first, as `ledger/1` records it. |
+| `cell` | cell id | The cell that reached it. |
+| `revision` | integer | The revision that was done. |
+| `date` | date | The day it was reached. |
+
+### `model_used`
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `agent` | string or null | The agent, as the account stated it. |
+| `model` | string or null | The model, as the account stated it. |
+| `entries` | integer | How many ledger entries named them. |
+
+`account` is the definition of the export contracts below. `examples/points.json` holds the points of `examples/ledger.json` and `examples/ledger-jurisdiction.json` with the formula of `tools/points.toml`, counting Zedland as if its law were real, which the points job never does; a unit test computes it again.
+
 ## The export: `board/1`, `cell/1` and `matrix/1`
 
 The files the site is built from. The export, a Lean program in `OWL/Audit/` that runs in the build job of the `publish` stage, writes them. The deploy job, which runs no Lean, validates each file against its schema before it uploads it, and each monthly data release carries a copy.
 
-The export reads four things and nothing else: the main repository at one commit (the compiled cells and topic definitions, the jurisdiction registry and the list of stewards), the `ledger` branch at one commit (levels, revisions, credit and corrections), the claims (`claims/1`), and the text mirror at the pinned commit. Nothing in these files is written by hand. Where the ledger or the claims were not read, as before the ledger branch exists, the files say that what they hold is unknown, as the fields below describe, and never put a guess in its place. Every number the site shows is computed once, here, so two pages cannot disagree about a count. The site needs no other file, except the corpus audit's own files for its statute health tab.
+The export reads five things and nothing else: the main repository at one commit (the compiled cells and topic definitions, the jurisdiction registry and the list of stewards), the `ledger` branch at one commit (levels, revisions, credit and corrections), the points computed from that commit of the ledger (`points/1`), the claims (`claims/1`), and the text mirror at the pinned commit. Nothing in these files is written by hand. Where the ledger or the claims were not read, as before the ledger branch exists, the files say that what they hold is unknown, as the fields below describe, and never put a guess in its place. Every number the site shows is computed once, here, so two pages cannot disagree about a count. The site needs no other file, except the corpus audit's own files for its statute health tab.
 
 ### Files
 
@@ -925,7 +1017,7 @@ A cell is **in the total**, the number the headline is measured against, when it
 
 A cell is **done** when it is at `L2` or above and is neither partial, disputed nor under re-review. A stale cell, or one whose checklist is behind, still counts as done.
 
-Three counts came after the first boards were written: `totals.merged_cells`, `totals.jurisdictions.with_merged_cells` and each jurisdiction's `merged_cells`. Each counts cells merged at any level or with none recorded yet, so that a jurisdiction with merged cells but none done can be told from one with nothing merged. They are optional, since a contract's version gains only optional keys: the export writes all three in every board, and a board written before they were added has none of them.
+Three counts came after the first boards were written: `totals.merged_cells`, `totals.jurisdictions.with_merged_cells` and each jurisdiction's `merged_cells`. Each counts cells merged at any level or with none recorded yet, so that a jurisdiction with merged cells but none done can be told from one with nothing merged. They are optional, since a contract's version gains only optional keys: the export writes all three in every board, and a board written before they were added has none of them. `contributors`, each account's points, came later too, and is optional for the same reason.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -933,6 +1025,7 @@ Three counts came after the first boards were written: `totals.merged_cells`, `t
 | `topics` | array of `board_topic` | Every topic, sorted by id. |
 | `jurisdictions` | array of `board_jurisdiction` | Every jurisdiction in the registry, sorted by id. |
 | `corrections` | array of `correction` | Every correction, newest first. |
+| `contributors` | array of `contributor_points`, or null | Optional; the export always writes it. Every account with points paid or pending, with its firsts and the agents and models it named, as `points/1` gives them and in its order: the `accounts` of the points file computed from the ledger commit the board names. Null where the ledger was not read, as before the ledger branch exists. `contributor_points`, `rule_points`, `first_reached` and `model_used` are the definitions of `points/1`. |
 
 #### `totals`
 
@@ -1371,6 +1464,7 @@ Where the design left a point open, version 1 settles it as follows. Each can ch
 - **The total.** `left` counts every cell in the total, including the cells below country tier whose scope is known. `country_tier` gives the same count for ISO 3166-1 entries alone, for a headline that leaves the tiers below out.
 - **Invented jurisdictions.** Invented jurisdictions, such as `ZZ`, are exported, so that the worked example has its pages, but they are marked `invented` and never counted. A jurisdiction's own `progress` still counts its cells, because its page shows them.
 - **Scope.** Each cell says whether its scope is known, so the site can show "scope unknown" without working it out.
+- **Points.** The board carries each account's points, as `points/1` computes them from the ledger with the fixed formula, so the leaderboard needs no other file. Invented jurisdictions earn no points.
 - **Claims and disputes.** The board shows claims and dispute counts. Disputes come from the ledger, which records each that a steward or maintainer checked. Until the claim workflow records its grants, releases and expiries there too, claims come from a file of their own, `claims/1`.
 - **Before the ledger.** The export runs before the ledger branch exists, and a cell can merge before the trusted stage writes its entry. Such a cell is `merged` on the board, with null in every field the ledger gives and no revisions or contributors; it is not done and is in no level's count, but in `unrecorded`.
 - **Accounts.** An account is its numeric GitHub id, with the login beside it for display. The login is null once its owner has asked for it to be removed; the id keeps the credit.
@@ -1384,7 +1478,7 @@ Where the design left a point open, version 1 settles it as follows. Each can ch
 
 ### Left out of version 1
 
-- **The leaderboard and contributor pages.** Points are computed from the ledger by a formula that is fixed only before the closed beta. They will have a contract of their own.
+- **Contributor pages.** The board carries each account's points, firsts and models; a page for each account with every entry of its credit comes later, from the cells' `contributors`.
 - **The live feed** of merges, claims and reviews as they happen.
 - **The contributor funnel and cost per cell.** They need pull-request data and agents' time and token counts, which the ledger does not hold.
 - **Proved results.** Invariants and named comparisons from `OWL/Queries/` come with the first query.

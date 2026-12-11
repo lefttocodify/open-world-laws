@@ -153,6 +153,15 @@ repos:
         files: ^tools/schemas/examples/ledger-jurisdiction[^/]*\.json$
         args: [--schemafile, tools/schemas/ledger-jurisdiction.schema.json]
       - id: check-jsonschema
+        name: Validate the points formula (contract points-formula/1)
+        files: ^(tools/points\.toml|tools/schemas/examples/points-formula[^/]*\.toml)$
+        types_or: [toml]
+        args: [--schemafile, tools/schemas/points-formula.schema.json]
+      - id: check-jsonschema
+        name: Validate the points examples (contract points/1)
+        files: ^tools/schemas/examples/points(?!-formula)[^/]*\.json$
+        args: [--schemafile, tools/schemas/points.schema.json]
+      - id: check-jsonschema
         name: Validate the claims examples (contract claims/1)
         files: ^tools/schemas/examples/claims[^/]*\.json$
         args: [--schemafile, tools/schemas/claims.schema.json]

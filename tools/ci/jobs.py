@@ -99,9 +99,11 @@
         lakefile declares it, and check every file it wrote against its contract.
         First it fetches the text mirror's pinned commit into the cache, checks
         it against the pin, and writes its files to INPUTS/texts; and when the
-        repository has a ledger branch, it fetches it and writes its files to
-        INPUTS/ledger. The export reads both read-only. It names the repository
-        from GITHUB_REPOSITORY and the commit from the checkout.
+        repository has a ledger branch, it fetches it, writes its files to
+        INPUTS/ledger, and writes the points computed from them with the formula
+        of tools/points.toml to INPUTS/points/points.json. The export reads them
+        read-only. It names the repository from GITHUB_REPOSITORY and the commit
+        from the checkout.
 
     python3 tools/ci/jobs.py upload --from FOLDER
         Check the data files again, and upload them to storage once its settings
@@ -180,6 +182,7 @@ from owllib import (
     mirror,
     mutants,
     pin,
+    points,
     verdict,
     world,
 )
@@ -199,6 +202,8 @@ EXPORT_PROGRAM = "owl-export"
 # Where the data job writes what the export reads besides main's checkout, in its inputs folder.
 TEXTS_FOLDER = "texts"
 LEDGER_FOLDER = "ledger"
+POINTS_FOLDER = "points"
+POINTS_FILE = "points.json"
 LEDGER_BRANCH = "refs/heads/ledger"
 # git ls-remote --exit-code ends with this status when the remote has no such ref.
 NO_SUCH_REF = 2
@@ -531,11 +536,13 @@ class ExportInputs:
     ledger: Path | None = None
     """A folder that holds the ledger branch, when the repository has one."""
     ledger_commit: str | None = None
+    points: Path | None = None
+    """The points computed from the ledger (points/1), when the repository has one."""
 
     def describe(self) -> str:
         """Say what the export reads."""
         ledger = (
-            f"the ledger at {self.ledger_commit}"
+            f"the ledger at {self.ledger_commit}, with the points computed from it"
             if self.ledger_commit is not None
             else "no ledger, since the repository has no ledger branch yet"
         )
@@ -601,6 +608,24 @@ def fetch_ledger(root: Path, into: Path) -> tuple[Path, str] | None:
     return folder, commit
 
 
+def write_points(folder: Path, commit: str, into: Path) -> Path:
+    """Compute the points from the ledger's files in `folder`, and write them under `into`.
+
+    The formula is the checkout's tools/points.toml. Return the file written.
+
+    Raises:
+        InputError: a ledger file or the formula breaks its contract.
+    """
+    try:
+        computed = points.compute(points.read_folder(folder), points.load_formula(), commit)
+    except (ledger.LedgerError, points.PointsError) as error:
+        raise InputError(f"the points could not be computed from the ledger: {error}") from error
+    path = into / POINTS_FOLDER / POINTS_FILE
+    path.parent.mkdir(parents=True)
+    path.write_text(points.dumps(computed), encoding="utf-8")
+    return path
+
+
 def prepare_inputs(root: Path, into: Path, cache: Path, environ: Mapping[str, str]) -> ExportInputs:
     """Make ready what the export reads besides main's checkout, in the empty folder `into`.
 
@@ -626,17 +651,19 @@ def prepare_inputs(root: Path, into: Path, cache: Path, environ: Mapping[str, st
     head = git_text(["-C", str(root)], "rev-parse", "HEAD")
     if head.returncode != 0:
         raise InputError(f"the checkout's commit cannot be read: {head.stderr.strip()}")
-    ledger = fetch_ledger(root, into)
-    if ledger is None:
+    fetched_ledger = fetch_ledger(root, into)
+    if fetched_ledger is None:
         return ExportInputs(into / TEXTS_FOLDER, repo, head.stdout.strip())
-    return ExportInputs(into / TEXTS_FOLDER, repo, head.stdout.strip(), *ledger)
+    folder, commit = fetched_ledger
+    scores = write_points(folder, commit, into)
+    return ExportInputs(into / TEXTS_FOLDER, repo, head.stdout.strip(), folder, commit, scores)
 
 
 def export_command(root: Path, out: Path, image: str | None, inputs: ExportInputs) -> list[str]:
     """Return the command that runs the export into `out`: in the image with no network.
 
-    In the image, the checkout is the working folder, and the mirror and the ledger
-    are read-only.
+    In the image, the checkout is the working folder, and the mirror, the ledger and the
+    points are read-only.
     """
     named = ["--repo", inputs.repo, "--commit", inputs.commit]
     if image is None:
@@ -645,6 +672,8 @@ def export_command(root: Path, out: Path, image: str | None, inputs: ExportInput
             if inputs.ledger is not None and inputs.ledger_commit is not None
             else []
         )
+        if ledger and inputs.points is not None:
+            ledger += ["--points", str(inputs.points)]
         return [
             "lake",
             "exe",
@@ -667,6 +696,9 @@ def export_command(root: Path, out: Path, image: str | None, inputs: ExportInput
     if inputs.ledger is not None and inputs.ledger_commit is not None:
         volumes += ["--volume", f"{inputs.ledger}:/ledger:ro"]
         ledger = ["--ledger", "/ledger", "--ledger-commit", inputs.ledger_commit]
+        if inputs.points is not None:
+            volumes += ["--volume", f"{inputs.points.parent}:/points:ro"]
+            ledger += ["--points", f"/points/{inputs.points.name}"]
     return [
         "docker",
         "run",

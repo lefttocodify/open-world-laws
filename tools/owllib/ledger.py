@@ -5,7 +5,8 @@ cells/<jurisdiction id>/<topic id>.json (ledger/1), and one for each jurisdictio
 work merged outside its cells at jurisdictions/<jurisdiction id>.json
 (ledger-jurisdiction/1). Only the trusted stage of CI writes it, with main's code; no
 pull request can edit it, so a cell's level, its revisions and its credit never come
-from anything a contributor wrote. The export reads it to build the site's files.
+from anything a contributor wrote. The export reads it to build the site's files, and
+the points are computed from it alone (owllib.points).
 
 Each merge gives a new cell file from the old one:
 

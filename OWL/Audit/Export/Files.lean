@@ -131,6 +131,9 @@ structure Context where
   ledgerCommit : Option String
   /-- Each granted claim, by cell id, if the claims were given. -/
   claims : Option (Std.HashMap String Json)
+  /-- Each account's points, as the points file computed from the ledger lists them, if one was
+  given. -/
+  points : Option (Array Json) := none
   /-- The registry. -/
   places : Array Place
   /-- The minor digits of each currency. -/
@@ -650,7 +653,8 @@ def boardFile (ctx : Context) (topics : Array TopicDef) (slots : Array Slot)
       ("cells", .arr (own.map (·.json)))]
   Json.mkObj (header ctx "board/1" ++ [("totals", totals), ("topics", .arr (topics.map topicJson)),
     ("jurisdictions", .arr (ctx.places.map placeJson)),
-    ("corrections", .arr (corrections.map (·.2)))])
+    ("corrections", .arr (corrections.map (·.2))),
+    ("contributors", (ctx.points.map Json.arr).getD .null)])
 
 /-! ## The matrices -/
 

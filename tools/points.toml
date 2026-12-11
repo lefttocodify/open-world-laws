@@ -1,0 +1,19 @@
+# The points formula: what earns points, and how many. This file is the one place that
+# holds the numbers. tools/owllib/points.py computes each account's points from the
+# ledger with it, and a test checks that docs/points.md gives the same numbers. A change
+# to a number changes this file and docs/points.md together, in a pull request of its
+# own. Contract points-formula/1, which tools/schemas/README.md explains.
+schema = "points-formula/1"
+
+[points]
+cell = 10
+cross_read = 15
+refresh = 5
+amendment = 5
+scan = 5
+first_done = 5
+provision = 3
+dispute = 10
+source_guide = 15
+interaction_record = 5
+importer = 30

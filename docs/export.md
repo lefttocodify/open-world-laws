@@ -4,13 +4,14 @@
 
 ```sh
 lake exe owl-export OUT --texts DIR --repo OWNER/NAME --commit SHA \
-  [--ledger DIR --ledger-commit SHA] [--claims FILE] [--now YYYY-MM-DDTHH:MM:SSZ]
+  [--ledger DIR --ledger-commit SHA [--points FILE]] [--claims FILE] [--now YYYY-MM-DDTHH:MM:SSZ]
 ```
 
 - `OUT`: the folder to write into, absent or empty.
 - `--texts`: a folder that holds the text mirror at the commit `texts-pin.toml` pins. The export reads the mirror's manifest, the parts and files of entries of each jurisdiction a cell cites, and the snapshot files the cells cite.
 - `--repo` and `--commit`: the main repository and the commit of the checkout, which every file records in `built_from`.
 - `--ledger` and `--ledger-commit`: a folder that holds the `ledger` branch (`ledger/1`), and its commit.
+- `--points`: the points computed from that commit of the ledger (`points/1`), which the board copies into `contributors`. It is refused without the ledger, or when it names another commit of it.
 - `--claims`: a file of the granted claims (`claims/1`).
 - `--now`: the time the files are generated at. The cells are asked about its date, in UTC. Without it, the clock gives it.
 
@@ -23,8 +24,8 @@ The code is in `OWL/Audit/Export/`: what runs in the interpreter in `Values.lean
 The `data` job of the publish stage runs it after each merge, with `jobs.py data` ([docs/ci.md](ci.md#the-publish-stage)):
 
 1. It fetches the text mirror's pinned commit into its cache and checks the manifest, each part and each file of entries against the pin, as `owl setup` does, then writes the commit's files to a folder with `git archive`. Git fetched the commit by its hash, so the snapshot files in it are the pinned ones too.
-2. When the repository has a `ledger` branch, it fetches the branch's commit and writes its files to a folder. Without one, it passes no ledger.
-3. It runs the export in the build image with no network. The checkout is the working folder, so the build can write `.lake`; the mirror and the ledger are read-only, and `OUT` is the only other folder it can write.
+2. When the repository has a `ledger` branch, it fetches the branch's commit and writes its files to a folder, and computes the points from them with the formula of `tools/points.toml` (`owllib.points`, [docs/points.md](points.md)) into a file. Without one, it passes no ledger and no points.
+3. It runs the export in the build image with no network. The checkout is the working folder, so the build can write `.lake`; the mirror, the ledger and the points are read-only, and `OUT` is the only other folder it can write.
 4. It checks every file the export wrote against its contract with `owllib.exported`, and the upload job checks them again.
 
 The check stage's `build` job runs the same command on each pull request, after the build and the re-check, with the pull request's own code ([docs/ci.md](ci.md#the-check-stage)). So a cell whose files a contract does not allow fails before it merges, and does not stop the publish stage on `main`.
@@ -68,7 +69,7 @@ Each cell is placed as `OWL.Placed` places it: each answer it needs is the answe
 - **The rule** is every dated version, with its branches, exceptions and precedence.
 - **The points left to a person** are the human blockers in what each branch of each version says for the standard facts, on the day the version is read: the export's date when the version is in force then, and its first day otherwise. Each is listed once, with its branch.
 - **Partial** means the answer, or what a branch of the version in force says, holds a gap or a missing fact (`isPartial`). **A placeholder** is a cell whose every branch of the version in force says nothing but gaps.
-- **Settles** means that some branch of some version, read as the points left to a person are, settles an answer (`settlesOutcome`): it says determined, not-applicable, no-rule or delegated, and a determined value settles when some part of it does. A value that holds no outcome settles, and so do an empty list and a missing option; one that holds outcomes settles when one of them does, such as one field of a structure, or the headline or the effective answer of a narrowed answer. So a determined answer whose every part is undetermined does not settle. The trusted stage records it with each revision in the ledger.
+- **Settles** means that some branch of some version, read as the points left to a person are, settles an answer (`settlesOutcome`): it says determined, not-applicable, no-rule or delegated, and a determined value settles when some part of it does. A value that holds no outcome settles, and so do an empty list and a missing option; one that holds outcomes settles when one of them does, such as one field of a structure, or the headline or the effective answer of a narrowed answer. So a determined answer whose every part is undetermined does not settle. The trusted stage records it with each revision in the ledger, where the points read it: work on a revision that settles no answer is not paid until a later revision does.
 - **Delegated to** is each jurisdiction in the registry that a delegated answer reaches, as `Target.reaches` reads it.
 - **The citations** are every citation written with string literals in the cell's `Local.lean` and `Encoding.lean`, and every citation in what running it gave. Each is a source of the cell file, read from the mirror.
 - **The cases** are the theorems of the cell's `Cases.lean`, then those of each folder under `reviews/`, in the order of their numbers, each in the order its file declares them. A statement is printed as Lean prints it, in the cell's namespace with `OWL` and the topic's namespace open, on one line.
@@ -80,11 +81,12 @@ Each cell is placed as `OWL.Placed` places it: each answer it needs is the answe
 | --- | --- | --- |
 | Level, revision, mirror commit, last check, review date, revisions, credit, corrections, disputes | The ledger | Null, or empty for a list. The board's state is `merged`, counted in `unrecorded`; `today.landed` is null. |
 | Claims | The claims file | `totals.claimed` and every claim are null. |
+| Each account's points, firsts and models | The points, computed from the ledger | `contributors` is null. |
 | Names, aliases, Wikidata item, publishers, blocks, population, source guide | The registry, under `OWL/World/` | Always read. |
 | Minor units of currencies | `tools/currencies.toml` | Always read. A currency it does not list fails the cell. |
 | Sources: title, publisher, links, licence, tier, status, hashes, text, and whether a wording is as first published | The mirror | Always read. A cited snapshot the mirror does not hold fails the cell. |
 
-The ledger branch does not exist yet, and nothing writes a claims file yet, so the files the publish stage writes say both are unknown. A cell the trusted stage has not recorded yet, as just after its merge, is `merged` in the same way while the ledger exists.
+The ledger branch does not exist yet, and nothing writes a claims file yet, so the files the publish stage writes say that both, and the points, are unknown. A cell the trusted stage has not recorded yet, as just after its merge, is `merged` in the same way while the ledger exists.
 
 ## Choices
 
@@ -120,6 +122,8 @@ The export contracts stay at version 1 until the first release. To fit what the 
 Within version 1, `board/1` then gained three keys, which a board written before them does not have, since a contract's version gains only optional keys ([docs/ci.md](ci.md#what-a-pull-request-cannot-do)): `totals.merged_cells`, `totals.jurisdictions.with_merged_cells` and each jurisdiction's `merged_cells`. They count cells merged at any level or with none recorded yet, so that the site can tell a jurisdiction with merged cells but none done from one with nothing merged. The export writes all three in every board.
 
 Within version 1, `trust` in `cell/1` and `matrix/1` then gained `settles`, which the trusted stage records with each revision in the ledger. A file written before it does not have it. With it, `ledger/1` was amended in place, before any ledger file existed: each revision records the snapshots it cites and `settles`, each entry can be withdrawn after a revert, each credit names its merge commit, and the file records the disputes a person checked and the firsts the cell reached. `cell/1` repeats the ledger's `revision`, `contributor`, `cited` and `withdrawal`, which its `revisions` and `contributors` copy, so they gained the same keys; every cell file written before then has both lists empty.
+
+Within version 1, `board/1` then gained `contributors`: each account's points, firsts and models, as the new contract `points/1` gives them, computed from the ledger with the formula of `tools/points.toml` (`points-formula/1`). A board written before it does not have it, and the export writes it in every board, null where it read no ledger.
 
 Within version 1, a source's `title` in `cell/1` may then be null too, as `norm`, `gazette`, `raw_sha256` and `capture_url` already may. The export copies it from the mirror's entry for the snapshot, whose contract gives a provision's heading as the publisher gives it and null where it has none, and the articles of Spain's Constitution have none. `cell/1` had required a string, so the first Spanish cells to merge made the data job fail on `main`. A file written before the change is still valid, and a reader of `cell/1` must allow for a source with no title.
 
