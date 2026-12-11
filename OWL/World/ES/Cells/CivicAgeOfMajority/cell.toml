@@ -1,0 +1,9 @@
+# Spain's age-of-majority cell. The Civil Code, articles 9, 13, 14, 16, 240, 246, 315, 320 and 322,
+# and the Constitution of 1978, article 12, article 149 and the second additional provision.
+schema = "cell-toml/1"
+id = "ES:civic.age-of-majority"
+topic = "civic.age-of-majority"
+topic_version = 1
+covers_from = "1978-11-17"
+languages = ["es"]
+needs = []
