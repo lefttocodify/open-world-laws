@@ -3,6 +3,7 @@
 ## What the text says
 
 - Constitución Española (`boe-a-1978-31229`), in the wording of 29 December 1978. The mirror holds no later wording of article 124 or of the repealing provision.
+  - The final provision: "Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado." The pinned manifest gives its publication as 29 December 1978.
   - Article 124.2: "El Ministerio Fiscal ejerce sus funciones por medio de órganos propios conforme a los principios de unidad de actuación y dependencia jerárquica y con sujeción, en todo caso, a los de legalidad e imparcialidad."
   - Article 124.3: "La ley regulará el estatuto orgánico del Ministerio Fiscal."
   - Article 124.4: "El Fiscal General del Estado será nombrado por el Rey, a propuesta del Gobierno, oído el Consejo General del Poder Judicial."
@@ -35,6 +36,7 @@
     - 8.2 sends the Government's communication with the service through the Minister of Justice and the Fiscal General, and lets the President of the Government address the Fiscal General directly. Its second paragraph: "El Fiscal General del Estado, oída la Junta de Fiscales de Sala del Tribunal Supremo, resolverá sobre la viabilidad o procedencia de las actuaciones interesadas y expondrá su resolución al Gobierno de forma razonada. En todo caso, el acuerdo adoptado se notificará a quien haya formulado la solicitud."
   - Article 9.2, in its wordings of 2 February 1982 and 26 June 2003: "El Fiscal General del Estado informará al Gobierno, cuando éste lo interese y no exista obstáculo legal, respecto a cualquiera de los asuntos en que intervenga el Ministerio Fiscal, así como sobre el funcionamiento, en general, de la Administración de Justicia. En casos excepcionales podrá ser llamado a informar ante el Consejo de Ministros." Article 9.1 has the Fiscal General send the Government an annual report.
   - Article 10, in its one wording, of 2 February 1982, has the service collaborate with the Cortes Generales at their request and appear before them to report.
+  - Article 13.3, in the wording of 11 October 2007, the last the mirror holds, gives the Technical Secretariat of the Fiscal General's office the service's work on international judicial cooperation: "Sin perjuicio de las competencias encomendadas a otros órganos, la Secretaría Técnica asumirá las funciones que las leyes atribuyan al Ministerio Fiscal en materia de cooperación judicial internacional, en el marco de las directrices de política exterior emanadas del Gobierno." The wordings of article 13 of 2 February 1982 and 26 June 2003 have no such words.
   - Article 11:
     - in the wording of 2 February 1982: "Cuando los órganos de Gobierno de las Comunidades Autónomas interesen la actuación del Ministerio Fiscal en defensa de interés público se dirigirán, a través del Ministro de Justicia, al Fiscal General del Estado, quien, oída la Junta de Fiscales de Sala, resolverá lo procedente ajustándose en todo caso al principio de legalidad. Cualquiera que sea el acuerdo adoptado, se dará cuenta del mismo a quien haya formulado la solicitud."
     - 11.1, in the wording of 11 October 2007: "En el marco de sus competencias y cuando los órganos de Gobierno de las Comunidades Autónomas interesen la actuación del Ministerio Fiscal en defensa de interés público se dirigirán, poniéndolo en conocimiento del Ministerio de Justicia, al Fiscal Superior de la Comunidad Autónoma, que lo pondrá en conocimiento del Fiscal General del Estado, quien, oída la Junta de Fiscales de Sala, resolverá lo procedente, ajustándose en todo caso al principio de legalidad. Cualquiera que sea el acuerdo adoptado, se dará cuenta del mismo a quien haya formulado la solicitud."
@@ -52,7 +54,7 @@
 
 ## Choices
 
-- The cell covers the Constitution from 29 December 1978, as the mirror dates the wording of article 124. It has three versions, and each cites each provision in the wording in force on its first day:
+- The cell covers the Constitution from 29 December 1978. Its final provision brings it into force on the day of its publication, which the pinned manifest gives as that day, and the mirror dates the wording of article 124 the same day. It has three versions, and each cites each provision in the wording in force on its first day:
   - until 1 February 1982, the Constitution alone;
   - from 2 February 1982, the day the mirror dates the Statute's first wording;
   - from 11 October 2007, the day the mirror dates the wordings of articles 11, 29 and 31, the last of which sets the term.
@@ -90,6 +92,7 @@
   - Articles 8 and 11 give the Government and the regions' governments a request, and articles 9 and 10 a report and collaboration. Article 8.2 itself calls the Government's act "la solicitud" and has the Fiscal General resolve it, "sobre la viabilidad o procedencia de las actuaciones interesadas". So it is a request, and not an instruction that the Fiscal General may refuse, which the topic leaves out. Article 11 does the same for a region's government, from 2 February 1982 through the Minister of Justice and from 11 October 2007 through the region's chief prosecutor.
   - The third paragraph of article 55 may be read as applying the second to the Fiscal General or as setting the Fiscal General's own regime. On either reading, no text gives anyone outside the service an order or an indication to the Fiscal General.
   - The empty lists hold for a particular case and for general instructions alike: article 55 speaks of "órdenes o indicaciones relativas al modo de cumplir sus funciones", and articles 8 to 11 give no power to direct in either.
+  - From 11 October 2007 article 13.3 does not put the Government on the list of general instructions. The "directrices de política exterior emanadas del Gobierno" are the Government's own foreign policy. The text does not call them instructions and does not address them to the Fiscal General: they frame the Technical Secretariat's work on international judicial cooperation. How the Government deals with the Fiscal General is what article 8 sets, a request that the Fiscal General resolves.
 - Article 28 is not an instruction. Until 10 October 2007 the Minister of Justice resolves a party's request that the Fiscal General abstain in a case. The ruling decides whether the Fiscal General may act in that case, for a cause of abstention that the law sets, not how the Fiscal General acts in it. So `inCase` does not list the `minister`. From 11 October 2007 the Junta de Fiscales de Sala resolves, inside the service, and the wording of 6 August 2024 keeps that.
 - The topic leaves out who may be appointed. The qualifications of article 29.1 and the bar that the wording of 6 August 2024 adds are not part of the answer.
 - The cell cites the text in Castilian (`es`), the language the mirror holds it in and the one `jurisdiction.toml` marks as authentic.
@@ -120,6 +123,8 @@ The two searches that the term from 2 February 1982 to 10 October 2007 rests on 
   - "Ministro de Justicia" found articles 8, 11 and 28, above, and the Minister's part in creating prosecutors' offices, in appointments, in discipline and in the Statute's regulation (articles 18, 20, 21, 38 and 67, and the first final provision).
   - "Consejo de Ministros" found articles 9.2 and 31.3.
 - text mirror, ES at a23bcef, every norm, every provision and wording: instrucción or instrucciones within 200 characters of Fiscal General, and indicación or indicaciones within 200 characters of Ministerio Fiscal or Fiscal General. Both found provisions of the Statute alone, those above.
+- text mirror, ES at 9d06deb, boe-a-1982-837, every provision and wording: directric. It found article 13.3 alone, in the wording of 11 October 2007.
+- text mirror, ES at 9d06deb, every norm, every provision and wording: directric in the same paragraph as Fiscal. It found article 13.3, and articles 3 and 9 of Law 7/1988 on the Tribunal de Cuentas, where "Fiscal" is part of "fiscalización". None but article 13.3 names the prosecution service.
 
 ## Left to a person
 
