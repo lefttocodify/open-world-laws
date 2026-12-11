@@ -1,0 +1,10 @@
+# Spain's supreme-audit cell. The Constitution of 1978, article 136, the Organic Law 2/1982 of the
+# Tribunal de Cuentas, articles 10, 12, 13, 21 and 29, and Law 7/1988 on its functioning, articles
+# 3, 21, 25 and 28.
+schema = "cell-toml/1"
+id = "ES:gov.oversight.supreme-audit"
+topic = "gov.oversight.supreme-audit"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
