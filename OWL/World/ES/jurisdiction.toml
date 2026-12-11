@@ -8,8 +8,8 @@ native_names = [
 aliases = []
 wikidata = "Q29"
 own_law = true
-calendar = ""
-languages = []
+calendar = "gregory"
+languages = [{ language = "es", authentic = true }]
 relations = []
 blocked = []
 population = []
