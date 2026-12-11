@@ -16,10 +16,12 @@ check reads the record, the lint's report and the history of main, and says:
   main, by jurisdiction, provision and version, so two languages of one version are
   one provision: `unmatched` holds exactly those that one side alone has, each once,
   with the side that has it and a reason;
-- the cases in Cases.lean, with the mismatches that left it, are at least MINIMUM;
+- the cases in Cases.lean, with the mismatches that left it and the cases superseded,
+  are at least MINIMUM;
 - each mismatch names its case once, relies on a provision the reader lists, and has
   a reason; a case that ended `fixed` is a theorem of Cases.lean, where it holds once
-  the amendment is merged, and one `withdrawn` or ended in a `blocker` is not;
+  the amendment is merged, unless a later change superseded it, and one `withdrawn` or
+  ended in a `blocker` is not;
 - where the cell's folder outside reviews/ changed on main after the commit read, a
   mismatch that changed the cell accounts for it, and where none does, the check
   flags the review for a person, who sees whether the reading still holds. Where the
@@ -31,10 +33,28 @@ assigned this cell to the account that opens the pull request, that a cross-read
 account did not write the cell, and that each pull request a mismatch names is merged
 and changed the cell. Until a check reads them, a review that a change adds is flagged
 for a person, who confirms them, so that no review merges without one.
+
+A review on main is a reading of the cell as it was. Its record is not compared again
+with the cell as it is now: neither its provisions with the cell's citations nor its
+commit with the cell's history. A new review supersedes nothing. A refresh or an
+amendment that makes one of its cases false moves that case, whole, out of its
+Cases.lean and into `superseded` in its review.toml, with the case's name, its statement
+as it stood, the reason, and the pull request; and it changes nothing else in the
+review. For a pull request of any kind but maintenance, which a person reviews anyway,
+the check confirms that: NOTES.md is as it was; review.toml is as it was but for the
+cases added to `superseded`; Cases.lean is as it was but for whole cases removed; and
+each case removed is in `superseded` with its name and its statement as Cases.lean wrote
+it. It reads the removed cases as text, in the one form the lint lets a case take, a
+theorem proved by `decide`: the name after `theorem`, and the statement between the
+colon after it and the `:=` before `by decide`, on one line as `owl review --score`
+writes it. Such a pull request is flagged for a person, who confirms that each case it
+supersedes no longer holds because the pull request changes the cell, and that
+`superseded` names this pull request.
 """
 
 from __future__ import annotations
 
+import re
 import tomllib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -42,7 +62,7 @@ from dataclasses import dataclass
 from owllib import ids, jsonschema, lintreport
 from owllib.checks.base import Context, Outcome, counted, outcome
 from owllib.checks.scope import REVIEW_DEPTH, REVIEWS, cell_of, listing
-from owllib.gitdata import Entry, GitError
+from owllib.gitdata import Entry, GitError, Tree
 from owllib.mirror import SnapshotKey, snapshot_path
 
 NAME = "review"
@@ -58,6 +78,27 @@ mismatches that left it."""
 REVIEW = "review"
 CROSS_READ = "cross-read"
 FIXED = "fixed"
+SUPERSEDED = "superseded"
+MAINTENANCE = "maintenance"
+"""The kind of pull request a person reviews whatever it changes, a merged review included."""
+CASE_RE = re.compile(
+    r"^(?:/--(?:(?!-/).)*-/[^\S\n]*\n)?"
+    r"theorem[^\S\n]+(?P<name>[^\s:]+)[^\S\n]*:"
+    r"(?P<statement>.*?)"
+    r":=\s*by\s+decide(?:[^\S\n]+\+kernel)?[^\S\n]*(?:--[^\n]*)?$",
+    re.MULTILINE | re.DOTALL,
+)
+"""A case as Cases.lean writes it, with its doc comment and any comment after its proof: the
+only form the lint allows."""
+ONLY_SUPERSEDING = (
+    "a change to a merged review only moves the cases that no longer hold from its Cases.lean "
+    "to superseded"
+)
+SUPERSEDING = (
+    "this pull request changes a merged review: a person confirms that each case it moves to "
+    "superseded no longer holds because the pull request changes the cell, and that superseded "
+    "names this pull request"
+)
 CHANGED_THE_CELL = frozenset({FIXED, "blocker"})
 """The endings of a mismatch whose pull request changed the cell."""
 READER = "reviewer"
@@ -112,8 +153,8 @@ def added(context: Context) -> set[Review]:
 
 
 def tables(record: Record, key: str) -> list[Mapping[str, object]]:
-    """Return the tables of one array of a record that follows review/1."""
-    value = record[key]
+    """Return the tables of one array of a record that follows review/1; none where it has none."""
+    value = record.get(key)
     return [item for item in value if isinstance(item, Mapping)] if isinstance(value, list) else []
 
 
@@ -190,20 +231,31 @@ def unmatched_problems(record: Record, cell: lintreport.Cell) -> list[str]:
 
 
 def case_problems(record: Record, review: Review, cell: lintreport.Cell) -> list[str]:
-    """Count the blind cases, and check each mismatch against Cases.lean."""
+    """Count the blind cases, and check the mismatches and the cases superseded."""
     theorems = {
         case.theorem for case in cell.cases if case.origin == REVIEW and case.review == review.name
     }
     mismatches = tables(record, "mismatches")
+    superseded = tables(record, SUPERSEDED)
     listed = {snapshot(table) for table in tables(record, "provisions")}
     problems: list[str] = []
+    gone: set[str] = set()
+    for table in superseded:
+        case = str(table["case"])
+        if case in gone:
+            problems.append(f"superseded names the case {case} twice")
+        gone.add(case)
+        if case in theorems:
+            problems.append(f"the case {case} is superseded, so it leaves {CASES}")
+        if not str(table["reason"]).strip():
+            problems.append(f"superseded gives no reason for the case {case}")
     named: set[str] = set()
     for mismatch in mismatches:
         case, ending = str(mismatch["case"]), str(mismatch["ending"])
         if case in named:
             problems.append(f"mismatches name the case {case} twice")
         named.add(case)
-        if ending == FIXED and case not in theorems:
+        if ending == FIXED and case not in theorems and case not in gone:
             problems.append(
                 f"the case {case} ended fixed, so it stays in {CASES}, where it holds once the "
                 "amendment is merged"
@@ -219,13 +271,129 @@ def case_problems(record: Record, review: Review, cell: lintreport.Cell) -> list
         if not str(mismatch["reason"]).strip():
             problems.append(f"the mismatch of {case} gives no reason")
     left = sum(str(mismatch["ending"]) != FIXED for mismatch in mismatches)
-    total = len(theorems) + left
+    total = len(theorems) + left + len(superseded)
     if total < MINIMUM:
+        parts = [f"{len(theorems)} in {CASES}", f"{left} that left it"]
+        parts += [f"{len(superseded)} superseded"] if superseded else []
         problems.append(
-            f"{counted(total, 'blind case', 'blind cases')}: {len(theorems)} in {CASES} and "
-            f"{left} that left it; a review has at least {MINIMUM}"
+            f"{counted(total, 'blind case', 'blind cases')}: {', '.join(parts[:-1])} and "
+            f"{parts[-1]}; a review has at least {MINIMUM}"
         )
     return problems
+
+
+@dataclass(frozen=True)
+class Written:
+    """A case as a Cases.lean writes it: its name, its statement on one line, and its span."""
+
+    name: str
+    statement: str
+    start: int
+    end: int
+
+
+def one_line(text: str) -> str:
+    """Return a text on one line: each run of white space one space, with none at either end."""
+    return " ".join(text.split())
+
+
+def written_cases(text: str) -> list[Written]:
+    """Return each case a Cases.lean writes, in order, read as text."""
+    return [
+        Written(match["name"], one_line(match["statement"]), match.start(), match.end())
+        for match in CASE_RE.finditer(text)
+    ]
+
+
+def lines_of(text: str) -> list[str]:
+    """Return a text's lines without trailing white space, with no run of blank lines."""
+    lines: list[str] = []
+    for line in (raw.rstrip() for raw in text.split("\n")):
+        if line or (lines and lines[-1]):
+            lines.append(line)
+    while lines and not lines[-1]:
+        lines.pop()
+    return lines
+
+
+def moved_cases(
+    review: Review, added: Sequence[Mapping[str, object]], context: Context
+) -> list[str]:
+    """Check that Cases.lean lost whole cases only, and that the tables added list each."""
+    path = f"{review.folder}/{CASES}"
+    old = (context.base_tree.read(path) or b"").decode("utf-8", "replace")
+    new = (context.head_tree.read(path) or b"").decode("utf-8", "replace")
+    was, now = written_cases(old), written_cases(new)
+    names = {case.name for case in now}
+    gone = [case for case in was if case.name not in names]
+    problems = [
+        f"{CASES} adds the case {name}: {ONLY_SUPERSEDING}"
+        for name in sorted(names - {case.name for case in was})
+    ]
+    expected = old
+    for case in reversed(gone):
+        expected = expected[: case.start] + expected[case.end :]
+    if not problems and lines_of(expected) != lines_of(new):
+        problems.append(
+            f"{CASES} changes more than the cases that leave it: {ONLY_SUPERSEDING}, and rewords "
+            "none"
+        )
+    listed = {str(table["case"]): table for table in added}
+    for case in gone:
+        table = listed.get(case.name)
+        if table is None:
+            problems.append(f"the case {case.name} leaves {CASES}, and superseded does not list it")
+        elif one_line(str(table["statement"])) != case.statement:
+            problems.append(
+                f"superseded gives the case {case.name} another statement than {CASES} wrote: "
+                f"{case.statement}"
+            )
+    left = {case.name for case in gone}
+    problems.extend(
+        f"superseded lists the case {name}, which does not leave {CASES} in this change"
+        for name in listed
+        if name not in left
+    )
+    return problems
+
+
+def read_record(tree: Tree, review: Review) -> Record:
+    """Return a review's record in a tree, or an empty one where it cannot be read."""
+    try:
+        data = tomllib.loads((tree.read(f"{review.folder}/{RECORD}") or b"").decode("utf-8"))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return {}
+    return data
+
+
+def superseded_problems(
+    review: Review, record: Record, context: Context
+) -> tuple[list[str], list[str]]:
+    """Check that a change to a merged review only moves cases that no longer hold to superseded."""
+    before = read_record(context.base_tree, review)
+    problems: list[str] = []
+    notes = f"{review.folder}/{NOTES}"
+    if context.base_tree.read(notes) != context.head_tree.read(notes):
+        problems.append(f"{NOTES} changes: {ONLY_SUPERSEDING}")
+    others = sorted(
+        key
+        for key in set(before) | set(record)
+        if key != SUPERSEDED and before.get(key) != record.get(key)
+    )
+    if others:
+        problems.append(f"{RECORD} changes {', '.join(others)}: {ONLY_SUPERSEDING}")
+    kept, now = tables(before, SUPERSEDED), tables(record, SUPERSEDED)
+    if now[: len(kept)] != kept:
+        problems.append(f"{RECORD} changes the cases superseded before: {ONLY_SUPERSEDING}")
+    added = now[len(kept) :]
+    problems.extend(moved_cases(review, added, context))
+    flags = [
+        f"superseded names no pull request for the case {table['case']}: write this pull "
+        "request's number in it once the pull request is open"
+        for table in added
+        if table["pull_request"] == 0
+    ]
+    return problems, [*flags, SUPERSEDING]
 
 
 def cell_files(entries: Mapping[str, Entry], cell: str) -> dict[str, str]:
@@ -301,6 +469,26 @@ def unseen(record: Record) -> str:
     )
 
 
+def merged_problems(
+    review: Review, record: Record, context: Context, cell: lintreport.Cell | None
+) -> tuple[list[str], list[str]]:
+    """Check a review on main: its cases, and what a change other than maintenance does to it.
+
+    It is a reading of the cell as it was, so its provisions and its commit are not
+    compared again with the cell as it is now.
+    """
+    problems = (
+        ["the lint's report says nothing about the cell"]
+        if cell is None
+        else case_problems(record, review, cell)
+    )
+    touched = any(change.path.startswith(f"{review.folder}/") for change in context.changes)
+    if not touched or context.kind == MAINTENANCE:
+        return problems, []
+    more, flags = superseded_problems(review, record, context)
+    return problems + more, flags
+
+
 def review_problems(
     review: Review, context: Context, validator: jsonschema.Validator, new: bool
 ) -> tuple[list[str], list[str]]:
@@ -328,13 +516,21 @@ def review_problems(
     if not context.base_tree.exists(f"{review.cell}/{ids.CELL_FILE}"):
         problems.append("the cell is not on main: a review reads a merged cell")
         return problems, []
-    problems.extend(provision_problems(record, context))
     cell = context.lint().cell(review.cell)
+    if not new and context.base_tree.exists(f"{review.folder}/{RECORD}"):
+        more, flags = merged_problems(review, record, context, cell)
+        return problems + more, flags
+    problems.extend(provision_problems(record, context))
     if cell is None:
         problems.append("the lint's report says nothing about the cell")
     else:
         problems.extend(unmatched_problems(record, cell))
         problems.extend(case_problems(record, review, cell))
+    if tables(record, SUPERSEDED):
+        problems.append(
+            "a new review supersedes no case: superseded is written by a refresh or an "
+            "amendment that makes a case of a merged review false"
+        )
     more, flags = history_problems(record, review, context)
     problems.extend(more)
     if new:

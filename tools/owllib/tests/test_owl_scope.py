@@ -36,6 +36,8 @@ BASE: dict[str, str] = {
     f"{CELL}/cell.toml": 'id = "ZZ:labor.minimum-wage"\n',
     f"{CELL}/Encoding.lean": "-- encoding\n",
     f"{CELL}/reviews/first/REVIEW.md": "# Review\n",
+    f"{CELL}/reviews/first/review.toml": 'schema = "review/1"\n',
+    f"{CELL}/reviews/first/Cases.lean": "-- the reader's cases\n",
 }
 
 
@@ -148,7 +150,28 @@ class MergedCells(ScopeTest):
 
     def test_an_amendment_that_touches_reviews(self) -> None:
         files = {f"{CELL}/Encoding.lean": "-- e\n", f"{CELL}/reviews/first/REVIEW.md": "edited\n"}
-        self.assert_refused(files, "amendment", "only in a review")
+        self.assert_refused(files, "amendment", "changes a merged review only to move a case")
+
+    def test_an_amendment_or_a_refresh_moves_a_case_to_superseded(self) -> None:
+        files = {
+            f"{CELL}/Encoding.lean": "-- fixed\n",
+            f"{CELL}/reviews/first/Cases.lean": "-- a case less\n",
+            f"{CELL}/reviews/first/review.toml": 'schema = "review/1"\n# superseded\n',
+        }
+        for kind in ("amendment", "refresh"):
+            with self.subTest(kind=kind):
+                self.assert_fits(files, kind)
+
+    def test_superseding_changes_the_files_of_a_merged_review_only(self) -> None:
+        why = "changes a merged review only to move a case"
+        for files in (
+            {f"{CELL}/reviews/first/NOTES.md": "added\n"},
+            {f"{CELL}/reviews/first/Cases.lean": None},
+            {f"{CELL}/reviews/second/Cases.lean": "-- a new review\n"},
+            {f"{CELL}/reviews/first/extra/Cases.lean": "-- deeper\n"},
+        ):
+            with self.subTest(files=files):
+                self.assert_refused({f"{CELL}/Encoding.lean": "-- e\n", **files}, "refresh", why)
 
     def test_an_amendment_cannot_delete_the_cell(self) -> None:
         self.assert_refused({f"{CELL}/cell.toml": None}, "amendment", "cell.toml is missing")
