@@ -80,7 +80,7 @@ tools/owl submit                                    # push, and open the pull re
 
 ## Claims
 
-A claim reserves one cell while you encode it. The claim workflow grants or refuses claims one at a time, and the earliest claim on a cell wins. An account holds at most 3 claims at once, or 10 once it has 5 merged cells and 1 merged cross-read. A claim lapses after 7 days without activity, that is without a comment from you on the claim or a change to your pull request for the cell, and after 21 days in all. A pull request whose checks have failed for 7 days is closed. These values are starting points, and may change after the closed beta.
+A claim reserves one cell while you encode it. The claim workflow grants or refuses claims one at a time, and the earliest claim on a cell wins. An account holds at most 3 claims at once, or 10 once it has 5 merged cells and 1 merged cross-read. A claim lapses after 7 days without activity, that is without a comment from you on the claim or a change to your pull request for the cell, and after 21 days in all. A pull request whose checks have failed for 7 days is closed. These values are starting points, and may change after the closed beta. In the closed beta, the workflow grants claims only to invited accounts, and refuses the claim of any other account; claims open to every account later.
 
 ## Reviews
 

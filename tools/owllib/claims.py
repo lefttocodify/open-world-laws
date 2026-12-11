@@ -13,6 +13,10 @@ is waiting, so a run that GitHub drops from its queue loses nothing:
   merged cells and 1 merged cross-read.
 - an open pull request whose checks have failed for 7 days is closed.
 
+In the closed beta, claims can be open to invited accounts only: then a pending claim
+from an account whose numeric id is not on the list is refused, and says that claims
+open to every account later. Claims granted before stay as they are.
+
 Nothing here talks to GitHub. tools/ci/jobs.py reads the issues and pull requests,
 passes them here and applies the actions that come back: a comment, labels, a close.
 
@@ -42,6 +46,7 @@ EXPIRED = "claim: expired"
 OUTCOMES = (GRANTED, REFUSED, RELEASED, EXPIRED)
 FAILING = "closed: failing"
 TITLE = "Claim: "
+NEXT_HINT = "`tools/owl next` lists the cells that can be claimed."
 
 NEW_ACCOUNT_LIMIT = 3
 PROVEN_LIMIT = 10
@@ -102,6 +107,8 @@ class Issue:
     is_open: bool
     labels: frozenset[str]
     comments: tuple[Comment, ...] = ()
+    author_id: int = 0
+    """The author's numeric account id, or 0 where it is not known."""
 
     @property
     def is_claim(self) -> bool:
@@ -296,14 +303,24 @@ def grant_message(repository: str, cell: str, now: datetime) -> str:
     )
 
 
-def refusal(issue: Issue, reason: str) -> Action:
+def refusal(issue: Issue, reason: str, *, hint: str = NEXT_HINT) -> Action:
     """Return the action that refuses a claim."""
     return Action(
         issue.number,
         "refuse",
-        f"Refused: {reason}. `tools/owl next` lists the cells that can be claimed.",
+        f"Refused: {reason}. {hint}",
         add=tuple(label for label in (CLAIM, REFUSED) if label not in issue.labels),
         close=NOT_PLANNED,
+    )
+
+
+def uninvited(issue: Issue) -> Action:
+    """Return the action that refuses a claim from an account that is not invited."""
+    return refusal(
+        issue,
+        f"in the closed beta, cells can be claimed only by invited accounts, and @{issue.author} "
+        "is not one",
+        hint="Claims open to every account later.",
     )
 
 
@@ -315,10 +332,18 @@ def decide_pending(  # noqa: PLR0913  (each is one input of the decision)
     world: World,
     records: Callable[[str], Record],
     now: datetime,
+    invited: frozenset[int] | None = None,
 ) -> list[Action]:
-    """Grant or refuse each pending claim, oldest first; the earliest claim wins."""
+    """Grant or refuse each pending claim, oldest first; the earliest claim wins.
+
+    `invited` holds the numeric ids of the accounts that may claim, while claims are
+    open to invited accounts only; None opens them to every account.
+    """
     actions: list[Action] = []
     for issue in sorted(pending, key=lambda item: (item.created_at, item.number)):
+        if invited is not None and (issue.author_id <= 0 or issue.author_id not in invited):
+            actions.append(uninvited(issue))
+            continue
         cell, problem = requested_cell(issue)
         if cell is None:
             actions.append(refusal(issue, problem or "it names no cell"))
@@ -396,11 +421,13 @@ def plan(  # noqa: PLR0913  (each is one input of the decision)
     records: Callable[[str], Record],
     bots: Iterable[str],
     now: datetime,
+    invited: frozenset[int] | None = None,
 ) -> list[Action]:
     """Decide everything that waits: lapsed and released claims, pending claims, failing pulls.
 
     `issues` holds the open claims and the closed claims that still carry the
-    granted label; any other issue is passed over.
+    granted label; any other issue is passed over. `invited` is as `decide_pending`
+    takes it.
     """
     trusted = tuple(bots)
     actions: list[Action] = []
@@ -437,7 +464,13 @@ def plan(  # noqa: PLR0913  (each is one input of the decision)
             )
     actions.extend(
         decide_pending(
-            repository, pending, holdings=holdings, world=world, records=records, now=now
+            repository,
+            pending,
+            holdings=holdings,
+            world=world,
+            records=records,
+            now=now,
+            invited=invited,
         )
     )
     actions.extend(decide_failing(pulls, now))

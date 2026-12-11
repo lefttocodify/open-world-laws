@@ -217,6 +217,36 @@ class Hostile(Job):
         self.assertIn(claims.GRANTED, self.fake.labels(other))
 
 
+class Invited(Job):
+    def test_only_an_invited_account_is_granted(self) -> None:
+        self.fake.account_ids.update({"ana": 11, "ben": 22})
+        ana = self.fake.add_issue(f"Claim: {CELL}", body=FORM, labels=["claim"])
+        ben = self.fake.add_issue("Claim: ZZ:gov.head-of-state.term-limit", author="ben")
+        status = claimjob.run(
+            self.fake.github(),
+            self.root,
+            bots=claimjob.BOTS,
+            now=NOW,
+            dry_run=False,
+            invited=frozenset({11}),
+            write=self.output.append,
+        )
+        self.assertEqual(status, 0)
+        self.assertEqual(self.fake.labels(ana), {claims.CLAIM, claims.GRANTED})
+        self.assertEqual(self.fake.labels(ben), {claims.CLAIM, claims.REFUSED})
+        self.assertEqual(self.fake.issues[ben]["state"], "closed")
+        self.assertIn("@ben is not one", self.fake.comments[ben][-1]["body"])
+
+    def test_the_authors_id_is_read_from_the_issue(self) -> None:
+        self.fake.account_ids["ana"] = 11
+        number = self.fake.add_issue(f"Claim: {CELL}")
+        self.assertEqual(claimjob.issue_from(self.fake.issues[number]).author_id, 11)
+        for given in (None, "11", True, -3):
+            with self.subTest(given=given):
+                data = {**self.fake.issues[number], "user": {"login": "ana", "id": given}}
+                self.assertEqual(claimjob.issue_from(data).author_id, 0)
+
+
 class EntryPoint(unittest.TestCase):
     def test_it_needs_the_repository(self) -> None:
         jobs = load_jobs()
@@ -231,7 +261,7 @@ class EntryPoint(unittest.TestCase):
 
     def test_it_writes_only_once_claims_are_switched_on(self) -> None:
         jobs = load_jobs()
-        for switch, dry_run in (("", True), ("off", True), ("on", False)):
+        for switch, dry_run in (("", True), ("off", True), ("on", False), ("invited", False)):
             environment = {"GITHUB_REPOSITORY": owl_github.REPOSITORY, "OWL_CLAIMS": switch}
             with (
                 self.subTest(switch=switch),
@@ -264,12 +294,56 @@ class EntryPoint(unittest.TestCase):
             lines[2:], ["  comment: Refused: '##[error]x' is not a cell id", f"::{token}::"]
         )
 
+    def test_invited_opens_claims_to_the_listed_accounts_only(self) -> None:
+        jobs = load_jobs()
+        cases = (("invited", frozenset({11, 22})), ("on", None), ("", None))
+        for switch, expected in cases:
+            environment = {
+                "GITHUB_REPOSITORY": owl_github.REPOSITORY,
+                "OWL_CLAIMS": switch,
+                "OWL_INVITED": "11, 22 x",
+            }
+            output = io.StringIO()
+            with (
+                self.subTest(switch=switch),
+                mock.patch.dict(os.environ, environment),
+                mock.patch.object(claimjob, "run", return_value=0) as run,
+                contextlib.redirect_stdout(output),
+            ):
+                self.assertEqual(jobs.main(["claims"]), 0)  # type: ignore[attr-defined]
+                self.assertEqual(run.call_args.kwargs["invited"], expected)
+                said = "claims are open only to the 2 accounts that OWL_INVITED lists"
+                self.assertEqual(said in output.getvalue(), expected is not None)
+
     def test_the_trusted_accounts(self) -> None:
         jobs = load_jobs()
         with mock.patch.dict(os.environ, {"OWL_CLAIM_BOTS": " a[bot], b[bot] ,"}):
             self.assertEqual(jobs.bots(), ("a[bot]", "b[bot]"))  # type: ignore[attr-defined]
         with mock.patch.dict(os.environ, {"OWL_CLAIM_BOTS": ""}):
             self.assertEqual(jobs.bots(), claimjob.BOTS)  # type: ignore[attr-defined]
+
+
+def workflow_step(command: str) -> str:
+    """Return the text of the step of claims.yml that runs a command of jobs.py."""
+    text = (owl_testing.TOOLS.parent / ".github" / "workflows" / "claims.yml").read_text(
+        encoding="utf-8"
+    )
+    run = f"run: python3 tools/ci/jobs.py {command}"
+    steps = [
+        step
+        for step in text.split("\n      - name: ")
+        if run in (line.strip() for line in step.splitlines())
+    ]
+    if len(steps) != 1:
+        raise AssertionError(f"claims.yml has {len(steps)} steps that run jobs.py {command}")
+    return steps[0]
+
+
+class Workflow(unittest.TestCase):
+    def test_the_claim_step_is_given_the_invited_accounts(self) -> None:
+        self.assertIn("OWL_INVITED: ${{ vars.OWL_INVITED }}", workflow_step("claims"))
+        self.assertIn("OWL_CLAIMS: ${{ vars.OWL_CLAIMS }}", workflow_step("claims"))
+        self.assertIn("OWL_INVITED: ${{ vars.OWL_INVITED }}", workflow_step("reviews"))
 
 
 if __name__ == "__main__":

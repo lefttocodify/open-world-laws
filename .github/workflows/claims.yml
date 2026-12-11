@@ -8,8 +8,9 @@
 # Runs go one at a time and are never cancelled. GitHub keeps only the newest of
 # the runs that wait, but each run decides every claim and every request that
 # waits, so none is lost; the daily run is the lease sweep. Until the repository
-# variable OWL_CLAIMS is "on", the claim job says what it would do and writes
-# nothing, and so does the review job until OWL_REVIEWS is.
+# variable OWL_CLAIMS is "on", or "invited", which opens claims only to the
+# accounts that OWL_INVITED lists, the claim job says what it would do and writes
+# nothing, and so does the review job until OWL_REVIEWS is "on".
 name: claims
 
 on:
@@ -53,6 +54,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           OWL_CLAIMS: ${{ vars.OWL_CLAIMS }}
+          OWL_INVITED: ${{ vars.OWL_INVITED }}
         run: python3 tools/ci/jobs.py claims
       - name: Run the review job
         if: ${{ !cancelled() }}
