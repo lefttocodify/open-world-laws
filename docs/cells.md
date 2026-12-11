@@ -448,6 +448,7 @@ A case that does not hold fails with "Tactic `decide` proved that the propositio
 | You wrote | Check | Write instead |
 | --- | --- | --- |
 | A quote that is not word for word in its snapshot, or has fewer than 20 characters | `quote` fails | The words copied from the snapshot, enough of them to be found only there |
+| A citation of a snapshot the mirror does not hold | `quote` fails, and says what the norm's record lists as left out of the provision, or of that version, and why | The snapshot of the wording in force on the version's first day; where the mirror holds none, the notes say so, and the provision is a text the mirror does not hold, which [find-sources](../skills/find-sources/SKILL.md) says how to treat |
 | A citation of a marker, a snapshot whose `status` is `not-held` and which holds no wording | `quote` fails | No citation of that provision for the days the marker covers: the notes say so, and the provision is a text the mirror does not hold for those days |
 | A citation of the wording before a marker, in a version that starts on or after the marker's date | `quote` flags it for a person, and does not fail | For a version that starts on the days the marker covers, no citation of that provision, as above; for one that starts on or after the date of the wording after the marker, that wording |
 | Fewer than 5 cases, or a determined branch that no case exercises | `cases` fails | The missing cases |

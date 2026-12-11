@@ -1128,6 +1128,24 @@ def record_of(entries: Iterable[CutEntry], current: NormEntry | None) -> CutEntr
     return max(cuts, key=lambda entry: entry.cut_at, default=None)
 
 
+def left_out_said(record: CutEntry, item: LeftOut, *, another: bool = False) -> str:
+    """Say what a norm's record lists as left out, with the reason and the import's remark.
+
+    `another` says that the mirror holds a snapshot of the same provision and day, so
+    that the version left out is another wording than the one the snapshot holds.
+    """
+    name = item.provision or "a block that gets no provision id"
+    if item.whole:
+        what = f"{name} as left out whole"
+    elif item.version is None:
+        what = f"a version of {name} that gives no day as left out"
+    else:
+        what = f"{'another' if another else 'a'} version of {name} of {item.version} as left out"
+    return (
+        f"the mirror's record of the norm {record.norm} lists {what} ({item.reason}): {item.remark}"
+    )
+
+
 def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
     """Say how a snapshot file's bytes differ from its manifest entry.
 
@@ -1437,6 +1455,24 @@ class Mirror:
                     (record, item) for item in record.left_out if item.provision == provision
                 )
         return found
+
+    def left_out_of(self, key: SnapshotKey, *, held: bool) -> list[str]:
+        """Say what the norms' records list as left out of the version that `key` names.
+
+        For a version that the mirror does not hold, `held` False, that is the provision
+        left out whole, a version of it from the key's day, and one that gives no day.
+        For one it holds, only a version from the same day: another wording than the
+        snapshot's. Nothing in a record changes what may be cited.
+
+        Raises:
+            MirrorError: the manifest cannot be read.
+        """
+        days = (key.version,) if held else (key.version, None)
+        return [
+            left_out_said(record, item, another=held)
+            for record, item in self.left_out(key.jurisdiction, key.provision)
+            if item.version in days
+        ]
 
     def verify_file(self, path: str, data: bytes) -> list[str]:
         """Say how a file differs from the snapshot the pinned mirror lists at `path`.
