@@ -1,0 +1,10 @@
+# Spain's judge-selection cell. The Constitution of 1978, articles 117 and 122, and the Organic Law
+# 6/1985 of the Judiciary, articles 301, 302, 305, 306, 307, 378, 379, 386, 388 and 634, with its
+# transitional provisions 28 and 36.
+schema = "cell-toml/1"
+id = "ES:gov.judiciary.judge-selection"
+topic = "gov.judiciary.judge-selection"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
