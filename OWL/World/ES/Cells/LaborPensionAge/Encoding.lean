@@ -9,11 +9,14 @@ years paid in at least. Its seventh transitional provision applies those ages an
 year by year from 2013 to 2027: in each year 65 for a period paid in that rises from 35 years and
 3 months to 38 years and 6 months, and for a shorter period an age that rises from 65 years and 1
 month to 67. A person who has paid in for 39 whole years or more by 65 reaches every year's period
-at 65, so the age is 65, the same for men and women. For a shorter career the age turns on the
-year in which it is reached, and the cell leaves that working out to a person. A royal decree may
-lower the age for some groups of workers, or reduce it for some disabilities, and the fourth
-transitional provision keeps an earlier law for some people; the mirror holds none of those
-texts.
+at 65, so the age is 65, the same for men and women. For a shorter career the age is the first at
+which the period paid in reaches the period of the row for the year in which that age is reached,
+or the person reaches that row's age, and never before fifteen years are paid in. The cell writes
+that age by date of birth for each career that starts at 27 to 52. It leaves to a person a career
+from 53, whose age is the one at which fifteen years are paid in, and a shorter career whose age
+would fall before 2013, the table's first year. A royal decree may lower the age for some groups
+of workers, or reduce it for some disabilities, and the fourth transitional provision keeps an
+earlier law for some people; the mirror holds none of those texts.
 -/
 
 namespace OWL.World.ES.Cells.LaborPensionAge
@@ -197,14 +200,23 @@ def kept2022 : Cite :=
       modalidades, requisitos de acceso, condiciones y reglas de determinación de prestaciones, \
       vigentes antes de la entrada en vigor de la Ley 27/2011, de 1 de agosto" }
 
-/-- The age for a career shorter than the table's period at 65, which the cell does not work
-out. -/
+/-- The age for a career that starts at 53 or later, which the cell does not write. -/
 def working : Blocker :=
-  .human gradual "en los términos que resultan del siguiente cuadro"
-    "The age is the first at which the period paid in reaches the table's period for the year in \
-    which that age is reached, or at which the person reaches the table's age for that year, \
-    whichever comes first, and never before fifteen years are paid in. The lint lets the cell \
-    write no such working out."
+  .human fifteen "un período mínimo de cotización de quince años"
+    "A career that starts at 53 or later has fifteen years paid in only after 67, the highest age \
+    of article 205.1 a) and of every row of the table, so the pension starts at the age at which \
+    fifteen years are paid in: the age at which the career starts, plus fifteen years. That is one \
+    age for each age at which a career starts, and a cell writes an age only as a literal. Core \
+    has no kind for an answer the text gives and a cell cannot write, so `human` stands in for it."
+
+/-- A shorter career whose age would fall before 2013, the table's first year. -/
+def beforeTable : Blocker :=
+  .human gradual "se aplicarán de forma gradual"
+    "The table's rows begin in 2013. A person born before 1 January 1948 whose career starts at \
+    27 to 50 is 65 before 2013, with fewer than 38 years and 6 months paid in, and one born before \
+    1 January 1947 whose career starts at 51 has fifteen years paid in at 66, before 2013. The Act \
+    gives no row for those years and does not say which age applies to them. The Act of 1994, \
+    which the Real Decreto Legislativo 8/2015 repeals from 2 January 2016, is not in the mirror."
 
 /-- The royal decrees that lower the age for some groups or activities. -/
 def lowering : Blocker :=
@@ -241,13 +253,235 @@ def statute : Branch Local Answer :=
           women := .determined { years := 65 } [entitled, gradual, table] }
         [entitled, counting, fifteen, gradual, table] }
 
-/-- A career that reaches 38 whole years or fewer by 65, short of the 38 years and 6 months
-that every row of the table finds enough for 65: the age turns on the year it is reached. -/
+/-- A career from 27, by date of birth. -/
+def ages27 : Cohorts :=
+  { rows :=
+      [{ bornFrom := some { year := 1948, month := 1, day := 1 }
+         bornUntil := some { year := 1959, month := 12, day := 31 }
+         age := { years := 65 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1960, month := 1, day := 1 }
+         bornUntil := some { year := 1961, month := 9, day := 30 }
+         age := { years := 65, months := 3 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1961, month := 10, day := 1 }
+         age := { years := 65, months := 6 }, basis := [entitled, counting, gradual, table] }] }
+
+/-- A career from 28, by date of birth. -/
+def ages28 : Cohorts :=
+  { rows :=
+      [{ bornFrom := some { year := 1948, month := 1, day := 1 }
+         bornUntil := some { year := 1955, month := 12, day := 31 }
+         age := { years := 65 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1956, month := 1, day := 1 }
+         bornUntil := some { year := 1956, month := 9, day := 30 }
+         age := { years := 65, months := 3 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1956, month := 10, day := 1 }
+         bornUntil := some { year := 1957, month := 6, day := 30 }
+         age := { years := 65, months := 6 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1957, month := 7, day := 1 }
+         bornUntil := some { year := 1958, month := 3, day := 31 }
+         age := { years := 65, months := 9 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1958, month := 4, day := 1 }
+         bornUntil := some { year := 1958, month := 12, day := 31 }
+         age := { years := 66 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1959, month := 1, day := 1 }
+         bornUntil := some { year := 1960, month := 9, day := 30 }
+         age := { years := 66, months := 3 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1960, month := 10, day := 1 }
+         age := { years := 66, months := 6 }, basis := [entitled, counting, gradual, table] }] }
+
+/-- A career from 29, by date of birth. -/
+def ages29 : Cohorts :=
+  { rows :=
+      [{ bornFrom := some { year := 1948, month := 1, day := 1 }
+         bornUntil := some { year := 1951, month := 12, day := 31 }
+         age := { years := 65 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1952, month := 1, day := 1 }
+         bornUntil := some { year := 1952, month := 9, day := 30 }
+         age := { years := 65, months := 3 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1952, month := 10, day := 1 }
+         bornUntil := some { year := 1953, month := 6, day := 30 }
+         age := { years := 65, months := 6 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1953, month := 7, day := 1 }
+         bornUntil := some { year := 1954, month := 4, day := 30 }
+         age := { years := 65, months := 8 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1954, month := 5, day := 1 }
+         bornUntil := some { year := 1955, month := 2, day := 28 }
+         age := { years := 65, months := 10 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1955, month := 3, day := 1 }
+         bornUntil := some { year := 1955, month := 12, day := 31 }
+         age := { years := 66 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1956, month := 1, day := 1 }
+         bornUntil := some { year := 1956, month := 10, day := 31 }
+         age := { years := 66, months := 2 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1956, month := 11, day := 1 }
+         bornUntil := some { year := 1957, month := 8, day := 31 }
+         age := { years := 66, months := 4 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1957, month := 9, day := 1 }
+         bornUntil := some { year := 1958, month := 6, day := 30 }
+         age := { years := 66, months := 6 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1958, month := 7, day := 1 }
+         bornUntil := some { year := 1959, month := 4, day := 30 }
+         age := { years := 66, months := 8 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1959, month := 5, day := 1 }
+         bornUntil := some { year := 1960, month := 2, day := 29 }
+         age := { years := 66, months := 10 }, basis := [entitled, counting, gradual, table] },
+       { bornFrom := some { year := 1960, month := 3, day := 1 }
+         age := { years := 67 }, basis := [entitled, counting, gradual, table] }] }
+
+/-- A career from 30 to 50, by date of birth. -/
+def agesLate : Cohorts :=
+  { rows :=
+      [{ bornFrom := some { year := 1948, month := 1, day := 1 }
+         bornUntil := some { year := 1948, month := 11, day := 30 }
+         age := { years := 65, months := 1 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1948, month := 12, day := 1 }
+         bornUntil := some { year := 1949, month := 10, day := 31 }
+         age := { years := 65, months := 2 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1949, month := 11, day := 1 }
+         bornUntil := some { year := 1950, month := 9, day := 30 }
+         age := { years := 65, months := 3 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1950, month := 10, day := 1 }
+         bornUntil := some { year := 1951, month := 8, day := 31 }
+         age := { years := 65, months := 4 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1951, month := 9, day := 1 }
+         bornUntil := some { year := 1952, month := 7, day := 31 }
+         age := { years := 65, months := 5 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1952, month := 8, day := 1 }
+         bornUntil := some { year := 1953, month := 6, day := 30 }
+         age := { years := 65, months := 6 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1953, month := 7, day := 1 }
+         bornUntil := some { year := 1954, month := 4, day := 30 }
+         age := { years := 65, months := 8 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1954, month := 5, day := 1 }
+         bornUntil := some { year := 1955, month := 2, day := 28 }
+         age := { years := 65, months := 10 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1955, month := 3, day := 1 }
+         bornUntil := some { year := 1955, month := 12, day := 31 }
+         age := { years := 66 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1956, month := 1, day := 1 }
+         bornUntil := some { year := 1956, month := 10, day := 31 }
+         age := { years := 66, months := 2 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1956, month := 11, day := 1 }
+         bornUntil := some { year := 1957, month := 8, day := 31 }
+         age := { years := 66, months := 4 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1957, month := 9, day := 1 }
+         bornUntil := some { year := 1958, month := 6, day := 30 }
+         age := { years := 66, months := 6 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1958, month := 7, day := 1 }
+         bornUntil := some { year := 1959, month := 4, day := 30 }
+         age := { years := 66, months := 8 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1959, month := 5, day := 1 }
+         bornUntil := some { year := 1960, month := 2, day := 29 }
+         age := { years := 66, months := 10 }, basis := [entitled, gradual, table] },
+       { bornFrom := some { year := 1960, month := 3, day := 1 }
+         age := { years := 67 }, basis := [entitled, gradual, table] }] }
+
+/-- A career from 51, by date of birth. -/
+def ages51 : Cohorts :=
+  { rows :=
+      [{ bornFrom := some { year := 1947, month := 1, day := 1 }
+         bornUntil := some { year := 1955, month := 12, day := 31 }
+         age := { years := 66 }, basis := [entitled, fifteen, gradual, table] },
+       { bornFrom := some { year := 1956, month := 1, day := 1 }
+         bornUntil := some { year := 1956, month := 10, day := 31 }
+         age := { years := 66, months := 2 }, basis := [entitled, fifteen, gradual, table] },
+       { bornFrom := some { year := 1956, month := 11, day := 1 }
+         bornUntil := some { year := 1957, month := 8, day := 31 }
+         age := { years := 66, months := 4 }, basis := [entitled, fifteen, gradual, table] },
+       { bornFrom := some { year := 1957, month := 9, day := 1 }
+         bornUntil := some { year := 1958, month := 6, day := 30 }
+         age := { years := 66, months := 6 }, basis := [entitled, fifteen, gradual, table] },
+       { bornFrom := some { year := 1958, month := 7, day := 1 }
+         bornUntil := some { year := 1959, month := 4, day := 30 }
+         age := { years := 66, months := 8 }, basis := [entitled, fifteen, gradual, table] },
+       { bornFrom := some { year := 1959, month := 5, day := 1 }
+         bornUntil := some { year := 1960, month := 2, day := 29 }
+         age := { years := 66, months := 10 }, basis := [entitled, fifteen, gradual, table] },
+       { bornFrom := some { year := 1960, month := 3, day := 1 }
+         age := { years := 67 }, basis := [entitled, fifteen, gradual, table] }] }
+
+/-- A shorter career whose age would fall before 2013, the table's first year. -/
+def early : Exception Local Answer :=
+  { name := "before-the-table"
+    summary := "A person born before 1948 who has paid in since 27 to 50, or born before 1947 \
+      who has paid in since 51."
+    basis := [entitled, counting, fifteen, gradual, table]
+    applies := fun _ l =>
+      26 < l.careerStart && l.careerStart < 51 && l.born.year < 1948 ||
+        l.careerStart == 51 && l.born.year < 1947
+    outcome := fun _ _ =>
+      .determined { men := .undetermined [beforeTable], women := .undetermined [beforeTable] }
+        [entitled, counting, fifteen, gradual, table] }
+
+/-- A career from 27: 38 whole years paid in by 65. -/
+def career27 : Exception Local Answer :=
+  { name := "career-from-27"
+    summary := "A person born in 1948 or later who has paid in since 27."
+    basis := [entitled, counting, fifteen, gradual, table]
+    applies := fun _ l => l.careerStart == 27 && 1947 < l.born.year
+    outcome := fun _ l =>
+      .determined { men := ages27.outcome l.born, women := ages27.outcome l.born }
+        [entitled, counting, fifteen, gradual, table] }
+
+/-- A career from 28: 37 whole years paid in by 65. -/
+def career28 : Exception Local Answer :=
+  { name := "career-from-28"
+    summary := "A person born in 1948 or later who has paid in since 28."
+    basis := [entitled, counting, fifteen, gradual, table]
+    applies := fun _ l => l.careerStart == 28 && 1947 < l.born.year
+    outcome := fun _ l =>
+      .determined { men := ages28.outcome l.born, women := ages28.outcome l.born }
+        [entitled, counting, fifteen, gradual, table] }
+
+/-- A career from 29: 36 whole years paid in by 65. -/
+def career29 : Exception Local Answer :=
+  { name := "career-from-29"
+    summary := "A person born in 1948 or later who has paid in since 29."
+    basis := [entitled, counting, fifteen, gradual, table]
+    applies := fun _ l => l.careerStart == 29 && 1947 < l.born.year
+    outcome := fun _ l =>
+      .determined { men := ages29.outcome l.born, women := ages29.outcome l.born }
+        [entitled, counting, fifteen, gradual, table] }
+
+/-- A career from 30 to 50: 35 to 15 whole years paid in by 65. -/
+def late : Exception Local Answer :=
+  { name := "career-from-30-to-50"
+    summary := "A person born in 1948 or later who has paid in since 30 to 50."
+    basis := [entitled, counting, fifteen, gradual, table]
+    applies := fun _ l => 29 < l.careerStart && l.careerStart < 51 && 1947 < l.born.year
+    outcome := fun _ l =>
+      .determined { men := agesLate.outcome l.born, women := agesLate.outcome l.born }
+        [entitled, counting, fifteen, gradual, table] }
+
+/-- A career from 51: fifteen years paid in at 66. -/
+def career51 : Exception Local Answer :=
+  { name := "career-from-51"
+    summary := "A person born in 1947 or later who has paid in since 51."
+    basis := [entitled, counting, fifteen, gradual, table]
+    applies := fun _ l => l.careerStart == 51 && 1946 < l.born.year
+    outcome := fun _ l =>
+      .determined { men := ages51.outcome l.born, women := ages51.outcome l.born }
+        [entitled, counting, fifteen, gradual, table] }
+
+/-- A career from 52: fifteen years paid in at 67, the highest age of article 205.1 a) and of
+every row of the table. -/
+def career52 : Exception Local Answer :=
+  { name := "career-from-52"
+    summary := "A person who has paid in since 52."
+    basis := [entitled, counting, fifteen, gradual, table]
+    applies := fun _ l => l.careerStart == 52
+    outcome := fun _ _ =>
+      .determined
+        { men := .determined { years := 67 } [entitled, fifteen, table]
+          women := .determined { years := 67 } [entitled, fifteen, table] }
+        [entitled, counting, fifteen, gradual, table] }
+
+/-- A career from 53 or later: fifteen years paid in only after 67. -/
 def shorter : Exception Local Answer :=
   { name := "shorter-career"
-    summary := "A person who has paid in for fewer than 38 years and 6 months by the age of 65."
+    summary := "A person who has paid in since 53 or later, with fewer than fifteen years by 67."
     basis := [entitled, counting, fifteen, gradual, table]
-    applies := fun _ l => 65 - l.careerStart ≤ 38
+    applies := fun _ l => 52 < l.careerStart
     outcome := fun _ _ =>
       .determined { men := .undetermined [working], women := .undetermined [working] }
         [entitled, counting, fifteen, gradual, table] }
@@ -288,7 +522,9 @@ def from2016 : Rule Local Answer :=
       { start := { year := 2016, month := 1, day := 2 }
         stop := some { year := 2021, month := 12, day := 31 } }
     general := statute
-    exceptions := [shorter, arduousIn2016, disabilityIn2016, earlierIn2016] }
+    exceptions :=
+      [early, career27, career28, career29, late, career51, career52, shorter, arduousIn2016,
+        disabilityIn2016, earlierIn2016] }
 
 /-- Work of an arduous kind, from 1 January 2022. -/
 def arduousIn2022 : Exception Local Answer :=
@@ -325,7 +561,9 @@ def earlierIn2022 : Exception Local Answer :=
 def from2022 : Rule Local Answer :=
   { inForce := { start := { year := 2022, month := 1, day := 1 } }
     general := statute
-    exceptions := [shorter, arduousIn2022, disabilityIn2022, earlierIn2022] }
+    exceptions :=
+      [early, career27, career28, career29, late, career51, career52, shorter, arduousIn2022,
+        disabilityIn2022, earlierIn2022] }
 
 /-- Spain's pension-age cell. -/
 def cell : Cell topic :=
