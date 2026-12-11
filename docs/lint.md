@@ -74,6 +74,8 @@ A cell's folder must hold all five of its files. Any other file under `OWL/World
 
 The lint accepts the three files above in each folder under a cell's `reviews/`. It reads a review's `Cases.lean` as one more file of cases, in the cell's namespace, which may import the cell's `Local` and `Encoding`, and it does not parse `review.toml`.
 
+**Bidirectional controls** (rule `bidi`). The lint also reads every file under `OWL/World/` as bytes, whatever its role: a jurisdiction's three files, a cell's five and a review's three, Lean, TOML and Markdown alike. None may hold a bidirectional embedding, override or isolate, U+202A to U+202E or U+2066 to U+2069, in a comment, a string or anywhere else. Such a control changes the order in which the text around it is shown, not what it holds, so a comment can show its words in another order than the one Lean reads, and a quote can look like a law's text while it holds other characters. The marks U+200E and U+200F, and the joiners U+200C and U+200D, are allowed, since text in Arabic, Hebrew and Persian needs them. A file that is not UTF-8 text is read for the same bytes. If the text of a law ever holds one of the refused controls in a quote, the mirror's normal form is where that is settled, not an exception here. `OWL/Audit/Lint/Controls.lean` holds the rule.
+
 ## The rules for a cell
 
 A cell's `Local.lean`, `Encoding.lean` and `Cases.lean`, the `Cases.lean` of its reviews, and a jurisdiction's `Interactions.lean` are held to these rules.
@@ -142,7 +144,7 @@ Every list above is one table in `Tables.lean`, and no other part of the lint li
 
 ## Tests
 
-`OWL/Audit/Lint/Tests.lean` lints the text of cells it writes out, and checks what the lint finds there against what is written above each test, with `#guard_msgs`: so far, the figures of each determined answer, which the number check looks for, and which delegated answers' targets it accepts. `lake build` builds the module, so a test that fails fails the build, in CI's `build` job and in each commit's replay. A change to what the lint reads comes with a test there.
+`OWL/Audit/Lint/Tests.lean` lints the text of cells it writes out, and checks what the lint finds there against what is written above each test, with `#guard_msgs`: so far, the figures of each determined answer, which the number check looks for, which delegated answers' targets it accepts, and where it finds bidirectional controls, in text it writes with escapes so that the test file holds none. `lake build` builds the module, so a test that fails fails the build, in CI's `build` job and in each commit's replay. A change to what the lint reads comes with a test there.
 
 ## Decisions
 
@@ -160,6 +162,7 @@ These were open in the plan and in `docs/core.md`, and are settled here.
 - **A name is followed once.** To read a period, a list, a constant, a threshold's share or an answer's amounts that a cell names rather than writes out, the lint follows the name to the definition's value, once. No definition can name itself or one declared after it: the lint declares a definition's name only once it has read the value, so a definition such as `def loop : List Cite := loop` is rejected with the rule `name` before Lean builds the cell, as the probe [`lint/self-naming`](../probes/lint/self-naming.toml) shows.
 - **Unknown files.** Any file under `OWL/` that the lint does not know is rejected, not only under `OWL/World/`, and so is every link.
 - **`NOTES.md` is required** in a cell's folder, with the other four files.
+- **Bidirectional controls in every file under `OWL/World/`.** The rule covers a jurisdiction's `jurisdiction.toml`, `SOURCES.md` and `Interactions.lean` as well as the files of cells and reviews, since a contributor writes each of them and a person reads each. Core, the topics and the queries, which a person merges, are not read for it.
 - **Need facts.** A need may ask about facts of its own (Core's `Need.facts`), which `cell.toml` does not record; the report says so with `own_facts`. A cell's needs name each cell once, as Core says; the lint rejects a second need of the same cell.
 - **A pull request that changes Core or a topic** is read with `main`'s syntax and, once its Core and topics pass the lint, with their names, as described above.
 - **Exit status 2** when the lint could not run, so no caller mistakes a crash for a finding.

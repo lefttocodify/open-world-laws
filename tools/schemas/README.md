@@ -222,7 +222,7 @@ Where something is written. Every entry the report lists about a cell has one, a
 | `file` | string | The file or folder. |
 | `line` | integer | The line, from 1; 0 when the problem is with the whole file or folder. |
 | `column` | integer | The column, from 1; 0 when `line` is 0. |
-| `rule` | string | The rule broken, one of `file`, `parse`, `import`, `command`, `modifier`, `attribute`, `tactic`, `proof`, `term`, `name`, `shadow`, `namespace`, `declaration`, `deriving`, `wildcard`, `literal`, `basis`, `header` and `toml`. `docs/lint.md` says what each covers. |
+| `rule` | string | The rule broken, one of `file`, `parse`, `import`, `command`, `modifier`, `attribute`, `tactic`, `proof`, `term`, `name`, `shadow`, `namespace`, `declaration`, `deriving`, `wildcard`, `literal`, `basis`, `header`, `toml` and `bidi`. `docs/lint.md` says what each covers. |
 | `message` | string | What is wrong and, where there is one, the form to use instead. |
 
 ### `lint_file`

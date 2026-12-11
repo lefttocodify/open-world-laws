@@ -1,3 +1,4 @@
+import OWL.Audit.Lint.Controls
 import OWL.Audit.Lint.Report
 import OWL.Audit.Modules
 import OWL.Audit.Lint.Tree
@@ -8,7 +9,8 @@ import OWL.Audit.Lint.Tree
 `owl-audit lint` reads every Lean file a pull request can change as syntax, checks it against the
 rules of its role, and writes what it read as a report. It never elaborates or runs the files it
 reads. The rules are in `OWL.Audit.Lint.Check`, the tables they draw on in
-`OWL.Audit.Lint.Tables`, and `docs/lint.md` explains both.
+`OWL.Audit.Lint.Tables`, and `docs/lint.md` explains both. It also reads every file under
+`OWL/World/` for bidirectional controls, as bytes (`OWL.Audit.Lint.Controls`).
 
 ```sh
 owl-audit lint [--root DIR] [--report FILE] [--library DIR] [--names DIR]
@@ -321,6 +323,9 @@ def runLint (args : List String) : IO UInt32 := do
   let root := options.root
   let tree ← readTree root
   let mut problems := tree.problems
+  for (path, role) in tree.files do
+    if bidiRoles.contains role then
+      problems := problems ++ bidiProblems path (← IO.FS.readBinFile (root / path))
   let mut cells := #[]
   for cell in tree.cells do
     let (found, json) ← lintCell libs root cell

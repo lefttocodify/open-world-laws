@@ -301,4 +301,49 @@ def nameAlone : Outcome Ratio := .delegated (.body "Assembly") [s2]
 end OWL.World.ZZ.Cells.Test
 "#
 
+/-- Log each bidirectional control the lint finds in a text, by its line, column and code point, or
+that it finds none. -/
+def controls (text : String) : CommandElabM Unit := do
+  let found := bidiProblems "f" text.toUTF8
+  logInfo <| if found.isEmpty then "no control" else
+    "\n".intercalate (found.toList.map fun p =>
+      s!"{p.place.line}:{p.place.column} {(p.message.splitOn " is not")[0]!}")
+
+-- An override in a comment, an isolate around a word in a string, and an embedding after a letter
+-- of two bytes, each where an editor shows it: a column counts characters, not bytes.
+/--
+info: 1:14 U+202E RIGHT-TO-LEFT OVERRIDE
+2:11 U+2066 LEFT-TO-RIGHT ISOLATE
+2:17 U+2069 POP DIRECTIONAL ISOLATE
+3:2 U+202A LEFT-TO-RIGHT EMBEDDING
+-/
+#guard_msgs in
+#eval controls "-- a comment \u202E with an override\ndef x := \"\u2066words\u2069\"\n\u00E9\u202A"
+
+-- Every control the rule refuses.
+/--
+info: 1:1 U+202A LEFT-TO-RIGHT EMBEDDING
+1:2 U+202B RIGHT-TO-LEFT EMBEDDING
+1:3 U+202C POP DIRECTIONAL FORMATTING
+1:4 U+202D LEFT-TO-RIGHT OVERRIDE
+1:5 U+202E RIGHT-TO-LEFT OVERRIDE
+1:6 U+2066 LEFT-TO-RIGHT ISOLATE
+1:7 U+2067 RIGHT-TO-LEFT ISOLATE
+1:8 U+2068 FIRST STRONG ISOLATE
+1:9 U+2069 POP DIRECTIONAL ISOLATE
+-/
+#guard_msgs in
+#eval controls "\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2068\u2069"
+
+-- The marks and joiners that Arabic, Hebrew and Persian text needs are allowed, in Arabic text
+-- here, and so are the characters on either side of the two refused ranges.
+/-- info: no control -/
+#guard_msgs in
+#eval controls
+  "\u0646\u0635 \u200F\u0639\u0631\u0628\u064A\u200E \u200C\u200D \u2029\u202F\u2065\u206A"
+
+-- A file that ends inside a character, and one that is not UTF-8, are read too.
+#guard (bidiProblems "f" ⟨#[0x61, 0xE2, 0x80]⟩).isEmpty
+#guard (bidiProblems "f" ⟨#[0xFF, 0xE2, 0x80, 0xAE]⟩).map (·.place.column) == #[2]
+
 end OWL.Audit.Lint.Tests
