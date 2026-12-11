@@ -547,7 +547,6 @@ class Recheck(Runner):
         write(self.staged / compiled.LIBRARY / cell, "a cell, compiled\n")
         self.commands: list[list[str]] = []
         self.failing = ""
-        self.roots = ["OWL.Core", "OWL.Topics", "OWL.World"]
 
     def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
         """Record a command; fail the one that holds the failing word."""
@@ -561,20 +560,15 @@ class Recheck(Runner):
         )
         return quietly(jobs.command_recheck, arguments, self.environ(), runner=self.runner)
 
-    def test_the_kernel_then_mains_audit_read_the_build_read_only(self) -> None:
+    def test_mains_kernel_replay_then_its_audit_read_the_build_read_only(self) -> None:
         status, printed = self.recheck()
         self.assertEqual(status, 0, printed)
         self.assertIn("compiled files are main's, byte for byte", printed)
         kernel, audit = self.commands
-        self.assertEqual(kernel[:5], ["docker", "run", "--rm", "--network", "none"])
-        self.assertEqual(volumes(kernel), [f"{self.staged}:/work:ro"])
-        self.assertEqual(
-            kernel[kernel.index("owl-build") + 1 :],
-            ["env", f"LEAN_PATH={jobs.STAGED_LIBRARY}", "leanchecker", *self.roots],
-        )
-        self.assertEqual(audit[:5], ["docker", "run", "--rm", "--network", "none"])
-        self.assertEqual(volumes(audit), [f"{self.main}:/main:ro", f"{self.staged}:/work:ro"])
-        self.assertEqual(audit[audit.index("owl-build") + 1 :], [jobs.MAIN_AUDIT, "axioms"])
+        for command, word in ((kernel, "kernel"), (audit, "axioms")):
+            self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
+            self.assertEqual(volumes(command), [f"{self.main}:/main:ro", f"{self.staged}:/work:ro"])
+            self.assertEqual(command[command.index("owl-build") + 1 :], [jobs.MAIN_AUDIT, word])
 
     def test_a_compiled_core_that_is_not_mains_fails_before_anything_runs(self) -> None:
         library = self.staged / compiled.LIBRARY
@@ -598,23 +592,23 @@ class Recheck(Runner):
         self.assertEqual(status, 0)
         self.assertEqual(len(self.commands), 2)
 
-    def test_without_main_the_checkouts_own_audit_runs_read_only(self) -> None:
+    def test_without_main_the_checkouts_own_program_runs_read_only(self) -> None:
         write(self.staged / compiled.LIBRARY / "OWL/Core.olean", "the checkout's own\n")
         status, _ = self.recheck(main=False)
         self.assertEqual(status, 0)
-        audit = self.commands[-1]
-        self.assertEqual(volumes(audit), [f"{self.staged}:/work:ro"])
-        self.assertEqual(audit[-2:], [jobs.OWN_AUDIT, "axioms"])
+        for command, word in zip(self.commands, ("kernel", "axioms"), strict=True):
+            self.assertEqual(volumes(command), [f"{self.staged}:/work:ro"])
+            self.assertEqual(command[-2:], [jobs.OWN_AUDIT, word])
 
     def test_a_declaration_the_kernel_rejects_fails_before_the_audit(self) -> None:
-        self.failing = "leanchecker"
+        self.failing = "kernel"
         status, printed = self.recheck()
         self.assertEqual(status, jobs.FAILED)
         self.assertEqual(len(self.commands), 1)
         self.assertIn("Lean's kernel rejected", printed)
 
     def test_a_failed_audit_fails(self) -> None:
-        self.failing = jobs.MAIN_AUDIT
+        self.failing = "axioms"
         status, printed = self.recheck()
         self.assertEqual(status, jobs.FAILED)
         self.assertIn("The axiom audit failed", printed)

@@ -6,12 +6,12 @@
     python tools/ci/checks.py replay --range BASE..HEAD [--image IMAGE]
         Check out each commit of the range in turn, oldest first, and run there the
         lint, the unit tests and, where the commit has a Lake package, the Lean lint
-        where the commit has one, the build, Lean's kernel over the compiled
-        modules, then the axiom audit where the package declares the owl-audit
-        program. The build runs only once the Lean lint passed. With --image the
+        where the commit has one, the build, then, where the package declares the
+        owl-audit program, Lean's kernel over the compiled modules and the axiom
+        audit. The build runs only once the Lean lint passed. With --image the
         Lean steps run in that container image, with no network; without it,
-        `lake exe owl-audit lint`, `lake build --wfail`, `lake env leanchecker`
-        and `lake exe owl-audit axioms` run on this machine.
+        `lake exe owl-audit lint`, `lake build --wfail`, `lake exe owl-audit
+        kernel` and `lake exe owl-audit axioms` run on this machine.
 
     python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER] [--lint-report FILE]
         Run owl check on the pull request of the event, as the check stage does: for
@@ -41,7 +41,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from owllib import checks as owl_checks
-from owllib import cli, compiled, environment, verdict
+from owllib import cli, environment, verdict
 from owllib.checks.base import Context
 from owllib.gitdata import GitError, Repository
 
@@ -52,7 +52,7 @@ LAKE_FILES = ("lakefile.toml", "lakefile.lean")
 AUDIT_PROGRAM = "owl-audit"
 AXIOM_AUDIT = ("lake", "exe", AUDIT_PROGRAM, "axioms")
 LEAN_LINT = ("lake", "exe", AUDIT_PROGRAM, "lint")
-KERNEL_CHECK = ("lake", "env", "leanchecker")
+KERNEL_CHECK = ("lake", "exe", AUDIT_PROGRAM, "kernel")
 LINT_SOURCE = "OWL/Audit/Lint.lean"
 
 Runner = Callable[[Sequence[str], Path], int]
@@ -145,38 +145,28 @@ def build_command(
     )
 
 
-def kernel_check(root: Path) -> tuple[str, ...] | None:
-    """Return the command that replays the compiled modules through Lean's kernel.
-
-    `leanchecker` replays every module under OWL/ but the audit's; there is none to
-    replay when the commit has no module there.
-    """
-    roots = compiled.checked_roots(root)
-    return (*KERNEL_CHECK, *roots) if roots else None
-
-
 def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]:
     """Run the lint, the unit tests, the Lean lint, the build and its re-check in one checkout.
 
     The Lean lint reads the Lean files before anything builds them, and the build
-    runs only once it passed. After a build that passed, Lean's kernel replays the
-    compiled modules, then the axiom audit runs, where the package declares it.
-    Return what failed.
+    runs only once it passed. After a build that passed, where the package declares
+    the audit program, Lean's kernel replays the compiled modules and then the axiom
+    audit runs. Return what failed.
     """
     failed: list[str] = []
     if runner(LINT, root) != 0:
         failed.append("lint")
     failed.extend(f"unit tests in {name}" for name in run_tests(root, runner))
-    kernel = kernel_check(root)
+    audit = has_audit(root)
     if not has_lake_package(root):
         print("::notice::No Lake package at this commit, so there is nothing to build.")
     elif has_lint(root) and runner(build_command(root, image, LEAN_LINT), root) != 0:
         failed.append("Lean lint")
     elif runner(build_command(root, image), root) != 0:
         failed.append("build")
-    elif kernel is not None and runner(build_command(root, image, kernel), root) != 0:
+    elif audit and runner(build_command(root, image, KERNEL_CHECK), root) != 0:
         failed.append("kernel check")
-    elif has_audit(root) and runner(build_command(root, image, AXIOM_AUDIT), root) != 0:
+    elif audit and runner(build_command(root, image, AXIOM_AUDIT), root) != 0:
         failed.append("axiom audit")
     return failed
 

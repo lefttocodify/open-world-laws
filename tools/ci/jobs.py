@@ -41,9 +41,10 @@
         Check what the build wrote, as data, in the image with no network, with
         both folders read-only. With --main, the compiled files of Core and the
         topics must be main's, byte for byte, when the pull request does not
-        change them, and the axiom audit is the program main's checkout built.
-        Then Lean's kernel replays every compiled module but the audit's
-        (leanchecker), and the axiom audit walks every declaration.
+        change them, and the audit program is the one main's checkout built.
+        Then Lean's kernel replays every compiled module but the audit's, one
+        module after another in a few processes at once (owl-audit kernel), and
+        the axiom audit walks every declaration.
 
     python3 tools/ci/jobs.py pending
         Set the commit status "verdict" on the head of the pull request in the
@@ -517,15 +518,20 @@ def command_build(
     return 0 if runner(build_command(arguments.staged, arguments.image), {}) == 0 else FAILED
 
 
-def kernel_command(staged: Path, roots: Sequence[str], image: str) -> list[str]:
+def kernel_command(main: Path | None, staged: Path, image: str) -> list[str]:
     """Return the command that replays the staged compiled files through Lean's kernel.
 
-    `leanchecker`, from the image's toolchain, replays every declaration of each
-    compiled module whose name starts with one of `roots`, against the modules it
-    imports, from a read-only mount.
+    The audit program's `kernel` command replays every declaration of each compiled
+    module under OWL/ but the audit's, against the modules it imports, as Lean's
+    `leanchecker` does, but one module after another in each of a few processes:
+    `leanchecker` replays every module at once, in one process, and Lean 4.36's
+    lookup of compiled files then reads memory that another module's replay has
+    freed, so it dies of a segmentation fault on some runs. With `main`, it is
+    main's program; without it, the checkout's own. Both folders are read-only.
     """
-    command = ["env", f"LEAN_PATH={STAGED_LIBRARY}", "leanchecker", *roots]
-    return in_image(image, (f"{staged}:/work:ro",), command)
+    if main is None:
+        return in_image(image, (f"{staged}:/work:ro",), [OWN_AUDIT, "kernel"])
+    return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, "kernel"])
 
 
 def axioms_command(main: Path | None, staged: Path, image: str) -> list[str]:
@@ -568,15 +574,11 @@ def command_recheck(
             )
             return FAILED
         print("Core and the topics: the build's compiled files are main's, byte for byte.")
-    roots = compiled.checked_roots(staged)
-    if not roots:
-        print("::error::There is no module under OWL/ to check.")
-        return FAILED
-    status, seconds = timed(runner, kernel_command(staged, roots, image))
+    status, seconds = timed(runner, kernel_command(main, staged, image))
     if status != 0:
         print("::error::Lean's kernel rejected a compiled declaration, or could not run.")
         return FAILED
-    print(f"Lean's kernel replayed every declaration under {', '.join(roots)} in {seconds:.0f} s.")
+    print(f"Lean's kernel replayed every compiled declaration in {seconds:.0f} s.")
     status, seconds = timed(runner, axioms_command(main, staged, image))
     if status != 0:
         print("::error::The axiom audit failed, or could not run.")

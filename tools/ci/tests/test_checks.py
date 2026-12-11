@@ -124,20 +124,23 @@ class CheckTree(unittest.TestCase):
             failed = quietly(checks.check_tree, root, None, runner)
         self.assertEqual(failed, ["lint", "unit tests in tools/lint/tests", "build"])
 
-    def test_the_audit_runs_after_the_build(self) -> None:
+    def test_the_kernel_and_the_audit_run_after_the_build(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             write(root / "lakefile.toml", AUDIT_LAKEFILE)
             runner = Recorder()
             failed = quietly(checks.check_tree, root, None, runner)
         self.assertEqual(failed, [])
-        self.assertEqual(runner.commands, [checks.LINT, checks.LAKE_BUILD, checks.AXIOM_AUDIT])
+        self.assertEqual(
+            runner.commands,
+            [checks.LINT, checks.LAKE_BUILD, checks.KERNEL_CHECK, checks.AXIOM_AUDIT],
+        )
 
     def test_a_failed_audit_is_named(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             write(root / "lakefile.toml", AUDIT_LAKEFILE)
-            failed = quietly(checks.check_tree, root, None, Recorder(failing=["owl-audit"]))
+            failed = quietly(checks.check_tree, root, None, Recorder(failing=["axioms"]))
         self.assertEqual(failed, ["axiom audit"])
 
     def test_no_audit_after_a_failed_build(self) -> None:
@@ -159,7 +162,13 @@ class CheckTree(unittest.TestCase):
         self.assertEqual(failed, [])
         self.assertEqual(
             runner.commands,
-            [checks.LINT, checks.LEAN_LINT, checks.LAKE_BUILD, checks.AXIOM_AUDIT],
+            [
+                checks.LINT,
+                checks.LEAN_LINT,
+                checks.LAKE_BUILD,
+                checks.KERNEL_CHECK,
+                checks.AXIOM_AUDIT,
+            ],
         )
 
     def test_nothing_the_lean_lint_rejected_is_built(self) -> None:
@@ -187,9 +196,9 @@ class CheckTree(unittest.TestCase):
             runner = Recorder()
             failed = quietly(checks.check_tree, root, None, runner)
         self.assertEqual(failed, [])
-        kernel = (*checks.KERNEL_CHECK, "OWL.Core", "OWL.World")
         self.assertEqual(
-            runner.commands, [checks.LINT, checks.LAKE_BUILD, kernel, checks.AXIOM_AUDIT]
+            runner.commands,
+            [checks.LINT, checks.LAKE_BUILD, checks.KERNEL_CHECK, checks.AXIOM_AUDIT],
         )
 
     def test_no_audit_after_the_kernel_rejects_a_declaration(self) -> None:
@@ -197,20 +206,15 @@ class CheckTree(unittest.TestCase):
             root = Path(folder)
             write(root / "lakefile.toml", AUDIT_LAKEFILE)
             write(root / "OWL/Core.lean", "-- Core\n")
-            runner = Recorder(failing=["leanchecker"])
+            runner = Recorder(failing=["kernel"])
             failed = quietly(checks.check_tree, root, None, runner)
         self.assertEqual(failed, ["kernel check"])
         self.assertNotIn(checks.AXIOM_AUDIT, runner.commands)
 
     def test_the_kernel_check_in_an_image_has_no_network(self) -> None:
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder)
-            write(root / "OWL/Core.lean", "-- Core\n")
-            kernel = checks.kernel_check(root)
-            assert kernel is not None
-            command = checks.build_command(root, "owl-build", kernel)
+        command = checks.build_command(Path("/repo"), "owl-build", checks.KERNEL_CHECK)
         self.assertEqual(command[:5], ("docker", "run", "--rm", "--network", "none"))
-        self.assertEqual(command[-4:], ("lake", "env", "leanchecker", "OWL.Core"))
+        self.assertEqual(command[-5:], ("owl-build", "lake", "exe", "owl-audit", "kernel"))
 
     def test_no_audit_where_the_package_does_not_declare_it(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

@@ -1,14 +1,9 @@
 """The package's compiled files, read as data after a build that may have run code.
 
 The Lean job re-checks what the build wrote with programs the build could not
-reach. This module gives it two things, from files alone:
-
-- the modules Lean's kernel replays: every module under OWL/ except the audit's
-  own, named by the folders and files directly under OWL/, as `leanchecker`
-  takes them. They come from the sources, so a cell added to a folder is
-  replayed with no list to change.
-- whether the compiled files of Core and the topics are byte for byte those of
-  another build, `main`'s, for a pull request that does not change them.
+reach. This module tells it, from files alone, whether the compiled files of
+Core and the topics are byte for byte those of another build, `main`'s, for a
+pull request that does not change them.
 
 It never follows a link and never opens anything but a plain file. A link, a
 pipe or a device where a compiled file should be is reported, not read.
@@ -17,12 +12,11 @@ pipe or a device where a compiled file should be is reported, not read.
 from __future__ import annotations
 
 import hashlib
-import os
 import stat
 from pathlib import Path
 
+# The folder of the package's sources and, under LIBRARY, of its compiled files.
 SOURCES = "OWL"
-AUDIT = "Audit"
 # Where Lake writes the compiled files, from the package root.
 LIBRARY = Path(".lake") / "build" / "lib" / "lean"
 # The compiled files of Core and the topics, as paths under LIBRARY.
@@ -32,30 +26,6 @@ LIBRARY_FOLDERS = ("OWL/Core", "OWL/Topics")
 # a file's hash, and the index the editor reads. Lean never reads them when it
 # loads a module, and the record of a build names the folder it ran in.
 BOOKKEEPING = (".trace", ".hash", ".ilean")
-
-
-def checked_roots(root: Path) -> list[str]:
-    """Return the module names whose modules Lean's kernel replays, from the sources.
-
-    Each is a folder or a `.lean` file directly under OWL/, other than the audit's,
-    such as `OWL.Core` or `OWL.World`; `leanchecker` replays every compiled module
-    whose name starts with one of them. Links are not followed.
-    """
-    folder = root / SOURCES
-    if not folder.is_dir() or folder.is_symlink():
-        return []
-    found: set[str] = set()
-    for entry in os.scandir(folder):
-        name = entry.name.removesuffix(".lean")
-        if name == AUDIT:
-            continue
-        folder_of_modules = entry.is_dir(follow_symlinks=False) and any(
-            Path(entry.path).rglob("*.lean")
-        )
-        module = entry.is_file(follow_symlinks=False) and entry.name.endswith(".lean")
-        if folder_of_modules or module:
-            found.add(f"{SOURCES}.{name}")
-    return sorted(found)
 
 
 def in_library(name: str) -> bool:

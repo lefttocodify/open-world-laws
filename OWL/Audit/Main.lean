@@ -1,4 +1,5 @@
 import OWL.Audit.Axioms
+import OWL.Audit.Kernel
 import OWL.Audit.Lint
 
 /-!
@@ -9,6 +10,7 @@ The checks that read the package as data, as one program. Run it from the packag
 ```sh
 lake exe owl-audit lint
 lake build --wfail
+lake exe owl-audit kernel
 lake exe owl-audit axioms
 ```
 
@@ -18,6 +20,9 @@ with status 1 when it finds a problem, and 2 when it could not run.
 
 - `lint`: every Lean file a pull request can change is held, as syntax, to the rules of its role,
   and the report the other checks read is written. `docs/lint.md` explains it.
+- `kernel`: Lean's kernel accepts every declaration of the compiled package again, each module
+  against its imports, as Lean's `leanchecker` checks them, but one module after another in each of
+  a few processes. `OWL.Audit.Kernel` says why.
 - `axioms`: every declaration rests only on `propext`, `Classical.choice` and `Quot.sound`. It reads
   the compiled files, so the package is built first.
 
@@ -26,6 +31,11 @@ The data export will be a command beside them.
 
 namespace OWL.Audit
 
+/-- Say how the kernel replay is run, and fail. -/
+def kernelUsage : IO UInt32 := do
+  IO.eprintln "usage: owl-audit kernel [--parts N]"
+  return 2
+
 /-- The program's commands, by name, each given the arguments after its name. -/
 def commands : List (String × (List String → IO UInt32)) :=
   [("lint", Lint.runLint),
@@ -33,7 +43,16 @@ def commands : List (String × (List String → IO UInt32)) :=
       | [] => runAxioms
       | _ => do
         IO.eprintln "usage: owl-audit axioms"
-        return 2)]
+        return 2),
+   ("kernel", fun
+      | [] => runKernel kernelParts
+      | ["--parts", n] => match n.toNat? with
+        | some parts@(_ + 1) => runKernel parts
+        | _ => kernelUsage
+      | ["--part", part, "--of", n] => match part.toNat?, n.toNat? with
+        | some part, some parts => if part < parts then replayPart part parts else kernelUsage
+        | _, _ => kernelUsage
+      | _ => kernelUsage)]
 
 end OWL.Audit
 
