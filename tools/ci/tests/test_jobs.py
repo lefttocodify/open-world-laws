@@ -547,23 +547,26 @@ class Recheck(Runner):
         write(self.staged / compiled.LIBRARY / cell, "a cell, compiled\n")
         self.commands: list[list[str]] = []
         self.failing = ""
+        self.ending = jobs.Ended(1, 3.0, "")
 
-    def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
-        """Record a command; fail the one that holds the failing word."""
-        self.assertEqual(extra, {})
+    def reporter(self, command: Sequence[str]) -> jobs.Ended:
+        """Record a command; end the one that holds the failing word as `self.ending` says."""
         self.commands.append(list(command))
-        return 1 if self.failing and self.failing in command else 0
+        if self.failing and self.failing in command:
+            return self.ending
+        return jobs.Ended(0, 2.0, "")
 
     def recheck(self, *, main: bool = True) -> tuple[int, str]:
         arguments = argparse.Namespace(
             main=self.main if main else None, staged=self.staged, image="owl-build"
         )
-        return quietly(jobs.command_recheck, arguments, self.environ(), runner=self.runner)
+        return quietly(jobs.command_recheck, arguments, self.environ(), reporter=self.reporter)
 
     def test_mains_kernel_replay_then_its_audit_read_the_build_read_only(self) -> None:
         status, printed = self.recheck()
         self.assertEqual(status, 0, printed)
         self.assertIn("compiled files are main's, byte for byte", printed)
+        self.assertIn("Lean's kernel replayed every compiled declaration in 2 s.", printed)
         kernel, audit = self.commands
         for command, word in ((kernel, "kernel"), (audit, "axioms")):
             self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
@@ -602,16 +605,95 @@ class Recheck(Runner):
 
     def test_a_declaration_the_kernel_rejects_fails_before_the_audit(self) -> None:
         self.failing = "kernel"
+        self.ending = jobs.Ended(1, 9.0, "error: OWL.World.ZZ.Bad: (kernel) type mismatch")
         status, printed = self.recheck()
         self.assertEqual(status, jobs.FAILED)
         self.assertEqual(len(self.commands), 1)
-        self.assertIn("Lean's kernel rejected", printed)
+        self.assertIn(
+            "::error::The kernel replay failed: Lean's kernel did not accept a compiled "
+            "declaration, or a module has no compiled file. It ended with exit status 1, "
+            "after 9 s. The end of its error output:%0Aerror: OWL.World.ZZ.Bad: (kernel) "
+            "type mismatch",
+            printed,
+        )
+
+    def test_a_replay_that_dies_says_of_what_and_how(self) -> None:
+        self.failing = "kernel"
+        self.ending = jobs.Ended(139, 31.0, "")
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(len(self.commands), 1)
+        self.assertIn(
+            "::error::The kernel replay could not run to its end. It ended with exit status "
+            "139: killed by SIGSEGV, after 31 s. It wrote nothing to its error output.",
+            printed,
+        )
 
     def test_a_failed_audit_fails(self) -> None:
         self.failing = "axioms"
+        self.ending = jobs.Ended(1, 1.0, "error: x depends on [sorryAx]")
         status, printed = self.recheck()
         self.assertEqual(status, jobs.FAILED)
-        self.assertIn("The axiom audit failed", printed)
+        self.assertIn(
+            "::error::The axiom audit failed: a declaration rests on another axiom, or a "
+            "module has no compiled file. It ended with exit status 1, after 1 s. The end of "
+            "its error output:%0Aerror: x depends on [sorryAx]",
+            printed,
+        )
+
+    def test_an_audit_that_could_not_run_says_so(self) -> None:
+        self.failing = "axioms"
+        self.ending = jobs.Ended(2, 1.0, "owl-audit axioms: could not run: no file")
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn(
+            "The axiom audit could not run to its end. It ended with exit status 2", printed
+        )
+
+
+class Ending(unittest.TestCase):
+    """How a program ended, said from its exit status."""
+
+    def test_statuses(self) -> None:
+        for status, said in (
+            (0, "exit status 0"),
+            (2, "exit status 2"),
+            (125, "exit status 125: docker could not run the container"),
+            (127, "exit status 127: the program was not found"),
+            (134, "exit status 134: killed by SIGABRT"),
+            (
+                137,
+                "exit status 137: killed by SIGKILL, the signal the kernel's out-of-memory "
+                "killer sends",
+            ),
+            (139, "exit status 139: killed by SIGSEGV"),
+            (-11, "exit status -11: killed by SIGSEGV"),
+            (200, "exit status 200: killed by signal 72"),
+        ):
+            with self.subTest(status=status):
+                self.assertEqual(jobs.ending(status), said)
+
+    def test_a_message_keeps_its_lines(self) -> None:
+        self.assertEqual(jobs.annotation("100% done\r\nnext"), "100%25 done%0D%0Anext")
+
+    def test_a_program_run_here_is_reported_with_the_end_of_its_error_output(self) -> None:
+        lines = "".join(f"line {n}\\n" for n in range(20))
+        script = f"import sys; sys.stderr.write('{lines}'); sys.exit(3)"
+        shown = io.StringIO()
+        with contextlib.redirect_stderr(shown):
+            ended = jobs.run_reporting([sys.executable, "-I", "-c", script])
+        self.assertEqual(ended.status, 3)
+        self.assertEqual(ended.errors.splitlines(), [f"line {n}" for n in range(8, 20)])
+        self.assertIn("line 0\nline 1\n", shown.getvalue())
+
+    def test_a_program_a_signal_killed_is_reported_by_the_signal(self) -> None:
+        script = "import os, signal; os.kill(os.getpid(), signal.SIGKILL)"
+        ended = jobs.run_reporting([sys.executable, "-I", "-c", script])
+        self.assertEqual(ended.status, -9)
+        self.assertEqual(
+            jobs.ending(ended.status),
+            "exit status -9: killed by SIGKILL, the signal the kernel's out-of-memory killer sends",
+        )
 
 
 class Stage(Runner):

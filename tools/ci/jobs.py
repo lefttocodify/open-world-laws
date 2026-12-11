@@ -44,7 +44,9 @@
         change them, and the audit program is the one main's checkout built.
         Then Lean's kernel replays every compiled module but the audit's, one
         module after another in a few processes at once (owl-audit kernel), and
-        the axiom audit walks every declaration.
+        the axiom audit walks every declaration. A step that fails says how its
+        program ended: the exit status, the signal that killed it, if any, and
+        the end of what it wrote to its error output.
 
     python3 tools/ci/jobs.py pending
         Set the commit status "verdict" on the head of the pull request in the
@@ -87,11 +89,14 @@ import argparse
 import hashlib
 import json
 import os
+import signal
 import subprocess
 import sys
 import time
 import tomllib
+from collections import deque
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
@@ -545,15 +550,89 @@ def axioms_command(main: Path | None, staged: Path, image: str) -> list[str]:
     return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, "axioms"])
 
 
-def timed(runner: Runner, command: Sequence[str]) -> tuple[int, float]:
-    """Run a command and return its status and the seconds it took."""
+@dataclass(frozen=True)
+class Ended:
+    """How a program ended: its exit status, the seconds it ran and its error output."""
+
+    status: int
+    seconds: float
+    errors: str
+
+
+Reporter = Callable[[Sequence[str]], Ended]
+# How many of the last lines of a program's error output a failed step repeats.
+ERROR_LINES = 12
+# The status a container's program gets when a signal kills it is this plus the
+# signal's number.
+SIGNALLED = 128
+
+
+def run_reporting(command: Sequence[str]) -> Ended:
+    """Run a command, without a shell, and return how it ended.
+
+    Its output goes to the log as it comes, and so does its error output, which is
+    also kept, so that a failure can say what the program last wrote there.
+    """
     start = time.monotonic()
-    status = runner(command, {})
-    return status, time.monotonic() - start
+    kept: deque[str] = deque(maxlen=ERROR_LINES)
+    with subprocess.Popen(command, stderr=subprocess.PIPE, text=True, errors="replace") as process:
+        assert process.stderr is not None  # noqa: S101  (stderr is a pipe)
+        for line in process.stderr:
+            sys.stderr.write(line)
+            sys.stderr.flush()
+            kept.append(line.rstrip("\n"))
+        status = process.wait()
+    return Ended(status, time.monotonic() - start, "\n".join(kept))
+
+
+def signal_name(number: int) -> str:
+    """Return the name of a signal, such as SIGSEGV, or its number when it has none here."""
+    try:
+        return signal.Signals(number).name
+    except ValueError:
+        return f"signal {number}"
+
+
+def ending(status: int) -> str:
+    """Say how a program ended, from its exit status.
+
+    A program run here that a signal killed has the signal's number, negated, as its
+    status. In a container, docker gives it 128 plus the number, and gives 125 to
+    127 when the container itself could not run the program.
+    """
+    docker = {
+        125: "docker could not run the container",
+        126: "the program could not be started",
+        127: "the program was not found",
+    }
+    if status in docker:
+        return f"exit status {status}: {docker[status]}"
+    if 0 <= status <= SIGNALLED:
+        return f"exit status {status}"
+    number = -status if status < 0 else status - SIGNALLED
+    said = f"exit status {status}: killed by {signal_name(number)}"
+    if number == signal.SIGKILL:
+        said += ", the signal the kernel's out-of-memory killer sends"
+    return said
+
+
+def annotation(text: str) -> str:
+    """Return text as the message of a workflow command, its line breaks kept."""
+    return text.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+
+
+def say_failure(what: str, ended: Ended) -> None:
+    """Print a failed step's error, with how its program ended and its last error output."""
+    told = f"{what} It ended with {ending(ended.status)}, after {ended.seconds:.0f} s."
+    if ended.errors.strip():
+        told += f" The end of its error output:\n{ended.errors}"
+    else:
+        told += " It wrote nothing to its error output."
+    print(f"::error::{annotation(told)}")
 
 
 def command_recheck(
-    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+    arguments: argparse.Namespace, environ: Mapping[str, str], reporter: Reporter = run_reporting
 ) -> int:
     """Check what the build wrote, as data, with programs it could not reach.
 
@@ -574,16 +653,30 @@ def command_recheck(
             )
             return FAILED
         print("Core and the topics: the build's compiled files are main's, byte for byte.")
-    status, seconds = timed(runner, kernel_command(main, staged, image))
-    if status != 0:
-        print("::error::Lean's kernel rejected a compiled declaration, or could not run.")
+    ended = reporter(kernel_command(main, staged, image))
+    if ended.status == 1:
+        say_failure(
+            "The kernel replay failed: Lean's kernel did not accept a compiled"
+            " declaration, or a module has no compiled file.",
+            ended,
+        )
         return FAILED
-    print(f"Lean's kernel replayed every compiled declaration in {seconds:.0f} s.")
-    status, seconds = timed(runner, axioms_command(main, staged, image))
-    if status != 0:
-        print("::error::The axiom audit failed, or could not run.")
+    if ended.status != 0:
+        say_failure("The kernel replay could not run to its end.", ended)
         return FAILED
-    print(f"The axiom audit read the compiled package in {seconds:.0f} s.")
+    print(f"Lean's kernel replayed every compiled declaration in {ended.seconds:.0f} s.")
+    ended = reporter(axioms_command(main, staged, image))
+    if ended.status == 1:
+        say_failure(
+            "The axiom audit failed: a declaration rests on another axiom, or a"
+            " module has no compiled file.",
+            ended,
+        )
+        return FAILED
+    if ended.status != 0:
+        say_failure("The axiom audit could not run to its end.", ended)
+        return FAILED
+    print(f"The axiom audit read the compiled package in {ended.seconds:.0f} s.")
     return 0
 
 
