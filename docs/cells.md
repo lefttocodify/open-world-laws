@@ -356,6 +356,46 @@ theorem apprentice_needs_a_person :
 
 The cases check wants at least 5 cases of the author's, and a case for every branch or exception that gives a determined answer: one that evaluates the cell on a date of that branch's version and names the branch, as the first-day case above does, or pins an amount the branch gives, as the standard-worker case does ([ci.md](ci.md#the-checks-that-read-the-lints-report)). Write one for the standard question, each exception and each boundary, such as the first day of each version and the day before the cell's first day.
 
+## A review
+
+A review is a second reading of a merged cell, in a folder of its own under the cell's `reviews/`, named after the issue that assigned it. It holds `review.toml`, the record of the reading under the contract [`review/1`](../tools/schemas/README.md#review1-a-reviews-record); `Cases.lean`, the reader's blind cases that hold; and `NOTES.md`. `owl review` writes the folder, and [skills/cross-read-cell](../skills/cross-read-cell/SKILL.md) gives the steps.
+
+The review's `Cases.lean` is in the cell's namespace and imports the cell's `Encoding`, as the cell's own cases do, and its names are new. The reader writes the cases before reading the encoding, so a case uses only the topic's names, the cell's `cell` and the facts of its `Local.lean`, and writes out any citation it needs. A case may pin an answer, or compare two answers that the text makes the same. From `OWL/World/ZZ/Cells/LaborMinimumWage/reviews/1/Cases.lean`:
+
+```lean
+/-- On the day the Act's section 3 comes into force, the standard worker gets 12.50 an hour. -/
+theorem rate_when_the_act_begins :
+    (cell.answer { year := 2026, month := 1, day := 1 } standardWorker).value? =
+      some { rate := { amount := { minor := 1250, currency := "ZZD" }, per := .hour } } := by
+  decide
+-- …
+/-- Section 4 does not apply to an agricultural worker, so an agricultural apprentice's minimum
+wage is left to the board as well: the answer is any agricultural worker's. -/
+theorem board_sets_an_agricultural_apprentice_rate :
+    (cell.fire { year := 2027, month := 3, day := 15 }
+      { apprentice := true, sector := .agriculture }).2 =
+    (cell.fire { year := 2027, month := 3, day := 15 }
+      { apprentice := false, sector := .agriculture }).2 := by
+  decide +kernel
+```
+
+A case the encoding fails is a mismatch, and `review.toml` records it with how it ended. This one was withdrawn, so it left `Cases.lean`. From `OWL/World/ZZ/Cells/LaborMinimumWage/reviews/1/review.toml`:
+
+```toml
+[[mismatches]]
+case = "new_rate_from_july_2026"
+statement = "(cell.answer { year := 2026, month := 7, day := 1 } standardWorker).value? = some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+date = "2026-07-01"
+facts = "standardWorker"
+expected = "some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+answered = "some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := OWL.Period.hour } }"
+ending = "withdrawn"
+reason = "The wording of section 3 that sets 13.00 per hour is the version in force from 1 January 2027; the repeal of section 5 from 1 July 2026 does not change section 3."
+pull_request = 0
+```
+
+The review check wants at least 8 blind cases, counting those in `Cases.lean` and the mismatches that left it, and compares the reader's provisions with the citations of the cell's `Encoding.lean` ([ci.md](ci.md#the-checks-that-read-the-lints-report)).
+
 ## What the checks reject most often
 
 Each line below is a mistake, what reports it, and what to write instead. The rules are in [lint.md](lint.md), [core.md](core.md) and [ci.md](ci.md).
