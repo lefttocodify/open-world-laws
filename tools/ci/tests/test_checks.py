@@ -140,7 +140,13 @@ class CheckTree(unittest.TestCase):
         self.assertEqual(failed, [])
         self.assertEqual(
             runner.commands,
-            [checks.LINT, checks.LAKE_BUILD, checks.KERNEL_CHECK, checks.AXIOM_AUDIT],
+            [
+                checks.LINT,
+                checks.LAKE_BUILD,
+                checks.KERNEL_CHECK,
+                checks.AXIOM_AUDIT,
+                checks.CODE_AUDIT,
+            ],
         )
 
     def test_a_failed_audit_is_named(self) -> None:
@@ -149,6 +155,15 @@ class CheckTree(unittest.TestCase):
             write(root / "lakefile.toml", AUDIT_LAKEFILE)
             failed = quietly(checks.check_tree, root, None, Recorder(failing=["axioms"]))
         self.assertEqual(failed, ["axiom audit"])
+
+    def test_a_failed_code_audit_is_named(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            runner = Recorder(failing=["code"])
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, ["compiled-code audit"])
+        self.assertEqual(runner.commands[-1], checks.CODE_AUDIT)
 
     def test_no_audit_after_a_failed_build(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -175,6 +190,7 @@ class CheckTree(unittest.TestCase):
                 checks.LAKE_BUILD,
                 checks.KERNEL_CHECK,
                 checks.AXIOM_AUDIT,
+                checks.CODE_AUDIT,
             ],
         )
 
@@ -205,7 +221,13 @@ class CheckTree(unittest.TestCase):
         self.assertEqual(failed, [])
         self.assertEqual(
             runner.commands,
-            [checks.LINT, checks.LAKE_BUILD, checks.KERNEL_CHECK, checks.AXIOM_AUDIT],
+            [
+                checks.LINT,
+                checks.LAKE_BUILD,
+                checks.KERNEL_CHECK,
+                checks.AXIOM_AUDIT,
+                checks.CODE_AUDIT,
+            ],
         )
 
     def test_no_audit_after_the_kernel_rejects_a_declaration(self) -> None:
@@ -217,6 +239,7 @@ class CheckTree(unittest.TestCase):
             failed = quietly(checks.check_tree, root, None, runner)
         self.assertEqual(failed, ["kernel check"])
         self.assertNotIn(checks.AXIOM_AUDIT, runner.commands)
+        self.assertNotIn(checks.CODE_AUDIT, runner.commands)
 
     def test_a_library_folder_with_more_than_the_package_stops_the_replay(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

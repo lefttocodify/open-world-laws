@@ -18,9 +18,9 @@
 #   lint's report, and only then builds those files with main's tooling, where
 #   the build can write nothing but its compiled files. It then reads what the
 #   build wrote as data, with Lean's kernel checker from the image and main's
-#   axiom audit, which the build could not reach. Every step runs in the build
-#   image with no network. It holds no secret and no write token. docs/ci.md
-#   says what the re-check establishes and what it does not.
+#   axiom and compiled-code audits, which the build could not reach. Every step
+#   runs in the build image with no network. It holds no secret and no write
+#   token. docs/ci.md says what the re-check establishes and what it does not.
 # - verdict repeats the checks of owl check on the commits, with the lint's
 #   report, takes the lean job's result, gives the pull request the label of the
 #   kind it declares, and sets the commit status. It can write commit statuses
@@ -111,7 +111,8 @@ jobs:
       # data, from read-only folders: Core's and the topics' compiled files must
       # be main's when the pull request leaves them alone, Lean's kernel replays
       # every compiled module, and main's audit, built before the pull request was
-      # fetched, walks every declaration's axioms.
+      # fetched, walks every declaration's axioms and reads what each is compiled
+      # from.
       - name: Check the compiled files again with Lean's kernel and main's audit, with no network
         run: >-
           python3 tools/ci/jobs.py recheck --main "$PWD" --staged "$RUNNER_TEMP/lean"

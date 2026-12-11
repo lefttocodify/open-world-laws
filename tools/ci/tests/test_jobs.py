@@ -562,13 +562,13 @@ class Recheck(Runner):
         )
         return quietly(jobs.command_recheck, arguments, self.environ(), reporter=self.reporter)
 
-    def test_mains_kernel_replay_then_its_audit_read_the_build_read_only(self) -> None:
+    def test_mains_kernel_replay_then_its_audits_read_the_build_read_only(self) -> None:
         status, printed = self.recheck()
         self.assertEqual(status, 0, printed)
         self.assertIn("compiled files are main's, byte for byte", printed)
         self.assertIn("Lean's kernel replayed every compiled declaration in 2 s.", printed)
-        kernel, audit = self.commands
-        for command, word in ((kernel, "kernel"), (audit, "axioms")):
+        self.assertIn("The compiled-code audit read the compiled package in 2 s.", printed)
+        for command, word in zip(self.commands, ("kernel", "axioms", "code"), strict=True):
             self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
             self.assertEqual(volumes(command), [f"{self.main}:/main:ro", f"{self.staged}:/work:ro"])
             self.assertEqual(command[command.index("owl-build") + 1 :], [jobs.MAIN_AUDIT, word])
@@ -605,13 +605,13 @@ class Recheck(Runner):
         write(self.staged / compiled.LIBRARY / "OWL/Core.olean", "Core, changed, compiled\n")
         status, _ = self.recheck()
         self.assertEqual(status, 0)
-        self.assertEqual(len(self.commands), 2)
+        self.assertEqual(len(self.commands), 3)
 
     def test_without_main_the_checkouts_own_program_runs_read_only(self) -> None:
         write(self.staged / compiled.LIBRARY / "OWL/Core.olean", "the checkout's own\n")
         status, _ = self.recheck(main=False)
         self.assertEqual(status, 0)
-        for command, word in zip(self.commands, ("kernel", "axioms"), strict=True):
+        for command, word in zip(self.commands, ("kernel", "axioms", "code"), strict=True):
             self.assertEqual(volumes(command), [f"{self.staged}:/work:ro"])
             self.assertEqual(command[-2:], [jobs.OWN_AUDIT, word])
 
@@ -660,6 +660,35 @@ class Recheck(Runner):
         self.assertEqual(status, jobs.FAILED)
         self.assertIn(
             "The axiom audit could not run to its end. It ended with exit status 2", printed
+        )
+
+    def test_a_failed_axiom_audit_stops_before_the_code_audit(self) -> None:
+        self.failing = "axioms"
+        status, _ = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(len(self.commands), 2)
+
+    def test_code_compiled_from_something_else_fails(self) -> None:
+        self.failing = "code"
+        self.ending = jobs.Ended(1, 1.0, "error: OWL.World.ZZ.X: x is compiled as y")
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn(
+            "::error::The compiled-code audit failed: a declaration is compiled from something "
+            "other than the definition the kernel checked, or a module has no compiled file. "
+            "It ended with exit status 1, after 1 s. The end of its error output:%0Aerror: "
+            "OWL.World.ZZ.X: x is compiled as y",
+            printed,
+        )
+
+    def test_a_code_audit_that_could_not_run_says_so(self) -> None:
+        self.failing = "code"
+        self.ending = jobs.Ended(2, 1.0, "usage: lake exe owl-audit <command>")
+        status, printed = self.recheck()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn(
+            "The compiled-code audit could not run to its end. It ended with exit status 2",
+            printed,
         )
 
 

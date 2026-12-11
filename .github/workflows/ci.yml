@@ -85,7 +85,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 7
       # As in the verdict: the build can write only .lake, and what it wrote is
-      # read again as data, by Lean's kernel and the axiom audit, read-only.
+      # read again as data, by Lean's kernel and the two audits, read-only.
       - name: Build the package with warnings as errors, with no network
         run: python3 tools/ci/jobs.py build --staged "$PWD" --image owl-build
       - name: Check the compiled files again with Lean's kernel and the audit, with no network
