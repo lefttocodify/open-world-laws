@@ -1,0 +1,46 @@
+# Review 179 of Spain's annual leave cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:labor.annual-leave"
+assignment = 179
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "00cdbc4b33c2ed73aa316739379400eb10947632"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-40"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-38"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-58"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-4"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-4"
+version = "2027-01-01"
+language = "es"
