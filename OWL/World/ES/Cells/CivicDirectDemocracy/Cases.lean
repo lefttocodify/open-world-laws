@@ -26,26 +26,28 @@ def matters : List Matter :=
     .other "los estados de alarma, de excepción y de sitio"]
 
 /-- The popular initiative under the Organic Law 3/1984 as first worded: 500,000 signatures in
-six months, and the plenary's vote on taking the proposal into consideration. -/
+six months, the Government's view, and the plenary's vote on taking the proposal into
+consideration. -/
 def device1984 : Device :=
   { signatures := .determined (.number 500000) [l3y1984]
     period := .determined { count := 6, unit := .month } [l7y1984]
     steps :=
       .determined
-        [.vote .lowerChamber
-          [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
-          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]
+        [.consultation .cabinet,
+          .vote .lowerChamber
+            [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]
         [r126]
     excluded := .determined matters [l2] }
 
-/-- The popular initiative from 28 May 2006: 500,000 signatures in nine months, and the plenary
-must take the proposal up within six months. -/
+/-- The popular initiative from 28 May 2006: 500,000 signatures in nine months, the Government's
+view, and the plenary must take the proposal up within six months. -/
 def device2006 : Device :=
   { signatures := .determined (.number 500000) [l3y2006]
     period := .determined { count := 9, unit := .month } [l7y2006]
     steps :=
       .determined
-        [.deadline { count := 6, unit := .month } .unstated,
+        [.consultation .cabinet, .deadline { count := 6, unit := .month } .unstated,
           .vote .lowerChamber
             [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]
@@ -53,27 +55,28 @@ def device2006 : Device :=
     excluded := .determined matters [l2] }
 
 /-- A proposal that would raise the budget's credits or lower its revenue, under the Organic Law
-3/1984 as first worded: the Government's consent, then the plenary's vote. -/
+3/1984 as first worded: the Government's view and its consent, then the plenary's vote. -/
 def costly1984 : Device :=
   { signatures := .determined (.number 500000) [l3y1984]
     period := .determined { count := 6, unit := .month } [l7y1984]
     steps :=
       .determined
-        [.decision .cabinet,
+        [.consultation .cabinet, .decision .cabinet,
           .vote .lowerChamber
             [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]
         [c134consent]
     excluded := .determined matters [l2] }
 
-/-- The same proposal from 28 May 2006: the Government's consent, then the six months to take it
-up, and the plenary's vote. -/
+/-- The same proposal from 28 May 2006: the Government's view and its consent, then the six
+months to take it up, and the plenary's vote. -/
 def costly2006 : Device :=
   { signatures := .determined (.number 500000) [l3y2006]
     period := .determined { count := 9, unit := .month } [l7y2006]
     steps :=
       .determined
-        [.decision .cabinet, .deadline { count := 6, unit := .month } .unstated,
+        [.consultation .cabinet, .decision .cabinet,
+          .deadline { count := 6, unit := .month } .unstated,
           .vote .lowerChamber
             [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]
@@ -114,10 +117,10 @@ theorem the_initiative_from_16_april_1984 :
       (some (.determined device1984 [l3y1984])) = true := by
   decide +kernel
 
-/-- Until 27 May 2006 the steps are the plenary's vote alone, by more than half of the members
-present with more than half of all the members there, citing the words of article 13.1 that
-oblige nothing. -/
-theorem the_vote_alone_until_27_may_2006 :
+/-- Until 27 May 2006 the steps are the Government's view, then the plenary's vote, by more than
+half of the members present with more than half of all the members there, with no period
+between them, citing the words of article 13.1 that oblige nothing. -/
+theorem no_period_before_the_vote_until_27_may_2006 :
     (cell.standard { year := 2006, month := 5, day := 27 }).1 = "voters" ∧
     ((cell.standard { year := 2006, month := 5, day := 27 }).2.map (·.agenda)).value? =
       some
@@ -126,12 +129,13 @@ theorem the_vote_alone_until_27_may_2006 :
             period := .determined { count := 6, unit := .month } [l7y1984]
             steps :=
               .determined
-                [.vote .lowerChamber
+                [.consultation .cabinet, .vote .lowerChamber
                   [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
                   [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]
-                [l13y1984, r126, r127, c79quorum, c79majority]
+                [r126criterion, l13y1984, r126, r127, c79quorum, c79majority]
             excluded := excluded }
-          [c87signatures, l3y1984, l7y1984, l13y1984, r126, r127, c87excluded, l2]) := by
+          [c87signatures, l3y1984, l7y1984, l13y1984, r126criterion, r126, r127, c87excluded,
+            l2]) := by
   decide +kernel
 
 /-- From 28 May 2006 the signatures may be gathered in nine months, and the Congress must put
@@ -156,8 +160,8 @@ theorem the_standard_question_costs_the_budget_nothing :
   decide +kernel
 
 /-- From 16 April 1984 a proposal that would raise the budget's credits or lower its revenue
-needs the Government's consent before the plenary's vote, under article 134.6. Before the law,
-the whole device is left to the Cortes Generales for such a proposal too. -/
+needs the Government's consent, after its view, before the plenary's vote, under article 134.6.
+Before the law, the whole device is left to the Cortes Generales for such a proposal too. -/
 theorem the_government_consents_first_from_16_april_1984 :
     (cell.fire { year := 1984, month := 4, day := 15 } { budgetary := true }).1 = "voters" ∧
     (cell.fire { year := 1984, month := 4, day := 16 } { budgetary := true }).1 =
@@ -174,8 +178,8 @@ theorem the_government_consents_first_from_16_april_1984 :
       (some (.determined costly1984 [c134consent])) = true := by
   decide +kernel
 
-/-- From 28 May 2006 such a proposal needs the Government's consent before the six months in
-which the Congress must take it up, and the plenary's vote. -/
+/-- From 28 May 2006 such a proposal needs the Government's consent, after its view, before the
+six months in which the Congress must take it up, and the plenary's vote. -/
 theorem the_government_consents_first_from_28_may_2006 :
     (cell.fire { year := 2006, month := 5, day := 28 } { budgetary := true }).1 =
       "government-consent" ∧
@@ -186,6 +190,37 @@ theorem the_government_consents_first_from_28_may_2006 :
     (cell.fire day2026 { budgetary := true }).1 = "government-consent" ∧
     Same.same ((cell.fire day2026 { budgetary := true }).2.map (·.agenda)).value?
       (some (.determined costly2006 [c134consent])) = true := by
+  decide +kernel
+
+/-- Article 126.2 of the Standing Orders sends every proposal to the Government «para que
+manifieste su criterio respecto a la toma en consideración», and article 126.4 has that view read
+before the debate «si lo hubiere»: no text makes it bind, so the Government is consulted first,
+on the first day of the Organic Law 3/1984 and in 2026. Where the proposal would raise the
+credits or lower the revenue, the consent that the same sentence asks for, and article 134.6
+requires, is the Government's decision after it. -/
+theorem the_government_is_consulted_before_the_vote :
+    (cell.fire { year := 1984, month := 4, day := 16 } { budgetary := false }).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.steps.value?)) =
+      some (some (some
+        [.consultation .cabinet,
+          .vote .lowerChamber
+            [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]])) ∧
+    (cell.fire day2026 { budgetary := false }).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.steps.value?)) =
+      some (some (some
+        [.consultation .cabinet, .deadline { count := 6, unit := .month } .unstated,
+          .vote .lowerChamber
+            [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]])) ∧
+    (cell.fire day2026 { budgetary := true }).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.steps.value?)) =
+      some (some (some
+        [.consultation .cabinet, .decision .cabinet,
+          .deadline { count := 6, unit := .month } .unstated,
+          .vote .lowerChamber
+            [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]])) := by
   decide +kernel
 
 /-- The matters a proposal may not touch rest on article 87.3, on every article of the
