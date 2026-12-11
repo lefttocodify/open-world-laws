@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lefttocodify.com/schemas/points-formula/1.schema.json",
+  "title": "points-formula/1",
+  "description": "The points formula: what earns points, and how many. The file is tools/points.toml, the one place that holds the numbers. The points are computed from the ledger with it (tools/owllib/points.py), and a test checks that docs/points.md gives the same numbers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "points"],
+  "properties": {
+    "schema": {
+      "description": "The contract: points-formula/1.",
+      "const": "points-formula/1"
+    },
+    "fixture": {
+      "description": "Only in a made-up file, such as the example in this repository: says what is made up. The formula itself never has it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "points": {
+      "$ref": "#/$defs/formula",
+      "description": "How many points each rule gives."
+    }
+  },
+  "$defs": {
+    "formula": {
+      "description": "How many points each rule gives. The points of a rule are pending from the day the ledger records the work, and paid from the day its condition is met.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cell", "cross_read", "refresh", "amendment", "scan", "first_done", "provision", "dispute", "source_guide", "interaction_record", "importer"],
+      "properties": {
+        "cell": {
+          "description": "Writing a cell: to the author of its first revision, paid when that revision, or a later one, reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "cross_read": {
+          "description": "The cross-read that takes a revision to L2: to its reviewer, paid when that revision, or a later one, reaches L2 or L3 and settles some answer. A review by the revision's writer, or after an expert's, earns none.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "refresh": {
+          "description": "A refresh: to its writer, paid when its revision, or a later one, reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "amendment": {
+          "description": "An amendment: to its writer, paid when its revision, or a later one, reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "scan": {
+          "description": "Extra for a cell whose first revision cites a text that exists only as scans, typed out (tier official-transcribed): to its author, paid with the cell.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_done": {
+          "description": "Extra for a jurisdiction's first done cell: to its author, paid with the cell, and not before the day the first was reached.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "provision": {
+          "description": "Each provision brought into the mirror: once, to the account that asked for it, paid when the first revision that cites it reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "dispute": {
+          "description": "A dispute upheld: to the account that opened it, paid on the day it was decided. A dispute rejected, or about a revision the account wrote, earns none.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_guide": {
+          "description": "A jurisdiction's first source guide: to its writer, paid on the day it merged, which a person's review comes before.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "interaction_record": {
+          "description": "An interaction record: to its writer, paid on the day it merged.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "importer": {
+          "description": "A publisher's importer: once for each publisher of a jurisdiction, to its writer, paid when the first revision that cites a text of that publisher fetched after the importer merged reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

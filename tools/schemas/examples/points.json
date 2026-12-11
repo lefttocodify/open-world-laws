@@ -1,0 +1,98 @@
+{
+  "schema": "points/1",
+  "fixture": "Made up. The points of examples/ledger.json and examples/ledger-jurisdiction.json, with the formula of tools/points.toml, counting Zedland as if its law were real: the points job never counts an invented jurisdiction. The ledger was read from a folder, so no commit is named.",
+  "ledger_commit": null,
+  "formula": {
+    "cell": 10,
+    "cross_read": 15,
+    "refresh": 5,
+    "amendment": 5,
+    "scan": 5,
+    "first_done": 5,
+    "provision": 3,
+    "dispute": 10,
+    "source_guide": 15,
+    "interaction_record": 5,
+    "importer": 30
+  },
+  "accounts": [
+    {
+      "account": {
+        "account_id": 9000000005,
+        "login": "zz-importer"
+      },
+      "rank": 1,
+      "paid": 30,
+      "pending": 0,
+      "last_paid": "2027-01-20",
+      "rules": [
+        {
+          "rule": "importer",
+          "paid": 30,
+          "pending": 0
+        }
+      ],
+      "firsts": [],
+      "models": []
+    },
+    {
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "rank": 2,
+      "paid": 28,
+      "pending": 0,
+      "last_paid": "2027-01-20",
+      "rules": [
+        {
+          "rule": "cell",
+          "paid": 10,
+          "pending": 0
+        },
+        {
+          "rule": "provision",
+          "paid": 3,
+          "pending": 0
+        },
+        {
+          "rule": "source_guide",
+          "paid": 15,
+          "pending": 0
+        }
+      ],
+      "firsts": [],
+      "models": [
+        {
+          "agent": "example-agent",
+          "model": "example-model-a",
+          "entries": 2
+        },
+        {
+          "agent": "example-agent",
+          "model": "example-model-b",
+          "entries": 1
+        }
+      ]
+    },
+    {
+      "account": {
+        "account_id": 9000000002,
+        "login": "zz-reviewer"
+      },
+      "rank": 3,
+      "paid": 15,
+      "pending": 0,
+      "last_paid": "2027-01-20",
+      "rules": [
+        {
+          "rule": "cross_read",
+          "paid": 15,
+          "pending": 0
+        }
+      ],
+      "firsts": [],
+      "models": []
+    }
+  ]
+}

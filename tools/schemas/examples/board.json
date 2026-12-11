@@ -1,6 +1,6 @@
 {
   "schema": "board/1",
-  "fixture": "Made up. ZZ (Zedland) and ZZ/harbour (Harbour City) are invented jurisdictions, and every account, commit, date and figure here is invented too. Invented jurisdictions are never in the total, so every count in totals and topics is zero.",
+  "fixture": "Made up. ZZ (Zedland) and ZZ/harbour (Harbour City) are invented jurisdictions, and every account, commit, date and figure here is invented too. Invented jurisdictions are never in the total, so every count in totals and topics is zero, and their work earns no points, so contributors is empty: examples/points.json shows the accounts the board copies from the points.",
   "generated_at": "2027-01-15T06:00:00Z",
   "built_from": {
     "repo": "lefttocodify/open-world-laws",
@@ -548,5 +548,6 @@
       "merged_at": "2027-01-10T16:20:44Z",
       "reason": "The age was read from the wrong paragraph: the invented civil code sets 18, not 21."
     }
-  ]
+  ],
+  "contributors": []
 }

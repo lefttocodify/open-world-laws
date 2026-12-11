@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lefttocodify.com/schemas/points/1.schema.json",
+  "title": "points/1",
+  "description": "Each account's points, computed from the ledger at one commit with the formula of tools/points.toml (points-formula/1), and nothing else: no pull request, no GitHub call. The same ledger and formula give the same file. The export copies its accounts into the board's contributors.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "ledger_commit", "formula", "accounts"],
+  "properties": {
+    "schema": {
+      "description": "The contract and its version: always points/1.",
+      "const": "points/1"
+    },
+    "fixture": {
+      "description": "Only in a made-up file, such as an example in this repository: says what is made up. The points job never writes it.",
+      "type": "string",
+      "minLength": 1
+    },
+    "ledger_commit": {
+      "description": "The commit of the ledger branch the points were computed from, or null where the ledger was read from a folder that names none.",
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "$ref": "#/$defs/commit"
+        }
+      ]
+    },
+    "formula": {
+      "$ref": "#/$defs/formula",
+      "description": "The formula the points were computed with."
+    },
+    "accounts": {
+      "description": "Every account with points paid or pending, by paid points, most first; then by the day of its last points paid, earliest first, with none last; then by account id.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/contributor_points"
+      }
+    }
+  },
+  "$defs": {
+    "account": {
+      "description": "A GitHub account. The numeric id identifies it, because a login can be renamed and reused; the login is for display.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["account_id", "login"],
+      "properties": {
+        "account_id": {
+          "description": "GitHub's permanent numeric id for the account.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "login": {
+          "description": "The account's login when the file was generated, or null where its owner asked for it to be removed.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9][A-Za-z0-9-]{0,38}$"
+            }
+          ]
+        }
+      }
+    },
+    "cell_id": {
+      "description": "A cell id: the jurisdiction id, a colon and the topic id, such as ZZ:labor.minimum-wage.",
+      "type": "string",
+      "pattern": "^(?:[A-Z]{2}(?:-[A-Z0-9]{1,3})?(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?|INT-[a-z0-9]+(?:-[a-z0-9]+)*):[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){1,2}$"
+    },
+    "commit": {
+      "description": "A git commit: 40 lowercase hexadecimal characters.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "contributor_points": {
+      "description": "One account's points: paid and pending, by rule, with its firsts and the agents and models it named.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["account", "rank", "paid", "pending", "last_paid", "rules", "firsts", "models"],
+      "properties": {
+        "account": {
+          "$ref": "#/$defs/account",
+          "description": "The account."
+        },
+        "rank": {
+          "description": "Its place by paid points: 1 for the most, and the same place for the same points, with the places after a tie skipped.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "paid": {
+          "description": "The points paid: each rule whose condition is met.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending": {
+          "description": "The points recorded and not paid yet: work on a revision that has not reached L2 or L3 settling some answer, and disputes still open.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_paid": {
+          "description": "The day of the last points paid, or null when none are paid. Of two accounts with the same paid points, the one whose last points were paid first comes first.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/date"
+            }
+          ]
+        },
+        "rules": {
+          "description": "The points by rule, in the order of the formula; a rule appears only where the ledger records something for the account under it.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rule_points"
+          }
+        },
+        "firsts": {
+          "description": "The firsts that the cells the account wrote reached, that stand: by day, then by cell, then first-done, completes-country and completes-topic.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/first_reached"
+          }
+        },
+        "models": {
+          "description": "Each agent and model the account named for its credited work that stands, with how many entries named them, most first; an entry that named neither is not counted.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/model_used"
+          }
+        }
+      }
+    },
+    "date": {
+      "description": "A calendar date, YYYY-MM-DD.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "first_reached": {
+      "description": "A first that a cell the account wrote reached, as the ledger records it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["first", "cell", "revision", "date"],
+      "properties": {
+        "first": {
+          "description": "first-done: its jurisdiction's first cell done; completes-country: the cell that made every launch topic of an ISO 3166-1 jurisdiction done; completes-topic: the cell that made every cell of its topic in the total done.",
+          "enum": ["first-done", "completes-country", "completes-topic"]
+        },
+        "cell": {
+          "$ref": "#/$defs/cell_id",
+          "description": "The cell."
+        },
+        "revision": {
+          "description": "The revision that was done.",
+          "type": "integer",
+          "minimum": 1
+        },
+        "date": {
+          "$ref": "#/$defs/date",
+          "description": "The day it was reached: the day the cell reached its level."
+        }
+      }
+    },
+    "formula": {
+      "description": "How many points each rule gives. The points of a rule are pending from the day the ledger records the work, and paid from the day its condition is met.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["cell", "cross_read", "refresh", "amendment", "scan", "first_done", "provision", "dispute", "source_guide", "interaction_record", "importer"],
+      "properties": {
+        "cell": {
+          "description": "Writing a cell: to the author of its first revision, paid when that revision, or a later one, reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "cross_read": {
+          "description": "The cross-read that takes a revision to L2: to its reviewer, paid when that revision, or a later one, reaches L2 or L3 and settles some answer. A review by the revision's writer, or after an expert's, earns none.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "refresh": {
+          "description": "A refresh: to its writer, paid when its revision, or a later one, reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "amendment": {
+          "description": "An amendment: to its writer, paid when its revision, or a later one, reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "scan": {
+          "description": "Extra for a cell whose first revision cites a text that exists only as scans, typed out (tier official-transcribed): to its author, paid with the cell.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "first_done": {
+          "description": "Extra for a jurisdiction's first done cell: to its author, paid with the cell, and not before the day the first was reached.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "provision": {
+          "description": "Each provision brought into the mirror: once, to the account that asked for it, paid when the first revision that cites it reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "dispute": {
+          "description": "A dispute upheld: to the account that opened it, paid on the day it was decided. A dispute rejected, or about a revision the account wrote, earns none.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_guide": {
+          "description": "A jurisdiction's first source guide: to its writer, paid on the day it merged, which a person's review comes before.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "interaction_record": {
+          "description": "An interaction record: to its writer, paid on the day it merged.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "importer": {
+          "description": "A publisher's importer: once for each publisher of a jurisdiction, to its writer, paid when the first revision that cites a text of that publisher fetched after the importer merged reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "model_used": {
+      "description": "An agent and a model that an account named for its work, as it stated them.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["agent", "model", "entries"],
+      "properties": {
+        "agent": {
+          "description": "The agent used, as the account stated it, or null.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "model": {
+          "description": "The model used, as the account stated it, or null.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "string",
+              "minLength": 1
+            }
+          ]
+        },
+        "entries": {
+          "description": "How many entries of the ledger named them.",
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "rule": {
+      "description": "A rule of the formula, by its name in formula.",
+      "enum": ["cell", "cross_read", "refresh", "amendment", "scan", "first_done", "provision", "dispute", "source_guide", "interaction_record", "importer"]
+    },
+    "rule_points": {
+      "description": "One rule's points for an account.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["rule", "paid", "pending"],
+      "properties": {
+        "rule": {
+          "$ref": "#/$defs/rule",
+          "description": "The rule."
+        },
+        "paid": {
+          "description": "The points paid under it.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "pending": {
+          "description": "The points recorded under it and not paid yet.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

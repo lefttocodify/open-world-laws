@@ -10,7 +10,7 @@ contract 3 in `tools/schemas/README.md` fixes them. Run it from the package root
 
 ```sh
 lake exe owl-export OUT --texts DIR --repo OWNER/NAME --commit SHA \
-  [--ledger DIR --ledger-commit SHA] [--claims FILE] [--now YYYY-MM-DDTHH:MM:SSZ]
+  [--ledger DIR --ledger-commit SHA [--points FILE]] [--claims FILE] [--now YYYY-MM-DDTHH:MM:SSZ]
 ```
 
 - `OUT` is the folder to write into: absent or empty.
@@ -21,6 +21,8 @@ lake exe owl-export OUT --texts DIR --repo OWNER/NAME --commit SHA \
 - `--ledger` is a folder that holds the `ledger` branch, with `--ledger-commit` its commit;
   `--claims` is a `claims/1` file. Without them the files say the ledger and the claims are
   unknown, as the contract says.
+- `--points` is a `points/1` file that `tools/owllib/points.py` computed from the same commit of
+  the ledger. The board copies its accounts into `contributors`; without it, they are unknown.
 - `--now` fixes the time the files are generated at, and so the date the cells are asked about;
   without it, the clock gives it.
 
@@ -53,13 +55,15 @@ structure Options where
   ledgerCommit : Option String := none
   /-- The claims file. -/
   claims : Option String := none
+  /-- The points file. -/
+  points : Option String := none
   /-- The time the files are generated at. -/
   now : Option String := none
 
 /-- How to run the export. -/
 def usage : String :=
   "usage: lake exe owl-export OUT --texts DIR --repo OWNER/NAME --commit SHA \
-  [--ledger DIR --ledger-commit SHA] [--claims FILE] [--now YYYY-MM-DDTHH:MM:SSZ]"
+  [--ledger DIR --ledger-commit SHA [--points FILE]] [--claims FILE] [--now YYYY-MM-DDTHH:MM:SSZ]"
 
 /-- Read the command line. -/
 def readOptions (o : Options) : List String → Except String Options
@@ -70,6 +74,7 @@ def readOptions (o : Options) : List String → Except String Options
   | "--ledger" :: v :: rest => readOptions { o with ledger := some v } rest
   | "--ledger-commit" :: v :: rest => readOptions { o with ledgerCommit := some v } rest
   | "--claims" :: v :: rest => readOptions { o with claims := some v } rest
+  | "--points" :: v :: rest => readOptions { o with points := some v } rest
   | "--now" :: v :: rest => readOptions { o with now := some v } rest
   | arg :: rest =>
     if arg.startsWith "-" then .error s!"{arg} is not an option, or has no value"
@@ -96,6 +101,18 @@ def readClaims (path : FilePath) : IO (Std.HashMap String Json) := do
   return (items value "claims").foldl (init := {}) fun found claim =>
     found.insert (text claim "cell")
       (Json.mkObj [("account", field claim "account"), ("since", field claim "since")])
+
+/-- Read a points file, contract `points/1`: its accounts, which the board copies into its
+contributors. It must have been computed from the commit of the ledger the export reads. -/
+def readPoints (path : FilePath) (ledgerCommit : String) : IO (Array Json) := do
+  let value ← readJson path
+  unless text value "schema" == "points/1" do
+    throw (IO.userError s!"{path} is not a points/1 file")
+  unless text value "ledger_commit" == ledgerCommit do
+    throw (IO.userError s!"{path} was not computed from the ledger at {ledgerCommit}")
+  let .arr accounts := field value "accounts"
+    | throw (IO.userError s!"{path} lists no accounts")
+  return accounts
 
 /-- Every cell's folder, from the root, with the constant its `cell` is, its cell id, and the
 error that stopped it if one did. -/
@@ -192,6 +209,8 @@ unsafe def runExport (o : Options) : IO UInt32 := do
     throw (IO.userError "give --ledger and --ledger-commit together")
   if let some c := o.ledgerCommit then
     unless isCommit c do throw (IO.userError s!"{c} is not a full commit")
+  if o.points.isSome && o.ledger.isNone then
+    throw (IO.userError "give --points only with the ledger it was computed from")
   let seconds ← match o.now with
     | some t => match parseTime t with
       | some s => pure s
@@ -233,6 +252,7 @@ unsafe def runExport (o : Options) : IO UInt32 := do
   let ctx : Context := {
     now, repo, commit, pin := ← readPin ".", ledger := o.ledger.map FilePath.mk,
     ledgerCommit := o.ledgerCommit, claims := ← o.claims.mapM (readClaims ·),
+    points := ← o.points.mapM fun path => readPoints path (o.ledgerCommit.getD ""),
     places, currencies := ← readCurrencies ".",
     mirror := { root := texts, parts := ← IO.mkRef {} } }
   let mut failed := failedRuns

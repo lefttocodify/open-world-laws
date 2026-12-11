@@ -9,14 +9,14 @@ checkout.
 
 The second test prints the cases of Core's `Period` as the shape of a time rate lists them, which
 are also the `case` values the export writes for a period. The first writes the board of a small
-made-up registry with `boardFile`, and prints the counts of merged and done cells, and of the
-disputes the ledger records. The third reads made-up outcomes with `settlesOutcome`, the fourth
-reads the day a made-up cell reached its level with `sinceOf`, the fifth writes the source record
-of section 1 of Zedland's Lighthouses Act, from the text mirror's own invented example, with
-`sourceRecord`, and prints whether it gives `first_published`: only a wording the mirror holds as
-its gazette first published it does. The last ones print the reviews a cell file lists for made-up
-records under a cell's `reviews/`, and why the export refuses a folder or a kind of reading it does
-not know.
+made-up registry with `boardFile`, and prints the counts of merged and done cells, of the
+disputes the ledger records, and of the contributors a points file gives. The third reads made-up
+outcomes with `settlesOutcome`, the fourth reads the day a made-up cell reached its level with
+`sinceOf`, the fifth writes the source record of section 1 of Zedland's Lighthouses Act, from the
+text mirror's own invented example, with `sourceRecord`, and prints whether it gives
+`first_published`: only a wording the mirror holds as its gazette first published it does. The
+last ones print the reviews a cell file lists for made-up records under a cell's `reviews/`, and
+why the export refuses a folder or a kind of reading it does not know.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
 two topics:
@@ -108,7 +108,13 @@ def boardCounts : CommandElabM Unit := do
   let ctx : Context :=
     { now, repo := "example/repository", commit := "", pin := .null, ledger := none,
       ledgerCommit := none, claims := none, places, currencies := [], mirror }
-  let board := boardFile ctx topics slots (slots.filterMap (·.merged))
+  let merged := slots.filterMap (·.merged)
+  let board := boardFile ctx topics slots merged
+  let points := #[Json.mkObj [("rank", 1)], Json.mkObj [("rank", 2)]]
+  let ranked := boardFile { ctx with points := some points } topics slots merged
+  let contributors (file : Json) : String := match field file "contributors" with
+    | .arr accounts => s!"{accounts.size} accounts"
+    | other => other.compress
   let total (path : List String) := numberAt (field board "totals") path
   let jurisdictions (key : String) := total ["jurisdictions", key]
   let lines :=
@@ -116,6 +122,7 @@ def boardCounts : CommandElabM Unit := do
         {total ["done"]} done",
       s!"disputes: {total ["disputes", "open"]} open, resolved in \
         {total ["disputes", "median_days_to_resolve"]} days",
+      s!"contributors: {contributors board} without the points, {contributors ranked} with them",
       s!"jurisdictions in the total: {jurisdictions "in_total"}, \
         {jurisdictions "with_merged_cells"} with merged cells, \
         {jurisdictions "started"} started"] ++
@@ -127,6 +134,7 @@ def boardCounts : CommandElabM Unit := do
 /--
 info: totals: 7 cells, 3 merged, 1 done
 disputes: 1 open, resolved in 4 days
+contributors: null without the points, 2 accounts with them
 jurisdictions in the total: 4, 3 with merged cells, 1 started
 AA: 1 merged, 0 done of 2
 AA/town: 1 merged, 0 done of 1

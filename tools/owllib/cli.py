@@ -23,9 +23,11 @@ from owllib import (
     claiming,
     environment,
     ids,
+    ledger,
     mirror,
     mutants,
     pin,
+    points,
     request,
     scaffold,
     scoring,
@@ -431,6 +433,45 @@ def command_submit(arguments: argparse.Namespace) -> int:
     )
 
 
+def command_points(arguments: argparse.Namespace) -> int:
+    """Print an account's points, and why, from a local copy of the ledger.
+
+    Without an account, it prints every account's place and points, in the board's
+    order. It reads the local ledger branch, or the folder --ledger names, and nothing
+    from GitHub; docs/points.md says what earns points.
+    """
+    try:
+        formula = points.load_formula()
+        if arguments.ledger is not None:
+            files: dict[str, ledger.Record] | None = points.read_folder(arguments.ledger)
+            commit, source = None, f"the ledger in {arguments.ledger}"
+        else:
+            files = ledger.read_branch(arguments.root)
+            commit = ledger.tip(arguments.root)
+            source = f"the local ledger branch at {commit}"
+        if files is None:
+            print(
+                "There is no local ledger branch, so there are no points to show. Fetch it "
+                "with 'git fetch origin ledger:ledger', or name a folder that holds it "
+                "with --ledger."
+            )
+            return 0
+        result = points.compute(files, formula, commit)
+    except (ledger.LedgerError, points.PointsError) as error:
+        print(f"owl points: {error}", file=sys.stderr)
+        return FAILED
+    if arguments.account is None:
+        lines = points.board_lines(result)
+    else:
+        entry = points.find(result, arguments.account)
+        if entry is None:
+            print(f"{arguments.account} has no points in {source}.")
+            return 0
+        lines = points.account_lines(entry, points.items(files, formula))
+    print("\n".join([*lines, f"From {source}, with the formula of tools/points.toml."]))
+    return 0
+
+
 def command_pending(arguments: argparse.Namespace) -> int:
     """Say that a command is not built yet, and what it waits for."""
     pending = PENDING[arguments.command]
@@ -623,6 +664,22 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         "--dry-run", action="store_true", help="print the pull request; push and open nothing"
     )
     submit.set_defaults(handler=command_submit)
+
+    scores = commands.add_parser(
+        "points",
+        help="print an account's points, and why, from a local copy of the ledger",
+        description=command_points.__doc__,
+    )
+    scores.add_argument(
+        "account", nargs="?", help="a login or an account id (default: every account)"
+    )
+    scores.add_argument(
+        "--ledger",
+        type=Path,
+        metavar="DIR",
+        help="a folder that holds the ledger branch's files (default: the local ledger branch)",
+    )
+    scores.set_defaults(handler=command_points)
 
     for name, pending in PENDING.items():
         command = commands.add_parser(

@@ -1,0 +1,17 @@
+# A made-up formula, to show the format. The formula that the points are computed
+# with is tools/points.toml.
+schema = "points-formula/1"
+fixture = "Made up: every rule gives 1 point."
+
+[points]
+cell = 1
+cross_read = 1
+refresh = 1
+amendment = 1
+scan = 1
+first_done = 1
+provision = 1
+dispute = 1
+source_guide = 1
+interaction_record = 1
+importer = 1

@@ -21,9 +21,11 @@ README = SCHEMAS / "README.md"
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
 SNAKE = re.compile(r"[a-z][a-z0-9_]*")
 # The keys a file may leave out, by the place in a schema that declares them: `fixture`, and
-# the keys a contract gained within its version, since a version gains only optional keys.
+# the keys a contract gained within its version, since a version gains only optional keys. A
+# place that starts with a contract's name and a colon is that contract's alone.
 OPTIONAL = {
     "#": {"fixture", "superseded"},
+    "board:#": {"contributors"},
     "#/$defs/totals": {"merged_cells"},
     "#/$defs/totals/properties/jurisdictions": {"with_merged_cells"},
     "#/$defs/board_jurisdiction": {"merged_cells"},
@@ -131,7 +133,9 @@ class TestSchemas(unittest.TestCase):
                     properties = node.get("properties")
                     if isinstance(properties, dict):
                         self.assertIs(node.get("additionalProperties"), False)
-                        optional = OPTIONAL.get(where, set())
+                        optional = OPTIONAL.get(where, set()) | OPTIONAL.get(
+                            f"{name}:{where}", set()
+                        )
                         required = node.get("required")
                         assert isinstance(required, list)
                         names = [key for key in required if isinstance(key, str)]
@@ -142,11 +146,12 @@ class TestSchemas(unittest.TestCase):
 
     def test_each_optional_key_is_declared_where_it_is_listed(self) -> None:
         declared: dict[str, set[str]] = {}
-        for schema in self.schemas.values():
+        for name, schema in self.schemas.items():
             for where, node in walk(schema, "#"):
                 properties = node.get("properties")
                 if isinstance(properties, dict):
                     declared.setdefault(where, set()).update(properties)
+                    declared.setdefault(f"{name}:{where}", set()).update(properties)
         for where, keys in OPTIONAL.items():
             with self.subTest(where):
                 self.assertLessEqual(keys, declared.get(where, set()))
