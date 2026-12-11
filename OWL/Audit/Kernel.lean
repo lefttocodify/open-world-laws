@@ -21,10 +21,19 @@ every import calls, keeps in a cache that all the tasks share the name of each p
 such as `Init`, and the name it keeps can be one read from an import's compiled file, in memory that
 a task frees. A later lookup then reads freed memory, and `leanchecker` dies of a segmentation
 fault, with no message, on some runs and not others. Here the modules are shared among a few
-processes, `kernelParts` by default, and each process replays its modules one after another, so no
-process frees one module's imports while it reads another's. Each process also looks up every
-package on the search path, before it reads any module, by a name it made itself, so the cache holds
-no name from a compiled file.
+processes, the replay's parts, `kernelParts` by default, and each process replays its modules one
+after another, so no process frees one module's imports while it reads another's. Each process also
+looks up every package on the search path, before it reads any module, by a name it made itself, so
+the cache holds no name from a compiled file.
+
+The parts share the modules as they go: when a part has replayed a module, it takes the next one
+that no part has taken. It takes it by creating a file named for the module, in a folder that the
+replay makes for that and deletes when it ends; the file system refuses to create it again, so no
+other part can take the same module. A few modules take most of the kernel's time, and sharing the
+modules out in advance, every fourth to each part, could leave one part with several of them, to run
+on long after the others had ended. The modules of cases come first, since their proofs by `decide`
+are most of the kernel's work, and a part that took one of them last would run on alone. When the
+parts have ended, the replay checks that each module was taken.
 
 A module's imports are not replayed with it: the kernel takes the declarations they hold as they
 are. So each import of a replayed module must be one of Lean's own modules, whose package is in the
@@ -33,7 +42,8 @@ the audit, which the replay leaves out, a compiled file the build wrote anywhere
 with no compiled file are findings, and the replay reads none of them.
 
 The command prints a line for each module it replayed and exits with status 1 when it did not
-accept a module, and 2 when a part did not finish; it then says how the part ended.
+accept a module, and 2 when a part did not finish, which it then says how, or when no part took a
+module.
 -/
 
 namespace OWL.Audit
@@ -152,9 +162,32 @@ opaque replayModule (searchPath : Lean.SearchPath) (toolchain : FilePath) (repla
 processors. -/
 def kernelParts : Nat := 4
 
-/-- The modules that part `part` of `parts` replays: every `parts`-th one, from the `part`-th. -/
-def share (modules : Array Name) (part parts : Nat) : Array Name :=
-  (modules.zipIdx.filter (·.2 % parts == part)).map (·.1)
+/-- Whether a module is a module of cases, a cell's or a review's `Cases`. -/
+def isCases : Name → Bool
+  | .str _ "Cases" => true
+  | _ => false
+
+/-- The order in which the parts take the modules: the modules of cases, then the others, each by
+name. -/
+def replayOrder (modules : Array Name) : Array Name :=
+  modules.filter isCases ++ modules.filter (!isCases ·)
+
+/-- The file in the folder `claims` whose creation takes the module `module` for a part. -/
+def claimFile (claims : FilePath) (module : Name) : FilePath :=
+  claims / module.toString
+
+/-- Take the module `module` for this part, unless another part took it first: create its file in
+the folder `claims`, which the file system refuses to create when it exists. Say whether this part
+took it. Any other error, such as a folder that does not exist, is thrown, so that a part that
+cannot take modules fails rather than replays none. -/
+def claim (claims : FilePath) (module : Name) : IO Bool := do
+  try
+    discard <| IO.FS.Handle.mk (claimFile claims module) .writeNew
+    return true
+  catch error =>
+    match error with
+    | .alreadyExists .. => return false
+    | _ => throw error
 
 /-- Print a line and send it at once, so that the lines of parts that run together stay whole. -/
 def say (line : String) (error := false) : IO Unit := do
@@ -162,16 +195,18 @@ def say (line : String) (error := false) : IO Unit := do
   stream.putStrLn line
   stream.flush
 
-/-- Replay the modules of one part, one after another, and return the exit status: 1 when the
+/-- Replay modules one after another, each the next in `replayOrder` that no part has taken, taken
+with a file in the folder `claims`, until none is left, and return the exit status: 1 when the
 replay did not accept one of them, for its imports or its declarations. -/
-def replayPart (part parts : Nat) : IO UInt32 := do
+def replayPart (claims : FilePath) : IO UInt32 := do
   let toolchain ← useSearchPath
   fillPackageCache
   let searchPath ← searchPathRef.get
   let modules ← compiledModules
   let replayed := modules.foldl NameSet.insert {}
   let mut rejected := 0
-  for module in share modules part parts do
+  for module in replayOrder modules do
+    unless ← claim claims module do continue
     try
       let count ← replayModule searchPath toolchain replayed module
       say s!"{module}: {count} declarations replayed"
@@ -189,9 +224,10 @@ def ending : UInt32 → String
   | 139 => "status 139: it died of a segmentation fault (SIGSEGV)"
   | status => s!"status {status}"
 
-/-- Run the kernel replay from the package root in `parts` copies of this program at once, each
-replaying its share of the modules one after another, print what they find and return the exit
-status: 1 when the replay did not accept a module, and 2 when a part did not finish. -/
+/-- Run the kernel replay from the package root in `parts` copies of this program at once, at most
+one for each module, which share the modules as they go, each replaying one after another; print
+what they find and return the exit status: 1 when the replay did not accept a module, and 2 when a
+part did not finish or no part took a module. -/
 def runKernel (parts : Nat) : IO UInt32 := do
   let sources ← packageModules
   if sources.isEmpty then
@@ -206,26 +242,33 @@ def runKernel (parts : Nat) : IO UInt32 := do
     return 1
   let modules ← compiledModules
   let program ← IO.appPath
-  let mut children : Array (Nat × IO.Process.Child {}) := #[]
-  for part in [0:parts] do
-    unless (share modules part parts).isEmpty do
-      let args := #["kernel", "--part", toString part, "--of", toString parts]
+  IO.FS.withTempDir fun claims => do
+    let count := min parts modules.size
+    let mut children : Array (Nat × IO.Process.Child {}) := #[]
+    for part in [0:count] do
+      let args := #["kernel", "--claims", claims.toString]
       children := children.push (part, ← IO.Process.spawn { cmd := program.toString, args })
-  let mut status : UInt32 := 0
-  for (part, child) in children do
-    let code ← child.wait
-    if code == 1 then
-      status := max status 1
-    else if code != 0 then
-      let said := s!"error: part {part + 1} of {parts} of the replay ended with {ending code}"
-      say said (error := true)
-      status := 2
-  if status == 0 then
-    say s!"Lean's kernel accepted every declaration of {modules.size} modules, replayed in \
-      {children.size} parts"
-  else if status == 1 then
-    say "error: the replay did not accept every module; the errors above say why"
-      (error := true)
-  return status
+    let mut status : UInt32 := 0
+    for (part, child) in children do
+      let code ← child.wait
+      if code == 1 then
+        status := max status 1
+      else if code != 0 then
+        let said := s!"error: part {part + 1} of {count} of the replay ended with {ending code}"
+        say said (error := true)
+        status := 2
+    if status != 2 then
+      let untaken ← modules.filterM fun module => return !(← (claimFile claims module).pathExists)
+      if let some first := untaken[0]? then
+        say s!"error: no part of the replay took {untaken.size} of the {modules.size} modules, \
+          such as {first}" (error := true)
+        status := 2
+    if status == 0 then
+      say s!"Lean's kernel accepted every declaration of {modules.size} modules, replayed in \
+        {children.size} parts"
+    else if status == 1 then
+      say "error: the replay did not accept every module; the errors above say why"
+        (error := true)
+    return status
 
 end OWL.Audit

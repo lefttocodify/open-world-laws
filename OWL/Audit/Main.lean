@@ -25,7 +25,8 @@ with status 1 when it finds a problem, and 2 when it could not run.
   and the report the other checks read is written. `docs/lint.md` explains it.
 - `kernel`: Lean's kernel accepts every declaration of the compiled package again, each module
   against its imports, as Lean's `leanchecker` checks them, but one module after another in each of
-  a few processes. `OWL.Audit.Kernel` says why.
+  a few processes, each of which takes the next module when it has replayed one. `OWL.Audit.Kernel`
+  says why.
 - `axioms`: every declaration rests only on `propext`, `Classical.choice` and `Quot.sound`. It reads
   the compiled files, so the package is built first.
 - `code`: every declaration is compiled from the definition the kernel checked, and from nothing
@@ -64,9 +65,7 @@ def commands : List (String × (List String → IO UInt32)) :=
       | ["--parts", n] => match n.toNat? with
         | some parts@(_ + 1) => runKernel parts
         | _ => kernelUsage
-      | ["--part", part, "--of", n] => match part.toNat?, n.toNat? with
-        | some part, some parts => if part < parts then replayPart part parts else kernelUsage
-        | _, _ => kernelUsage
+      | ["--claims", folder] => replayPart folder
       | _ => kernelUsage)]
 
 end OWL.Audit

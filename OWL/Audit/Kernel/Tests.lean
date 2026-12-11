@@ -1,13 +1,17 @@
 import OWL.Audit.Kernel
 
 /-!
-# Tests of what a replayed module may import
+# Tests of what a replayed module may import, and of how the parts share the modules
 
-Each test lays out a folder as a build that ran code could leave it: a folder `toolchain` for Lean's
-own compiled files and a folder `build` for the build's, in that order on the search path, as the
-replay sets it. Where an import comes from depends only on which files and folders exist, so empty
-files stand for compiled ones. `#guard_msgs` checks what the replay makes of each import of a
-replayed module (`sourceOf`) and what it says of one it may not take (`Source.problem?`).
+Each test of an import lays out a folder as a build that ran code could leave it: a folder
+`toolchain` for Lean's own compiled files and a folder `build` for the build's, in that order on the
+search path, as the replay sets it. Where an import comes from depends only on which files and
+folders exist, so empty files stand for compiled ones. `#guard_msgs` checks what the replay makes of
+each import of a replayed module (`sourceOf`) and what it says of one it may not take
+(`Source.problem?`).
+
+The last tests check the order in which the parts take the modules (`replayOrder`), and how a part
+takes one (`claim`).
 -/
 
 namespace OWL.Audit.Kernel.Tests
@@ -125,5 +129,42 @@ Lean.Elab: toolchain
     "build/Lean/Elab.olean"])
   [`OWL.World.ZZ.Cells.A.Encoding, `OWL.World.ZZ.Cells.B.Encoding]
   [`Init.Prelude, `Init.Fake, `Lean.Elab]
+
+-- The parts take the modules of cases first, a cell's and a review's, then the others, each in the
+-- order of their names, as `compiledModules` sorts them.
+/--
+info: OWL.World.ES.Cells.A.Cases
+OWL.World.ZZ.Cells.B.Cases
+OWL.World.ZZ.Cells.B.reviews.«7».Cases
+OWL.Core.Date
+OWL.World.ES.Cells.A.Encoding
+OWL.World.ZZ.Cells.B.Encoding
+-/
+#guard_msgs in
+#eval show IO Unit from do
+  let modules := #[`OWL.Core.Date, `OWL.World.ES.Cells.A.Cases, `OWL.World.ES.Cells.A.Encoding,
+    `OWL.World.ZZ.Cells.B.Cases, `OWL.World.ZZ.Cells.B.Encoding,
+    `OWL.World.ZZ.Cells.B.reviews.«7».Cases]
+  for module in replayOrder modules do IO.println module
+
+-- A part takes a module by creating its file in the replay's folder of claims: the first part that
+-- tries takes it, and a later one does not. A folder that does not exist is an error, not a module
+-- another part took, so a part that cannot take modules fails rather than replays none.
+/--
+info: first: true
+again: false
+another: true
+in a folder that does not exist: an error
+-/
+#guard_msgs in
+#eval show IO Unit from IO.FS.withTempDir fun claims => do
+  IO.println s!"first: {← claim claims `OWL.World.ZZ.Cells.A.Cases}"
+  IO.println s!"again: {← claim claims `OWL.World.ZZ.Cells.A.Cases}"
+  IO.println s!"another: {← claim claims `OWL.World.ZZ.Cells.B.Cases}"
+  try
+    let taken ← claim (claims / "absent") `OWL.World.ZZ.Cells.A.Cases
+    IO.println s!"in a folder that does not exist: {taken}"
+  catch _ =>
+    IO.println "in a folder that does not exist: an error"
 
 end OWL.Audit.Kernel.Tests
