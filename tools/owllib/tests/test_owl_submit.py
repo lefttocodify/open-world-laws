@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from owllib import claims, lintreport, submission
 from owllib.checks import base as check_base
 from owllib.gitdata import Commit, Repository
-from owllib.tests import owl_cells, owl_testing
+from owllib.tests import owl_cells, owl_testing, test_owl_review
 from owllib.tests.owl_github import REPOSITORY, FakeGitHub
 
 TEMPLATES = owl_testing.TOOLS.parent / submission.TEMPLATES
@@ -66,12 +66,16 @@ class Submit(unittest.TestCase):
             self.repo, "remote", "add", "origin", "https://github.com/ana/open-world-laws.git"
         )
         owl_testing.git(self.repo, "config", "remote.origin.pushurl", str(self.remote))
-        template = (TEMPLATES / "cell.md").read_text(encoding="utf-8")
         self.base = owl_testing.commit(
             self.repo,
             {
                 **owl_cells.BASE,
-                f"{submission.TEMPLATES}/cell.md": template,
+                **{
+                    f"{submission.TEMPLATES}/{kind}.md": (TEMPLATES / f"{kind}.md").read_text(
+                        encoding="utf-8"
+                    )
+                    for kind in ("cell", "review")
+                },
                 "tools/owl": "# the command\n",
             },
             "base",
@@ -162,6 +166,37 @@ class Submit(unittest.TestCase):
         self.assertNotIn("<!-- The agent", body)
         methods = [call.method for call in self.fake.writes()]
         self.assertEqual(methods, ["POST"])
+
+    def test_a_review_is_filled_in_from_its_record(self) -> None:
+        files = test_owl_review.review_files(test_owl_review.record(self.base))
+        owl_testing.commit(
+            self.repo,
+            {**owl_cells.CELL, **files},
+            f"feat(ZZ:labor.minimum-wage): review the cell\n\n{TRAILERS}",
+        )
+        self.report.write_text(json.dumps(test_owl_review.with_review()), encoding="utf-8")
+        status, output = self.submit(kind="review", dry_run=True)
+        self.assertEqual(status, 0, output)
+        for line in (
+            "# Review\n",
+            f"- Cell id: {CELL}",
+            "- Assignment: #1",
+            "- Kind: cross-read",
+            f"- Commit read: {self.base}",
+            "## Model\n\n- Claude Opus 5.5\n\n## Provisions found\n\n"
+            "- ZZ wage-act/3@2026-01-01, in en",
+            "Found by one side only:\n\n"
+            "- ZZ wage-act/5@2026-07-01, found by the reviewer: Section 5",
+            "## Blind cases\n\n9: 8 in `Cases.lean`, and 1 that left it.\n",
+            "## Mismatches\n\n- `new_rate_from_july_2026`, on 2026-07-01: withdrawn. The wording",
+            f"From `{test_owl_review.REVIEW}/NOTES.md`, under Not checked:",
+            "- number: a figure no quote is seen to state",
+        ):
+            with self.subTest(line=line):
+                self.assertIn(line, output)
+        self.assertNotIn("<!-- the issue that assigned", output)
+        self.assertNotIn("Pull request #", output)
+        self.assertEqual(self.fake.created, [])
 
     def test_no_claim_no_pull_request(self) -> None:
         self.commit_cell()

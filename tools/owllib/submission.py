@@ -6,7 +6,10 @@ fails, and, for a cell, while the account holds no granted claim on it. Then it
 fills in the template of the pull request's kind: the cell id, the topic version
 and the claim; the model, from each commit's Assisted-by or Co-Authored-By line;
 each branch whose outcome is not determined, from the lint's report; and what could
-not be checked, from the cell's NOTES.md and the checks' flags. It ticks a box only
+not be checked, from the cell's NOTES.md and the checks' flags. For a review, it
+fills in the assignment, the kind, the commit read, the provisions, the count of
+blind cases and the mismatches from the review's record, and what could not be
+checked from the review's NOTES.md and the checks' flags. It ticks a box only
 where a check established it, and never the account owner's. It pushes the branch
 to origin and opens the pull request on the project's repository as a draft.
 Marking it ready for review is the account owner's sign-off, so no command here
@@ -23,6 +26,7 @@ from dataclasses import dataclass
 from owllib import claiming, claims, ids, lintreport
 from owllib.checks import base as check_base
 from owllib.checks import cells as check_cells
+from owllib.checks import review as check_review
 from owllib.checks.scope import cell_of, fitting, jurisdiction_file
 from owllib.gitdata import Commit, GitError
 from owllib.github import GitHub, GitHubError
@@ -32,6 +36,8 @@ MAIN = "main"
 TOOLS = "tools"
 NOTES = "NOTES.md"
 LEFT_TO_A_PERSON = "Left to a person"
+NOT_CHECKED = "Not checked"
+"""The heading of a review's NOTES.md under which the reader says what they could not check."""
 TRAILER_RE = re.compile(
     r"^(?:Assisted-by|Co-Authored-By):[ \t]*(?P<value>.+?)[ \t]*$", re.IGNORECASE | re.MULTILINE
 )
@@ -238,19 +244,100 @@ def granted_claim(github: GitHub, cell: str) -> int | None:
 
 
 def what_was_not_checked(
-    context: check_base.Context, outcomes: Sequence[check_base.Outcome]
+    context: check_base.Context,
+    outcomes: Sequence[check_base.Outcome],
+    folders: Sequence[str] | None = None,
+    heading: str = LEFT_TO_A_PERSON,
 ) -> str:
-    """Return what NOTES.md leaves to a person, and each flag of the checks."""
+    """Return what NOTES.md leaves to a person, and each flag of the checks.
+
+    The NOTES.md read are the cells' own, or those of `folders` where given, under `heading`.
+    """
     parts: list[str] = []
-    for folder in check_cells.folders(context):
+    for folder in check_cells.folders(context) if folders is None else folders:
         raw = context.head_tree.read(f"{folder}/{NOTES}")
-        left = section(raw.decode("utf-8", "replace"), LEFT_TO_A_PERSON) if raw else ""
+        left = section(raw.decode("utf-8", "replace"), heading) if raw else ""
         if left:
-            parts.append(f"From `{folder}/{NOTES}`, under {LEFT_TO_A_PERSON}:\n\n{left}")
+            parts.append(f"From `{folder}/{NOTES}`, under {heading}:\n\n{left}")
     flags = [f"- {item.name}: {flag}" for item in outcomes for flag in item.flags]
     if flags:
         parts.append("Flagged by the checks, for a person to read:\n\n" + "\n".join(flags))
     return "\n\n".join(parts) or "Nothing: no check flagged anything."
+
+
+def provision_lines(record: Mapping[str, object]) -> list[str]:
+    """Return a line for each provision a review's reader found, and each found by one side."""
+    lines = [
+        f"- {table['jurisdiction']} {table['provision']}@{table['version']}, in {table['language']}"
+        for table in check_review.tables(record, "provisions")
+    ]
+    unmatched = [
+        f"- {table['jurisdiction']} {table['provision']}@{table['version']}, found by the "
+        f"{table['found_by']}: {table['why']}"
+        for table in check_review.tables(record, "unmatched")
+    ]
+    if unmatched:
+        lines += ["", "Found by one side only:", "", *unmatched]
+    return lines or ["None."]
+
+
+def mismatch_lines(record: Mapping[str, object]) -> list[str]:
+    """Return a line for each mismatch: its case, its ending, why, and its pull request."""
+    lines: list[str] = []
+    for table in check_review.tables(record, "mismatches"):
+        number = table.get("pull_request")
+        changed = f" Pull request #{number}." if isinstance(number, int) and number > 0 else ""
+        ending = f"{table['ending']}. {table['reason']}{changed}"
+        lines.append(f"- `{table['case']}`, on {table['date']}: {ending}")
+    return lines or ["None."]
+
+
+def review_parts(
+    context: check_base.Context, outcomes: Sequence[check_base.Outcome]
+) -> tuple[dict[str, str], dict[str, str]]:
+    """Return the fields and sections of a review's pull request, from the review it adds.
+
+    A review pull request adds one review. For another kind, or with no review added or
+    a record that cannot be read, nothing is filled in.
+    """
+    added = sorted(check_review.added(context), key=lambda review: review.folder)
+    if context.kind != "review" or not added:
+        return {}, {}
+    review = added[0]
+    raw = context.head_tree.read(f"{review.folder}/{check_review.RECORD}")
+    try:
+        record = tomllib.loads(raw.decode("utf-8")) if raw else None
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        record = None
+    if not isinstance(record, dict):
+        return {}, {}
+    found, _ = check_cells.read(context)
+    theorems = sum(
+        case.origin == check_review.REVIEW and case.review == review.name
+        for cell in found
+        if cell.folder == review.cell
+        for case in cell.cases
+    )
+    left = sum(
+        table.get("ending") != check_review.FIXED
+        for table in check_review.tables(record, "mismatches")
+    )
+    fields = {
+        "Assignment": f"#{record.get('assignment')}",
+        "Kind": str(record.get("kind")),
+        "Commit read": str(record.get("commit")),
+    }
+    sections = {
+        "Provisions found": "\n".join(provision_lines(record)),
+        "Blind cases": (
+            f"{theorems + left}: {theorems} in `{check_review.CASES}`, and {left} that left it."
+        ),
+        "Mismatches": "\n".join(mismatch_lines(record)),
+        "What could not be checked": what_was_not_checked(
+            context, outcomes, [review.folder], NOT_CHECKED
+        ),
+    }
+    return fields, sections
 
 
 def kind_of(context: check_base.Context, kind: str | None) -> str:
@@ -355,6 +442,9 @@ def prepare(  # noqa: PLR0913  (each is one input of the pull request)
             "\n".join(lines) or "None: every branch gives a determined answer."
         )
         sections["What could not be checked"] = what_was_not_checked(context, outcomes)
+    review_fields, review_sections = review_parts(context, outcomes)
+    fields.update(review_fields)
+    sections.update(review_sections)
     places = jurisdiction_ids(context)
     if places:
         fields["Jurisdiction id"] = ", ".join(places)
