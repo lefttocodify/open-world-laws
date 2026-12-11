@@ -146,8 +146,12 @@ repos:
         args: [--schemafile, tools/schemas/matrix.schema.json]
       - id: check-jsonschema
         name: Validate the ledger examples (contract ledger/1)
-        files: ^tools/schemas/examples/ledger[^/]*\.json$
+        files: ^tools/schemas/examples/ledger(?!-jurisdiction)[^/]*\.json$
         args: [--schemafile, tools/schemas/ledger.schema.json]
+      - id: check-jsonschema
+        name: Validate the ledger's jurisdiction examples (contract ledger-jurisdiction/1)
+        files: ^tools/schemas/examples/ledger-jurisdiction[^/]*\.json$
+        args: [--schemafile, tools/schemas/ledger-jurisdiction.schema.json]
       - id: check-jsonschema
         name: Validate the claims examples (contract claims/1)
         files: ^tools/schemas/examples/claims[^/]*\.json$

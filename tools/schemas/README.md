@@ -14,6 +14,7 @@ Each contract is a JSON Schema (draft 2020-12) in `<name>.schema.json`, with at 
 | `numbers/1` | `numbers.schema.json` | `examples/numbers.toml` | Maintainers, by proposal: `tools/numbers/<language>.toml` | The number check, in `owl check` and the verdict |
 | `currencies/1` | `currencies.schema.json` | `examples/currencies.toml` | Maintainers, by pull request: `tools/currencies.toml` | The number check, in `owl check` and the verdict; the export |
 | `ledger/1` | `ledger.schema.json` | `examples/ledger.json` | The trusted stage of CI, after a merge, on the `ledger` branch | The export |
+| `ledger-jurisdiction/1` | `ledger-jurisdiction.schema.json` | `examples/ledger-jurisdiction.json` | The trusted stage of CI, after a merge, on the `ledger` branch | Nothing yet |
 | `claims/1` | `claims.schema.json` | `examples/claims.json` | Nothing yet: the claims granted on open cells, until the claim workflow records them in the ledger | The export |
 | `board/1` | `board.schema.json` | `examples/board.json` | The export, in the main repository | The site |
 | `cell/1` | `cell.schema.json` | `examples/cell.json` | The export | The site |
@@ -538,38 +539,96 @@ Core keeps money in a currency's minor unit, as `{ minor := 1250, currency := "Z
 
 ## `ledger/1`: what the trusted stage records about each cell
 
-The ledger holds what no contributor may write: a merged cell's trust level, its revisions, the text-mirror commit it was checked against and when, and who did the work. It lives on its own branch, `ledger`, with one file for each merged cell at `cells/<jurisdiction id>/<topic id>.json`, such as `cells/US-WA/seattle/labor.minimum-wage.json`. Only the trusted stage of CI writes it, after a merge, with the code on `main` (`tools/owllib/ledger.py`); a pull request cannot change it, so nothing in it comes from a file a contributor edits. The export reads it at one commit and copies it into each cell's `trust`, `revisions` and `contributors`.
+The ledger holds what no contributor may write: a merged cell's trust level, its revisions and the snapshots each cites, the text-mirror commit it was checked against and when, who did the work, the disputes of it that a person checked, and the firsts it reached. It lives on its own branch, `ledger`, with one file for each merged cell at `cells/<jurisdiction id>/<topic id>.json`, such as `cells/US-WA/seattle/labor.minimum-wage.json`, and one for each jurisdiction with work merged outside its cells (`ledger-jurisdiction/1` below). Only the trusted stage of CI writes it, with the code on `main` (`tools/owllib/ledger.py`): after a merge, after an export, and when a maintainer records what a person decided. A pull request cannot change it, so nothing in it comes from a file a contributor edits. The export reads it at one commit and copies it into each cell's `trust`, `revisions` and `contributors`.
 
-Nothing creates the branch yet. Until it exists, the writer has nowhere to write and says so.
+Nothing creates the branch yet. Until it exists, the writer has nowhere to write and says so, and every command that writes to it does nothing and says so.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `schema` | `"ledger/1"` | The contract and its version. |
 | `fixture` | string | Only in a made-up file, such as the example here: says what is made up. The trusted stage never writes it. |
 | `cell` | cell id | The cell the file is about. |
-| `level` | level | The cell's trust level: the level its newest revision reached. |
-| `revision` | integer | The cell's newest revision: the last entry of `revisions`. |
+| `level` | level | The cell's trust level: the level of the revision it stands at. |
+| `revision` | integer | The revision the cell stands at: its newest revision that was not withdrawn. |
 | `texts_commit` | commit | The text-mirror commit that the newest revision was last checked against. |
 | `last_checked` | time | When the trusted stage last checked the newest revision. |
 | `review_due` | date or null | When the topic's review period runs out for the newest revision, or null if the topic sets none. |
 | `revisions` | array of `revision` | Every revision, oldest first, numbered from 1, as in `cell/1`. |
 | `contributors` | array of `contributor` | Every entry of credit for the cell, in the order the merges came, as in `cell/1`. |
+| `disputes` | array of `dispute` | Every dispute of the cell that a steward or maintainer checked, in the order they were recorded; empty until the first. |
+| `firsts` | array of `first` | The firsts the cell reached, in the order they were recorded; empty until the first. |
 
-`revision`, `contributor` and `account` are the definitions of `cell/1`, repeated, so a ledger entry is copied into a cell file as it is.
+`revision`, `contributor`, `cited`, `withdrawal` and `account` are the definitions of `cell/1`, repeated, so a ledger entry is copied into a cell file as it is. Every key is required, since the writer can always give each: an empty list or a null says that there is nothing to record yet, never that something was not read.
 
-### How each merge changes the file
+### `dispute`
 
-- **A new cell** starts the file: revision 1, change `new`, level `L1`, with its author credited.
-- **A refresh, an amendment or a migration** adds a revision, numbered one more, which starts at `L1`. An amendment that changed a determined answer records the reason in `correction`.
-- **A review** keeps the revision and credits the reviewer. A cross-read by an account that did not write the revision (as its author, refresher or fixer) raises it to `L2`; a named expert's review raises it to `L3`. A level never goes down, and a review by the revision's own writer raises nothing.
+A dispute of the cell, recorded once a steward or maintainer checked that it is specific and cites text.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `issue` | integer | The number of the issue that holds the dispute. |
+| `account` | `account` | The account that opened the dispute. |
+| `revision` | integer | The revision disputed. |
+| `checked` | date | When a steward or maintainer checked it, from which day the cell is disputed. |
+| `outcome` | one of `open`, `upheld`, `rejected` | open, until it is decided; upheld, when the text bore the dispute out, by a correction or a human blocker; rejected, when the text settled it against the dispute. |
+| `decided` | date or null | When it was decided, or null while it is open. |
+
+### `first`
+
+A first the cell reached, as the board first showed it after an export. A first is never removed, and it stands while the revision it names stands.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `first` | one of `first-done`, `completes-country`, `completes-topic` | first-done: its jurisdiction's first cell done; completes-country: the cell that made every launch topic of an ISO 3166-1 jurisdiction done; completes-topic: the cell that made every cell of its topic in the total done. |
+| `revision` | integer | The revision that was done. |
+| `date` | date | The day it was reached: the day the cell reached its level. |
+
+### How each change makes the file
+
+- **A new cell** starts the file: revision 1, change `new`, level `L1`, with its author credited. The revision lists every snapshot it cites in `sources` and says in `settles` whether it settles some answer.
+- **A refresh, an amendment or a migration** adds a revision, numbered one more, which starts at `L1`, with its own `sources` and `settles`. An amendment that changed a determined answer records the reason in `correction`.
+- **A review** keeps the revision and credits the reviewer. A cross-read by an account that did not write the revision (as its author, refresher or fixer) raises it to `L2`; a named expert's review raises it to `L3`. A level never goes down, and a review by the revision's own writer raises nothing. The review records `settles` again, since a need that another cell fills can change it.
 - **A check** against a newer mirror commit moves `texts_commit` and `last_checked` only.
+- **A revert.** When a maintainer reverts a merge, for an invented source, a hidden gap or another reason, a maintainer's command withdraws every entry the merge made, in every file of the ledger: each gets `withdrawn`, with the day, the revert's commit and the reason. Nothing is deleted. Each revision's level is worked out again from the reviews that still stand, and the cell stands at its newest revision that was not withdrawn.
+- **A dispute** is recorded by a maintainer's command once a steward or maintainer checked it, `open`; the same command records its outcome when it is decided.
+- **A first** is recorded after an export, the first time the board shows it, and only for a cell of a jurisdiction that is not invented: `first-done` goes to a jurisdiction's done cell that reached its level first; `completes-country`, once the cell of every launch topic of a country is done, as the board's count of completed jurisdictions has it, to the one of them that reached its level last; `completes-topic`, once every cell of a topic in the total is done, to the one that reached its level last. A tie goes to the cell id that sorts first for `first-done` and last for the others. Each is given once in its jurisdiction or topic, unless the revision that holds it is withdrawn.
 
-The writer refuses a change that does not fit the history: a second `new`, a review of a cell the ledger does not hold, a review and a new revision in one merge, or a merge older than the last check. Every file it writes is validated against the schema and against the rules between fields: `revision` and `level` are those of the last revision, revisions are numbered from 1 in the order they were merged, only the first is `new`, and no credit names a revision that does not exist.
+The writer reads `sources` and `settles` from what the trusted stage has after the merge, never from the pull request: the export's file for the cell gives the snapshots it cites and `trust.settles`, and each snapshot's front matter in the mirror, at the pinned commit, gives its publisher, tier, `fetched_at` and `requested_by`. The mirror records a requester by login, so the trusted stage looks up the account's numeric id when it records the revision.
+
+The writer refuses a change that does not fit the history: a second `new`, a review of a cell the ledger does not hold, a review and a new revision in one merge, a review that brings sources, a merge older than the last check, a withdrawal of a merge that made nothing that stands, a dispute recorded twice or decided twice, and a first the cell already holds. Every file it writes is validated against the schema and against the rules between fields: `revision` and `level` are those of the revision the cell stands at; revisions are numbered from 1 in the order they were merged, and only the first is `new`; no credit names a revision that does not exist; each revision's level is the one the reviews of it that stand give; a writer's credit carries its revision's commit; the entries of one merge are withdrawn together, never before they were made; a revision lists each snapshot once, sorted by jurisdiction, provision, version and language; a dispute names a revision that exists and comes after its merge, and is open exactly while it is not decided; and a cell holds each first that stands once.
 
 ### Left out of version 1
 
-- **Claims and disputes.** The claim workflow keeps claims in issues and their labels for now, and the export reads them from a file of their own, `claims/1` below. There is no dispute check yet. Both come to the ledger in a later version.
-- **Flags and marks.** The export computes them from the cell, the topic and the credit: `dual-model`, for one, comes from a `second-model` entry.
+- **Claims.** The claim workflow keeps claims in issues and their labels for now, and the export reads them from a file of their own, `claims/1` below. They come to the ledger in a later version.
+- **Flags and marks.** The export computes them from the cell, the topic, the credit and the disputes: `dual-model` comes from a `second-model` entry that stands, and `disputed` from an open dispute.
+
+## `ledger-jurisdiction/1`: the work done for a jurisdiction outside its cells
+
+The ledger's file for one jurisdiction, at `jurisdictions/<jurisdiction id>.json` on the `ledger` branch, such as `jurisdictions/US-WA/seattle.json`. It holds the work merged for the jurisdiction outside its cells: its source guide, its interaction records and the importers of its publishers' texts. The trusted stage writes it as it writes `ledger/1`: after the merge of a source guide or an interaction record, and by a maintainer's command for an importer, which is merged in the text mirror, since the ledger does not read the mirror's history. The file exists from its first entry.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `schema` | `"ledger-jurisdiction/1"` | The contract and its version. |
+| `fixture` | string | Only in a made-up file, such as the example here: says what is made up. The trusted stage never writes it. |
+| `jurisdiction` | jurisdiction id | The jurisdiction the file is about. |
+| `work` | array of `work` | Every entry of work, in the order they were recorded. |
+
+### `work`
+
+One merged piece of work for the jurisdiction, and the account that answers for it.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `kind` | one of `source-guide`, `interaction-record`, `importer` | What the work is: source-guide, the jurisdiction's `SOURCES.md`, added or changed; interaction-record, a change to its `Interactions.lean`; importer, the code in the text mirror that imports from one of its approved publishers. |
+| `publisher` | string or null | For an importer, the publisher it imports from, by name, as the jurisdiction's list of approved publishers gives it; null for any other kind. |
+| `account` | `account` | The account that answers for the work. |
+| `commit` | commit | The commit that merged it: on main, or for an importer, in the text mirror. |
+| `merged_at` | time | When it was merged. |
+| `agent` | string or null | The agent used, as the account stated it, or null. |
+| `model` | string or null | The model used, as the account stated it, or null. |
+| `withdrawn` | `withdrawal` or null | Null, or the withdrawal of the entry after a maintainer reverted the merge that made it. |
+
+A revert withdraws the entries of its merge here as in `ledger/1`. The writer refuses the same entry twice, which is the same kind, commit and publisher, an importer without its publisher, and another kind with one. `examples/ledger-jurisdiction.json` holds a made-up file for Zedland: its source guide, the importer of one publisher's texts, and an interaction record whose merge was reverted.
 
 ## `claims/1`: the granted claims
 
@@ -1198,9 +1257,11 @@ Each entry of `contributors`. One ledger entry for the cell: an account, a role 
 | `role` | one of `author`, `reviewer`, `refresher`, `fixer`, `importer`, `transcriber`, `expert`, `second-model` | What the account did: author, reviewer, refresher, fixer, importer, transcriber or expert; second-model for the second model's blind cases on a dual-model cell. |
 | `account` | `account` | The account that answers for the work. |
 | `revision` | integer | The revision of the cell the entry is for. |
+| `commit` | commit | The commit on main that merged the work. |
 | `agent` | string or null | The agent used, as the account stated it, or null. |
 | `model` | string or null | The model used, as the account stated it, or null. |
 | `date` | date | When the work was merged. |
+| `withdrawn` | `withdrawal` or null | Null, or the withdrawal of the entry after a maintainer reverted the merge that made it. |
 
 #### `revision`
 
@@ -1212,8 +1273,36 @@ Each entry of `revisions`. One revision of the cell's content, as the ledger rec
 | `commit` | commit | The commit on main that merged it. |
 | `merged_at` | time | When it was merged. |
 | `change` | one of `new`, `refresh`, `amendment`, `migration` | What made it: new, refresh, amendment or migration. |
-| `level` | level | The highest level the revision reached. |
+| `level` | level | The highest level the revision reached, from the reviews of it that stand. |
 | `correction` | string or null | Where the revision changed a determined answer, the reason recorded for the correction; null otherwise. |
+| `sources` | array of `cited` | Every snapshot the revision cites, as the trusted stage read it in the text mirror, sorted by jurisdiction, provision, version and language; empty only where the revision cites none. |
+| `settles` | boolean | Whether the revision settles some answer, as `trust.settles` says it of the cell. Recorded with the revision and again with each review of it. |
+| `withdrawn` | `withdrawal` or null | Null, or the withdrawal of the revision after a maintainer reverted the merge that made it. |
+
+#### `cited`
+
+Each entry of a revision's `sources`. One snapshot a revision cites, as the trusted stage read it in the text mirror at the revision's commit of the mirror.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `jurisdiction` | jurisdiction id | The jurisdiction whose folder in the mirror holds it. |
+| `provision` | string | The provision id. |
+| `version` | date | The date this wording came into force. |
+| `language` | language tag | The language of the text, as a BCP 47 tag. |
+| `publisher` | string | The publisher the text was taken from, by name, as the mirror records it. |
+| `tier` | source tier | How the text was obtained, as the mirror records it. |
+| `fetched_at` | time or null | When the import workflow fetched the page the text was cut from, as the mirror records it, or null for a text a person imported by hand. |
+| `requested_by` | `account` or null | The account that asked for the snapshot's import: the login the mirror records, with the numeric id the trusted stage looked up when it recorded the revision; null for the project's own imports. |
+
+#### `withdrawal`
+
+Why an entry of the ledger no longer stands: a maintainer reverted the merge that made it. The entry stays, so the history is kept, and it counts for nothing.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `date` | date | When the entry was withdrawn. |
+| `commit` | commit | The commit on main that reverted the merge. |
+| `reason` | one of `invented-source`, `hidden-gap`, `other` | Why: invented-source, a source or a search that does not exist; hidden-gap, a gap the work hid; other, any other reason a maintainer reverts a merge. |
 
 ### `matrix/1`: one topic compared
 
@@ -1269,7 +1358,7 @@ Where the design left a point open, version 1 settles it as follows. Each can ch
 - **The total.** `left` counts every cell in the total, including the cells below country tier whose scope is known. `country_tier` gives the same count for ISO 3166-1 entries alone, for a headline that leaves the tiers below out.
 - **Invented jurisdictions.** Invented jurisdictions, such as `ZZ`, are exported, so that the worked example has its pages, but they are marked `invented` and never counted. A jurisdiction's own `progress` still counts its cells, because its page shows them.
 - **Scope.** Each cell says whether its scope is known, so the site can show "scope unknown" without working it out.
-- **Claims and disputes.** The board shows claims and dispute counts. Disputes are to come from the ledger, and until the claim workflow records its grants, releases and expiries there too, claims come from a file of their own, `claims/1`. No dispute is recorded anywhere yet, so the board counts none.
+- **Claims and disputes.** The board shows claims and dispute counts. Disputes come from the ledger, which records each that a steward or maintainer checked. Until the claim workflow records its grants, releases and expiries there too, claims come from a file of their own, `claims/1`.
 - **Before the ledger.** The export runs before the ledger branch exists, and a cell can merge before the trusted stage writes its entry. Such a cell is `merged` on the board, with null in every field the ledger gives and no revisions or contributors; it is not done and is in no level's count, but in `unrecorded`.
 - **Accounts.** An account is its numeric GitHub id, with the login beside it for display. The login is null once its owner has asked for it to be removed; the id keeps the credit.
 - **The dual-model check.** The second model's work is a ledger entry with the role `second-model`, so the site never shows it as a second reading.

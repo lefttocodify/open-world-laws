@@ -1,4 +1,4 @@
-"""Tests of the ledger writer: each merge's effect on a cell's file, and the branch commit."""
+"""Tests of the ledger writer: each change's effect on a ledger file, and the branch."""
 
 from __future__ import annotations
 
@@ -8,27 +8,47 @@ import json
 import sys
 import tempfile
 import unittest
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import ledger
-from owllib.ledger import Account, Credit, LedgerError, Merge
+from owllib.ledger import Account, Cited, Credit, Dispute, First, LedgerError, Merge, Work
 from owllib.tests.owl_testing import TOOLS, commit, git, init
 
 EXAMPLE = TOOLS / "schemas" / "examples" / "ledger.json"
+JURISDICTION_EXAMPLE = TOOLS / "schemas" / "examples" / "ledger-jurisdiction.json"
 CELL = "ZZ:labor.minimum-wage"
 TEXTS = "82fc4de1e09ea3b97150933a5ac86d7c1c0a1284"
 NEWER_TEXTS = "8d45e8f2c8b5696e6c7ec89016a68c0ea232d263"
+NEW_COMMIT = "3e04bb15e3c7241ad6192a3f8488202f8967123e"
+REVIEW_COMMIT = "c4a1f0e2d3b5968778695a4b3c2d1e0f9a8b7c6d"
+REFRESH_COMMIT = "a" * 40
+REVERT = "f" * 40
 AUTHOR = Account(9000000001, "zz-author")
 READER = Account(9000000002, "zz-reviewer")
 EXPERT = Account(9000000003, "zz-expert")
+ASKER = Account(9000000004, "zz-reader")
+PUBLISHER = "Zedland Office of Legislation"
 
 
-BASE = Merge(
-    CELL, None, "3e04bb15e3c7241ad6192a3f8488202f8967123e", "2027-01-06T10:31:05Z", TEXTS, ()
-)
+def cited(provision: str, requested_by: Account | None = None) -> Cited:
+    """Return a snapshot of Zedland's wage act, as the mirror records it."""
+    return Cited(
+        "ZZ",
+        provision,
+        "2026-01-01",
+        "en",
+        PUBLISHER,
+        "official",
+        "2026-12-09T09:00:00Z",
+        requested_by,
+    )
+
+
+BASE = Merge(CELL, None, NEW_COMMIT, "2027-01-06T10:31:05Z", TEXTS, (), settles=True)
 
 
 def merge(change: str | None, *given: Credit, **fields: Any) -> Merge:  # noqa: ANN401
@@ -36,10 +56,39 @@ def merge(change: str | None, *given: Credit, **fields: Any) -> Merge:  # noqa: 
     return dataclasses.replace(BASE, change=change, credits=given, **fields)
 
 
-def new_cell() -> dict[str, Any]:
+def review(*given: Credit, at: str = "2027-01-20T09:12:40Z", **fields: Any) -> Merge:  # noqa: ANN401
+    """Return the merge of a review of the cell, with its own commit."""
+    return merge(None, *given, merged_at=at, commit=fields.pop("commit", REVIEW_COMMIT), **fields)
+
+
+def new_cell(*sources: Cited) -> dict[str, Any]:
     """Return the ledger file of a cell just merged by its author."""
     return ledger.record(
-        None, merge("new", Credit("author", AUTHOR, "example-agent", "example-model-a"))
+        None,
+        merge(
+            "new",
+            Credit("author", AUTHOR, "example-agent", "example-model-a"),
+            sources=sources,
+        ),
+    )
+
+
+def cross_read() -> dict[str, Any]:
+    """Return the ledger file of the cell after a second person's cross-read."""
+    return ledger.record(new_cell(), review(Credit("reviewer", READER)))
+
+
+def refreshed() -> dict[str, Any]:
+    """Return the ledger file of the cross-read cell after a refresh by its reviewer."""
+    return ledger.record(
+        cross_read(),
+        merge(
+            "refresh",
+            Credit("refresher", READER),
+            merged_at="2027-07-02T08:00:00Z",
+            commit=REFRESH_COMMIT,
+            review_due="2028-07-02",
+        ),
     )
 
 
@@ -56,6 +105,7 @@ class TestRecord(unittest.TestCase):
         self.assertEqual(record["revisions"][0]["change"], "new")
         self.assertEqual(record["last_checked"], "2027-01-06T10:31:05Z")
         self.assertEqual(record["texts_commit"], TEXTS)
+        self.assertEqual((record["disputes"], record["firsts"]), ([], []))
         self.assertEqual(
             record["contributors"],
             [
@@ -63,77 +113,82 @@ class TestRecord(unittest.TestCase):
                     "role": "author",
                     "account": {"account_id": AUTHOR.account_id, "login": "zz-author"},
                     "revision": 1,
+                    "commit": NEW_COMMIT,
                     "agent": "example-agent",
                     "model": "example-model-a",
                     "date": "2027-01-06",
+                    "withdrawn": None,
                 }
             ],
         )
         self.assertEqual(ledger.read(ledger.dumps(record)), record)
 
-    def test_a_cross_read_by_someone_else_reaches_l2(self) -> None:
-        reviewed = ledger.record(
-            new_cell(), merge(None, Credit("reviewer", READER), merged_at="2027-01-20T09:12:40Z")
+    def test_a_revision_records_its_sources_sorted_and_whether_it_settles(self) -> None:
+        record = new_cell(cited("wage-act/4"), cited("wage-act/3", ASKER))
+        revision = record["revisions"][0]
+        self.assertEqual(
+            [source["provision"] for source in revision["sources"]], ["wage-act/3", "wage-act/4"]
         )
+        self.assertEqual(
+            revision["sources"][0]["requested_by"], {"account_id": 9000000004, "login": "zz-reader"}
+        )
+        self.assertIsNone(revision["sources"][1]["requested_by"])
+        self.assertIs(revision["settles"], True)
+        self.assertIsNone(revision["withdrawn"])
+        with self.assertRaisesRegex(LedgerError, "each snapshot once"):
+            new_cell(cited("wage-act/3"), cited("wage-act/3", ASKER))
+
+    def test_a_review_records_again_whether_the_revision_settles(self) -> None:
+        reviewed = ledger.record(new_cell(), review(Credit("reviewer", READER), settles=False))
+        self.assertIs(reviewed["revisions"][0]["settles"], False)
+        self.assertEqual(reviewed["contributors"][-1]["commit"], REVIEW_COMMIT)
+        with self.assertRaisesRegex(LedgerError, "brings none"):
+            ledger.record(new_cell(), review(Credit("reviewer", READER), sources=(cited("a"),)))
+
+    def test_a_cross_read_by_someone_else_reaches_l2(self) -> None:
+        reviewed = cross_read()
         self.assertEqual((reviewed["revision"], reviewed["level"]), (1, "L2"))
         self.assertEqual(reviewed["revisions"][0]["level"], "L2")
         self.assertEqual(reviewed["contributors"][-1]["role"], "reviewer")
 
     def test_the_author_cannot_cross_read_their_own_revision(self) -> None:
-        reviewed = ledger.record(
-            new_cell(), merge(None, Credit("reviewer", AUTHOR), merged_at="2027-01-20T09:12:40Z")
-        )
+        reviewed = ledger.record(new_cell(), review(Credit("reviewer", AUTHOR)))
         self.assertEqual(reviewed["level"], "L1")
         self.assertEqual(len(reviewed["contributors"]), 2)
 
     def test_a_dual_model_reading_is_credited_and_gives_no_level(self) -> None:
-        read = ledger.record(
-            new_cell(),
-            merge(None, Credit("second-model", AUTHOR), merged_at="2027-01-20T09:12:40Z"),
-        )
+        read = ledger.record(new_cell(), review(Credit("second-model", AUTHOR)))
         self.assertEqual((read["revision"], read["level"]), (1, "L1"))
         self.assertEqual(read["contributors"][-1]["role"], "second-model")
 
     def test_a_review_credits_no_writer(self) -> None:
         with self.assertRaisesRegex(ledger.LedgerError, "a review credits reviewers, experts"):
-            ledger.record(
-                new_cell(), merge(None, Credit("fixer", READER), merged_at="2027-01-20T09:12:40Z")
-            )
+            ledger.record(new_cell(), review(Credit("fixer", READER)))
 
     def test_an_expert_reaches_l3_and_a_level_never_goes_down(self) -> None:
         expert = ledger.record(
-            new_cell(), merge(None, Credit("expert", EXPERT), merged_at="2027-02-01T00:00:00Z")
+            new_cell(), review(Credit("expert", EXPERT), at="2027-02-01T00:00:00Z")
         )
         self.assertEqual(expert["level"], "L3")
         later = ledger.record(
-            expert, merge(None, Credit("reviewer", READER), merged_at="2027-02-02T00:00:00Z")
+            expert,
+            review(Credit("reviewer", READER), at="2027-02-02T00:00:00Z", commit="b" * 40),
         )
         self.assertEqual(later["level"], "L3")
 
     def test_a_refresh_starts_a_new_revision_at_l1(self) -> None:
-        reviewed = ledger.record(
-            new_cell(), merge(None, Credit("reviewer", READER), merged_at="2027-01-20T09:12:40Z")
-        )
-        refreshed = ledger.record(
-            reviewed,
-            merge(
-                "refresh",
-                Credit("refresher", READER),
-                merged_at="2027-07-02T08:00:00Z",
-                commit="a" * 40,
-                review_due="2028-07-02",
-            ),
-        )
-        self.assertEqual((refreshed["revision"], refreshed["level"]), (2, "L1"))
-        self.assertEqual([entry["level"] for entry in refreshed["revisions"]], ["L2", "L1"])
-        self.assertEqual(refreshed["review_due"], "2028-07-02")
+        record = refreshed()
+        self.assertEqual((record["revision"], record["level"]), (2, "L1"))
+        self.assertEqual([entry["level"] for entry in record["revisions"]], ["L2", "L1"])
+        self.assertEqual(record["review_due"], "2028-07-02")
+        self.assertEqual(record["contributors"][-1]["commit"], REFRESH_COMMIT)
         # The refresher wrote revision 2, so their cross-read of it does not count.
         again = ledger.record(
-            refreshed, merge(None, Credit("reviewer", READER), merged_at="2027-07-03T08:00:00Z")
+            record, review(Credit("reviewer", READER), at="2027-07-03T08:00:00Z", commit="b" * 40)
         )
         self.assertEqual(again["level"], "L1")
         crossed = ledger.record(
-            refreshed, merge(None, Credit("reviewer", AUTHOR), merged_at="2027-07-03T08:00:00Z")
+            record, review(Credit("reviewer", AUTHOR), at="2027-07-03T08:00:00Z", commit="b" * 40)
         )
         self.assertEqual(crossed["level"], "L2")
 
@@ -144,6 +199,7 @@ class TestRecord(unittest.TestCase):
                 "amendment",
                 Credit("fixer", READER),
                 merged_at="2027-03-01T00:00:00Z",
+                commit=REFRESH_COMMIT,
                 correction="The apprentice rate applies from the first day.",
             ),
         )
@@ -206,9 +262,13 @@ class TestRecord(unittest.TestCase):
 
     def test_broken_files_are_refused(self) -> None:
         example = json.loads(EXAMPLE.read_text(encoding="utf-8"))
-        broken: dict[str, dict[str, Any]] = {}
-        for name in ("numbering", "revision", "level", "credit", "second new", "order", "schema"):
-            broken[name] = copy.deepcopy(example)
+        names = (
+            "numbering", "revision", "level", "credit", "second new", "order", "schema",
+            "reviews", "writer's commit", "half withdrawn", "withdrawn early", "sources",
+            "dispute twice", "dispute of nothing", "open and decided", "decided early",
+            "checked early", "first twice", "first of nothing",
+        )  # fmt: skip
+        broken = {name: copy.deepcopy(example) for name in names}
         broken["numbering"]["revisions"][0]["revision"] = 2
         broken["numbering"]["revision"] = 2
         broken["revision"]["revision"] = 2
@@ -223,6 +283,26 @@ class TestRecord(unittest.TestCase):
         broken["order"]["revisions"].append(earlier)
         broken["order"]["revision"] = 2
         broken["schema"]["schema"] = "ledger/2"
+        # The cross-read is the only review that raises revision 1.
+        broken["reviews"]["contributors"].pop()
+        broken["writer's commit"]["contributors"][0]["commit"] = REVIEW_COMMIT
+        withdrawal = {"date": "2027-03-01", "commit": REVERT, "reason": "other"}
+        broken["half withdrawn"]["contributors"][0]["withdrawn"] = withdrawal
+        broken["withdrawn early"]["contributors"][-1]["withdrawn"] = {
+            **withdrawal,
+            "date": "2027-01-19",
+        }
+        broken["withdrawn early"]["revisions"][0]["level"] = "L1"
+        broken["withdrawn early"]["level"] = "L1"
+        broken["sources"]["revisions"][0]["sources"].reverse()
+        broken["dispute twice"]["disputes"].append(copy.deepcopy(example["disputes"][0]))
+        broken["dispute of nothing"]["disputes"][0]["revision"] = 2
+        broken["open and decided"]["disputes"][0]["outcome"] = "open"
+        broken["decided early"]["disputes"][0]["decided"] = "2027-01-24"
+        broken["checked early"]["disputes"][0]["checked"] = "2027-01-05"
+        first = {"first": "first-done", "revision": 1, "date": "2027-01-20"}
+        broken["first twice"]["firsts"] = [first, first]
+        broken["first of nothing"]["firsts"] = [{**first, "revision": 2}]
         for name, record in broken.items():
             with self.subTest(name):
                 self.assertTrue(ledger.problems(record))
@@ -234,7 +314,253 @@ class TestRecord(unittest.TestCase):
             ledger.read("{")
 
 
-class TestCommit(unittest.TestCase):
+class TestWithdraw(unittest.TestCase):
+    def test_withdrawing_a_cross_read_takes_the_level_back(self) -> None:
+        record = ledger.withdrawn(cross_read(), REVIEW_COMMIT, REVERT, "2027-02-01", "other")
+        self.assertEqual((record["revision"], record["level"]), (1, "L1"))
+        reviewer = record["contributors"][-1]
+        self.assertEqual(
+            reviewer["withdrawn"], {"date": "2027-02-01", "commit": REVERT, "reason": "other"}
+        )
+        self.assertIsNone(record["contributors"][0]["withdrawn"])
+        self.assertIsNone(record["revisions"][0]["withdrawn"])
+
+    def test_withdrawing_a_refresh_stands_the_cell_at_the_revision_before(self) -> None:
+        record = ledger.withdrawn(
+            refreshed(), REFRESH_COMMIT, REVERT, "2027-07-10", "invented-source"
+        )
+        self.assertEqual((record["revision"], record["level"]), (1, "L2"))
+        self.assertEqual(record["revisions"][1]["withdrawn"]["reason"], "invented-source")
+        self.assertEqual(record["contributors"][-1]["withdrawn"]["reason"], "invented-source")
+        # A revision after it is numbered on, and the cell stands at it.
+        later = ledger.record(
+            record,
+            merge(
+                "amendment",
+                Credit("fixer", AUTHOR),
+                merged_at="2027-08-01T00:00:00Z",
+                commit="d" * 40,
+            ),
+        )
+        self.assertEqual((later["revision"], later["level"]), (3, "L1"))
+
+    def test_withdrawing_a_new_cell_leaves_nothing_standing(self) -> None:
+        record = ledger.withdrawn(new_cell(), NEW_COMMIT, REVERT, "2027-01-07", "hidden-gap")
+        self.assertEqual(record["revision"], 1)
+        self.assertTrue(all(entry["withdrawn"] for entry in record["contributors"]))
+
+    def test_a_withdrawal_that_does_not_fit_is_refused(self) -> None:
+        record = cross_read()
+        for merged, on, reason in (
+            ("e" * 40, "2027-02-01", "other"),
+            (REVIEW_COMMIT, "2027-02-01", "spite"),
+            (REVIEW_COMMIT, "2027-01-19", "other"),
+        ):
+            with self.subTest(merged=merged, on=on, reason=reason), self.assertRaises(LedgerError):
+                ledger.withdrawn(record, merged, REVERT, on, reason)
+        once = ledger.withdrawn(record, REVIEW_COMMIT, REVERT, "2027-02-01", "other")
+        with self.assertRaisesRegex(LedgerError, "that stands"):
+            ledger.withdrawn(once, REVIEW_COMMIT, REVERT, "2027-02-02", "other")
+
+
+class TestDisputes(unittest.TestCase):
+    def test_a_dispute_is_recorded_open_then_decided(self) -> None:
+        record = ledger.disputed(cross_read(), Dispute(41, ASKER, 1, "2027-01-25"))
+        self.assertEqual(
+            record["disputes"],
+            [
+                {
+                    "issue": 41,
+                    "account": ASKER.record(),
+                    "revision": 1,
+                    "checked": "2027-01-25",
+                    "outcome": "open",
+                    "decided": None,
+                }
+            ],
+        )
+        decided = ledger.decided(record, 41, "upheld", "2027-02-02")
+        self.assertEqual(decided["disputes"][0]["outcome"], "upheld")
+        self.assertEqual(decided["disputes"][0]["decided"], "2027-02-02")
+
+    def test_a_dispute_that_does_not_fit_is_refused(self) -> None:
+        record = ledger.disputed(cross_read(), Dispute(41, ASKER, 1, "2027-01-25"))
+        attempts: dict[str, Callable[[], object]] = {
+            "twice": lambda: ledger.disputed(record, Dispute(41, ASKER, 1, "2027-01-26")),
+            "no revision": lambda: ledger.disputed(record, Dispute(42, ASKER, 2, "2027-01-26")),
+            "before the merge": lambda: ledger.disputed(
+                record, Dispute(42, ASKER, 1, "2027-01-01")
+            ),
+            "not a decision": lambda: ledger.decided(record, 41, "open", "2027-02-02"),
+            "no such issue": lambda: ledger.decided(record, 40, "upheld", "2027-02-02"),
+            "before the check": lambda: ledger.decided(record, 41, "upheld", "2027-01-24"),
+            "decided twice": lambda: ledger.decided(
+                ledger.decided(record, 41, "rejected", "2027-02-02"), 41, "upheld", "2027-02-03"
+            ),
+        }
+        for name, attempt in attempts.items():
+            with self.subTest(name), self.assertRaises(LedgerError):
+                attempt()
+
+
+def board_cell(cell: str, since: str | None, *, done: bool = True) -> dict[str, Any]:
+    """Return a cell as the board writes it, as far as the firsts read it."""
+    place, topic = cell.split(":")
+    in_total = not place.startswith("ZZ")
+    return {"cell": cell, "topic": topic, "in_total": in_total, "done": done, "since": since}
+
+
+def board(*places: tuple[str, str, list[dict[str, Any]]]) -> dict[str, Any]:
+    """Return a board with two topics, launch topics both, and the places given."""
+    return {
+        "topics": [
+            {"topic": "labor.annual-leave", "launch": True},
+            {"topic": "labor.minimum-wage", "launch": True},
+            {"topic": "tax.later", "launch": False},
+        ],
+        "jurisdictions": [
+            {
+                "jurisdiction": place,
+                "kind": kind,
+                "invented": place.startswith("ZZ"),
+                "cells": cells,
+            }
+            for place, kind, cells in places
+        ],
+    }
+
+
+def file_of(cell: str, merged_at: str = "2027-01-06T10:31:05Z") -> dict[str, Any]:
+    """Return a cross-read cell's ledger file under another id."""
+    record = cross_read()
+    record["cell"] = cell
+    record["revisions"][0]["merged_at"] = merged_at
+    return record
+
+
+class TestFirsts(unittest.TestCase):
+    def test_the_board_gives_each_first_once(self) -> None:
+        cells = {
+            "AA:labor.annual-leave": "2027-02-01",
+            "AA:labor.minimum-wage": "2027-01-20",
+            "BB:labor.annual-leave": "2027-01-25",
+            "AA/town:labor.minimum-wage": "2027-01-21",
+            "ZZ:labor.annual-leave": "2027-01-01",
+        }
+        records = {cell: file_of(cell) for cell in cells}
+        shown = board(
+            ("AA", "iso-3166-1", [board_cell(c, s) for c, s in cells.items() if c[:3] == "AA:"]),
+            (
+                "AA/town",
+                "local",
+                [
+                    board_cell("AA/town:labor.annual-leave", None, done=False),
+                    board_cell("AA/town:labor.minimum-wage", "2027-01-21"),
+                ],
+            ),
+            (
+                "BB",
+                "iso-3166-1",
+                [
+                    board_cell("BB:labor.annual-leave", "2027-01-25"),
+                    board_cell("BB:labor.minimum-wage", None, done=False),
+                ],
+            ),
+            ("ZZ", "iso-3166-1", [board_cell("ZZ:labor.annual-leave", "2027-01-01")]),
+        )
+        found = ledger.new_firsts(shown, records)
+        self.assertEqual(
+            found,
+            [
+                First("AA/town:labor.minimum-wage", "first-done", 1, "2027-01-21"),
+                First("AA:labor.annual-leave", "completes-country", 1, "2027-02-01"),
+                First("AA:labor.minimum-wage", "first-done", 1, "2027-01-20"),
+                First("BB:labor.annual-leave", "first-done", 1, "2027-01-25"),
+            ],
+        )
+        for first in found:
+            records[first.cell] = ledger.reached(records[first.cell], first)
+        self.assertEqual(ledger.new_firsts(shown, records), [])
+        # Once BB's other cell is done, every cell of minimum wage in the total is done.
+        # Annual leave is not done in AA/town, so no first completes it.
+        shown["jurisdictions"][2]["cells"][1] = board_cell("BB:labor.minimum-wage", "2027-03-01")
+        records["BB:labor.minimum-wage"] = file_of("BB:labor.minimum-wage")
+        self.assertEqual(
+            ledger.new_firsts(shown, records),
+            [
+                First("BB:labor.minimum-wage", "completes-country", 1, "2027-03-01"),
+                First("BB:labor.minimum-wage", "completes-topic", 1, "2027-03-01"),
+            ],
+        )
+
+    def test_a_first_whose_revision_is_withdrawn_is_given_again(self) -> None:
+        cell, other = "AA:labor.minimum-wage", "AA:labor.annual-leave"
+        records = {cell: file_of(cell), other: file_of(other)}
+        records[cell] = ledger.reached(records[cell], First(cell, "first-done", 1, "2027-01-20"))
+        with self.assertRaisesRegex(LedgerError, "recorded twice"):
+            ledger.reached(records[cell], First(cell, "first-done", 1, "2027-01-20"))
+        with self.assertRaisesRegex(LedgerError, "about"):
+            ledger.reached(records[cell], First(other, "first-done", 1, "2027-01-20"))
+        shown = board(
+            ("AA", "local", [board_cell(other, "2027-02-01")]),
+            ("BB", "local", [board_cell("BB:labor.annual-leave", None, done=False)]),
+        )
+        self.assertEqual(ledger.new_firsts(shown, records), [])
+        records[cell] = ledger.withdrawn(records[cell], NEW_COMMIT, REVERT, "2027-02-02", "other")
+        self.assertEqual(
+            ledger.new_firsts(shown, records), [First(other, "first-done", 1, "2027-02-01")]
+        )
+        self.assertEqual(ledger.standing_firsts(records.values()), [])
+
+
+def work(kind: str, merged: str = REVIEW_COMMIT, publisher: str | None = None) -> Work:
+    """Return a piece of work for Zedland."""
+    return Work(kind, AUTHOR, merged, "2026-12-02T08:45:00Z", publisher, "example-agent", None)
+
+
+class TestJurisdiction(unittest.TestCase):
+    def test_the_example_keeps_every_rule(self) -> None:
+        record = ledger.read_jurisdiction(JURISDICTION_EXAMPLE.read_text(encoding="utf-8"))
+        self.assertEqual(record["jurisdiction"], "ZZ")
+        self.assertEqual(
+            ledger.jurisdiction_path("US-WA/seattle"), "jurisdictions/US-WA/seattle.json"
+        )
+        with self.assertRaises(LedgerError):
+            ledger.jurisdiction_path("../ZZ")
+
+    def test_work_is_added_in_the_order_it_is_recorded(self) -> None:
+        record = ledger.worked(None, "ZZ", work("source-guide"))
+        record = ledger.worked(record, "ZZ", work("importer", NEW_COMMIT, PUBLISHER))
+        self.assertEqual([entry["kind"] for entry in record["work"]], ["source-guide", "importer"])
+        self.assertEqual(record["work"][1]["publisher"], PUBLISHER)
+        self.assertIsNone(record["work"][0]["withdrawn"])
+        after = ledger.work_withdrawn(record, NEW_COMMIT, REVERT, "2026-12-03", "other")
+        self.assertEqual(after["work"][1]["withdrawn"]["commit"], REVERT)
+        self.assertIsNone(after["work"][0]["withdrawn"])
+
+    def test_work_that_does_not_fit_is_refused(self) -> None:
+        record = ledger.worked(None, "ZZ", work("source-guide"))
+        attempts: dict[str, Callable[[], object]] = {
+            "twice": lambda: ledger.worked(record, "ZZ", work("source-guide")),
+            "unknown kind": lambda: ledger.worked(record, "ZZ", work("translation")),
+            "importer alone": lambda: ledger.worked(record, "ZZ", work("importer", NEW_COMMIT)),
+            "guide with publisher": lambda: ledger.worked(
+                record, "ZZ", work("source-guide", NEW_COMMIT, PUBLISHER)
+            ),
+            "another place": lambda: ledger.worked(record, "ZZ/harbour", work("importer")),
+            "nothing to withdraw": lambda: ledger.work_withdrawn(
+                record, NEW_COMMIT, REVERT, "2026-12-03", "other"
+            ),
+            "withdrawn early": lambda: ledger.work_withdrawn(
+                record, REVIEW_COMMIT, REVERT, "2026-12-01", "other"
+            ),
+        }
+        for name, attempt in attempts.items():
+            with self.subTest(name), self.assertRaises(LedgerError):
+                attempt()
+
+
+class TestBranch(unittest.TestCase):
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.root = init(Path(self.temporary.name) / "repo")
@@ -243,16 +569,19 @@ class TestCommit(unittest.TestCase):
     def tearDown(self) -> None:
         self.temporary.cleanup()
 
-    def test_without_the_branch_nothing_is_written(self) -> None:
+    def test_without_the_branch_nothing_is_written_or_read(self) -> None:
         record = new_cell()
         self.assertIsNone(ledger.commit(self.root, {ledger.path_for(CELL): record}, "ledger"))
+        self.assertIsNone(ledger.read_branch(self.root))
         self.assertEqual(git(self.root, "branch", "--list", "ledger"), "")
 
-    def test_files_are_committed_on_the_branch_only(self) -> None:
+    def test_files_are_committed_on_the_branch_only_and_read_back(self) -> None:
         git(self.root, "branch", "ledger")
-        record = new_cell()
+        record = new_cell(cited("wage-act/3", ASKER))
+        guide = ledger.worked(None, "ZZ/harbour", work("source-guide"))
         path = ledger.path_for(CELL)
-        created = ledger.commit(self.root, {path: record}, "ledger: ZZ:labor.minimum-wage")
+        files = {path: record, ledger.jurisdiction_path("ZZ/harbour"): guide}
+        created = ledger.commit(self.root, files, "ledger: ZZ:labor.minimum-wage")
         assert created is not None
         self.assertEqual(git(self.root, "rev-parse", "ledger").strip(), created)
         self.assertEqual(git(self.root, "rev-parse", "HEAD").strip(), self.main)
@@ -262,15 +591,19 @@ class TestCommit(unittest.TestCase):
         self.assertEqual(
             git(self.root, "log", "-1", "--format=%an", "ledger").strip(), "github-actions[bot]"
         )
+        self.assertEqual(ledger.read_branch(self.root), files)
 
     def test_a_file_at_the_wrong_path_or_breaking_a_rule_is_refused(self) -> None:
         git(self.root, "branch", "ledger")
         record = new_cell()
         broken = {**record, "level": "L3"}
+        guide = ledger.worked(None, "ZZ", work("source-guide"))
         for files in (
             {"cells/ZZ/gov.head-of-state.term-limit.json": record},
             {"../outside.json": record},
             {ledger.path_for(CELL): broken},
+            {"jurisdictions/ZZ/harbour.json": guide},
+            {ledger.path_for(CELL): guide},
         ):
             with self.subTest(next(iter(files))), self.assertRaises(LedgerError):
                 ledger.commit(self.root, files, "ledger")

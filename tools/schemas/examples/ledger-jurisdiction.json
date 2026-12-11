@@ -1,0 +1,50 @@
+{
+  "schema": "ledger-jurisdiction/1",
+  "fixture": "Made up. ZZ, the accounts and the commits are invented. Zedland's source guide, its interaction record and the importer of its Office of Legislation's texts, the last merged in the text mirror; the interaction record's merge was reverted.",
+  "jurisdiction": "ZZ",
+  "work": [
+    {
+      "kind": "source-guide",
+      "publisher": null,
+      "account": {
+        "account_id": 9000000001,
+        "login": "zz-author"
+      },
+      "commit": "0b6a7d1f2e3c4b5a69788796a5b4c3d2e1f0a9b8",
+      "merged_at": "2026-11-30T15:02:11Z",
+      "agent": "example-agent",
+      "model": "example-model-a",
+      "withdrawn": null
+    },
+    {
+      "kind": "importer",
+      "publisher": "Zedland Office of Legislation",
+      "account": {
+        "account_id": 9000000005,
+        "login": "zz-importer"
+      },
+      "commit": "7f3e2d1c0b9a8f7e6d5c4b3a29180f7e6d5c4b3a",
+      "merged_at": "2026-12-02T08:45:00Z",
+      "agent": null,
+      "model": null,
+      "withdrawn": null
+    },
+    {
+      "kind": "interaction-record",
+      "publisher": null,
+      "account": {
+        "account_id": 9000000002,
+        "login": "zz-reviewer"
+      },
+      "commit": "e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d5e",
+      "merged_at": "2027-02-10T11:20:00Z",
+      "agent": "example-agent",
+      "model": "example-model-c",
+      "withdrawn": {
+        "date": "2027-02-12",
+        "commit": "f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d",
+        "reason": "other"
+      }
+    }
+  ]
+}

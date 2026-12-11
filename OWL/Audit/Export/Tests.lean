@@ -9,8 +9,9 @@ checkout.
 
 The second test prints the cases of Core's `Period` as the shape of a time rate lists them, which
 are also the `case` values the export writes for a period. The first writes the board of a small
-made-up registry with `boardFile`, and prints the counts of merged and done cells. The third
-reads made-up outcomes with `settlesOutcome`.
+made-up registry with `boardFile`, and prints the counts of merged and done cells, and of the
+disputes the ledger records. The third reads made-up outcomes with `settlesOutcome`, and the last
+reads the day a made-up cell reached its level with `sinceOf`.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
 two topics:
@@ -19,7 +20,8 @@ two topics:
 - `AA/town` has a cell merged with no level recorded, whose scope is known, and a cell done whose
   scope is not known;
 - `BB` has nothing merged;
-- `CC` has a cell done and an open one;
+- `CC` has a cell done and an open one, and its done cell's ledger file holds two disputes: one
+  open, and one rejected four days after it was checked;
 - `ZZ`, invented, has a cell merged with no level recorded and a cell done.
 -/
 
@@ -41,14 +43,28 @@ def place (id : String) : Place :=
   { id, folder := "OWL/World/" ++ id, entry := Json.mkObj [("own_law", .bool true)],
     sourceGuide := false }
 
-/-- A cell of `topic` merged in `p`, at `level` or with none recorded, done or not. -/
-def merged (p : Place) (topic : String) (level : Option String) (done : Bool) : Merged :=
+/-- A cell of `topic` merged in `p`, at `level` or with none recorded, done or not, with the
+ledger file `entry` if one is given. -/
+def merged (p : Place) (topic : String) (level : Option String) (done : Bool)
+    (entry : Option Json := none) : Merged :=
   let run : CellRun :=
     { folder := p.folder ++ "/Cells/Test", id := p.id ++ ":" ++ topic, jurisdiction := p.id,
       topic := topicDef topic, run := .null, localShape := .null, cases := #[], cites := #[] }
-  { run, place := p, toml := .null, entry := none, sources := #[], notes := .null, level,
-    isPartial := false, placeholder := false, settles := true, flags := #[], marks := #[], done,
-    humanPoints := 0, sourceTier := none, since := none }
+  { run, place := p, toml := .null, entry, sources := #[], notes := .null, level,
+    isPartial := false, placeholder := false, settles := true, disputed := false, flags := #[],
+    marks := #[], done, humanPoints := 0, sourceTier := none, since := none }
+
+/-- A dispute as the ledger records it: its issue, its outcome, and the days it was checked and
+decided. -/
+def dispute (issue : Nat) (outcome : String) (checked : String) (decided : Option String) :
+    Json :=
+  Json.mkObj [("issue", natJson issue), ("outcome", .str outcome), ("checked", .str checked),
+    ("decided", optionText decided)]
+
+/-- The ledger file of `CC`'s done cell, as far as the board reads it: its disputes. -/
+def disputed : Json :=
+  Json.mkObj [("disputes", .arr #[dispute 7 "open" "2025-12-01" none,
+    dispute 8 "rejected" "2025-11-20" (some "2025-11-24")])]
 
 /-- The cell of `topic` in `p`: what is merged there, if anything, and whether its scope is
 known. -/
@@ -64,7 +80,7 @@ def slots : Array Slot :=
     slot town "labor.minimum-wage" (merged town "labor.minimum-wage" none false),
     slot bb "labor.annual-leave" none, slot bb "labor.minimum-wage" none,
     slot cc "labor.annual-leave" none,
-    slot cc "labor.minimum-wage" (merged cc "labor.minimum-wage" (some "L2") true),
+    slot cc "labor.minimum-wage" (merged cc "labor.minimum-wage" (some "L2") true disputed),
     slot zz "labor.annual-leave" (merged zz "labor.annual-leave" (some "L2") true),
     slot zz "labor.minimum-wage" (merged zz "labor.minimum-wage" none false)]
 
@@ -93,6 +109,8 @@ def boardCounts : CommandElabM Unit := do
   let lines :=
     [s!"totals: {total ["cells"]} cells, {total ["merged_cells"]} merged, \
         {total ["done"]} done",
+      s!"disputes: {total ["disputes", "open"]} open, resolved in \
+        {total ["disputes", "median_days_to_resolve"]} days",
       s!"jurisdictions in the total: {jurisdictions "in_total"}, \
         {jurisdictions "with_merged_cells"} with merged cells, \
         {jurisdictions "started"} started"] ++
@@ -103,6 +121,7 @@ def boardCounts : CommandElabM Unit := do
 
 /--
 info: totals: 7 cells, 3 merged, 1 done
+disputes: 1 open, resolved in 4 days
 jurisdictions in the total: 4, 3 with merged cells, 1 started
 AA: 1 merged, 0 done of 2
 AA/town: 1 merged, 0 done of 1
@@ -185,5 +204,28 @@ empty list of outcomes: true
 -/
 #guard_msgs in
 #eval settled
+
+/-- A credit as the ledger records it. -/
+def credit (role : String) (account : Nat) (date : String) (withdrawn : Bool := false) : Json :=
+  Json.mkObj [("role", .str role), ("account", Json.mkObj [("account_id", natJson account)]),
+    ("revision", natJson 1), ("date", .str date),
+    ("withdrawn", if withdrawn then Json.mkObj [("reason", .str "other")] else .null)]
+
+/-- Log the day a made-up cell reached `L2`: its author's own review and a withdrawn cross-read
+come first, and neither counts. -/
+def reachedOn : CommandElabM Unit := do
+  let entry := Json.mkObj [("revision", natJson 1),
+    ("revisions", .arr #[Json.mkObj [("revision", natJson 1),
+      ("merged_at", .str "2027-01-06T10:31:05Z")]]),
+    ("contributors", .arr #[credit "author" 1 "2027-01-06", credit "reviewer" 1 "2027-01-07",
+      credit "reviewer" 2 "2027-01-08" true, credit "reviewer" 3 "2027-01-20"])]
+  logInfo s!"L1 since {(sinceOf entry "L1").getD "never"}, L2 since \
+    {(sinceOf entry "L2").getD "never"}"
+
+/--
+info: L1 since 2027-01-06, L2 since 2027-01-20
+-/
+#guard_msgs in
+#eval reachedOn
 
 end OWL.Audit.Export.Tests

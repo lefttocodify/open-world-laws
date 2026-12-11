@@ -16,9 +16,9 @@ Where an input is absent, the files say what the contract says an unknown is:
 - without the claims, `totals.claimed` is null, and so is every cell's `claim`.
 
 No record says yet which topics are stable, or who the stewards are, so every topic is
-provisional and every jurisdiction's list of stewards is empty. No record of disputes, re-reviews,
-data releases or audit samples exists yet either, so no cell is disputed or under re-review, and
-the counts of disputes, the last release and the audit are what the contract says before the first.
+provisional and every jurisdiction's list of stewards is empty. Disputes come from the ledger. No
+record of re-reviews, data releases or audit samples exists yet, so no cell is under re-review,
+and the last release and the audit are what the contract says before the first.
 -/
 
 namespace OWL.Audit.Export
@@ -237,6 +237,8 @@ structure Merged where
   placeholder : Bool
   /-- Whether it settles some answer, as `settlesOutcome` reads what its branches say. -/
   settles : Bool
+  /-- Whether a dispute of it is open, as the ledger records it. -/
+  disputed : Bool
   /-- Its flags, in the order of the flag list. -/
   flags : Array String
   /-- Its marks. -/
@@ -297,17 +299,22 @@ def fresh (m : Merged) (today : String) : Bool :=
 
 end Merged
 
-/-- The date a merged cell reached its level: the day its newest revision merged for `L1`, and
-the day of the first review of that revision that can raise it, a cross-read for `L2` and an
-expert's for `L3`, for the levels above, or the day it merged when no such review is recorded. -/
+/-- The date a merged cell reached its level: the day the revision it stands at merged for `L1`,
+and the day of the first review of that revision that raised it, for the levels above: a
+cross-read for `L2` and an expert's for `L3`, that stands and is not by one of the revision's
+writers. It is the day the revision merged when no such review is recorded. -/
 def sinceOf (entry : Json) (level : String) : Option String := do
   let number := field entry "revision"
   let revision ← (items entry "revisions").find? (field · "revision" == number)
   let merged := ((text revision "merged_at").splitOn "T").headD ""
   if level == "L1" then return merged
   let role := if level == "L3" then "expert" else "reviewer"
-  let reviews := (items entry "contributors").filter fun c =>
-    text c "role" == role && field c "revision" == number
+  let credits := (items entry "contributors").filter (field · "revision" == number)
+  let accountOf (c : Json) := field (field c "account") "account_id"
+  let writers := (credits.filter fun c =>
+    ["author", "refresher", "fixer"].contains (text c "role")).map accountOf
+  let reviews := credits.filter fun c =>
+    text c "role" == role && field c "withdrawn" == .null && !writers.contains (accountOf c)
   let dates := reviews.map (text · "date") |>.qsort (fun a b => decide (a < b))
   return dates[0]?.getD merged
 
@@ -384,16 +391,19 @@ def mergedOf (ctx : Context) (topics : Array TopicDef) (run : CellRun) : IO Merg
     | .str s => some s
     | _ => none
   let isPartial := field run.run "partial" == .bool true
+  let disputed := entry.any fun e => (items e "disputes").any (text · "outcome" == "open")
   let restricted := sources.any (text · "licence_class" == "restricted")
   let stale := entry.any fun e => match field e "review_due" with
     | .str due => decide (due < ctx.now.date)
     | _ => false
   let behind := topics.any fun t => t.id == run.topic.id && t.version > run.topic.version
-  let flags := [("partial", isPartial), ("stale", stale), ("restricted-source", restricted),
-    ("checklist-behind", behind)].filterMap fun (flag, on) => if on then some flag else none
+  let flags := [("partial", isPartial), ("stale", stale), ("disputed", disputed),
+    ("restricted-source", restricted), ("checklist-behind", behind)].filterMap fun (flag, on) =>
+    if on then some flag else none
   let newestNumber := (entry.map (field · "revision")).getD .null
   let dual := entry.any fun e => (items e "contributors").any fun c =>
-    text c "role" == "second-model" && field c "revision" == newestNumber
+    text c "role" == "second-model" && field c "revision" == newestNumber &&
+      field c "withdrawn" == .null
   let tiers := sources.map (text · "tier")
   let lowest := tiers.foldl (fun low t => match low with
     | some l => if tierRank t > tierRank l then some t else low
@@ -402,9 +412,9 @@ def mergedOf (ctx : Context) (topics : Array TopicDef) (run : CellRun) : IO Merg
     run, place, toml, entry, sources, level, isPartial, flags := flags.toArray,
     notes := if notes.trimAscii.isEmpty then .null else .str notes,
     placeholder := field run.run "placeholder" == .bool true,
-    settles := (items run.run "outcomes").any (settlesOutcome run.topic.answerShape),
+    settles := (items run.run "outcomes").any (settlesOutcome run.topic.answerShape), disputed,
     marks := #["provisional"] ++ (if dual then #["dual-model"] else #[]),
-    done := (level == some "L2" || level == some "L3") && !isPartial,
+    done := (level == some "L2" || level == some "L3") && !isPartial && !disputed,
     humanPoints := (items run.run "human_points").size, sourceTier := lowest,
     since := entry.bind fun e => level.bind (sinceOf e) }
 
@@ -565,6 +575,12 @@ def boardFile (ctx : Context) (topics : Array TopicDef) (slots : Array Slot)
   let landed := mergedIn.filter fun m =>
     m.revisions[0]?.any fun r => (text r "merged_at").startsWith today
   let tier (t : String) := natJson (countIf mergedIn (·.sourceTier == some t))
+  let disputes := mergedIn.foldl (fun acc m => acc ++ (m.entry.map (items · "disputes")).getD #[])
+    #[]
+  let resolved := disputes.filterMap fun d => do
+    let checked ← dayOfText (text d "checked")
+    let decided ← dayOfText (text d "decided")
+    return decided - checked
   let totals := Json.mkObj [("cells", natJson inTotal.size), ("done", natJson done),
     ("left", natJson (inTotal.size - done)),
     ("country_tier", Json.mkObj [("cells", natJson country.size),
@@ -589,7 +605,8 @@ def boardFile (ctx : Context) (topics : Array TopicDef) (slots : Array Slot)
     ("review_backlog", Json.mkObj [("waiting", natJson waiting.size),
       ("median_wait_days", optionNat (median waits))]),
     ("human_points", natJson (mergedIn.foldl (· + ·.humanPoints) 0)),
-    ("disputes", Json.mkObj [("open", natJson 0), ("median_days_to_resolve", .null)]),
+    ("disputes", Json.mkObj [("open", natJson (countIf disputes (text · "outcome" == "open"))),
+      ("median_days_to_resolve", optionNat (median resolved))]),
     ("corrections", Json.mkObj [("since_release", natJson (countIf corrections fun (m, _) =>
         inTotal.any (·.id == m.id))), ("last_release", .null)]),
     ("source_tiers", Json.mkObj [("official", tier "official"),
