@@ -15,6 +15,10 @@
 
 <!-- If a determined answer changes, this is a correction: give its reason. The ledger records it and the corrections feed shows it. Otherwise write "None". -->
 
+## Superseded cases
+
+<!-- Each case of a merged review that this change makes false, moved whole from that review's Cases.lean to superseded in its review.toml, with the reason and this pull request's number; or "None". Nothing else in a review changes. -->
+
 ## Model
 
 <!-- The agent and the model used. -->

@@ -74,7 +74,7 @@ class Submit(unittest.TestCase):
                     f"{submission.TEMPLATES}/{kind}.md": (TEMPLATES / f"{kind}.md").read_text(
                         encoding="utf-8"
                     )
-                    for kind in ("cell", "review")
+                    for kind in ("cell", "review", "amendment")
                 },
                 "tools/owl": "# the command\n",
             },
@@ -197,6 +197,30 @@ class Submit(unittest.TestCase):
         self.assertNotIn("<!-- the issue that assigned", output)
         self.assertNotIn("Pull request #", output)
         self.assertEqual(self.fake.created, [])
+
+    def test_an_amendment_lists_the_cases_it_supersedes(self) -> None:
+        read = self.base
+        worked = (test_owl_review.WORKED / "Cases.lean").read_text(encoding="utf-8")
+        merged = test_owl_review.review_files(test_owl_review.record(read))
+        self.base = owl_testing.commit(self.repo, {**owl_cells.CELL, **merged}, "the merged cell")
+        moved = test_owl_review.record(read, test_owl_review.supersede())
+        owl_testing.commit(
+            self.repo,
+            {
+                **test_owl_review.review_files(
+                    moved, cases=test_owl_review.without(worked, test_owl_review.LATER)
+                ),
+                owl_cells.ENCODING: "-- the encoding, amended\n",
+            },
+            f"fix(ZZ:labor.minimum-wage): amend the rate\n\n{TRAILERS}",
+        )
+        status, output = self.submit(kind="amendment", dry_run=True)
+        self.assertEqual(status, 0, output)
+        self.assertIn(
+            "## Superseded cases\n\n- `amended_rate_in_2028`, of review 1: A refresh gave "
+            "section 3 a new rate, which this case does not expect.\n",
+            output,
+        )
 
     def test_no_claim_no_pull_request(self) -> None:
         self.commit_cell()
