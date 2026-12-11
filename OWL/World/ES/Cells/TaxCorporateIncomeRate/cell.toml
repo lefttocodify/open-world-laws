@@ -1,0 +1,9 @@
+# Spain's corporate income tax rate cell. The Law 27/2014 on corporate income tax,
+# article 29 and the thirty-fourth and forty-fourth transitional provisions.
+schema = "cell-toml/1"
+id = "ES:tax.corporate-income-rate"
+topic = "tax.corporate-income-rate"
+topic_version = 1
+covers_from = "2015-01-01"
+languages = ["es"]
+needs = []
