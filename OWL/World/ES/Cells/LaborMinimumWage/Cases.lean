@@ -159,6 +159,27 @@ theorem hourly_domestic_in_2027 :
       some { rate := { amount := { minor := 1006, currency := "EUR" }, per := .hour } } := by
   decide +kernel
 
+/-- A domestic employee who works by the hour and lives out, with a salary fixed by days, on the
+last day of 2026: article 4.2 fixes that class's hourly minimum with no condition on how the salary
+is fixed, so its figure fires, 9,55 euros an hour. -/
+theorem hourly_domestic_prevails_over_by_days_in_2026 :
+    (cell.fire { year := 2026, month := 12, day := 31 }
+      { byDays := true, shortContract := false, hourlyDomestic := true }).1 = "hourly-domestic" ∧
+    (cell.fire { year := 2026, month := 12, day := 31 }
+      { byDays := true, shortContract := false, hourlyDomestic := true }).2.value? =
+      some { rate := { amount := { minor := 955, currency := "EUR" }, per := .hour } } := by
+  decide +kernel
+
+/-- The same worker on the last day of 2027: the hourly figure of article 4.2 fires, 10,06 euros
+an hour. -/
+theorem hourly_domestic_prevails_over_by_days_in_2027 :
+    (cell.fire { year := 2027, month := 12, day := 31 }
+      { byDays := true, shortContract := false, hourlyDomestic := true }).1 = "hourly-domestic" ∧
+    (cell.fire { year := 2027, month := 12, day := 31 }
+      { byDays := true, shortContract := false, hourlyDomestic := true }).2.value? =
+      some { rate := { amount := { minor := 1006, currency := "EUR" }, per := .hour } } := by
+  decide +kernel
+
 /-- A domestic employee by the hour on a short contract: article 4 does not say which figure
 prevails, so the answer is Core's conflict gap. -/
 theorem short_domestic_is_a_conflict :
