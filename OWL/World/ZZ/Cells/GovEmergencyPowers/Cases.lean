@@ -15,22 +15,29 @@ def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
 /-- The Government declares, and the declaration lapses unless the Assembly approves it within
 seven days by a majority of all members. -/
-theorem declared_by_the_government_and_approved_within_a_week :
+theorem declared_by_the_government_and_approved_within_seven_days :
     (cell.standard day2026).2.value?.map (·.declare.value?) =
       some (some
         [ .decision .cabinet,
-          .deadline { count := 7, unit := .day } .fails,
+          .deadline { count := 7, unit := .unqualifiedDay } .fails,
           .vote .legislature [majorityOfAllMembers] ]) := by
   decide +kernel
 
-/-- Seven days is the same deadline as a week. -/
-theorem seven_days_are_a_week :
+/-- Seven days as the text counts them are neither a week nor seven calendar days: article 70
+does not say which kind of day it counts, so its deadline converts into neither. -/
+theorem seven_days_as_counted_are_not_a_week :
     (cell.standard day2026).2.value?.map (fun a => Same.same a.declare
       (.determined
         [ .decision .cabinet,
           .deadline { count := 1, unit := .week } .fails,
           .vote .legislature [majorityOfAllMembers] ]
-        [a70approve])) = some true := by
+        [a70approve])) = some false ∧
+    (cell.standard day2026).2.value?.map (fun a => Same.same a.declare
+      (.determined
+        [ .decision .cabinet,
+          .deadline { count := 7, unit := .day } .fails,
+          .vote .legislature [majorityOfAllMembers] ]
+        [a70approve])) = some false := by
   decide +kernel
 
 /-- A declaration that the Assembly does not approve in time lapses: a deadline whose text stated
@@ -39,7 +46,7 @@ theorem lapses_unless_approved :
     (cell.standard day2026).2.value?.map (fun a => Same.same a.declare
       (.determined
         [ .decision .cabinet,
-          .deadline { count := 7, unit := .day } .unstated,
+          .deadline { count := 7, unit := .unqualifiedDay } .unstated,
           .vote .legislature [majorityOfAllMembers] ]
         [a70approve])) = some false := by
   decide +kernel
@@ -47,7 +54,7 @@ theorem lapses_unless_approved :
 /-- Thirty days at a time, renewed by three fifths of all members, with no limit in all. -/
 theorem thirty_days_renewable_without_limit :
     (cell.standard day2026).2.value?.map (·.lasts.value?) =
-      some (some { count := 30, unit := .day }) ∧
+      some (some { count := 30, unit := .unqualifiedDay }) ∧
     (cell.standard day2026).2.value?.map (·.renew.value?) =
       some (some [.vote .legislature [threeFifthsOfAllMembers]]) ∧
     (cell.standard day2026).2.value?.map (·.longest.value?) = some (some none) := by
