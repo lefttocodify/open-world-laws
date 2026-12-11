@@ -7,7 +7,8 @@ Article 56.1 of the Constitution makes the King the head of state, and article 9
 sanction the laws that the Cortes Generales pass within fifteen days, promulgate them and order
 their publication. No article lets the King refuse a law or return it, so there is no veto and
 nothing to override. Article 91 does not say whether its fifteen days are calendar days or working
-days, so the time is left to a person.
+days, and no provision says how they are counted, so the time is fifteen days as the text counts
+them.
 -/
 
 namespace OWL.World.ES.Cells.GovPowersVeto
@@ -40,10 +41,7 @@ def since1978 : Rule Local Answer :=
               override := .notApplicable
                 "The King must sanction and promulgate every law, so there is no veto to override."
                 [a91]
-              time := .undetermined
-                [.human a91 "quince días"
-                  "Whether the fifteen days are calendar days or working days: article 91 does \
-                    not say, and article 90.3 says días naturales where it means calendar days."] }
+              time := .determined { count := 15, unit := .unqualifiedDay } [a91] }
             [a56, a91] } }
 
 /-- Spain's veto cell. -/
