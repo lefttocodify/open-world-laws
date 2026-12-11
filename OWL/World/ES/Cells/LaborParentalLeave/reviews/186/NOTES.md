@@ -72,3 +72,62 @@ Thirty cases, written from the text alone:
 - on 26 November 2026 twenty weeks each or seventeen, and no longer nineteen (2).
 
 Before the encoding was opened the cases were checked against two stand-ins of the reader's own for the cell. All thirty hold against one that follows the reading above. Twenty-two fail against one that answers sixteen weeks for each parent on every day and for every local fact.
+
+## After the encoding was read
+
+All thirty cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases was made before the encoding was opened, and it is the first of this review's two commits.
+
+The cell answers as the cases expected. It has ten versions, each with a general branch and, but for the first, six exceptions: twins, triplets, four or more children, a disability, a hospital stay and pay above the ceiling. Each parent's leave is one part, paid at 100 per cent with no cap.
+
+- 13 November 2015 to 1 January 2016: the three fields undetermined, with a gap that names the Social Security Act of 1994, and for the other parent the Law 9/2009 as well.
+- 2 January 2016 to 4 July 2018: six weeks for the mother, ten shared, and the other parent undetermined with the gap on the Law 9/2009.
+- 5 July 2018 to 7 March 2019: the same, and five weeks for the other parent.
+- 8 to 31 March 2019: six weeks and ten, and the other parent undetermined with a gap that names the Real Decreto-ley 6/2019.
+- 1 April 2019 to 31 December 2019: twelve weeks, four shared, eight for the other parent. In 2020: fourteen, two and twelve.
+- 1 January 2021 to 30 July 2025, in two versions that answer alike, the second from 30 June 2023: sixteen weeks each, and `shared` is `noRule`.
+- From 31 July 2025 nineteen weeks each, and from 26 November 2026 twenty.
+
+Where the reader left a point open, the cell goes as follows. It counts the weeks that may be taken until the child is eight, so its answer is nineteen and twenty weeks, not seventeen. It gives `shared` as `noRule` from 1 January 2021. It gives the pay with no cap and has pay above the ceiling wait for the budget laws.
+
+Points that no case of the reader's pins:
+
+- The other parent's five weeks from 5 July 2018 to 7 March 2019. Here the reader reads the text otherwise than the cell. The seventh transitional provision of the Statute has one wording in the mirror, with no end, and it says that the leave of the first paragraph of article 48.7 is thirteen days «En tanto no entre en vigor la Ley 9/2009, de 6 de octubre». The cell has the other parent wait for that law's first day until 4 July 2018 and no longer from 5 July 2018, when article 48.7 says «durante cinco semanas», and its notes do not say why the wait ends there. The mirror does not say that the Law 9/2009 had come into force by 5 July 2018. The reader would have left that field undetermined on those days too, with the same gap. It is no mismatch, since the reader wrote no case on it; it is for the coordinator.
+- The two paid days of article 37.3 b) of the Statute until 7 March 2019. The cell's notes name them among what is left to a person; the list of five weeks does not hold them.
+- The answer from 8 to 31 March 2019, and the day the version of 30 June 2023 starts, on either side of which the cell answers alike.
+- The cell's first day: the reader's case on 13 November 2015 says only that no list can be written there.
+- Four or more children; twins, triplets and a disability outside 2 January 2016 and 1 January 2021; the two `human` blockers on whether the week of article 48.6 adds to the other parent's eight or twelve weeks in 2019 and 2020; and two local facts together, where the cell answers with Core's conflict.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites 43 quotes from 15 snapshots, and the reader listed 14 of them. The cell alone cites one: article 19 of the Act as worded on 1 January 2024, for pay above the ceiling from that day. The reader read it after the cases: its paragraph 2 keeps the words the cell quotes.
+
+The reader alone listed twelve, and `review.toml` says of each why it bears on the rule or does not: article 37 of the Statute in two wordings; article 48 as worded on 2 March 2023 and on 1 May 2025; article 177 of the Act in five wordings; article 183 as first worded; the Act's final provision; and its thirty-second transitional provision. The cell's notes name or describe all of them.
+
+## Citations
+
+Each of the cell's 43 quotes was searched for, whole, in its snapshot at the pinned commit `9d06deb7375a`. Each is there once as written. The quotes of article 48 give the figures the answer rests on in each wording: sixteen weeks and the six after the birth, the part the mother may pass on, the five weeks, sixteen weeks for each parent, nineteen and twenty. The quotes of the thirteenth transitional provision give the eight and twelve weeks and the four and two that the mother may give. The quotes of articles 179 and 185 of the Act give the 100 per cent. Each version cites the wording in force on its days.
+
+The first search that the cell's notes list was run again at `9d06deb7375a`, over the 33 norms, word by word. It names what the notes say: in the Statute articles 37, 45, 48, 48 bis, 53, 55 and 85 and the thirteenth transitional provision; in the Act articles 38 and 82 and the twelfth additional provision; and provisions of ten other norms, among them article 373 of the Organic Law 6/1985. The reader read the hits in article 48, in the thirteenth transitional provision and at the opening of article 48 bis, and did not read the others, so the reader did not check for itself that none of them gives the parents leave to share from 1 January 2021.
+
+## The mutation check
+
+`owl review --mutants` found 246 places to change and made 8 changes: the cell's first day one day later; the conditions of the twins and of the triplets of 2016 turned round; and five figures of those two exceptions, three lengths and two shares of pay, one unit up. All 8 were caught. The check runs the cell's cases and this review's against each change.
+
+This review's thirty cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, 57 in all: the first day one day later; each of the nine later versions starting a day later and a day earlier; twenty-nine lengths one week off, in the general branches of every version but the first and in the exceptions for twins, triplets and a disability of 2016 and of 2021; the other parent given four weeks on 2 January 2016, and two shared weeks given on 1 January 2021; and seven conditions of exceptions of 2016 and of 2021 switched off. They notice 45 and miss 12: the first day; the version of 2 January 2016 a day earlier; the versions of 5 July 2018 and of 8 March 2019 a day later and a day earlier; the version of 1 April 2019 a day earlier; the version of 30 June 2023 a day later and a day earlier; the other parent's five weeks of 5 July 2018 as six; and the mother's six weeks and the ten shared weeks of 8 to 31 March 2019. These are the points listed above that no case pins.
+
+The cell's own cases, run alone in the same way, were run against the first fifteen of these changes only, since each run took more than two minutes: the first day, and the versions up to that of 30 June 2023 a day later and a day earlier. They notice thirteen and miss the two on the version of 30 June 2023, on either side of which the cell answers alike. The other 42 changes were not run against the cell's own cases.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts and say `authentic: false`.
+- The Law 9/2009 and the day it came into force, the Real Decreto-ley 6/2019, the Social Security Act of 1994 and the budget laws: the mirror holds none, and the reader read none anywhere else.
+- The law in force before 13 November 2015, and the day the Statute came into force beyond the mirror's record.
+- Paragraphs 1 to 3 of article 48 where no later wording changes them; article 37 of the Statute beyond paragraph 3 b); articles 178, 180 to 182 and 184 of the Act beyond their openings and the differences between their wordings; the nineteenth additional provision of the Statute and the four additional provisions of the Act that the search names.
+- That no provision in the mirror gives the parents leave to share from 1 January 2021, beyond article 48 and its transitional provisions.
+- Adoption, single parents, the death of a parent or of the child, and the self-employed, which are outside the standard question.
+- The cell's own cases against 42 of the 57 single changes, as the section above says.
+- Independence: the cell and this reading are from the same account, and the reader had read the same author's other cells on the Statute and on the Act.
