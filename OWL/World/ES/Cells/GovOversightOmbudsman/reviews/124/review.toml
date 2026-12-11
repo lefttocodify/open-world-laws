@@ -11,7 +11,6 @@ commit = "135382b5def68090c7670b354a3913126f9e8776"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -212,3 +211,199 @@ jurisdiction = "ES"
 provision = "boe-a-1994-10830/articulo-189-quater"
 version = "2025-11-15"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its first paragraph asks that more than half of a chamber's members attend, which three fifths of all the members always meet; the cell's notes do not name it and the cell writes no quorum."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-72"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its second paragraph has the President of the Congress chair joint sessions under Standing Orders of the Cortes Generales, which the mirror does not hold; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-81"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It says what an organic law is and how it is passed, which is the law that article 54 sends to; the cell's notes do not name it and the delegation rests on article 54."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-70"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraph 1 c) makes the Defensor del Pueblo ineligible as a Deputy or a Senator; the cell's notes read it as no part of the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes read it, and the cell takes the day from the snapshot's version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-3"
+version = "1981-05-27"
+found_by = "reviewer"
+why = "It says who may be elected, any Spaniard of age in full enjoyment of civil and political rights; the cell's notes read it as no part of the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-4"
+version = "1981-05-27"
+found_by = "reviewer"
+why = "It has the Presidents of the two chambers attest the appointment and the holder take possession before both Bureaus; the cell's notes read them as acts the text obliges, which are not steps."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-7"
+version = "1981-05-27"
+found_by = "reviewer"
+why = "Its third paragraph takes a supervening incompatibility as a resignation and its second gives ten days to leave an incompatible post; the cell's notes read the first as no removal and the second as no step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-22"
+version = "1981-05-27"
+found_by = "reviewer"
+why = "Its third paragraph names the Commissions of the Congress and of the Senate of article 2, the name the cell gives the mover until 25 March 1992; the cell's notes take that name from article 2.6 and do not name article 22."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-10"
+version = "1992-03-26"
+found_by = "reviewer"
+why = "Its second paragraph gives the joint committee a longer name than article 2.2 does from 26 March 1992; the cell's notes do not name it and take the name from article 2.2."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-22"
+version = "1992-03-26"
+found_by = "reviewer"
+why = "Its third paragraph names the joint committee of article 2 from 26 March 1992, in the words the cell uses for the mover; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-204"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It is the system that article 205 applies to appointments by a qualified majority of the Congress's members, and its second paragraph lets each parliamentary group propose candidates; the cell's notes quote its fourth paragraph for the three fifths and do not speak of the groups' proposals."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-204"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes how the persons are named and keeps the groups' proposals and the three fifths; the cell's notes do not name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-205"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It applies the system of article 204, adapted to the law's requirements, to every appointment that a law gives to a qualified majority of the Congress's members; the cell's notes read it as changing no step and say that the cell does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-205"
+version = "2001-06-30"
+found_by = "reviewer"
+why = "From 30 June 2001 the same words are its first paragraph; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-205"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 ends the same words with the Congress alone; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-90"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "Its first paragraph counts in working days the periods that the Standing Orders set; the cell's notes read it as not reaching the organic law's ten days."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2000-06-16"
+found_by = "reviewer"
+why = "From 16 June 2000 it opens a period for the parliamentary groups' candidates whenever the Senate must choose persons for constitutional bodies under a law; the cell's notes say that no provision of the Senate's Standing Orders sets how the Senate ratifies, and name article 184 only as on the judges of the Constitutional Court."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2001-06-29"
+found_by = "reviewer"
+why = "The wording of 2001 adds a paragraph on the General Council of the Judiciary and keeps the first five; the cell's notes do not name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2007-11-23"
+found_by = "reviewer"
+why = "The wording of 2007 adds a paragraph on the judges of the Constitutional Court and keeps the first five; the cell's notes do not name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "The wording of 2025 takes the committee's opinion out of the fourth paragraph and keeps the rest; the cell's notes do not name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-185"
+version = "2000-06-16"
+found_by = "reviewer"
+why = "From 16 June 2000 it sets up the Comisión de Nombramientos, which may hear the candidates and reports on them to the Plenary; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-185"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "The wording of 2025 adds that the weighted vote governs the quorum too; the cell's notes do not name the article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-186"
+version = "2000-06-16"
+found_by = "reviewer"
+why = "From 16 June 2000 it has the Plenary vote by ballot with the majority that the Constitution or the laws ask in each case; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-186"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "The wording of 2025 allows a secret electronic vote and ends the procedure after a second vote without the majority; the cell's notes do not name the article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-69"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "Its second paragraph counts only working days unless a law or the Standing Orders say otherwise; the cell's notes quote it and leave open whether it reaches the twenty days."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-69"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "The wording of 2025 counts Saturdays as working days for the Senate; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-189-quater"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "It sends the Defensor's reports to the joint committee under another name; the cell's notes read it as on the reports."

@@ -100,3 +100,70 @@ Twenty-five cases, written from the text alone and committed with the provisions
 - The wording of 26 March 1992 changes only who proposes: the appointing, the confirming, the term and the removal that day are those of the day before.
 
 No case says that the answer leaves nothing open, and none looks at the name of a branch.
+
+## After the encoding was read
+
+All twenty-five cases hold, and they are in `Cases.lean` as they were committed before the encoding was read. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell has three versions. Until 26 May 1981 each of the five parts is delegated to the legislature on article 54. From 27 May 1981 only `other "Comisiones del Congreso y del Senado"` puts a name forward; the steps that appoint are a wait of ten days as the text counts them and the Congress's vote by at least three fifths of all its members; the steps that confirm are a deadline of twenty days as the text counts them, whose lapse fails, and the Senate's vote by the same share; the term is five years with no limit; and the one way to remove is for cause, the Congress's vote and then the Senate's, each by at least three fifths of all its members. From 26 March 1992 only `other "Comisión Mixta Congreso-Senado"` puts a name forward, and the rest is the same. The reader's cases expected the same: the joint committee's name is the first of the five spellings the cases allow, the cell writes no quorum and no hearing of the holder as a step, and the mover of the first wording is one `other` under a name that article 2.6 and article 22.3 of that wording give.
+
+On the points the reader's notes left open, the cell's notes come to the same view on the time before the organic law, on the ten and the twenty days and their unit, on the later rounds, on the acts of article 4, on serving again, on the order of the chambers in the removal, on the debate and the hearing, and on article 7.3.
+
+Two points the reader's notes left open are not in the cell's notes as the reader found them. Neither makes a case fail, and the reader does not settle either:
+
+- The Standing Orders of the Senate from 16 June 2000. The cell's notes say that no provision of them sets how the Senate ratifies the Defensor, and name article 184 as on the judges of the Constitutional Court, which is its wording of 10 May 1994. From 16 June 2000 articles 184 to 186 are a general procedure: «Cuando el Senado, conforme a la Constitución o a las leyes, haya de efectuar la propuesta de nombramiento, la designación o la elección de personas para ocupar cargos públicos en órganos constitucionales y otros órganos estatales», the groups present candidates, the Comisión de Nombramientos may hear them and reports to the Plenary, and the Plenary votes with «la mayoría exigida en cada caso por la Constitución o las leyes». These articles do not name the Defensor del Pueblo or a ratification, and the organic law gives the Senate one name to ratify, not candidates to choose among. Whether the committee's report is a step before the Senate's vote from that day, the texts do not say in terms. The cell's search of the Senate's Standing Orders used `designación de personas` and `nombramiento de personas`, which find nothing; `elección de personas` finds article 184 in its four wordings from 16 June 2000.
+- The parliamentary groups in the Congress. The cell's notes say that article 205 of the Standing Orders of the Congress applies the system of article 204 to this vote and changes no step, and that no text says who puts candidates before the committee. Article 204.2 lets each group propose candidates to the Plenary; article 205 applies the system «adaptado a la realidad de los puestos a cubrir y a los demás requisitos legales», and the organic law has the committee propose. The cell's notes do not speak of article 204.2. Whether a group may put a name to the Plenary beside the committee's, the texts do not say in terms.
+
+Both go to the coordinator with this review.
+
+## Provisions that only one side found
+
+The cell cites twelve quotes from five snapshots: article 54 of the Constitution, article 1 of the Organic Law 3/1981, its article 2 in both wordings and its article 5. The reader listed all five. The reader alone listed twenty-eight more, and `review.toml` says of each why it bears on the rule or does not: articles 70, 72, 79 and 81 of the Constitution and its final provision; articles 3, 4 and 7 of the Organic Law 3/1981, its article 22 in both wordings and its article 10 in the wording of 1992; articles 90, 204 and 205 of the Standing Orders of the Congress in each wording; and articles 69, 184, 185 and 186 of the Standing Orders of the Senate in each wording from 16 June 2000, with article 69 from 10 May 1994, and their article 189 quater.
+
+The cell's notes say what most of them say and come to the same view. They do not name articles 72, 79 and 81 of the Constitution, articles 10 and 22 of the Organic Law 3/1981, the second paragraph of article 204 of the Standing Orders of the Congress, or articles 184 to 186 of the Standing Orders of the Senate in their wordings from 16 June 2000; the last two are the points above. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list: article 162 of the Constitution; articles 6, 8 and 11 of the Organic Law 3/1981; articles 49 and 200 of the Standing Orders of the Congress and their repealing provision; the final provision of the Standing Orders of the Senate; and the hits of their searches in the other norms. The reader read each of these for this review, article 162 at the line that names the Defensor, but the repealing provision of the Standing Orders of the Congress and the final provision of those of the Senate, and did not list them.
+
+## Citations
+
+Each of the cell's twelve quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`. Eleven are there once as written. The twelfth, `a5causes`, is there once when a run of white space is read as one space: it runs over the third, fourth and fifth causes of article 5.1, which the snapshot sets in three paragraphs.
+
+- `a54`: article 54 of the Constitution, whole. It supports the office, that the Cortes Generales designate the holder, and the delegation of each part to an organic law.
+- `a1`: the first sentence of article 1 of the Organic Law 3/1981. It supports the office.
+- `a2term` and `a2term92`: the opening of article 2.1 in each wording. They support the five years.
+- `a2committees` and `a2propose`: article 2.2 and the first paragraph of article 2.3 in the wording of 27 May 1981. They support the two Commissions that propose, sitting together. Neither is in the wording of 26 March 1992.
+- `a2mixed92` and `a2propose92`: article 2.2 and the first sentence of article 2.3 in the wording of 26 March 1992. They support the joint committee and its name. Neither is in the wording of 27 May 1981.
+- `a2elect` and `a2elect92`: article 2.4, whole, in each wording. They support the ten days, the Congress's three fifths, the twenty days and the Senate's ratification by the same majority.
+- `a5causes`: the third, fourth and fifth causes of article 5.1. They support that the removal is for a cause the law states.
+- `a5vote`: article 5.2, whole. It supports the vote of each chamber by three fifths of its members, and that death, resignation and the end of the term are declared and not voted.
+
+The searches that the cell's notes report were run again at `a23bcefb8931`. `Defensor del Pueblo`, in all 28 norms, names the provisions the notes list. In the Standing Orders of the Senate, `tres quintos` names articles 156 and 184, `designación de personas` and `nombramiento de personas` name nothing, and `ratifica`, `Comisión Mixta` and `mayoría absoluta` name ten, seven and seventeen provisions, none of which names the Defensor del Pueblo but article 189 quater. In the Constitution and the Organic Law 3/1981, `reeleg` and `reelec` name nothing, `mandato` names articles 5, 6, 7 and 11 of the law, `sucesiv` its article 2, `nuevo Defensor` its articles 5 and 36 and `nueva designación` its article 5, and their hits in the Constitution are in articles that do not name the Defensor del Pueblo. None of the nine terms on counting days names a provision of the Organic Law 3/1981; article 5 of the Civil Code, article 185 of the Organic Law of the Judiciary and article 80 of the Organic Law of the Constitutional Court are among their hits. The other hits of those nine terms were counted by norm and not read.
+
+## The mutation check
+
+`owl review --mutants` found eight places to change and made eight changes. All eight were caught:
+
+- the three fifths, numerator one up: caught;
+- the ten days and the twenty days, each one up: caught, twice;
+- the five years, one up, in the second version and in the third: caught, twice;
+- the first day of each of the three versions, one day later: caught, three times.
+
+The check runs the cell's cases and this review's against each change.
+
+This review's cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, the same eight. They notice all eight.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The day the Organic Law 3/1981 came into force. No provision of it in the mirror says; the mirror's record gives 27 May 1981, and 26 March 1992 for the second wording of its article 2. The cell's notes say the same of the first.
+- The regulation of the Defensor's own office that article 34 of the Organic Law 3/1981 names, the Standing Orders of the Cortes Generales that article 72.2 of the Constitution names, the provisional Standing Orders of the Congress of 13 October 1977 and the Standing Orders of the Senate of 26 May 1982. The mirror holds none of them, so whether any of them says more on the proposal, the election, the ratification or the removal could not be read.
+- Whether articles 184 to 186 of the Standing Orders of the Senate, from 16 June 2000, reach the ratification, and whether the groups' proposals of article 204.2 of the Standing Orders of the Congress stand beside the committee's. The texts do not say in terms, and the reader settles neither.
+- Whether article 69.2 of the Standing Orders of the Senate counts the twenty days in working days. The cell's notes leave it open, and the convention given with the assignment writes the period in the law's own unit.
+- Who moves a removal under article 5.2. No text in the mirror says.
+- The hits of the searches beyond the provisions named above.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cited articles from `cell.toml`, the form of each part of the answer from the six conventions given with the assignment, and, from the lint's refusal of a name before the cases were committed, that the cell has a case on the joint committee's proposal from 26 March 1992.
