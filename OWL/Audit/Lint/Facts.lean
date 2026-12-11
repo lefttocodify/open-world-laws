@@ -562,7 +562,7 @@ partial def structureOf (d : Definition) (branch : Option Nat) (stx : Syntax) : 
     if ctor.target.isSome && !targetWritten d.scope (arg ctor.target) then
       factProblem d (arg ctor.target) "literal" "a delegated answer's target is written out: \
         `.tier` with a string literal, `.body` with an actor written out, such as `.legislature` \
-        or `(.other \"wage board\")`, or with a string literal, or `.below`"
+        or `(.other \"wage board\")`, or `.below`"
     let o : OutcomeAt :=
       { case := ctor.case, branch, basis, amounts, searched, place := d.spot stx }
     modify fun s => { s with facts := { s.facts with outcomes := s.facts.outcomes.push o } }
