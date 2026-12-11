@@ -88,3 +88,68 @@ Twenty-two cases, written from the text alone and committed with the provisions 
 - The day before the Constitution was published is outside the cell's coverage.
 
 No case says that an answer leaves nothing open, and none looks at the name of a branch.
+
+## After the encoding was read
+
+All twenty-two cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers, in each of its three versions, a vote of the Congress and a vote of the Senate, each by at least three fifths of all its members, then a wait of fifteen days as the text counts them. The way through the joint committee is the committee's initiative, the same two votes and the same wait. The way of article 167.2 is a vote of the Senate by more than half of all its members, a vote of the Congress by at least two thirds of all its members, and the wait. Every way with a referendum, asked for under article 167.3 or required by article 168.3, is undetermined with a `human` blocker on the majority by which the voters ratify. The versions differ in their citations alone. The reader's cases expected the same.
+
+On the points the reader's notes left open, the cell's notes come to the same view on the referendum's majority, on the time before 24 January 1980, on the three fifths before the Standing Orders, on the fifteen days and their count, on the Congress voting first, on the acts the text obliges, and on the two majorities for the new Senate's ratification. The cell writes no quorum beside a special majority, so the cases hold on their first form.
+
+Two things for a person, neither a mismatch:
+
+- The share behind the two thirds of article 167.2. The cell answers at least two thirds of all the members of the Congress, and its notes say that the reading is the cell's in every version, since article 146.4 of the Congress's Standing Orders repeats the Constitution's words. The reader's notes, written before the encoding was read, left the share open, and the reader's case holds for any base, so no case fails. What the mirror gives on it: article 167.2 says «por mayoría de dos tercios» and no more; article 168.1 says «por mayoría de dos tercios de cada Cámara» and article 147 of the Standing Orders «las dos terceras partes de los miembros de la Cámara» for the other two thirds; article 79.2 sets the majority of the members present where there is no special majority. Whether these words settle the share or leave it to a person, the reader did not decide.
+- The joint committee in the way of article 167.2. This was seen after the encoding was read, and no case of the reader's is on it. The cell's answer on that way starts at the Senate's vote and does not hold the joint committee's initiative, which its answer on the way through the committee does hold. Article 167.2 opens «De no lograrse la aprobación mediante el procedimiento del apartado anterior», which is the committee's text put to both chambers, and speaks of «el texto»; article 156.4 of the Standing Orders of the Senate, from 10 May 1994, says of the committee's text that «Si no se alcanzase dicho número, pero fuese votada favorablemente por la mayoría absoluta del Senado», the President tells the Congress's for article 167.2. Whether the committee's initiative is a step of that way too is for a person to decide; the cell's notes do not say why it is left out there.
+
+## Provisions that only one side found
+
+The cell cites eleven quotes from four snapshots: articles 167 and 168 of the Constitution, article 146 of the Standing Orders of the Congress in its wording of 1982 and article 156 of the Standing Orders of the Senate in its wording of 1994. The reader listed all four. The reader alone listed twenty-seven more, and `review.toml` says of each why it bears on the rule or does not: articles 62, 75, 79, 92, 166 and 169 of the Constitution and its final provision; articles 79 and 147 of the Standing Orders of the Congress, their first final provision and the wordings of 2025 of articles 146 and 147; articles 69, 93, 154, 157, 158 and 159 of the Standing Orders of the Senate, their final provision and the wordings of 2025 of articles 154 and 158; and articles 2, 7, 9, 16 and 18 of the organic law on the referendum and its fourth final provision.
+
+The cell's notes say what each of them says and come to the same view, but for two that they do not name and the answer does not need: article 79 of the Standing Orders of the Congress and article 93 of the Standing Orders of the Senate, each chamber's own statement of the ordinary majority. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list: article 62 b) of the Constitution, on the dissolution; articles 152 and 153 of the Standing Orders of the Senate, which the reader read and did not list; article 90 of the Standing Orders of the Congress and their repealing provision; articles 3, 4, 5, 8, 11 and 17 of the organic law on the referendum, which the reader read and did not list; article 87 of the electoral law; and articles 95 of the Constitution and 157 of the Standing Orders of the Congress, on the revision a treaty may need, which the reader's searches did not name.
+
+## Citations
+
+Each of the cell's eleven quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`, and each is there once:
+
+- `a167`: the first sentence of article 167.1 of the Constitution. It supports the two votes by three fifths.
+- `a167committee`: the second sentence of article 167.1. It supports the joint committee's initiative and the votes on its text.
+- `a167override`: article 167.2, whole. It supports the Senate's absolute majority and the Congress's two thirds, and says nothing of what the two thirds are a share of.
+- `a167referendum`: article 167.3, whole. It supports the fifteen days and the referendum on request, and it is the clause of the blocker on the referendum's majority.
+- `a168`, `a168new` and `a168referendum`: the three paragraphs of article 168, each whole. They support the exception for the parts article 168 names and its blocker.
+- `rc146`: article 146.2 of the Standing Orders of the Congress in its wording of 24 February 1982, whole. It supports that the three fifths are of the members of the Congress.
+- `rc146committee`: the second sentence of article 146.3. It supports the same majority for the joint committee's text. The words of both quotes are once in the wording of 31 July 2025, so the cell needs no later version, as its notes say.
+- `rs156`: article 156.1 of the Standing Orders of the Senate in its only wording, whole. It supports the three fifths of senators.
+- `rs156committee`: article 156.4, up to «dicho número». It supports the same majority for the joint committee's text in the Senate.
+
+The searches that the cell's notes report were run again at `a23bcefb8931` in all 28 norms. `reforma constitucional`, `revisión`, `paritaria`, `tres quintos`, `dos tercios`, `dos terceras partes`, `ratific` and `referéndum` name the provisions the notes list. The terms on counting days name what the notes say, as in review 109. The hits of `revisión` and `ratific` in the norms other than the Constitution, the two Standing Orders and the organic law on the referendum were not read one by one.
+
+## The mutation check
+
+`owl review --mutants` found fifteen places to change and made eight changes, the most it makes for one cell. All eight were caught:
+
+- the three fifths, numerator one up: caught;
+- the two thirds, numerator one up: caught;
+- the half of the absolute majority, numerator one up: caught;
+- the fifteen days, one up: caught;
+- the condition of the exception for a requested referendum, negated: caught;
+- the condition of the exception for the joint committee in each of the three versions, negated: caught, three times.
+
+The seven places it did not change are the conditions of the other four exceptions and the first day of each of the three versions.
+
+This review's cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, at all fifteen places. They notice twelve. They do not notice three: the condition of the joint committee's exception in the first version, negated, since no case of the reader's is on that way before 24 February 1982; and the first days of the second and third versions, each one day later, since the answers are the same on both sides of those days. The cell's own cases, run the same way against those three changes, notice each: `the_constitution_alone_until_23_february_1982` and four others the first, `the_standing_orders_of_the_congress_from_24_february_1982` the second, and `the_standing_orders_of_the_senate_from_10_may_1994` the third.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado and of the bulletins of the Cortes Generales. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The days the two chambers' Standing Orders came into force. Their final provisions tie them to a publication in the bulletins of the Cortes Generales, which the mirror does not hold; the mirror's records give 24 February 1982 and 10 May 1994.
+- The provisional standing orders of the Congress of 13 October 1977 and the Standing Orders of the Senate of 26 May 1982. The mirror does not hold them, so what they said of a reform's votes before 24 February 1982 and before 10 May 1994 could not be read.
+- The majority of the referendum beyond the text. The cell and the reader both leave it to a person; neither read unwritten law.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cited articles, the five parts, the three ways and the request for a referendum from `cell.toml` and `Local.lean` before the search, and the five conventions from the assignment, which settle the referendum's blocker, the wait, the joint committee's initiative and the two majorities of one vote.
