@@ -15,7 +15,7 @@ Under `OWL/World/` it knows these files, and rejects any other, and any link:
 - in a jurisdiction's folder, `jurisdiction.toml`, `SOURCES.md` and `Interactions.lean`;
 - in a cell's folder, `cell.toml`, `NOTES.md`, `Local.lean`, `Encoding.lean` and `Cases.lean`,
   all five required;
-- in a folder under a cell's `reviews/`, `Cases.lean` and `NOTES.md`.
+- in a folder under a cell's `reviews/`, `review.toml`, `Cases.lean` and `NOTES.md`.
 
 Outside `OWL/World/`, it knows the Lean files of `OWL/Core.lean`, `OWL/Core/`, `OWL/Topics/` and
 `OWL/Queries/`, and rejects any other file.
@@ -70,7 +70,7 @@ def cellFileRoles : List (String × String) :=
 
 /-- The role of each file a folder under `reviews/` may hold. -/
 def reviewFileRoles : List (String × String) :=
-  [("Cases.lean", "review-cases"), ("NOTES.md", "review-notes")]
+  [("review.toml", "review-toml"), ("Cases.lean", "review-cases"), ("NOTES.md", "review-notes")]
 
 /-- The role of each file a jurisdiction's folder may hold. -/
 def jurisdictionFileRoles : List (String × String) :=
