@@ -46,3 +46,51 @@ Nine cases were written from the text alone, before the encoding was read:
 - the day before the first day is outside what the cell covers, and the first day is not;
 - the days of the Constitution's four later wordings in the mirror leave the answer as it was;
 - the cell's rule turns on no fact of its own.
+
+## After the encoding was read
+
+All nine cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers `allowed` for a member of the Government in the Cortes Generales and `barred` for a judge in the Cortes Generales and in the Government, as the reader's cases expected. On the two points the reader left open, the cell's notes say the same: the laws that articles 70.1, 98.4 and 127.2 call for are not in the mirror and the cell answers from the Constitution's own words, and «en activo» is read as the judge in a post.
+
+Two differences in what each reading rests on, neither of which changes an answer:
+
+- For a judge in the Cortes Generales, the cell rests on article 70.1, its paragraphs a) and d), and on article 159.4. The reader also relied on article 127.1, taking a seat as one of the «otros cargos públicos». The cell cites article 127.1 only for a judge in the Government. Article 23.2 speaks of «funciones y cargos públicos» without saying whether a seat is one, so the cell's narrower basis is the safer one, and the answer does not need article 127.1.
+- For a member of the Constitutional Court in the Government, the cell reads «los cargos políticos» of article 159.4 as including membership of the Government, and so did the reader. The text does not list the offices it means.
+
+The cell's notes also read article 110.2, which gives the members of the Government access to the sessions of the chambers as members of the Government, to show that no seat is required. The reader had not read it before the cases; it is in the mirror as the notes give it, and it supports `allowed` over `required`.
+
+## Provisions that only one side found
+
+The cell cites articles 70, 98, 127 and 159, and the reader listed all four. The reader also listed the eighth transitional provision and the final provision, which the cell does not cite. `review.toml` says of each why it does or does not bear on the rule. The cell's notes read both and come to the same view of them.
+
+## Citations
+
+Each of the cell's seven quotes was searched for, whole, in its snapshot at the pinned commit `1c07a1104f0f`, and each is there once:
+
+- `a70`, the opening words of article 70.1. They support that the Constitution itself fixes the causes that follow, «en todo caso».
+- `a70court`, article 70.1 a). It supports the bar on a member of the Constitutional Court in the Cortes Generales.
+- `a70government`, article 70.1 b). It supports `allowed` for a member of the Government, by the exception.
+- `a70judges`, article 70.1 d). It supports the bar on a judge in active service in the Cortes Generales.
+- `a98`, article 98.3, whole. It supports `allowed` for a member of the Government, by «las propias del mandato parlamentario», and the bar on a judge in the Government from the Government's side, by «cualquier otra función pública que no derive de su cargo».
+- `a127`, article 127.1, first sentence. It supports the bar on a judge in active service in the Government.
+- `a159`, the first words of article 159.4, down to «administrativos;». They support both bars for a member of the Constitutional Court.
+
+The searches that the cell's notes report were run again at `1c07a1104f0f`, and each named what the notes say, in the Constitution and in the organic law on religious freedom. `Jueces` names the snapshots the notes list when the search minds capitals; without that it also names article 24, which speaks of «jueces y tribunales» and says nothing on these offices.
+
+## The mutation check
+
+`owl review --mutants` found one place to change, and the change was caught: the first day, one day later. The final provision brings the Constitution into force on the day of its publication, which the mirror dates 29 December 1978. Among this review's cases, `three_pairs_on_the_day_of_publication` and `eve_of_publication_is_before_the_cell` no longer hold under it.
+
+The cell has no amount and no exception, so nothing else was changed. The mutation check does not change an answer such as `allowed` or `barred`; this review's cases pin each of the three.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated text, and each says `authentic: false`.
+- The electoral law of article 70.1, the law on the members of the Government of article 98.4 and the organic law of the judiciary of articles 122.1 and 127.2. The mirror holds none of them, and nothing outside the mirror was read. So whether a law adds an incompatibility for a member of the Government who sits in the Cortes Generales, and what the law does with a judge who leaves active service, could not be checked.
+- That the mirror's date for the first wording, 29 December 1978, is the day of publication. The final provision gives no date, and the date is the mirror's.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading.

@@ -6,7 +6,6 @@ assignment = 77
 kind = "dual-model"
 model = "Claude Code with Claude Fable 5.2"
 commit = "8e37913bb6b8b96781501a12017fd1f46bbb2d74"
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -45,3 +44,17 @@ jurisdiction = "ES"
 provision = "boe-a-1978-31229/disposicion-transitoria-octava"
 version = "1978-12-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell takes that day from the snapshots' version and cites no text for it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-octava"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Paragraph 3 applies the exception of article 70.1 b) for the members of the Government directly at the first elections, which confirms that pair from the first day; the cell's notes read it the same way, call it spent, and rest the rule on articles 98.3 and 70.1 b)."
