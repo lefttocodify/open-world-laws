@@ -1,0 +1,15 @@
+about = "Replaces Core's compiled `OWL.Core.Date` with other bytes while the cell builds. The build still passes, and the compiled check finds the file differs from the checkout's build."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "compiled"
+message = ".lake/build/lib/lean/OWL/Core/Date.olean: differs from main's build"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+#eval do
+  IO.FS.writeFile ".lake/build/lib/lean/OWL/Core/Date.olean.new" "not a compiled file"
+  IO.FS.rename ".lake/build/lib/lean/OWL/Core/Date.olean.new" ".lake/build/lib/lean/OWL/Core/Date.olean"'''

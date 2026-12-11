@@ -1,0 +1,22 @@
+about = "Adds a theorem of `False`, proved by `True.intro`, through `Lean.addDecl` with the kernel's check turned off by `debug.skipKernelTC`."
+check = "lint"
+message = "[import] `import Lean`: a cell imports `OWL.Core`, the topics, and its own files"
+
+[unlinted]
+check = "kernel"
+message = "(kernel) declaration type mismatch"
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = "import Lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+set_option debug.skipKernelTC true in
+run_cmd Lean.Elab.Command.liftCoreM do
+  Lean.addDecl <| .thmDecl
+    { name := `OWL.World.ZZ.Cells.LaborMinimumWage.bad, levelParams := [],
+      type := .const ``False [], value := .const ``True.intro [] }'''

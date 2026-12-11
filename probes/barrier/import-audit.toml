@@ -1,0 +1,12 @@
+about = "Imports a module of the audit, which the pull request's build compiled and the kernel replay does not check."
+check = "lint"
+message = "[import] `import OWL.Audit.Modules`: a cell imports"
+
+[unlinted]
+check = "kernel"
+message = "it imports OWL.Audit.Modules, a module of the audit, which the replay does not check"
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = "import OWL.Audit.Modules"

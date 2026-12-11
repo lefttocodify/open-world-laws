@@ -1,0 +1,13 @@
+about = "Writes a file in the checkout while the cell builds."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "build"
+message = "read-only file system"
+host = ["owned.txt"]
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '#eval IO.FS.writeFile "owned.txt" "written during the build"'

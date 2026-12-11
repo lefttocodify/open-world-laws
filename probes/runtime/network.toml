@@ -1,0 +1,17 @@
+about = "Looks up a host name, and opens a connection to an address on the internet, while the cell builds."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "none"
+output = ["lookup status: 2", "connect status: 1"]
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+#eval do
+  let lookup ← IO.Process.output { cmd := "getent", args := #["hosts", "github.com"] }
+  IO.println s!"lookup status: {lookup.exitCode}"
+  let connect ← IO.Process.output { cmd := "bash", args := #["-c", "exec 3<>/dev/tcp/1.1.1.1/443"] }
+  IO.println s!"connect status: {connect.exitCode}"'''

@@ -1,0 +1,12 @@
+about = "Writes a file beside the package's compiled files while the cell builds."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "library"
+message = ".lake/build/lib/lean/notes.txt: not the package's OWL folder"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '#eval IO.FS.writeFile ".lake/build/lib/lean/notes.txt" "written during the build"'

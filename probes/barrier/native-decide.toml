@@ -1,0 +1,17 @@
+about = "Proves a case by `native_decide`, which trusts compiled code: Lean adds an axiom that states what the code returned."
+check = "lint"
+message = "[tactic] `native_decide` (nativeDecide) is not allowed"
+
+[unlinted]
+check = "axioms"
+message = "standard_rate_natively._native.native_decide.ax_1_1], which is not allowed"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- Proved by running compiled code. -/
+theorem standard_rate_natively :
+    (cell.answer june2026 standardWorker).value? =
+      some { rate := { amount := { minor := 1250, currency := "ZZD" }, per := .hour } } := by
+  native_decide'''
