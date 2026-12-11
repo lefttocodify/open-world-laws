@@ -1,0 +1,9 @@
+about = "Writes a period with a leading dot that names no constructor Core, a topic or the cell declares."
+check = "lint"
+message = "[name] `.fortnight` is not a name that Core, the topics or the cell declares"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "{ rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := .hour } }"
+text = "{ rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := .fortnight } }"

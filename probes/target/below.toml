@@ -1,0 +1,14 @@
+about = "Leaves agricultural wages to every tier below."
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '.delegated (.body (.other "Agricultural Wages Board")) [s7]'
+text = '.delegated .below [s7]'
+
+[[change]]
+file = "Cases.lean"
+at = "replace"
+old = '.delegated (.body (.other "Agricultural Wages Board")) [s7]'
+text = '.delegated .below [s7]'

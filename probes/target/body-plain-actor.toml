@@ -1,0 +1,14 @@
+about = "Leaves agricultural wages to the legislature, an actor with no fields."
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '.delegated (.body (.other "Agricultural Wages Board")) [s7]'
+text = '.delegated (.body .legislature) [s7]'
+
+[[change]]
+file = "Cases.lean"
+at = "replace"
+old = '.delegated (.body (.other "Agricultural Wages Board")) [s7]'
+text = '.delegated (.body .legislature) [s7]'
