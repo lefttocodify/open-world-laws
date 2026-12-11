@@ -13,7 +13,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from owllib import claimjob, claims
+from owllib import claimjob, claims, ids
 from owllib.claims import Grant
 from owllib.tests import owl_github, owl_testing
 from owllib.tests.owl_github import FakeGitHub, user
@@ -22,6 +22,7 @@ NOW = claims.parse_time(owl_github.NOW)
 CELL = "ZZ:labor.minimum-wage"
 FORM = f"### Cell\n\n{CELL}\n\n### Notes\n\n_No response_\n"
 EIGHT_DAYS_AGO = "2026-12-02T12:00:00Z"
+FOLDER = ids.cell_folder(CELL)
 
 
 def load_jobs() -> object:
@@ -86,6 +87,37 @@ class Claims(Job):
         self.assertEqual(self.fake.issues[second]["state"], "closed")
         self.assertEqual(self.fake.issues[second]["state_reason"], claims.NOT_PLANNED)
         self.assertIn(f"#{first}, an earlier claim, holds", self.fake.comments[second][-1]["body"])
+
+    def test_a_commit_on_the_claimants_pull_request_keeps_the_lease(self) -> None:
+        number = self.fake.add_issue(f"Claim: {CELL}", labels=["claim"], created_at=EIGHT_DAYS_AGO)
+        self.grant(number)
+        files = [f"{FOLDER}/Encoding.lean"]
+        self.fake.pulls.append(owl_github.pull(40, files=files, created=EIGHT_DAYS_AGO))
+        self.fake.commit_dates[owl_github.head(40)] = "2026-12-09T12:00:00Z"
+        self.run_job()
+        self.assertEqual(self.fake.writes(), [])
+        self.assertIn(claims.GRANTED, self.fake.labels(number))
+
+    def test_a_head_commit_is_read_only_where_it_dates_a_claim(self) -> None:
+        number = self.fake.add_issue(f"Claim: {CELL}", labels=["claim"])
+        self.grant(number, at=owl_github.NOW)
+        other = "OWL/World/JP/Cells/LaborMinimumWage/cell.toml"
+        self.fake.pulls += [
+            owl_github.pull(40, files=[f"{FOLDER}/Encoding.lean"]),
+            owl_github.pull(41, author="ben", files=[f"{FOLDER}/Encoding.lean"]),
+            owl_github.pull(42, files=[other]),
+        ]
+        self.fake.commit_dates[owl_github.head(40)] = owl_github.NOW
+        self.run_job()
+        read = [call.arguments[3] for call in self.fake.calls if "/commits/" in call.arguments[3]]
+        self.assertEqual(read, [f"repos/{owl_github.REPOSITORY}/commits/{owl_github.head(40)}"])
+
+    def test_the_pull_requests_are_listed_without_their_commits(self) -> None:
+        self.run_job()
+        [listing] = [call.arguments for call in self.fake.calls if call.method == "pr list"]
+        fields = listing[listing.index("--json") + 1].split(",")
+        self.assertNotIn("commits", fields)
+        self.assertIn("headRefOid", fields)
 
     def test_a_lapsed_claim_is_expired(self) -> None:
         number = self.fake.add_issue(f"Claim: {CELL}", labels=["claim"], created_at=EIGHT_DAYS_AGO)

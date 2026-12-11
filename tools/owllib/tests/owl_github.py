@@ -19,6 +19,11 @@ from owllib.github import GitHub, Result
 REPOSITORY = "lefttocodify/open-world-laws"
 BOT = {"login": "github-actions[bot]", "type": "Bot"}
 NOW = "2026-12-10T12:00:00Z"
+TOO_MANY_NODES = (
+    "GraphQL: By the time this query traverses to the authors connection, it is requesting"
+    " up to 1,000,000 possible nodes which exceeds the maximum limit of 500,000."
+)
+"""What GitHub answers to `gh pr list` asked for commits, whatever the number of pull requests."""
 
 
 def user(login: str) -> dict[str, str]:
@@ -58,6 +63,8 @@ class FakeGitHub:
     account_ids: dict[str, int] = field(default_factory=dict)
     """The numeric id of each issue author's account; 0 where none is given."""
     commit_pulls: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    commit_dates: dict[str, str] = field(default_factory=dict)
+    """The committer's date of each commit that `commits/<sha>` finds, by its hash."""
     statuses: list[dict[str, Any]] = field(default_factory=list)
     merges: list[tuple[str, ...]] = field(default_factory=list)
     calls: list[Call] = field(default_factory=list)
@@ -119,10 +126,13 @@ class FakeGitHub:
         return self.api(arguments, stdin)
 
     def pr_list(self, arguments: Sequence[str]) -> Result:
-        """Answer `gh pr list`."""
+        """Answer `gh pr list` with the fields it asks for, and refuse commits as GitHub does."""
+        asked = arguments[arguments.index("--json") + 1].split(",")
+        if "commits" in asked:
+            return Result(1, "", TOO_MANY_NODES)
         author = arguments[arguments.index("--author") + 1] if "--author" in arguments else None
         found = [pull for pull in self.pulls if author is None or pull["author"]["login"] == author]
-        return Result(0, json.dumps(found), "")
+        return Result(0, json.dumps([{key: pull[key] for key in asked} for pull in found]), "")
 
     def api(self, arguments: Sequence[str], stdin: str | None) -> Result:
         """Answer `gh api`."""
@@ -176,6 +186,8 @@ class FakeGitHub:
             return self.issues[number]
         if parts[0] == "commits" and parts[2:] == ["pulls"] and method == "GET":
             return self.commit_pulls.get(parts[1], [])
+        if parts[0] == "commits" and len(parts) == 2 and method == "GET":
+            return self.commit(parts[1])
         if parts[0] == "statuses" and method == "POST":
             self.statuses.append({"sha": parts[1], **body})
             return body
@@ -210,6 +222,13 @@ class FakeGitHub:
             return issue["labels"]
         return Result(1, "", f"gh: Not Found (HTTP 404) {method} {path}")
 
+    def commit(self, sha: str) -> dict[str, Any] | Result:
+        """Answer a commit, as `commits/<sha>` gives it, or the error for one not found."""
+        if sha not in self.commit_dates:
+            return Result(1, "", f"gh: No commit found for SHA: {sha} (HTTP 422)")
+        date = self.commit_dates[sha]
+        return {"sha": sha, "commit": {"committer": {"name": "ana", "date": date}}}
+
     def list_issues(self, values: Mapping[str, str]) -> list[dict[str, Any]]:
         """Answer a list of issues, filtered as the REST API filters it."""
         wanted = {label for label in values.get("labels", "").split(",") if label}
@@ -228,17 +247,21 @@ class FakeGitHub:
         return found
 
 
+def head(number: int) -> str:
+    """Return the hash of the head commit of a pull request that `pull` makes."""
+    return f"{number:040x}"
+
+
 def pull(  # noqa: PLR0913  (each is one field of the pull request)
     number: int,
     *,
     author: str = "ana",
     files: Sequence[str] = (),
-    committed: str = NOW,
     created: str = NOW,
     checks: Sequence[Mapping[str, Any]] = (),
     bot: bool = False,
 ) -> dict[str, Any]:
-    """Return an open pull request in the shape `gh pr list` gives."""
+    """Return an open pull request in the shape `gh pr list` gives, with the fields it asks."""
     return {
         "number": number,
         "title": f"Pull request {number}",
@@ -246,8 +269,8 @@ def pull(  # noqa: PLR0913  (each is one field of the pull request)
         "author": {"login": author, "is_bot": bot},
         "createdAt": created,
         "files": [{"path": path} for path in files],
-        "commits": [{"committedDate": committed}],
         "statusCheckRollup": list(checks),
+        "headRefOid": head(number),
     }
 
 

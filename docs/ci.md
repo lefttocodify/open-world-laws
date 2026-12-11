@@ -189,6 +189,8 @@ It assigns an account that holds GOVERNANCE.md's Reviewer role, with the numbers
 
 So today the job assigns only invited accounts, and its refusal says so. Until the ledger records who wrote each cell, a cell's author is the author of the pull request that merged the commit that added its `cell.toml`; the ledger replaces this once it does. That an issue assigned a review to the account that opens its pull request is not checked yet: the review check flags each new review for a person, and the verdict can read the marker once it checks it.
 
+A pull request counts as activity on a claim or an assignment from when it was opened and from its head commit's date. The jobs read that date only for the holder's pull requests on the cell's or the review's folder, one call each: `gh pr list` cannot ask for commits, since GitHub refuses that query as reaching too many nodes, however few pull requests are open.
+
 ## The ledger
 
 The ledger holds what no contributor may write: each merged cell's level, revisions, the mirror commit it was checked against and when, and the credit for the work. It lives on its own branch, `ledger`, in the format of contract `ledger/1` (`tools/schemas/README.md`). The trusted stage writes it after a merge with `owllib.ledger`, which has tests. That code commits on top of the branch and does nothing while the branch does not exist.

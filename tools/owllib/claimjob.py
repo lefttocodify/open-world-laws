@@ -12,11 +12,12 @@ waits, and the next run decides it again.
 from __future__ import annotations
 
 from collections.abc import Callable, Iterable, Mapping, Sequence
+from dataclasses import replace
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from owllib import claims, world
+from owllib import claims, ids, world
 from owllib.claims import Check, Comment, Issue, PullRequest, Record
 from owllib.github import GitHub
 
@@ -80,20 +81,40 @@ def check_from(data: Mapping[str, Any]) -> Check:
 
 
 def pull_from(data: Mapping[str, Any]) -> PullRequest:
-    """Read a pull request as `gh pr list` gives it."""
+    """Read a pull request as `gh pr list` gives it, without the date of its head commit."""
     author = data.get("author") or {}
     login = str(author.get("login") or "")
-    commits = data.get("commits") or []
-    committed = commits[-1].get("committedDate") if commits else None
     return PullRequest(
         number=int(data["number"]),
         author=login,
         bot=is_bot(login, author.get("is_bot")),
         created_at=claims.parse_time(str(data["createdAt"])),
-        head_date=claims.parse_time(str(committed)) if committed else None,
+        head_date=None,
         files=tuple(str(item["path"]) for item in data.get("files") or []),
         checks=tuple(check_from(item) for item in data.get("statusCheckRollup") or []),
     )
+
+
+def dated(
+    github: GitHub, items: Iterable[Mapping[str, Any]], holders: Mapping[str, Sequence[str]]
+) -> list[PullRequest]:
+    """Read open pull requests, with the date of the head commit where it dates activity.
+
+    A pull request is activity on a lease when its author holds the lease and it changes
+    a file in the lease's folder: `holders` maps each holder's login, in lower case, to
+    those folders, each ending in a slash. The head commit of such a pull request is read
+    alone, one call each, since `gh pr list` cannot ask for commits (owllib.github).
+    """
+    pulls: list[PullRequest] = []
+    for item in items:
+        pull = pull_from(item)
+        folders = tuple(holders.get(pull.author.lower(), ()))
+        head = str(item.get("headRefOid") or "")
+        if head and folders and any(path.startswith(folders) for path in pull.files):
+            date = github.commit_date(head)
+            pull = replace(pull, head_date=claims.parse_time(date) if date else None)
+        pulls.append(pull)
+    return pulls
 
 
 def is_claim_data(data: Mapping[str, Any]) -> bool:
@@ -101,11 +122,13 @@ def is_claim_data(data: Mapping[str, Any]) -> bool:
     return str(data.get("title") or "").startswith(claims.TITLE) or claims.CLAIM in labels_of(data)
 
 
-def gather(github: GitHub, now: datetime) -> tuple[list[Issue], list[PullRequest]]:
+def gather(
+    github: GitHub, now: datetime, bots: Sequence[str]
+) -> tuple[list[Issue], list[PullRequest]]:
     """Read the open claims, the claims closed lately while granted, and the open pulls.
 
     Comments are read only for granted claims, where the grant and the claimant's
-    activity are.
+    activity are, and a head commit only for a claimant's pull request on the cell.
     """
     found = [item for item in github.issues("open") if is_claim_data(item)]
     found += github.issues("closed", [claims.GRANTED], since=claims.stamp(now - RECENT))
@@ -116,8 +139,14 @@ def gather(github: GitHub, now: datetime) -> tuple[list[Issue], list[PullRequest
         )
         for item in found
     ]
-    pulls = [pull_from(item) for item in github.open_pulls()]
-    return issues, pulls
+    holders: dict[str, list[str]] = {}
+    for issue in issues:
+        held = issue.is_open and issue.outcome == claims.GRANTED
+        grant = claims.grant_of(issue, bots) if held else None
+        if grant is not None:
+            folder = f"{ids.cell_folder(grant.cell)}/"
+            holders.setdefault(issue.author.lower(), []).append(folder)
+    return issues, dated(github, github.open_pulls(), holders)
 
 
 def records(github: GitHub) -> Callable[[str], Record]:
@@ -168,7 +197,7 @@ def run(  # noqa: PLR0913  (each is one input of the job)
         GitHubError: a call to GitHub failed; what was applied before it stays.
     """
     current = world.read(root)
-    issues, pulls = gather(github, now)
+    issues, pulls = gather(github, now, bots)
     actions = claims.plan(
         github.repository,
         issues,

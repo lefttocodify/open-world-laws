@@ -17,7 +17,10 @@ from typing import Any
 
 REPOSITORY = "lefttocodify/open-world-laws"
 PAGE = "100"
-PULL_FIELDS = "number,title,isDraft,author,createdAt,files,statusCheckRollup,commits"
+PULL_FIELDS = "number,title,isDraft,author,createdAt,files,statusCheckRollup,headRefOid"
+"""What `gh pr list` reads of each open pull request. Not its commits: gh asks for up to 100
+authors of each of up to 100 commits of each of 100 pull requests a page, which GitHub refuses
+as more nodes than a query may reach, however few pull requests are open."""
 PULL_LIMIT = "1000"
 NOT_FOUND = "HTTP 404"
 
@@ -170,7 +173,7 @@ class GitHub:
         self.send("PATCH", self.path("pulls", number), {"state": "closed"})
 
     def open_pulls(self, author: str | None = None) -> list[Any]:
-        """Return the open pull requests, with their files, commits and checks."""
+        """Return the open pull requests, with their files, their checks and their head commit."""
         arguments = ["pr", "list", "--repo", self.repository, "--state", "open"]
         if author:
             arguments += ["--author", author]
@@ -192,6 +195,16 @@ class GitHub:
             GitHubError: there is none, with HTTP 404 in its message, or the call failed.
         """
         return self.get(f"users/{urllib.parse.quote(login, safe='')}")
+
+    def commit_date(self, sha: str) -> str | None:
+        """Return when a commit was made, as its committer's date says; None if it gives none.
+
+        Raises:
+            GitHubError: the call failed, as it does for a commit that GitHub cannot find.
+        """
+        data = self.get(self.path("commits", sha))
+        date = ((data.get("commit") or {}).get("committer") or {}).get("date")
+        return str(date) if date else None
 
     def commit_pulls(self, sha: str) -> list[Any]:
         """Return a commit's pull requests: for a commit of main, the one that merged it."""

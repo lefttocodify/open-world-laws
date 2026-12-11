@@ -230,6 +230,36 @@ class Lease(Job):
         self.assertEqual(self.fake.labels(number), {"review", assignments.EXPIRED})
         self.assertEqual(self.fake.issues[number]["state"], "closed")
 
+    def test_a_commit_on_the_readers_pull_request_keeps_the_lease(self) -> None:
+        number = self.request("ana", created_at=EIGHT_DAYS_AGO)
+        self.assign(number, JP, "ana")
+        files = [f"{ids.cell_folder(JP)}/reviews/{number}/review.toml"]
+        self.fake.pulls.append(owl_github.pull(40, files=files, created=EIGHT_DAYS_AGO))
+        self.fake.commit_dates[owl_github.head(40)] = "2026-12-09T12:00:00Z"
+        self.run_job()
+        self.assertEqual(self.fake.writes(), [])
+        self.assertIn(assignments.ASSIGNED, self.fake.labels(number))
+
+    def test_a_head_commit_is_read_only_where_it_dates_an_assignment(self) -> None:
+        number = self.request("ana")
+        self.assign(number, JP, "ana", at=owl_github.NOW)
+        folder = f"{ids.cell_folder(JP)}/reviews/{number}"
+        self.fake.pulls += [
+            owl_github.pull(40, files=[f"{folder}/review.toml"]),
+            owl_github.pull(41, author="ben", files=[f"{folder}/review.toml"]),
+            owl_github.pull(42, files=[f"{ids.cell_folder(JP)}/Encoding.lean"]),
+        ]
+        self.fake.commit_dates[owl_github.head(40)] = owl_github.NOW
+        self.run_job()
+        read = [call.arguments[3] for call in self.fake.calls if "/commits/" in call.arguments[3]]
+        self.assertEqual(read, [f"repos/{owl_github.REPOSITORY}/commits/{owl_github.head(40)}"])
+
+    def test_without_an_assignment_no_pull_request_is_read(self) -> None:
+        self.request("ana")
+        self.fake.pulls.append(owl_github.pull(40))
+        self.run_job()
+        self.assertNotIn("pr list", [call.method for call in self.fake.calls])
+
     def test_one_whose_review_is_on_main_is_done(self) -> None:
         number = self.request("ana", created_at=EIGHT_DAYS_AGO)
         self.assign(number, JP, "ana")
