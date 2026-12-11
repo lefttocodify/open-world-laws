@@ -25,8 +25,16 @@ A merged cell cites a provision, and the text mirror at the pinned commit holds 
 
 4. If the wording changed what the cell answers, add a version of the rule from the new version's date, citing the new wording, and give the version before it a `stop` on the day before, as [docs/cells.md](../../docs/cells.md#dated-versions) shows. If the wording changed nothing the cell answers, say so in the notes and change no rule. Add cases for the first day of the new version, and update `NOTES.md`.
 
-5. Check, commit and open the pull request as a draft, as in [write-cases](../write-cases/SKILL.md), with `owl check --kind refresh` and the template `.github/PULL_REQUEST_TEMPLATE/refresh.md`, whose first line is `# Refresh`. It lists each provision with its old and new version dates, and whether its text changed. The pull request changes only the cell's folder, outside `reviews/`.
+5. Build with `lake build --wfail`. The cases of the cell's merged reviews, in its `reviews/`, are built with the cell, so a case that your change makes false fails the build. Never reword it. Where the new wording gives another answer than the case expects, move the case out of the review:
+
+   ```sh
+   tools/owl review <cell id> --assignment <the review's folder name> --score
+   ```
+
+   It lists each case of that review that fails, with its statement on one line. Take the theorem, with its doc comment, out of the review's `Cases.lean`. At the end of its `review.toml`, add a `[[superseded]]` table with `case`, its name; `statement`, as `--score` writes it; `reason`, what the new wording changed that the case no longer matches; and `pull_request`, this pull request's number, `0` until the pull request is open. Change nothing else in the review. Where a case fails for any other reason, your change is wrong: fix the change instead.
+
+6. Check, commit and open the pull request as a draft, as in [write-cases](../write-cases/SKILL.md), with `owl check --kind refresh` and the template `.github/PULL_REQUEST_TEMPLATE/refresh.md`, whose first line is `# Refresh`. It lists each provision with its old and new version dates, and whether its text changed, and each case it moved to `superseded`. The pull request changes only the cell's folder, and in `reviews/` only the cases step 5 moved. Once it is open, write its number in each `pull_request` that step 5 left at `0`, and push again. The review check flags a pull request that moves a case, for a person to confirm.
 
 ## Done when
 
-Every provision the cell cites has been compared with the newest version in the pinned mirror; the cell has a version for each new wording that changes its answer, with cases on its first day; and the draft pull request is open with no failure in `owl check --kind refresh`.
+Every provision the cell cites has been compared with the newest version in the pinned mirror; the cell has a version for each new wording that changes its answer, with cases on its first day; each case of a merged review that the new wording made false is in that review's `superseded`, with this pull request's number; and the draft pull request is open with no failure in `owl check --kind refresh`.
