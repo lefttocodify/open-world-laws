@@ -1,0 +1,10 @@
+# Spain's emergency-powers cell. The Constitution of 1978, articles 55, 79 and 116, the Organic
+# Law 4/1981, articles 13, 14 and 15, and the Standing Orders of the Congress of 1982, articles 78
+# and 79.
+schema = "cell-toml/1"
+id = "ES:gov.emergency-powers"
+topic = "gov.emergency-powers"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
