@@ -42,3 +42,13 @@ needs = ["Core", "Topics"]
 # Loading the syntax of Core and the topics runs Lean's own start-up code, some of
 # it through Lean's interpreter, which needs the program's symbols exported.
 supportInterpreter = true
+
+# The data export, docs/export.md. It loads the compiled modules of Core, the
+# topics and the jurisdictions, so `lake exe` builds those three first, and it
+# runs every cell in Lean's interpreter, which needs the program's symbols
+# exported.
+[[lean_exe]]
+name = "owl-export"
+root = "OWL.Audit.Export.Main"
+needs = ["Core", "Topics", "World"]
+supportInterpreter = true

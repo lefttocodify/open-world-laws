@@ -35,7 +35,7 @@ with status 1 when it finds a problem, and 2 when it could not run.
   cell, and each that fails is shown with the cell's answer. It loads the cell from the build, so
   the cell is built first. `OWL.Audit.Score` says how.
 
-The data export will be a command beside them.
+The data export is a program of its own, `owl-export`, in `OWL.Audit.Export.Main`.
 -/
 
 namespace OWL.Audit
