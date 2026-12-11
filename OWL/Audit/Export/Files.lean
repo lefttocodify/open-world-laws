@@ -434,7 +434,7 @@ def cellFile (ctx : Context) (m : Merged) (scopeKnown inTotal : Bool) : Except S
     ("in_total", .bool inTotal), ("trust", m.trust), ("answer_type", topic.answerShape),
     ("local_type", m.run.localShape), ("answer", answer), ("rule", field m.run.run "rule"),
     ("human_points", field m.run.run "human_points"), ("cases", .arr m.run.cases),
-    ("sources", .arr m.sources), ("notes", m.notes),
+    ("reviews", .arr m.run.reviews), ("sources", .arr m.sources), ("notes", m.notes),
     ("contributors", .arr ((m.entry.map (items · "contributors")).getD #[])),
     ("revisions", .arr m.revisions), ("currencies", ← currenciesJson ctx [answer])])
 

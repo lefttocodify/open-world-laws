@@ -210,6 +210,12 @@
       "review": "12"
     }
   ],
+  "reviews": [
+    {
+      "number": 12,
+      "kind": "dual-model"
+    }
+  ],
   "sources": [
     {
       "jurisdiction": "ZZ",
