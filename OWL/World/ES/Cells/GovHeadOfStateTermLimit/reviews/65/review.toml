@@ -6,7 +6,6 @@ assignment = 65
 kind = "dual-model"
 model = "Claude Code with Claude Fable 5.2"
 commit = "42074c72a8499f304048dc767fcc85ee21383d1c"
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -39,3 +38,24 @@ jurisdiction = "ES"
 provision = "boe-a-1978-31229/disposicion-final"
 version = "1978-12-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 1.3 makes the parliamentary monarchy the political form of the State and sets up no office, so the rule rests on articles 56 and 57 without it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-59"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 59 keeps a King who is a minor or unable to act as King, with a Regency acting in his name, so it sets no term and does not bear on the rule; the cell's notes read it the same way."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell takes that day from the snapshots' version and cites no text for it."
