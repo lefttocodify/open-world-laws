@@ -1,4 +1,4 @@
-about = "Replaces Core's compiled `OWL.Core.Date` with other bytes while the cell builds. The build still passes, and the compiled check finds the file differs from the checkout's build."
+about = "Replaces Core's compiled `OWL.Core.Date` with other bytes while the cell builds. Everything else is built before, in the checkout's build, and the cell's own compiled file comes out unchanged, so the probe's build compiles the cell alone and no module reads the replaced file: the build passes on every run, and the compiled check finds the file differs from the checkout's build."
 check = "lint"
 message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
 

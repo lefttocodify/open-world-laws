@@ -588,10 +588,16 @@ class Runner:
         return folder
 
     def build_main(self) -> None:
-        """Build the checkout's files and its audit program once, as the Lean job builds main's.
+        """Build the checkout's audit program, then its files, once, and leave nothing to build.
 
         The audit program is not among the package's default targets, so it is built by
-        name: a copied `.lake` may hold an older one.
+        name: a copied `.lake` may hold an older one. Lake records the program's root,
+        `OWL.Audit.Main`, with the modules the program needs, and the package's build
+        records it without them, so each of the two builds compiles it again after the
+        other. The package's build comes last, and Lake must then find nothing left to
+        build. A probe's build then compiles only the module its change touches and what
+        imports it: no other module is compiled beside a cell whose code writes over a
+        compiled file, to read that file before or after the write as the build's order falls.
         """
         if self.built:
             return
@@ -601,17 +607,21 @@ class Runner:
             shutil.copytree(own, self.main / ".lake", symlinks=True)
         (self.main / ".lake").mkdir(exist_ok=True)
         started = time.monotonic()
-        status, output = self.run(jobs.build_command(self.main, self.image), self.main)
-        if status != 0:
-            raise ProbeError(f"the checkout does not build: {' '.join(error_lines(output))}")
+        mounts = jobs.build_mounts(self.main)
         program = ["lake", "build", "owl-audit"]
-        status, output = self.run(
-            jobs.in_image(self.image, jobs.build_mounts(self.main), program), self.main
-        )
+        status, output = self.run(jobs.in_image(self.image, mounts, program), self.main)
         if status != 0:
             problem = " ".join(error_lines(output))
             raise ProbeError(f"the checkout's audit program does not build: {problem}")
-        self.say(f"The checkout's build and its audit program: {time.monotonic() - started:.0f} s")
+        status, output = self.run(jobs.build_command(self.main, self.image), self.main)
+        if status != 0:
+            raise ProbeError(f"the checkout does not build: {' '.join(error_lines(output))}")
+        settled = ["lake", "build", "--no-build"]
+        status, output = self.run(jobs.in_image(self.image, mounts, settled), self.main)
+        if status != 0:
+            problem = " ".join(error_lines(output))
+            raise ProbeError(f"the checkout's build leaves modules to build again: {problem}")
+        self.say(f"The checkout's audit program and build: {time.monotonic() - started:.0f} s")
         self.built = True
 
     def lint(self, tree: Path, out: Path) -> list[dict[str, Any]]:
