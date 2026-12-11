@@ -61,6 +61,13 @@ class Reading(unittest.TestCase):
         self.assertEqual(figures, {(1250, "ZZD"), (1300, "ZZD")})
         names = {cell.branches[i].name for version in cell.versions for i in version.branches}
         self.assertEqual(names, {"statutory-rate", "apprentice", "agriculture"})
+        encoding = f"{CELL}/Encoding.lean"
+        conditions = {branch.name: branch.condition for branch in cell.branches}
+        self.assertEqual(
+            conditions["apprentice"],
+            lintreport.Span(lintreport.Place(encoding, 52, 27), lintreport.Place(encoding, 52, 39)),
+        )
+        self.assertIsNone(conditions["statutory-rate"])
         self.assertTrue(cell.versions[0].in_force.holds("2026-06-01"))
         self.assertFalse(cell.versions[0].in_force.holds("2027-01-01"))
         self.assertIsNone(lintreport.load(owl_testing.LINT_PASSED).cell("OWL/elsewhere"))
@@ -112,6 +119,23 @@ class Reading(unittest.TestCase):
         broken["interactions"][0]["records"][0]["basis"] = [5]
         with self.assertRaisesRegex(LintReportError, "index 5 is not in its citations"):
             lintreport.parse(broken)
+
+    def test_a_condition_out_of_place_is_refused(self) -> None:
+        general = example()
+        branches = general["cells"][0]["branches"]
+        self.assertEqual(branches[2]["kind"], "general")
+        branches[2]["condition"] = branches[0]["condition"]
+        with self.assertRaisesRegex(LintReportError, "breaks lint-report/1"):
+            lintreport.parse(general)
+        elsewhere = example()
+        elsewhere["cells"][0]["branches"][0]["condition"]["end"]["file"] = "OWL/elsewhere.lean"
+        with self.assertRaisesRegex(LintReportError, "its condition is in another file"):
+            lintreport.parse(elsewhere)
+        backwards = example()
+        condition = backwards["cells"][0]["branches"][0]["condition"]
+        condition["start"], condition["end"] = condition["end"], condition["start"]
+        with self.assertRaisesRegex(LintReportError, "its condition ends where it starts"):
+            lintreport.parse(backwards)
 
     def test_a_missing_or_unreadable_file_is_refused(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

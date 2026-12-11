@@ -309,6 +309,18 @@
             "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
             "line": 49,
             "column": 3
+          },
+          "condition": {
+            "start": {
+              "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+              "line": 52,
+              "column": 27
+            },
+            "end": {
+              "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+              "line": 52,
+              "column": 39
+            }
           }
         },
         {
@@ -321,6 +333,18 @@
             "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
             "line": 58,
             "column": 3
+          },
+          "condition": {
+            "start": {
+              "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+              "line": 61,
+              "column": 27
+            },
+            "end": {
+              "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
+              "line": 61,
+              "column": 51
+            }
           }
         },
         {
@@ -333,7 +357,8 @@
             "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
             "line": 74,
             "column": 7
-          }
+          },
+          "condition": null
         },
         {
           "name": "statutory-rate",
@@ -345,7 +370,8 @@
             "file": "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
             "line": 87,
             "column": 7
-          }
+          },
+          "condition": null
         }
       ],
       "precedence": [

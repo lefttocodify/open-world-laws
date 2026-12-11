@@ -58,6 +58,14 @@ class Place:
 
 
 @dataclass(frozen=True)
+class Span:
+    """Where a piece of text is written: its first character, and the place just after its last."""
+
+    start: Place
+    end: Place
+
+
+@dataclass(frozen=True)
 class Problem:
     """Something the lint rejects."""
 
@@ -109,7 +117,12 @@ class Amount:
 
 @dataclass(frozen=True)
 class Branch:
-    """A branch or an exception of a rule."""
+    """A branch or an exception of a rule.
+
+    An exception's condition is where the body of its `applies` function is written,
+    so that a copy of the cell can negate it; None for a general branch, and for an
+    exception whose `applies` is not written as a `fun`.
+    """
 
     name: str
     kind: str
@@ -117,6 +130,7 @@ class Branch:
     basis: tuple[int, ...]
     searched: tuple[str, ...]
     at: Place
+    condition: Span | None
 
 
 @dataclass(frozen=True)
@@ -271,6 +285,11 @@ def place(data: Mapping[str, Any]) -> Place:
     return Place(data["file"], data["line"], data["column"])
 
 
+def span(data: Mapping[str, Any] | None) -> Span | None:
+    """Read a span, or null."""
+    return None if data is None else Span(place(data["start"]), place(data["end"]))
+
+
 def period(data: Mapping[str, Any]) -> Period:
     """Read a period."""
     return Period(data["start"], data["stop"])
@@ -327,6 +346,7 @@ def cell(data: Mapping[str, Any]) -> Cell:
                 tuple(item["basis"]),
                 tuple(item["searched"]),
                 place(item["at"]),
+                span(item["condition"]),
             )
             for item in data["branches"]
         ),
@@ -428,6 +448,26 @@ def index_problems(report: Report) -> list[str]:
     return problems
 
 
+def condition_problems(report: Report) -> list[str]:
+    """Return every condition placed outside its exception's file, or ending before it starts.
+
+    The schema already refuses a condition on a general branch.
+    """
+    problems: list[str] = []
+    for item in report.cells:
+        for branch in item.branches:
+            where = branch.condition
+            if where is None:
+                continue
+            if where.start.file != branch.at.file or where.end.file != branch.at.file:
+                problems.append(f"{branch.at.shown()}: its condition is in another file")
+            elif (where.end.line, where.end.column) <= (where.start.line, where.start.column):
+                problems.append(
+                    f"{branch.at.shown()}: its condition ends where it starts or before"
+                )
+    return problems
+
+
 def parse(data: object, validator: jsonschema.Validator | None = None) -> Report:
     """Read a report from its JSON value, once it is valid.
 
@@ -451,7 +491,7 @@ def parse(data: object, validator: jsonschema.Validator | None = None) -> Report
         cells=tuple(cell(item) for item in data["cells"]),
         interactions=tuple(interactions_file(item) for item in data["interactions"]),
     )
-    wrong = index_problems(report)
+    wrong = index_problems(report) + condition_problems(report)
     if wrong:
         raise LintReportError(f"the lint's report breaks {CONTRACT}: {'; '.join(wrong[:5])}")
     return report

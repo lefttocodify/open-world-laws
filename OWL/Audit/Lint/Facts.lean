@@ -6,8 +6,9 @@ import OWL.Core.Date
 
 After checking a cell's files, the lint reads what they say, for the report: the cell's header,
 every citation with its five strings, every literal amount and date, every branch, exception and
-precedence entry with its name, basis and searches, every outcome with the citations it rests on
-and, when it is determined, the amounts in its value, and every case.
+precedence entry with its name, basis and searches, where each exception's condition is written,
+every outcome with the citations it rests on and, when it is determined, the amounts in its value,
+and every case.
 
 It reads them through the table of literal forms in `OWL.Audit.Lint.Tables`, without elaborating
 anything, so it reads only what the cell rules make a cell write out: a citation is always a
@@ -108,6 +109,10 @@ structure BranchAt where
   searched : Array String
   /-- Where it is written. -/
   place : Place
+  /-- For an exception, where its condition is written: the body of the `fun` its `applies` is,
+  from the place of its first character to the place just after its last. `none` for a branch,
+  and for an exception whose `applies` is not written `fun … => …`. -/
+  condition : Option (Place × Place) := none
 
 /-- A precedence entry. -/
 structure PrecedenceAt where
@@ -270,6 +275,22 @@ def keyOf (d : Definition) (stx : Syntax) : String :=
 /-- The place of a piece of syntax in a definition's file. -/
 def Definition.spot (d : Definition) (stx : Syntax) : Place :=
   placeOf d.file.path d.file.text stx
+
+/-- The place just after a piece of syntax in a definition's file. -/
+def Definition.spotAfter (d : Definition) (stx : Syntax) : Place :=
+  placeAfter d.file.path d.file.text stx
+
+/-- Where an exception's condition is written, given its `applies`: the body of the `fun` it is,
+in parentheses or not, from its first character to the place just after its last, so that a copy
+of the cell can negate it there. A condition written otherwise, such as the name of a definition,
+has no body the report can point to. -/
+def conditionOf (d : Definition) (applies : Syntax) : Option (Place × Place) := do
+  let f := unparen applies
+  guard (f.getKind == ``Lean.Parser.Term.fun)
+  let basic := child f 1
+  guard (basic.getKind == ``Lean.Parser.Term.basicFun)
+  let body := child basic 3
+  return (d.spot body, d.spotAfter body)
 
 /-- The structure instance's fields, by name, and the form it is, if any. -/
 def instanceOf (stx : Syntax) : Option (Form × List (String × Syntax)) := do
@@ -523,7 +544,9 @@ partial def structureOf (d : Definition) (branch : Option Nat) (stx : Syntax) : 
         { name := ((fields.lookup "name") >>= textOf).getD ""
           kind := if form.name == "branch" then "general" else "exception"
           summary := ((fields.lookup "summary") >>= textOf).getD ""
-          basis, searched, place := d.spot stx }
+          basis, searched, place := d.spot stx
+          condition := if form.name == "exception" then (fields.lookup "applies") >>= conditionOf d
+            else none }
       let i := (← get).facts.branches.size
       modify fun s => { s with
         facts := { s.facts with branches := s.facts.branches.push b }

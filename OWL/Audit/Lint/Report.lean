@@ -77,10 +77,18 @@ def AmountAt.json (a : AmountAt) : Json :=
 def DateAt.json (d : DateAt) : Json :=
   Json.mkObj [("date", d.date), ("at", d.place.json)]
 
+/-- A span of text that may be missing, as `{"start", "end"}` or `null`: the place of its first
+character and the place just after its last. -/
+def span (s : Option (Place × Place)) : Json :=
+  match s with
+  | some (start, stop) => Json.mkObj [("start", start.json), ("end", stop.json)]
+  | none => .null
+
 /-- A branch or exception. -/
 def BranchAt.json (b : BranchAt) : Json :=
   Json.mkObj [("name", b.name), ("kind", b.kind), ("summary", b.summary),
-    ("basis", indexes b.basis), ("searched", texts b.searched), ("at", b.place.json)]
+    ("basis", indexes b.basis), ("searched", texts b.searched), ("at", b.place.json),
+    ("condition", span b.condition)]
 
 /-- A precedence entry. -/
 def PrecedenceAt.json (p : PrecedenceAt) : Json :=

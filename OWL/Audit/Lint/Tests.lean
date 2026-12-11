@@ -346,4 +346,84 @@ info: 1:1 U+202A LEFT-TO-RIGHT EMBEDDING
 #guard (bidiProblems "f" ⟨#[0x61, 0xE2, 0x80]⟩).isEmpty
 #guard (bidiProblems "f" ⟨#[0xFF, 0xE2, 0x80, 0xAE]⟩).map (·.place.column) == #[2]
 
+/-- The text from one place to another, as the report gives places: lines and columns from 1, and
+columns in characters. -/
+def between (text : String) (start stop : Place) : String :=
+  let lines := text.splitOn "\n"
+  let offset (p : Place) : Nat :=
+    ((lines.take (p.line - 1)).map (·.length + 1)).sum + (p.column - 1)
+  String.ofList ((text.toList.drop (offset start)).take (offset stop - offset start))
+
+/-- Log where each branch's condition is in the text of a cell's `Encoding.lean`, as the report
+gives it: a line for each branch, with its name and the text between its condition's places. -/
+def conditions (text : String) : CommandElabM Unit := do
+  let (_, facts) ← lintEncoding text
+  let lines := facts.branches.map fun b =>
+    match b.condition with
+    | some (start, stop) => s!"{b.name}: {between text start stop}"
+    | none => s!"{b.name}: no condition"
+  logInfo m!"{"\n".intercalate lines.toList}"
+
+-- An exception's condition is the body of the `fun` its `applies` is, in parentheses or not, on
+-- one line or on several, so that a copy of the cell can negate it there. A column counts
+-- characters, so the `λ` before a condition and the `≥` in it count once each. A condition that
+-- names a definition has no body to point to, and a branch has no condition.
+/--
+info: everyone: no condition
+apprentice: l.apprentice && l.age ≥ 16
+young: l.age < 18 ||
+        l.trainee
+farm: l.sector == .agriculture
+named: no condition
+-/
+#guard_msgs in
+#eval conditions r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- Act 1, section 1. -/
+def s1 : Cite :=
+  { source := "ZZ", provision := "act/1", version := "2020-01-01", language := "en"
+    quote := "Every worker is paid half, apprentices a quarter and the young a third." }
+
+/-- Whether a worker is an apprentice. -/
+def isApprentice : Date → Local → Bool := fun _ l => l.apprentice
+
+/-- Everyone. -/
+def everyone : Branch Local Answer :=
+  { name := "everyone", summary := "Everyone.", basis := [s1]
+    outcome := fun _ _ => .determined { num := 1, den := 2 } [s1] }
+
+/-- Apprentices of 16 or more. -/
+def apprentice : Exception Local Answer :=
+  { name := "apprentice", summary := "Apprentices.", basis := [s1]
+    applies := λ _ l => l.apprentice && l.age ≥ 16
+    outcome := fun _ _ => .determined { num := 1, den := 4 } [s1] }
+
+/-- The young. -/
+def young : Exception Local Answer :=
+  { name := "young", summary := "The young.", basis := [s1]
+    applies := fun _ l =>
+      l.age < 18 ||
+        l.trainee
+    outcome := fun _ _ => .determined { num := 1, den := 3 } [s1] }
+
+/-- Farm workers. -/
+def farm : Exception Local Answer :=
+  { name := "farm", summary := "Farm workers.", basis := [s1]
+    applies := (fun _ l => l.sector == .agriculture)
+    outcome := fun _ _ => .determined { num := 1, den := 5 } [s1] }
+
+/-- Apprentices, by a name. -/
+def named : Exception Local Answer :=
+  { name := "named", summary := "Apprentices, by a name.", basis := [s1]
+    applies := isApprentice
+    outcome := fun _ _ => .determined { num := 1, den := 4 } [s1] }
+
+end OWL.World.ZZ.Cells.Test
+"#
+
 end OWL.Audit.Lint.Tests

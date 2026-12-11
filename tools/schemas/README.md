@@ -216,6 +216,15 @@ Where something is written. Every entry the report lists about a cell has one, a
 | `line` | integer | The line, from 1. |
 | `column` | integer | The column, from 1, in characters. |
 
+### `span`
+
+Where a piece of text is written, in one file, so that a copy of a cell can be changed there.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `start` | `place` | The place of its first character. |
+| `end` | `place` | The place just after its last character: the column after it, on its line. |
+
 ### `lint_problem`
 
 | Field | Type | Meaning |
@@ -334,6 +343,7 @@ The unit a duration is counted in: a constructor of Core's `Period`, written out
 | `basis` | array of integer | The citations it rests on. |
 | `searched` | array of string | The searches it rests on, where no text says anything. |
 | `at` | `place` | Where it is written. |
+| `condition` | `span` or null | For an exception, where its condition is written: the body of the `fun` its `applies` is, in parentheses or not, such as `l.apprentice` in `applies := fun _ l => l.apprentice`. A copy of the cell can negate the condition there, as the mutation check is to do (`docs/ci.md`). Null for a general branch, and for an exception whose `applies` is not written `fun … => …`, such as one that names a definition. |
 
 ### `lint_precedence`
 
