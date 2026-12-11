@@ -1,0 +1,8 @@
+# Spain's annual-leave cell. The Workers' Statute of 2015, article 38.
+schema = "cell-toml/1"
+id = "ES:labor.annual-leave"
+topic = "labor.annual-leave"
+topic_version = 1
+covers_from = "2015-11-13"
+languages = ["es"]
+needs = []
