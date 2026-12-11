@@ -1,0 +1,8 @@
+# Spain's dissolution cell. The Constitution of 1978, articles 62, 99, 115, 116 and 168.
+schema = "cell-toml/1"
+id = "ES:gov.legislature.dissolution"
+topic = "gov.legislature.dissolution"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
