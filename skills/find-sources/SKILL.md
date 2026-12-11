@@ -7,7 +7,7 @@ description: Find in the pinned text mirror every provision a cell's topic needs
 
 ## When to use it
 
-You have chosen a cell, read its topic's module and the jurisdiction's `SOURCES.md`, and need the provisions the cell will cite. Law text comes only from the text mirror at the pinned commit: never from memory, from another site or from a translation.
+You have chosen a cell, read its topic's module and the jurisdiction's `SOURCES.md`, and need the provisions the cell will cite. The words a cell quotes come only from the text mirror at the pinned commit: never from memory, from a publisher's site or from a translation. A search for a rule may read a publisher's own site as well as the mirror, since the site holds texts the mirror does not; step 5 says how to record where a search was made.
 
 ## Steps
 
@@ -38,7 +38,7 @@ You have chosen a cell, read its topic's module and the jurisdiction's `SOURCES.
 4. For each provision the cell will rest on, note the provision id, the version date and the language from the file name, and the exact words, copied from the text below the front matter. Cite the wording in force on the dates the rule's version covers. Quote in the language the mirror holds the text in, and prefer an authentic one.
 
 5. Where the topic needs a rule that the texts do not give, decide which case it is, with the table in [AGENTS.md](../../AGENTS.md#outcomes-and-blockers) and what the topic's module says silence means:
-   - the law is silent on the point, and the topic says silence is `noRule`: record each search, saying where it looked and for what, in one line, as `council.harbour.zz.example, bylaws of every year: leave, parent, partner, mother, birth`. A search of the mirror says so: `text mirror, ZZ--harbour at 4fb00ed, every bylaw: annual, leave, holiday`.
+   - the law is silent on the point, and the topic says silence is `noRule`: record each search in one line that says where it was made, what was read and the words searched for. A search of the text mirror names the jurisdiction's folder and the pinned commit: `text mirror, ZZ--harbour at 4fb00ed, every bylaw: annual, leave, holiday`. A search of a publisher's own site or database names it by its domain: `legislation.example.org, acts in force: annual leave, holiday`. Zedland and Harbour City have no site: the domains in their cells' searches, such as `council.harbour.zz.example`, are part of the invention, so a new cell of theirs writes the mirror form.
    - the text exists but the mirror lacks it: ask for it, as in step 6.
    - the text leaves the point to a person, or unwritten law decides: that is a blocker, which [encode-cell](../encode-cell/SKILL.md) writes.
 

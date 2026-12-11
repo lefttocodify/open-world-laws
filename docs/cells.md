@@ -225,7 +225,7 @@ def beforeBylaw : Rule Local Answer :=
         outcome := fun _ _ => .noRule searches [] } }
 ```
 
-Each search says where it looked and for what. The second list of `.noRule` holds citations kept as evidence, and is empty here; Harbour City's minimum wage keeps the bylaw's statement that its rate is the first, `.noRule searches [b1]`. The notes list the same searches under "Searches". The cell covers the city from 1 January 2026, the day the Cities Act 2025 made it a city, as its notes say.
+Each search says where it looked and for what. A search of a publisher's own site or database names it by its domain, and a search of the text mirror names the jurisdiction's folder and the pinned commit, such as `text mirror, ZZ--harbour at 4fb00ed, every bylaw: annual, leave, holiday`. Zedland and Harbour City have no site: the domains in their cells' searches, such as `council.harbour.zz.example` above, are part of the invention, and a new cell of theirs writes the mirror form. The second list of `.noRule` holds citations kept as evidence, and is empty here; Harbour City's minimum wage keeps the bylaw's statement that its rate is the first, `.noRule searches [b1]`. The notes list the same searches under "Searches". The cell covers the city from 1 January 2026, the day the Cities Act 2025 made it a city, as its notes say.
 
 ### An answer in parts
 

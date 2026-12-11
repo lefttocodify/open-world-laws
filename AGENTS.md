@@ -8,7 +8,7 @@ Some coding tools read a file of their own instead of this one: [CLAUDE.md](CLAU
 
 ## Hard rules
 
-1. Law text comes only from the text mirror, at the commit that `texts-pin.toml` pins. Never write a quote, a figure, a date or a link from memory. If a provision is missing, ask for it with `owl request-source`.
+1. Law text that a cell quotes or cites comes only from the text mirror, at the commit that `texts-pin.toml` pins. Never write a quote, a figure, a date or a link from memory. A search for a rule may also read a publisher's own site, which holds texts the mirror does not. If a provision is missing from the mirror, ask for it with `owl request-source`.
 2. Every branch of a rule cites the words it rests on, copied exactly from a snapshot in the mirror, with the snapshot's provision, version date and language. Where the law says nothing, the branch lists the searches that found nothing instead.
 3. Where the text does not settle the answer, the answer is `undetermined`, with a `human` blocker that names the point. Do not pick the likely reading.
 4. Say which kind of "no answer" you mean, with the table under [Outcomes and blockers](#outcomes-and-blockers).
