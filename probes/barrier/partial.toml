@@ -1,0 +1,14 @@
+about = "Declares a `partial def`, which the kernel reads as an opaque constant and never unfolds, while compiled code runs its body: no case can show what the export would compute."
+check = "lint"
+message = "[modifier] `partial` is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "code"
+message = "is opaque"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- Counts down to zero; the kernel reads only that it returns a number. -/
+partial def countDown (n : Nat) : Nat := if n = 0 then 0 else countDown (n - 1)'''

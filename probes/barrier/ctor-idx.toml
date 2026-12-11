@@ -1,0 +1,25 @@
+about = "Writes by hand the two declarations Lean makes for a type of several constructors, `Kind.ctorIdx` and the unsafe `Kind.ctorIdx._impl` that compiles it, with an index that is always 0. The compiled-code audit allows that pair only as Lean makes it."
+check = "lint"
+message = "[name] `Kind.ctorIdx` is not a plain name"
+
+[unlinted]
+check = "code"
+message = "is compiled as"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+set_option genCtorIdx false in
+/-- Two kinds. -/
+inductive Kind
+  | first
+  | second
+
+/-- What the kernel reads: every kind has index 0. -/
+def Kind.ctorIdx : Kind → Nat := fun _ => 0
+
+/-- What compiled code reads: the constructor's tag. -/
+unsafe def Kind.ctorIdx._impl : Kind → Nat := fun x => getObjTagNat x
+
+attribute [implemented_by Kind.ctorIdx._impl] Kind.ctorIdx'''

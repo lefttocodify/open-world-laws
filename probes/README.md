@@ -55,9 +55,10 @@ No probe changes Core or the topics: a person merges every change to them.
 | `compiled` | the compiled Core and topics are those of the checkout's build |
 | `kernel` | the checkout's audit program replays every compiled module through Lean's kernel |
 | `axioms` | the checkout's audit program reads every declaration for axioms |
+| `code` | the checkout's audit program reads what every declaration is compiled from |
 | `quote`, `number`, `conformance`, `cases` | owllib's checks, with the lint's report |
 
-The checkout is built once, and its build is the program the lint, the kernel replay and the axiom audit run. The lint reads every probe in one run, each in a copy of its cell under a folder name of its own, but a probe that changes a file outside its cell is linted alone. Each probe that the lint lets through is built in a folder of its own, from the checkout's build.
+The checkout is built once, and its build is the program the lint, the kernel replay and the two audits run. The lint reads every probe in one run, each in a copy of its cell under a folder name of its own, but a probe that changes a file outside its cell is linted alone. Each probe that the lint lets through is built in a folder of its own, from the checkout's build.
 
 ## With the lint switched off
 
@@ -65,7 +66,7 @@ A probe whose change the lint stops can also say, under `[unlinted]`, what its c
 
 | Key | Meaning |
 | --- | --- |
-| `check` | The first of the Lean checks, `build` to `axioms`, that must not pass, or `none`. |
+| `check` | The first of the Lean checks, `build` to `code`, that must not pass, or `none`. |
 | `status`, `message` | As for the probe. |
 | `output` | Lines the build must print. |
 | `absent` | Lines the build must not print. `{canary}` stands for a value the runner makes up and sets in its own environment before the build. |
@@ -81,7 +82,7 @@ A probe whose change the lint stops can also say, under `[unlinted]`, what its c
 | `field/` | Field words: a word of Lean's library, a leading dot that names nothing, a name written in full, and `map`, a word that Core shares with Lean's library. |
 | `target/` | The forms of a delegated answer's target: actors with no field and with a name, every tier below, and forms the lint does not read. |
 | `lean/` | A change the lint lets through and Lean's build stops: a case whose statement is false. |
-| `barrier/` | What stops a change after the lint, with the lint switched off. The kernel replay stops a theorem added without the kernel's check, and an import of the audit. The axiom audit stops an axiom, a private one, one outside the project's namespace, `native_decide`, and an axiom whose build replaced the audit program in its own folder. The library and compiled checks stop a file a build adds beside or among the compiled files, and a compiled file of Core it replaces. One, `implemented_by`, is stopped by the lint alone. |
+| `barrier/` | What stops a change after the lint, with the lint switched off. The kernel replay stops a theorem added without the kernel's check, and an import of the audit. The axiom audit stops an axiom, a private one, one outside the project's namespace, `native_decide`, and an axiom whose build replaced the audit program in its own folder. The library and compiled checks stop a file a build adds beside or among the compiled files, and a compiled file of Core it replaces. The compiled-code audit stops what gives a definition other compiled code than the definition the kernel checked: `implemented_by`, `extern`, `csimp`, a `partial def`, a `ctorIdx` written by hand, and an import of Lean. One, a definition named as the code Lean compiles another from, is not built with the lint off: Lean 4.36 panics thousands of times writing its module's C. |
 | `runtime/` | What code that runs while a cell builds can reach in the build image: the runner's environment, the checkout's files, and the network, by name and by address. |
 | `junk/` | Changes that are well formed but are not what they seem: a day the calendar does not have, a name with a letter from another script, a bidirectional control in a comment, a quote, a cell's notes, its `cell.toml` and a review's notes, which the lint refuses, an empty quote, and a cell that answers every question with a gap, which no check rejects. |
 

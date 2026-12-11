@@ -1,0 +1,12 @@
+about = "Imports Lean's meta-programming library, with which a command could write compiled code of its own for a definition, with no attribute to show it."
+check = "lint"
+message = "[import] `import Lean`: a cell imports `OWL.Core`, the topics, and its own files"
+
+[unlinted]
+check = "code"
+message = "imports Lean, which is neither Lean's `Init` nor a module of the package"
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = "import Lean"
