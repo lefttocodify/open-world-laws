@@ -175,7 +175,7 @@ The mutation check is not built. It would run on review pull requests, in a job 
 
 `publish.yml` runs after each merge, with `main`'s code.
 
-- `data` runs the export, `lake exe owl-export`, in the build image with no network, and checks every file it wrote against its contract: `board/1`, `cell/1` or `matrix/1` (`jobs.py data`). A file must be at the path its contract fixes, valid against its schema, and not a made-up file. It holds a read-only token and no secret. Until `main`'s lakefile declares `owl-export`, it says the export is not built yet and builds nothing.
+- `data` runs the export, `lake exe owl-export`, and checks every file it wrote against its contract: `board/1`, `cell/1` or `matrix/1` (`jobs.py data`). First it fetches the text mirror's pinned commit into its cache and checks it against the pin, as `owl setup` does, and fetches the `ledger` branch once one exists. The export runs in the build image with no network, with the mirror and the ledger read-only, and reads every module it loads as the compiled-code audit does before it runs any cell; [docs/export.md](export.md) explains it. A file must be at the path its contract fixes, valid against its schema, and not a made-up file. It holds a read-only token and no secret. Until `main`'s lakefile declares `owl-export`, it says the export is not built yet and builds nothing.
 - `upload` checks the files again, since it runs no Lean and trusts nothing it did not check, then uploads them to Cloudflare R2 (`jobs.py upload`). It runs in the environment `trusted`, only when there are files and the repository variable `OWL_DATA_BUCKET` names the bucket. It uploads nothing until the storage secrets exist, and says so.
 
 ## Review assignments
@@ -193,7 +193,7 @@ So today the job assigns only invited accounts, and its refusal says so. Until t
 
 The ledger holds what no contributor may write: each merged cell's level, revisions, the mirror commit it was checked against and when, and the credit for the work. It lives on its own branch, `ledger`, in the format of contract `ledger/1` (`tools/schemas/README.md`). The trusted stage writes it after a merge with `owllib.ledger`, which has tests. That code commits on top of the branch and does nothing while the branch does not exist.
 
-Nothing creates the branch yet, and no job calls the writer yet. That job needs the branch, the App to push to it, and the export to read it.
+Nothing creates the branch yet, and no job calls the writer yet. That job needs the branch and the App to push to it. The export reads the branch once it exists, and until then writes what its contracts say an unknown is.
 
 ## What to switch on
 

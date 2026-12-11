@@ -1,10 +1,13 @@
 # The publish stage: after each merge, build the data files the site reads and
 # upload them. See docs/ci.md.
 #
-# - data runs the export, main's Lean program, in the build image with no network,
-#   and checks every file it wrote against its contract (board/1, cell/1 and
-#   matrix/1). It holds a read-only token and no secret. Until main's lakefile
-#   declares the export, owl-export, it says so and builds nothing.
+# - data runs the export, main's Lean program owl-export, in the build image with
+#   no network, and checks every file it wrote against its contract (board/1,
+#   cell/1 and matrix/1). Before it, it fetches the text mirror's pinned commit
+#   and checks it against the pin, and fetches the ledger branch once one
+#   exists; the export reads both read-only. It holds a read-only token and no
+#   secret. Until main's lakefile declares the export, it says so and builds
+#   nothing.
 # - upload checks the files again, since it runs no Lean and trusts nothing it
 #   did not check, and uploads them in the protected environment "trusted". It
 #   runs only once the repository variable OWL_DATA_BUCKET names the bucket and
@@ -41,7 +44,9 @@ jobs:
         run: docker build --tag owl-build .
       - name: Run the export with no network, and check every file it wrote
         id: data
-        run: python3 tools/ci/jobs.py data --out "$RUNNER_TEMP/data" --image owl-build
+        run: >-
+          python3 tools/ci/jobs.py data --out "$RUNNER_TEMP/data"
+          --inputs "$RUNNER_TEMP/inputs" --cache "$RUNNER_TEMP/cache" --image owl-build
       - name: Keep the data files for the upload
         if: steps.data.outputs.files != '0'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

@@ -18,9 +18,20 @@ It runs from the package root, and `lake exe` builds Core, the topics and the ju
 
 The code is in `OWL/Audit/Export/`: what runs in the interpreter in `Values.lean`, the one rule for every type in `Encode.lean`, the inputs in `Inputs.lean`, the topics and cells in `Cells.lean`, the files in `Files.lean`, and the program in `Main.lean`.
 
+## Where it runs
+
+The `data` job of the publish stage runs it after each merge, with `jobs.py data` ([docs/ci.md](ci.md#the-publish-stage)):
+
+1. It fetches the text mirror's pinned commit into its cache and checks the manifest, each part and each file of entries against the pin, as `owl setup` does, then writes the commit's files to a folder with `git archive`. Git fetched the commit by its hash, so the snapshot files in it are the pinned ones too.
+2. When the repository has a `ledger` branch, it fetches the branch's commit and writes its files to a folder. Without one, it passes no ledger.
+3. It runs the export in the build image with no network. The checkout is the working folder, so the build can write `.lake`; the mirror and the ledger are read-only, and `OUT` is the only other folder it can write.
+4. It checks every file the export wrote against its contract with `owllib.exported`, and the upload job checks them again.
+
+To run it the same way on your machine, without the image: `GITHUB_REPOSITORY=lefttocodify/open-world-laws python3 tools/ci/jobs.py data --out OUT --inputs INPUTS --cache ~/.cache/open-world-laws`, with `OUT` and `INPUTS` empty.
+
 ## What it runs
 
-The export runs the compiled cells of the checkout it runs in, with that checkout's own code. Before it loads anything with its extensions, it reads every module it will load as the compiled-code audit does ([docs/ci.md](ci.md#the-re-check-of-the-compiled-files), step 4), with no extension loaded, and runs nothing when one holds an initialiser, `implemented_by`, `extern`, an unsafe or opaque declaration, or any other form that gives a declaration compiled code other than its checked definition. This matters here because Lean 4.36 switches initialisers on to load a module with its extensions, which the export must do to run the cells. So loading the cells runs no initialiser of theirs, and running them computes the definitions the kernel checked: the lint refuses each of those forms before the build, the re-check after it, and the export once more before it runs anything. Running a merged cell, which the verdict passed, could at worst make the export write wrong files, which the contract checks then read as data.
+The export runs `main`'s code on `main`'s compiled cells, built in the same container. Before it loads anything with its extensions, it reads every module it will load as the compiled-code audit does ([docs/ci.md](ci.md#the-re-check-of-the-compiled-files), step 4), with no extension loaded, and runs nothing when one holds an initialiser, `implemented_by`, `extern`, an unsafe or opaque declaration, or any other form that gives a declaration compiled code other than its checked definition. This matters here because Lean 4.36 switches initialisers on to load a module with its extensions, which the export must do to run the cells. So loading the cells runs no initialiser of theirs, and running them computes the definitions the kernel checked: the lint refuses each of those forms before the build, the re-check after it, and the export once more before it runs anything. Running a merged cell, which the verdict passed, in the container with no network and no credential, could at worst make the export write wrong files, which the contract checks then read as data.
 
 ## Topics and cells, found at run time
 
