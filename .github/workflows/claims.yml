@@ -55,6 +55,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWL_CLAIMS: ${{ vars.OWL_CLAIMS }}
           OWL_INVITED: ${{ vars.OWL_INVITED }}
+          OWL_CLAIM_BOTS: ${{ vars.OWL_CLAIM_BOTS }}
         run: python3 tools/ci/jobs.py claims
       - name: Run the review job
         if: ${{ !cancelled() }}
@@ -62,4 +63,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OWL_REVIEWS: ${{ vars.OWL_REVIEWS }}
           OWL_INVITED: ${{ vars.OWL_INVITED }}
+          OWL_CLAIM_BOTS: ${{ vars.OWL_CLAIM_BOTS }}
         run: python3 tools/ci/jobs.py reviews
