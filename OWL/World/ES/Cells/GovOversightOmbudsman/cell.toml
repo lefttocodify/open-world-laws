@@ -1,0 +1,9 @@
+# Spain's ombudsman cell. The Constitution of 1978, article 54, and the Organic Law 3/1981 on the
+# Defensor del Pueblo, articles 1, 2 and 5.
+schema = "cell-toml/1"
+id = "ES:gov.oversight.ombudsman"
+topic = "gov.oversight.ombudsman"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
