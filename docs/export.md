@@ -89,6 +89,7 @@ Each is a choice the contract left open, made here; a later version can change i
 - **Invented jurisdictions** are `ZZ` and every jurisdiction whose id continues `ZZ` with `/` or `-`. The registry has no field for it.
 - **The kind of an id**: `EU` or `INT-…` is supranational; an id with `/` is local; one with `-` is ISO 3166-2; any other is ISO 3166-1.
 - **Scope** is known for every cell of an ISO 3166-1 entry, `ZZ` among them; for any other, when a merged cell's delegated answer reaches its jurisdiction, or an interaction record in force reaches it or names it as the higher tier for the topic. Harbour City's scope is known for the three topics Zedland's records name.
+- **Merged cells.** A jurisdiction's `merged_cells` counts its cells merged at any level or with none recorded yet, over the same cells as its `progress`, those whose scope is known, since the two sit side by side on its page. An invented jurisdiction's count therefore holds its own cells, as its page lists them, and a merged cell whose scope is not known yet is in neither count: Harbour City has four merged cells and a count of 3, since the scope of its ombudsman cell is not known yet. In `totals`, `merged_cells` and `jurisdictions.with_merged_cells` count cells in the total, so they leave invented jurisdictions out, as every other total does.
 - **Topic status.** No record says yet that a topic is stable, so every topic is provisional, with a cap of 30 for a launch topic and 12 for a later one (`GOVERNANCE.md`). The launch topics are the 43 defined on Core 0.9, listed in `Files.lean`.
 - **The board's topics** are one per topic, at its newest version; the matrices are one per version.
 - **Stewards**: no list of stewards is committed yet, so every jurisdiction's is empty.
@@ -111,6 +112,8 @@ The export contracts stay at version 1 until the first release. To fit what the 
 - **Periods.** Core's `Period` has a constructor with a field, `workingDay`, so by the one rule a rate's `per` and a duration's `unit` are written `{"case": "hour"}`. The README and the examples wrote `"hour"`.
 - **Scope.** The description of `scope_known` said it was always known for an invented jurisdiction; the example and the README's own account of the total treat Harbour City by the rules, and so does the export.
 - **Review cases.** A review's folder is named by the number of the issue that assigned it, its cases are in the cell's namespace, and they do not by themselves mean a second reading.
+
+Within version 1, `board/1` then gained three keys, which a board written before them does not have, since a contract's version gains only optional keys ([docs/ci.md](ci.md#what-a-pull-request-cannot-do)): `totals.merged_cells`, `totals.jurisdictions.with_merged_cells` and each jurisdiction's `merged_cells`. They count cells merged at any level or with none recorded yet, so that the site can tell a jurisdiction with merged cells but none done from one with nothing merged. The export writes all three in every board.
 
 ## How long it takes
 

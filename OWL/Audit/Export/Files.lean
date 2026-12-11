@@ -424,6 +424,10 @@ def inTotal (s : Slot) : Bool :=
 def done (s : Slot) : Bool :=
   s.merged.any (·.done)
 
+/-- Whether the cell is merged, at any level or with none recorded yet. -/
+def isMerged (s : Slot) : Bool :=
+  s.merged.isSome
+
 /-- Whether nothing is merged and nothing blocks it. -/
 def isOpen (s : Slot) : Bool :=
   s.merged.isNone && s.blocked.isNone
@@ -530,7 +534,8 @@ def boardFile (ctx : Context) (topics : Array TopicDef) (slots : Array Slot)
     ("left", natJson (inTotal.size - done)),
     ("country_tier", Json.mkObj [("cells", natJson country.size),
       ("done", natJson (countIf country (·.done)))]),
-    ("levels", levelCounts mergedIn), ("partial", natJson (countIf mergedIn (·.isPartial))),
+    ("levels", levelCounts mergedIn), ("merged_cells", natJson mergedIn.size),
+    ("partial", natJson (countIf mergedIn (·.isPartial))),
     ("placeholder", natJson (countIf mergedIn (·.placeholder))),
     ("open", natJson (countIf inTotal (·.isOpen))),
     ("claimed", match ctx.claims with
@@ -541,6 +546,8 @@ def boardFile (ctx : Context) (topics : Array TopicDef) (slots : Array Slot)
     ("jurisdictions", Json.mkObj [("in_total", natJson placesIn.size),
       ("started", natJson (countIf placesIn fun p =>
         inTotal.any fun s => s.place.id == p.id && s.done)),
+      ("with_merged_cells", natJson (countIf placesIn fun p =>
+        inTotal.any fun s => s.place.id == p.id && s.isMerged)),
       ("completed", natJson (countIf placesIn launchDone)),
       ("without_own_law", natJson (countIf ctx.places fun p => !ownLaw p && !inventedId p.id))]),
     ("freshness", countOf (countIf mergedIn (·.fresh today)) mergedIn.size),
@@ -586,6 +593,7 @@ def boardFile (ctx : Context) (topics : Array TopicDef) (slots : Array Slot)
       ("human_points", natJson (merged.foldl (fun n m =>
         if m.run.jurisdiction == p.id then n + m.humanPoints else n) 0)),
       ("progress", countOf (countIf own (·.done)) (countIf own (·.scopeKnown))),
+      ("merged_cells", natJson (countIf own fun s => s.scopeKnown && s.isMerged)),
       ("cells", .arr (own.map (·.json)))]
   Json.mkObj (header ctx "board/1" ++ [("totals", totals), ("topics", .arr (topics.map topicJson)),
     ("jurisdictions", .arr (ctx.places.map placeJson)),

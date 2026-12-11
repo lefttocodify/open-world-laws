@@ -20,7 +20,14 @@ EXAMPLES = SCHEMAS / "examples"
 README = SCHEMAS / "README.md"
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
 SNAKE = re.compile(r"[a-z][a-z0-9_]*")
-OPTIONAL_AT_TOP = {"fixture", "superseded"}
+# The keys a file may leave out, by the place in a schema that declares them: `fixture`, and
+# the keys a contract gained within its version, since a version gains only optional keys.
+OPTIONAL = {
+    "#": {"fixture", "superseded"},
+    "#/$defs/totals": {"merged_cells"},
+    "#/$defs/totals/properties/jurisdictions": {"with_merged_cells"},
+    "#/$defs/board_jurisdiction": {"merged_cells"},
+}
 
 # Keywords whose values are schemas that declare data. The conditional keywords (if, then,
 # else and not) only constrain data that is declared elsewhere, so they are not walked.
@@ -122,7 +129,7 @@ class TestSchemas(unittest.TestCase):
                     properties = node.get("properties")
                     if isinstance(properties, dict):
                         self.assertIs(node.get("additionalProperties"), False)
-                        optional = OPTIONAL_AT_TOP if where == "#" else set()
+                        optional = OPTIONAL.get(where, set())
                         required = node.get("required")
                         assert isinstance(required, list)
                         names = [key for key in required if isinstance(key, str)]
@@ -130,6 +137,17 @@ class TestSchemas(unittest.TestCase):
                         self.assertEqual(sorted(names), sorted(set(properties) - optional))
                     elif node.get("type") == "object":
                         self.assertIn("additionalProperties", node, "an open object must say so")
+
+    def test_each_optional_key_is_declared_where_it_is_listed(self) -> None:
+        declared: dict[str, set[str]] = {}
+        for schema in self.schemas.values():
+            for where, node in walk(schema, "#"):
+                properties = node.get("properties")
+                if isinstance(properties, dict):
+                    declared.setdefault(where, set()).update(properties)
+        for where, keys in OPTIONAL.items():
+            with self.subTest(where):
+                self.assertLessEqual(keys, declared.get(where, set()))
 
     def test_fields_are_named_and_described(self) -> None:
         for name, schema in self.schemas.items():

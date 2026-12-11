@@ -1,0 +1,111 @@
+import OWL.Audit.Export.Files
+
+/-!
+# Tests of the board's counts
+
+The test writes the board of a small made-up registry with `boardFile`, and prints the counts of
+merged and done cells. `#guard_msgs` compares them with what is written above the test, so the
+build fails when the board counts otherwise. Nothing here is read from the checkout.
+
+The registry has three countries, a place below the first and an invented jurisdiction, each with
+two topics:
+
+- `AA` has a cell merged at `L1`, so merged but not done, and an open one;
+- `AA/town` has a cell merged with no level recorded, whose scope is known, and a cell done whose
+  scope is not known;
+- `BB` has nothing merged;
+- `CC` has a cell done and an open one;
+- `ZZ`, invented, has a cell merged with no level recorded and a cell done.
+-/
+
+namespace OWL.Audit.Export.Tests
+
+open Lean Elab Command
+
+/-- A topic of the made-up registry. -/
+def topicDef (id : String) : TopicDef :=
+  { const := .anonymous, id, version := 1, title := id, question := "", standardFacts := .null,
+    answerShape := .null }
+
+/-- The made-up registry's topics. -/
+def topics : Array TopicDef :=
+  #[topicDef "labor.annual-leave", topicDef "labor.minimum-wage"]
+
+/-- A jurisdiction of the made-up registry, with law of its own. -/
+def place (id : String) : Place :=
+  { id, folder := "OWL/World/" ++ id, entry := Json.mkObj [("own_law", .bool true)],
+    sourceGuide := false }
+
+/-- A cell of `topic` merged in `p`, at `level` or with none recorded, done or not. -/
+def merged (p : Place) (topic : String) (level : Option String) (done : Bool) : Merged :=
+  let run : CellRun :=
+    { folder := p.folder ++ "/Cells/Test", id := p.id ++ ":" ++ topic, jurisdiction := p.id,
+      topic := topicDef topic, run := .null, localShape := .null, cases := #[], cites := #[] }
+  { run, place := p, toml := .null, entry := none, sources := #[], notes := .null, level,
+    isPartial := false, placeholder := false, flags := #[], marks := #[], done,
+    humanPoints := 0, sourceTier := none, since := none }
+
+/-- The cell of `topic` in `p`: what is merged there, if anything, and whether its scope is
+known. -/
+def slot (p : Place) (topic : String) (m : Option Merged) (scopeKnown : Bool := true) : Slot :=
+  { place := p, topic, merged := m, scopeKnown, blocked := none, claim := none }
+
+/-- The made-up registry's cells. -/
+def slots : Array Slot :=
+  let (aa, town, bb, cc, zz) := (place "AA", place "AA/town", place "BB", place "CC", place "ZZ")
+  #[slot aa "labor.annual-leave" none,
+    slot aa "labor.minimum-wage" (merged aa "labor.minimum-wage" (some "L1") false),
+    slot town "labor.annual-leave" (merged town "labor.annual-leave" (some "L2") true) false,
+    slot town "labor.minimum-wage" (merged town "labor.minimum-wage" none false),
+    slot bb "labor.annual-leave" none, slot bb "labor.minimum-wage" none,
+    slot cc "labor.annual-leave" none,
+    slot cc "labor.minimum-wage" (merged cc "labor.minimum-wage" (some "L2") true),
+    slot zz "labor.annual-leave" (merged zz "labor.annual-leave" (some "L2") true),
+    slot zz "labor.minimum-wage" (merged zz "labor.minimum-wage" none false)]
+
+/-- The number at a path of keys in a JSON object, or what stands there instead. -/
+def numberAt (value : Json) (path : List String) : String :=
+  match path.foldl (fun found key => found.bind (·.getObjVal? key |>.toOption)) (some value) with
+  | some (.num n) => toString n
+  | some other => other.compress
+  | none => "absent"
+
+/-- Write the made-up registry's board, and log its counts of merged and done cells: in the
+total, for the jurisdictions in the total, and for each jurisdiction. -/
+def boardCounts : CommandElabM Unit := do
+  let places := (slots.map (·.place)).foldl
+    (fun found p => if found.any (·.id == p.id) then found else found.push p) #[]
+  let now : Moment :=
+    { day := 20437, year := 2025, month := 12, dayOfMonth := 15, date := "2025-12-15",
+      time := "2025-12-15T00:00:00Z" }
+  let mirror : Mirror := { root := ".", parts := ← IO.mkRef {} }
+  let ctx : Context :=
+    { now, repo := "example/repository", commit := "", pin := .null, ledger := none,
+      ledgerCommit := none, claims := none, places, currencies := [], mirror }
+  let board := boardFile ctx topics slots (slots.filterMap (·.merged))
+  let total (path : List String) := numberAt (field board "totals") path
+  let jurisdictions (key : String) := total ["jurisdictions", key]
+  let lines :=
+    [s!"totals: {total ["cells"]} cells, {total ["merged_cells"]} merged, \
+        {total ["done"]} done",
+      s!"jurisdictions in the total: {jurisdictions "in_total"}, \
+        {jurisdictions "with_merged_cells"} with merged cells, \
+        {jurisdictions "started"} started"] ++
+    (items board "jurisdictions").toList.map fun j =>
+      s!"{text j "jurisdiction"}: {numberAt j ["merged_cells"]} merged, \
+        {numberAt j ["progress", "count"]} done of {numberAt j ["progress", "of"]}"
+  logInfo ("\n".intercalate lines)
+
+/--
+info: totals: 7 cells, 3 merged, 1 done
+jurisdictions in the total: 4, 3 with merged cells, 1 started
+AA: 1 merged, 0 done of 2
+AA/town: 1 merged, 1 done of 1
+BB: 0 merged, 0 done of 2
+CC: 1 merged, 1 done of 2
+ZZ: 2 merged, 1 done of 2
+-/
+#guard_msgs in
+#eval boardCounts
+
+end OWL.Audit.Export.Tests

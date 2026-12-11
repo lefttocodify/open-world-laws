@@ -143,6 +143,46 @@ class BeforeTheLedger(unittest.TestCase):
         self.assertEqual(self.problems(), "")
 
 
+class MergedCells(unittest.TestCase):
+    """The board's counts of merged cells, which board/1 gained within its version."""
+
+    def setUp(self) -> None:
+        self.temporary = tempfile.TemporaryDirectory()
+        self.folder = Path(self.temporary.name)
+        self.board = example("board.json")
+
+    def tearDown(self) -> None:
+        self.temporary.cleanup()
+
+    def problems(self) -> str:
+        """Write the board where the export writes it, and return the problems."""
+        (self.folder / PLACES["board.json"]).write_text(json.dumps(self.board), encoding="utf-8")
+        return "\n".join(exported.check(self.folder).problems)
+
+    def test_the_example_counts_them(self) -> None:
+        self.assertEqual(self.board["totals"]["merged_cells"], 0)
+        self.assertEqual(self.board["totals"]["jurisdictions"]["with_merged_cells"], 0)
+        counts = {j["jurisdiction"]: j["merged_cells"] for j in self.board["jurisdictions"]}
+        self.assertEqual(counts, {"ZZ": 5, "ZZ/harbour": 1})
+        self.assertEqual(self.problems(), "")
+
+    def test_a_board_written_before_them_still_passes(self) -> None:
+        del self.board["totals"]["merged_cells"]
+        del self.board["totals"]["jurisdictions"]["with_merged_cells"]
+        for jurisdiction in self.board["jurisdictions"]:
+            del jurisdiction["merged_cells"]
+        self.assertEqual(self.problems(), "")
+
+    def test_each_is_a_count(self) -> None:
+        self.board["totals"]["merged_cells"] = -1
+        self.board["totals"]["jurisdictions"]["with_merged_cells"] = "0"
+        self.board["jurisdictions"][0]["merged_cells"] = 5.5
+        found = self.problems()
+        self.assertIn("totals.merged_cells: must be at least 0", found)
+        self.assertIn("totals.jurisdictions.with_merged_cells: must be integer", found)
+        self.assertIn("jurisdictions[0].merged_cells: must be integer", found)
+
+
 class Outcomes(unittest.TestCase):
     """Outcomes as a cell file and a matrix row write them: targets, and lists never empty."""
 
