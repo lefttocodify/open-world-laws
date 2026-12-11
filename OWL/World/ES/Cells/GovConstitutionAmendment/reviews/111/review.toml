@@ -11,7 +11,6 @@ commit = "9779f97702f80632a85176ab8693e41d1a4d524b"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -200,3 +199,192 @@ jurisdiction = "ES"
 provision = "boe-a-1980-1564/disposicion-final-cuarta"
 version = "1980-01-24"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-166"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sends the initiative of reform to article 87, which version 1 of the topic does not record; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-169"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It bars starting a reform in time of war or during a state of article 116, a condition on starting and not a step; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sets the quorum and the ordinary majority for a vote with no majority of its own, such as the ratification of article 168.2; the cell's notes read it for that vote, which is in a way the cell answers as undetermined."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-92"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its third paragraph leaves the conditions and the procedure of the referendums to an organic law; the cell's notes quote it for the time before 24 January 1980."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-62"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its letter c) has the King call a referendum in the cases the Constitution provides for, an act the text obliges; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-75"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its third paragraph keeps the reform of the Constitution from the committees that pass bills by delegation, which adds no step; the cell's notes name it among the hits of their search."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes read it, and the cell takes the day from the snapshots' version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-146"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes paragraph 1 alone and keeps the words the cell quotes from paragraphs 2 and 3; the cell's notes say so, and the cell cites the wording in force on its version's first day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It sets the Congress's votes on a reform under article 168 of the Constitution, by two thirds of its members, and a ratification with no majority named; the cell's notes read it, and the way is undetermined as a whole, so the cell cites the Constitution for it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes the words for the presidents and for the Senate's two thirds; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It restates the ordinary majority of the members present save the special majorities, which the reader listed beside article 79 of the Constitution; the cell's notes do not name it and the answer does not need it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-final-primera"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It brings the Standing Orders of the Congress into force on the day of their publication in the bulletin of the Cortes Generales; the cell's notes read it, and the cell takes the day from the mirror's record."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-154"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "Its first paragraph has the Senate receive a reform the Congress has already passed, which the reader listed for the order of the two votes; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-154"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "The wording of 2025 changes the committee stage and keeps the Congress's vote first; the cell's notes say that it changes the committee stage."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-157"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It restates the fifteen days of article 167.3 of the Constitution for the Senate's tenth; the cell's notes quote it and cite the Constitution alone for the period, by the convention on a restated period."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-158"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "Its third paragraph asks two thirds of the number of senators for the principle of a reform under article 168; the cell's notes read it, and the way is undetermined as a whole."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-158"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "The wording of 2025 changes the debate and keeps the two thirds; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-159"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It asks the absolute majority of the new Senate's members for the ratification and two thirds for the text; the cell's notes quote it and apply it beside article 79 of the Constitution, in a way that is undetermined as a whole."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-93"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It sets the Senate's ordinary majority and its quorum of half plus one, which the reader listed beside article 79 of the Constitution; the cell's notes do not name it and the answer does not need it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-69"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "Its second paragraph counts days in working days save where a law or the Standing Orders say otherwise; the cell's notes quote it and do not take it as the count of the Constitution's fifteen days."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/disposicion-final"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It brings the text into force the day after its publication in the Senate's bulletin and repeals the Standing Orders of 26 May 1982, which the mirror does not hold; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-2"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "Its third paragraph has the King call a referendum by a royal decree agreed in the Council of Ministers, an act the text obliges; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-7"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It makes the communication of the approved reform to the President of the Government the condition of a constitutional referendum and sets no majority; the cell's notes quote it, and the cell's blocker says that the law sets none."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-9"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "Its second paragraph names a majority of the valid votes for the referendum on a statute of autonomy, which shows that the law names one elsewhere and none for a reform; the cell's notes quote it for the same point."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-16"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It gives the voter yes, no or a blank ballot and says what the count records, with no word on which result ratifies; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-18"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It has the central electoral board declare the results, with no word on which result ratifies; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/disposicion-final-cuarta"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It brings the organic law on the referendum into force the day after its publication, 24 January 1980 in the mirror's record; the cell's notes read it so."
