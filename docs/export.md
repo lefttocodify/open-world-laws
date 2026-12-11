@@ -115,6 +115,8 @@ The export contracts stay at version 1 until the first release. To fit what the 
 
 Within version 1, `board/1` then gained three keys, which a board written before them does not have, since a contract's version gains only optional keys ([docs/ci.md](ci.md#what-a-pull-request-cannot-do)): `totals.merged_cells`, `totals.jurisdictions.with_merged_cells` and each jurisdiction's `merged_cells`. They count cells merged at any level or with none recorded yet, so that the site can tell a jurisdiction with merged cells but none done from one with nothing merged. The export writes all three in every board.
 
+Within version 1, a source's `title` in `cell/1` may then be null too, as `norm`, `gazette`, `raw_sha256` and `capture_url` already may. The export copies it from the mirror's entry for the snapshot, whose contract gives a provision's heading as the publisher gives it and null where it has none, and the articles of Spain's Constitution have none. `cell/1` had required a string, so the first Spanish cells to merge made the data job fail on `main`. A file written before the change is still valid, and a reader of `cell/1` must allow for a source with no title.
+
 ## How long it takes
 
 On a laptop, after the build: 2.5 to 2.8 seconds for the 47 cells of Zedland and Harbour City, 43 topic versions and the board. Reading the compiled code first, as the compiled-code audit does, is about 0.3 seconds of it, and so is loading the compiled package to run it.
