@@ -11,7 +11,6 @@ commit = "2a0f2c15caef69d19ee861609cee24386238dd7c"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -188,3 +187,150 @@ jurisdiction = "ES"
 provision = "boe-a-1985-12666/atrescientoscincuenta"
 version = "2000-12-24"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-70"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It names the members of the electoral boards among those who may not be elected and says nothing of who the boards are; the cell's notes quote it and say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It has the Deputies elected as the law sets, which is why the Constitution alone gives no answer; the cell's notes do not name it and rest the time before the electoral law on the eighth transitional provision."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-81"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It makes the general electoral regime a matter for an organic law; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes do not name it and take the day from the snapshot's version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-12"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It gives the director of the census office and the boards' secretaries a voice and no vote, which is why neither is a route; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-13"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It has the Cortes Generales give the central board its means and the Government and the town councils give the other boards theirs; the cell's notes quote it among the parts that other bodies have."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-17"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It has a suspended member and one who resigns replaced by the procedure of the designation; the cell's notes quote it and say that it does not say whether the member comes back."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-18"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It asks for seven members at a meeting of the central board, which fits a board of thirteen; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-19"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "Its first wording gives the central board the answers to the provincial boards' questions and instructions; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-19"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "The wording of 2011 has the central board direct and supervise the census office and bind the provincial boards; the cell's notes give those powers from the wording of 15 March 1991."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientoocho"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "The wording of 2011 keeps the sentence on the central board's publication of the results that the cell quotes from the wording of 1991; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientodiecinueve"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It counts the law's periods in calendar days, the ninety days of article 9.2 among them; the cell's notes do not name it, and the ninety days are no part of the cell's answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-1"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It applies the law to the elections of Deputies and Senators; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-10"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It composes a provincial board of three judges drawn by lot and two members the central board names; the cell's notes say so and give no route for it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It repeals the Royal Decree-law 20/1977, the law that the cell's gap names; the cell's notes quote it and say why the branch does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-transitoria-segunda"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It gives ninety days from the law's first day for the first designation of the central board's members; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-11"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It puts a referendum under the general electoral regime; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/disposicion-transitoria-primera"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "It says that the Royal Decree-law 20/1977 applies until the organic law on the general electoral regime; the cell's notes quote it for the name of the law in the gap."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscincuenta"
+version = "1997-12-06"
+found_by = "reviewer"
+why = "Its third paragraph lets the judges of the Supreme Court be members of the central board; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscincuenta"
+version = "2000-12-24"
+found_by = "reviewer"
+why = "The wording of 2000 keeps those words among more functions; the cell's notes name both wordings."
