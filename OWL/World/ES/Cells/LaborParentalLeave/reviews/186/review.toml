@@ -11,7 +11,6 @@ commit = "23c1804ecf7153f3a8e16d3a48a19ff0f3dae365"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -170,3 +169,94 @@ jurisdiction = "ES"
 provision = "boe-a-2015-11724/disposicion-final-unica"
 version = "2016-01-02"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-37"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "Its paragraph 3 b) gives a worker two paid days for the birth of a child, which bears on the other parent's paid time at a birth; the cell's notes name it among what is left to a person."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-37"
+version = "2019-03-08"
+found_by = "reviewer"
+why = "Its paragraph 3 b) no longer names the birth of a child, so the two paid days end on 7 March 2019; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-48"
+version = "2023-03-02"
+found_by = "reviewer"
+why = "It adds a sentence on who counts as the biological mother and keeps the lengths; the cell's notes say that it keeps the quoted words and starts no version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-48"
+version = "2025-05-01"
+found_by = "reviewer"
+why = "It changes paragraph 2, on incapacity, and keeps the lengths at a birth; the cell's notes say that it keeps the quoted words and starts no version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-177"
+version = "2016-01-02"
+found_by = "reviewer"
+why = "It gives the maternity benefit during the rests of paragraphs 4, 5 and 6 of article 48 of the Statute, which ties the pay to the leave; the cell's notes describe article 177 and the cell cites article 179 for the pay."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-177"
+version = "2019-03-08"
+found_by = "reviewer"
+why = "It gives the benefit for birth and care of a child during the rests of paragraphs 4, 5 and 6 of article 48, and from this day no article of the Act pays the leave of article 48.7; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-177"
+version = "2023-06-01"
+found_by = "reviewer"
+why = "It keeps the benefit during the rests of paragraphs 4, 5 and 6 of article 48 and drops a condition on foster care; it changes nothing at a birth."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-177"
+version = "2024-12-06"
+found_by = "reviewer"
+why = "It keeps the benefit during the rests of paragraphs 4, 5 and 6 of article 48; it differs from the wording before it by one closing quotation mark."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-177"
+version = "2026-11-26"
+found_by = "reviewer"
+why = "It keeps the benefit during the rests of paragraphs 4, 5 and 6 of article 48, which from this day run to twenty weeks, and changes the reference to the public employees' statute."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-183"
+version = "2016-01-02"
+found_by = "reviewer"
+why = "It gives the paternity benefit during the suspension of article 48.7 of the Statute, until 7 March 2019; the cell's notes describe it and the cell cites article 185 for that pay."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-final-unica"
+version = "2016-01-02"
+found_by = "reviewer"
+why = "It brings the Act into force on 2 January 2016, the day from which the cell gives the pay; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-transitoria-trigesima-segunda"
+version = "2019-03-08"
+found_by = "reviewer"
+why = "It delays the payment of the weeks that are not compulsory where they are taken with breaks, and changes no length and no share; the cell's notes say the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-19"
+version = "2024-01-01"
+found_by = "author"
+why = "Its paragraph 2 keeps the words on the maximum contribution base that the cell quotes for pay above the ceiling from 1 January 2024; the reviewer read the wording of 2016 before the cases and this one after them."
