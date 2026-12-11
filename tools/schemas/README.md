@@ -694,7 +694,7 @@ Core's `Outcome`: the answer to a question under an encoding. `case` says which 
 | `determined` | `value`, a value; `basis`, an array of `citation`, never empty | The text settles it. |
 | `undetermined` | `blockers`, an array of `blocker`, never empty | Something specific stands in the way, and every blocker is listed. |
 | `not-applicable` | `why`, a string; `basis`, an array of `citation` | The institution the question is about does not exist here, as the text that sets up what exists instead shows. |
-| `no-rule` | `searched`, the official indexes searched and the search terms used; `evidence`, an array of `citation` | No written rule on this at this tier. |
+| `no-rule` | `searched`, the official indexes searched and the search terms used; `evidence`, an array of `citation`: what was read on the point and found silent, the nearest provisions, or a statement by an authority that there is no rule, where one exists, and empty where there is neither | No written rule on this at this tier. |
 | `delegated` | `to`, a `target`; `basis`, an array of `citation` | Another tier or body sets the rule. |
 
 #### `blocker`
@@ -715,7 +715,20 @@ Core's `Target`: who sets a rule that this tier leaves to someone else.
 | `case` | Other fields | Says |
 | --- | --- | --- |
 | `tier` | `jurisdiction`, a jurisdiction id | Another jurisdiction sets it, such as a region, a city or a union. |
-| `body` | `name`, as the text names it | A body of this jurisdiction sets it, such as a wage board. |
+| `body` | `actor`, an `actor` | A body of this jurisdiction sets it, such as a wage board: `{"case": "body", "actor": {"case": "other", "name": "Agricultural Wages Board"}}`. |
+| `below` | | Every jurisdiction below this one by id sets it, each for itself, as a federation leaves the age of majority to its states: from `ZZ`, every jurisdiction whose id continues `ZZ` with `/` or `-`, such as `ZZ/harbour`. |
+
+#### `actor`
+
+Core's `Actor`: who acts. It is written as the general rule writes it in an answer: `case` names the constructor in kebab-case, such as `{"case": "legislature"}`.
+
+| `case` | Other fields | Says |
+| --- | --- | --- |
+| `head-of-state`, `head-of-government`, `cabinet`, `minister`, `lower-chamber`, `upper-chamber`, `legislature`, `regions`, `electoral-college`, `apex-court`, `courts`, `judicial-council`, `chief-prosecutor`, `ombudsman`, `audit-body`, `election-body`, `electorate`, `parties`, `person` | | An actor that Core's list names. |
+| `independent-body` | `name`, as the text names it | A body independent of the others, such as a judicial appointments commission. |
+| `other` | `name`, as the text names it | Any other actor. |
+
+Core's list grows by proposal, and an actor it adds is a new `case` here.
 
 #### `in_force`
 
