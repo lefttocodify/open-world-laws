@@ -1,17 +1,39 @@
-about = "Drops the one case of Zedland's annual leave for a worker under 18, so no case exercises the young worker's 30 working days. Not the minimum-wage cell: its review's cases exercise each of its rates, and a reviewer's case counts for a branch as the author's does."
+about = "Adds to Zedland's state-religion cell an exception that never applies and that no case names, so no case exercises it. Its answer holds no amount, and its version has a branch besides it, so no case can exercise it by pinning an amount it gives or by being of a version with one branch: the probe holds whatever cases the cell's reviews add."
 check = "cases"
-message = "no case exercises `young-worker`"
-cell = "ZZ/Cells/LaborAnnualLeave"
+message = "no case exercises `unexercised`"
+cell = "ZZ/Cells/GovStateReligion"
 
 [[change]]
-file = "Cases.lean"
+file = "Encoding.lean"
 at = "replace"
 old = '''
-/-- A worker of 17 is entitled to 30 working days. -/
-theorem thirty_working_days_under_18 :
-    (cell.fire day2026 { age := 17 }).1 = "young-worker" ∧
-    cell.answer day2026 { age := 17, daysPerWeek := 5, yearsOfService := 1 } =
-      .determined { leave := { count := 30, unit := .workingDay 5 } } [s4, s3days] := by
-  decide +kernel
+/-- The rule since the constitution came into force. -/
+def since2001 : Rule Local Answer :=
 '''
-text = ""
+text = '''
+/-- An exception that never applies, and that no case names. -/
+def unexercised : Exception Local Answer :=
+  { name := "unexercised"
+    summary := "No one: the exception never applies."
+    basis := [a11, a11office]
+    applies := fun _ _ => false
+    outcome := fun _ _ =>
+      .determined
+        { religion := .determined none [a11]
+          tests := .determined [] [a11office] }
+        [a11, a11office] }
+
+/-- The rule since the constitution came into force. -/
+def since2001 : Rule Local Answer :=
+'''
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '''
+            [a11, a11office] } }
+'''
+text = '''
+            [a11, a11office] }
+    exceptions := [unexercised] }
+'''
