@@ -1,0 +1,9 @@
+# Spain's confidence cell. The Constitution of 1978, articles 108, 113 and 114, and article 177.5
+# of the Standing Orders of the Congress of 1982.
+schema = "cell-toml/1"
+id = "ES:gov.powers.confidence"
+topic = "gov.powers.confidence"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
