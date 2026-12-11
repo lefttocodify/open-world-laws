@@ -20,7 +20,7 @@ EXAMPLES = SCHEMAS / "examples"
 README = SCHEMAS / "README.md"
 DRAFT = "https://json-schema.org/draft/2020-12/schema"
 SNAKE = re.compile(r"[a-z][a-z0-9_]*")
-OPTIONAL_AT_TOP = {"fixture"}
+OPTIONAL_AT_TOP = {"fixture", "superseded"}
 
 # Keywords whose values are schemas that declare data. The conditional keywords (if, then,
 # else and not) only constrain data that is declared elsewhere, so they are not walked.
