@@ -218,14 +218,16 @@ theorem twenty_eight_per_cent_in_2015 :
   decide +kernel
 
 /-- The general rate of 25 per cent in each version from 2016. Each version cites article 29.1
-in its wording on the version's first day, but the periods that begin from 22 to 31 December
-2024 cite the wording of 1 January 2023. -/
+in its wording on the version's first day; the version from 1 January 2023 runs to 31 December
+2024, and the version of 2025 also cites paragraph Tres of the eighth final provision of the Law
+7/2024, which names its first day. -/
 theorem twenty_five_per_cent_from_2016 :
     (cell.standard { year := 2016, month := 1, day := 1 }).1 = "tipo-general" ∧
     (cell.standard { year := 2016, month := 1, day := 1 }).2 = .determined rate25 [a29y2015] ∧
     (cell.standard { year := 2023, month := 1, day := 1 }).2 = .determined rate25 [a29y2023] ∧
     (cell.standard { year := 2024, month := 12, day := 22 }).2 = .determined rate25 [a29y2023] ∧
-    (cell.standard { year := 2025, month := 1, day := 1 }).2 = .determined rate25 [a29y2024] ∧
+    (cell.standard { year := 2025, month := 1, day := 1 }).2 =
+      .determined rate25 [a29y2024, effect2025] ∧
     (cell.standard { year := 2022, month := 12, day := 31 }).2.value? = some rate25 ∧
     (cell.standard { year := 2024, month := 12, day := 21 }).2.value? = some rate25 ∧
     (cell.standard { year := 2024, month := 12, day := 31 }).2.value? = some rate25 ∧
@@ -235,7 +237,8 @@ theorem twenty_five_per_cent_from_2016 :
   decide +kernel
 
 /-- A credit institution pays 30 per cent in every version; for the periods that begin from 22
-to 31 December 2024 the cell cites article 29.6 in the wording of 1 January 2023. -/
+to 31 December 2024 the cell cites article 29.6 in the wording of 1 January 2023, as for the rest
+of the version from that day. -/
 theorem credit_institutions_pay_thirty :
     (cell.fire { year := 2015, month := 6, day := 1 } coBank).1 = "credit-institution" ∧
     (cell.fire { year := 2015, month := 6, day := 1 } coBank).2.value? = some rate30 ∧
@@ -350,7 +353,7 @@ theorem new_company_under_letter_k :
       .undetermined [kNew, newSectorY2015, kHydro, kScale] := by
   decide +kernel
 
-/-- 23 per cent under 1 million euros for the periods that begin from 1 January 2023 to 21
+/-- 23 per cent under 1 million euros for the periods that begin from 1 January 2023 to 31
 December 2024, and the general rate the day before. -/
 theorem twenty_three_per_cent_under_one_million :
     (cell.fire { year := 2022, month := 12, day := 31 } coMicro).1 = "tipo-general" ∧
@@ -358,6 +361,7 @@ theorem twenty_three_per_cent_under_one_million :
     (cell.fire { year := 2023, month := 1, day := 1 } coMicro).2 =
       .determined rate23 [a29y2023] ∧
     (cell.fire { year := 2024, month := 12, day := 21 } coMicro).2.value? = some rate23 ∧
+    (cell.fire { year := 2024, month := 12, day := 31 } coMicro).2.value? = some rate23 ∧
     (cell.fire { year := 2023, month := 6, day := 1 } coMedium).1 = "tipo-general" := by
   decide +kernel
 
@@ -373,18 +377,19 @@ theorem under_one_million_yields_in_2023 :
       "new-in-article-29-6" := by
   decide +kernel
 
-/-- For the periods that begin from 22 to 31 December 2024, the rates of the companies under 1
-million euros and of article 101 wait for the Law 7/2024, while the others keep theirs and the
-general branch cites the wording of 1 January 2023. -/
-theorem a_gap_for_late_december_2024 :
-    (cell.fire { year := 2024, month := 12, day := 22 } coMicro).1 =
-      "under-one-million-or-reduced-size" ∧
-    (cell.fire { year := 2024, month := 12, day := 22 } coMicro).2 = .undetermined [law2024] ∧
-    (cell.fire { year := 2024, month := 12, day := 31 } coMedium).1 =
-      "under-one-million-or-reduced-size" ∧
+/-- For the periods that begin from 22 to 31 December 2024 the wording of 1 January 2023 still
+holds, since paragraph Tres of the eighth final provision of the Law 7/2024 gives the wording of
+2024 effect from 1 January 2025: a company under 1 million euros pays 23 per cent, one of article
+101 above it the general 25 per cent, and the others keep the rates of their kinds. -/
+theorem under_one_million_to_31_december_2024 :
+    (cell.fire { year := 2024, month := 12, day := 22 } coMicro).1 = "under-one-million" ∧
+    (cell.fire { year := 2024, month := 12, day := 22 } coMicro).2 =
+      .determined rate23 [a29y2023] ∧
+    (cell.fire { year := 2024, month := 12, day := 31 } coMedium).1 = "tipo-general" ∧
+    (cell.fire { year := 2024, month := 12, day := 31 } coMedium).2.value? = some rate25 ∧
     (cell.fire { year := 2024, month := 12, day := 31 } coMicroBank).1 = "credit-institution" ∧
     (cell.fire { year := 2024, month := 12, day := 31 } coMicroNew).1 = "new-company" ∧
-    late2024.general.basis = [a29y2023] := by
+    from2023.general.basis = [a29y2023] := by
   decide +kernel
 
 /-- In 2025, a company under 1 million euros pays the scale of 21 and 22 per cent, and one of

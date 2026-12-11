@@ -15,9 +15,9 @@ provision steps down to 2028. Where two exceptions meet and no text says which p
 exception of its own leaves the point to a person.
 
 The text mirror dates the wording of article 29 of 2024 and the forty-fourth transitional
-provision from 22 December 2024. A reader of the official gazette found that they apply to the tax
-periods that begin from 1 January 2025, so for the periods that begin from 22 to 31 December 2024
-the cell cites the wording of 2023, and the rates that the wording of 2024 changes are a gap.
+provision from 22 December 2024. The eighth final provision of the Law 7/2024, which wrote them,
+gives them effect for the tax periods that begin from 1 January 2025, so the version of 2023 runs
+to 31 December 2024 and the version of 2025 also cites that clause.
 -/
 
 namespace OWL.World.ES.Cells.TaxCorporateIncomeRate
@@ -124,6 +124,15 @@ def a29sixY2024 : Cite :=
       entidades que se dediquen a la exploración, investigación y explotación de yacimientos y \
       almacenamientos subterráneos de hidrocarburos en los términos establecidos en la Ley \
       34/1998, de 7 de octubre, del sector de hidrocarburos." }
+
+/-- Law 7/2024, eighth final provision, paragraph Tres: the wording of article 29.1 and 29.2 of
+2024 has effect for the tax periods that begin from 1 January 2025. -/
+def effect2025 : Cite :=
+  { source := "ES", provision := "boe-a-2024-26694/disposicion-final-octava"
+    version := "2024-12-22", language := "es"
+    quote := "Con efectos para los períodos impositivos que se inicien a partir de 1 de enero de \
+      2025, se modifican los apartados 1 y 2 del artículo 29, que quedan redactados de la \
+      siguiente forma:" }
 
 /-- Law 27/2014, article 101.1: the companies of the article. -/
 def a101 : Cite :=
@@ -340,14 +349,6 @@ def scale2027 : Answer :=
           [{ above := { minor := 0, currency := "EUR" }, rate := { num := 17, den := 100 } },
             { above := { minor := 5000000, currency := "EUR" }, rate := { num := 20, den := 100 } }]
         marginal := true } }
-
-/-- The Law 7/2024, which the mirror does not hold, says from which tax periods the wording of
-2024 applies. -/
-def law2024 : Blocker :=
-  .gap "the Law 7/2024, published as the gazette entry BOE-A-2024-26694, which gave article 29.1 \
-    of the Law 27/2014 the wording that the text mirror dates 22 December 2024, with the \
-    forty-fourth transitional provision, and says from which tax periods they apply, and which \
-    the text mirror does not hold"
 
 /-- Whether a new credit institution or hydrocarbon company pays 15 per cent, as first worded. -/
 def newSectorY2015 : Blocker :=
@@ -574,7 +575,7 @@ def newSectorFrom2023 : Exception Local Answer :=
     applies := fun _ l => l.newCompany && l.sector != .general
     outcome := fun _ _ => .undetermined [newSectorY2023] }
 
-/-- From 2023 to 21 December 2024, a company under 1 million euros: 23 per cent, as part of the
+/-- From 2023 to 31 December 2024, a company under 1 million euros: 23 per cent, as part of the
 general rate. -/
 def microFrom2023 : Exception Local Answer :=
   { name := "under-one-million"
@@ -582,16 +583,6 @@ def microFrom2023 : Exception Local Answer :=
     basis := [a29y2023]
     applies := fun _ l => l.turnover == .micro
     outcome := fun _ _ => .determined pct23 [a29y2023] }
-
-/-- From 22 to 31 December 2024, a company under 1 million euros or of article 101 that no other
-exception reaches: the wording of 2024 changed its rate from a day the mirror cannot show. -/
-def smallLate2024 : Exception Local Answer :=
-  { name := "under-one-million-or-reduced-size"
-    summary := "A company under 1 million euros or of article 101 that is not new and is in no \
-      sector of article 29.6."
-    basis := [a29y2023, a101]
-    applies := fun _ l => l.turnover != .large && l.sector == .general && !l.newCompany
-    outcome := fun _ _ => .undetermined [law2024] }
 
 /-- The 23 per cent is written as the general rate, which article 29.6 displaces for credit
 institutions. -/
@@ -762,11 +753,12 @@ def from2016 : Rule Local Answer :=
         outcome := fun _ _ => .determined pct25 [a29y2015] }
     exceptions := [creditFrom2016, hydroFrom2016, newFrom2016, newSectorFrom2016] }
 
-/-- The tax periods that begin from 1 January 2023 to 21 December 2024: 25 per cent, and 23 per
-cent under 1 million euros. -/
+/-- The tax periods that begin from 1 January 2023 to 31 December 2024: 25 per cent, and 23 per
+cent under 1 million euros. The version of 2025 ends it, from the day that paragraph Tres of the
+eighth final provision of the Law 7/2024 names, and not the mirror's 21 December 2024. -/
 def from2023 : Rule Local Answer :=
   { inForce := { start := { year := 2023, month := 1, day := 1 },
-                 stop := some { year := 2024, month := 12, day := 21 } }
+                 stop := some { year := 2024, month := 12, day := 31 } }
     general :=
       { name := "tipo-general"
         summary := "A company that no exception reaches."
@@ -775,27 +767,16 @@ def from2023 : Rule Local Answer :=
     exceptions := [creditFrom2023, hydroFrom2023, newFrom2023, newSectorFrom2023, microFrom2023]
     precedence := [creditOverMicro, hydroOverMicro, newOverMicro, newSectorOverMicro] }
 
-/-- The tax periods that begin from 22 to 31 December 2024: the wording of 2023, with the rates
-that the wording of 2024 changes left as a gap. -/
-def late2024 : Rule Local Answer :=
-  { inForce := { start := { year := 2024, month := 12, day := 22 },
-                 stop := some { year := 2024, month := 12, day := 31 } }
-    general :=
-      { name := "tipo-general"
-        summary := "A company that no exception reaches."
-        basis := [a29y2023]
-        outcome := fun _ _ => .determined pct25 [a29y2023] }
-    exceptions := [creditFrom2023, hydroFrom2023, newFrom2023, newSectorFrom2023, smallLate2024] }
-
-/-- The tax periods that begin in 2025. -/
+/-- The tax periods that begin in 2025, from the day that paragraph Tres of the eighth final
+provision of the Law 7/2024 names. -/
 def in2025 : Rule Local Answer :=
   { inForce := { start := { year := 2025, month := 1, day := 1 },
                  stop := some { year := 2025, month := 12, day := 31 } }
     general :=
       { name := "tipo-general"
         summary := "A company that no exception reaches."
-        basis := [a29y2024]
-        outcome := fun _ _ => .determined pct25 [a29y2024] }
+        basis := [a29y2024, effect2025]
+        outcome := fun _ _ => .determined pct25 [a29y2024, effect2025] }
     exceptions :=
       [creditFrom2025, hydroFrom2025, newFrom2025, newSectorFrom2025, microIn2025, reducedIn2025]
     precedence := [microFirstIn2025] }
@@ -860,6 +841,6 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ =>
       { sector := .general, newCompany := false, turnover := .large, letterK := false }
-    versions := [in2015, from2016, from2023, late2024, in2025, in2026, in2027, in2028, from2029] }
+    versions := [in2015, from2016, from2023, in2025, in2026, in2027, in2028, from2029] }
 
 end OWL.World.ES.Cells.TaxCorporateIncomeRate
