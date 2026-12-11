@@ -1,0 +1,395 @@
+# Review 158 of Spain's minimum wage cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:labor.minimum-wage"
+assignment = 158
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "5ffa5c2cae4184cee873d8044dbe4c73e86961da"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-35"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-unico"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-2"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2019-03-08"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2022-03-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2023-03-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-26"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-27"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-27"
+version = "2023-03-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-31"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/disposicion-derogatoria-unica"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/disposicion-final-primera"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/disposicion-final-segunda"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-1"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-2"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-3"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-4"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/disposicion-transitoria-unica"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/disposicion-final-primera"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/disposicion-final-segunda"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/disposicion-final-tercera"
+version = "2026-02-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-1"
+version = "2027-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-2"
+version = "2027-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-3"
+version = "2027-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-4"
+version = "2027-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/disposicion-transitoria-unica"
+version = "2027-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/disposicion-final-primera"
+version = "2027-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/disposicion-final-segunda"
+version = "2027-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/disposicion-final-tercera"
+version = "2027-01-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-35"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It gives the right to a sufficient pay and has a law regulate a statute of the workers, and sets no figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-unico"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It approves the consolidated text of the Workers' Statute and sets no figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-2"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It makes domestic service a special employment relationship, the class for which article 4.2 of each decree gives an hourly figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It keeps the pay of a training contract at or above the minimum wage in proportion to the time worked, a floor tied to the minimum wage and no rate of its own; the cell's notes say the same of article 11."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2019-03-08"
+found_by = "reviewer"
+why = "It keeps the pay of a training contract at or above the minimum wage in proportion to the time worked, a floor tied to the minimum wage and no rate of its own; the cell's notes say the same of article 11."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2021-01-01"
+found_by = "reviewer"
+why = "It keeps the pay of a training contract at or above the minimum wage in proportion to the time worked, a floor tied to the minimum wage and no rate of its own; the cell's notes say the same of article 11."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2022-03-30"
+found_by = "reviewer"
+why = "It keeps the pay of a training contract at or above the minimum wage in proportion to the time worked, a floor tied to the minimum wage and no rate of its own; the cell's notes say the same of article 11."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-11"
+version = "2023-03-02"
+found_by = "reviewer"
+why = "It keeps the pay of a training contract at or above the minimum wage in proportion to the time worked, a floor tied to the minimum wage and no rate of its own; the cell's notes say the same of article 11."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-26"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It bars pay in kind from lowering the money amount of the minimum wage; the cell's notes quote it and say that it changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-31"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It gives every worker two extra payments a year, which article 4.1 of each decree counts into the figure of the short contracts; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/disposicion-derogatoria-unica"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It repeals the Workers' Statute of 1995, which the mirror does not hold; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/disposicion-final-primera"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It names the competence under which the Statute is made and sets no figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/disposicion-final-segunda"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "It has the Government make the regulations that the Statute needs and sets no figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-2"
+version = "2026-02-20"
+found_by = "reviewer"
+why = "It adds the salary supplements to the minimum of article 1 for 2026 and sets no figure; the cell's notes say the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-3"
+version = "2026-02-20"
+found_by = "reviewer"
+why = "It sets how higher salaries absorb the rise of 2026, with a yearly figure of comparison; the cell's notes call that figure a term of comparison and no rate of pay."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/disposicion-transitoria-unica"
+version = "2026-02-20"
+found_by = "reviewer"
+why = "It keeps the amounts of 2026 from the regional and local norms and the private contracts that use the minimum wage as a reference; the cell's notes say that it changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/disposicion-final-primera"
+version = "2026-02-20"
+found_by = "reviewer"
+why = "It names the competence under which the decree for 2026 is made and sets no figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/disposicion-final-segunda"
+version = "2026-02-20"
+found_by = "reviewer"
+why = "It lets the minister develop the decree for 2026 and sets no figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-2"
+version = "2027-01-01"
+found_by = "reviewer"
+why = "It adds the salary supplements to the minimum of article 1 for 2027 and sets no figure; the cell's notes say the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-3"
+version = "2027-01-01"
+found_by = "reviewer"
+why = "It sets how higher salaries absorb the rise of 2027, with a yearly figure of comparison; the cell's notes call that figure a term of comparison and no rate of pay."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/disposicion-transitoria-unica"
+version = "2027-01-01"
+found_by = "reviewer"
+why = "It keeps the amounts of 2027 from the regional and local norms and the private contracts that use the minimum wage as a reference; the cell's notes say that it changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/disposicion-final-primera"
+version = "2027-01-01"
+found_by = "reviewer"
+why = "It names the competence under which the decree for 2027 is made and sets no figure; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/disposicion-final-segunda"
+version = "2027-01-01"
+found_by = "reviewer"
+why = "It lets the minister develop the decree for 2027 and sets no figure; the cell's notes do not name it."
+
+[[mismatches]]
+case = "r158_domestic_hourly_figure_on_31_december_2026"
+statement = "r158is r158last r158helper r158hour = true"
+date = "2026-12-31"
+facts = "{ byDays := true, shortContract := false, hourlyDomestic := true }"
+expected = "true"
+answered = "false"
+ending = "fixed"
+reason = "The case expected 9,55 euros an hour on 31 December 2026 for a domestic employee who works by the hour and lives out and whose salary is fixed by days, on the words of article 4.2 of the Real Decreto 126/2026, «el salario mínimo de dichas empleadas y empleados de hogar será de 9,55 euros por hora efectivamente trabajada». At the commit read the cell answered the branch conflict, undetermined, with Core's gap that the exceptions by-days and hourly-domestic apply together and the text does not say which prevails. Article 4.2 fixes the minimum of that class with no condition on how the salary is fixed, and the cell gave the hourly figure to the same worker where the salary is fixed by months. It had an entry of precedence for short-contract over by-days and none for hourly-domestic over by-days, and its notes said nothing of the pair, so the encoding was wrong. The amendment of pull request 180 adds the entry hourly-domestic over by-days in the versions of 2026 and of 2027, citing article 4.2, and the case holds against the cell on main."
+pull_request = 180
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-2026-3815/articulo-4"
+version = "2026-02-20"
+language = "es"
+
+[[mismatches]]
+case = "r158_domestic_hourly_figure_on_31_december_2027"
+statement = "r158is r158end r158helper r158hourly = true"
+date = "2027-12-31"
+facts = "{ byDays := true, shortContract := false, hourlyDomestic := true }"
+expected = "true"
+answered = "false"
+ending = "fixed"
+reason = "The case expected 10,06 euros an hour on 31 December 2027 for a domestic employee who works by the hour and lives out and whose salary is fixed by days, on the words of article 4.2 of the Real Decreto 1013/2026, «será para 2027 de 10,06 euros por hora efectivamente trabajada». At the commit read the cell answered the branch conflict, undetermined, with Core's gap that the exceptions by-days and hourly-domestic apply together and the text does not say which prevails. Article 4.2 fixes the minimum of that class with no condition on how the salary is fixed, and the cell gave the hourly figure to the same worker where the salary is fixed by months. It had an entry of precedence for short-contract over by-days and none for hourly-domestic over by-days, and its notes said nothing of the pair, so the encoding was wrong. The amendment of pull request 180 adds the entry hourly-domestic over by-days in the versions of 2026 and of 2027, citing article 4.2, and the case holds against the cell on main."
+pull_request = 180
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-2026-24189/articulo-4"
+version = "2027-01-01"
+language = "es"
