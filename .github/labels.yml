@@ -15,6 +15,9 @@
 - name: finding
   color: "006b75"
   description: A conflict between tiers or a dead reference, shown by a kernel-checked theorem.
+- name: review
+  color: "0052cc"
+  description: A request for a merged cell to cross-read, or to read with a second model.
 
 # What happens to a claim.
 - name: "claim: granted"
@@ -29,6 +32,20 @@
 - name: "claim: expired"
   color: "bfdadc"
   description: The claim lapsed after 7 days without activity, or 21 days in all.
+
+# What happens to a review request.
+- name: "review: assigned"
+  color: "0e8a16"
+  description: The review workflow assigned a merged cell to read.
+- name: "review: refused"
+  color: "b60205"
+  description: The review workflow refused the request, and said why.
+- name: "review: released"
+  color: "c5def5"
+  description: The request was closed before its review was on main; the cell can be assigned again.
+- name: "review: expired"
+  color: "bfdadc"
+  description: The assignment lapsed after 7 days without activity, or 21 days in all.
 
 # What happens to a dispute.
 - name: "dispute: checked"
