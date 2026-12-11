@@ -21,7 +21,7 @@ from typing import Any
 
 from owllib import assignments, claims, ids, world
 from owllib.assignments import Account, Cell, Lookups, MergedCell, Request, Standing
-from owllib.claimjob import apply, comment_from, labels_of, pull_from
+from owllib.claimjob import apply, comment_from, dated, labels_of
 from owllib.claims import PullRequest
 from owllib.gitdata import GitError, Repository
 from owllib.github import NOT_FOUND, GitHub, GitHubError
@@ -62,11 +62,14 @@ def is_request_data(data: Mapping[str, Any]) -> bool:
     return title.startswith(assignments.TITLE) or assignments.REQUEST in labels_of(data)
 
 
-def gather(github: GitHub, now: datetime) -> tuple[list[Request], list[PullRequest]]:
+def gather(
+    github: GitHub, now: datetime, bots: Sequence[str]
+) -> tuple[list[Request], list[PullRequest]]:
     """Read the open requests, the requests closed lately while assigned, and the open pulls.
 
     Comments are read only for assigned requests, where the assignment and the
-    reader's activity are; the open pull requests only when one is open.
+    reader's activity are; the open pull requests only when one is open, and a head
+    commit only for a reader's pull request on the review's folder.
     """
     found = [item for item in github.issues("open") if is_request_data(item)]
     found += github.issues("closed", [assignments.ASSIGNED], since=claims.stamp(now - RECENT))
@@ -78,8 +81,16 @@ def gather(github: GitHub, now: datetime) -> tuple[list[Request], list[PullReque
         for item in found
     ]
     leased = any(r.is_open and r.outcome == assignments.ASSIGNED for r in requests)
-    pulls = [pull_from(item) for item in github.open_pulls()] if leased else []
-    return requests, pulls
+    if not leased:
+        return requests, []
+    holders: dict[str, list[str]] = {}
+    for request in requests:
+        held = request.is_open and request.outcome == assignments.ASSIGNED
+        assignment = assignments.assignment_of(request, bots) if held else None
+        if assignment is not None:
+            folder = f"{assignments.review_folder(assignment, request.number)}/"
+            holders.setdefault(assignment.reader.login.lower(), []).append(folder)
+    return requests, dated(github, github.open_pulls(), holders)
 
 
 def added_cells(repository: Repository) -> dict[str, tuple[str, datetime]]:
@@ -243,7 +254,7 @@ def run(  # noqa: PLR0913  (each is one input of the job)
         world.WorldError: main's cells, reviews or history cannot be read.
         GitHubError: a call to GitHub failed; what was applied before it stays.
     """
-    requests, pulls = gather(github, now)
+    requests, pulls = gather(github, now, bots)
     if not any(request.is_request for request in requests):
         write("nothing waits")
         return 0
