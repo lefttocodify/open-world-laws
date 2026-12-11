@@ -52,7 +52,15 @@ At the start of a contribution, in a fresh checkout or before a new cell. Read [
 
    `owl claim` opens a claim issue in the account's name. The claim workflow grants or refuses it, and `owl status` shows which. Start once it is granted. If you cannot finish, give it up with `owl release <cell id> --reason "…"`.
 
-8. Make a branch from `main` as it is now on `lefttocodify/open-world-laws`:
+8. Make a branch from `main` as it is now on `lefttocodify/open-world-laws`. `git remote -v` shows what `origin` is. In a clone of the project's own repository, `origin` is the project:
+
+   ```sh
+   git switch main
+   git pull --ff-only origin main
+   git switch -c cell/ZZ-harbour-labor.annual-leave
+   ```
+
+   In a clone of a fork, such as `gh repo fork --clone` makes, `origin` is the fork and `upstream` is the project. `owl check` compares the branch with where it left `origin/main`, the fork's own `main`, so bring that up to date too, and the checks see only your changes:
 
    ```sh
    git switch main
@@ -60,8 +68,6 @@ At the start of a contribution, in a fresh checkout or before a new cell. Read [
    git push origin main
    git switch -c cell/ZZ-harbour-labor.annual-leave
    ```
-
-   `owl check` compares the branch with where it left `origin/main`, which in a fork is the fork's own `main`: the push keeps it up to date, so that the checks see only your changes. In a clone of the project's own repository rather than of a fork, `origin` is the project: `git pull --ff-only` is all it needs.
 
 ## Done when
 
