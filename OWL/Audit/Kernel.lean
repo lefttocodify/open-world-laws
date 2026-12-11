@@ -111,7 +111,7 @@ def say (line : String) (error := false) : IO Unit := do
 /-- Replay the modules of one part, one after another, and return the exit status: 1 when the
 kernel did not accept one of them. -/
 def replayPart (part parts : Nat) : IO UInt32 := do
-  initSearchPath (← findSysroot) [(← IO.currentDir) / buildFolder]
+  discard useSearchPath
   fillPackageCache
   let mut rejected := 0
   for module in share (← compiledModules) part parts do

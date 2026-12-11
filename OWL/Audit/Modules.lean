@@ -14,6 +14,11 @@ module with no compiled file was left out of the build. The audit's commands rep
 module and stop, so a module the build skipped cannot pass unseen.
 
 The commands run from the package root. Links to folders are not followed.
+
+They look modules up in two folders only, Lean's own compiled files in the toolchain first and then
+the package's, and not in any folder `LEAN_PATH` names. With the toolchain first, nothing the build
+wrote can stand in for one of Lean's own modules: a folder `Init` in the build's folder is never
+read for `Init`.
 -/
 
 namespace OWL.Audit
@@ -67,10 +72,21 @@ def uncompiled (modules : Array PackageModule) : IO (Array PackageModule) :=
 def isAudit (module : Name) : Bool :=
   (`OWL.Audit).isPrefixOf module
 
-/-- Load the compiled environment of the given modules, from the package's compiled files and
-Lean's own. -/
+/-- The folder of Lean's own compiled files, in the toolchain that runs the audit. -/
+def toolchainFolder : IO FilePath := do
+  getLibDir (← findSysroot)
+
+/-- Look modules up in Lean's own compiled files first, then in the package's, and nowhere else,
+and return the folder of Lean's own. -/
+def useSearchPath : IO FilePath := do
+  let toolchain ← toolchainFolder
+  searchPathRef.set [toolchain, (← IO.currentDir) / buildFolder]
+  return toolchain
+
+/-- Load the compiled environment of the given modules, from Lean's own compiled files and the
+package's. -/
 def loadModules (modules : Array Name) : IO Environment := do
-  initSearchPath (← findSysroot) [(← IO.currentDir) / buildFolder]
+  discard useSearchPath
   importModules (modules.map ({ module := · })) {}
 
 end OWL.Audit
