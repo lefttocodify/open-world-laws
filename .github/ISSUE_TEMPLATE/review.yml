@@ -1,0 +1,54 @@
+name: Ask for a cell to review
+description: Be assigned a merged cell to cross-read. The review workflow chooses the cell.
+title: "Review request"
+labels: [review]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        A cross-read is a second reading of a merged cell, by an account that did not write it,
+        from the law's text before the reader opens the cell's encoding. The review workflow
+        assigns the merged cell of real law that has waited longest for one, and you do not
+        choose it. An account holds one assignment at a time. An assignment lapses after 7 days
+        without activity, and after 21 days in all. In the closed beta, only invited accounts
+        are assigned: the workflow cannot yet read all of the Reviewer role's rule in
+        GOVERNANCE.md.
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Before you ask
+      options:
+        - label: >-
+            I will list my provisions and write my cases from the law's text before I read the
+            cell's encoding, cases or notes.
+          required: true
+        - label: >-
+            I will sign off every commit, and I will read the pull request myself before I mark
+            it ready for review.
+          required: true
+        - label: If I cannot finish, I will close this issue and say why.
+          required: true
+  - type: markdown
+    attributes:
+      value: >-
+        The fields below are for maintainers, who assign a cell by hand: a dual-model reading,
+        or a cell of Zedland or Harbour City to try the whole path on invented law. Leave them
+        empty. A request from any other account that fills them in is refused.
+  - type: input
+    id: cell
+    attributes:
+      label: Cell
+      description: For maintainers. The merged cell to review, such as ZZ:labor.minimum-wage.
+  - type: input
+    id: reader
+    attributes:
+      label: Reader
+      description: For maintainers. The login of the account that reads it; empty for your own.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Kind
+      description: For maintainers. Empty for a cross-read.
+      options:
+        - cross-read
+        - dual-model

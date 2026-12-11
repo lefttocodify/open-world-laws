@@ -1,13 +1,15 @@
 # The claim workflow: it grants or refuses claims, lets claims lapse after 7 days
 # without activity or 21 days in all, marks released claims, and closes pull
-# requests whose checks have failed for 7 days. Every decision is made by
-# tools/ci/jobs.py from main, with the code and tests in tools/owllib/; this file
-# only calls it.
+# requests whose checks have failed for 7 days. Then it assigns review requests a
+# cell or refuses them, and closes assignments that are done, have lapsed or were
+# released. Every decision is made by tools/ci/jobs.py from main, with the code
+# and tests in tools/owllib/; this file only calls it.
 #
 # Runs go one at a time and are never cancelled. GitHub keeps only the newest of
-# the runs that wait, but each run decides everything that waits, so no claim is
-# lost; the daily run is the lease sweep. Until the repository variable OWL_CLAIMS
-# is "on", the job says what it would do and writes nothing.
+# the runs that wait, but each run decides every claim and every request that
+# waits, so none is lost; the daily run is the lease sweep. Until the repository
+# variable OWL_CLAIMS is "on", the claim job says what it would do and writes
+# nothing, and so does the review job until OWL_REVIEWS is.
 name: claims
 
 on:
@@ -26,26 +28,36 @@ concurrency:
 jobs:
   claims:
     name: claims
-    # Issue events come for every issue; only a claim, by its title or by the
-    # claim form's label, needs the job.
+    # Issue events come for every issue; only a claim or a review request, by its
+    # title or by its form's label, needs the job.
     if: >-
       github.event_name != 'issues'
       || startsWith(github.event.issue.title, 'Claim: ')
       || contains(github.event.issue.labels.*.name, 'claim')
+      || startsWith(github.event.issue.title, 'Review request')
+      || contains(github.event.issue.labels.*.name, 'review')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read # check out main
-      issues: write # comment on, label and close claims
+      issues: write # comment on, label and close claims and review requests
       pull-requests: write # comment on, label and close failing pull requests
     steps:
       - name: Check out main
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: main
+          fetch-depth: 0 # the review job dates each cell by the commit that added it
           persist-credentials: false
       - name: Run the claim job
         env:
           GH_TOKEN: ${{ github.token }}
           OWL_CLAIMS: ${{ vars.OWL_CLAIMS }}
         run: python3 tools/ci/jobs.py claims
+      - name: Run the review job
+        if: ${{ !cancelled() }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWL_REVIEWS: ${{ vars.OWL_REVIEWS }}
+          OWL_INVITED: ${{ vars.OWL_INVITED }}
+        run: python3 tools/ci/jobs.py reviews

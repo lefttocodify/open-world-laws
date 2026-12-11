@@ -52,6 +52,12 @@ class FakeGitHub:
     pulls: list[dict[str, Any]] = field(default_factory=list)
     closed_pulls: list[int] = field(default_factory=list)
     counts: dict[str, int] = field(default_factory=dict)
+    searches: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
+    accounts: dict[str, dict[str, Any]] = field(default_factory=dict)
+    """The accounts that `users/<login>` finds, by login."""
+    account_ids: dict[str, int] = field(default_factory=dict)
+    """The numeric id of each issue author's account; 0 where none is given."""
+    commit_pulls: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     statuses: list[dict[str, Any]] = field(default_factory=list)
     merges: list[tuple[str, ...]] = field(default_factory=list)
     calls: list[Call] = field(default_factory=list)
@@ -76,7 +82,7 @@ class FakeGitHub:
             "number": number,
             "title": title,
             "body": body,
-            "user": user(author),
+            "user": {**user(author), "id": self.account_ids.get(author, 0)},
             "created_at": created_at,
             "updated_at": created_at,
             "state": state,
@@ -143,7 +149,8 @@ class FakeGitHub:
         if isinstance(answer, Result):
             return answer
         if "--jq" in arguments:
-            return Result(0, "".join(json.dumps(item) + "\n" for item in answer), "")
+            items = answer["items"] if path == "search/issues" else answer
+            return Result(0, "".join(json.dumps(item) + "\n" for item in items), "")
         return Result(0, json.dumps(answer), "")
 
     def route(  # noqa: PLR0911, PLR0912  (one branch per endpoint)
@@ -153,7 +160,11 @@ class FakeGitHub:
         if path == "user":
             return {"login": self.login}
         if path == "search/issues":
-            return {"total_count": self.counts.get(values["q"], 0)}
+            found = self.searches.get(values["q"], [])
+            return {"total_count": self.counts.get(values["q"], len(found)), "items": found}
+        if path.startswith("users/"):
+            account = self.accounts.get(urllib.parse.unquote(path.removeprefix("users/")))
+            return account if account else Result(1, "", "gh: Not Found (HTTP 404)")
         prefix = f"repos/{REPOSITORY}/"
         if not path.startswith(prefix):
             return Result(1, "", f"gh: Not Found (HTTP 404) {path}")
@@ -163,6 +174,8 @@ class FakeGitHub:
         if parts == ["issues"] and method == "POST":
             number = self.add_issue(body["title"], body=body["body"], author=self.login)
             return self.issues[number]
+        if parts[0] == "commits" and parts[2:] == ["pulls"] and method == "GET":
+            return self.commit_pulls.get(parts[1], [])
         if parts[0] == "statuses" and method == "POST":
             self.statuses.append({"sha": parts[1], **body})
             return body
@@ -208,6 +221,8 @@ class FakeGitHub:
             if not wanted <= names:
                 continue
             if "since" in values and issue["updated_at"] < values["since"]:
+                continue
+            if "creator" in values and issue["user"]["login"] != values["creator"]:
                 continue
             found.append(issue)
         return found
