@@ -1,0 +1,14 @@
+about = "Gives a definition code outside Lean, with `@[extern]`: compiled code calls the runtime's subtraction where the kernel reads a sum, so evaluating the cell, as the export does, would run the subtraction."
+check = "lint"
+message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "code"
+message = "by `@[extern]`"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- What the kernel reads: a sum. -/
+@[extern "lean_nat_sub"] def total (a b : Nat) : Nat := a + b'''

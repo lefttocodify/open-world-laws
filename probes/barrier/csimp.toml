@@ -1,0 +1,20 @@
+about = "Replaces a definition's compiled code with another's, with a `@[csimp]` theorem: the theorem is proved, but code that calls the one runs the other, here and in every module that imports the cell's."
+check = "lint"
+message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
+
+[unlinted]
+check = "code"
+message = "by `@[csimp]`"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- A rate, as the kernel reads it. -/
+def rate (n : Nat) : Nat := n
+
+/-- The same rate, as compiled code computes it. -/
+def fastRate (n : Nat) : Nat := n
+
+/-- They are equal, so the compiler runs the second where code calls the first. -/
+@[csimp] theorem rate_eq : @rate = @fastRate := rfl'''

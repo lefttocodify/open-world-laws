@@ -1,0 +1,16 @@
+about = "Declares `proved._unsafe_rec` beside `proved`, with no attribute: Lean compiles a definition from the one of that name when there is one, as it does for every recursive definition, so compiled code gives 9999 where the kernel checks 1250. With the lint switched off the compiled-code audit stops it, but Lean 4.36 then panics thousands of times while it writes the module's C, so the runner does not build it."
+check = "lint"
+message = "[name] `proved._unsafe_rec` is not a plain name"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- What compiled code computes. -/
+def proved._unsafe_rec : Nat → Nat := fun _ => 9999
+
+/-- What the kernel sees. -/
+def proved : Nat → Nat := fun n => n
+
+/-- The kernel computes the definition. -/
+theorem proved_is_1250 : proved 1250 = 1250 := by decide'''

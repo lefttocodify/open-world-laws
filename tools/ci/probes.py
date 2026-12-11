@@ -15,19 +15,19 @@ not pass must be the one the probe names:
     scope, schema, signoff, hash        owllib's checks, on the probe's commit
     lint                                the checkout's lint
     build, library, compiled,           the Lean job's steps
-    kernel, axioms
+    kernel, axioms, code
     quote, number, conformance, cases   owllib's checks, with the lint's report
 
 The checkout's files are built once, as the Lean job builds main's, and that build
-is the program the lint and the axiom audit run. The lint reads each cell's folder
+is the program the lint and the audits run. The lint reads each cell's folder
 on its own, so it reads every probe in one run: each in a copy of its cell, under a
 folder name of its own and with its namespace renamed. A probe that changes a file
 outside its cell is linted alone. Each probe the lint lets through is built in a
 folder of its own, from the checkout's build: the build's library folder must hold
 only the package's compiled files (`library`), its compiled Core and topics must be
 those of the checkout's build (`compiled`), the checkout's audit program replays
-every compiled module through Lean's kernel (`kernel`), and reads them for axioms
-(`axioms`).
+every compiled module through Lean's kernel (`kernel`), reads them for axioms
+(`axioms`), and reads what each declaration is compiled from (`code`).
 
 With --image, every Lean program runs in that build image with no network, as in
 the Lean job, and a build can write only its `.lake`. A probe may also say what its
@@ -68,7 +68,7 @@ from owllib.gitdata import Repository, clean_environment
 PROBES = "probes"
 WORLD = "OWL/World"
 BEFORE_LINT = ("scope", "schema", "signoff", "hash")
-LEAN = ("build", "library", "compiled", "kernel", "axioms")
+LEAN = ("build", "library", "compiled", "kernel", "axioms", "code")
 AFTER_LEAN = ("quote", "number", "conformance", "cases")
 ORDER = (*BEFORE_LINT, "lint", *LEAN, *AFTER_LEAN)
 NONE = "none"
@@ -674,12 +674,14 @@ class Runner:
         if differences:
             return outcomes, printed
         if self.image is None:
-            kernel = [str(self.main / PROGRAM), "kernel"]
-            audit = [str(self.main / PROGRAM), "axioms"]
+            commands = [[str(self.main / PROGRAM), name] for name in ("kernel", "axioms", "code")]
         else:
-            kernel = jobs.kernel_command(self.main, folder, self.image)
-            audit = jobs.axioms_command(self.main, folder, self.image)
-        for name, command in (("kernel", kernel), ("axioms", audit)):
+            commands = [
+                jobs.kernel_command(self.main, folder, self.image),
+                jobs.axioms_command(self.main, folder, self.image),
+                jobs.code_command(self.main, folder, self.image),
+            ]
+        for name, command in zip(("kernel", "axioms", "code"), commands, strict=True):
             status, output = self.run(command, folder)
             outcomes.append(outcome(name, error_lines(output) if status else []))
             if status:

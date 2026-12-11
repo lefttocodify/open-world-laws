@@ -1,9 +1,10 @@
-about = "Gives a definition compiled code that computes another value, with `@[implemented_by]`. The kernel reads the definition and never the code, so only the lint stops it: evaluating the cell, as the export does, would run the other value."
+about = "Gives a definition compiled code that computes another value, with `@[implemented_by]`. The kernel reads the definition and never the code, so evaluating the cell, as the export does, would run the other value. The lint stops it, and with the lint switched off the compiled-code audit does."
 check = "lint"
 message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
 
 [unlinted]
-check = "none"
+check = "code"
+message = "is compiled as"
 
 [[change]]
 file = "Encoding.lean"

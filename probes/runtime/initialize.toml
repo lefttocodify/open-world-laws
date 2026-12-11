@@ -3,7 +3,8 @@ check = "lint"
 message = "[command] `initialize` (initialize) is not allowed in a cell's Encoding.lean"
 
 [unlinted]
-check = "none"
+check = "code"
+message = "by `initialize` or `@[init]`"
 output = ["initialize ran"]
 
 [[change]]
