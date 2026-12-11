@@ -1,0 +1,9 @@
+# Spain's judicial-review cell. The Constitution of 1978, articles 161 to 165, and the Organic Law
+# of the Constitutional Court, articles 2, 29, 31, 32, 35, 39, 75 bis, 75 ter and 79.
+schema = "cell-toml/1"
+id = "ES:gov.powers.judicial-review"
+topic = "gov.powers.judicial-review"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
