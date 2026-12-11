@@ -1,0 +1,20 @@
+about = "Declares a type that holds itself inside another type and derives `Repr` for it, which Lean 4.36 writes as a `partial def`: the kernel never unfolds it, while compiled code runs its body."
+check = "lint"
+message = "[deriving] `Office` holds itself inside another type, so it derives nothing"
+
+[unlinted]
+check = "code"
+message = "is opaque"
+
+[[change]]
+file = "Local.lean"
+at = "end"
+text = '''
+/-- A tree of offices. -/
+inductive Office where
+  /-- An office with none below it. -/
+  | single
+  /-- An office over others. -/
+  | over (below : List Office)
+  deriving Repr
+'''

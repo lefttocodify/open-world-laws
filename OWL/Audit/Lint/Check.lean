@@ -437,10 +437,41 @@ def checkValue (value : Syntax) : CheckM Unit := do
         flag extra "term" "`where`, `termination_by` and `decreasing_by` are not allowed"
   else flag value "declaration" "write the value as `:= …`"
 
-/-- Check the classes a `Local` type derives. -/
-def checkDeriving (stx : Syntax) : CheckM Unit := do
+/-- The types a signature writes, such as a field's: the term after `:`. -/
+def signatureTypes (sig : Syntax) : Array Syntax :=
+  let type := child sig 1
+  if type.getKind == ``Lean.Parser.Term.typeSpec then #[child type 1]
+  else (parts type).map (child · 1)
+
+/-- Whether a term is a name that resolves to the cell's own type `full`. -/
+def namesOwn (full : Name) (stx : Syntax) : CheckM Bool := do
+  unless stx.isIdent do return false
+  return ((← get).scope.resolve stx.getId).any (· == (full, []))
+
+/-- Whether a term names the cell's own type `full` anywhere in it. -/
+partial def mentions (full : Name) (stx : Syntax) : CheckM Bool := do
+  if ← namesOwn full stx then return true
+  stx.getArgs.anyM (mentions full)
+
+/-- Whether the type of a constructor's argument or of a field holds the type `full` inside
+another type, as `List T` or `Option (List T)` does: it names `full` other than as the whole
+type, which is plain recursion. -/
+def holdsInside (full : Name) (type : Syntax) : CheckM Bool := do
+  let type := unparen type
+  return !(← namesOwn full type) && (← mentions full type)
+
+/-- Check the classes a `Local` type derives. `holder` is the type's name when it holds itself
+inside another type: Lean 4.36 cannot derive `DecidableEq` for such a type and derives `Repr` for
+it with a `partial def` (`Lean.Elab.Deriving.mkContext` sets `usePartial` for a nested type), which
+the compiled-code audit rejects after the build, so the type derives nothing. -/
+def checkDeriving (stx : Syntax) (holder : Option Name := none) : CheckM Unit := do
   let clause := child stx 0
   if clause.isNone then return
+  if let some name := holder then
+    flag clause "deriving" s!"`{name}` holds itself inside another type, so it derives nothing: \
+      Lean cannot derive `DecidableEq` for it, and derives `Repr` with a `partial def`, which the \
+      compiled-code audit rejects after the build"
+    return
   for c in parts (child clause 1) do
     if c.getKind != ``Lean.Parser.Command.derivingClass then continue
     let cls := child c 1
@@ -456,6 +487,8 @@ def checkStructure (stx : Syntax) : CheckM Unit := do
   unless (child stx 3).isNone do
     flag (child stx 3) "declaration" "a cell's structure extends nothing"
   declare id id.getId
+  let full := (← get).scope.ns ++ id.getId
+  let mut holds := false
   let body := child stx 4
   unless body.isNone do
     unless (child body 1).isNone do
@@ -466,16 +499,20 @@ def checkStructure (stx : Syntax) : CheckM Unit := do
         continue
       checkModifiers (child field 0)
       checkSignature (child field 2) "a field"
+      for type in signatureTypes (child field 2) do
+        if ← holdsInside full type then holds := true
       unless (child field 3).isNone do
         flag (child field 3) "declaration" "a field has no default; the facts are written in full"
       declare (child field 1) (child field 1).getId id.getId
-  checkDeriving (child stx 5)
+  checkDeriving (child stx 5) (if holds then some id.getId else none)
 
 /-- Check an `inductive`: constructors with no modifiers, and plain arguments. -/
 def checkInductive (stx : Syntax) : CheckM Unit := do
   let id := child (child stx 1) 0
   checkSignature (child stx 2) "an inductive type"
   declare id id.getId
+  let full := (← get).scope.ns ++ id.getId
+  let mut holds := false
   for ctor in parts (child stx 4) do
     checkModifiers (child ctor 2)
     let sig := child ctor 4
@@ -484,14 +521,16 @@ def checkInductive (stx : Syntax) : CheckM Unit := do
       if binder.getKind != ``Lean.Parser.Term.explicitBinder || !(child binder 3).isNone ||
           type.isNone then
         flag binder "declaration" "a constructor's arguments are written `(name : Type)`"
-      else checkTerm (child type 1)
+      else
+        checkTerm (child type 1)
+        if ← holdsInside full (child type 1) then holds := true
     unless (child sig 1).isNone do
       flag sig "declaration" "a constructor's type is not written"
     declare (child ctor 3) (child ctor 3).getId id.getId
   for i in [5, 7] do
     unless (child stx i).isNone do
       flag (child stx i) "declaration" "computed fields and `monotonicity_by` are not allowed"
-  checkDeriving (child stx 6)
+  checkDeriving (child stx 6) (if holds then some id.getId else none)
 
 /-- Check a declaration of a strict file. -/
 def checkDeclaration (cmd : Syntax) : CheckM Unit := do
