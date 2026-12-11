@@ -11,7 +11,6 @@ commit = "9335e8ac41bee457f4e4370c7b31406fba19673e"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -386,3 +385,332 @@ jurisdiction = "ES"
 provision = "boe-a-2002-12756/disposicion-final-segunda"
 version = "2002-06-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It names political pluralism among the higher values of the legal order; the cell's notes name it in a search, and the headline rests on article 6."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-22"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It makes associations with criminal ends unlawful, has an association dissolved only by a court and bans the secret and the paramilitary ones, without naming the parties; the cell's notes quote it and say why the cell does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-55"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its list of the rights that a state of exception or of siege may suspend has neither article 6 nor article 22; the cell's notes say so, and the search on which the emergency kind rests names it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sets the three states of emergency and suspends no party; the search on which the emergency kind rests names it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It repeals by name the laws of the regime before the Constitution, that of the principles of the Movimiento Nacional among them; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes do not name it and take the day from the mirror."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-13"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "Its paragraph 2 a) holds the rights that a state of exception may suspend to those of article 55.1 of the Constitution; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-22"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "Its paragraph 3 keeps the parties' own meetings from being banned, dissolved or made to need leave; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-32"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It lets a state of siege suspend, besides, only the guarantees of a detained person; the search on which the emergency kind rests names it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-derogatoria"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It repeals the articles on emergencies of the public order law of 1959, which the mirror does not hold; the cell's notes do not name it, and the cell's gap does not name that law."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-final"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes do not name it and take the day from the mirror."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It lets registered parties and federations, coalitions and groups of electors present candidates; the cell's notes name the article only in its wordings of 2002 and 2011."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "Its paragraph 4 bars the candidatures of groups of electors that continue a dissolved party; the cell's notes quote it and say that it is not on the checklist."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "Its paragraph 4 extends the bar to parties, federations and coalitions; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/articulo-61"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "Its item 6 gives the special chamber of the Supreme Court the cases on the unlawfulness and dissolution of parties; the cell's notes name the chamber and not this article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-31-bis"
+version = "2010-12-23"
+found_by = "reviewer"
+why = "It makes legal persons criminally liable and keeps the parties out of that liability; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-31-bis"
+version = "2013-01-17"
+found_by = "reviewer"
+why = "It no longer keeps the parties out of the criminal liability of legal persons, one of whose penalties is dissolution; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-33"
+version = "2010-12-23"
+found_by = "reviewer"
+why = "Its paragraph 7 has the dissolution of the legal person among the penalties; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-33"
+version = "2015-07-01"
+found_by = "reviewer"
+why = "Its paragraph 7 keeps the dissolution of the legal person among the penalties; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "1996-05-24"
+found_by = "reviewer"
+why = "It lets a court dissolve an association or suspend its activities as an accessory consequence; the cell's notes name it only inside the quote of article 520."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2010-12-23"
+found_by = "reviewer"
+why = "It keeps the accessory consequences for groups without legal personality; the cell's notes name the article only inside the quote of article 520."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "1996-05-24"
+found_by = "reviewer"
+why = "The first wording of the list of unlawful associations, in force on days when the cell's whole answer is a gap; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2004-10-01"
+found_by = "reviewer"
+why = "It takes the traffic of persons out of the list; the cell's notes say that the quoted words stand in it, inside the version from 2002."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2015-07-01"
+found_by = "reviewer"
+why = "It renumbers the list; the cell's notes say that the quoted words stand in it, inside the version from 2015."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2021-06-25"
+found_by = "reviewer"
+why = "It adds grounds to the last item of the list; the cell's notes say that the quoted words stand in it, inside the version from 2015."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-520"
+version = "1996-05-24"
+found_by = "reviewer"
+why = "It has the courts dissolve the unlawful association in the cases of article 515; the cell's notes quote it and no version cites it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-539"
+version = "1996-05-24"
+found_by = "reviewer"
+why = "It punishes the authority that dissolves or suspends a lawful association without a court's decision; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-4"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It has the ministry register a party within twenty days of the complete documents; the cell's notes quote it, and the cell cites the article only in the wording of 2015, for the extinction."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-5"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It halts the registration for defects and for signs of criminal unlawfulness; the cell's notes describe it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It has the parties conform to the democratic principles, the Constitution and the laws; the cell's notes quote it under the required ideology, which the cell writes as searched for."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It adds that the parties are free to organise themselves within the legal order; the cell's notes name the wording and quote the sentence that both wordings share."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It asks for a democratic internal structure and working; the cell's notes quote its first paragraph."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It adds the direct participation of the members to the first paragraph; the cell's notes name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2024-08-22"
+found_by = "reviewer"
+why = "It adds a plan of equality and a protocol against violence; the cell's notes name the wording and say that it is not cited."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-8"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It gives the members' rights and duties, which the ground of article 10.2 b) names; the cell's notes name it there."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-9-bis"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It has the parties adopt a system to prevent conduct against the legal order; the cell's notes name it among the wordings of 2015."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It gives the procedure before the special chamber and its precautionary suspension of a party; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "It adds those elected for groups of electors to the procedure; the cell's notes name the wording and say that it is not cited."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-primera"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It adds the cases on the parties to article 61 of the Organic Law 6/1985; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-segunda"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It adds paragraph 4 to article 44 of the electoral law; the cell's notes do not name it and quote that paragraph."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-tercera"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It applies the law of administrative procedure to the registration where this law is silent; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-cuarta"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It has the foundations tied to the parties entered in the same registry; the cell's notes name it among the wordings of 2015."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-transitoria-unica"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It keeps the legal personality of the parties registered before the law; the cell's notes quote it to show that the older law had rules on registration."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It names the two older laws on parties that it repeals, which the mirror does not hold; the cell's notes quote it for the gap before 29 June 2002."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It names the same two older laws; the cell's notes name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-final-primera"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It lets the Government make rules on the founding act and on the registry, and the mirror holds none; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-final-segunda"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes quote it."

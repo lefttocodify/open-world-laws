@@ -80,3 +80,65 @@ Thirty-four cases, written from the text alone and committed with the provisions
 - Three cases that compare: on 29 June 2002 the grounds for dissolution and the registration are found with the same effect; the kinds found are the same on 31 March 2015 and on 1 April 2015; and they are the same on 29 June 2002 and in 2026.
 
 No case names a branch, the words of a gap or a citation, and none says whether a required ideology or a banned kind is found.
+
+## After the encoding was read
+
+All thirty-four cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases was made before the encoding was opened, and it is the first of this review's two commits, `bb02266`. It was made as `c28522f` on `main` at `9335e8a`, the commit that `review.toml` names. `main` then moved to `e2c33b0`, with changes to the tools and the documents and none to the cell, the topic, Core or the pin, and the two commits were moved onto it with no change to their files.
+
+The cell answers as the cases expected. Until 28 June 2002 the whole answer is undetermined, with one gap that names the two laws of the repealing provision of the Organic Law 6/2002 and, before 24 May 1996, the penal code that the Penal Code of 1995 repeals. So the eight cases that hold where the cell gives no answer hold for that reason on those days, and the two cases on the gap hold for it. From 29 June 2002 the headline is several parties and so is the effective answer; grounds for dissolution and what a party needs to be registered are found, and each narrows; and no leading party, compulsory front or emergency suspension is found. The kinds found are the same in the version from 29 June 2002 and in that from 1 April 2015.
+
+Four things in the cell's answer are pinned by no case of the reader's. They make no case fail, and each is a point the reader's notes had left open:
+
+- Banned kinds of party. The cell writes the kind as found, narrowing, from 29 June 2002. It cites article 12.1 b) of the Organic Law 6/2002, on a party that continues one dissolved, and article 10.2 a) with article 515 of the Penal Code, on the unlawful associations. The reader's notes left open whether these are kinds of party that may not be formed or only grounds for dissolution and its effects. Article 12.1 b) does say «no procederá la creación de un nuevo partido político». Article 10.2 a) and article 515 are, in their own words, a ground on which a party that exists is dissolved and a list of associations that are punished.
+- A required ideology or loyalty. The cell writes the kind as searched for. Its notes say that no text names an ideology or a loyalty that a party must hold, and that article 9.1 of the Organic Law 6/2002 puts the duty to respect the constitutional values on a party's activities. The reader's notes left the point open.
+- The effect. The cell writes each of its three kinds found as narrowing. The reader's one case on the effect says only that two of them have the same.
+- The extinction of article 12 bis. The cell cites it under the grounds for dissolution from 1 April 2015, with article 4.4, and its notes say that the law's own word is extinction. The kind is found without it.
+
+Three things the reader saw in the text that the cell's notes do not take up. None changes a part of the answer:
+
+- The cell's gap does not name the public order law whose articles on emergencies the Organic Law 4/1981 repeals. The Organic Law 4/1981 repeals those articles from 6 June 1981, and the mirror does not hold them. The whole answer is a gap on those days for the laws that the gap does name.
+- The Penal Code's criminal liability of legal persons. Article 31 bis kept the parties out of it from 23 December 2010, and its wording of 17 January 2013 no longer does; article 33.7 has the dissolution of the legal person among the penalties. That is one more way in which a court may dissolve a party, beside those the cell cites. Grounds for dissolution are found without it.
+- The first final provision of the Organic Law 6/2002 lets the Government make rules on the founding act and on the registry. The mirror holds none, and no text in the mirror says whether any was made. The cell's answer from 29 June 2002 holds no gap.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites twenty-two quotes from fifteen snapshots: article 6 of the Constitution; of the Organic Law 6/2002, articles 1, 3, 9 and 10 in both wordings, articles 2 and 12 in their one wording, article 4 in the wording of 2015 and article 12 bis; and article 515 of the Penal Code in the wordings of 1 February 2000 and 23 December 2010. The reader listed all fifteen. The reader alone listed forty-seven more, and `review.toml` says of each why it bears on the rule or does not.
+
+The cell's notes quote or name thirty of the forty-seven and come to the same view of each. Three more they name only otherwise: article 44 of the electoral law in its first wording, which they name in its two later ones, and article 129 of the Penal Code in two wordings, which they name inside the quote of article 520. They do not name fourteen: the repealing and final provisions of the Constitution and of the Organic Law 4/1981; article 61 of the Organic Law 6/1985; articles 31 bis and 33 of the Penal Code, each in two wordings, and article 539; and the three additional provisions of 2002 and the first final provision of the Organic Law 6/2002. None of the fourteen changes a part of the answer; what some of them bear on is said above. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list, all of it in the mirror: articles 127 and 159 of the Constitution, on who may not belong to a party; the repealing and the seventh final provision of the Penal Code and its article 576 bis; and, for the searches, article 16 of the Constitution, article 108 of the electoral law, article 62 of the statute of the prosecution service, article 417 of the Organic Law 6/1985 and article 7 of the Organic Law 2/1982. Read for this review, the repealing provision of the Penal Code has the words the notes quote for the older code, and its seventh final provision the words they quote for its entry into force. The reader did not read article 576 bis.
+
+## Citations
+
+Each of the cell's twenty-two quotes was searched for, whole, in its snapshot at the pinned commit `b09dbade90a1`. All twenty-two are there once as written.
+
+- `c6`: the first two sentences of article 6 of the Constitution. They support the headline, that the creation and the activity of the parties are free.
+- `free2002` and `free2015`: article 1.1 of the Organic Law 6/2002 in its two wordings. Each is in its own wording only. They support the effective answer.
+- `promoters`: the first sentence of article 2.1, which has one wording. `act2002` and `act2015`: the first sentence of article 3.1, the same in both wordings. `registry2002` and `registry2015`: article 3.2 of the first wording and 3.4 of the second, which differ in an accent and in a capital letter, so that each is in its own wording only. `statutes2015`: the opening of article 3.2 in the wording of 2015. They support what a party needs to be registered.
+- `dissolution2002` and `dissolution2015`: article 10.1, each in its own wording only. `grounds2002` and `grounds2015`: the opening of article 10.2, the same in both. `illegal2002` and `illegal2015`: the opening of article 9.2, the same in both. `extinction`: the opening of article 12 bis.1. `entry2015`: article 4.4 in the wording of 2015, which is not in the wording of 2002. They support the grounds for dissolution, and the last two that an extinction is entered in the registry beside a dissolution.
+- `successor`: the second sentence of article 12.1 b), which has one wording. `illicit2002` and `illicit2015`: article 10.2 a), the same in both wordings. `penal2000` and `penal2010`: the opening words of article 515 of the Penal Code, «Son punibles las asociaciones ilícitas, teniendo tal consideración:», which are once in each of its six wordings. The cell rests the banned kinds on them. The quote of article 515 stops before the list, so the kinds of association are in the snapshot and not in the quote.
+
+Each version cites each provision in the wording in force on its first day: on 29 June 2002 article 515 stands in the wording of 1 February 2000, and on 1 April 2015 in that of 23 December 2010.
+
+The three searches that the encoding lists were run again at `b09dbade90a1`, and each names what the cell's notes say. The first names article 16 of the Constitution and article 9 of the Organic Law 6/2002 for `ideolog`, nothing for `lealtad`, three provisions for `fidelidad`, article 108 of the electoral law for `acatamiento`, three provisions for `valores` and nineteen for `principios`, articles 6, 9 and 10 of the Organic Law 6/2002 among them. The second names 329 snapshots of 17 norms for `partido`, and among them three provisions for `frente`, none of a front of parties. The third names articles 16 and 22 of the Organic Law 4/1981 for `partido`, article 22 for `asociaci`, and article 55 of the Constitution and eleven articles of that law for `suspen`, the eleven that the notes list. The fourth, on the titles of the pinned manifest, finds the Organic Law 6/2002 and the Penal Code of 1995 and none of the three older texts.
+
+## The mutation check
+
+`owl review --mutants` found three places to change and made three changes: the first day of each of the three versions, one day later, those of 29 December 1978, 29 June 2002 and 1 April 2015. All three were caught. The check runs the cell's cases and this review's against each change.
+
+This review's thirty-four cases alone were then run against copies of the encoding in a folder outside the checkout, each with one of the three changes. They notice two. They do not notice the first day of the version of 1 April 2015, one day later: no part of the answer that the cases pin changes on that day, since the headline, the effective answer and the kinds found are the same in both versions, and the two differ only in the citations. A case that pins the citations of a kind on 1 April 2015 would have caught it, as the cell's own `extinction_is_a_ground_from_1_april_2015` does.
+
+The cell's own cases, run alone in the same way, notice all three.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The law on parties of 1978, the law of 1976, the penal code before that of 1995 and the public order law. The mirror holds none of them, and the reader read none anywhere else. What they said, and on which days each was in force, the reader cannot say.
+- Whether the Government made rules under the first final provision of the Organic Law 6/2002, and what they ask of a party that registers.
+- The laws that the Organic Law 6/2002 sends to and the mirror does not hold: the law of criminal procedure, the law of the administrative jurisdiction and the law of administrative procedure.
+- Article 13 of the Organic Law 6/2002, article 8 in the wording of 2015, article 576 bis of the Penal Code and the other provisions that the searches name and the notes above do not list as read.
+- One run of the reader's searches stopped at its time limit before it gave a result. Its terms were searched again with `git grep`, as said above.
