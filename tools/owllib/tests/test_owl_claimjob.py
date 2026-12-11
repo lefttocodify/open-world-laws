@@ -69,7 +69,8 @@ class Claims(Job):
         comment = self.fake.comments[number][-1]
         self.assertEqual(comment["user"], owl_github.BOT)
         self.assertIn(claims.marker(Grant(CELL, NOW)), comment["body"])
-        self.assertEqual(self.output, [f"grant: issue #{number}", "1 actions"])
+        self.assertEqual(self.output[0], f"grant: issue #{number}")
+        self.assertEqual(self.output[-1], "1 actions")
 
     def test_the_comment_comes_before_the_labels(self) -> None:
         self.fake.add_issue(f"Claim: {CELL}", body=FORM, labels=["claim"])
@@ -150,12 +151,43 @@ class Claims(Job):
         self.run_job()
         self.assertEqual(self.fake.closed_pulls, [40])
         self.assertEqual(self.fake.labels(40), {claims.FAILING})
+        self.assertEqual(self.output[0], "close failing: pull request #40")
+        self.assertEqual(self.output[3], "  closes it")
 
-    def test_a_dry_run_writes_nothing(self) -> None:
-        self.fake.add_issue(f"Claim: {CELL}", body=FORM, labels=["claim"])
+    def test_a_dry_run_writes_nothing_and_prints_what_a_run_writes(self) -> None:
+        number = self.fake.add_issue(f"Claim: {CELL}", body=FORM, labels=["claim"])
         self.run_job(dry_run=True)
         self.assertEqual(self.fake.writes(), [])
-        self.assertEqual(self.output[0], "would grant: issue #1")
+        dry = list(self.output)
+        self.output.clear()
+        self.run_job()
+        comment = self.fake.comments[number][-1]["body"]
+        self.assertIn("\n", comment)
+        self.assertEqual(
+            self.output,
+            [
+                f"grant: issue #{number}",
+                f"  comment: {' '.join(comment.split())}",
+                f'  labels: adds "{claims.GRANTED}"',
+                "1 actions",
+            ],
+        )
+        self.assertEqual(dry, [f"would {self.output[0]}", *self.output[1:]])
+
+    def test_a_dry_run_says_why_it_would_refuse(self) -> None:
+        first = self.fake.add_issue(f"Claim: {CELL}", created_at="2026-12-10T10:00:00Z")
+        second = self.fake.add_issue(f"Claim: {CELL}", author="ben")
+        self.run_job(dry_run=True)
+        at = self.output.index(f"would refuse: issue #{second}")
+        self.assertEqual(
+            self.output[at + 1 : at + 4],
+            [
+                f"  comment: Refused: #{first}, an earlier claim, holds {CELL}."
+                " `tools/owl next` lists the cells that can be claimed.",
+                f'  labels: adds "{claims.CLAIM}", adds "{claims.REFUSED}"',
+                "  closes it, as not planned",
+            ],
+        )
 
     def test_a_record_is_counted_from_merged_pull_requests(self) -> None:
         query = f"repo:{owl_github.REPOSITORY} is:pr is:merged author:ana"
@@ -209,6 +241,28 @@ class EntryPoint(unittest.TestCase):
             ):
                 self.assertEqual(jobs.main(["claims"]), 0)  # type: ignore[attr-defined]
                 self.assertEqual(run.call_args.kwargs["dry_run"], dry_run)
+
+    def test_what_it_prints_is_never_a_workflow_command(self) -> None:
+        jobs = load_jobs()
+        environment = {"GITHUB_REPOSITORY": owl_github.REPOSITORY, "OWL_CLAIMS": ""}
+        output = io.StringIO()
+
+        def run(*_: object, **__: object) -> int:
+            print("  comment: Refused: '##[error]x' is not a cell id")
+            return 0
+
+        with (
+            mock.patch.dict(os.environ, environment),
+            mock.patch.object(claimjob, "run", side_effect=run),
+            contextlib.redirect_stdout(output),
+        ):
+            self.assertEqual(jobs.main(["claims"]), 0)  # type: ignore[attr-defined]
+        lines = output.getvalue().splitlines()
+        token = lines[1].removeprefix("::stop-commands::")
+        self.assertRegex(token, r"\A[0-9a-f]{32}\Z")
+        self.assertEqual(
+            lines[2:], ["  comment: Refused: '##[error]x' is not a cell id", f"::{token}::"]
+        )
 
     def test_the_trusted_accounts(self) -> None:
         jobs = load_jobs()

@@ -4,18 +4,20 @@
         Decide every claim that waits, every lease and every pull request that has
         failed for 7 days, and apply the decisions. It writes to GitHub only when
         OWL_CLAIMS is "on", the switch that opens claims; otherwise it says what
-        it would do. It reads the repository from GITHUB_REPOSITORY, calls GitHub
-        with the token in GH_TOKEN, and trusts the grant comments of the accounts
-        in OWL_CLAIM_BOTS, comma-separated (default: github-actions[bot]).
+        it would do. Either way it prints each decision with what it writes: the
+        comment on one line, the labels and whether it closes. It reads the
+        repository from GITHUB_REPOSITORY, calls GitHub with the token in
+        GH_TOKEN, and trusts the grant comments of the accounts in
+        OWL_CLAIM_BOTS, comma-separated (default: github-actions[bot]).
 
     python3 tools/ci/jobs.py reviews [--dry-run]
         Assign each review request a cell or refuse it, and close the assignments
         that are done, have lapsed or were released. It writes to GitHub only when
         OWL_REVIEWS is "on", the switch that opens assignments; otherwise it says
-        what it would do. It assigns a cross-read to the accounts whose numeric ids
-        OWL_INVITED lists, comma- or space-separated, and reads the repository, the
-        token and the trusted accounts as the claim job does. The checkout of main
-        must hold its history.
+        what it would do. It prints its decisions as the claim job does. It assigns
+        a cross-read to the accounts whose numeric ids OWL_INVITED lists, comma- or
+        space-separated, and reads the repository, the token and the trusted
+        accounts as the claim job does. The checkout of main must hold its history.
 
     python3 tools/ci/jobs.py stage --into FOLDER
         Write main's files, with the Lean changes of the pull request in the event
@@ -100,10 +102,12 @@ runs code from a pull request.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import hashlib
 import json
 import os
 import re
+import secrets
 import signal
 import subprocess
 import sys
@@ -111,7 +115,7 @@ import tarfile
 import time
 import tomllib
 from collections import deque
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from pathlib import Path
@@ -206,6 +210,22 @@ def write_outputs(environ: Mapping[str, str], values: Mapping[str, str]) -> None
     append(environ, "GITHUB_OUTPUT", "".join(f"{line}\n" for line in lines))
 
 
+@contextlib.contextmanager
+def commands_stopped() -> Iterator[None]:
+    """Print what comes within as plain text, with GitHub's workflow commands stopped.
+
+    The claim and review jobs print the comments they write, and a comment can quote
+    an issue, whose text can hold a workflow command; the runner reads none until the
+    line that names the token made for this run.
+    """
+    token = secrets.token_hex(16)
+    print(f"::stop-commands::{token}", flush=True)
+    try:
+        yield
+    finally:
+        print(f"::{token}::", flush=True)
+
+
 def command_claims(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
     """Run the claim job."""
     repository = environ.get("GITHUB_REPOSITORY", "")
@@ -216,13 +236,14 @@ def command_claims(arguments: argparse.Namespace, environ: Mapping[str, str]) ->
     if not switched_on:
         print(f"{SWITCH} is not '{ON}', so claims are not open: deciding without writing")
     try:
-        return claimjob.run(
-            GitHub(repository),
-            arguments.root,
-            bots=bots(environ),
-            now=datetime.now(UTC),
-            dry_run=arguments.dry_run or not switched_on,
-        )
+        with commands_stopped():
+            return claimjob.run(
+                GitHub(repository),
+                arguments.root,
+                bots=bots(environ),
+                now=datetime.now(UTC),
+                dry_run=arguments.dry_run or not switched_on,
+            )
     except (GitHubError, world.WorldError) as error:
         print(f"jobs.py claims: {error}")
         return FAILED
@@ -251,14 +272,15 @@ def command_reviews(arguments: argparse.Namespace, environ: Mapping[str, str]) -
     if not switched_on:
         print(f"{REVIEWS} is not '{ON}', so assignments are not open: deciding without writing")
     try:
-        return assignjob.run(
-            GitHub(repository),
-            arguments.root,
-            bots=bots(environ),
-            invited=invited(environ),
-            now=datetime.now(UTC),
-            dry_run=arguments.dry_run or not switched_on,
-        )
+        with commands_stopped():
+            return assignjob.run(
+                GitHub(repository),
+                arguments.root,
+                bots=bots(environ),
+                invited=invited(environ),
+                now=datetime.now(UTC),
+                dry_run=arguments.dry_run or not switched_on,
+            )
     except (GitHubError, world.WorldError) as error:
         print(f"jobs.py reviews: {error}")
         return FAILED

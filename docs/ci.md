@@ -189,7 +189,7 @@ It assigns an account that holds GOVERNANCE.md's Reviewer role, with the numbers
 
 So today the job assigns only invited accounts, and its refusal says so. Until the ledger records who wrote each cell, a cell's author is the author of the pull request that merged the commit that added its `cell.toml`; the ledger replaces this once it does. That an issue assigned a review to the account that opens its pull request is not checked yet: the review check flags each new review for a person, and the verdict can read the marker once it checks it.
 
-A pull request counts as activity on a claim or an assignment from when it was opened and from its head commit's date. The jobs read that date only for the holder's pull requests on the cell's or the review's folder, one call each: `gh pr list` cannot ask for commits, since GitHub refuses that query as reaching too many nodes, however few pull requests are open.
+Until `OWL_CLAIMS` is `on`, the claim job says what it would do and writes nothing, and so does the review job until `OWL_REVIEWS` is. Either way, each job prints every decision with what it writes: the comment on one line, the labels it adds and takes off, and whether it closes the issue or the pull request. It prints them after a `stop-commands` workflow command whose token is made for the run, so that no text from an issue is read as a workflow command. A pull request counts as activity on a claim or an assignment from when it was opened and from its head commit's date. The jobs read that date only for the holder's pull requests on the cell's or the review's folder, one call each: `gh pr list` cannot ask for commits, since GitHub refuses that query as reaching too many nodes, however few pull requests are open.
 
 ## The ledger
 
