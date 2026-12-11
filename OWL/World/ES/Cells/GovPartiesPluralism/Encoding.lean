@@ -214,13 +214,16 @@ def penal2010 : Cite :=
     language := "es"
     quote := "Son punibles las asociaciones ilícitas, teniendo tal consideración:" }
 
-/-- The law on parties in force before the Organic Law 6/2002, and the Penal Code in force
-before 24 May 1996, which the text mirror does not hold. -/
+/-- The law on parties in force before the Organic Law 6/2002, the public order law's articles
+in force before 6 June 1981, and the Penal Code in force before 24 May 1996, which the text
+mirror does not hold. -/
 def earlier : Blocker :=
   .gap "the Law 54/1978 of 4 December on Political Parties and the articles of the Law 21/1976 \
-    of 14 June then in force, which the repealing provision of the Organic Law 6/2002 names, and, \
-    before 24 May 1996, the Penal Code published by the Decreto 3096/1973 of 14 September, so \
-    far as each was in force, which the text mirror does not hold"
+    of 14 June then in force, which the repealing provision of the Organic Law 6/2002 names; \
+    before 6 June 1981, the Law 45/1959 of 30 July on Public Order, whose articles 25 to 51 the \
+    repealing provision of the Organic Law 4/1981 repeals from that day; and, before 24 May \
+    1996, the Penal Code published by the Decreto 3096/1973 of 14 September, so far as each was \
+    in force, which the text mirror does not hold"
 
 /-- Where the law was searched for an ideology or loyalty every party must follow, and for
 what. -/
