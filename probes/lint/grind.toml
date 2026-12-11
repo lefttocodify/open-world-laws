@@ -1,0 +1,8 @@
+about = 'Proves a case with `grind`, a tactic outside the list.'
+check = "lint"
+message = '[tactic] `grind` (grind) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem tg : 1 = 1 := by grind'

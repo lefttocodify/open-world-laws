@@ -1,0 +1,8 @@
+about = 'Exports a Lean name with `export`.'
+check = "lint"
+message = "[command] `export` (export) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'export Nat (succ)'

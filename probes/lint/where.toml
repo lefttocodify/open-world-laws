@@ -1,0 +1,8 @@
+about = 'Declares a helper with `where`.'
+check = "lint"
+message = '[term] `where` is not allowed'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def wh : Nat := f where f := 1'

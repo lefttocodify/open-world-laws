@@ -1,0 +1,8 @@
+about = 'Replaces a function in compiled code, with `@[csimp]`.'
+check = "lint"
+message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '@[csimp] def cs : Nat := 1'

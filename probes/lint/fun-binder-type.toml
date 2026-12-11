@@ -1,0 +1,8 @@
+about = "Names `IO` in a function's binder."
+check = "lint"
+message = "[term] a function's parameters are plain names or `_`"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def fb : Nat := (fun (x : IO Unit) => 1) (pure ())'

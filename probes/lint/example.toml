@@ -1,0 +1,8 @@
+about = 'Writes an `example`.'
+check = "lint"
+message = "[command] `example` is not allowed in a cell's Cases.lean"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'example : 1 = 1 := by decide'

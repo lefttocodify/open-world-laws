@@ -1,0 +1,11 @@
+about = 'Raises `maxRecDepth` for one definition, with `set_option ... in`.'
+check = "lint"
+message = "[command] `set_option` (in) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+set_option maxRecDepth 100000 in
+def so : Nat := 1
+'''

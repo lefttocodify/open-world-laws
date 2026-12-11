@@ -1,0 +1,8 @@
+about = 'Falls back to `native_decide` with `first`.'
+check = "lint"
+message = '[tactic] `first` (first) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t7 : 1 = 1 := by first | decide | native_decide'

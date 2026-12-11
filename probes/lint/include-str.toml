@@ -1,0 +1,8 @@
+about = 'Reads a file of the machine that builds the cell, with `include_str`.'
+check = "lint"
+message = "[term] `include_str` (includeStr) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def leak : String := include_str "/etc/passwd"'

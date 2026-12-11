@@ -1,0 +1,9 @@
+about = "Lists an exception in a basis, where a citation belongs."
+check = "lint"
+message = "[basis] `apprentice` is not a citation"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "    basis := [s3from2027]\n"
+text = "    basis := [s3from2027, apprentice]\n"

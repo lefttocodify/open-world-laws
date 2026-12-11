@@ -1,0 +1,8 @@
+about = 'Hides `native_decide` in a nested `by`.'
+check = "lint"
+message = '[tactic] `exact` (exact) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem te2 : 1 = 1 := by exact (by native_decide)'

@@ -1,0 +1,8 @@
+about = 'Proves a theorem in Encoding.lean, which holds definitions only.'
+check = "lint"
+message = "[command] `theorem` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'theorem te : 1 = 1 := by decide'

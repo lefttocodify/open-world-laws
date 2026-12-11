@@ -1,0 +1,8 @@
+about = 'Proves a false case with `sorry`.'
+check = "lint"
+message = '[proof] a case is proved by `by decide` or `by decide +kernel`'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t10 : 1 = 2 := sorry'

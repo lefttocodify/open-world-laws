@@ -1,0 +1,8 @@
+about = 'Imports the audit program.'
+check = "lint"
+message = '[import] `import OWL.Audit.Main`: a cell imports `OWL.Core`, the topics, and its own files'
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = 'import OWL.Audit.Main'

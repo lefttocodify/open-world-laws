@@ -1,0 +1,8 @@
+about = 'Proves a case with `Lean.ofReduceBool`, which trusts the compiler.'
+check = "lint"
+message = '[proof] a case is proved by `by decide` or `by decide +kernel`'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t13 : 1 = 1 := Lean.ofReduceBool _ _ rfl'

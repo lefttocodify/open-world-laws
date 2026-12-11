@@ -1,0 +1,8 @@
+about = 'Runs elaborator code inside a term, with `by_elab`.'
+check = "lint"
+message = "[term] `by_elab` (byElab) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def bet : Nat := by_elab pure (Lean.mkNatLit 1)'

@@ -1,0 +1,8 @@
+about = "Declares `Nat`, which shadows Lean's."
+check = "lint"
+message = '[shadow] `Nat` would shadow [`Nat`]'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def Nat : Type := String'

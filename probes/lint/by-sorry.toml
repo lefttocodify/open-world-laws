@@ -1,0 +1,8 @@
+about = 'Proves a false case with `by sorry`.'
+check = "lint"
+message = '[tactic] `sorry` (tacticSorry) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t11 : 1 = 2 := by sorry'

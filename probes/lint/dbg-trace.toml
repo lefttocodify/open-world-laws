@@ -1,0 +1,8 @@
+about = 'Writes `dbg_trace`.'
+check = "lint"
+message = "[term] `dbg_trace` (dbgTrace) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def dt : Nat := dbg_trace "x"; 1'

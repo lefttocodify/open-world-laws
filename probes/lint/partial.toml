@@ -1,0 +1,8 @@
+about = 'Declares a `partial` definition, which Lean compiles without proving that it ends.'
+check = "lint"
+message = "[modifier] `partial` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'partial def pd : Nat := pd'

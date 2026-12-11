@@ -1,0 +1,9 @@
+about = "Moves the first day that `cell.toml` declares away from the first day of `covers`."
+check = "lint"
+message = "[toml] `covers` starts on 2026-01-01;"
+
+[[change]]
+file = "cell.toml"
+at = "replace"
+old = 'covers_from = "2026-01-01"'
+text = 'covers_from = "2026-02-01"'

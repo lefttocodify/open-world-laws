@@ -1,0 +1,12 @@
+about = 'Declares a `mutual` block.'
+check = "lint"
+message = "[command] `mutual` (mutual) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+mutual
+def m1 : Nat := 1
+end
+'''

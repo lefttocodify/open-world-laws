@@ -1,0 +1,8 @@
+about = "Imports `Lean.Elab.Command`, a module of Lean's elaborator."
+check = "lint"
+message = '[import] `import Lean.Elab.Command`: a cell imports `OWL.Core`, the topics, and its own files'
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = 'import Lean.Elab.Command'

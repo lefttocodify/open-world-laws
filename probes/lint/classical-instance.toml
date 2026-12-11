@@ -1,0 +1,8 @@
+about = 'Makes `Classical.propDecidable` a local instance, so `decide` takes any proposition.'
+check = "lint"
+message = "[command] `attribute` (attribute) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'attribute [local instance] Classical.propDecidable'

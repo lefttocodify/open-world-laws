@@ -1,0 +1,8 @@
+about = 'Writes `assert!`.'
+check = "lint"
+message = "[term] `assert!` (assert) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def asr : Nat := assert! true; 1'

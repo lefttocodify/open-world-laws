@@ -1,0 +1,8 @@
+about = "Imports another cell's encoding."
+check = "lint"
+message = '[import] `import OWL.World.ZZ.Cells.GovPartiesPluralism.Encoding`: a cell imports `OWL.Core`, the topics, and its own files'
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = 'import OWL.World.ZZ.Cells.GovPartiesPluralism.Encoding'

@@ -77,5 +77,6 @@ A probe whose change the lint stops can also say, under `[unlinted]`, what its c
 | --- | --- |
 | `control/` | A change every check passes, so that the runner's own setup is seen to stop nothing. |
 | `data/` | One or more probes for each of owllib's checks: a change outside the cell, two cells, a version of a topic that does not exist, a commit not signed off, a snapshot that no longer matches the manifest, a snapshot that the pinned mirror does not hold, a quote that the snapshot does not hold or that is too short, a figure that no quote states, and a branch that no case exercises. |
+| `lint/` | One probe or more for each of the lint's rules, and the snippets that try to run code, add syntax, leave a proof unchecked or reach a name the lint does not know. |
 
 Two of owllib's checks have no probe. `conformance` holds a cell's `cell` to its `cell.toml` and to `main`'s topics, but the lint's `toml` rule and the schema check stop each such change first; it would see first only a topic that the pull request adds, and no probe changes a topic. `cells` reads the lint's report for every cell, and no change to a cell makes the lint leave one out.

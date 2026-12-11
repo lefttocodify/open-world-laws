@@ -1,0 +1,8 @@
+about = 'Joins `decide` and `native_decide` with `<;>`.'
+check = "lint"
+message = '[tactic] `decide` (tactic_<;>_) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t6 : 1 = 1 := by decide <;> native_decide'

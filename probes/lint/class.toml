@@ -1,0 +1,11 @@
+about = 'Declares a `class`.'
+check = "lint"
+message = '[command] a cell declares no `class`'
+
+[[change]]
+file = "Local.lean"
+at = "end"
+text = '''
+class K (a : Type) where
+  x : a
+'''

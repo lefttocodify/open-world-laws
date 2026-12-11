@@ -1,0 +1,8 @@
+about = 'Opens the `Lean` namespace.'
+check = "lint"
+message = "[command] `open Lean`: a cell's Encoding.lean opens only `OWL` and the topics' namespaces"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'open Lean'

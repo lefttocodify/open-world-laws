@@ -1,0 +1,8 @@
+about = 'Writes an `unsafe` term.'
+check = "lint"
+message = "[term] `unsafe` (unsafe) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def u : Nat := unsafe 1'

@@ -1,0 +1,11 @@
+about = 'Matches with a wildcard arm, `| _ =>`.'
+check = "lint"
+message = '[wildcard] an arm answers for every case it does not name; name each constructor in its own arm'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+def wa : Nat → Nat
+  | _ => 1
+'''

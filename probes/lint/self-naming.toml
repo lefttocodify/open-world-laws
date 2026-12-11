@@ -1,0 +1,11 @@
+about = "A definition that names itself. The lint declares a definition's name only once it has read the value, so the name in the value names nothing, and the lint refuses it before Lean builds the cell."
+check = "lint"
+message = "[name] `selfCites` names nothing in Lean's library, Core, the topics or the cell's own files"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- Citations that are themselves. -/
+def selfCites : List Cite := selfCites
+'''

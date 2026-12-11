@@ -1,0 +1,8 @@
+about = 'Adds a local attribute to a citation, `attribute [local simp]`.'
+check = "lint"
+message = "[command] `attribute` (attribute) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'attribute [local simp] s3'

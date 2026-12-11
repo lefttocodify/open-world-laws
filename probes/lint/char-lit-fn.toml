@@ -1,0 +1,8 @@
+about = "Calls a Lean function on a character literal, `'a'.toNat`."
+check = "lint"
+message = "[term] `'a'` (char) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "def cl : Nat := 'a'.toNat"

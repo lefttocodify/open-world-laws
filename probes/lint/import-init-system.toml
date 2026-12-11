@@ -1,0 +1,8 @@
+about = "Imports a module of Lean's core outside the imports a cell may use."
+check = "lint"
+message = '[import] `import Init.System.IO`: a cell imports `OWL.Core`, the topics, and its own files'
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = 'import Init.System.IO'

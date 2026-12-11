@@ -1,0 +1,11 @@
+about = "Takes a citation's language from another citation, not a string literal."
+check = "lint"
+message = "[literal] `language` of a cite is written as a string literal"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '''
+  { source := "ZZ", provision := "wage-act/4", version := "2026-01-01", language := "en"'''
+text = '''
+  { source := "ZZ", provision := "wage-act/4", version := "2026-01-01", language := s3.language'''

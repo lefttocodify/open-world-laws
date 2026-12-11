@@ -1,0 +1,8 @@
+about = 'Hides `#eval` between two block comments on one line.'
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '/- -/ #eval IO.println "x" /- -/'

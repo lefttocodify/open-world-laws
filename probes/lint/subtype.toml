@@ -1,0 +1,8 @@
+about = 'Writes a subtype, `{ n : Nat // n = 1 }`.'
+check = "lint"
+message = "[term] `{` (term{_:_//_}) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def sb : { n : Nat // n = 1 } := ⟨1, rfl⟩'

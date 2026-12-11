@@ -1,0 +1,19 @@
+about = "Names a rate's period through a definition of the cell's own."
+check = "lint"
+message = "[literal] `per` of a rate is a constructor of `Period` written out"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "{ rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := .hour } }"
+text = "{ rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := hourly } }"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "/-- The rule in 2026: 12.50 an hour. -/"
+text = '''
+/-- An hour, named. -/
+def hourly : Period := .hour
+
+/-- The rule in 2026: 12.50 an hour. -/'''

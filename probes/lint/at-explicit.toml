@@ -1,0 +1,8 @@
+about = 'Applies a function with explicit arguments, `@id Nat 1`.'
+check = "lint"
+message = "[term] `@` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def ae : Nat := @id Nat 1'

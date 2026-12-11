@@ -1,0 +1,11 @@
+about = 'Matches with a variable arm, `| n =>`.'
+check = "lint"
+message = '[wildcard] an arm answers for every case it does not name; name each constructor in its own arm'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+def va : Nat → Nat
+  | n => n
+'''

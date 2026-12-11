@@ -1,0 +1,8 @@
+about = 'Builds a string with `s!`, which calls `toString` instances.'
+check = "lint"
+message = "[term] `s!` (termS!_) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def si : String := s!"{1}"'

@@ -1,0 +1,8 @@
+about = 'Puts an attribute, `@[simp]`, on a definition.'
+check = "lint"
+message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '@[simp] def at1 : Nat := 1'

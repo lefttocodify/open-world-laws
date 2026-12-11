@@ -1,0 +1,8 @@
+about = 'Writes a `match`.'
+check = "lint"
+message = "[term] `match` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def mm : Nat := match 1 with | _ => 2'

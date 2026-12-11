@@ -1,0 +1,8 @@
+about = "Prints the cell's axioms with `#print axioms`."
+check = "lint"
+message = "[command] `#print` (printAxioms) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '#print axioms cell'

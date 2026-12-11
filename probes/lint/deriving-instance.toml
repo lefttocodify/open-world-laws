@@ -1,0 +1,8 @@
+about = 'Derives an instance with a `deriving instance` command.'
+check = "lint"
+message = "[command] `deriving` (deriving) is not allowed in a cell's Local.lean"
+
+[[change]]
+file = "Local.lean"
+at = "end"
+text = 'deriving instance Hashable for Local'

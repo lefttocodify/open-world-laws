@@ -1,0 +1,8 @@
+about = 'Declares a `noncomputable` definition.'
+check = "lint"
+message = "[modifier] `noncomputable` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'noncomputable def nc : Nat := 1'

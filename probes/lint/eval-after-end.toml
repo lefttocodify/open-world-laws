@@ -1,0 +1,8 @@
+about = "Runs code with `#eval` after the cell's namespace ends."
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "after"
+text = '#eval IO.println "x"'

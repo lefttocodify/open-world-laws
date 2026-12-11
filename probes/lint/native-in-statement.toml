@@ -1,0 +1,8 @@
+about = "Hides `native_decide` in a case's statement."
+check = "lint"
+message = '[tactic] `native_decide` (nativeDecide) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem tn : (by native_decide : 1 = 1) = (by native_decide : 1 = 1) := by decide'

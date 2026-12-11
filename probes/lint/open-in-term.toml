@@ -1,0 +1,8 @@
+about = 'Opens a namespace inside a term, `open Nat in succ 1`.'
+check = "lint"
+message = "[term] `open` (open) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def oit : Nat := open Nat in succ 1'

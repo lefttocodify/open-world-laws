@@ -1,0 +1,8 @@
+about = "Declares a name under Core's `Cite`, with a dotted name."
+check = "lint"
+message = '[name] `OWL.Cite.evil` is not a plain name'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def OWL.Cite.evil : Nat := 1'

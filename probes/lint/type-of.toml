@@ -1,0 +1,8 @@
+about = 'Writes `type_of%`.'
+check = "lint"
+message = "[term] `type_of%` (typeOf) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def tyo : type_of% s3 := s3'

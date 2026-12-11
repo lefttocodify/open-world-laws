@@ -1,0 +1,8 @@
+about = 'Proves a case from the excluded middle, with no axiom of its own.'
+check = "lint"
+message = '[proof] a case is proved by `by decide` or `by decide +kernel`'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem tem : 1 = 1 ∨ ¬ 1 = 1 := Classical.em _'

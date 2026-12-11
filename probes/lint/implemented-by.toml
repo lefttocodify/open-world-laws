@@ -1,0 +1,8 @@
+about = "Swaps a definition's compiled code for another's, with `@[implemented_by]`."
+check = "lint"
+message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '@[implemented_by s3] def ib : Cite := s3'

@@ -1,0 +1,8 @@
+about = 'Picks a value with `Classical.choice`, which no computation follows.'
+check = "lint"
+message = '[name] `Classical.choice` is not a name a cell may use'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def cc : Nat := Classical.choice (Nonempty.intro 1)'

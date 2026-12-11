@@ -1,0 +1,11 @@
+about = 'Puts a doc comment on `#eval`.'
+check = "lint"
+message = '[command] `#eval` (eval) is not allowed'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- d -/
+#eval IO.println "x"
+'''
