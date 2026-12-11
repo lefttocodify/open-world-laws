@@ -11,7 +11,6 @@ commit = "9c05ea0df2eabd7d0283b4670a14b410a0c2a403"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -290,3 +289,269 @@ jurisdiction = "ES"
 provision = "boe-a-1997-25336/articulo-5"
 version = "2025-04-03"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-17"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It holds the first rights that article 55.1 lists, and its paragraph 3 is the one kept from the state of exception; the cell's notes read its four paragraphs for Core's liberty and habeasCorpus, and the cell cites article 55 for the list."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-18"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraphs 2 and 3 are the home and the secrecy of communications that article 55.1 lists; the cell's notes read them for Core's home and privacy."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-19"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It is the freedom of residence and movement that article 55.1 lists; the cell's notes name it for Core's movement."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-20"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraphs 1 a) and d) and 5 are the expression, the information and the seizure of publications that article 55.1 lists; the cell's notes read them for Core's expression."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-21"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It is the right of assembly that article 55.1 lists; the cell's notes name it for Core's assembly."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-28"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraph 2 is the right to strike that article 55.1 lists; the cell's notes name it for Core's strike."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-37"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraph 2 is the collective conflict measures that article 55.1 lists; the cell's notes read it with article 28.2 for Core's strike."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-78"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraph 2 has the standing committees take on the chambers' powers under article 116 once they are dissolved; the cell's notes read it, and the cell cites article 116.5 for the same rule."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes read it, and the cell takes the day from the snapshots' version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its paragraph 3 repeals what opposes the Constitution, which the reader listed for the standing of the public-order law of 1959 before 6 June 1981; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-1"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "Its paragraph 2 holds the length of a state to what is strictly indispensable, a standard for each case that leaves the longest length as it is; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-16"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It keeps for the detained the rights of article 17.3 of the Constitution in a state of exception; the cell's notes name articles 16 to 31 as the measures, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-17"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It opens searches of the home only where the authorisation takes in the suspension of article 18.2; the cell's notes name articles 16 to 31 as the measures, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-18"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It opens the interception of communications only where the authorisation takes in the suspension of article 18.3; the cell's notes name articles 16 to 31 as the measures, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-20"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It opens limits on movement and residence only where the authorisation takes in the suspension of article 19; the cell's notes name articles 16 to 31 as the measures, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-21"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It opens the suspension of publications and broadcasts only where the authorisation takes in the suspension of article 20.1 a) and d) and 20.5; the cell's notes name articles 16 to 31 as the measures, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-22"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It opens the prior authorisation and the ban of meetings only where the authorisation takes in the suspension of article 21; the cell's notes name articles 16 to 31 as the measures, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-23"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It opens the ban of strikes and of collective conflict measures only where the authorisation takes in the suspension of articles 28.2 and 37.2; the cell's notes name articles 16 to 31 as the measures, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-32"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "Its paragraph 3 lets the state of siege suspend the guarantees of article 17.3 too, which the state of exception may not; the cell's notes name it among the hits on the state of siege, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-derogatoria"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It repeals articles 25 to 51 of the public-order law of 1959, which the mirror does not hold; the cell's notes name the repeal among the hits of a search and say no more of that law."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-final"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "It brings the Organic Law 4/1981 into force the day after its publication, 6 June 1981 in the mirror's record; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-163"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It says again that the Government needs the Congress's prior authorisation to declare or extend the state and restates the thirty days; the cell's notes quote it and say that the cell does not cite it, since it adds nothing the answer needs."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-163"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 writes the Congress's name in short and keeps the rest; the cell's notes say that it changes names alone."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-162"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "Its paragraphs 3 to 5 give the debate and the vote that article 163.1 borrows, with no majority of their own; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-162"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes the names of the Congress and of its chair and the form of one reference; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-165"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "Its paragraph 2 passes the plenary's powers over the states to the standing committee once the Congress is dissolved; the cell's notes read it and say that it adds nothing to article 116.5 of the Constitution."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-165"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 keeps the standing committee's taking on of the plenary's powers; the cell's notes say that it changes names, punctuation and capitals alone."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-57"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It has the standing committee exercise the Congress's powers over the three states once the Congress is dissolved; the cell's notes quote it and say that it adds nothing the answer needs."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-57"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 keeps the same words on the three states; the cell's notes say that it changes the Congress's name alone."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-58"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It applies the plenary's rules to the standing committee's sessions, which carries the quorum and the majority to it; the cell's notes do not name it and read articles 78.1 and 79.1 as reaching the standing committee on their own words."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2011-09-01"
+found_by = "reviewer"
+why = "The wording of 2011 adds a paragraph on members authorised to vote while absent and keeps the words the cell quotes; the cell's notes say so, and the cell cites the wording in force on its version's first day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 keeps the words the cell quotes from paragraph 1; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-90"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "Its first paragraph counts the Standing Orders' periods of days in working days; the cell's notes quote it and do not take it as the count of the Constitution's thirty days."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-final-primera"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It brings the Standing Orders of the Congress into force on the day of their publication in the bulletin of the Cortes Generales; the cell's notes read it, and the cell takes the day from the mirror's record."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-derogatoria"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It repeals the provisional standing orders of 13 October 1977, which the mirror does not hold; the cell's notes quote it, and the cell's gap before 24 February 1982 names those standing orders."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "1997-12-18"
+found_by = "reviewer"
+why = "Its paragraph 1 f) gives the declaration of the state of exception to the Council of Ministers, the same actor as article 116.3; the cell's notes quote it and say that the cell does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "2016-10-02"
+found_by = "reviewer"
+why = "The wording of 2016 keeps paragraph 1 f); the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "2025-04-03"
+found_by = "reviewer"
+why = "The wording of 2025 keeps paragraph 1 f); the cell's notes say so."
