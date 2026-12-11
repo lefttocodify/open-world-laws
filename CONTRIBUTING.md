@@ -4,7 +4,7 @@ Thank you for helping. This page says what you agree to when you contribute, how
 
 ## What you can contribute today
 
-The project is being set up, and cells cannot be claimed yet. Until the project opens claims, contributions are changes to the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
+The project is being set up, and cells cannot be claimed yet. Until the project opens claims, a cell can be written and checked on a branch, as [AGENTS.md](AGENTS.md) and the skills say, but cannot be claimed or submitted, and a pull request changes the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
 
 Once cells open, each kind of pull request has its own template in [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/), and may change only the files its kind allows: a cell pull request changes that cell's folder and nothing else. [The default template](.github/pull_request_template.md) lists the kinds.
 
