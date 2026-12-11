@@ -767,3 +767,15 @@ jurisdiction = "ES"
 provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
 version = "1985-07-03"
 language = "es"
+
+[[superseded]]
+case = "r140_only_the_council_removes_for_cause_from_3_july_1985"
+statement = "r140on r140law (fun a => a.remove.value?.map (·.all r140way) == some true) = true"
+reason = "From 3 July 1985 the cell's one way to remove a judge has three steps: the consultations of the Ministerio Fiscal and of the Sala de Gobierno, whose reports article 388 requires before the Consejo resolves, then the Consejo's decision. r140way allows only the Consejo's decision or vote, alone or after a court's decision, or a court's decision alone, so the way no longer passes it on 3 July 1985."
+pull_request = 230
+
+[[superseded]]
+case = "r140_only_the_council_removes_for_cause_in_2026"
+statement = "r140on r140late (fun a => a.remove.value?.map (·.all r140way) == some true) = true"
+reason = "From 3 July 1985 the cell's one way to remove a judge has three steps: the consultations of the Ministerio Fiscal and of the Sala de Gobierno, whose reports article 388 requires before the Consejo resolves, then the Consejo's decision. r140way allows only the Consejo's decision or vote, alone or after a court's decision, or a court's decision alone, so the way no longer passes it on 1 December 2026."
+pull_request = 230

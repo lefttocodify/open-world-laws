@@ -32,7 +32,8 @@ theorem the_earlier_laws_are_a_gap_until_2_july_1985 :
 
 /-- From 3 July 1985 a candidate applies to sit the open examination, whose board the Consejo
 names, and the Consejo appoints, with no other body to confirm. A judge is separated only for a
-cause the law sets, on the Consejo's decision. -/
+cause the law sets, after the reports of the Ministerio Fiscal and the Sala de Gobierno, on the
+Consejo's decision. -/
 theorem candidates_apply_and_the_council_appoints_from_3_july_1985 :
     (cell.standard { year := 1985, month := 7, day := 3 }).1 = "juez" ∧
     (cell.standard { year := 1985, month := 7, day := 3 }).2.value?.map (·.nominate.value?) =
@@ -42,7 +43,8 @@ theorem candidates_apply_and_the_council_appoints_from_3_july_1985 :
     (cell.standard { year := 1985, month := 7, day := 3 }).2.value?.map (·.confirm.value?) =
       some (some []) ∧
     (cell.standard { year := 1985, month := 7, day := 3 }).2.value?.map (·.remove.value?) =
-      some (some [.forCause [.decision .judicialCouncil]]) := by
+      some (some [.forCause [.consultation (.other "Ministerio Fiscal"),
+        .consultation (.other "Sala de Gobierno"), .decision .judicialCouncil]]) := by
   decide +kernel
 
 /-- From 3 July 1985 to the end of 1986 the age is seventy: on the Judiciary Act's first day and
@@ -86,7 +88,8 @@ theorem the_law_of_1988_is_a_gap_in_january_and_february_1989 :
     (cell.standard { year := 1989, month := 2, day := 28 }).2.value?.map (·.appoint.value?) =
       some (some [.examination .judicialCouncil, .decision .judicialCouncil]) ∧
     (cell.standard { year := 1989, month := 2, day := 28 }).2.value?.map (·.remove.value?) =
-      some (some [.forCause [.decision .judicialCouncil]]) ∧
+      some (some [.forCause [.consultation (.other "Ministerio Fiscal"),
+        .consultation (.other "Sala de Gobierno"), .decision .judicialCouncil]]) ∧
     isPartial (cell.standard { year := 1989, month := 1, day := 1 }).2 = true := by
   decide +kernel
 
@@ -127,6 +130,19 @@ theorem the_comision_calls_the_examination_and_seventy_two_from_24_december_2000
       some (some { retirement := some { years := 72 } }) := by
   decide +kernel
 
+/-- Article 388 has the Ministerio Fiscal and the Sala de Gobierno report on the file before the
+Consejo resolves, and no text makes either report bind: two consultations, then the Consejo's
+decision. The steps are the same on the last day that cites the first wording of article 379.2 and
+on the first day that cites its second. -/
+theorem two_reports_come_before_the_council_separates :
+    (cell.standard { year := 2000, month := 12, day := 23 }).2.value?.map (·.remove.value?) =
+      some (some [.forCause [.consultation (.other "Ministerio Fiscal"),
+        .consultation (.other "Sala de Gobierno"), .decision .judicialCouncil]]) ∧
+    (cell.standard { year := 2000, month := 12, day := 24 }).2.value?.map (·.remove.value?) =
+      some (some [.forCause [.consultation (.other "Ministerio Fiscal"),
+        .consultation (.other "Sala de Gobierno"), .decision .judicialCouncil]]) := by
+  decide +kernel
+
 /-- Seventy-one in 2004, from its first day to its last. -/
 theorem seventy_one_in_2004 :
     (cell.standard { year := 2004, month := 1, day := 1 }).1 = "juez" ∧
@@ -163,7 +179,8 @@ theorem same_in_2026 :
     (cell.standard day2026).2.value?.map (·.term.value?) =
       some (some { retirement := some { years := 72 } }) ∧
     (cell.standard day2026).2.value?.map (·.remove.value?) =
-      some (some [.forCause [.decision .judicialCouncil]]) := by
+      some (some [.forCause [.consultation (.other "Ministerio Fiscal"),
+        .consultation (.other "Sala de Gobierno"), .decision .judicialCouncil]]) := by
   decide +kernel
 
 /-- The day before the Constitution came into force is outside the cell's coverage. -/
