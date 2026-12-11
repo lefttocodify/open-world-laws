@@ -133,6 +133,8 @@ def from2027 : Rule Local Answer :=
 
 The first version starts on the cell's first day, each later one starts the day after the one before stops, and the last has no `stop`. Core's proof `Cell.timeline` checks this when the cell builds.
 
+A version cites each provision in the wording in force on the version's first day. A new version is needed when the answer changes, or when the words a citation quotes change or move to another provision. A later wording of a cited provision that keeps the quoted words needs no new version, and the notes say that the words stayed: Spain's age-of-majority cell, `OWL/World/ES/Cells/CivicAgeOfMajority`, cites article 9.1 of the Civil Code in its wording of 1974 until the version that starts in 2021, across seven later wordings of the article that left the sentence as it was.
+
 ### Exceptions on local facts, and a point left to a person
 
 From the same file. An exception says when it applies, from the local facts, and the general branch answers when no exception does. `fromStandard` puts the standard worker in no exception.
