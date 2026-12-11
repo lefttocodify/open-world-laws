@@ -109,13 +109,25 @@ class GitHub:
         """Return the login of the account that gh is signed in as."""
         return str(self.get("user")["login"])
 
-    def issues(self, state: str, labels: Iterable[str] = (), since: str | None = None) -> list[Any]:
-        """Return the issues in a state, with every label given; pull requests are left out."""
+    def issues(
+        self,
+        state: str,
+        labels: Iterable[str] = (),
+        since: str | None = None,
+        creator: str | None = None,
+    ) -> list[Any]:
+        """Return the issues in a state, with every label given; pull requests are left out.
+
+        With `since`, only those updated since then; with `creator`, only those that
+        account opened.
+        """
         values = {"state": state}
         if labels:
             values["labels"] = ",".join(labels)
         if since:
             values["since"] = since
+        if creator:
+            values["creator"] = creator
         return [
             item for item in self.get_all(self.path("issues"), values) if "pull_request" not in item
         ]
@@ -164,6 +176,26 @@ class GitHub:
             arguments += ["--author", author]
         output = self.call(*arguments, "--limit", PULL_LIMIT, "--json", PULL_FIELDS)
         return list(json.loads(output))
+
+    def search(self, query: str) -> list[Any]:
+        """Return every issue and pull request that a search finds."""
+        values = self.fields({"q": query, "per_page": PAGE})
+        output = self.call(
+            "api", "--method", "GET", "--paginate", "search/issues", *values, "--jq", ".items[]"
+        )
+        return [json.loads(line) for line in output.splitlines() if line.strip()]
+
+    def account(self, login: str) -> Any:  # noqa: ANN401
+        """Return the GitHub account with a login.
+
+        Raises:
+            GitHubError: there is none, with HTTP 404 in its message, or the call failed.
+        """
+        return self.get(f"users/{urllib.parse.quote(login, safe='')}")
+
+    def commit_pulls(self, sha: str) -> list[Any]:
+        """Return a commit's pull requests: for a commit of main, the one that merged it."""
+        return list(self.get(self.path("commits", sha, "pulls")))
 
     def count(self, query: str) -> int:
         """Return how many issues and pull requests a search finds."""

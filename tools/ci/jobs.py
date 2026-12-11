@@ -8,6 +8,15 @@
         with the token in GH_TOKEN, and trusts the grant comments of the accounts
         in OWL_CLAIM_BOTS, comma-separated (default: github-actions[bot]).
 
+    python3 tools/ci/jobs.py reviews [--dry-run]
+        Assign each review request a cell or refuse it, and close the assignments
+        that are done, have lapsed or were released. It writes to GitHub only when
+        OWL_REVIEWS is "on", the switch that opens assignments; otherwise it says
+        what it would do. It assigns a cross-read to the accounts whose numeric ids
+        OWL_INVITED lists, comma- or space-separated, and reads the repository, the
+        token and the trusted accounts as the claim job does. The checkout of main
+        must hold its history.
+
     python3 tools/ci/jobs.py stage --into FOLDER
         Write main's files, with the Lean changes of the pull request in the event
         on top, to an empty folder, for the Lean job of the verdict. Main's
@@ -89,6 +98,7 @@ import argparse
 import hashlib
 import json
 import os
+import re
 import signal
 import subprocess
 import sys
@@ -103,7 +113,16 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from owllib import claimjob, compiled, environment, exported, lintreport, verdict, world
+from owllib import (
+    assignjob,
+    claimjob,
+    compiled,
+    environment,
+    exported,
+    lintreport,
+    verdict,
+    world,
+)
 from owllib.gitdata import GitError
 from owllib.github import GitHub, GitHubError
 from owllib.verdict import Request, VerdictError
@@ -111,6 +130,8 @@ from owllib.verdict import Request, VerdictError
 ROOT = Path(__file__).resolve().parents[2]
 FAILED = 1
 SWITCH = "OWL_CLAIMS"
+REVIEWS = "OWL_REVIEWS"
+INVITED = "OWL_INVITED"
 AUTOMERGE = "OWL_AUTOMERGE"
 ON = "on"
 EXPORT_PROGRAM = "owl-export"
@@ -190,6 +211,42 @@ def command_claims(arguments: argparse.Namespace, environ: Mapping[str, str]) ->
         )
     except (GitHubError, world.WorldError) as error:
         print(f"jobs.py claims: {error}")
+        return FAILED
+
+
+def invited(environ: Mapping[str, str]) -> frozenset[int]:
+    """Return the numeric ids of the invited accounts, and say which entries are not one."""
+    found: set[int] = set()
+    for entry in re.split(r"[\s,]+", environ.get(INVITED, "")):
+        if re.fullmatch(r"[0-9]+", entry):
+            found.add(int(entry))
+        elif entry:
+            print(
+                f"{INVITED} holds '{entry}', which is not a numeric account id; it is passed over"
+            )
+    return frozenset(found)
+
+
+def command_reviews(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Run the review job."""
+    repository = environ.get("GITHUB_REPOSITORY", "")
+    if not repository:
+        print("jobs.py reviews: GITHUB_REPOSITORY is not set")
+        return FAILED
+    switched_on = environ.get(REVIEWS, "") == ON
+    if not switched_on:
+        print(f"{REVIEWS} is not '{ON}', so assignments are not open: deciding without writing")
+    try:
+        return assignjob.run(
+            GitHub(repository),
+            arguments.root,
+            bots=bots(environ),
+            invited=invited(environ),
+            now=datetime.now(UTC),
+            dry_run=arguments.dry_run or not switched_on,
+        )
+    except (GitHubError, world.WorldError) as error:
+        print(f"jobs.py reviews: {error}")
         return FAILED
 
 
@@ -838,6 +895,9 @@ def build_parser() -> argparse.ArgumentParser:
     claims = jobs.add_parser("claims", help="decide claims, leases and failing pull requests")
     claims.add_argument("--dry-run", action="store_true", help="say what it would do, only")
     claims.set_defaults(handler=command_claims)
+    reviews = jobs.add_parser("reviews", help="assign review requests, and close assignments")
+    reviews.add_argument("--dry-run", action="store_true", help="say what it would do, only")
+    reviews.set_defaults(handler=command_reviews)
     stage = jobs.add_parser("stage", help="write main's tooling and the pull request's Lean")
     stage.add_argument("--into", type=Path, required=True, help="an empty folder")
     stage.set_defaults(handler=command_stage)
