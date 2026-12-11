@@ -102,12 +102,6 @@ def axiomsOf (env : Environment) (names : Array Name) : Array (Name × Array Nam
   let walked := Id.run ((names.forM (walk env)).run {}) |>.2
   names.map fun n => (n, walked.axioms.getD n #[])
 
-/-- A declaration's name as a reader knows it: a private one by its own name, marked private. -/
-def shown (n : Name) : String :=
-  match privateToUserName? n with
-  | some name => s!"{name} (private)"
-  | none => toString n
-
 /-- Run the axiom audit from the package root, print what it finds and return the exit status. -/
 def runAxioms : IO UInt32 := do
   let modules ← packageModules
