@@ -7,7 +7,8 @@ must be listed in that manifest, and the file read from the mirror must hash to 
 entry's file_sha256 and its text to text_sha256, its front matter must give the
 entry's fields, and its text must be in the stored form of its normalisation
 version. A snapshot whose text was taken down must hold no text, and its front
-matter still gives the hash of the text it held.
+matter still gives the hash of the text it held. A marker, whose status is
+not-held, must hold no text either, and its hash is that of no bytes.
 
 With no snapshot named, only the manifest is checked. The snapshots a cell cites
 will be named for it once each cell's citations are exported as data.

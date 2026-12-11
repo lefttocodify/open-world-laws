@@ -20,11 +20,20 @@ provision id, of its norm id, or of its raw_sha256.
 Each part of the contract has its own version, and the reader reads the old
 versions beside the new. A jurisdiction's part names its version, which says what
 its lines follow: texts-manifest-jurisdiction/1 lists snapshot entries of
-texts-snapshot-entry/1, and texts-manifest-jurisdiction/2 lists snapshot entries of
-texts-snapshot-entry/2 and capture entries of texts-capture-entry/1. Version 2 of a
-snapshot entry adds taken_down: the day the file's text was taken down, or null. A
-snapshot taken down is link-only: its file holds its front matter only, and the
-reader gives its entry, with its link and its hashes, but no text.
+texts-snapshot-entry/1, texts-manifest-jurisdiction/2 lists snapshot entries of
+texts-snapshot-entry/2 and capture entries of texts-capture-entry/1, and
+texts-manifest-jurisdiction/3 lists snapshot entries of texts-snapshot-entry/3 and
+capture entries of texts-capture-entry/1. Version 2 of a snapshot entry adds
+taken_down: the day the file's text was taken down, or null. A snapshot taken down
+is link-only: its file holds its front matter only, and the reader gives its entry,
+with its link and its hashes, but no text.
+
+Version 3 of a snapshot entry has the fields of version 2, and its status may be
+not-held, which marks a marker: a snapshot with no title and no text, whose text
+hash is that of no bytes. A marker is a version like any other, and ends the
+wording before it, but it is never a wording: from its version's day until the
+provision's next version, the mirror holds no wording of the provision. The reader
+gives a marker's entry, and never a text.
 
 Every read is checked against a chain of hashes that starts at the pin. The pin
 gives the SHA-256 of manifest.json, manifest.json gives that of each part, each
@@ -60,6 +69,7 @@ MANIFEST_SCHEMA = "texts-manifest/1"
 PART_VERSIONS: dict[str, tuple[int, tuple[str, ...]]] = {
     "texts-manifest-jurisdiction/1": (1, ("snapshot_files", "norm_files")),
     "texts-manifest-jurisdiction/2": (2, ("snapshot_files", "norm_files", "capture_files")),
+    "texts-manifest-jurisdiction/3": (3, ("snapshot_files", "norm_files", "capture_files")),
 }
 
 SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
@@ -143,11 +153,16 @@ SNAPSHOT_ENTRY_1: dict[str, tuple[type, ...]] = {
         for name, kind in FIELDS
     },
 }
-# Each version of texts-snapshot-entry: version 2 adds taken_down.
+# Each version of texts-snapshot-entry: version 2 adds taken_down, and version 3 adds
+# no field, since what it adds is a status, NOT_HELD.
 SNAPSHOT_ENTRIES: dict[int, dict[str, tuple[type, ...]]] = {
     1: SNAPSHOT_ENTRY_1,
     2: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
+    3: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
 }
+NOT_HELD = "not-held"
+"""The status of a marker. It is the mirror's own, never a status the publisher gives
+the provision."""
 CAPTURE_ENTRY: dict[str, tuple[type, ...]] = {
     "jurisdiction": _TEXT,
     "raw_sha256": _TEXT,
@@ -181,6 +196,10 @@ class MirrorError(Exception):
 
 class TakenDownError(MirrorError):
     """The snapshot is link-only: its text was taken down, and its file holds none."""
+
+
+class MarkerError(MirrorError):
+    """The snapshot is a marker: the mirror holds no wording of the provision from its day."""
 
 
 def sha256(data: bytes) -> str:
@@ -706,6 +725,15 @@ class SnapshotEntry:
     its file holds its front matter only, and text_sha256 is the hash of the text it
     held."""
 
+    @property
+    def marker(self) -> bool:
+        """Whether the snapshot is a marker, whose status is not-held.
+
+        A marker holds no wording: it says that the mirror holds none of the provision
+        from its version's day until the provision's next version.
+        """
+        return self.fields.get("status") == NOT_HELD
+
 
 @dataclass(frozen=True)
 class CaptureEntry:
@@ -961,8 +989,10 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
     front matter must give every field of the entry; its path must say the same
     provision, version and language; and its text must be in the stored form of
     its normalisation version. A file whose text was taken down holds no text, and
-    its front matter still gives the hash of the text it held. No problem means the
-    file is the one the pinned mirror lists.
+    its front matter still gives the hash of the text it held. A marker never held a
+    text: its file holds none, and its hash is that of no bytes. Neither is held to
+    the stored form, which only a text has. No problem means the file is the one the
+    pinned mirror lists.
     """
     problems: list[str] = []
     actual = sha256(data)
@@ -987,6 +1017,11 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
                 f"the text's SHA-256 is {text_hash}, "
                 f"but its manifest entry gives {entry.text_sha256}"
             )
+        if entry.marker and parts.text:
+            problems.append(
+                f"its manifest entry says it is a marker, whose status is {NOT_HELD}, "
+                "but the file holds a text"
+            )
     fields, found = parse_front_matter(parts.front_matter)
     problems.extend(found)
     if not found:
@@ -997,7 +1032,7 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
             if fields[name] != entry.fields.get(RENAMED.get(name, name))
         )
         normalisation = fields["norm"]
-        if isinstance(normalisation, int) and entry.taken_down is None:
+        if isinstance(normalisation, int) and entry.taken_down is None and not entry.marker:
             problems.extend(text_problems(parts.text, normalisation, parts.text_line))
     key = parse_snapshot_path(entry.path)
     said = (entry.jurisdiction, entry.provision, entry.version, entry.language)
@@ -1129,6 +1164,36 @@ class Mirror:
         """Return the entry of one version of a provision in one language, or None."""
         return self.snapshot_entry(snapshot_path(key))
 
+    def next_version(self, entry: SnapshotEntry) -> SnapshotEntry | None:
+        """Return the entry of the provision's next version in the same language, or None.
+
+        It ends the version `entry` names. It may be a marker, which ends a wording as
+        any later version does.
+
+        Raises:
+            MirrorError: the manifest cannot be read.
+        """
+        later = [
+            other
+            for other in self.snapshot_entries(entry.jurisdiction, entry.provision)
+            if other.language == entry.language and other.version > entry.version
+        ]
+        return min(later, key=lambda other: other.version, default=None)
+
+    def days_not_held(self, marker: SnapshotEntry) -> str:
+        """Say on which days a marker says the mirror holds no wording of its provision.
+
+        They run from the marker's own day until the provision's next version, or on
+        from it, where the marker is the last version.
+
+        Raises:
+            MirrorError: the manifest cannot be read.
+        """
+        following = self.next_version(marker)
+        if following is None:
+            return f"from {marker.version} on"
+        return f"from {marker.version} until its next version, of {following.version}"
+
     def norm_entries(self, jurisdiction: str, norm: str) -> list[NormEntry]:
         """Return every entry of one norm, oldest fetch first."""
         entries = [
@@ -1184,6 +1249,8 @@ class Mirror:
         Raises:
             TakenDownError: the snapshot is link-only, since its text was taken down. Its
                 entry, from snapshot_entry, still gives its link and its hashes.
+            MarkerError: the snapshot is a marker, which holds no wording. Its entry,
+                from snapshot_entry, still gives its day and its link.
             MirrorError: the snapshot is not listed, missing, or does not match.
         """
         entry = self.snapshot_entry(path)
@@ -1197,6 +1264,11 @@ class Mirror:
             raise TakenDownError(
                 f"{path}: its text was taken down on {entry.taken_down}; "
                 "the mirror keeps its link and its hashes only"
+            )
+        if entry.marker:
+            raise MarkerError(
+                f"{path}: it is a marker, with no text: the mirror holds no wording of the "
+                f"provision {self.days_not_held(entry)}"
             )
         parts = split(data)
         fields, _ = parse_front_matter(parts.front_matter)

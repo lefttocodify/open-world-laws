@@ -20,10 +20,15 @@ ROOT = owl_testing.TOOLS.parent
 SNAPSHOT = "ZZ/wage-act/3@2026-01-01.en.md"
 
 
-class Hash(unittest.TestCase):
+class HashTest(unittest.TestCase):
+    """A copy of a mirror fixture, `texts`, read at its pin, `pinned`."""
+
+    texts = owl_testing.FIXTURE
+    pinned = owl_testing.FIXTURE_PIN
+
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
-        self.mirror = owl_testing.copy_fixture(Path(self.folder.name) / "texts")
+        self.mirror = owl_testing.copy_fixture(Path(self.folder.name) / "texts", self.texts)
 
     def tearDown(self) -> None:
         self.folder.cleanup()
@@ -37,10 +42,12 @@ class Hash(unittest.TestCase):
             head,
             snapshots=snapshots,
             mirror_folder=self.mirror,
-            pinned=owl_testing.FIXTURE_PIN,
+            pinned=self.pinned,
         )
         return checks.run(context, ["hash"])[0]
 
+
+class Hash(HashTest):
     def test_every_snapshot_of_the_fixture(self) -> None:
         result = self.check(*owl_testing.SNAPSHOTS)
         self.assertTrue(result.passed, result.problems)
@@ -101,6 +108,26 @@ class Hash(unittest.TestCase):
 
     def test_the_check_is_registered(self) -> None:
         self.assertIs(checks.CHECKS["hash"].run, hashes.check)
+
+
+class Markers(HashTest):
+    texts = owl_testing.MARKERS
+    pinned = owl_testing.MARKERS_PIN
+
+    def test_every_snapshot_of_the_fixture_with_markers(self) -> None:
+        result = self.check(*owl_testing.MARKERS_SNAPSHOTS)
+        self.assertTrue(result.passed, result.problems)
+        self.assertEqual(result.notes, ("35 snapshots match the pinned mirror's manifest",))
+
+    def test_a_marker_matches_without_a_text(self) -> None:
+        for path in (owl_testing.MARKER, owl_testing.LAST_MARKER):
+            with self.subTest(path=path):
+                self.assertTrue(self.check(path).passed)
+        target = self.mirror / owl_testing.MARKER
+        target.write_bytes(target.read_bytes() + b"6. Fees\n")
+        result = self.check(owl_testing.MARKER)
+        self.assertEqual(result.status, FAILED)
+        self.assertTrue(any("but the file holds a text" in problem for problem in result.problems))
 
 
 if __name__ == "__main__":
