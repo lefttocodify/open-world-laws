@@ -88,9 +88,10 @@ class Decisions(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         root = owl_testing.make_world(
             Path(self.folder.name),
-            places={"ZZ": True, "ZZ/harbour": True, "AQ": False, "XX": True},
+            places={"ZZ": True, "ZZ/harbour": True, "AQ": False, "XX": True, "YY": True},
             blocked={"XX": ["*"]},
             merged=["ZZ/harbour:gov.head-of-state.term-limit"],
+            guides=["ZZ", "ZZ/harbour", "XX"],
         )
         self.world = world.read(root)
         self.records: dict[str, Record] = {}
@@ -164,6 +165,25 @@ class Pending(Decisions):
                 self.assertIn(reason, action.comment)
                 self.assertIn(claims.REFUSED, action.add)
 
+    def test_a_place_with_no_source_guide_must_be_opened_first(self) -> None:
+        action = self.only([claim(1, "YY:labor.minimum-wage")])
+        self.assertEqual((action.what, action.close), ("refuse", claims.NOT_PLANNED))
+        self.assertIn(
+            "YY has no source guide yet, so nobody can write its cells: it must be opened first",
+            action.comment,
+        )
+        link = f"https://github.com/{REPOSITORY}/blob/main/{world.OPENING}"
+        self.assertIn(f"[{world.OPENING}]({link}) says how to open it.", action.comment)
+        self.assertIn(claims.NEXT_HINT, action.comment)
+
+    def test_only_a_place_to_open_points_to_the_skill(self) -> None:
+        for cell in ("XX:labor.minimum-wage", "AQ:labor.minimum-wage", "QQ:labor.minimum-wage"):
+            with self.subTest(cell=cell):
+                action = self.only([claim(1, cell)])
+                self.assertEqual(action.what, "refuse")
+                self.assertNotIn(world.OPENING, action.comment)
+                self.assertIn(claims.NEXT_HINT, action.comment)
+
     def test_the_title_and_the_field_must_agree(self) -> None:
         body = f"### Cell\r\n\r\n{OTHER}\r\n\r\n### Notes\r\n\r\n_No response_\r\n"
         action = self.only([claim(1, body=body)])
@@ -186,6 +206,7 @@ class Pending(Decisions):
             {**self.world.jurisdictions, "XX": world.Jurisdiction("XX", True, {})},
             self.world.topics,
             self.world.merged,
+            self.world.guides,
         )
         action = self.only([*issues, claim(9, "XX:labor.minimum-wage")])
         self.assertEqual(action.what, "refuse")

@@ -182,15 +182,19 @@ def copy_fixture(target: Path, source: Path = FIXTURE) -> Path:
     return target
 
 
-def make_world(
+def make_world(  # noqa: PLR0913  (each is one part of the world)
     root: Path,
     *,
     places: Mapping[str, bool] | None = None,
     topics: Sequence[str] = ("labor.minimum-wage", "gov.head-of-state.term-limit"),
     blocked: Mapping[str, Sequence[str]] | None = None,
     merged: Sequence[str] = (),
+    guides: Sequence[str] = (),
 ) -> Path:
-    """Write a small world under `root`: registry entries, topics and merged cells."""
+    """Write a small world under `root`: registry entries, topics, merged cells and guides.
+
+    `guides` lists the places that have a source guide; the others must be opened first.
+    """
     files: dict[str, str | bytes | None] = {}
     for place, own_law in (places or {"ZZ": True, "ZZ/harbour": True, "AQ": False}).items():
         blocks = "".join(
@@ -205,6 +209,8 @@ def make_world(
         files[ids.topic_module(topic, 1)] = "-- a topic\n"
     for cell in merged:
         files[f"{ids.cell_folder(cell)}/{ids.CELL_FILE}"] = f'id = "{cell}"\n'
+    for place in guides:
+        files[f"{ids.jurisdiction_folder(place)}/SOURCES.md"] = f"# {place}: source guide\n"
     write(root, files)
     return root
 

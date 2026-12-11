@@ -36,7 +36,7 @@ def load_jobs() -> object:
 class Job(unittest.TestCase):
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
-        self.root = owl_testing.make_world(Path(self.folder.name))
+        self.root = owl_testing.make_world(Path(self.folder.name), guides=["ZZ", "ZZ/harbour"])
         self.fake = FakeGitHub()
         self.output: list[str] = []
 
