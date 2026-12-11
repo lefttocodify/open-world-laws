@@ -69,6 +69,7 @@ class Setup(unittest.TestCase):
         self.commit = owl_testing.commit(remote, files, "the fixture")
         self.url = remote.as_uri()
         self.cache = base / "cache"
+        self.elan = base / "elan"
         self.pin(self.commit, owl_testing.FIXTURE_MANIFEST_SHA256)
 
     def tearDown(self) -> None:
@@ -80,7 +81,14 @@ class Setup(unittest.TestCase):
 
     def steps(self, answers: dict[str, Result], **options: bool) -> dict[str, environment.Step]:
         runner = FakeRunner(answers)
-        steps = environment.setup(self.root, self.cache, runner=runner, url=self.url, **options)
+        steps = environment.setup(
+            self.root,
+            self.cache,
+            runner=runner,
+            url=self.url,
+            environ={"ELAN_HOME": str(self.elan)},
+            **options,
+        )
         return {step.name: step for step in steps}
 
     def test_everything_ready(self) -> None:
@@ -117,8 +125,33 @@ class Setup(unittest.TestCase):
     def test_no_lean_and_no_github_cli(self) -> None:
         answers = {key: value for key, value in ready().items() if not key.startswith(("le", "gh"))}
         steps = self.steps(answers)
-        self.assertIn("elan", steps["Lean"].detail)
+        self.assertEqual(
+            steps["Lean"].detail,
+            f"lean is not on the PATH, nor in elan's bin folder {self.elan / 'bin'}: "
+            "install elan, https://github.com/leanprover/elan",
+        )
         self.assertIn("cli.github.com", steps["GitHub"].detail)
+
+    def test_lean_off_the_path_names_elans_bin_folder(self) -> None:
+        (self.elan / "bin").mkdir(parents=True)
+        for program in ("lean", "lake"):
+            (self.elan / "bin" / program).write_text("")
+        answers = {key: value for key, value in ready().items() if not key.startswith("la")}
+        answers.pop("lean --version")
+        steps = self.steps(answers)
+        for name, program in (("Lean", "lean"), ("Lake", "lake")):
+            with self.subTest(program=program):
+                self.assertFalse(steps[name].ok)
+                self.assertEqual(
+                    steps[name].detail,
+                    f"{program} is not on the PATH, but elan's bin folder holds it: "
+                    f"add {self.elan / 'bin'} to the PATH",
+                )
+        self.assertEqual(steps["build"].detail, "skipped: Lean or Lake is not ready")
+
+    def test_elans_bin_folder_is_under_the_home_folder_by_default(self) -> None:
+        self.assertEqual(environment.elan_bin({}), Path.home() / ".elan" / "bin")
+        self.assertEqual(environment.elan_bin({"ELAN_HOME": "/opt/elan"}), Path("/opt/elan/bin"))
 
     def test_not_signed_in(self) -> None:
         steps = self.steps(ready() | {"gh auth status": Result(1, "not logged in")})
