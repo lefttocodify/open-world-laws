@@ -277,7 +277,11 @@ def leftToCities : Rule Local Answer :=
         outcome := fun _ _ => .delegated .below [s4cities] } }
 ```
 
-The target is written where it is used: `.below` for every tier below, `.tier "ZZ/harbour"` for one of them, or `.body` with an actor for a body of the jurisdiction, such as `.body .legislature`, or `.body (.other "Agricultural Wages Board")` for a body that Core's list of actors does not name. How a higher tier's rule binds the tiers below is an interaction record, in the jurisdiction's `Interactions.lean`. From `OWL/World/ZZ/Interactions.lean`:
+The target is written where it is used: `.below` for every tier below, `.tier "ZZ/harbour"` for one of them, or `.body` with an actor for a body of the jurisdiction, such as `.body .legislature`, or `.body (.other "Agricultural Wages Board")` for a body that Core's list of actors does not name.
+
+Delegate the whole answer only when the text leaves all of it to the tier or body. Spain's Constitution, article 57.3, has the Cortes Generales provide for the succession to the Crown once every line called by law is extinct, and says nothing itself of how the next holder is chosen, so the exception in `OWL/World/ES/Cells/GovHeadOfStateSelection/Encoding.lean` answers `.delegated (.body .legislature)`. Where the text fixes some parts of the answer itself and leaves the others to a tier or body, the answer is `.determined` and only the parts it leaves are `.delegated`, each with its own citation, as in [an answer in parts](#an-answer-in-parts).
+
+How a higher tier's rule binds the tiers below is an interaction record, in the jurisdiction's `Interactions.lean`. From `OWL/World/ZZ/Interactions.lean`:
 
 ```lean
     { topic := "civic.age-of-majority"
