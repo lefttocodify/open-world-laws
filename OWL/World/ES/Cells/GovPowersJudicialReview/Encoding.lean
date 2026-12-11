@@ -15,7 +15,10 @@ sphere of autonomy. Article 35 has a court bring the question. Article 79 gave a
 against the drafts of organic laws and statutes of autonomy until 7 June 1985, and gives one
 against the drafts of statutes of autonomy and their reforms from 24 September 2015. From 12 May
 1999 municipalities and provinces may bring a conflict in defence of local autonomy against a
-statute.
+statute: the municipality or province that is its only addressee, the Juntas Generales and the
+Diputaciones Forales of the Basque historic territories, and shares of the municipalities or
+provinces where it applies. From 12 March 2010 the same Basque bodies may also bring a conflict in
+defence of foral autonomy.
 -/
 
 namespace OWL.World.ES.Cells.GovPowersJudicialReview
@@ -182,6 +185,45 @@ def lotc75 : Cite :=
       las normas del Estado con rango de ley o las disposiciones con rango de ley de las \
       Comunidades Autónomas que lesionen la autonomía local constitucionalmente garantizada." }
 
+/-- Article 75 ter.1 a), from 12 May 1999: the municipality or province that the law alone
+addresses. -/
+def lotc75who : Cite :=
+  { source := "ES", provision := "boe-a-1979-23709/articulo-75-ter", version := "1999-05-12"
+    language := "es"
+    quote := "Están legitimados para plantear estos conflictos: a) El municipio o provincia que \
+      sea destinatario único de la ley." }
+
+/-- The fourth additional provision, paragraph 2, from 12 May 1999: the Juntas Generales and the
+Diputaciones Forales of the Basque historic territories. -/
+def lotcBasque : Cite :=
+  { source := "ES", provision := "boe-a-1979-23709/disposicion-adicional-cuarta"
+    version := "1999-05-12"
+    language := "es"
+    quote := "En el ámbito de la Comunidad Autónoma del País Vasco, además de los sujetos \
+      legitimados a que se refiere el artículo 75 ter.1, lo estarán también, a los efectos de los \
+      conflictos regulados en el artículo 75 bis de esta Ley, las correspondientes Juntas \
+      Generales y las Diputaciones Forales de cada Territorio Histórico, cuando el ámbito de \
+      aplicación de la ley afecte directamente a dicha Comunidad Autónoma." }
+
+/-- The fifth additional provision, paragraph 3, from 12 March 2010: the conflicts in defence of
+foral autonomy. -/
+def lotcForal : Cite :=
+  { source := "ES", provision := "boe-a-1979-23709/disposicion-adicional-quinta"
+    version := "2010-03-12"
+    language := "es"
+    quote := "Las normas del Estado con rango de ley podrán dar lugar al planteamiento de \
+      conflictos en defensa de la autonomía foral de los Territorios Históricos de la Comunidad \
+      Autónoma del País Vasco, constitucional y estatutariamente garantizada." }
+
+/-- The fifth additional provision, paragraph 3, from 12 March 2010: who may bring them. -/
+def lotcForalWho : Cite :=
+  { source := "ES", provision := "boe-a-1979-23709/disposicion-adicional-quinta"
+    version := "2010-03-12"
+    language := "es"
+    quote := "Están legitimadas para plantear estos conflictos las Diputaciones Forales y las \
+      Juntas Generales de los Territorios Históricos de Álava, Bizkaia y Gipuzkoa, mediante \
+      acuerdo adoptado al efecto." }
+
 /-- Article 79.1, from 25 October 1979: the prior appeal against the drafts of statutes of
 autonomy and organic laws. -/
 def lotc79 : Cite :=
@@ -223,9 +265,9 @@ abbrev searches : List String :=
     Constitucional, recurso previo, control previo, carácter previo, recurso de \
     inconstitucionalidad, cuestión de inconstitucionalidad"]
 
-/-- The local authorities that may bring a conflict in defence of local autonomy. -/
+/-- The local authorities that may bring a conflict in defence of local autonomy as shares. -/
 def localGap : Blocker :=
-  .gap "the municipalities and provinces that articles 75 bis and 75 ter of the Organic Law of \
+  .gap "the municipalities and provinces that article 75 ter.1 b) and c) of the Organic Law of \
     the Constitutional Court let bring a conflict in defence of local autonomy against a statute \
     that harms it, counted as shares of the municipalities or provinces where the statute applies \
     and of their population, which a mover here cannot hold; after the conflict the Tribunal may \
@@ -258,23 +300,29 @@ def afterLaw : Outcome (OpenList Mover) :=
       rest := .determined [] [lotc29, lotc32, lotc32regions, lotc35] }
     [a162, a163, lotc29, lotc32, lotc32regions, lotc35]
 
+/-- Who may challenge a statute in force from 12 May 1999: the six, the municipality or province
+that the statute alone addresses, and the Basque Juntas Generales and Diputaciones Forales. -/
+def movers : List Mover :=
+  [.actor .headOfGovernment, .actor .ombudsman, .members .lowerChamber (.number 50),
+    .members .upperChamber (.number 50), .actor .regions, .actor .courts,
+    .actor (.other "municipio o provincia que sea destinatario único de la ley"),
+    .actor (.other "Juntas Generales"), .actor (.other "Diputaciones Forales")]
+
 /-- Who may challenge a statute in force, from 12 May 1999. -/
 def afterLocal : Outcome (OpenList Mover) :=
   .determined
-    { named :=
-        [.actor .headOfGovernment, .actor .ombudsman, .members .lowerChamber (.number 50),
-          .members .upperChamber (.number 50), .actor .regions, .actor .courts]
+    { named := movers
       rest := .undetermined [localGap] }
-    [a162, a163, lotc29, lotc32, lotc32regions, lotc35, lotc75]
+    [a162, a163, lotc29, lotc32, lotc32regions, lotc35, lotc75, lotc75who, lotcBasque]
 
-/-- Who may challenge a statute in force, from 24 September 2015. -/
+/-- Who may challenge a statute in force, from 12 March 2010: the same, with the conflicts in
+defence of foral autonomy. -/
 def afterNow : Outcome (OpenList Mover) :=
   .determined
-    { named :=
-        [.actor .headOfGovernment, .actor .ombudsman, .members .lowerChamber (.number 50),
-          .members .upperChamber (.number 50), .actor .regions, .actor .courts]
+    { named := movers
       rest := .undetermined [localGap] }
-    [a162, a163, lotc29, lotc32, lotc32regions, lotc35y2007, lotc75]
+    [a162, a163, lotc29, lotc32, lotc32regions, lotc35y2007, lotc75, lotc75who, lotcBasque,
+      lotcForal, lotcForalWho]
 
 /-- From 25 October 1979 to 7 June 1985: an organic law, a statute of autonomy among them. -/
 def organicLaw : Exception Local Answer :=
@@ -309,7 +357,8 @@ def autonomyStatute : Exception Local Answer :=
             [lotc79y2015, lotc79whoy2015, lotc32, lotc32regions]
           after := afterNow }
         [a161, a161laws, a164, a164part, lotc39, lotc79y2015, lotc79whoy2015, lotc32,
-          lotc32regions, a162, a163, lotc29, lotc35y2007, lotc75] }
+          lotc32regions, a162, a163, lotc29, lotc35y2007, lotc75, lotc75who, lotcBasque, lotcForal,
+          lotcForalWho] }
 
 /-- The Constitution alone, before the Organic Law came into force. -/
 def since1978 : Rule Local Answer :=
@@ -366,12 +415,12 @@ def since1985 : Rule Local Answer :=
 /-- The Organic Law, with the conflicts in defence of local autonomy. -/
 def since1999 : Rule Local Answer :=
   { inForce := { start := { year := 1999, month := 5, day := 12 },
-                 stop := some { year := 2015, month := 9, day := 23 } }
+                 stop := some { year := 2010, month := 3, day := 11 } }
     general :=
       { name := "statute"
         summary := "Any statute: no prior appeal reaches its draft."
         basis := [a161, a161laws, a164, a164part, lotc39, lotc2y1999, lotc31, a162, a163, lotc29,
-          lotc32, lotc32regions, lotc35, lotc75]
+          lotc32, lotc32regions, lotc35, lotc75, lotc75who, lotcBasque]
         searched := searches
         outcome := fun _ _ =>
           .determined
@@ -379,7 +428,27 @@ def since1999 : Rule Local Answer :=
               before := .noRule searches [lotc2y1999, lotc31]
               after := afterLocal }
             [a161, a161laws, a164, a164part, lotc39, lotc2y1999, lotc31, a162, a163, lotc29,
-              lotc32, lotc32regions, lotc35, lotc75] } }
+              lotc32, lotc32regions, lotc35, lotc75, lotc75who, lotcBasque] } }
+
+/-- The Organic Law, with the conflicts in defence of foral autonomy. -/
+def since2010 : Rule Local Answer :=
+  { inForce := { start := { year := 2010, month := 3, day := 12 },
+                 stop := some { year := 2015, month := 9, day := 23 } }
+    general :=
+      { name := "statute"
+        summary := "Any statute: no prior appeal reaches its draft."
+        basis := [a161, a161laws, a164, a164part, lotc39, lotc2y1999, lotc31, a162, a163, lotc29,
+          lotc32, lotc32regions, lotc35y2007, lotc75, lotc75who, lotcBasque, lotcForal,
+          lotcForalWho]
+        searched := searches
+        outcome := fun _ _ =>
+          .determined
+            { courts := tribunalLaw
+              before := .noRule searches [lotc2y1999, lotc31]
+              after := afterNow }
+            [a161, a161laws, a164, a164part, lotc39, lotc2y1999, lotc31, a162, a163, lotc29,
+              lotc32, lotc32regions, lotc35y2007, lotc75, lotc75who, lotcBasque, lotcForal,
+              lotcForalWho] } }
 
 /-- The Organic Law, with the prior appeal against statutes of autonomy. -/
 def since2015 : Rule Local Answer :=
@@ -389,7 +458,8 @@ def since2015 : Rule Local Answer :=
         summary := "A statute that is not a statute of autonomy: no prior appeal reaches its \
           draft."
         basis := [a161, a161laws, a164, a164part, lotc39, lotc2y2015, lotc79y2015, lotc31, a162,
-          a163, lotc29, lotc32, lotc32regions, lotc35y2007, lotc75]
+          a163, lotc29, lotc32, lotc32regions, lotc35y2007, lotc75, lotc75who, lotcBasque,
+          lotcForal, lotcForalWho]
         searched := searches
         outcome := fun _ _ =>
           .determined
@@ -397,7 +467,8 @@ def since2015 : Rule Local Answer :=
               before := .noRule searches [lotc2y2015, lotc79y2015, lotc31]
               after := afterNow }
             [a161, a161laws, a164, a164part, lotc39, lotc2y2015, lotc79y2015, lotc31, a162, a163,
-              lotc29, lotc32, lotc32regions, lotc35y2007, lotc75] }
+              lotc29, lotc32, lotc32regions, lotc35y2007, lotc75, lotc75who, lotcBasque, lotcForal,
+              lotcForalWho] }
     exceptions := [autonomyStatute] }
 
 /-- Spain's judicial-review cell. The standard law is an ordinary statute. -/
@@ -406,6 +477,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
     fromStandard := fun _ _ => { statute := .ordinary }
-    versions := [since1978, since1979, since1985, since1999, since2015] }
+    versions := [since1978, since1979, since1985, since1999, since2010, since2015] }
 
 end OWL.World.ES.Cells.GovPowersJudicialReview
