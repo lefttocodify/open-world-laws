@@ -64,3 +64,60 @@ Eleven cases were written from the text alone, before the encoding was read:
 - a Spaniard under a foral law gets eighteen or no age, on the same three days;
 - for the standard person the answer leaves nothing open;
 - 16 November 1978 is before the cell, and 17 November 1978 is not.
+
+## After the encoding was read
+
+All eleven cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers eighteen for a Spaniard under the common civil law in each of its four versions, `undetermined` with a `gap` blocker for a Spaniard under a foral or special civil law, and `undetermined` with a `fact` blocker, the person's nationality, for a foreigner. The reader's cases expected eighteen, no age for a foreigner, and eighteen or no age for a Spaniard under a foral law.
+
+Four points for a person, none of them a mismatch:
+
+- A Spaniard under a foral law, from 29 December 1978. Article 12 of the Constitution says «Los españoles son mayores de edad a los dieciocho años», of every Spaniard. The cell's exception for such a person stays `undetermined` after that day, on the second additional provision and rule 8.ª of article 149.1, and does not cite article 12. Whether article 12 alone gives eighteen to a Spaniard under a foral law turns on what «las situaciones amparadas por los derechos forales» covers, and the mirror holds no foral law. The reader's case was written to hold either way, for that reason. The cell's answer is the careful one while those laws cannot be read.
+- The version of three citations. The cell cites article 9.1 in its wording of 29 July 1974 for a foreigner on every day up to 2 September 2021, and articles 14.1 and 16.1 in their wordings of 29 July 1974 for a Spaniard under a foral law up to the same day. The mirror holds later wordings that were in force in that time: of article 9 from 7 December 1987, 7 November 1990, 16 February 1996, 19 May 1999, 1 October 2003, 30 December 2007 and 18 August 2015, and of articles 14 and 16 from 7 November 1990. The words the cell quotes are in each of those wordings, unchanged, so the answer is right on every day; the version cited is not the one in force on the later days.
+- Article 13.1 and the Code's titles. The exception for a foral law rests on the age of majority not being among the rules that article 13.1 applies directly in all Spain, which are the preliminary title's and those of title IV of book I. The cell's notes take the titles from the publisher's index, read on its site. The mirror holds a few of the Code's headings as snapshots of their own, among them two wordings of title X and several sections, and not the heading of title IV of book I nor of the titles that hold articles 239 to 248 and 314 to 324. So the reader could not check from the mirror which title holds the articles on the age, and read nothing outside it. The notes' sentence that the mirror does not hold the Code's headings is true of the ones that matter here and too wide as it stands.
+- A slip in the cell's notes, which changes nothing: under "Searches" they say that the only hit of `veintiún` or `veintitrés` in force on or after 17 November 1978 is article 22. The mirror also marks the Code's fifth transitional provision (`quinta`, wording of 1889) in force, which speaks of children who had reached twenty-three when the Code began. It has no bearing on the age.
+
+## Provisions that only one side found
+
+The cell cites sixteen quotes from fifteen snapshots, and the reader listed fourteen of the fifteen. The cell alone cites article 149 of the Constitution. The reader alone listed articles 317, 323 and 247 of the Civil Code, on the limits that last until the age of majority, and the Constitution's final provision. `review.toml` says of each why it does or does not bear on the rule. The cell's notes read all four of the reader's and come to the same view of them.
+
+## Citations
+
+Each of the cell's sixteen quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`, and each is there once:
+
+- `cc320`, `cc315` and `cc240`: the sentence «La mayor edad empieza a los dieciocho años cumplidos.», in article 320 from 17 November 1978, article 315 from 8 June 1981 and article 240 from 3 September 2021. Each supports eighteen for the version that cites it.
+- `cc320capacity`, `cc322` and `cc246`: the sentence that gives the person of age capacity for every act of civil life, in the three wordings. Each supports that the age is the one of full capacity.
+- `a12`: article 12 of the Constitution, whole. It supports eighteen from 29 December 1978.
+- `cc9` and `cc9now`: the first two sentences of article 9.1, in the wordings of 29 July 1974 and 3 September 2021. They support that a foreigner's capacity is under the law of their nationality.
+- `cc13`: article 13.2, whole. It supports that the Code is supplementary where a foral or special law is in force.
+- `cc14`, `cc14now`, `cc16` and `cc16now`: article 14.1 and rule 1.ª of article 16.1, in the wordings of 29 July 1974 and 7 November 1990. They support that the «vecindad civil» says which civil law a Spaniard is under.
+- `da2` and `a149`: the Constitution's second additional provision, whole, and the first sentence of rule 8.ª of article 149.1. They support that the Constitution keeps the foral laws beside article 12.
+
+The front matter of the three snapshots that hold the age names the gazette entries the cell's notes give for the amending laws, and the mirror holds none of those laws.
+
+The searches that the cell's notes report were run again at `a23bcefb8931`. The first, in all 28 norms, named hits in 22 of them and none in six: the standing orders of the Senate, as the notes say, and the law on the referendum, the law on the Court of Auditors, the law on national defence and the two decrees on the minimum wage, which the notes do not name. `ley personal` and `ley nacional` are in the Code alone, in the articles the notes list. `foral` and `extranjer` in the Constitution, and `día del nacimiento` and `veinticinco años` in the Code, name what the notes say. The hits outside the Code and the Constitution were read by their terms and not each in full.
+
+## The mutation check
+
+`owl review --mutants` found ten places to change and made eight changes, the most it makes in one cell, and all eight were caught:
+
+- the age, eighteen years, one up;
+- the condition of each of the five exceptions, negated: three for a Spaniard under a foral law and two for a foreigner;
+- the cell's first day, 17 November 1978, one day later;
+- the first day of the second version, 29 December 1978, one day later.
+
+It did not make three changes: the age one down, and the first days of the third and fourth versions, 8 June 1981 and 3 September 2021, one day later. By reading, and not by a run: the age one down would be noticed by each of this review's cases that gives eighteen. The two first days would not be noticed by this review's cases, which pin the age, and the age is eighteen on both sides of each day. The cell's own cases `article_315_from_8_june_1981` and `article_240_from_3_september_2021` pin the citations on both sides of each day and would notice them. The same holds for the change at 29 December 1978, which the check made.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The laws that gave the Code its wordings of 17 November 1978, 8 June 1981 and 3 September 2021, and their transitional provisions. The mirror does not hold them.
+- That the mirror's chain of wordings of article 320 before 17 November 1978 is complete. The cell does not cover those days.
+- Which title of the Code holds the articles on the age of majority, as said above.
+- The foral and special civil laws, and the law of any other country. The mirror holds none of them.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cited articles, the first day and the three kinds of person from `cell.toml` and `Local.lean` before the search.
