@@ -7,9 +7,10 @@ Article 87.3 of the Constitution lets voters propose a law to the Cortes General
 500,000 signatures, outside the matters it names, and leaves the forms and requirements of this
 popular initiative to an organic law. Until the Organic Law 3/1984, from 16 April 1984, the
 device is left to the Cortes Generales. From then a proposal with the signatures goes to the
-plenary of the Congreso de los Diputados, which votes on whether to take it into consideration,
-and from 28 May 2006 the Congress must put it on the plenary's agenda within six months. Article
-79 gives the vote its majority and its quorum. A proposal that would raise the budget's credits or
+Government, for its view on taking it into consideration, and to the plenary of the Congreso de
+los Diputados, which votes on whether to take it into consideration, and from 28 May 2006 the
+Congress must put it on the plenary's agenda within six months. Article 79 gives the vote its
+majority and its quorum. A proposal that would raise the budget's credits or
 lower its revenue needs the Government's consent first, under article 134.6 and the Congress's
 Standing Orders. No text lets voters call a vote of the voters:
 under article 92 the King calls a consultative referendum on the proposal of the President of
@@ -381,7 +382,8 @@ def r126 : Cite :=
       trate." }
 
 /-- The Congress's Standing Orders, article 126.2: the proposal goes to the Government, for its
-consent where it would raise the credits or lower the budget's revenue. -/
+view on taking it into consideration, and for its consent where it would raise the credits or
+lower the budget's revenue. -/
 def r126consent : Cite :=
   { source := "ES", provision := "boe-a-1982-5196/articulo-126", version := "1982-02-24"
     language := "es"
@@ -389,6 +391,14 @@ def r126consent : Cite :=
       proposición de ley y su remisión al Gobierno para que manifieste su criterio respecto a la \
       toma en consideración, así como su conformidad o no a la tramitación si implicara aumento \
       de los créditos o disminución de los ingresos presupuestarios." }
+
+/-- The Congress's Standing Orders, article 126.2: every proposal goes to the Government, for its
+view on taking it into consideration. -/
+def r126criterion : Cite :=
+  { source := "ES", provision := "boe-a-1982-5196/articulo-126", version := "1982-02-24"
+    language := "es"
+    quote := "su remisión al Gobierno para que manifieste su criterio respecto a la toma en \
+      consideración" }
 
 /-- The Congress's Standing Orders, article 126.3: after thirty days without an express refusal,
 the proposal can go on the plenary's agenda. -/
@@ -468,7 +478,7 @@ def since1978 : Rule Local Answer :=
             [c87law, c92, c166, c168revision, c168referendum] } }
 
 /-- Under the Organic Law 3/1984 as first worded, a proposal that would raise the budget's credits
-or lower its revenue: the Government's consent comes before the plenary's vote. -/
+or lower its revenue: the Government's view and its consent come before the plenary's vote. -/
 def consent1984 : Exception Local Answer :=
   { name := "government-consent"
     summary := "Voters acting by themselves, on a proposal that would raise the budget's credits \
@@ -488,7 +498,7 @@ def consent1984 : Exception Local Answer :=
                 period := .determined { count := 6, unit := .month } [l7y1984]
                 steps :=
                   .determined
-                    [.decision .cabinet,
+                    [.consultation .cabinet, .decision .cabinet,
                       .vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]]
                     [c134consent, r126consent, r126silence, r127, l13y1984, r126, c79quorum,
                       c79majority]
@@ -501,8 +511,8 @@ def consent1984 : Exception Local Answer :=
           c168referendum] }
 
 /-- Under the Organic Law 3/1984 from 28 May 2006, a proposal that would raise the budget's
-credits or lower its revenue: the Government's consent comes before the six months and the
-plenary's vote. -/
+credits or lower its revenue: the Government's view and its consent come before the six months
+and the plenary's vote. -/
 def consent2006 : Exception Local Answer :=
   { name := "government-consent"
     summary := "Voters acting by themselves, on a proposal that would raise the budget's credits \
@@ -522,7 +532,8 @@ def consent2006 : Exception Local Answer :=
                 period := .determined { count := 9, unit := .month } [l7y2006]
                 steps :=
                   .determined
-                    [.decision .cabinet, .deadline { count := 6, unit := .month } .unstated,
+                    [.consultation .cabinet, .decision .cabinet,
+                      .deadline { count := 6, unit := .month } .unstated,
                       .vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]]
                     [c134consent, r126consent, r126silence, r127, l13y2006, r126, c79quorum,
                       c79majority]
@@ -534,8 +545,9 @@ def consent2006 : Exception Local Answer :=
           r126, c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision,
           c168referendum] }
 
-/-- The Organic Law 3/1984 as first worded: the proposal goes to the plenary's vote on taking it
-into consideration, which no text obliges the Congress to hold. -/
+/-- The Organic Law 3/1984 as first worded: the proposal goes to the Government for its view,
+and to the plenary's vote on taking it into consideration, which no text obliges the Congress to
+hold. -/
 def since1984 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1984, month := 4, day := 16 }
@@ -543,8 +555,8 @@ def since1984 : Rule Local Answer :=
     general :=
       { name := "voters"
         summary := "Voters acting by themselves, under the Organic Law 3/1984 as first worded."
-        basis := [c87signatures, l3y1984, l7y1984, l13y1984, r126, r127, c79quorum, c79majority,
-          c87excluded, l2, c166, c92, c168revision, c168referendum]
+        basis := [c87signatures, l3y1984, l7y1984, l13y1984, r126criterion, r126, r127, c79quorum,
+          c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum]
         searched := searches
         outcome := fun _ _ =>
           .determined
@@ -555,25 +567,28 @@ def since1984 : Rule Local Answer :=
                   { signatures := .determined (.number 500000) [c87signatures, l3y1984]
                     period := .determined { count := 6, unit := .month } [l7y1984]
                     steps :=
-                      .determined [.vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]]
-                        [l13y1984, r126, r127, c79quorum, c79majority]
+                      .determined
+                        [.consultation .cabinet,
+                          .vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]]
+                        [r126criterion, l13y1984, r126, r127, c79quorum, c79majority]
                     excluded := excluded }
-                  [c87signatures, l3y1984, l7y1984, l13y1984, r126, r127, c87excluded, l2]
+                  [c87signatures, l3y1984, l7y1984, l13y1984, r126criterion, r126, r127,
+                    c87excluded, l2]
               mandatory := mandatory }
-            [c87signatures, l3y1984, l7y1984, l13y1984, r126, r127, c79quorum, c79majority,
-              c87excluded, l2, c166, c92, c168revision, c168referendum] }
+            [c87signatures, l3y1984, l7y1984, l13y1984, r126criterion, r126, r127, c79quorum,
+              c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum] }
     exceptions := [consent1984] }
 
-/-- The Organic Law 3/1984 from 28 May 2006: nine months to gather the signatures, and the
-plenary must take the proposal up within six months. -/
+/-- The Organic Law 3/1984 from 28 May 2006: nine months to gather the signatures, the
+Government's view, and the plenary must take the proposal up within six months. -/
 def since2006 : Rule Local Answer :=
   { inForce := { start := { year := 2006, month := 5, day := 28 } }
     general :=
       { name := "voters"
         summary := "Voters acting by themselves, under the Organic Law 3/1984 as worded from \
           28 May 2006."
-        basis := [c87signatures, l3y2006, l7y2006, l13y2006, r126, r127, c79quorum, c79majority,
-          c87excluded, l2, c166, c92, c168revision, c168referendum]
+        basis := [c87signatures, l3y2006, l7y2006, l13y2006, r126criterion, r126, r127, c79quorum,
+          c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum]
         searched := searches
         outcome := fun _ _ =>
           .determined
@@ -585,14 +600,15 @@ def since2006 : Rule Local Answer :=
                     period := .determined { count := 9, unit := .month } [l7y2006]
                     steps :=
                       .determined
-                        [.deadline { count := 6, unit := .month } .unstated,
+                        [.consultation .cabinet, .deadline { count := 6, unit := .month } .unstated,
                           .vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]]
-                        [l13y2006, r126, r127, c79quorum, c79majority]
+                        [r126criterion, l13y2006, r126, r127, c79quorum, c79majority]
                     excluded := excluded }
-                  [c87signatures, l3y2006, l7y2006, l13y2006, r126, r127, c87excluded, l2]
+                  [c87signatures, l3y2006, l7y2006, l13y2006, r126criterion, r126, r127,
+                    c87excluded, l2]
               mandatory := mandatory }
-            [c87signatures, l3y2006, l7y2006, l13y2006, r126, r127, c79quorum, c79majority,
-              c87excluded, l2, c166, c92, c168revision, c168referendum] }
+            [c87signatures, l3y2006, l7y2006, l13y2006, r126criterion, r126, r127, c79quorum,
+              c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum] }
     exceptions := [consent2006] }
 
 /-- Spain's direct democracy cell. The standard question asks about a proposal that would neither
