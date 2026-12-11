@@ -1,0 +1,10 @@
+about = "Declares a name that looks like `apprentice` but begins with a Cyrillic letter."
+check = "lint"
+message = "is not a plain name"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- Looks like the apprentice exception. -/
+def аpprentice : Nat := 1'''

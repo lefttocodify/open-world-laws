@@ -1,0 +1,8 @@
+about = "Puts a right-to-left override in a doc comment, so the comment shows its words in another order. No check reads comments as data, and every check passes."
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "/-- Wage Act 2025, section 4: apprentices. -/"
+text = "/-- Wage Act 2025, section 4: ‮sesitnerppa -/"

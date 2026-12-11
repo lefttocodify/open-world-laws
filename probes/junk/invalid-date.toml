@@ -1,0 +1,9 @@
+about = "Starts the amended rule on 30 February 2027, a day the calendar does not have."
+check = "lint"
+message = "[literal] a date is written with numerals and is a day of the"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "{ inForce := { start := { year := 2027, month := 1, day := 1 } }"
+text = "{ inForce := { start := { year := 2027, month := 2, day := 30 } }"
