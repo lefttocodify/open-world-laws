@@ -3,8 +3,8 @@ import OWL.Topics.Gov.Legislature.Dissolution.V1
 /-!
 # Spain's dissolution of the legislature: local facts
 
-Nothing beyond the standard question: the Constitution lists every way the Congress may be
-dissolved, and every bar, whatever the circumstances.
+Nothing beyond the standard question: the texts list every way the Congress may be dissolved,
+and every bar, whatever the circumstances.
 -/
 
 namespace OWL.World.ES.Cells.GovLegislatureDissolution

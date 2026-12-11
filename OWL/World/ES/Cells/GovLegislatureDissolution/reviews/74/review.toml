@@ -103,3 +103,15 @@ provision = "boe-a-1978-31229/disposicion-transitoria-octava"
 version = "1978-12-29"
 found_by = "reviewer"
 why = "Paragraph 2 let the President of the Government of the day use the power of article 115 in the thirty days after the promulgation, so the way of article 115.1 was open from the first day; it adds no way and no bar of its own."
+
+[[superseded]]
+case = "motion_year_and_emergency_bar_a_dissolution"
+statement = "(cell.standard r74late).2.value?.map (fun a => a.bars.value?.map (fun bs => Same.sets bs [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency])) = some (some true)"
+reason = "From 18 December 1997 the cell adds a fourth bar, from article 21.4 a) of the Act on the Government: an acting President of the Government may not propose a dissolution. On 1 December 2026 the cell gives four bars, so they no longer compare as a set with the three of the case."
+pull_request = 113
+
+[[superseded]]
+case = "later_wordings_leave_the_dissolution_as_it_was"
+statement = "cell.standard { year := 1992, month := 8, day := 28 } = cell.standard r74first ∧ cell.standard { year := 2011, month := 9, day := 27 } = cell.standard r74first ∧ cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r74first ∧ cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r74first ∧ cell.standard r74late = cell.standard r74first"
+reason = "The cell now has a version from 24 February 1982 that cites article 147.2 of the Congress's Standing Orders, one from 10 May 1994 that cites article 158.3 of the Senate's as well, and one from 18 December 1997 that adds the bar of article 21.4 a) of the Act on the Government. The answers on 28 August 1992 and on the later days differ from the first day's in their citations, and from 18 December 1997 in their bars too."
+pull_request = 113

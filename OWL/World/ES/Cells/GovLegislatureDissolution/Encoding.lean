@@ -11,7 +11,10 @@ the Cortes are dissolved once each chamber approves by two thirds the principle 
 revision of the Constitution, or of one that touches its protected parts. No dissolution may be
 proposed while a motion of censure is pending (article 115.2), none may come within a year of the
 last but the one of article 99.5 (article 115.3), and none while a state of alarm, exception or
-siege is declared (article 116.5).
+siege is declared (article 116.5). From 24 February 1982 article 147.2 of the Congress's Standing
+Orders, and from 10 May 1994 article 158.3 of the Senate's, say that each chamber's two thirds are
+of all its members. From 18 December 1997 article 21.4 a) of the Act on the Government bars an
+acting President of the Government from proposing a dissolution.
 -/
 
 namespace OWL.World.ES.Cells.GovLegislatureDissolution
@@ -71,6 +74,29 @@ def a168 : Cite :=
       Título II, se procederá a la aprobación del principio por mayoría de dos tercios de cada \
       Cámara, y a la disolución inmediata de las Cortes." }
 
+/-- The Congress's Standing Orders, article 147.2: two thirds of the members of the chamber. -/
+def rc147 : Cite :=
+  { source := "ES", provision := "boe-a-1982-5196/articulo-147", version := "1982-02-24"
+    language := "es"
+    quote := "Si votan a favor del principio de revisión las dos terceras partes de los miembros \
+      de la Cámara" }
+
+/-- The Senate's Standing Orders, article 158.3: two thirds of the number of Senators. -/
+def rs158 : Cite :=
+  { source := "ES", provision := "boe-a-1994-10830/articulo-158", version := "1994-05-10"
+    language := "es"
+    quote := "La aprobación del principio de reforma constitucional requerirá el voto favorable \
+      de dos tercios del número de Senadores." }
+
+/-- The Act on the Government, article 21.4 a): an acting President may not propose a
+dissolution. -/
+def gov21 : Cite :=
+  { source := "ES", provision := "boe-a-1997-25336/articulo-21", version := "1997-12-18"
+    language := "es"
+    quote := "El Presidente del Gobierno en funciones no podrá ejercer las siguientes \
+      facultades: a) Proponer al Rey la disolución de alguna de las Cámaras, o de las Cortes \
+      Generales." }
+
 /-- Two thirds of each chamber, read as two thirds of all its members. -/
 def twoThirds : VoteThreshold :=
   { share := { num := 2, den := 3 }, base := .allMembers, bound := .atLeast }
@@ -94,20 +120,73 @@ def revision : Way :=
     steps :=
       [.vote .lowerChamber [twoThirds], .vote .upperChamber [twoThirds], .decision .headOfState] }
 
-/-- The rule since the Constitution came into force. -/
+/-- The three ways. -/
+def threeWays : List Way :=
+  [proposal, investiture, revision]
+
+/-- The Constitution's three bars. -/
+def barred : Outcome (List Bar) :=
+  .determined [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency]
+    [a115motion, a115year, a116]
+
+/-- The Constitution alone, before the Congress's Standing Orders of 1982. -/
 def since1978 : Rule Local Answer :=
-  { inForce := { start := { year := 1978, month := 12, day := 29 } }
+  { inForce := { start := { year := 1978, month := 12, day := 29 },
+                 stop := some { year := 1982, month := 2, day := 23 } }
     general :=
       { name := "congress"
         summary := "The Congreso de los Diputados."
         basis := [a115, a99, a168, a62, a115motion, a115year, a116]
         outcome := fun _ _ =>
           .determined
-            { ways := .determined [proposal, investiture, revision] [a115, a99, a168, a62]
-              bars := .determined
-                [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency]
-                [a115motion, a115year, a116] }
+            { ways := .determined threeWays [a115, a99, a168, a62]
+              bars := barred }
             [a115, a99, a168, a62, a115motion, a115year, a116] } }
+
+/-- From the Congress's Standing Orders of 1982: its two thirds are of all its members. -/
+def since1982 : Rule Local Answer :=
+  { inForce := { start := { year := 1982, month := 2, day := 24 },
+                 stop := some { year := 1994, month := 5, day := 9 } }
+    general :=
+      { name := "congress"
+        summary := "The Congreso de los Diputados."
+        basis := [a115, a99, a168, rc147, a62, a115motion, a115year, a116]
+        outcome := fun _ _ =>
+          .determined
+            { ways := .determined threeWays [a115, a99, a168, rc147, a62]
+              bars := barred }
+            [a115, a99, a168, rc147, a62, a115motion, a115year, a116] } }
+
+/-- From the Senate's Standing Orders of 1994: the Senate's two thirds are of all its members
+too. -/
+def since1994 : Rule Local Answer :=
+  { inForce := { start := { year := 1994, month := 5, day := 10 },
+                 stop := some { year := 1997, month := 12, day := 17 } }
+    general :=
+      { name := "congress"
+        summary := "The Congreso de los Diputados."
+        basis := [a115, a99, a168, rc147, rs158, a62, a115motion, a115year, a116]
+        outcome := fun _ _ =>
+          .determined
+            { ways := .determined threeWays [a115, a99, a168, rc147, rs158, a62]
+              bars := barred }
+            [a115, a99, a168, rc147, rs158, a62, a115motion, a115year, a116] } }
+
+/-- From the Act on the Government of 1997: an acting President may not propose a dissolution. -/
+def since1997 : Rule Local Answer :=
+  { inForce := { start := { year := 1997, month := 12, day := 18 } }
+    general :=
+      { name := "congress"
+        summary := "The Congreso de los Diputados."
+        basis := [a115, a99, a168, rc147, rs158, a62, a115motion, a115year, a116, gov21]
+        outcome := fun _ _ =>
+          .determined
+            { ways := .determined threeWays [a115, a99, a168, rc147, rs158, a62]
+              bars := .determined
+                [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency,
+                  .other "Presidente del Gobierno en funciones"]
+                [a115motion, a115year, a116, gov21] }
+            [a115, a99, a168, rc147, rs158, a62, a115motion, a115year, a116, gov21] } }
 
 /-- Spain's dissolution cell. -/
 def cell : Cell topic :=
@@ -115,6 +194,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
     fromStandard := fun _ _ => {}
-    versions := [since1978] }
+    versions := [since1978, since1982, since1994, since1997] }
 
 end OWL.World.ES.Cells.GovLegislatureDissolution

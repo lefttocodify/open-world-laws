@@ -23,15 +23,6 @@ def r74late : Date := { year := 2026, month := 12, day := 1 }
 def r74twoThirds : VoteThreshold :=
   { share := { num := 2, den := 3 }, base := .allMembers, bound := .atLeast }
 
-/-- Article 115.2 bars the proposal while a motion of censure is in progress, article 115.3 bars
-a new dissolution within a year of the last one, and article 116.5 bars a dissolution of the
-Congress while a state of alarm, exception or siege is declared. The text gives no other bar. -/
-theorem motion_year_and_emergency_bar_a_dissolution :
-    (cell.standard r74late).2.value?.map (fun a => a.bars.value?.map (fun bs =>
-      Same.sets bs [.motionPending, .afterDissolution { count := 1, unit := .year }, .emergency])) =
-      some (some true) := by
-  decide +kernel
-
 /-- Article 115.3 counts the year «desde la anterior», from the last dissolution, and not from
 the election of the Congress. -/
 theorem the_year_runs_from_the_last_dissolution :
@@ -120,18 +111,6 @@ is not. -/
 theorem eve_of_publication_has_no_answer :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" ∧
     ¬ ((cell.standard r74first).1 = "outside-coverage") := by
-  decide +kernel
-
-/-- The Constitution's four later wordings in the mirror are of articles 13, 135, 49 and 69,
-from 28 August 1992, 27 September 2011, 17 February 2024 and 20 May 2026. None touches articles
-62, 64, 68, 99, 115, 116 or 168, so the answer on each of those days is the answer of the first
-day. -/
-theorem later_wordings_leave_the_dissolution_as_it_was :
-    cell.standard { year := 1992, month := 8, day := 28 } = cell.standard r74first ∧
-    cell.standard { year := 2011, month := 9, day := 27 } = cell.standard r74first ∧
-    cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r74first ∧
-    cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r74first ∧
-    cell.standard r74late = cell.standard r74first := by
   decide +kernel
 
 /-- The cell's rule turns on no fact of its own, so the answer in the cell's own terms is the
