@@ -196,7 +196,7 @@ The export runs the compiled definitions and reads values. It relies on:
 
 ## The first topics
 
-Five of the 43 launch topics are defined on Core v0, in `OWL/Topics/`, one folder per topic and one module per version. Each needs a different shape of answer, so together they exercise all of Core before the other 38 are written. Each module's comment gives the question, the standard facts, the answer, what silence means, and the checklist where there is one.
+All 43 launch topics are defined, on Core 0.10, in `OWL/Topics/`, one folder per topic and one module per version. Each module's comment gives the question, the standard facts, the answer, what silence means, the checklist where there is one, and what the version leaves out. The five below came first, on Core v0: each needs a different shape of answer, so together they exercised all of Core before the other 38 were written.
 
 | Topic | Answer | What it tests in Core |
 | --- | --- | --- |
