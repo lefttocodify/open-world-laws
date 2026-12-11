@@ -1,0 +1,36 @@
+about = "Adds a youth rate of 10.00 an hour that rests on section 4, whose quote states no figure. The branch never applies, so no case changes."
+check = "number"
+status = "flagged"
+message = "no quote states 10, nor any number"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '''
+/-- Where both exceptions apply, section 7 says section 4 gives way. -/'''
+text = '''
+/-- A youth rate that no quote states. -/
+def youth : Exception Local Answer :=
+  { name := "youth"
+    summary := "The worker is young."
+    basis := [s4]
+    applies := fun _ _ => false
+    outcome := fun _ _ =>
+      .determined { rate := { amount := { minor := 1000, currency := "ZZD" }, per := .hour } }
+        [s4] }
+
+/-- Where both exceptions apply, section 7 says section 4 gives way. -/'''
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '''
+    exceptions := [apprentice, agriculture]
+    precedence := [agricultureFirst] }
+
+/-- The rule from 2027, as amended: 13.00 an hour. -/'''
+text = '''
+    exceptions := [apprentice, agriculture, youth]
+    precedence := [agricultureFirst] }
+
+/-- The rule from 2027, as amended: 13.00 an hour. -/'''

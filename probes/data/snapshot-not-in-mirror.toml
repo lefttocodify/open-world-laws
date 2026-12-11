@@ -1,0 +1,9 @@
+about = "Cites section 4 in a wording dated 1 June 2025, which the pinned text mirror does not hold."
+check = "quote"
+message = "which the pinned text mirror does not hold"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '{ source := "ZZ", provision := "wage-act/4", version := "2026-01-01", language := "en"'
+text = '{ source := "ZZ", provision := "wage-act/4", version := "2025-06-01", language := "en"'

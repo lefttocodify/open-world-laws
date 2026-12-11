@@ -1,0 +1,14 @@
+about = "Names a snapshot of the text mirror whose bytes no longer match the pinned manifest."
+check = "hash"
+message = "ZZ/wage-act/4@2026-01-01.en.md"
+snapshots = ["ZZ/wage-act/4@2026-01-01.en.md"]
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "-- A comment."
+
+[[mirror]]
+path = "ZZ/wage-act/4@2026-01-01.en.md"
+at = "after"
+text = "A sentence that the publisher never wrote."
