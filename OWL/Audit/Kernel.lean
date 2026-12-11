@@ -26,8 +26,14 @@ process frees one module's imports while it reads another's. Each process also l
 package on the search path, before it reads any module, by a name it made itself, so the cache holds
 no name from a compiled file.
 
-The command prints a line for each module it replayed and exits with status 1 when the kernel did
-not accept a module, and 2 when a part did not finish; it then says how the part ended.
+A module's imports are not replayed with it: the kernel takes the declarations they hold as they
+are. So each import of a replayed module must be one of Lean's own modules, whose package is in the
+toolchain's folder, which the replay looks in first, or a module the replay checks too. A module of
+the audit, which the replay leaves out, a compiled file the build wrote anywhere else, and a module
+with no compiled file are findings, and the replay reads none of them.
+
+The command prints a line for each module it replayed and exits with status 1 when it did not
+accept a module, and 2 when a part did not finish; it then says how the part ended.
 -/
 
 namespace OWL.Audit
@@ -63,10 +69,52 @@ def fillPackageCache : IO Unit := do
       if (← item.path.isDir) || item.path.extension == some "olean" then
         discard <| (findOLean (Name.mkSimple package)).toBaseIO
 
+/-- Where an import of a replayed module comes from. -/
+inductive Source where
+  /-- A module the replay checks too. -/
+  | replayed
+  /-- One of Lean's own modules, whose package is in the toolchain's folder. -/
+  | toolchain
+  /-- A module of the audit, which the replay does not check. -/
+  | audit
+  /-- A compiled file in `root`, another folder of the search path, which the replay does not
+  check. -/
+  | elsewhere (root : FilePath)
+  /-- No compiled file. -/
+  | missing
+  deriving BEq, Repr
+
+/-- Where `imported` comes from, when the replay checks the modules `replayed`, with the search path
+`searchPath`, whose folder of Lean's own compiled files is `toolchain`. The package is found as Lean
+finds it when it loads the module: in the first folder of the search path that holds it. -/
+def sourceOf (searchPath : Lean.SearchPath) (toolchain : FilePath) (replayed : NameSet)
+    (imported : Name) : IO Source := do
+  if replayed.contains imported then return .replayed
+  if isAudit imported then return .audit
+  match ← searchPath.findRootWithExt "olean" imported with
+  | some root =>
+    if root == toolchain then return .toolchain
+    if ← (modToFilePath root imported "olean").pathExists then return .elsewhere root
+    return .missing
+  | none => return .missing
+
+/-- Why a replayed module may not import `imported`, from `source`, if it may not. -/
+def Source.problem? (source : Source) (imported : Name) : Option String :=
+  match source with
+  | .replayed | .toolchain => none
+  | .audit => some s!"it imports {imported}, a module of the audit, which the replay does not check"
+  | .elsewhere root => some s!"it imports {imported}, which is neither one of Lean's own modules \
+      nor one the replay checks: its compiled file would be read from {root}"
+  | .missing => some s!"it imports {imported}, which has no compiled file"
+
 /-- Replay one compiled module's declarations through Lean's kernel, against the environment of its
-imports, as `leanchecker` does, and return how many it read. The memory the imports were read into
-is freed after a replay the kernel accepts; after one it rejects, it is left, unused. -/
-unsafe def replayModuleUnsafe (module : Name) : IO Nat := do
+imports, as `leanchecker` does, and return how many it read. Each import must come from the
+toolchain or be one of the modules `replayed` (`sourceOf`, with the search path `searchPath` and
+the toolchain's folder `toolchain`); otherwise the module is rejected before any import is read.
+The memory the imports were read into is freed after a replay the kernel accepts; after one it
+rejects, it is left, unused. -/
+unsafe def replayModuleUnsafe (searchPath : Lean.SearchPath) (toolchain : FilePath)
+    (replayed : NameSet) (module : Name) : IO Nat := do
   let mFile ← findOLean module
   unless ← mFile.pathExists do
     throw <| IO.userError s!"its compiled file, {mFile}, does not exist"
@@ -79,6 +127,11 @@ unsafe def replayModuleUnsafe (module : Name) : IO Nat := do
       fnames := fnames.push pFile
   let parts ← readModuleDataParts fnames
   if h : parts.size = 0 then throw <| IO.userError "its compiled file holds no module" else
+  for (data, _) in parts do
+    for i in data.imports do
+      let source ← sourceOf searchPath toolchain replayed i.module
+      if let some problem := source.problem? i.module then
+        throw <| IO.userError problem
   let (mod, _) := parts[0]
   let (_, s) ← importModulesCore mod.imports |>.run
   let env ← finalizeImport s mod.imports {} 0 false false (isModule := true)
@@ -92,7 +145,8 @@ unsafe def replayModuleUnsafe (module : Name) : IO Nat := do
 
 /-- Replay one compiled module's declarations through Lean's kernel. -/
 @[implemented_by replayModuleUnsafe]
-opaque replayModule (module : Name) : IO Nat
+opaque replayModule (searchPath : Lean.SearchPath) (toolchain : FilePath) (replayed : NameSet)
+  (module : Name) : IO Nat
 
 /-- The processes the kernel replay runs in at once by default: as many as a runner has
 processors. -/
@@ -109,14 +163,17 @@ def say (line : String) (error := false) : IO Unit := do
   stream.flush
 
 /-- Replay the modules of one part, one after another, and return the exit status: 1 when the
-kernel did not accept one of them. -/
+replay did not accept one of them, for its imports or its declarations. -/
 def replayPart (part parts : Nat) : IO UInt32 := do
-  discard useSearchPath
+  let toolchain ← useSearchPath
   fillPackageCache
+  let searchPath ← searchPathRef.get
+  let modules ← compiledModules
+  let replayed := modules.foldl NameSet.insert {}
   let mut rejected := 0
-  for module in share (← compiledModules) part parts do
+  for module in share modules part parts do
     try
-      let count ← replayModule module
+      let count ← replayModule searchPath toolchain replayed module
       say s!"{module}: {count} declarations replayed"
     catch error =>
       rejected := rejected + 1
@@ -134,7 +191,7 @@ def ending : UInt32 → String
 
 /-- Run the kernel replay from the package root in `parts` copies of this program at once, each
 replaying its share of the modules one after another, print what they find and return the exit
-status: 1 when the kernel did not accept a module, and 2 when a part did not finish. -/
+status: 1 when the replay did not accept a module, and 2 when a part did not finish. -/
 def runKernel (parts : Nat) : IO UInt32 := do
   let sources ← packageModules
   if sources.isEmpty then
@@ -167,7 +224,7 @@ def runKernel (parts : Nat) : IO UInt32 := do
     say s!"Lean's kernel accepted every declaration of {modules.size} modules, replayed in \
       {children.size} parts"
   else if status == 1 then
-    say "error: Lean's kernel did not accept every module; the errors above name them"
+    say "error: the replay did not accept every module; the errors above say why"
       (error := true)
   return status
 
