@@ -281,6 +281,11 @@ def isText (stx : Syntax) : Bool := stx.getKind == `str
 /-- Whether a term is a natural-number literal. -/
 def isNumber (stx : Syntax) : Bool := stx.getKind == `num
 
+/-- What the lint says of a period that is not a constructor of `Period` written out. -/
+def notWrittenOut (field : Name) (form : String) : String :=
+  s!"`{field}` of a {form} is a constructor of `Period` written out, with a numeral for the \
+    working days in a week, such as `.year` or `.workingDay 6`"
+
 mutual
 
 /-- Check a term of a strict file. -/
@@ -337,8 +342,14 @@ partial def checkInstance (stx : Syntax) : CheckM Unit := do
           flag value "literal" s!"`{name}` of a {form.name} is written as a number"
       | some .period =>
         unless (periodUnit? (← get).scope value).isSome do
-          flag value "literal" s!"`{name}` of a {form.name} is a constructor of `Period` written \
-            out, with a numeral for the working days in a week, such as `.year` or `.workingDay 6`"
+          flag value "literal" (notWrittenOut name form.name)
+      | some .per =>
+        match periodUnit? (← get).scope value with
+        | none => flag value "literal" (notWrittenOut name form.name)
+        | some unit =>
+          if unit.case == durationOnly then
+            flag value "literal" s!"`{name}` of a {form.name} is never `.unqualifiedDay`: a rate \
+              per day counts no days, so it is per `.day`, whichever day it is"
       | some .term => pure ()
 
 /-- Check a function: `fun x _ => body`, with plain names or `_` for its parameters. -/

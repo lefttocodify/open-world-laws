@@ -548,4 +548,55 @@ def timeByName : Outcome Duration := .determined { count := 15, unit := counted 
 end OWL.World.ZZ.Cells.Test
 "#
 
+/-- Log the problems of rule `literal` that the lint finds in the text of a cell's `Encoding.lean`,
+a line each: the line, and the message up to its first colon. -/
+def literals (text : String) : CommandElabM Unit := do
+  let env ← getEnv
+  let libs : Libraries := { grammar := env, names := env, words := {}, libraryWords := {} }
+  let result ← lintText libs "OWL/World/ZZ/Cells/Test/Encoding.lean" text .encoding
+    `OWL.World.ZZ.Cells.Test {} (fun _ => none) [] []
+  let found := result.problems.filter (·.rule == "literal")
+  logInfo <| if found.isEmpty then "every literal is written as its form says" else
+    "\n".intercalate (found.toList.map fun p => s!"{p.place.line}: {(p.message.splitOn ":")[0]!}")
+
+-- A rate or a time rate per day counts no days, so its `per` is never a day as the text counts
+-- it, written with a leading dot or with Core's name. A duration alone counts in such days, the
+-- length of a time rate among them, and a rate per calendar day is per `.day`.
+/--
+info: 16: `per` of a rate is never `.unqualifiedDay`
+20: `per` of a rate is never `.unqualifiedDay`
+-/
+#guard_msgs in
+#eval literals r#"
+import OWL.World.ZZ.Cells.Test.Local
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+/-- Act 1, section 1. -/
+def s1 : Cite :=
+  { source := "ZZ", provision := "act/1", version := "2020-01-01", language := "en"
+    quote := "A worker earns at least 90.00 a day, works no more than 10 hours in a day, and \
+      has 30 days of leave a year." }
+
+/-- A wage per day. -/
+def wage : Outcome Rate :=
+  .determined { amount := { minor := 9000, currency := "ZZD" }, per := .unqualifiedDay } [s1]
+
+/-- Hours in a day, with Core's name for the period. -/
+def hours : Outcome TimeRate :=
+  .determined { amount := { count := 10, unit := .hour }, per := Period.unqualifiedDay } [s1]
+
+/-- Thirty days of leave a year, as the text counts them. -/
+def leave : Outcome TimeRate :=
+  .determined { amount := { count := 30, unit := .unqualifiedDay }, per := .year } [s1]
+
+/-- A wage per calendar day. -/
+def daily : Outcome Rate :=
+  .determined { amount := { minor := 9000, currency := "ZZD" }, per := .day } [s1]
+
+end OWL.World.ZZ.Cells.Test
+"#
+
 end OWL.Audit.Lint.Tests

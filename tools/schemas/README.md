@@ -333,7 +333,7 @@ A rounding's step is not an amount: a rounding, such as `{ step := 1, mode := .u
 
 ### `lint_unit`
 
-The unit a duration is counted in: a constructor of Core's `Period`, written out, such as `.year` or `.workingDay 6`. A rate's period is checked the same way and not recorded, since it holds no figure.
+The unit a duration is counted in: a constructor of Core's `Period`, written out, such as `.year` or `.workingDay 6`. A rate's period is checked the same way, and is never `.unqualifiedDay`, which a duration alone counts in; it is not recorded, since it holds no figure.
 
 | Field | Type | Meaning |
 | --- | --- | --- |

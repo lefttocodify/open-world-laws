@@ -1,0 +1,10 @@
+about = "Writes the working-hours cell's limit of 10 hours in a day as per a day as the text counts it: a rate per day counts no days, so its period is never `.unqualifiedDay`."
+check = "lint"
+message = "[literal] `per` of a rate is never `.unqualifiedDay`"
+cell = "ZZ/Cells/LaborWorkingHours"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "[{ amount := { count := 10, unit := .hour }, per := .day },"
+text = "[{ amount := { count := 10, unit := .hour }, per := .unqualifiedDay },"
