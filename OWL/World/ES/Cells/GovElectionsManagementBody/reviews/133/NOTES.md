@@ -89,3 +89,70 @@ Twenty-four cases, written from the text alone and committed with the provisions
 - In 2026, three cases: an election body runs the elections; the routes are of eight seats and of five; and the answer is that of 21 June 1985.
 
 No case says that the answer leaves nothing open, and none looks at the name of a branch or at the words of a gap.
+
+## After the encoding was read
+
+All twenty-four cases hold, and they are in `Cases.lean` as they were committed before the encoding was read, in the commit before the one that records the review. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell has three versions. Until 20 June 1985 the whole answer is undetermined, with one gap that names the Royal Decree-law 20/1977. From 21 June 1985 an election body runs the elections and the routes are two, those of the central board: eight seats whose holders no one puts forward, drawn by lot by the General Council of the Judiciary and then appointed by the King's decision; and five seats whose holders only the parties put forward, appointed by the King's decision. On both routes no step confirms, the tenure has no length and ends with the lower chamber's, with no limit, and the list of ways to remove is empty. From 15 March 1991 the answer is the same, and the version cites the second wording of article 9. The reader's cases expected the same: the gap on the whole answer is one of the two places the cases allow for it, the tenure's end is the first of the two actors the cases allow, and the empty list of removals is the first of the three forms the cases allow.
+
+On the points the reader's notes left open, the cell's notes come to the same view on the time before 21 June 1985, on who runs the elections and the parts that the Government and others have, on which board's members the routes are, on the Royal Decree as the King's act, on the Bureau of the Congress as a later round, on the mandate and its end, on serving again, on the first board, on the secretary and the director of the census office, and on the wording of 15 March 1991. The cell writes no step for the ninety days of article 9.2 and none for the Council of Ministers.
+
+One point the reader's notes left open is settled in the cell by a reading, and no convention given to the reader covers it. It makes no case fail, and the reader does not settle it:
+
+- Removal. The cell's list of ways to remove a member is empty, on article 16.1, «Los miembros de las Juntas Electorales son inamovibles.» Article 16.2 and 16.3 let the central board suspend one of its own members for electoral offences, by the absolute majority of its members, and article 17 has a suspended member replaced by the procedure of the designation. The cell's notes give all three and say that the cell reads the text by its words: the text calls the members irremovable and calls what it allows a suspension, and it says nothing on whether the member comes back. Whether a suspension for a stated cause that is followed by a replacement is a way to remove for cause, the text does not say in terms. The reader's case holds for the empty list and for one way for cause by the board's own vote or decision.
+
+It goes to the coordinator with this review.
+
+## Provisions that only one side found
+
+The cell cites thirteen quotes from eight snapshots: the eighth transitional provision and article 62 of the Constitution; and, of the Organic Law 5/1985, article 8, article 9 in both wordings, article 16, and article 108 in the wordings of 21 June 1985 and 15 March 1991. The reader listed all eight. The reader alone listed twenty-one more, and `review.toml` says of each why it bears on the rule or does not: articles 68, 70 and 81 of the Constitution and its final provision; of the Organic Law 5/1985, articles 1, 10, 12, 13, 17 and 18, article 19 in two wordings, article 108 in the wording of 2011, article 119, and the repealing, final and second transitional provisions; article 11 and the first transitional provision of the Organic Law 2/1980; and article 350 of the Organic Law of the Judiciary in two wordings.
+
+The cell's notes say what most of them say and come to the same view. They do not name article 68 of the Constitution or its final provision, or articles 1 and 119 of the Organic Law 5/1985; none of the four changes a part of the answer. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also read what the reader did not list: articles 11, 24, 26, 29, 71, 84, 95, 103 and 173 of the Organic Law 5/1985, on the zone boards, the polling stations, the census office, the ballots, the vote and the general count; article 12 of the Organic Law 2/1980; and article 25, then 24, of the Government Act, on the form of a Royal Decree. The reader read article 12 of the Organic Law 2/1980 at the lines that name a board before the cases, and the others not at all before the cases. Read for this review, article 173 has the sentence the cell's notes quote, and the sentence they quote from the Government Act is in its article 25 in the wording of 18 December 1997 and in its article 24 in the wording of 2 October 2016.
+
+## Citations
+
+Each of the cell's thirteen quotes was searched for, whole, in its snapshot at the pinned commit `b09dbade90a1`. Eleven are there once as written. Two, `l9judges` and `l9judgesy1991`, are there once when a run of white space is read as one space: each runs from the opening line of article 9.1 into its letter a), which the snapshots set in paragraphs of their own.
+
+- `t8`: the opening of the third paragraph of the eighth transitional provision of the Constitution. It supports that the earlier rules applied to the elections.
+- `a62`: letter f) of article 62 of the Constitution. It supports that a Royal Decree is the King's act.
+- `l8` and `l8members`: article 8.1 and 8.2. They support that an election body runs the elections, and that the boards and the polling stations make it up.
+- `l108` and `l108y1991`: the sentence by which the central board publishes the general results, paragraph 4 in the wording of 21 June 1985 and paragraph 6 in that of 15 March 1991. It is once in the wording of 30 January 2011 too, so that wording needs no version.
+- `l9judges` and `l9judgesy1991`: the opening of article 9.1 with its letter a), the same words in each wording. They support the eight seats and the draw by the General Council of the Judiciary.
+- `l9professors` and `l9professorsy1991`: letter b) of article 9.1 in each wording. They support the five seats and the parties' joint proposal. Neither is in the other wording, which is why the cell has a version from 15 March 1991.
+- `l9decree` and `l9decreey1991`: article 9.3, the same words in each wording. They support the Royal Decree and the mandate's end.
+- `l16`: article 16.1. It supports the empty list of removals.
+
+The five searches that the cell's notes report were run again at `b09dbade90a1`. The first names the nine provisions the notes list. The second names twenty-seven provisions, article 16 among them; the reader read articles 13 and 16 of them, and did not read the others to see that none is on the boards' members. The third names, outside the Organic Law 5/1985, the provisions the notes list, with articles 74, 151, 350, 551 and 576 of the Organic Law of the Judiciary. The fourth names the two provisions the notes list. In the fifth, `Ministerio del Interior` names nothing, `Gobiernos Civiles` names articles 6 and 71, and `el Gobierno` and `al Gobierno` name sixteen provisions, articles 13, 22, 42 and 98 among them.
+
+## The mutation check
+
+`owl review --mutants` found seven places to change and made eight changes. All eight were caught:
+
+- the eight seats of the judges, one up, in the second version and in the third, and one down in the second: caught, three times;
+- the five seats of the professors, one up, in the second version and in the third: caught, twice;
+- the first day of each of the three versions, one day later: caught, three times.
+
+The check runs the cell's cases and this review's against each change.
+
+This review's cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, the same eight. They notice six. They do not notice two:
+
+- The cell's first day one day later. On 29 December 1978 the reader's two cases hold for a gap on the whole answer, and a day outside the cell's coverage answers with a gap on the whole answer too. A case that says that 29 December 1978 is not outside the cell's coverage would have caught it.
+- The first day of the third version one day later. The answer does not change on 15 March 1991, so no case on the answer can tell the two versions apart; a case that names the citation of the wording of 1991 on that day can, and the cell's own cases notice the change, since the check caught it.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The days the Organic Law 5/1985 and its wording of 1991 came into force. The mirror's record gives 21 June 1985, which fits the law's final provision and the day of publication the record gives, and the snapshot of the second wording of article 9 is dated 15 March 1991. The cell's notes say the same.
+- The Royal Decree-law 20/1977 and the rules made under it. The mirror does not hold them, so who ran the elections and how the members of the boards were chosen before 21 June 1985 could not be read.
+- Whether the suspension of article 16.2 and 16.3, with the replacement of article 17, is a way to remove a member for cause. The text does not say in terms, and the reader does not settle it.
+- Whether the Council of Ministers' agreement of the decree is a step. Article 62 f) of the Constitution speaks of decrees agreed in the Council of Ministers; the cell writes the King's decision alone, as the rules for appointments have it, and the reader's cases hold either way.
+- The twenty-five provisions that the cell's second search names beyond articles 13 and 16, and the hits of the reader's searches beyond the provisions named above.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cited articles from `cell.toml`, that the cell answers with two routes of the central board from the comment of `Local.lean`, and the form of that answer from the topic's own example.
