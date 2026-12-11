@@ -1,0 +1,128 @@
+# Review 79 of Spain's state religion cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.state-religion"
+assignment = 79
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "e8f1ae8da18840e9dbb9556a8e11c970300aa912"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-14"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-16"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-23"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-61"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-15955/articulo-1"
+version = "1980-08-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-15955/articulo-2"
+version = "1980-08-13"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-61"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 61 is the King's oath, the one place where the Constitution comes near a religious form for an office; it names no belief, the topic leaves oaths out of version 1, and the cell's notes read it the same way, so the rule does not rest on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell's notes read it, and the cell takes the day from the snapshots' version and cites no text for it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-15955/articulo-2"
+version = "1980-08-13"
+found_by = "reviewer"
+why = "Article 2.1 a) gives every person the right to profess no religion and to decline to declare beliefs, which points the same way as article 1.2; the cell's notes read it so and rest the empty list on article 1.2 alone, which is the sentence that speaks of public offices."
+
+[[mismatches]]
+case = "no_office_requires_a_belief_under_the_constitution_alone"
+statement = "(cell.standard r79first).2.value?.map (·.tests.value?) = some (some []) ∧ (cell.standard r79before).2.value?.map (·.tests.value?) = some (some [])"
+date = "1978-12-29"
+facts = "{}"
+expected = "some (some []) ∧ some (some [])"
+answered = "some none ∧ some none"
+ending = "withdrawn"
+reason = "The case read articles 14, 16.2 and 23.2 of the Constitution together as a text that forbids a belief as a requirement for an office, and so expected an empty list before the organic law. No one of the three says so in its own words, and article 23.2 ends «con los requisitos que señalen las leyes». The cell leaves the point to a person, with a human blocker on article 16.2 and a gap blocker for the law of 1967 that the mirror does not hold. The case picked the likely reading where the text does not settle the point, so the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-16"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "organic_law_changes_neither_part_of_the_answer"
+statement = "(cell.standard r79organic).2.value?.map (·.religion.value?) = (cell.standard r79before).2.value?.map (·.religion.value?) ∧ (cell.standard r79organic).2.value?.map (·.tests.value?) = (cell.standard r79before).2.value?.map (·.tests.value?)"
+date = "1980-08-13"
+facts = "{}"
+expected = "(cell.standard r79before).2.value?.map (·.tests.value?)"
+answered = "some (some [])"
+ending = "withdrawn"
+reason = "The case expected the list of tests on 13 August 1980 to be what it was the day before, on the reading that the Constitution alone already forbade a test. The cell answers an empty list from 13 August 1980, on article 1.2 of the organic law, and leaves the tests before that day to a person. The half of the case on the religion holds. The half on the tests rests on the same reading as the first mismatch and falls with it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1980-15955/articulo-1"
+version = "1980-08-13"
+language = "es"
+
+[[mismatches]]
+case = "state_religion_answer_leaves_nothing_open"
+statement = "isPartial (cell.standard r79first).2 = false ∧ humanPoints (cell.standard r79first).2 = [] ∧ isPartial (cell.standard r79organic).2 = false ∧ humanPoints (cell.standard r79organic).2 = [] ∧ isPartial (cell.standard r79late).2 = false ∧ humanPoints (cell.standard r79late).2 = []"
+date = "1978-12-29"
+facts = "{}"
+expected = "false ∧ []"
+answered = "true ∧ [OWL.Blocker.human { source := \"ES\", provision := \"boe-a-1978-31229/articulo-16\", version := \"1978-12-29\", language := \"es\", quote := \"Nadie podrá ser obligado a declarar sobre su ideología, religión o creencias.\" } \"obligado a declarar sobre su ideología, religión o creencias\" \"Whether articles 14 and 16.2, with article 23.2, forbid an office to require its holder to profess a religion: no article requires a belief for any office, and none forbids such a requirement in so many words.\"]"
+ending = "withdrawn"
+reason = "The case expected nothing left open on the first day. The cell leaves the tests open from 29 December 1978 to 12 August 1980, with the human blocker and the gap blocker of the first mismatch. The parts of the case for 13 August 1980 and for 2026 hold: the cell leaves nothing open from the organic law on. The part for the first day rests on the same reading as the first mismatch and falls with it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-16"
+version = "1978-12-29"
+language = "es"
