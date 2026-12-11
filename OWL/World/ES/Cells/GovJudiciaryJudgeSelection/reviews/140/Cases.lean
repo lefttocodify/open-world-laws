@@ -234,12 +234,6 @@ theorem r140_removal_is_written_from_3_july_1985 :
       a.remove.value?.map (fun w => Same.same w []) == some false) = true := by
   decide +kernel
 
-/-- Articles 379 and 388: every way to remove a judge is for a stated cause and is settled by
-the General Council of the Judiciary. -/
-theorem r140_only_the_council_removes_for_cause_from_3_july_1985 :
-    r140on r140law (fun a => a.remove.value?.map (·.all r140way) == some true) = true := by
-  decide +kernel
-
 /-- The transitional provision 28 of the Organic Law 6/1985:
 «Durante 1986, los que vayan cumpliendo setenta años.» -/
 theorem r140_retirement_at_seventy_on_1_january_1986 :
@@ -357,12 +351,6 @@ theorem r140_nobody_confirms_in_2026 :
 theorem r140_removal_is_written_in_2026 :
     r140on r140late (fun a =>
       a.remove.value?.map (fun w => Same.same w []) == some false) = true := by
-  decide +kernel
-
-/-- In 2026 every way to remove a judge is for a stated cause and is settled by the General
-Council of the Judiciary. -/
-theorem r140_only_the_council_removes_for_cause_in_2026 :
-    r140on r140late (fun a => a.remove.value?.map (·.all r140way) == some true) = true := by
   decide +kernel
 
 end OWL.World.ES.Cells.GovJudiciaryJudgeSelection

@@ -13,7 +13,7 @@ From 3 July 1985 the Organic Law 6/1985 has a Juez enter the Carrera Judicial by
 competitive examination. The Consejo names its board until 23 December 2000, and the Comisión de
 Selección calls it from 24 December 2000. The Consejo appoints by order those who pass the
 selection course that follows. A judge loses the post only for a cause the law sets, on the
-Consejo's decision.
+Consejo's decision, after the Ministerio Fiscal and the court's Sala de Gobierno have reported.
 
 A judge serves to a retirement age. A transitional provision sets seventy until the end of 1986,
 sixty-nine in 1987 and sixty-eight in 1988. The Organic Law 7/1988 replaced that schedule from 1
@@ -188,7 +188,8 @@ def j379y1994 : Cite :=
     quote := "La separación en los casos previstos en las letras b), c), d) y e) del apartado \
       anterior se acordará previo expediente, con intervención del Ministerio Fiscal." }
 
-/-- Organic Law 6/1985, article 388: the Consejo resolves separation. -/
+/-- Organic Law 6/1985, article 388: the file of separation has the reports of the Ministerio
+Fiscal and the Sala de Gobierno, and the Consejo resolves it. -/
 def j388 : Cite :=
   { source := "ES", provision := "boe-a-1985-12666/atrescientosochentayocho"
     version := "1985-07-03", language := "es"
@@ -317,13 +318,23 @@ def appointment1985 : Outcome (List Step) :=
 def confirmation1985 : Outcome (List Step) :=
   .determined [] [j307y1985]
 
-/-- Until 23 December 2000: separation for a cause the law sets, on the Consejo's decision. -/
-def removal1985 : Outcome (List Removal) :=
-  .determined [.forCause [.decision .judicialCouncil]] [c117causes, j379y1985, j388]
+/-- Article 388: the report of the Ministerio Fiscal on the file, a consultation. -/
+def fiscal : Step := .consultation (.other "Ministerio Fiscal")
 
-/-- From 24 December 2000: separation for a cause the law sets, on the Consejo's decision. -/
+/-- Article 388: the report of the court's Sala de Gobierno on the file, a consultation. -/
+def sala : Step := .consultation (.other "Sala de Gobierno")
+
+/-- Until 23 December 2000: separation for a cause the law sets, after the two reports, on the
+Consejo's decision. -/
+def removal1985 : Outcome (List Removal) :=
+  .determined [.forCause [fiscal, sala, .decision .judicialCouncil]]
+    [c117causes, j379y1985, j388]
+
+/-- From 24 December 2000: separation for a cause the law sets, after the two reports, on the
+Consejo's decision. -/
 def removal1994 : Outcome (List Removal) :=
-  .determined [.forCause [.decision .judicialCouncil]] [c117causes, j379y1994, j388]
+  .determined [.forCause [fiscal, sala, .decision .judicialCouncil]]
+    [c117causes, j379y1994, j388]
 
 /-- Before the Organic Law 6/1985. -/
 def since1978 : Rule Local Answer :=
