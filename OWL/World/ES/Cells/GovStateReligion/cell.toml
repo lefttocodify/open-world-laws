@@ -1,0 +1,8 @@
+# Spain's state-religion cell. The Constitution of 1978, articles 14, 16 and 23.
+schema = "cell-toml/1"
+id = "ES:gov.state-religion"
+topic = "gov.state-religion"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
