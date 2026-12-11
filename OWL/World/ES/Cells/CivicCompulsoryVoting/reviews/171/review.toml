@@ -11,7 +11,6 @@ commit = "3eee8c899f200d4b97508d24ac91be1a4d22c2e3"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -134,3 +133,108 @@ jurisdiction = "ES"
 provision = "boe-a-2015-11430/articulo-37"
 version = "2026-11-26"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-2"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "It keeps paragraph 1 in the same words and adds a paragraph on municipal elections; the cell's notes say that it keeps paragraph 1."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "2018-12-07"
+found_by = "reviewer"
+why = "Its paragraph 2 says that every person may exercise the active vote freely and voluntarily; the cell's notes do not quote those words, and the answer is voluntary without them."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-4"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It has the vote cast in person and once in each election, and makes no duty to vote; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-32"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It makes the entry in the census compulsory, a duty only to be on the register, which the topic leaves out; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-32"
+version = "1995-03-24"
+found_by = "reviewer"
+why = "It makes the entry in the census compulsory, a duty only to be on the register, which the topic leaves out; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientocuarentayseis"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It punishes those who lead a voter to abstain or press on voters to make them vote against their will, and no voter who does not vote; the cell's notes quote it and say why the cell does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientocuarentayseis"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "It punishes those who lead a voter to abstain or press on voters to make them vote against their will, and no voter who does not vote; the cell's notes quote it and say why the cell does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientocincuentaytres"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It has the electoral board fine every breach of the compulsory norms of the law that is no offence, and no norm of the law obliges a voter to vote; the cell's notes name the article in their second search."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientocincuentaytres"
+version = "2003-03-12"
+found_by = "reviewer"
+why = "It has the electoral board fine every breach of the compulsory norms of the law that is no offence, and no norm of the law obliges a voter to vote; the cell's notes name the article in their second search."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientocincuentaytres"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "It has the electoral board fine every breach of the compulsory norms of the law that is no offence, and no norm of the law obliges a voter to vote; the cell's notes name the article in their second search."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientocincuentaytres"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It has the electoral board fine every breach of the compulsory norms of the law that is no offence, and no norm of the law obliges a voter to vote; the cell's notes name the article in their second search."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It repeals the electoral rules of 1977, which the mirror does not hold; the cell's notes quote it for the gap until 20 June 1985."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes quote it for the first day of the electoral law, 21 June 1985."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-37"
+version = "2015-11-13"
+found_by = "reviewer"
+why = "Its paragraph 3 d) gives a worker paid leave for a public duty, the exercise of the active vote included, and puts no duty on a voter; the cell's notes quote it and say the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-37"
+version = "2026-11-26"
+found_by = "reviewer"
+why = "Its paragraph 3 d) gives a worker paid leave for a public duty, the exercise of the active vote included, and puts no duty on a voter; the cell's notes quote it and say the same."

@@ -60,3 +60,62 @@ Twelve cases, written from the text alone:
 The answer is one word from 21 June 1985, so seven of the cases say the same thing on seven days, each a day on which a text that bears on the question begins or the day before it.
 
 Before the encoding was opened the cases were checked against three stand-ins of the reader's own for the cell: all twelve hold against two that answer in ways the text allows, one with a gap until 20 June 1985 and one that answers a voluntary vote from the first day, and six fail against one made wrong on purpose.
+
+## After the encoding was read
+
+All twelve cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases was made before the encoding was opened, and it is the first of this review's two commits.
+
+The cell answers as the cases expected. It has two versions, each with one branch. Until 20 June 1985 the whole answer is undetermined, with one gap that names the Real Decreto-ley 20/1977, which the mirror does not hold. From 21 June 1985 voting is voluntary, citing article 5 of the Organic Law 5/1985, article 2.1 and articles 23.1 and 68.5 of the Constitution.
+
+Two things in the cell's answer are pinned by no case of the reader's. They make no case fail, and both are the one point the reader's notes had left open:
+
+- The gap until 20 June 1985. The reader's two cases on those days hold for a gap and for a voluntary vote, and the third says only that the cell does not call the law silent.
+- The day the answer begins, 21 June 1985. The reader's cases say that voting is voluntary on that day, and nothing of the day before.
+
+The cell reads article 37.3 d) of the Workers' Statute as the reader did: it obliges the employer to grant the time and makes nobody vote. The cell does not cite it and has no version for it. The reader's second open point, a law that the mirror does not hold and that could bear on the days from 21 June 1985, the cell does not take as a gap: its answer is voluntary from that day. Its notes say that the mirror does not hold the earlier Workers' Statutes, and say nothing of the penal code before 24 May 1996.
+
+Two things the reader saw in the text that the cell's notes do not take up. Neither changes the answer:
+
+- Article 3.2 of the Organic Law 5/1985, in the wording of 7 December 2018, says in so many words that the vote is exercised «libre y voluntariamente». The cell's notes name article 3.2 only as first worded. The answer is voluntary from 21 June 1985 without it.
+- Article 32.1 of the Organic Law 5/1985: «La inscripción en el censo electoral es obligatoria.» It is a duty only to be on the register, which the topic leaves out, and the cell's first search, which reads the sentences that name the vote, does not reach it.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites five quotes from five snapshots: articles 23 and 68 and the eighth transitional provision of the Constitution, and articles 2 and 5 of the Organic Law 5/1985, each in its first wording. The reader listed all five. The reader alone listed fifteen more, and `review.toml` says of each why it bears on the rule or does not: of the Organic Law 5/1985, the second wording of article 2, article 3 in the wording of 7 December 2018, article 4, article 32 in two wordings, article 146 in two, article 153 in four, and the repealing and final provisions; and article 37 of the Workers' Statute in two wordings.
+
+The cell's notes quote or name eleven of the fifteen and come to the same view of each. They do not name four: article 3 in the wording of 7 December 2018, article 4 and the two wordings of article 32. None of the four changes the answer. No provision that the cell cites is missing from the reader's list.
+
+## Citations
+
+Each of the cell's five quotes was searched for, whole, in its snapshot at the pinned commit `9d06deb7375a`. All five are there once as written.
+
+- `c23`: article 23.1 of the Constitution. It supports that the citizens have a right to take part through representatives elected by universal suffrage.
+- `c68`: the first paragraph of article 68.5. It supports who the electors are.
+- `cdt8`: the opening of paragraph 3 of the eighth transitional provision. It supports that elections followed the earlier rules until the electoral law, on which the gap rests.
+- `l5`: article 5 of the Organic Law 5/1985. It supports that voting is voluntary: no one may be obliged in the exercise of the right.
+- `l2`: article 2.1. It supports that the vote is a right of the Spaniards of age.
+
+The quote of article 2.1 is once in the wording of 30 January 2011 too, and article 5 has one wording, so the version from 21 June 1985 needs no other. Each version cites each provision in the wording in force on its first day.
+
+The three searches that the cell's notes list were run again at `9d06deb7375a`, over the 33 norms, without regard to case, reading as a sentence each stretch of text between full stops, semicolons, colons or line breaks. The first names the provisions that the notes list, and no other. The second names articles 19, 143, 144, 145, 147, 149, 150 and 153 of the Organic Law 5/1985 and articles 304 bis and 558 of the Penal Code, as the notes say. The third names snapshots of twelve norms, among them article 146 of the Organic Law 5/1985. Of the hits of the three searches the reader read those in the Organic Law 5/1985 and in the Workers' Statute, at the lines that the searches name, and did not read the hits in the other norms, so the reader did not check that none of them makes voting a duty or punishes a voter.
+
+## The mutation check
+
+`owl review --mutants` found two places to change and made two changes: the first day of each of the two versions one day later. Both were caught. The check runs the cell's cases and this review's against each change.
+
+This review's twelve cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, seven in all: the cell's first day one day later; the first day of the second version one day later and one day earlier; the answer from 21 June 1985 turned into a duty with no penalty, and into a gap; and the answer until 20 June 1985 turned into a voluntary vote, and into no written rule. They notice five. The two they do not notice are the second version from 20 June 1985 and a voluntary vote before 21 June 1985: the reader's cases on those days hold for a voluntary vote and for a gap, the point the reader had left open. A case that expects no answer on 20 June 1985 would have caught both.
+
+The cell's own cases, run alone in the same way, notice all seven.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated text, and each says `authentic: false`.
+- The electoral rules of 1977, the Workers' Statutes before 13 November 2015 and the penal code before 24 May 1996. The mirror holds none, and the reader read none anywhere else. So the reader could not check that no law in force from 21 June 1985 made voting a duty; article 5 of the Organic Law 5/1985 has said since that day that no one may be obliged.
+- That no norm in the mirror but the Constitution, the Organic Law 5/1985 and the Workers' Statute bears on the question: the reader's searches of all 33 norms name no other, and the reader did not read their hits in the other norms.
+- Articles 27, 32 and 37 beyond the paragraphs read, and the offences of articles 139 to 150 of the Organic Law 5/1985 beyond the lines that the searches name.
+- The days of the wordings, which are the mirror's.
+- Independence: the cell and this reading are from the same account, and the reader had read the same author's cell on exclusion from voting, which rests on the same texts, for review 170.
