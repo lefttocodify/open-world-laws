@@ -20,26 +20,36 @@ own, so a working day never converts into calendar days.
 Many texts count in days without saying which kind: a constitution may give the head of state
 fifteen days to promulgate a law, say calendar days where it means them elsewhere, and say nowhere
 how its periods of days are counted, while the default differs from one field of law to another.
-So a day is `day` where the text says calendar days, such as "días naturales", "calendar days" or
-"jours calendaires", or a provision the cell cites gives the counting rule; `workingDay` likewise
-for working days; and `unqualifiedDay` otherwise, a day as the text counts it. A cell does not
-choose the likely reading and adds no blocker for the unit, since the unit says it, and its notes
-say which searches found no counting rule. A day as the text counts it converts into nothing.
+So a day that a duration counts, in a deadline, a term or a length of leave, is `day` where the
+text says calendar days, such as "días naturales", "calendar days" or "jours calendaires", or a
+provision the cell cites gives the counting rule; `workingDay` likewise for working days; and
+`unqualifiedDay` otherwise, a day as the text counts it. A cell does not choose the likely reading
+and adds no blocker for the unit, since the unit says it, and its notes say which searches found
+no counting rule. A day as the text counts it converts into nothing.
+
+A rate or a time rate per day counts no days: a limit of 10 hours in a day, or a wage per day, is
+per one day, whichever day it is. Its `per` is `day`, or `workingDay` where the text says working
+days, and never `unqualifiedDay`, which would keep every daily rate from comparing with every
+other for no gain.
 
 What a later lint relies on: a period in a cell is one of the seven constructors, written out,
-with a numeral for the working days in a week, such as `.year` or `.workingDay 6`.
+with a numeral for the working days in a week, such as `.year` or `.workingDay 6`, and the `per`
+of a rate or a time rate is never `unqualifiedDay`.
 -/
 
 namespace OWL
 
-/-- A unit of time that a law counts in. A day is `day` where the text says calendar days or a
-provision the cell cites gives the counting rule, `workingDay` likewise for working days, and
-`unqualifiedDay` otherwise. -/
+/-- A unit of time that a law counts in. A day that a duration counts is `day` where the text says
+calendar days or a provision the cell cites gives the counting rule, `workingDay` likewise for
+working days, and `unqualifiedDay` otherwise. A rate or a time rate per day counts no days, so its
+`per` is never `unqualifiedDay`. -/
 inductive Period where
   /-- An hour. -/
   | hour
-  /-- A calendar day: where the text says calendar days, such as "días naturales", "calendar days"
-  or "jours calendaires", or a provision the cell cites gives that counting rule. -/
+  /-- A calendar day. A duration counts in it where the text says calendar days, such as "días
+  naturales", "calendar days" or "jours calendaires", or a provision the cell cites gives that
+  counting rule. A rate or a time rate per day, such as 10 hours in a day or a wage per day, is per
+  it whichever day it is, unless the text says working days. -/
   | day
   /-- A working day: a day on which work is normally done, as the law that counts it defines it,
   where the text says working days or a provision the cell cites gives that counting rule.
@@ -50,7 +60,8 @@ inductive Period where
   /-- A day as the text counts it, where neither the text nor a provision the cell cites says
   whether it is a calendar day or a working day, as in "within fifteen days". The cell does not
   choose the likely reading and adds no blocker for it: the unit says it. It converts into
-  nothing. -/
+  nothing. It is the unit of a duration alone, and so of a deadline or a bar built on one, never
+  the `per` of a rate or a time rate, since a rate per day counts no days. -/
   | unqualifiedDay
   /-- A week. -/
   | week
