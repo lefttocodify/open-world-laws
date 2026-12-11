@@ -13,7 +13,8 @@ check reads the record, the lint's report and the history of main, and says:
 - the cell is on main, and the commit read is one of main's: the base or an ancestor;
 - each provision the reader lists is a snapshot in the pinned mirror, listed once,
   and not a marker, which holds no wording; for one the mirror lacks, the failure
-  says what the record of its norm's cut lists as left out of it;
+  says what the record of its norm's cut lists as left out of it, and for a marker,
+  what the record lists on the marker's day, which the marker stands for;
 - the reader's provisions are compared with those the cell's Encoding.lean cites on
   main, by jurisdiction, provision and version, so two languages of one version are
   one provision: `unmatched` holds exactly those that one side alone has, each once,
@@ -202,6 +203,7 @@ def provision_problems(record: Record, context: Context) -> list[str]:
             problems.append(
                 f"provisions lists {snapshot_path(key)}, a marker: the pinned mirror holds no "
                 f"wording of the provision {reader.days_not_held(entry)}"
+                + "".join(f"; {said}" for said in reader.stands_for(entry))
             )
     return problems
 

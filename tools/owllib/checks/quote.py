@@ -21,7 +21,19 @@ left out, and why. Where the snapshot is not in the mirror, the failure says wha
 the record lists of the provision as a whole, of its version from the snapshot's
 day, and of a version that gives no day. Where the quote is not in the snapshot's
 text, it says what the record lists of another version from the same day, as where
-the page listed wordings out of order. The record changes nothing that may be cited.
+the page listed wordings out of order. Where the snapshot is a marker, it says what
+the record lists on the marker's day: what the marker stands for, as the
+first-published wording that a correction of errors or a later change reached. The
+record changes nothing that may be cited.
+
+A wording whose snapshot gives first_published is the one the official gazette
+first published, and the mirror holds it until the provision's next version, a
+marker. It shows only that the publisher's record lists no later change naming the
+provision until then: a change by a norm that does not name it is not shown. So the
+check never calls such a wording in force: every message that names its snapshot
+labels it in the words of owllib.mirror's FIRST_PUBLISHED. And for each one a cell
+cites, the check gives a note, which fails nothing, asking the author to say in
+NOTES.md what the wording shows and what it does not.
 
 A citation that a version of a cell's rule, or an interaction record, rests on is
 also read against the dates the mirror gives, and flagged for a person, never failed:
@@ -88,25 +100,27 @@ def quote_problems(key: SnapshotKey, quote: str, context: Context) -> list[str]:
         return [
             *problems,
             f"cites {path}, a marker: the pinned text mirror holds no wording of the "
-            f"provision {reader.days_not_held(entry)}, so there is nothing to quote",
+            f"provision {reader.days_not_held(entry)}, so there is nothing to quote"
+            + "".join(f"; {said}" for said in reader.stands_for(entry)),
         ]
     if entry.taken_down is not None:
         return [
             *problems,
-            f"cites {path}, whose text was taken down on {entry.taken_down}: the pinned "
-            "text mirror keeps only its link and its hashes, so the quote cannot be checked",
+            f"cites {entry.shown}, whose text was taken down on {entry.taken_down}: the "
+            "pinned text mirror keeps only its link and its hashes, so the quote cannot be "
+            "checked",
         ]
     if entry.licence_class != OPEN:
         return [
             *problems,
-            f"cites {path}, whose licence is {entry.licence_class}: the pinned text mirror "
-            "holds only its link and its hashes, so the quote cannot be checked",
+            f"cites {entry.shown}, whose licence is {entry.licence_class}: the pinned text "
+            "mirror holds only its link and its hashes, so the quote cannot be checked",
         ]
     text = reader.read_snapshot(path).text.decode("utf-8")
     if not mirror.occurs(quote, text):
         problems.append(
-            f"the quote it gives from {path} is not in that snapshot, word for word, even "
-            "with each run of white space read as one space"
+            f"the quote it gives from {entry.shown} is not in that snapshot, word for word, "
+            "even with each run of white space read as one space"
             + "".join(f"; {said}" for said in reader.left_out_of(key, held=True))
         )
     return problems
@@ -145,13 +159,14 @@ def ended(entry: SnapshotEntry, start: str, what: str, context: Context) -> list
         return []
     if following.marker:
         return [
-            f"cites {entry.path}, a wording that a marker ends on {following.version}: the "
+            f"cites {entry.shown}, a wording that a marker ends on {following.version}: the "
             f"pinned text mirror holds no wording of the provision "
             f"{reader.days_not_held(following)}, and {what} starts on {start}"
+            + "".join(f"; {said}" for said in reader.stands_for(following))
         ]
     return [
-        f"cites {entry.path}, a wording that a later one replaced on {following.version}, by "
-        f"the time {what} starts on {start}"
+        f"cites {entry.shown}, a wording that a later one replaced on {following.version}, "
+        f"by the time {what} starts on {start}"
     ]
 
 
@@ -169,12 +184,14 @@ def dated(
     entry = context.mirror().find(key)
     if entry is None or entry.marker:
         return []
-    path = snapshot_path(key)
     flags: list[str] = []
     if holds.stop is not None and key.version > holds.stop:
+        # A first-published wording is never called in force: the mirror holds it from
+        # the norm's first day, and the record shows no more than FIRST_PUBLISHED says.
+        since = "that the mirror holds" if entry.first_published else "in force"
         flags.append(
-            f"cites {path}, a wording in force from {key.version}, after {what} ends on "
-            f"{holds.stop}"
+            f"cites {entry.shown}, a wording {since} from {key.version}, after {what} ends "
+            f"on {holds.stop}"
         )
     elif holds.start is not None:
         flags.extend(ended(entry, holds.start, what, context))
@@ -183,10 +200,34 @@ def dated(
     still = holds.stop is None or (isinstance(retrieved, str) and holds.stop >= retrieved)
     if status in NOT_IN_FORCE and still:
         flags.append(
-            f"cites {path}, which its publisher marked {status} when the text was retrieved "
-            f"on {retrieved}, while {what} still holds on that day or later"
+            f"cites {entry.shown}, which its publisher marked {status} when the text was "
+            f"retrieved on {retrieved}, while {what} still holds on that day or later"
         )
     return flags
+
+
+def first_published_notes(cell: lintreport.Cell, context: Context) -> list[str]:
+    """Note each first-published wording a cell cites, once, where it first cites it.
+
+    The note fails nothing: it asks the author to say in NOTES.md what the wording
+    shows and what it does not.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+    """
+    reader = context.mirror()
+    notes: dict[str, str] = {}
+    for citation in cell.citations:
+        entry = reader.find(key_of(citation))
+        if entry is None or entry.marker or not entry.first_published:
+            continue
+        notes.setdefault(
+            entry.path,
+            f"{citation.at.shown()}: cites {entry.shown}, which does not show a change by a "
+            "norm that does not name the provision: say in NOTES.md what the wording shows "
+            "and what it does not",
+        )
+    return list(notes.values())
 
 
 def lean_findings(
@@ -253,6 +294,7 @@ def check(context: Context) -> Outcome:
     found, missing = cells.read(context)
     problems.extend(missing)
     in_cells = 0
+    first_published: list[str] = []
     for cell in found:
         in_cells += len(cell.citations)
         rests = [
@@ -262,6 +304,7 @@ def check(context: Context) -> Outcome:
         more, raised = lean_findings(cell.citations, rests, context)
         problems.extend(more)
         flags.extend(raised)
+        first_published.extend(first_published_notes(cell, context))
     files, missing = cells.interactions(context)
     problems.extend(missing)
     in_records = 0
@@ -276,6 +319,7 @@ def check(context: Context) -> Outcome:
         flags.extend(raised)
     notes = [
         f"{counted(registry, 'quote', 'quotes')} in the registry, {in_cells} in cells and "
-        f"{in_records} in interaction records checked"
+        f"{in_records} in interaction records checked",
+        *first_published,
     ]
     return outcome(NAME, problems, notes, flags)
