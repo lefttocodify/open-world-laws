@@ -5,25 +5,27 @@ version of one provision in one language, at
 
     <folder>/<provision>@<version>.<language>.md
 
-and the manifest lists every snapshot file, every norm entry and every capture entry
-with its hashes:
+and the manifest lists every snapshot file, every norm entry, every capture entry and
+every cut entry with its hashes:
 
     manifest.json                            the licences, and each jurisdiction's part
     manifest/<folder>.json                   a jurisdiction's part: its files of entries
     manifest/<folder>/snapshots/<xx>.jsonl   snapshot entries, one per snapshot file
     manifest/<folder>/norms/<xx>.jsonl       norm entries, one per fetch of a norm
     manifest/<folder>/captures/<xx>.jsonl    capture entries, one per later capture
+    manifest/<folder>/cuts/<xx>.jsonl        cut entries, one per cut of a raw copy
 
 <xx> is the first two hexadecimal characters of the SHA-256 of the entry's
-provision id, of its norm id, or of its raw_sha256.
+provision id, of its norm id, for a norm entry or a cut entry, or of its raw_sha256.
 
 Each part of the contract has its own version, and the reader reads the old
 versions beside the new. A jurisdiction's part names its version, which says what
 its lines follow: texts-manifest-jurisdiction/1 lists snapshot entries of
 texts-snapshot-entry/1, texts-manifest-jurisdiction/2 lists snapshot entries of
-texts-snapshot-entry/2 and capture entries of texts-capture-entry/1, and
+texts-snapshot-entry/2 and capture entries of texts-capture-entry/1,
 texts-manifest-jurisdiction/3 lists snapshot entries of texts-snapshot-entry/3 and
-capture entries of texts-capture-entry/1. Version 2 of a snapshot entry adds
+capture entries of texts-capture-entry/1, and texts-manifest-jurisdiction/4 lists
+the same and cut entries of texts-cut-entry/1. Version 2 of a snapshot entry adds
 taken_down: the day the file's text was taken down, or null. A snapshot taken down
 is link-only: its file holds its front matter only, and the reader gives its entry,
 with its link and its hashes, but no text.
@@ -34,6 +36,13 @@ hash is that of no bytes. A marker is a version like any other, and ends the
 wording before it, but it is never a wording: from its version's day until the
 provision's next version, the mirror holds no wording of the provision. The reader
 gives a marker's entry, and never a text.
+
+A cut entry says what one cut of a norm's raw copy left out: each block of a
+provision, and each version of one, that the import did not write, with a reason
+and the import's remark. A norm's record is the latest cut entry of the raw copy of
+its current norm entry; a norm with none has no record. The reader gives the record,
+so that a reader can say why the mirror lacks a provision or a version. It holds no
+text, and nothing in it can be cited.
 
 Every read is checked against a chain of hashes that starts at the pin. The pin
 gives the SHA-256 of manifest.json, manifest.json gives that of each part, each
@@ -53,7 +62,7 @@ import os
 import re
 import subprocess
 import unicodedata
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -70,6 +79,10 @@ PART_VERSIONS: dict[str, tuple[int, tuple[str, ...]]] = {
     "texts-manifest-jurisdiction/1": (1, ("snapshot_files", "norm_files")),
     "texts-manifest-jurisdiction/2": (2, ("snapshot_files", "norm_files", "capture_files")),
     "texts-manifest-jurisdiction/3": (3, ("snapshot_files", "norm_files", "capture_files")),
+    "texts-manifest-jurisdiction/4": (
+        3,
+        ("snapshot_files", "norm_files", "capture_files", "cut_files"),
+    ),
 }
 
 SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
@@ -188,6 +201,40 @@ NORM_ENTRY: dict[str, tuple[type, ...]] = {
     "licence": _TEXT,
     "licence_class": _TEXT,
 }
+CUT_ENTRY: dict[str, tuple[type, ...]] = {
+    "jurisdiction": _TEXT,
+    "norm": _TEXT,
+    "raw_sha256": _TEXT,
+    "cut_at": _TEXT,
+    "left_out": (list,),
+}
+LEFT_OUT: dict[str, tuple[type, ...]] = {
+    "block": _TEXT_OR_NULL,
+    "title": _TEXT_OR_NULL,
+    "provision": _TEXT_OR_NULL,
+    "version": _TEXT_OR_NULL,
+    "reason": _TEXT,
+    "remark": _TEXT,
+}
+REASONS = frozenset(
+    {
+        "no-day",
+        "before-made",
+        "cannot-cut",
+        "replaced-by-left-out",
+        "same-day",
+        "undone",
+        "out-of-order",
+        "unknown-kind",
+        "no-provision-id",
+        "shared-id",
+        "repeats-taken-down",
+    }
+)
+"""Why a cut left a block or a version out, as texts-cut-entry/1 lists the codes."""
+WHOLE_BLOCK = frozenset({"before-made", "unknown-kind", "no-provision-id", "shared-id"})
+"""The reasons for which a cut leaves out a whole block, as the mirror's contract says.
+Each other reason leaves out one version of it."""
 
 
 class MirrorError(Exception):
@@ -694,13 +741,16 @@ class Part:
     norm_files: tuple[EntryFile, ...]
     capture_files: tuple[EntryFile, ...]
     """Empty in a part of version 1, which lists no capture entries."""
+    cut_files: tuple[EntryFile, ...]
+    """Empty in a part before version 4, which lists no cut entries."""
 
     def files(self, kind: str) -> tuple[EntryFile, ...]:
-        """Return the files of one kind of entry: snapshots, norms or captures."""
+        """Return the files of one kind of entry: snapshots, norms, captures or cuts."""
         return {
             "snapshots": self.snapshot_files,
             "norms": self.norm_files,
             "captures": self.capture_files,
+            "cuts": self.cut_files,
         }[kind]
 
 
@@ -755,6 +805,46 @@ class NormEntry:
     fetched_at: str
     raw_sha256: str
     fields: Mapping[str, object]
+
+
+@dataclass(frozen=True)
+class LeftOut:
+    """A block of a provision, or one version of it, that a cut left out, and why."""
+
+    block: str | None
+    """The block's id in the publisher's page, or None when the page gives none."""
+    title: str | None
+    """The block's title in the page, or None when it has none."""
+    provision: str | None
+    """The provision id that the block's snapshots have or would have, or None when the
+    block gets none, which its block and title then name."""
+    version: str | None
+    """The day the page gives the version left out, or None for the whole block and for
+    a version that gives no day. A snapshot of the same provision and day can hold
+    another wording: where the page lists wordings out of the order of their days, the
+    mirror keeps the page's last wording from the latest of them."""
+    reason: str
+    """One of REASONS."""
+    remark: str
+    """The import's remark on it, in words, which can name more than this item."""
+
+    @property
+    def whole(self) -> bool:
+        """Whether the cut left out the whole block, not one version of it."""
+        return self.reason in WHOLE_BLOCK
+
+
+@dataclass(frozen=True)
+class CutEntry:
+    """What one cut of a norm's raw copy left out."""
+
+    jurisdiction: str
+    norm: str
+    raw_sha256: str
+    """The raw copy that was cut, as a norm entry of the same norm names it."""
+    cut_at: str
+    left_out: tuple[LeftOut, ...]
+    """Empty when the cut left out no provision and no version."""
 
 
 @dataclass(frozen=True)
@@ -897,6 +987,7 @@ def parse_part(data: bytes, where: str) -> Part:
         snapshot_files=found["snapshot_files"],
         norm_files=found["norm_files"],
         capture_files=found.get("capture_files", ()),
+        cut_files=found.get("cut_files", ()),
     )
 
 
@@ -980,6 +1071,61 @@ def parse_norm_entry(value: dict[str, object], where: str) -> NormEntry:
         _text(value, "raw_sha256"),
         fields=dict(value),
     )
+
+
+def _text_or_none(value: dict[str, object], key: str) -> str | None:
+    return None if value[key] is None else _text(value, key)
+
+
+def parse_cut_entry(value: dict[str, object], where: str) -> CutEntry:
+    """Read one line of a file of cut entries.
+
+    Raises:
+        MirrorError: it is not a texts-cut-entry/1 entry.
+    """
+    _typed(value, CUT_ENTRY, where)
+    items: list[LeftOut] = []
+    for number, item in enumerate(_items(value, "left_out", where), start=1):
+        at = f"{where}: left_out {number}"
+        _typed(item, LEFT_OUT, at)
+        reason = _text(item, "reason")
+        if reason not in REASONS:
+            raise MirrorError(f"{at}: '{reason}' is not a reason its contract lists")
+        items.append(
+            LeftOut(
+                block=_text_or_none(item, "block"),
+                title=_text_or_none(item, "title"),
+                provision=_text_or_none(item, "provision"),
+                version=_date_or_none(item, "version", at),
+                reason=reason,
+                remark=_text(item, "remark"),
+            )
+        )
+    return CutEntry(
+        jurisdiction=_text(value, "jurisdiction"),
+        norm=_text(value, "norm"),
+        raw_sha256=_text(value, "raw_sha256"),
+        cut_at=_text(value, "cut_at"),
+        left_out=tuple(items),
+    )
+
+
+def record_of(entries: Iterable[CutEntry], current: NormEntry | None) -> CutEntry | None:
+    """Return a norm's record, from its cut entries and its current entry.
+
+    The record is the latest cut entry of the raw copy that the current entry, the one
+    fetched last, names. A norm with no current entry, or with no cut entry of that raw
+    copy, has none: that raw copy was not cut, or was cut before cut entries began.
+    """
+    if current is None:
+        return None
+    cuts = [
+        entry
+        for entry in entries
+        if (entry.jurisdiction, entry.norm, entry.raw_sha256)
+        == (current.jurisdiction, current.norm, current.raw_sha256)
+    ]
+    return max(cuts, key=lambda entry: entry.cut_at, default=None)
 
 
 def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
@@ -1121,6 +1267,11 @@ class Mirror:
         listed = next((item for item in part.files(kind) if item.path == path), None)
         if listed is None:
             return []
+        return self._file_lines(listed)
+
+    def _file_lines(self, listed: EntryFile) -> list[tuple[dict[str, object], str]]:
+        """Return the entries of a file a part lists, each with where it is."""
+        path = listed.path
         lines = self._checked(path, listed.file_sha256).split(b"\n")
         if lines[-1] or len(lines) - 1 != listed.entries:
             raise MirrorError(f"{path} does not hold the {listed.entries} lines listed")
@@ -1232,6 +1383,61 @@ class Mirror:
             key=lambda entry: (entry.captured_at, entry.capture_url),
         )
 
+    def cut_entries(self, jurisdiction: str, norm: str) -> list[CutEntry]:
+        """Return every cut entry of one norm, the earliest cut first.
+
+        A part before version 4 lists none.
+        """
+        entries = [
+            parse_cut_entry(value, where)
+            for value, where in self._lines(jurisdiction, "cuts", norm)
+        ]
+        return sorted(
+            (
+                entry
+                for entry in entries
+                if (entry.jurisdiction, entry.norm) == (jurisdiction, norm)
+            ),
+            key=lambda entry: (entry.cut_at, entry.raw_sha256),
+        )
+
+    def record(self, jurisdiction: str, norm: str) -> CutEntry | None:
+        """Return a norm's record: the latest cut entry of its current entry's raw copy.
+
+        None when it has none, as record_of says.
+        """
+        return record_of(
+            self.cut_entries(jurisdiction, norm), self.current_norm(jurisdiction, norm)
+        )
+
+    def left_out(self, jurisdiction: str, provision: str) -> list[tuple[CutEntry, LeftOut]]:
+        """Return each item that a norm's record lists for one provision, with the record.
+
+        A file of cut entries holds those of the norms whose id shards to it, and a
+        provision id does not say its norm, so every file of the jurisdiction's cut
+        entries is read to find the norms that list the provision. Only a norm's record
+        counts: an earlier cut, or a cut of an earlier raw copy, says nothing now.
+        """
+        part = self.part(jurisdiction)
+        if part is None:
+            return []
+        norms: set[str] = set()
+        for listed in part.cut_files:
+            for value, where in self._file_lines(listed):
+                entry = parse_cut_entry(value, where)
+                if entry.jurisdiction == jurisdiction and any(
+                    item.provision == provision for item in entry.left_out
+                ):
+                    norms.add(entry.norm)
+        found: list[tuple[CutEntry, LeftOut]] = []
+        for norm in sorted(norms):
+            record = self.record(jurisdiction, norm)
+            if record is not None:
+                found.extend(
+                    (record, item) for item in record.left_out if item.provision == provision
+                )
+        return found
+
     def verify_file(self, path: str, data: bytes) -> list[str]:
         """Say how a file differs from the snapshot the pinned mirror lists at `path`.
 
@@ -1285,7 +1491,8 @@ class Mirror:
             part = self.part(ref.jurisdiction)
             if part is None:
                 raise MirrorError(f"{ref.path} could not be read")
-            for item in (*part.snapshot_files, *part.norm_files, *part.capture_files):
+            files = (*part.snapshot_files, *part.norm_files, *part.capture_files, *part.cut_files)
+            for item in files:
                 data = self._checked(item.path, item.file_sha256)
                 if data.count(b"\n") != item.entries:
                     raise MirrorError(f"{item.path} does not hold the {item.entries} lines listed")

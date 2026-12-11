@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import sys
 import tempfile
@@ -15,6 +16,7 @@ from owllib.mirror import FolderSource, Mirror, MirrorError, SnapshotKey
 from owllib.tests import owl_testing
 from owllib.tests.owl_testing import (
     AFTER_MARKER,
+    ARCHIVES_ACT,
     BEFORE_LAST_MARKER,
     BEFORE_MARKER,
     FIRST_VERSIONS,
@@ -23,6 +25,7 @@ from owllib.tests.owl_testing import (
     FIXTURE,
     FIXTURE_MANIFEST_SHA256,
     LAST_MARKER,
+    LEFT_OUT_WHOLE,
     MARKER,
     MARKERS,
     MARKERS_MANIFEST_SHA256,
@@ -194,7 +197,7 @@ class FirstVersions(unittest.TestCase):
 
     def test_a_part_of_a_version_the_reader_does_not_read(self) -> None:
         data = (MARKERS / "manifest/ZZ.json").read_bytes()
-        later = data.replace(b"texts-manifest-jurisdiction/3", b"texts-manifest-jurisdiction/4")
+        later = data.replace(b"texts-manifest-jurisdiction/4", b"texts-manifest-jurisdiction/5")
         with self.assertRaisesRegex(MirrorError, "is not a texts-manifest-jurisdiction/1 or"):
             mirror.parse_part(later, "manifest/ZZ.json")
 
@@ -268,20 +271,12 @@ class TakenDown(unittest.TestCase):
 
 
 class Markers(unittest.TestCase):
-    """Snapshots whose status is not-held, in parts of version 3."""
+    """Snapshots whose status is not-held, which snapshot entries of version 3 give."""
 
     def test_the_whole_manifest_matches_its_hashes(self) -> None:
-        # 35 snapshot entries, 9 norm entries and 1 capture entry.
+        # 35 snapshot entries, 9 norm entries, 1 capture entry and 1 cut entry.
         self.assertEqual(len(MARKERS_SNAPSHOTS), 35)
-        self.assertEqual(markers_mirror().verify(), 45)
-
-    def test_a_part_of_version_3(self) -> None:
-        part = markers_mirror().part("ZZ")
-        assert part is not None
-        self.assertEqual(part.snapshot_version, 3)
-        self.assertEqual(
-            [item.path for item in part.capture_files], ["manifest/ZZ/captures/03.jsonl"]
-        )
+        self.assertEqual(markers_mirror().verify(), 46)
 
     def test_an_entry_of_version_3_has_the_fields_of_version_2(self) -> None:
         value = entry_line(MARKERS, MARKER)
@@ -381,6 +376,137 @@ class Markers(unittest.TestCase):
         problems = markers_mirror().verify_file(BEFORE_MARKER, data)
         self.assertTrue(any("the text's SHA-256" in problem for problem in problems))
         self.assertIn("the text is empty", problems)
+
+
+class Cuts(unittest.TestCase):
+    """Cut entries, which parts of version 4 list, and a norm's record."""
+
+    def cut_entry(self) -> dict[str, object]:
+        line = (MARKERS / "manifest/ZZ/cuts/34.jsonl").read_text().splitlines()[0]
+        value: dict[str, object] = json.loads(line)
+        return value
+
+    def test_a_part_of_version_4(self) -> None:
+        part = markers_mirror().part("ZZ")
+        assert part is not None
+        self.assertEqual(part.snapshot_version, 3)
+        self.assertEqual(
+            [item.path for item in part.capture_files], ["manifest/ZZ/captures/03.jsonl"]
+        )
+        self.assertEqual([item.path for item in part.cut_files], ["manifest/ZZ/cuts/34.jsonl"])
+        self.assertEqual(mirror.shard(ARCHIVES_ACT), "34")
+        harbour = markers_mirror().part("ZZ/harbour")
+        assert harbour is not None
+        self.assertEqual(harbour.cut_files, ())
+
+    def test_a_part_of_version_3_lists_no_cut_entries(self) -> None:
+        fourth = json.loads((MARKERS / "manifest/ZZ.json").read_bytes())
+        third = {key: value for key, value in fourth.items() if key != "cut_files"}
+        third["schema"] = "texts-manifest-jurisdiction/3"
+        part = mirror.parse_part(json.dumps(third).encode(), "test")
+        self.assertEqual((part.snapshot_version, part.cut_files), (3, ()))
+        cases = {
+            "version 4 without its cuts": {**third, "schema": "texts-manifest-jurisdiction/4"},
+            "version 3 with cuts": {**fourth, "schema": "texts-manifest-jurisdiction/3"},
+        }
+        for name, value in cases.items():
+            with self.subTest(case=name), self.assertRaisesRegex(MirrorError, "the keys are not"):
+                mirror.parse_part(json.dumps(value).encode(), "test")
+
+    def test_the_cut_entries_of_a_norm(self) -> None:
+        entries = markers_mirror().cut_entries("ZZ", ARCHIVES_ACT)
+        self.assertEqual(len(entries), 1)
+        entry = entries[0]
+        self.assertEqual((entry.jurisdiction, entry.norm), ("ZZ", ARCHIVES_ACT))
+        self.assertEqual(entry.cut_at, "2026-12-09T09:00:00Z")
+        self.assertEqual(
+            [
+                (item.block, item.title, item.provision, item.version, item.reason, item.whole)
+                for item in entry.left_out
+            ],
+            [
+                ("s6", "Section 6", "archives-act/6", "2026-01-01", "out-of-order", False),
+                ("s7", "Section 7", LEFT_OUT_WHOLE, None, "before-made", True),
+            ],
+        )
+        self.assertTrue(
+            entry.left_out[1].remark.endswith("comes before the norm was made; not cut")
+        )
+        self.assertEqual(markers_mirror().cut_entries("ZZ", "ZZ-A-2025-7"), [])
+        self.assertEqual(fixture_mirror().cut_entries("ZZ", ARCHIVES_ACT), [])
+
+    def test_the_record_of_a_norm(self) -> None:
+        reader = markers_mirror()
+        current = reader.current_norm("ZZ", ARCHIVES_ACT)
+        assert current is not None
+        record = reader.record("ZZ", ARCHIVES_ACT)
+        assert record is not None
+        self.assertEqual(record.raw_sha256, current.raw_sha256)
+        self.assertEqual(record, reader.cut_entries("ZZ", ARCHIVES_ACT)[0])
+        # A norm with no cut entry, one the mirror does not hold, and a part of
+        # version 2, which lists none.
+        self.assertIsNone(reader.record("ZZ", "ZZ-A-2025-7"))
+        self.assertIsNone(reader.record("ZZ", "ZZ-A-1999-1"))
+        self.assertIsNone(fixture_mirror().record("ZZ", ARCHIVES_ACT))
+
+    def test_the_record_is_the_latest_cut_of_the_current_raw_copy(self) -> None:
+        reader = markers_mirror()
+        current = reader.current_norm("ZZ", ARCHIVES_ACT)
+        assert current is not None
+        first = reader.cut_entries("ZZ", ARCHIVES_ACT)[0]
+        later = dataclasses.replace(first, cut_at="2026-12-10T09:00:00Z", left_out=())
+        older_copy = dataclasses.replace(first, raw_sha256="0" * 64, cut_at="2026-12-11T09:00:00Z")
+        self.assertIs(mirror.record_of([later, first, older_copy], current), later)
+        self.assertIs(mirror.record_of([first, older_copy], current), first)
+        self.assertIsNone(mirror.record_of([older_copy], current))
+        self.assertIsNone(mirror.record_of([first], None))
+        other = dataclasses.replace(current, norm="ZZ-A-2025-7")
+        self.assertIsNone(mirror.record_of([first], other))
+
+    def test_what_the_records_list_for_a_provision(self) -> None:
+        reader = markers_mirror()
+        record = reader.record("ZZ", ARCHIVES_ACT)
+        assert record is not None
+        whole = reader.left_out("ZZ", LEFT_OUT_WHOLE)
+        self.assertEqual(whole, [(record, record.left_out[1])])
+        self.assertEqual(reader.left_out("ZZ", "archives-act/6"), [(record, record.left_out[0])])
+        self.assertEqual(reader.left_out("ZZ", "archives-act/2"), [])
+        self.assertEqual(reader.left_out("ZZ/harbour", "wage-bylaw/1"), [])
+        self.assertEqual(reader.left_out("ES", LEFT_OUT_WHOLE), [])
+        self.assertEqual(fixture_mirror().left_out("ZZ", LEFT_OUT_WHOLE), [])
+
+    def test_a_cut_entry_the_reader_refuses(self) -> None:
+        value = self.cut_entry()
+        self.assertEqual(mirror.parse_cut_entry(value, "test").norm, ARCHIVES_ACT)
+        item = value["left_out"]
+        assert isinstance(item, list)
+        cases = {
+            "a reason the contract does not list": {
+                **value,
+                "left_out": [{**item[0], "reason": "lost"}],
+            },
+            "a day that is not real": {
+                **value,
+                "left_out": [{**item[0], "version": "2026-02-30"}],
+            },
+            "an item with a key more": {**value, "left_out": [{**item[0], "language": "en"}]},
+            "an item that is not an object": {**value, "left_out": ["s6"]},
+            "a field missing": {key: field for key, field in value.items() if key != "cut_at"},
+            "a raw copy that is not a string": {**value, "raw_sha256": None},
+        }
+        for name, wrong in cases.items():
+            with self.subTest(case=name), self.assertRaises(MirrorError):
+                mirror.parse_cut_entry(wrong, "test")
+
+    def test_a_changed_file_of_cut_entries(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = owl_testing.copy_fixture(Path(folder) / "texts", MARKERS)
+            target = root / "manifest/ZZ/cuts/34.jsonl"
+            target.write_bytes(target.read_bytes().replace(b"before-made", b"no-day"))
+            with self.assertRaisesRegex(MirrorError, "cuts/34.jsonl has SHA-256 .* as listed"):
+                markers_mirror(root).verify()
+            with self.assertRaisesRegex(MirrorError, "as listed"):
+                markers_mirror(root).left_out("ZZ", LEFT_OUT_WHOLE)
 
 
 class Captures(unittest.TestCase):
