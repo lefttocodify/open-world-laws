@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import jobs
-from owllib import compiled, mutants
+from owllib import compiled, ledger, mutants
 from owllib.checks.base import FAILED, PASSED, Outcome
 from owllib.github import GitHub, GitHubError
 from owllib.lintreport import Place
@@ -1181,6 +1181,91 @@ class Inputs(unittest.TestCase):
         owl_testing.git(self.root, "remote", "set-url", "origin", str(self.base / "nowhere"))
         with self.assertRaisesRegex(jobs.InputError, "could not list the ledger branch"):
             self.prepare()
+
+
+class LedgerJobs(unittest.TestCase):
+    """The ledger jobs' command lines, on a repository with the ledger branch or without it."""
+
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = owl_testing.init(Path(self.folder.name) / "laws")
+        owl_testing.commit(self.root, {"README.md": "main\n"}, "chore: start")
+        self.entry = json.loads((EXAMPLES / "ledger.json").read_text(encoding="utf-8"))
+        del self.entry["fixture"]
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def job(self, *arguments: str) -> tuple[int, str]:
+        """Run a ledger job on the repository, and return its status and what it printed."""
+        return quietly(jobs.main, ["--root", str(self.root), *arguments], {})
+
+    def start(self) -> None:
+        """Create the ledger branch, with the example's cell file on it."""
+        owl_testing.git(self.root, "branch", "ledger")
+        ledger.commit(self.root, {LEDGER_FILE: self.entry}, "ledger: start")
+
+    def test_without_the_branch_each_job_writes_nothing(self) -> None:
+        status, printed = self.job(
+            "ledger-withdraw", "--merged", "a" * 40, "--reverted", "b" * 40, "--reason", "other"
+        )
+        self.assertEqual(status, 0)
+        self.assertIn("no ledger branch yet", printed)
+
+    def test_a_dispute_recorded_and_decided_from_the_command_line(self) -> None:
+        self.start()
+        status, printed = self.job(
+            "ledger-dispute", "ZZ:labor.minimum-wage", "--issue", "42", "--account",
+            "9000000004", "--login", "zz-reader", "--revision", "1", "--checked", "2027-02-03",
+        )  # fmt: skip
+        self.assertEqual(status, 0, printed)
+        self.assertIn("ledger commit", printed)
+        status, printed = self.job(
+            "ledger-decide", "ZZ:labor.minimum-wage", "--issue", "42", "--outcome", "upheld",
+            "--date", "2027-02-10",
+        )  # fmt: skip
+        self.assertEqual(status, 0, printed)
+        record = ledger.read(owl_testing.git(self.root, "show", f"ledger:{LEDGER_FILE}"))
+        self.assertEqual(record["disputes"][-1]["outcome"], "upheld")
+        status, printed = self.job(
+            "ledger-decide", "ZZ:labor.minimum-wage", "--issue", "42", "--outcome", "rejected"
+        )
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("::error::", printed)
+
+    def test_a_revert_and_an_importer_from_the_command_line(self) -> None:
+        self.start()
+        merged = self.entry["contributors"][-1]["commit"]
+        status, printed = self.job(
+            "ledger-withdraw", "--merged", merged, "--reverted", "e" * 40, "--reason",
+            "hidden-gap", "--date", "2027-02-01",
+        )  # fmt: skip
+        self.assertEqual(status, 0, printed)
+        record = ledger.read(owl_testing.git(self.root, "show", f"ledger:{LEDGER_FILE}"))
+        self.assertEqual(record["level"], "L1")
+        status, printed = self.job(
+            "ledger-work", "ZZ", "--kind", "importer", "--publisher",
+            "Zedland Office of Legislation", "--account", "9000000005", "--login", "zz-importer",
+            "--merged", "7" * 40, "--merged-at", "2026-12-02T08:45:00Z",
+        )  # fmt: skip
+        self.assertEqual(status, 0, printed)
+        work = ledger.read_jurisdiction(
+            owl_testing.git(self.root, "show", "ledger:jurisdictions/ZZ.json")
+        )
+        self.assertEqual(work["work"][0]["publisher"], "Zedland Office of Legislation")
+
+    def test_the_firsts_of_a_board_from_the_command_line(self) -> None:
+        self.start()
+        board = json.loads((EXAMPLES / "board.json").read_text(encoding="utf-8"))
+        del board["fixture"]
+        path = Path(self.folder.name) / "board.json"
+        path.write_text(json.dumps(board), encoding="utf-8")
+        status, printed = self.job("ledger-firsts", "--board", str(path))
+        # Zedland is invented, so its cells reach no first.
+        self.assertEqual(status, 0, printed)
+        self.assertIn("no first", printed)
+        status, printed = self.job("ledger-firsts", "--board", str(path.with_name("none.json")))
+        self.assertEqual(status, jobs.FAILED)
 
 
 if __name__ == "__main__":

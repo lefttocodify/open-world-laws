@@ -202,9 +202,17 @@ Until `OWL_CLAIMS` is `on`, the claim job says what it would do and writes nothi
 
 ## The ledger
 
-The ledger holds what no contributor may write: each merged cell's level, revisions, the mirror commit it was checked against and when, and the credit for the work. It lives on its own branch, `ledger`, in the format of contract `ledger/1` (`tools/schemas/README.md`). The trusted stage writes it after a merge with `owllib.ledger`, which has tests. That code commits on top of the branch and does nothing while the branch does not exist.
+The ledger holds what no contributor may write: each merged cell's level, its revisions and the snapshots each cites, the mirror commit it was checked against and when, the credit for the work, the disputes a person checked and the firsts the cell reached, and for each jurisdiction the work merged outside its cells: its source guide, its interaction records and the importers of its publishers' texts. It lives on its own branch, `ledger`, in the format of contracts `ledger/1` and `ledger-jurisdiction/1` (`tools/schemas/README.md`). The trusted stage writes it with `owllib.ledger`, which has tests. That code commits on top of the branch and does nothing while the branch does not exist.
 
-Nothing creates the branch yet, and no job calls the writer yet. That job needs the branch and the App to push to it. The export reads the branch once it exists, and until then writes what its contracts say an unknown is.
+A person decides four things the ledger records, and a maintainer records each with a job of `jobs.py`, which runs `owllib.ledgerjob` on the checkout's local `ledger` branch:
+
+- `ledger-withdraw`, after a maintainer reverted a merge: every entry the merge made, in every file, is withdrawn with the day, the revert's commit and the reason, `invented-source`, `hidden-gap` or `other`. Nothing is deleted, and each revision's level is worked out again from the reviews that still stand.
+- `ledger-dispute`, once a steward or maintainer checked that a dispute is specific and cites text, and `ledger-decide`, once it is upheld or rejected.
+- `ledger-work`, for the importer of a publisher's texts, after the text mirror merged it: the ledger does not read the mirror's history. It records a source guide or an interaction record too, while no job does that after their merge.
+
+`ledger-firsts` records the firsts a board shows that the ledger does not record yet, so a first is never lost when the board changes. It reads the `board.json` the `data` job wrote.
+
+Nothing creates the branch yet, and no job calls the writer yet. The job that writes after each merge needs the branch and the App to push to it: it reads the merged pull request's kind and credit as the verdict judged them, the export's file for the cell, for the snapshots it cites and `trust.settles`, and each snapshot's front matter in the mirror, for its publisher, tier, fetch time and requester, whose numeric id it looks up. The maintainer's jobs need a workflow of their own, started by hand in the environment `trusted`, that fetches the `ledger` branch, runs the job with the maintainer's arguments, and pushes the branch with the App's token; `ledger-firsts` runs after `data` in the publish stage. Each says so and writes nothing while the branch does not exist. The export reads the branch once it exists, and until then writes what its contracts say an unknown is.
 
 ## What to switch on
 

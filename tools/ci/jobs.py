@@ -105,6 +105,36 @@
         Check the data files again, and upload them to storage once its settings
         exist; until then, say so and upload nothing.
 
+    python3 tools/ci/jobs.py ledger-withdraw --merged SHA --reverted SHA --reason REASON
+            [--date DAY]
+        After a maintainer reverted the merge SHA, withdraw every ledger entry it
+        made, in every file of the ledger. REASON is invented-source, hidden-gap or
+        other, and DAY is today in UTC unless given.
+
+    python3 tools/ci/jobs.py ledger-dispute CELL --issue N --account ID --login LOGIN
+            --revision N --checked DAY
+        Record a dispute of CELL that a steward or maintainer checked on DAY: the
+        issue that holds it, the account that opened it, and the revision disputed.
+
+    python3 tools/ci/jobs.py ledger-decide CELL --issue N --outcome OUTCOME [--date DAY]
+        Record the outcome of an open dispute of CELL, upheld or rejected, decided on
+        DAY, today in UTC unless given.
+
+    python3 tools/ci/jobs.py ledger-work JURISDICTION --kind KIND --account ID --login LOGIN
+            --merged SHA --merged-at TIME [--publisher NAME] [--agent AGENT] [--model MODEL]
+        Record a piece of work merged for a jurisdiction outside its cells: a
+        source-guide, an interaction-record, or an importer, which is merged in the
+        text mirror, with SHA the mirror's merge commit and NAME the publisher as the
+        jurisdiction's list of approved publishers gives it.
+
+    python3 tools/ci/jobs.py ledger-firsts --board FILE
+        Record the firsts that a board the data job wrote shows and the ledger does
+        not record yet.
+
+    The ledger jobs (owllib.ledgerjob) read the checkout's local ledger branch and
+    commit to it, leaving the work tree as it is; the workflow fetches the branch
+    before and pushes it after. Without the branch, they write nothing and say so.
+
 The jobs on a pull request read it from the event file GitHub writes,
 GITHUB_EVENT_PATH, and treat everything in it as data. Each job decides with code in tools/owllib/,
 which has tests; the workflow only calls it. The checkout is main's: a job never
@@ -142,6 +172,8 @@ from owllib import (
     compiled,
     environment,
     exported,
+    ledger,
+    ledgerjob,
     lintreport,
     mirror,
     mutants,
@@ -1227,6 +1259,119 @@ def command_upload(
     return 0 if runner(plan.command, plan.environment) == 0 else FAILED
 
 
+def today() -> str:
+    """Return today's date in UTC, `YYYY-MM-DD`."""
+    return datetime.now(UTC).date().isoformat()
+
+
+def run_ledger(action: Callable[[], ledgerjob.Written]) -> int:
+    """Run a ledger job, and say what it wrote or why it refused."""
+    try:
+        written = action()
+    except ledger.LedgerError as error:
+        print(f"::error::{error}")
+        return FAILED
+    if written.commit is None:
+        print(written.message)
+    else:
+        print(f"{written.message}: ledger commit {written.commit}")
+    return 0
+
+
+def command_ledger_withdraw(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Withdraw every ledger entry that a reverted merge made."""
+    on = arguments.date or today()
+    return run_ledger(
+        lambda: ledgerjob.withdraw(
+            arguments.root, arguments.merged, arguments.reverted, on, arguments.reason
+        )
+    )
+
+
+def command_ledger_dispute(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Record a checked dispute of a cell, open."""
+    checked = ledger.Dispute(
+        arguments.issue,
+        ledger.Account(arguments.account, arguments.login),
+        arguments.revision,
+        arguments.checked,
+    )
+    return run_ledger(lambda: ledgerjob.dispute(arguments.root, arguments.cell, checked))
+
+
+def command_ledger_decide(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Record the outcome of an open dispute of a cell."""
+    on = arguments.date or today()
+    return run_ledger(
+        lambda: ledgerjob.decide(
+            arguments.root, arguments.cell, arguments.issue, arguments.outcome, on
+        )
+    )
+
+
+def command_ledger_work(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Record a piece of work for a jurisdiction."""
+    done = ledger.Work(
+        arguments.kind,
+        ledger.Account(arguments.account, arguments.login),
+        arguments.merged,
+        arguments.merged_at,
+        arguments.publisher,
+        arguments.agent,
+        arguments.model,
+    )
+    return run_ledger(lambda: ledgerjob.work(arguments.root, arguments.jurisdiction, done))
+
+
+def command_ledger_firsts(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Record the firsts a board shows that the ledger does not record yet."""
+    return run_ledger(
+        lambda: ledgerjob.firsts(arguments.root, ledgerjob.read_board(arguments.board))
+    )
+
+
+def add_ledger_jobs(jobs: Any) -> None:  # noqa: ANN401  (argparse's subparsers have no public type)
+    """Add the ledger jobs to the parser's subcommands."""
+    withdraw = jobs.add_parser("ledger-withdraw", help="withdraw what a reverted merge made")
+    withdraw.add_argument("--merged", required=True, help="the merge commit that was reverted")
+    withdraw.add_argument("--reverted", required=True, help="the commit that reverted it")
+    withdraw.add_argument("--reason", required=True, choices=ledger.REASONS, help="why")
+    withdraw.add_argument("--date", help="the day of the withdrawal (default: today, UTC)")
+    withdraw.set_defaults(handler=command_ledger_withdraw)
+    dispute = jobs.add_parser("ledger-dispute", help="record a checked dispute, open")
+    dispute.add_argument("cell", help="the cell disputed")
+    dispute.add_argument("--issue", type=int, required=True, help="the issue that holds it")
+    dispute.add_argument("--account", type=int, required=True, help="the opener's numeric id")
+    dispute.add_argument("--login", required=True, help="the opener's login")
+    dispute.add_argument("--revision", type=int, required=True, help="the revision disputed")
+    dispute.add_argument("--checked", required=True, help="the day it was checked")
+    dispute.set_defaults(handler=command_ledger_dispute)
+    decide = jobs.add_parser("ledger-decide", help="record an open dispute's outcome")
+    decide.add_argument("cell", help="the cell disputed")
+    decide.add_argument("--issue", type=int, required=True, help="the issue that holds it")
+    decide.add_argument(
+        "--outcome", required=True, choices=(ledger.UPHELD, ledger.REJECTED), help="the outcome"
+    )
+    decide.add_argument("--date", help="the day it was decided (default: today, UTC)")
+    decide.set_defaults(handler=command_ledger_decide)
+    work = jobs.add_parser("ledger-work", help="record work merged for a jurisdiction")
+    work.add_argument("jurisdiction", help="the jurisdiction")
+    work.add_argument("--kind", required=True, choices=ledger.WORK_KINDS, help="what the work is")
+    work.add_argument("--account", type=int, required=True, help="the account's numeric id")
+    work.add_argument("--login", required=True, help="the account's login")
+    work.add_argument(
+        "--merged", required=True, help="the merge commit, the mirror's for an importer"
+    )
+    work.add_argument("--merged-at", required=True, help="when it merged, YYYY-MM-DDTHH:MM:SSZ")
+    work.add_argument("--publisher", help="for an importer, the publisher it imports from")
+    work.add_argument("--agent", help="the agent used, as the account stated it")
+    work.add_argument("--model", help="the model used, as the account stated it")
+    work.set_defaults(handler=command_ledger_work)
+    firsts = jobs.add_parser("ledger-firsts", help="record the firsts a board shows")
+    firsts.add_argument("--board", type=Path, required=True, help="the board.json the export wrote")
+    firsts.set_defaults(handler=command_ledger_firsts)
+
+
 def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement per argument)
     """Return the parser of the jobs' command line."""
     parser = argparse.ArgumentParser(description=(__doc__ or "").split("\n\n")[0])
@@ -1292,6 +1437,7 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
     upload = jobs.add_parser("upload", help="check and upload the data files")
     upload.add_argument("--from", dest="source", type=Path, required=True, help="the files")
     upload.set_defaults(handler=command_upload)
+    add_ledger_jobs(jobs)
     return parser
 
 
