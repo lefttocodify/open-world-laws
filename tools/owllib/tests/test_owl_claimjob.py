@@ -247,6 +247,59 @@ class Invited(Job):
                 self.assertEqual(claimjob.issue_from(data).author_id, 0)
 
 
+class TrustedAccounts(Job):
+    """OWL_CLAIM_BOTS: the bot accounts whose grant comments the job trusts."""
+
+    APP = "owl-app[bot]"
+    A_DAY_AGO = "2026-12-09T12:00:00Z"
+
+    def granted_by_the_app(self) -> tuple[int, int]:
+        """Open a claim that the App's account granted a day ago, then one on the same cell."""
+        first = self.fake.add_issue(
+            f"Claim: {CELL}", body=FORM, labels=[claims.CLAIM, claims.GRANTED]
+        )
+        marker = claims.marker(Grant(CELL, claims.parse_time(self.A_DAY_AGO)))
+        self.fake.add_comment(
+            first,
+            f"Granted.\n\n{marker}",
+            author={"login": self.APP, "type": "Bot"},
+            at=self.A_DAY_AGO,
+        )
+        second = self.fake.add_issue(f"Claim: {CELL}", body=FORM, author="ben")
+        return first, second
+
+    def run_trusting(self, bots: tuple[str, ...]) -> None:
+        status = claimjob.run(
+            self.fake.github(),
+            self.root,
+            bots=bots,
+            now=NOW,
+            dry_run=False,
+            write=self.output.append,
+        )
+        self.assertEqual(status, 0)
+
+    def test_a_listed_bots_grant_holds_its_cell(self) -> None:
+        first, second = self.granted_by_the_app()
+        self.run_trusting((self.APP, *claimjob.BOTS))
+        self.assertEqual(self.fake.labels(second), {claims.CLAIM, claims.REFUSED})
+        self.assertIn(
+            f"#{first}, an earlier claim, holds {CELL}", self.fake.comments[second][-1]["body"]
+        )
+        self.assertEqual(self.fake.labels(first), {claims.CLAIM, claims.GRANTED})
+
+    def test_the_list_replaces_the_workflows_own_account(self) -> None:
+        _, second = self.granted_by_the_app()
+        self.run_trusting(claimjob.BOTS)
+        self.assertEqual(self.fake.labels(second), {claims.CLAIM, claims.GRANTED})
+
+    def test_a_listed_account_that_is_not_a_bot_is_not_trusted(self) -> None:
+        first, second = self.granted_by_the_app()
+        self.fake.comments[first][-1]["user"] = {"login": self.APP, "type": "User"}
+        self.run_trusting((self.APP,))
+        self.assertEqual(self.fake.labels(second), {claims.CLAIM, claims.GRANTED})
+
+
 class EntryPoint(unittest.TestCase):
     def test_it_needs_the_repository(self) -> None:
         jobs = load_jobs()
@@ -322,6 +375,26 @@ class EntryPoint(unittest.TestCase):
         with mock.patch.dict(os.environ, {"OWL_CLAIM_BOTS": ""}):
             self.assertEqual(jobs.bots(), claimjob.BOTS)  # type: ignore[attr-defined]
 
+    def test_the_claim_job_trusts_the_accounts_the_variable_lists(self) -> None:
+        jobs = load_jobs()
+        for listed, expected in (
+            ("owl-app[bot], github-actions[bot]", ("owl-app[bot]", "github-actions[bot]")),
+            ("", claimjob.BOTS),
+        ):
+            environment = {
+                "GITHUB_REPOSITORY": owl_github.REPOSITORY,
+                "OWL_CLAIMS": "on",
+                "OWL_CLAIM_BOTS": listed,
+            }
+            with (
+                self.subTest(listed=listed),
+                mock.patch.dict(os.environ, environment),
+                mock.patch.object(claimjob, "run", return_value=0) as run,
+                contextlib.redirect_stdout(io.StringIO()),
+            ):
+                self.assertEqual(jobs.main(["claims"]), 0)  # type: ignore[attr-defined]
+                self.assertEqual(run.call_args.kwargs["bots"], expected)
+
 
 def workflow_step(command: str) -> str:
     """Return the text of the step of claims.yml that runs a command of jobs.py."""
@@ -344,6 +417,11 @@ class Workflow(unittest.TestCase):
         self.assertIn("OWL_INVITED: ${{ vars.OWL_INVITED }}", workflow_step("claims"))
         self.assertIn("OWL_CLAIMS: ${{ vars.OWL_CLAIMS }}", workflow_step("claims"))
         self.assertIn("OWL_INVITED: ${{ vars.OWL_INVITED }}", workflow_step("reviews"))
+
+    def test_both_jobs_are_given_the_trusted_accounts(self) -> None:
+        for command in ("claims", "reviews"):
+            with self.subTest(command=command):
+                self.assertIn("OWL_CLAIM_BOTS: ${{ vars.OWL_CLAIM_BOTS }}", workflow_step(command))
 
 
 if __name__ == "__main__":

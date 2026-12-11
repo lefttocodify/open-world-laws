@@ -402,6 +402,21 @@ class EntryPoint(unittest.TestCase):
         self.assertRegex(token, r"\A[0-9a-f]{32}\Z")
         self.assertEqual(lines[2:], ["  comment: Refused: ::error::x", f"::{token}::"])
 
+    def test_it_trusts_the_accounts_the_variable_lists(self) -> None:
+        jobs = load_jobs()
+        environment = {
+            "GITHUB_REPOSITORY": owl_github.REPOSITORY,
+            "OWL_REVIEWS": "on",
+            "OWL_CLAIM_BOTS": "owl-app[bot]",
+        }
+        with (
+            mock.patch.dict(os.environ, environment),
+            mock.patch.object(assignjob, "run", return_value=0) as run,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            self.assertEqual(jobs.main(["reviews"]), 0)  # type: ignore[attr-defined]
+        self.assertEqual(run.call_args.kwargs["bots"], ("owl-app[bot]",))
+
     def test_the_invited_accounts_are_numeric_ids(self) -> None:
         jobs = load_jobs()
         output = io.StringIO()
