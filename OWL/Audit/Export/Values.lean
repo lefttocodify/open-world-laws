@@ -154,8 +154,9 @@ def ruleJson {t : Topic} {c : Cell t} (w : Writers t c) (r : Rule c.Local t.Answ
 
 /-- What running a cell gives the files, on the export's date: the standard facts and the local
 facts they become, the branch that fired and its outcome, the rule's versions, the points left to
-a person, the cells it needs, the dates it covers, whether it is partial or a placeholder, and the
-jurisdictions a delegation in its answer reaches among `places`. -/
+a person, the cells it needs, the dates it covers, whether it is partial or a placeholder, the
+jurisdictions a delegation in its answer reaches among `places`, and what every branch of every
+version says, as `branchOutcomes` reads it. -/
 def cellJson (t : Topic) (c : Cell t) (w : Writers t c) (filled : Date → Given c.needs)
     (asOf : Date) (places : List String) : Json :=
   let l := c.fromStandard t.standard (filled asOf)
@@ -173,7 +174,8 @@ def cellJson (t : Topic) (c : Cell t) (w : Writers t c) (filled : Date → Given
     ("jurisdiction", .str c.jurisdiction),
     ("partial", .bool (isPartial outcome || current.any fun (_, _, o) => isPartial o)),
     ("placeholder", .bool (!current.isEmpty && current.all fun (_, _, o) => onlyGaps o)),
-    ("delegated_to", listJson stringJson reached)]
+    ("delegated_to", listJson stringJson reached),
+    ("outcomes", listJson (fun (_, _, o) => w.outcome o) (branchOutcomes c filled asOf))]
 
 /-- The topics whose scope interaction records set at each place among `places` on a date: a
 record in force reaches the place, or names it as the higher tier. -/

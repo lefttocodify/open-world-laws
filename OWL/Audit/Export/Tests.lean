@@ -9,7 +9,8 @@ checkout.
 
 The second test prints the cases of Core's `Period` as the shape of a time rate lists them, which
 are also the `case` values the export writes for a period. The first writes the board of a small
-made-up registry with `boardFile`, and prints the counts of merged and done cells.
+made-up registry with `boardFile`, and prints the counts of merged and done cells. The third
+reads made-up outcomes with `settlesOutcome`.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
 two topics:
@@ -46,7 +47,7 @@ def merged (p : Place) (topic : String) (level : Option String) (done : Bool) : 
     { folder := p.folder ++ "/Cells/Test", id := p.id ++ ":" ++ topic, jurisdiction := p.id,
       topic := topicDef topic, run := .null, localShape := .null, cases := #[], cites := #[] }
   { run, place := p, toml := .null, entry := none, sources := #[], notes := .null, level,
-    isPartial := false, placeholder := false, flags := #[], marks := #[], done,
+    isPartial := false, placeholder := false, settles := true, flags := #[], marks := #[], done,
     humanPoints := 0, sourceTier := none, since := none }
 
 /-- The cell of `topic` in `p`: what is merged there, if anything, and whether its scope is
@@ -130,5 +131,59 @@ info: hour, day, working-day (per_week), unqualified-day, week, month, year
 -/
 #guard_msgs in
 #eval periodCases
+
+/-- A shape of one kind with one key beside its type. -/
+def shapeWith (type key : String) (inner : Json) : Json :=
+  Json.mkObj [("type", .str type), (key, inner)]
+
+/-- An outcome as the export writes it, with a value when it is determined. -/
+def outcomeJson (case : String) (value : Json := .null) : Json :=
+  if case == "determined" then Json.mkObj [("case", .str case), ("value", value)]
+  else Json.mkObj [("case", .str case)]
+
+/-- A field of a structure's shape. -/
+def fieldShape (key : String) (shape : Json) : Json :=
+  Json.mkObj [("key", .str key), ("shape", shape)]
+
+/-- Log whether made-up outcomes settle an answer, one line each. -/
+def settled : CommandElabM Unit := do
+  let plain := Json.mkObj [("type", .str "integer")]
+  let pair := Json.mkObj [("type", .str "structure"), ("fields", .arr #[
+    fieldShape "minimum" (shapeWith "outcome" "item" plain),
+    fieldShape "compulsory" (shapeWith "outcome" "item" plain)])]
+  let narrowed := Json.mkObj [("type", .str "narrowed"), ("headline", plain),
+    ("effective", plain)]
+  let open' := outcomeJson "undetermined"
+  let cases : List (String × Json × Json) :=
+    [("undetermined", plain, open'),
+      ("determined number", plain, outcomeJson "determined" (natJson 18)),
+      ("no rule", plain, outcomeJson "no-rule"),
+      ("delegated", plain, outcomeJson "delegated"),
+      ("determined, every part undetermined", pair, outcomeJson "determined"
+        (Json.mkObj [("minimum", open'), ("compulsory", open')])),
+      ("determined, one part determined", pair, outcomeJson "determined"
+        (Json.mkObj [("minimum", outcomeJson "determined" (natJson 18)), ("compulsory", open')])),
+      ("narrowed, headline open, effective determined", narrowed, outcomeJson "determined"
+        (Json.mkObj [("headline", open'), ("effective", outcomeJson "determined" (natJson 1))])),
+      ("narrowed, both open", narrowed, outcomeJson "determined"
+        (Json.mkObj [("headline", open'), ("effective", open')])),
+      ("empty list of outcomes", shapeWith "list" "item" (shapeWith "outcome" "item" plain),
+        outcomeJson "determined" (.arr #[]))]
+  logInfo ("\n".intercalate (cases.map fun (name, shape, outcome) =>
+    s!"{name}: {settlesOutcome shape outcome}"))
+
+/--
+info: undetermined: false
+determined number: true
+no rule: true
+delegated: true
+determined, every part undetermined: false
+determined, one part determined: true
+narrowed, headline open, effective determined: true
+narrowed, both open: false
+empty list of outcomes: true
+-/
+#guard_msgs in
+#eval settled
 
 end OWL.Audit.Export.Tests
