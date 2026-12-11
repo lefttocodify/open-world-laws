@@ -157,9 +157,16 @@ inductive Written where
   /-- A constructor of Core's `Period` written out, with a numeral for the working days in a
   week where it takes one, such as `.year` or `.workingDay 6`. -/
   | period
+  /-- The period that a rate or a time rate is per: written out as a `period` is, and never a day
+  as the text counts it, which a duration alone counts in, since a rate per day counts no days. -/
+  | per
   /-- Any term the cell rules allow. -/
   | term
 deriving BEq, Inhabited
+
+/-- A day as the text counts it, `.unqualifiedDay`, as the report writes it: the period that a
+duration alone counts in, and that no rate or time rate is per. -/
+def durationOnly : String := "unqualified-day"
 
 /-- A structure that cells write out field by field, `{ field := value, … }`. A structure instance
 with every required field of a form is that form, and may have no field outside the form's. -/
@@ -183,7 +190,7 @@ def forms : List Form :=
    { name := "date", required := [("year", .number), ("month", .number), ("day", .number)] },
    { name := "in-force", required := [("start", .term)], optional := [("stop", .term)] },
    { name := "money", required := [("minor", .number), ("currency", .text)] },
-   { name := "rate", required := [("amount", .term), ("per", .period)] },
+   { name := "rate", required := [("amount", .term), ("per", .per)] },
    { name := "ratio", required := [("num", .number), ("den", .number)] },
    { name := "duration", required := [("count", .number), ("unit", .period)] },
    { name := "age", required := [("years", .number)], optional := [("months", .number)] },
