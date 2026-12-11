@@ -1,0 +1,10 @@
+# Spain's gender quota in the legislature cell. The Constitution of 1978, article 68 and its
+# eighth transitional provision; and the Organic Law 5/1985 on the general electoral regime,
+# article 44 bis.
+schema = "cell-toml/1"
+id = "ES:gov.legislature.gender-quota"
+topic = "gov.legislature.gender-quota"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
