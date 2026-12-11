@@ -1,0 +1,8 @@
+about = 'Names the `IO` type.'
+check = "lint"
+message = '[name] `IO` is not a name a cell may use'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def io : Type := IO Unit'

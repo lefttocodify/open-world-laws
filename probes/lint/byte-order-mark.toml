@@ -1,0 +1,8 @@
+about = 'Starts the file with a byte-order mark.'
+check = "lint"
+message = '[parse] expected token'
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = "\uFEFF"

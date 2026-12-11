@@ -1,0 +1,8 @@
+about = 'Follows `decide` with `native_decide`.'
+check = "lint"
+message = '[tactic] a proof is `by decide` or `by decide +kernel`, and nothing else'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t5 : 1 = 1 := by decide; native_decide'

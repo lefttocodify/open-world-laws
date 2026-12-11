@@ -1,0 +1,8 @@
+about = 'Calls a Lean function on a literal through a field access, `"abc".length`.'
+check = "lint"
+message = '[name] `.length` is not a name that Core, the topics or the cell declares'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def fl : Nat := "abc".length'

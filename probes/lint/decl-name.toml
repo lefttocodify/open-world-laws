@@ -1,0 +1,8 @@
+about = 'Writes `decl_name%`.'
+check = "lint"
+message = '[name] `Lean.Name` is not a name a cell may use'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def dn : Lean.Name := decl_name%'

@@ -1,0 +1,8 @@
+about = 'States a case with `unsafeCast`.'
+check = "lint"
+message = '[name] `unsafeCast` is not a name a cell may use'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t14 : (unsafeCast 1 : Nat) = 1 := by decide'

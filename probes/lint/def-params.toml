@@ -1,0 +1,8 @@
+about = 'Declares a definition with a parameter.'
+check = "lint"
+message = '[declaration] a definition takes no parameters; write a function as `fun x => …`'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def dp (n : Nat) : Nat := n'

@@ -1,0 +1,8 @@
+about = 'Declares a `scoped notation`.'
+check = "lint"
+message = "[command] `scoped` (notation) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'scoped notation "zz" => 1'

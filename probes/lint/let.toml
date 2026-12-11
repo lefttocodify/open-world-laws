@@ -1,0 +1,8 @@
+about = 'Writes a `let`.'
+check = "lint"
+message = "[term] `let` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def ll : Nat := let x := 1; x'

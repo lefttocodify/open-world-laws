@@ -1,0 +1,8 @@
+about = 'Applies a function with `<|`.'
+check = "lint"
+message = "[term] `id` (term_<|_) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def pp : Nat := id <| 1'

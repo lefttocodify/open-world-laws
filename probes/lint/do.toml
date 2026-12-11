@@ -1,0 +1,8 @@
+about = 'Writes a `do` block.'
+check = "lint"
+message = '[term] `do` is not allowed'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def dd : Nat := Id.run do pure 1'

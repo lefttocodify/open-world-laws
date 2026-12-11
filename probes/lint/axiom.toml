@@ -1,0 +1,8 @@
+about = 'Declares a new `axiom`.'
+check = "lint"
+message = "[command] `axiom` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'axiom ax : False'

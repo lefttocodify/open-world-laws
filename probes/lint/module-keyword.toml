@@ -1,0 +1,8 @@
+about = 'Starts the file with the `module` keyword.'
+check = "lint"
+message = '[import] `module` is not used in this package'
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = 'module'

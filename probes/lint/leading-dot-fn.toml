@@ -1,0 +1,8 @@
+about = 'Writes a function with `·`, `(·.length)`.'
+check = "lint"
+message = '[name] `.length` is not a name that Core, the topics or the cell declares'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def ldf : String → Nat := (·.length)'

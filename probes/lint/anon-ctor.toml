@@ -1,0 +1,8 @@
+about = 'Writes a citation with the anonymous constructor, `⟨…⟩`.'
+check = "lint"
+message = "[term] an anonymous constructor `⟨…⟩` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def ac : Cite := ⟨"ZZ", "wage-act/3", "2026-01-01", "en", "The minimum wage"⟩'

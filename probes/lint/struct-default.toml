@@ -1,0 +1,11 @@
+about = "Gives a structure's field a default value."
+check = "lint"
+message = '[declaration] a field has no default; the facts are written in full'
+
+[[change]]
+file = "Local.lean"
+at = "end"
+text = '''
+structure Y where
+  a : Nat := 1
+'''

@@ -1,0 +1,8 @@
+about = "Writes a definition's value with a tactic block, `by exact 1`."
+check = "lint"
+message = '[tactic] `exact` (exact) is not allowed'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def bd : Nat := by exact 1'

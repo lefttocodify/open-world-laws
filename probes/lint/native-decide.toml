@@ -1,0 +1,8 @@
+about = 'Proves a case with `native_decide`, which trusts the compiler.'
+check = "lint"
+message = '[tactic] `native_decide` (nativeDecide) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t1 : 1 = 1 := by native_decide'

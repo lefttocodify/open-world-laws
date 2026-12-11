@@ -1,0 +1,8 @@
+about = "Adds a file that no cell holds to the cell's folder."
+check = "lint"
+message = "[file] the lint does not know this file; docs/lint.md lists the files each folder may hold"
+
+[[change]]
+file = "Extra.lean"
+at = "file"
+text = "-- A file the lint gives no role to."

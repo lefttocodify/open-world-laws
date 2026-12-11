@@ -1,0 +1,8 @@
+about = 'Names a definition `«#eval»`, between guillemets.'
+check = "lint"
+message = '[name] `#eval` is not a plain name'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def «#eval» : Nat := 1'

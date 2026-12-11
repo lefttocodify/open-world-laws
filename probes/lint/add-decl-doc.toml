@@ -1,0 +1,8 @@
+about = 'Adds a doc comment to a declaration with `add_decl_doc`.'
+check = "lint"
+message = "[parse] unexpected token 'add_decl_doc'; expected command"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'add_decl_doc s3'

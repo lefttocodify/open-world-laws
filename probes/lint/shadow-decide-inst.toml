@@ -1,0 +1,8 @@
+about = "Declares `instDecidableEqNat`, the name of one of Lean's instances."
+check = "lint"
+message = '[shadow] `instDecidableEqNat` would shadow [`instDecidableEqNat`]'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def instDecidableEqNat : Nat := 1'

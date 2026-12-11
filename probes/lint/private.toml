@@ -1,0 +1,8 @@
+about = 'Declares a `private` definition.'
+check = "lint"
+message = "[modifier] `private` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'private def pv : Nat := 1'

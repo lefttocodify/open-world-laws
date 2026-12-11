@@ -1,0 +1,8 @@
+about = "Leaves a definition's value as `sorry`."
+check = "lint"
+message = "[term] `sorry` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def st : Nat := sorry'

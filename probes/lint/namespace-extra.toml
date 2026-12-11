@@ -1,0 +1,12 @@
+about = "Declares a definition in Core's namespace, after the cell's namespace ends."
+check = "lint"
+message = '[namespace] a file opens one namespace'
+
+[[change]]
+file = "Encoding.lean"
+at = "after"
+text = '''
+namespace OWL
+def Date.evil : Nat := 1
+end OWL
+'''

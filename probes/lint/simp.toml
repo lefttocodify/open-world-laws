@@ -1,0 +1,8 @@
+about = 'Proves a case with `simp`, a tactic outside the list.'
+check = "lint"
+message = '[tactic] `simp` (simp) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t8 : 1 = 1 := by simp'

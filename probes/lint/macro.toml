@@ -1,0 +1,8 @@
+about = 'Declares a `macro`.'
+check = "lint"
+message = "[command] `macro` (macro) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'macro "zz" : term => `(1)'

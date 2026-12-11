@@ -1,0 +1,8 @@
+about = 'Proves a case with `decide +kernel +native`.'
+check = "lint"
+message = '[tactic] `decide` takes no option but `+kernel`'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t3 : 1 = 1 := by decide +kernel +native'

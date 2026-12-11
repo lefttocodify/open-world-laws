@@ -1,0 +1,8 @@
+about = "Writes a tactic block in a case's statement."
+check = "lint"
+message = '[tactic] `exact` (exact) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem ts : (by exact (1 = 1) : Prop) := by decide'

@@ -1,0 +1,8 @@
+about = 'Runs code while the cell is compiled, with `run_cmd`.'
+check = "lint"
+message = "[command] `run_cmd` (runCmd) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'run_cmd pure ()'

@@ -1,0 +1,8 @@
+about = 'Declares an `instance`.'
+check = "lint"
+message = "[command] `instance` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'instance : Inhabited Cite := ⟨s3⟩'

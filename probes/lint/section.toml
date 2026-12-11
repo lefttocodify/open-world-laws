@@ -1,0 +1,12 @@
+about = 'Opens a `section`.'
+check = "lint"
+message = "[command] `section` (section) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+section
+def sx : Nat := 1
+end
+'''

@@ -1,0 +1,8 @@
+about = "Declares a name in Core's namespace with `_root_`."
+check = "lint"
+message = '[name] `_root_.OWL.evil` is not a plain name'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def _root_.OWL.evil : Nat := 1'

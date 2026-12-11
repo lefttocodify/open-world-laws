@@ -1,0 +1,8 @@
+about = 'Calls `dbgTraceIfShared` inside a type ascription.'
+check = "lint"
+message = '[name] `dbgTraceIfShared` is not a name a cell may use'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def tc : Nat := (dbgTraceIfShared "x" 1 : Nat)'

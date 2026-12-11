@@ -1,0 +1,8 @@
+about = 'Sets an option inside a term.'
+check = "lint"
+message = "[term] `set_option` (set_option) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def sot : Nat := set_option maxRecDepth 9 in 1'

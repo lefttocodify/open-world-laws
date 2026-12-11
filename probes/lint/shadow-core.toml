@@ -1,0 +1,8 @@
+about = "Declares `Cite`, which shadows Core's."
+check = "lint"
+message = '[shadow] `Cite` would shadow [`OWL.Cite`]'
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def Cite : Type := Nat'

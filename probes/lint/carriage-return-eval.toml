@@ -1,0 +1,8 @@
+about = 'Hides `#eval` after a carriage return.'
+check = "lint"
+message = "[command] `#eval` (eval) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = "\r#eval IO.println \"x\""

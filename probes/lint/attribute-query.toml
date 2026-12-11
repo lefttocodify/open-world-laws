@@ -1,0 +1,20 @@
+about = "Adds a query whose definition takes an attribute the library rules do not allow: `export`, which gives it a symbol that C code can call."
+check = "lint"
+message = "[attribute] `@[export]` is not among the attributes Core, topics and queries use"
+kind = "query"
+
+[[change]]
+path = "OWL/Queries/ZZ/Probe.lean"
+at = "file"
+text = '''
+import OWL.Core
+
+/-! # A query with an attribute the library rules do not allow -/
+
+namespace OWL.Queries.ZZ.Probe
+
+/-- A number, exported to C. -/
+@[export owl_probe_number]
+def number : Nat := 1
+
+end OWL.Queries.ZZ.Probe'''

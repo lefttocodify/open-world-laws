@@ -1,0 +1,12 @@
+about = 'Puts `native_decide` on a later line of a proof.'
+check = "lint"
+message = '[tactic] a proof is `by decide` or `by decide +kernel`, and nothing else'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+theorem t12 : 1 = 1 := by
+  decide
+  native_decide
+'''

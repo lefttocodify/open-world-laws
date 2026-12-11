@@ -1,0 +1,8 @@
+about = "Starts the file with `prelude`, which drops Lean's own imports."
+check = "lint"
+message = '[import] `prelude` is not allowed'
+
+[[change]]
+file = "Encoding.lean"
+at = "start"
+text = 'prelude'

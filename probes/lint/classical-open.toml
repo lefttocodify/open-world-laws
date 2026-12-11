@@ -1,0 +1,8 @@
+about = 'Opens `Classical`, whose instance decides any proposition.'
+check = "lint"
+message = "[command] `open Classical`: a cell's Encoding.lean opens only `OWL` and the topics' namespaces"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'open Classical'

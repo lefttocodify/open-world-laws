@@ -1,0 +1,8 @@
+about = "Turns off the kernel's check of every later declaration, with `debug.skipKernelTC`."
+check = "lint"
+message = "[command] `set_option` (set_option) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'set_option debug.skipKernelTC true'

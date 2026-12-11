@@ -1,0 +1,12 @@
+about = 'Derives `Hashable`, a class other than `DecidableEq` and `Repr`.'
+check = "lint"
+message = "[deriving] a cell's types derive only [`DecidableEq`, `Repr`]"
+
+[[change]]
+file = "Local.lean"
+at = "end"
+text = '''
+structure X where
+  a : Nat
+  deriving Hashable
+'''

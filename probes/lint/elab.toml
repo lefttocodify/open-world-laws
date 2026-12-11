@@ -1,0 +1,8 @@
+about = 'Declares an `elab`, whose code runs when the command is elaborated.'
+check = "lint"
+message = "[command] `elab` (elab) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'elab "zz" : command => pure ()'

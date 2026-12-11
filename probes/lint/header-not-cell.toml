@@ -1,0 +1,16 @@
+about = "Declares `cell` through an abbreviation of `Cell topic`, which Lean accepts and the lint cannot read as a header."
+check = "lint"
+message = "[header] `cell` is declared `def cell : Cell topic`, where `topic` is the topic's, from its module"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '''
+/-- Zedland's minimum-wage cell. The standard worker is in no exception. -/
+def cell : Cell topic :='''
+text = '''
+/-- A cell of the topic, by another name. -/
+abbrev Mine : Type 1 := Cell topic
+
+/-- Zedland's minimum-wage cell. The standard worker is in no exception. -/
+def cell : Mine :='''

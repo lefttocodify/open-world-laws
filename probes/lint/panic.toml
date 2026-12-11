@@ -1,0 +1,8 @@
+about = 'Writes `panic!`.'
+check = "lint"
+message = "[term] `panic!` (panic) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'def pn : Nat := panic! "x"'

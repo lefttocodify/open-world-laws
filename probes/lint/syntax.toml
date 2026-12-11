@@ -1,0 +1,8 @@
+about = 'Declares new `syntax`.'
+check = "lint"
+message = "[command] `syntax` (syntax) is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = 'syntax "zz" : term'

@@ -1,0 +1,8 @@
+about = 'Proves a case with the term `rfl` instead of a tactic.'
+check = "lint"
+message = '[proof] a case is proved by `by decide` or `by decide +kernel`'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t9 : 1 = 1 := rfl'

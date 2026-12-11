@@ -1,0 +1,9 @@
+about = "Writes the minor units of an amount as a sum, not a numeral."
+check = "lint"
+message = "[literal] `minor` of a money is written as a number"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "{ minor := 1250, currency := \"ZZD\" }"
+text = "{ minor := 1200 + 50, currency := \"ZZD\" }"

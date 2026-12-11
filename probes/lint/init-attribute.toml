@@ -1,0 +1,8 @@
+about = 'Runs code when the module is loaded, with `@[init]`.'
+check = "lint"
+message = "[modifier] an attribute `@[…]` is not allowed in a cell's Encoding.lean"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '@[init] def ini : Nat := 1'
