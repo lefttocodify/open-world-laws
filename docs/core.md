@@ -2,7 +2,7 @@
 
 Core is the set of shared types that every topic and every cell builds on. It lives in `OWL/Core/`, one idea per file, and `OWL/Core.lean` imports every module. Core imports only other Core modules and Lean's own prelude: never Lean's meta-programming library, which only the checks in `OWL/Audit/` may import.
 
-This is Core 0.10, tagged `core-v0.10.0`: the version the pilot and the closed beta are built on. Core 0.9 (`core-v0.9.0`) was the first Core that all 43 launch topics were defined on; 0.10 makes the six changes those topics showed were needed before cells for a real country are written. Its names can still change, by proposal, until Core 1.0, and a pull request that changes one migrates every cell that uses it. Below, "Core v0" names the first version of this Core, as the plan sketched it.
+This is Core 0.11, tagged `core-v0.11.0`: the version the pilot and the closed beta are built on. Core 0.9 (`core-v0.9.0`) was the first Core that all 43 launch topics were defined on; 0.10 (`core-v0.10.0`) made the six changes those topics showed were needed before cells for a real country are written; and 0.11 adds a day as the text counts it, `Period.unqualifiedDay`, which the first cells for a real country showed was needed. No cell changes for it, but a new constructor breaks any match on `Period` that lists its constructors, so Core takes a new minor version. Its names can still change, by proposal, until Core 1.0, and a pull request that changes one migrates every cell that uses it. Below, "Core v0" names the first version of this Core, as the plan sketched it.
 
 ## What each type is for
 
