@@ -22,12 +22,14 @@ may be either kind of day.
 
 A `TimeRate` is a length of time per period, such as 40 hours a week of work or 30 calendar days
 a year of leave. Two time rates mean the same when their lengths do and they are per the same
-period; a query that compares hours a day with hours a week states its own assumptions.
+period; a query that compares hours a day with hours a week states its own assumptions. Its length
+may be in days as the text counts them, such as 30 days of leave a year, but it is never per such
+a day: 10 hours in a day is per `day`, whichever day it is.
 
 What a later lint relies on: a duration in a cell is a literal structure instance with a numeral
 for `count` and one of the periods for `unit`, so the number check can find it in the quoted text.
 A time rate is a literal structure instance whose `amount` is such a duration and whose `per` is a
-period.
+period other than `unqualifiedDay`.
 -/
 
 namespace OWL
@@ -121,7 +123,8 @@ end Duration
 structure TimeRate where
   /-- The length of time. -/
   amount : Duration
-  /-- The period it is per. -/
+  /-- The period it is per. A day here is `day`, whichever day it is, unless the text says working
+  days, and never `unqualifiedDay`: a time rate per day counts no days. -/
   per : Period
   deriving DecidableEq, Repr
 
@@ -134,13 +137,13 @@ instance : HasBlockers TimeRate := HasBlockers.plain TimeRate
 /-- Time rates mean the same when their lengths do and they are per the same period. -/
 instance : Same TimeRate := ⟨fun a b => a.amount.equal b.amount && a.per == b.per⟩
 
-/-- Fifteen days as the text counts them are not the same answer as fifteen calendar days, and a
-time rate per such a day is not the same as one per calendar day. -/
+/-- Fifteen days as the text counts them are not the same answer as fifteen calendar days, and
+leave of thirty such days a year is not the same as thirty calendar days a year. -/
 theorem days_as_counted_are_not_calendar_days :
     Same.same ({ count := 15, unit := .unqualifiedDay } : Duration)
       { count := 15, unit := .day } = false ∧
-    Same.same ({ amount := { count := 8, unit := .hour }, per := .unqualifiedDay } : TimeRate)
-      { amount := { count := 8, unit := .hour }, per := .day } = false := by
+    Same.same ({ amount := { count := 30, unit := .unqualifiedDay }, per := .year } : TimeRate)
+      { amount := { count := 30, unit := .day }, per := .year } = false := by
   decide
 
 end OWL

@@ -38,7 +38,8 @@ structure Money where
 structure Rate where
   /-- The amount. -/
   amount : Money
-  /-- The period it is per. -/
+  /-- The period it is per. A day here is `day`, whichever day it is, unless the text says working
+  days, and never `unqualifiedDay`: a wage per day counts no days. -/
   per : Period
   deriving DecidableEq, Repr
 
