@@ -1,10 +1,10 @@
 """Tests for the mutation check: its changes, how it makes them, and how it judges each.
 
-The cell is Zedland's minimum-wage cell: its Encoding.lean as the repository holds it, and
-the example report of lint-report/1, which the lint wrote over it. Zedland and its law are
-invented. No test runs the lint or lake: a fake lint reads each amount and date back from
-a copy's text at the places the example gives, and the end of each negated condition, and a
-fake build answers as a test says.
+The cell is Zedland's minimum-wage cell: its Encoding.lean and cell.toml as the repository
+holds them, and the example report of lint-report/1, which the lint wrote over it. Zedland
+and its law are invented. No test runs the lint or lake: a fake lint reads each amount and
+date back from a copy's text at the places the example gives, and the end of each negated
+condition, and a fake build answers as a test says.
 """
 
 from __future__ import annotations
@@ -32,6 +32,9 @@ ENCODING = owl_cells.ENCODING
 TEXT = (owl_cells.ROOT / ENCODING).read_text(encoding="utf-8")
 CELLS = f"{FOLDER}/Cases.lean"
 REVIEW = f"{FOLDER}/reviews/1/Cases.lean"
+TOML = f"{FOLDER}/cell.toml"
+TOML_TEXT = (owl_cells.ROOT / TOML).read_text(encoding="utf-8")
+FIRST_DAY = 'covers_from = "2026-01-01"'
 MODULE = "OWL.World.ZZ.Cells.LaborMinimumWage"
 CELL_ID = "ZZ:labor.minimum-wage"
 APPRENTICE = "l.apprentice"
@@ -238,6 +241,27 @@ class Changing(unittest.TestCase):
         self.assertIn("{ year := 2026, month := 1, day := 2 }", lines[70])
         self.assertIn("{ year := 2026, month := 1, day := 2 }", lines[98])
 
+    def test_the_cells_first_day_moves_covers_from_too(self) -> None:
+        [change] = [c for c in mutants.plan(example(), TEXT)[0] if c.edit.place == at(71, 18)]
+        self.assertEqual(
+            mutants.covered(TOML_TEXT, change),
+            TOML_TEXT.replace(FIRST_DAY, 'covers_from = "2026-01-02"'),
+        )
+
+    def test_only_the_first_versions_day_moves_the_cells(self) -> None:
+        moving = [c.edit.place for c in mutants.plan(example(), TEXT)[0] if c.moves_cell]
+        self.assertEqual(moving, [at(71, 18)])
+
+    def test_a_cell_toml_that_does_not_give_the_day_on_one_line_is_refused(self) -> None:
+        [change] = [c for c in mutants.plan(example(), TEXT)[0] if c.edit.place == at(71, 18)]
+        for text in (
+            TOML_TEXT.replace(FIRST_DAY, 'covers_from = "2025-12-31"'),
+            TOML_TEXT.replace(FIRST_DAY, f"# {FIRST_DAY}"),
+            f"{TOML_TEXT}{FIRST_DAY}\n",
+        ):
+            with self.subTest(text=text), self.assertRaisesRegex(MutantError, FIRST_DAY):
+                mutants.covered(text, change)
+
     def test_a_day_rolls_over_a_month_and_a_year(self) -> None:
         text = "def x : Date := { year := 2026, month := 12, day := 31 }\n"
         edit = Edit(at(1, 17, "x"), mutants.DATE, "2026-12-31", "2027-01-01")
@@ -348,6 +372,7 @@ class Mutating(unittest.TestCase):
             "lakefile.toml": 'name = "OpenWorldLaws"\n',
             "lean-toolchain": "leanprover/lean4:v4.36.0\n",
             ENCODING: TEXT,
+            TOML: TOML_TEXT,
             CELLS: "-- the author's cases\n",
             REVIEW: "-- the review's cases\n",
             "tools/not-copied.py": "",
@@ -360,6 +385,7 @@ class Mutating(unittest.TestCase):
         self.work = self.place / "work"
         self.builds: list[tuple[str, tuple[str, ...]]] = []
         self.linted: list[str] = []
+        self.tomls: dict[str, str] = {}
         self.fails: Callable[[Path, Sequence[str]], bool] = lambda folder, modules: (
             folder.name != "base" and modules != [f"{MODULE}.Encoding"]
         )
@@ -370,6 +396,7 @@ class Mutating(unittest.TestCase):
 
     def lint(self, folder: Path) -> lintreport.Report:
         self.linted.append(folder.name)
+        self.tomls[folder.name] = (folder / TOML).read_text(encoding="utf-8")
         return lintreport.parse(self.lint_reads((folder / ENCODING).read_text(encoding="utf-8")))
 
     def build(self, folder: Path, modules: Sequence[str]) -> Built:
@@ -416,6 +443,30 @@ class Mutating(unittest.TestCase):
         self.assertIn(f"  SURVIVED  {survivor}", result.lines())
         self.assertIn("  7 caught, 1 survived", result.lines())
         self.assertEqual(mutants.word([result, mutants.Result(FOLDER)]), mutants.SURVIVED)
+
+    def test_the_copy_that_moves_the_cells_first_day_gives_it_in_cell_toml(self) -> None:
+        result = self.mutate()
+        self.assertEqual(result.word, mutants.CAUGHT)
+        moved = {name: text for name, text in self.tomls.items() if text != TOML_TEXT}
+        self.assertEqual(
+            list(moved.values()), [TOML_TEXT.replace(FIRST_DAY, 'covers_from = "2026-01-02"')]
+        )
+        [name] = moved
+        self.assertTrue(result.endings[int(name) - 1].change.moves_cell)
+        self.assertEqual((self.source / TOML).read_text(encoding="utf-8"), TOML_TEXT)
+
+    def test_a_cell_toml_that_does_not_give_the_first_day_leaves_that_change_unmade(
+        self,
+    ) -> None:
+        (self.source / TOML).write_text(
+            TOML_TEXT.replace(FIRST_DAY, 'covers_from = "2025-12-31"'), encoding="utf-8"
+        )
+        result = self.mutate()
+        [unmade] = [e for e in result.endings if e.ending == mutants.NOT_MADE]
+        self.assertTrue(unmade.change.moves_cell)
+        self.assertEqual(unmade.reason, f"cell.toml does not give {FIRST_DAY} on one line")
+        self.assertEqual(result.word, mutants.UNJUDGED)
+        self.assertEqual(len(self.linted), 1 + 7)
 
     def test_a_change_the_lint_does_not_read_was_not_made(self) -> None:
         self.lint_reads = lambda text: read_back(TEXT)
