@@ -22,7 +22,7 @@ Each merge gives a new cell file from the old one:
 A merged source guide or interaction record adds an entry to its jurisdiction's file,
 and so does the importer of a publisher's texts, which is merged in the text mirror and
 entered by a maintainer. A person decides three more changes, each made with a
-maintainer's command:
+maintainer's command (owllib.ledgerjob):
 
 - after a revert, every entry the reverted merge made is withdrawn, and each revision's
   level is worked out again from the reviews that still stand;
