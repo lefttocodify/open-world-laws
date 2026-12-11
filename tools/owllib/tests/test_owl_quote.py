@@ -10,9 +10,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from owllib import checks
+from owllib import checks, mirror
+from owllib.checks import quote
 from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome
 from owllib.gitdata import Repository
+from owllib.pin import Pin
 from owllib.tests import owl_cells, owl_testing
 from owllib.tests.owl_cells import cell_of, citation, report
 from owllib.tests.test_owl_schema import (
@@ -43,6 +45,27 @@ WAGE_2026, WAGE_2027 = 0, 2
 ANNULLED = citation("archives-act/3", "2024-07-01", "A fee of 5 is charged for each copy")
 SPENT = citation("archives-act/5", "2024-07-01", "Records transferred to the archives office")
 REPEALED = citation("wage-act/5", "2026-07-01", "Repealed by the Wage Amendment Act 2026.")
+# In the fixture with markers: the wordings of Zedland's Archives Act, section 6, on either
+# side of a marker from 2025-07-01, and the wording of section 8 before the marker from
+# 2026-07-01 that is its last version.
+BEFORE_MARKER = citation(
+    "archives-act/6", "2024-07-01", "may charge a fee of 10 crowns for each copy"
+)
+AFTER_MARKER = citation(
+    "archives-act/6", "2026-01-01", "may charge a fee of 12 crowns for each copy"
+)
+BEFORE_LAST_MARKER = citation(
+    "archives-act/8", "2024-07-01", "keeps a reading room where any person may read the records"
+)
+# A relation that rests on the marker of section 6.
+MARKED = RELATION.replace('"wage-act/3"', '"archives-act/6"').replace(
+    '"2026-01-01"', '"2025-07-01"'
+)
+MARKER_PROBLEM = (
+    "cites ZZ/archives-act/6@2025-07-01.en.md, a marker: the pinned text mirror holds no "
+    "wording of the provision from 2025-07-01 until its next version, of 2026-01-01, so there "
+    "is nothing to quote"
+)
 
 
 class Quote(unittest.TestCase):
@@ -55,7 +78,12 @@ class Quote(unittest.TestCase):
         self.folder.cleanup()
 
     def check(
-        self, files: Mapping[str, str | bytes | None], *, everything: bool = False
+        self,
+        files: Mapping[str, str | bytes | None],
+        *,
+        everything: bool = False,
+        texts: Path = owl_testing.FIXTURE,
+        pinned: Pin = owl_testing.FIXTURE_PIN,
     ) -> Outcome:
         owl_testing.git(self.repo, "checkout", "--quiet", "--detach", self.base)
         head = owl_testing.commit(self.repo, files, "change")
@@ -64,8 +92,8 @@ class Quote(unittest.TestCase):
             Repository(self.repo),
             self.base,
             head,
-            mirror_folder=owl_testing.FIXTURE,
-            pinned=owl_testing.FIXTURE_PIN,
+            mirror_folder=texts,
+            pinned=pinned,
             everything=everything,
             lint_report=owl_testing.LINT_PASSED,
         )
@@ -99,6 +127,16 @@ class Quote(unittest.TestCase):
             "cites ZZ/archives-act/4@2024-07-01.en.md, whose text was taken down on 2026-12-10",
             result.problems[0],
         )
+
+    def test_a_quote_from_a_marker(self) -> None:
+        def check(relation: str) -> Outcome:
+            files = {HARBOUR_PATH: harbour(relation)}
+            return self.check(files, texts=owl_testing.MARKERS, pinned=owl_testing.MARKERS_PIN)
+
+        self.assertEqual(check(RELATION).status, PASSED)
+        result = check(MARKED)
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(result.problems, (f"{HARBOUR_PATH}: {MARKER_PROBLEM}",))
 
     def test_a_quote_that_is_not_in_the_snapshot(self) -> None:
         result = self.check({HARBOUR_PATH: harbour(RELATION.replace("12.50", "21.50"))})
@@ -305,6 +343,9 @@ class CellQuotes(owl_cells.ReportTest):
             (f"{owl_cells.INTERACTIONS}: the lint's report says nothing about this file",),
         )
 
+    def test_not_held_is_no_status_of_a_provision(self) -> None:
+        self.assertNotIn(mirror.NOT_HELD, quote.NOT_IN_FORCE)
+
     def test_without_a_report_the_check_fails(self) -> None:
         owl_testing.git(self.repo, "checkout", "--quiet", "--detach", self.base)
         head = owl_testing.commit(self.repo, owl_cells.CELL, "change")
@@ -321,6 +362,110 @@ class CellQuotes(owl_cells.ReportTest):
         result = checks.run(context, ["quote"])[0]
         self.assertEqual(result.status, FAILED)
         self.assertEqual(result.problems, (f"there is no lint report at {missing}",))
+
+
+class MarkerQuotes(owl_cells.ReportTest):
+    """The example cell read against the fixture with markers, in which it still passes."""
+
+    check_name = "quote"
+    texts = owl_testing.MARKERS
+    pinned = owl_testing.MARKERS_PIN
+
+    def rests_on(self, cited: dict[str, object], branch: int, start: str | None = None) -> Outcome:
+        """Run the check with `cited` added to a general branch, and its version's start moved."""
+        data = report()
+        cell = cell_of(data)
+        cell["citations"].append(cited)
+        cell["branches"][branch]["basis"].append(len(cell["citations"]) - 1)
+        if start is not None:
+            version = IN_2026 if branch == STATUTORY_2026 else FROM_2027
+            cell["versions"][version]["in_force"]["start"] = start
+        return self.run_check(data)
+
+    def test_the_example_cell_quotes_its_snapshots(self) -> None:
+        result = self.run_check()
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+
+    def test_a_citation_of_a_marker_between_two_wordings(self) -> None:
+        data = report()
+        cell_of(data)["citations"][WAGE_2026].update(
+            provision="archives-act/6", version="2025-07-01"
+        )
+        result = self.run_check(data)
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(result.problems, (f"{owl_cells.ENCODING}:19:3: {MARKER_PROBLEM}",))
+        self.assertEqual(result.flags, ())
+
+    def test_a_citation_of_a_marker_that_is_the_last_version(self) -> None:
+        data = report()
+        cell_of(data)["citations"][WAGE_2027].update(
+            provision="archives-act/8", version="2026-07-01"
+        )
+        result = self.run_check(data)
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(
+            result.problems,
+            (
+                f"{owl_cells.ENCODING}:29:3: cites ZZ/archives-act/8@2026-07-01.en.md, a marker: "
+                "the pinned text mirror holds no wording of the provision from 2026-07-01 on, so "
+                "there is nothing to quote",
+            ),
+        )
+        self.assertEqual(result.flags, ())
+
+    def test_the_wording_before_a_marker_on_a_day_the_marker_covers(self) -> None:
+        result = self.rests_on(BEFORE_MARKER, STATUTORY_2026, start="2025-09-01")
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites ZZ/archives-act/6@2024-07-01.en.md, a wording "
+                "that a marker ends on 2025-07-01: the pinned text mirror holds no wording of the "
+                "provision from 2025-07-01 until its next version, of 2026-01-01, and the version "
+                "of the rule it supports starts on 2025-09-01",
+            ),
+        )
+
+    def test_the_wording_before_a_marker_on_the_marker_s_own_day(self) -> None:
+        result = self.rests_on(BEFORE_MARKER, STATUTORY_2026, start="2025-07-01")
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertIn("a wording that a marker ends on 2025-07-01", result.flags[0])
+
+    def test_the_wording_before_a_marker_after_the_next_wording_came_in(self) -> None:
+        result = self.rests_on(BEFORE_MARKER, STATUTORY_2027)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites ZZ/archives-act/6@2024-07-01.en.md, a wording "
+                "that a marker ends on 2025-07-01: the pinned text mirror holds no wording of the "
+                "provision from 2025-07-01 until its next version, of 2026-01-01, and the version "
+                "of the rule it supports starts on 2027-01-01",
+            ),
+        )
+
+    def test_the_wording_before_a_marker_that_is_the_last_version(self) -> None:
+        result = self.rests_on(BEFORE_LAST_MARKER, STATUTORY_2027)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{owl_cells.ENCODING}:200:3: cites ZZ/archives-act/8@2024-07-01.en.md, a wording "
+                "that a marker ends on 2026-07-01: the pinned text mirror holds no wording of the "
+                "provision from 2026-07-01 on, and the version of the rule it supports starts on "
+                "2027-01-01",
+            ),
+        )
+
+    def test_the_wording_before_a_marker_for_a_version_that_starts_before_it(self) -> None:
+        for cited in (BEFORE_MARKER, BEFORE_LAST_MARKER):
+            with self.subTest(provision=cited["provision"]):
+                result = self.rests_on(cited, STATUTORY_2026, start="2025-01-01")
+                self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+
+    def test_the_wording_after_a_marker(self) -> None:
+        result = self.rests_on(AFTER_MARKER, STATUTORY_2027)
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
 
 
 if __name__ == "__main__":

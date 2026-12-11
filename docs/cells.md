@@ -135,6 +135,8 @@ The first version starts on the cell's first day, each later one starts the day 
 
 A version cites each provision in the wording in force on the version's first day. A new version is needed when the answer changes, or when the words a citation quotes change or move to another provision. A later wording of a cited provision that keeps the quoted words needs no new version, and the notes say that the words stayed: Spain's age-of-majority cell, `OWL/World/ES/Cells/CivicAgeOfMajority`, cites article 9.1 of the Civil Code in its wording of 1974 until the version that starts in 2021, across seven later wordings of the article that left the sentence as it was.
 
+Some versions of a provision in the mirror are markers. A marker is a snapshot whose `status` is `not-held`, with no title and no text: the mirror holds no wording of the provision from its date until the provision's next version, because the publisher's page does not say which wording was in force on those days. A cell cannot cite a marker. A version whose first day falls on the days a marker covers cannot cite that provision: its notes say so, and the provision is a text the mirror does not hold for those days, which [find-sources](../skills/find-sources/SKILL.md) says how to treat. Section 6 of Zedland's Archives Act, in the mirror from its commit 8fda205, has a wording from 1 July 2024, a marker from 1 July 2025 and a wording from 1 January 2026: a version that starts between 1 July and 31 December 2025 cites neither wording of section 6.
+
 ### Exceptions on local facts, and a point left to a person
 
 From the same file. An exception says when it applies, from the local facts, and the general branch answers when no exception does. `fromStandard` puts the standard worker in no exception.
@@ -446,6 +448,8 @@ A case that does not hold fails with "Tactic `decide` proved that the propositio
 | You wrote | Check | Write instead |
 | --- | --- | --- |
 | A quote that is not word for word in its snapshot, or has fewer than 20 characters | `quote` fails | The words copied from the snapshot, enough of them to be found only there |
+| A citation of a marker, a snapshot whose `status` is `not-held` and which holds no wording | `quote` fails | No citation of that provision for the days the marker covers: the notes say so, and the provision is a text the mirror does not hold for those days |
+| A citation of the wording before a marker, in a version that starts on or after the marker's date | `quote` flags it for a person, and does not fail | For a version that starts on the days the marker covers, no citation of that provision, as above; for one that starts on or after the date of the wording after the marker, that wording |
 | Fewer than 5 cases, or a determined branch that no case exercises | `cases` fails | The missing cases |
 | A figure that no quote is seen to state, as when the text gives it in words no table reads | `number` flags it for a person, and does not fail | Nothing, if the figure is right: say in the pull request why |
 | A change outside the cell's folder | `scope` fails | Only the cell's folder |

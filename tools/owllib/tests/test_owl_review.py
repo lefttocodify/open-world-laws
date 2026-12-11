@@ -149,7 +149,13 @@ def review_files(
 
 
 class Harness(unittest.TestCase):
-    """A repository whose main holds Zedland and the cell, and a review on top."""
+    """A repository whose main holds Zedland and the cell, and a review on top.
+
+    The check reads the mirror fixture `texts` at its pin, `pinned`.
+    """
+
+    texts = owl_testing.FIXTURE
+    pinned = owl_testing.FIXTURE_PIN
 
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
@@ -184,8 +190,8 @@ class Harness(unittest.TestCase):
             Repository(self.repo),
             self.main,
             head,
-            mirror_folder=owl_testing.FIXTURE,
-            pinned=owl_testing.FIXTURE_PIN,
+            mirror_folder=self.texts,
+            pinned=self.pinned,
             everything=everything,
             kind=kind,
             lint_report=path,
@@ -288,6 +294,30 @@ class Review(Harness):
         self.assert_problem(
             result, "provisions lists ZZ/wage-act/8@2026-01-01.en.md, which the pinned mirror lacks"
         )
+
+    def test_a_provision_that_is_a_marker(self) -> None:
+        self.texts, self.pinned = owl_testing.MARKERS, owl_testing.MARKERS_PIN
+        result = self.run_check()
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        for provision, version, days in (
+            (
+                "archives-act/6",
+                "2025-07-01",
+                "from 2025-07-01 until its next version, of 2026-01-01",
+            ),
+            ("archives-act/8", "2026-07-01", "from 2026-07-01 on"),
+        ):
+            listed = {"jurisdiction": "ZZ", "provision": provision, "version": version}
+
+            def add(data: dict[str, Any], listed: dict[str, str] = listed) -> None:
+                data["provisions"].append({**listed, "language": "en"})
+
+            with self.subTest(provision=provision):
+                self.assert_problem(
+                    self.changed(add),
+                    f"provisions lists ZZ/{provision}@{version}.en.md, a marker: the pinned "
+                    f"mirror holds no wording of the provision {days}",
+                )
 
     def test_a_provision_listed_twice(self) -> None:
         result = self.changed(lambda data: data["provisions"].append(data["provisions"][0]))

@@ -21,9 +21,9 @@ A merged cell cites a provision, and the text mirror at the pinned commit holds 
    git --git-dir "$mirror" ls-tree -r --name-only "$commit" -- ZZ/wage-act/ | grep '/3@'
    ```
 
-   A file whose date after `@` is later than the version cited is a newer wording. Read it, and the old one, in full.
+   A file whose date after `@` is later than the version cited is a newer version: a newer wording, or a marker, whose `status` is `not-held` and which has no text ([find-sources](../find-sources/SKILL.md) step 3). Read each newer wording, and the old one, in full.
 
-4. If the wording changed what the cell answers, add a version of the rule from the new version's date, citing the new wording, and give the version before it a `stop` on the day before, as [docs/cells.md](../../docs/cells.md#dated-versions) shows. If the wording changed nothing the cell answers, say so in the notes and change no rule. Add cases for the first day of the new version, and update `NOTES.md`.
+4. If the wording changed what the cell answers, add a version of the rule from the new version's date, citing the new wording, and give the version before it a `stop` on the day before, as [docs/cells.md](../../docs/cells.md#dated-versions) shows. If the wording changed nothing the cell answers, say so in the notes and change no rule. Add cases for the first day of the new version, and update `NOTES.md`. A marker ends the cited wording on its date, and the mirror holds no wording of the provision from then until its next version. A version of the rule whose first day falls on those days cannot cite the provision: say so in `NOTES.md`, and treat the provision, for those days, as a text the mirror does not hold, as find-sources says.
 
 5. Build with `lake build --wfail`. The cases of the cell's merged reviews, in its `reviews/`, are built with the cell, so a case that your change makes false fails the build. Never reword it. Where the new wording gives another answer than the case expects, move the case out of the review:
 
