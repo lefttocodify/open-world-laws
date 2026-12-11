@@ -1,0 +1,344 @@
+# Review 170 of Spain's exclusion from voting cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:civic.voting-exclusions"
+assignment = 170
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "f7ea2deadc3e8c85bcd3311f1e76dcded21a2cf3"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-12"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-13"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-23"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-25"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-octava"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-2"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-2"
+version = "2011-01-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "2018-12-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-4"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-5"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-75"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-75"
+version = "2011-01-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-75"
+version = "2022-10-04"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaysiete"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaysiete"
+version = "2021-07-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-adicional-octava"
+version = "2018-12-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-12"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sets the age of majority at eighteen, the age that the topic's question takes as reached; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-13"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It keeps the rights of article 23 for Spaniards, but for municipal elections; the cell's notes name it for the vote of citizens of other countries, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-23"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It gives citizens the right to take part through representatives chosen by universal suffrage; the cell's notes quote it for the headline, which cites article 68.5."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-25"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It keeps a prisoner's fundamental rights but those that the judgment, the sense of the penalty and the prison law limit; the cell's notes quote it and find no provision that leaves prisoners as such out of the vote."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-4"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It has the vote cast in person and once in each election, which leaves no one out; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-5"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It says that no one may be forced in the vote or made to reveal it, which leaves no one out; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-75"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It sets how the absent residents who live abroad vote, with the papers sent to them unasked, and leaves no one out; the cell's notes say the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-75"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "It has the absent residents who live abroad apply for the vote; the cell's notes call that a step in how they vote that leaves no one out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-75"
+version = "2022-10-04"
+found_by = "reviewer"
+why = "It has the papers sent unasked again to the absent residents who live abroad, and leaves no one out; the cell's notes say the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaysiete"
+version = "2021-07-07"
+found_by = "reviewer"
+why = "It is the wording without the words on the vote; the cell's notes say that the Penal Code of 1995 repealed those words from 24 May 1996 and that this wording shows the repeal late, so it makes no version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-adicional-octava"
+version = "2018-12-07"
+found_by = "reviewer"
+why = "It ends the limits on the vote that courts had set under letters b) and c) of article 3.1; the cell's notes quote it for the version from 7 December 2018, which cites article 3."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It repeals the electoral rules of 1977, which the mirror does not hold; the cell's notes quote it for the gap until 20 June 1985."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes quote it for the first day of the electoral law, 21 June 1985."
+
+[[mismatches]]
+case = "r170_constitution_gives_the_vote_on_21_june_1985"
+statement = "r170on r170law (fun a => a.headline.isDetermined) = true"
+date = "1985-06-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected the headline to be an answer on 21 June 1985, on the words of article 68.5 of the Constitution, «Son electores y elegibles todos los españoles que estén en pleno uso de sus derechos políticos.» The cell gives no answer from 21 June 1985 to 23 May 1996: the whole answer is undetermined, with a gap that names the Penal Code published by the Decreto 3096/1973, which the mirror does not hold. The Penal Code of 1995, which the mirror holds, shows that the earlier code stood until then: its repealing provision repeals «El texto refundido del Código Penal publicado por el Decreto 3096/1973, de 14 de septiembre», and its seventh final provision brings it into force six months after its publication. Article 3.1 a) leaves out those who serve a penalty that takes the vote, and the earlier code set the penalties, so the cell cannot say whether prisoners are found or searched for; an answer of this topic accounts for every kind, and gives no part without that. The reader's notes, written before the cases, say that such a penalty could go with a prison sentence under a penal code that the mirror does not hold for the years before 24 May 1996, and keep the convention that where a law in force on a day is not in the mirror the cell's answer for that day is a gap. The case should have been written to hold for one, as the reader's cases on the days before 21 June 1985 were. The cell's notes read article 68.5 as the case does, and the cell gives that answer from 24 May 1996. Under the convention the cell's answer for 21 June 1985 stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "r170_convicted_are_found_on_21_june_1985"
+statement = "r170on r170law (r170found .convicted) = true"
+date = "1985-06-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected the convicted to be found on 21 June 1985, on the words of article 3.1 a) of the Organic Law 5/1985, «Los condenados por sentencia judicial firme a la pena principal o accesoria de privación del derecho de sufragio durante el tiempo de su cumplimiento.» The cell gives no answer from 21 June 1985 to 23 May 1996: the whole answer is undetermined, with a gap that names the Penal Code published by the Decreto 3096/1973, which the mirror does not hold. The Penal Code of 1995, which the mirror holds, shows that the earlier code stood until then: its repealing provision repeals «El texto refundido del Código Penal publicado por el Decreto 3096/1973, de 14 de septiembre», and its seventh final provision brings it into force six months after its publication. Article 3.1 a) leaves out those who serve a penalty that takes the vote, and the earlier code set the penalties, so the cell cannot say whether prisoners are found or searched for; an answer of this topic accounts for every kind, and gives no part without that. The reader's notes, written before the cases, say that such a penalty could go with a prison sentence under a penal code that the mirror does not hold for the years before 24 May 1996, and keep the convention that where a law in force on a day is not in the mirror the cell's answer for that day is a gap. The case should have been written to hold for one, as the reader's cases on the days before 21 June 1985 were. The cell's notes read article 3.1 a) as the case does, and the cell gives that answer from 24 May 1996. Under the convention the cell's answer for 21 June 1985 stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "1985-06-21"
+language = "es"
+
+[[mismatches]]
+case = "r170_convicted_are_left_out_on_21_june_1985"
+statement = "r170on r170law (r170lists .convicted) = true"
+date = "1985-06-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected the convicted to be in the list of those left out on 21 June 1985, on the words of article 3.1 a) of the Organic Law 5/1985, «Los condenados por sentencia judicial firme a la pena principal o accesoria de privación del derecho de sufragio durante el tiempo de su cumplimiento.» The cell gives no answer from 21 June 1985 to 23 May 1996: the whole answer is undetermined, with a gap that names the Penal Code published by the Decreto 3096/1973, which the mirror does not hold. The Penal Code of 1995, which the mirror holds, shows that the earlier code stood until then: its repealing provision repeals «El texto refundido del Código Penal publicado por el Decreto 3096/1973, de 14 de septiembre», and its seventh final provision brings it into force six months after its publication. Article 3.1 a) leaves out those who serve a penalty that takes the vote, and the earlier code set the penalties, so the cell cannot say whether prisoners are found or searched for; an answer of this topic accounts for every kind, and gives no part without that. The reader's notes, written before the cases, say that such a penalty could go with a prison sentence under a penal code that the mirror does not hold for the years before 24 May 1996, and keep the convention that where a law in force on a day is not in the mirror the cell's answer for that day is a gap. The case should have been written to hold for one, as the reader's cases on the days before 21 June 1985 were. The cell's notes read article 3.1 a) as the case does, and the cell gives that answer from 24 May 1996. Under the convention the cell's answer for 21 June 1985 stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "1985-06-21"
+language = "es"
+
+[[mismatches]]
+case = "r170_people_declared_incapable_are_found_on_21_june_1985"
+statement = "r170on r170law (r170found .underGuardianship) = true"
+date = "1985-06-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected people declared without legal capacity to be found on 21 June 1985, on the words of article 3.1 b) of the Organic Law 5/1985, «Los declarados incapaces en virtud de sentencia judicial firme, siempre que la misma declare expresamente la incapacidad para el ejercicio del derecho de sufragio.» The cell gives no answer from 21 June 1985 to 23 May 1996: the whole answer is undetermined, with a gap that names the Penal Code published by the Decreto 3096/1973, which the mirror does not hold. The Penal Code of 1995, which the mirror holds, shows that the earlier code stood until then: its repealing provision repeals «El texto refundido del Código Penal publicado por el Decreto 3096/1973, de 14 de septiembre», and its seventh final provision brings it into force six months after its publication. Article 3.1 a) leaves out those who serve a penalty that takes the vote, and the earlier code set the penalties, so the cell cannot say whether prisoners are found or searched for; an answer of this topic accounts for every kind, and gives no part without that. The reader's notes, written before the cases, say that such a penalty could go with a prison sentence under a penal code that the mirror does not hold for the years before 24 May 1996, and keep the convention that where a law in force on a day is not in the mirror the cell's answer for that day is a gap. The case should have been written to hold for one, as the reader's cases on the days before 21 June 1985 were. The cell's notes read article 3.1 b) as the case does, and the cell gives that answer from 24 May 1996. Under the convention the cell's answer for 21 June 1985 stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "1985-06-21"
+language = "es"
+
+[[mismatches]]
+case = "r170_people_declared_incapable_are_left_out_on_21_june_1985"
+statement = "r170on r170law (r170lists .underGuardianship) = true"
+date = "1985-06-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected people declared without legal capacity to be in the list of those left out on 21 June 1985, on the words of article 3.1 b) of the Organic Law 5/1985, «Los declarados incapaces en virtud de sentencia judicial firme, siempre que la misma declare expresamente la incapacidad para el ejercicio del derecho de sufragio.» The cell gives no answer from 21 June 1985 to 23 May 1996: the whole answer is undetermined, with a gap that names the Penal Code published by the Decreto 3096/1973, which the mirror does not hold. The Penal Code of 1995, which the mirror holds, shows that the earlier code stood until then: its repealing provision repeals «El texto refundido del Código Penal publicado por el Decreto 3096/1973, de 14 de septiembre», and its seventh final provision brings it into force six months after its publication. Article 3.1 a) leaves out those who serve a penalty that takes the vote, and the earlier code set the penalties, so the cell cannot say whether prisoners are found or searched for; an answer of this topic accounts for every kind, and gives no part without that. The reader's notes, written before the cases, say that such a penalty could go with a prison sentence under a penal code that the mirror does not hold for the years before 24 May 1996, and keep the convention that where a law in force on a day is not in the mirror the cell's answer for that day is a gap. The case should have been written to hold for one, as the reader's cases on the days before 21 June 1985 were. The cell's notes read article 3.1 b) as the case does, and the cell gives that answer from 24 May 1996. Under the convention the cell's answer for 21 June 1985 stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "1985-06-21"
+language = "es"
+
+[[mismatches]]
+case = "r170_people_declared_incapable_are_left_out_by_a_court_on_21_june_1985"
+statement = "r170on r170law r170judged = true"
+date = "1985-06-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected an answer on 21 June 1985 in which people declared without legal capacity, where the list gives their condition, are left out by a court in their own case, on the words of article 3.1 b) of the Organic Law 5/1985, «Los declarados incapaces en virtud de sentencia judicial firme, siempre que la misma declare expresamente la incapacidad para el ejercicio del derecho de sufragio.» The cell gives no answer from 21 June 1985 to 23 May 1996: the whole answer is undetermined, with a gap that names the Penal Code published by the Decreto 3096/1973, which the mirror does not hold. The Penal Code of 1995, which the mirror holds, shows that the earlier code stood until then: its repealing provision repeals «El texto refundido del Código Penal publicado por el Decreto 3096/1973, de 14 de septiembre», and its seventh final provision brings it into force six months after its publication. Article 3.1 a) leaves out those who serve a penalty that takes the vote, and the earlier code set the penalties, so the cell cannot say whether prisoners are found or searched for; an answer of this topic accounts for every kind, and gives no part without that. The reader's notes, written before the cases, say that such a penalty could go with a prison sentence under a penal code that the mirror does not hold for the years before 24 May 1996, and keep the convention that where a law in force on a day is not in the mirror the cell's answer for that day is a gap. The case should have been written to hold for one, as the reader's cases on the days before 21 June 1985 were. The cell's notes read article 3.1 b) as the case does, and the cell gives that answer from 24 May 1996. Under the convention the cell's answer for 21 June 1985 stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-3"
+version = "1985-06-21"
+language = "es"
+
+[[mismatches]]
+case = "r170_citizens_abroad_are_not_left_out_on_21_june_1985"
+statement = "r170on r170law (r170lacks .abroad) = true"
+date = "1985-06-21"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected an answer on 21 June 1985 whose list of those left out has no citizens abroad, on the words of article 68.5 of the Constitution, «La ley reconocerá y el Estado facilitará el ejercicio del derecho de sufragio a los españoles que se encuentren fuera del territorio de España.» The cell gives no answer from 21 June 1985 to 23 May 1996: the whole answer is undetermined, with a gap that names the Penal Code published by the Decreto 3096/1973, which the mirror does not hold. The Penal Code of 1995, which the mirror holds, shows that the earlier code stood until then: its repealing provision repeals «El texto refundido del Código Penal publicado por el Decreto 3096/1973, de 14 de septiembre», and its seventh final provision brings it into force six months after its publication. Article 3.1 a) leaves out those who serve a penalty that takes the vote, and the earlier code set the penalties, so the cell cannot say whether prisoners are found or searched for; an answer of this topic accounts for every kind, and gives no part without that. The reader's notes, written before the cases, say that such a penalty could go with a prison sentence under a penal code that the mirror does not hold for the years before 24 May 1996, and keep the convention that where a law in force on a day is not in the mirror the cell's answer for that day is a gap. The case should have been written to hold for one, as the reader's cases on the days before 21 June 1985 were. The cell's notes read article 68.5 as the case does, and from 24 May 1996 the cell's list has no citizens abroad. Under the convention the cell's answer for 21 June 1985 stands, and the case is withdrawn."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+language = "es"
