@@ -43,10 +43,13 @@ NEW = "new"
 CHANGES = (NEW, "refresh", "amendment", "migration")
 REVIEWER = "reviewer"
 EXPERT = "expert"
+SECOND_MODEL = "second-model"
+"""The credit of a dual-model reading: a second model's blind cases, run from the author's
+account. It gives no level; the export marks the cell `dual-model` from it."""
 # The roles whose holder wrote a revision, and so cannot cross-read it.
 WRITERS = frozenset({"author", "refresher", "fixer"})
 ROLES = frozenset(
-    {*WRITERS, REVIEWER, EXPERT, "importer", "transcriber", "second-model"},
+    {*WRITERS, REVIEWER, EXPERT, "importer", "transcriber", SECOND_MODEL},
 )
 FILE_MODE = "100644"
 # Who the ledger's commits are by: the trusted stage, never a person.
@@ -275,8 +278,8 @@ def reviewed(current: Record | None, revisions: list[Record], merge: Merge) -> s
     """
     if current is None:
         raise LedgerError(f"{merge.cell} is not in the ledger, so there is nothing to review")
-    if any(credit.role not in {REVIEWER, EXPERT} for credit in merge.credits):
-        raise LedgerError("a review credits reviewers and experts only")
+    if any(credit.role not in {REVIEWER, EXPERT, SECOND_MODEL} for credit in merge.credits):
+        raise LedgerError("a review credits reviewers, experts and second models only")
     level = reviewed_level(current, merge.credits)
     revisions[-1]["level"] = level
     return level

@@ -86,6 +86,20 @@ class TestRecord(unittest.TestCase):
         self.assertEqual(reviewed["level"], "L1")
         self.assertEqual(len(reviewed["contributors"]), 2)
 
+    def test_a_dual_model_reading_is_credited_and_gives_no_level(self) -> None:
+        read = ledger.record(
+            new_cell(),
+            merge(None, Credit("second-model", AUTHOR), merged_at="2027-01-20T09:12:40Z"),
+        )
+        self.assertEqual((read["revision"], read["level"]), (1, "L1"))
+        self.assertEqual(read["contributors"][-1]["role"], "second-model")
+
+    def test_a_review_credits_no_writer(self) -> None:
+        with self.assertRaisesRegex(ledger.LedgerError, "a review credits reviewers, experts"):
+            ledger.record(
+                new_cell(), merge(None, Credit("fixer", READER), merged_at="2027-01-20T09:12:40Z")
+            )
+
     def test_an_expert_reaches_l3_and_a_level_never_goes_down(self) -> None:
         expert = ledger.record(
             new_cell(), merge(None, Credit("expert", EXPERT), merged_at="2027-02-01T00:00:00Z")
