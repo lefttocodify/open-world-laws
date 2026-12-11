@@ -11,7 +11,6 @@ commit = "837d3ec23de48f9287293992eca73d3fbbf0807b"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -182,3 +181,164 @@ jurisdiction = "ES"
 provision = "boe-a-1994-10830/articulo-48"
 version = "2025-11-15"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-62"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its letter f) has the King issue the decrees agreed in the Council of Ministers, which the reader listed for whether that is a step; the cell's notes read it and take it as an act the text obliges, as the reader did."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-64"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It has the King's acts countersigned by the President of the Government or the ministers, which the reader listed beside article 62 f); the cell's notes do not name it, and the answer does not need it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-81"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It keeps some matters for organic laws, a reservation that article 86 does not name; the cell's notes read it and leave it out of the matters, as the topic says and as the reader did."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sets the states of alarm, exception and siege and gives no power over decree-laws, which the reader listed to show that an emergency changes nothing; the cell's notes say the same and the cell has no exception for one."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes read it, and the cell takes the day from the snapshots' version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-151"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It restates the thirty days from article 86.2 of the Constitution for the plenary and the standing committee and says how the votes are read; the cell's notes read it and cite the Constitution alone for the period, by the convention on a restated period."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-151"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes paragraph 4 alone, on taking a validated decree-law up as a bill; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-57"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It gives the standing committee the Congress's powers over decree-laws once the Congress is dissolved, as article 78.2 of the Constitution does; the cell's notes read it and cite the Constitution for the point."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-57"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 keeps the words on decree-laws; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-58"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It applies the plenary's rules to the standing committee's sittings, which the reader listed for the standing committee's majority and quorum; the cell's notes do not name it and rest the same majority and quorum on articles 78.1 and 79.1, whose words reach the Congress's bodies."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2011-09-01"
+found_by = "reviewer"
+why = "The wording of 2011 keeps the quoted words of paragraph 1 and adds a paragraph on members authorised to vote while absent; the cell's notes say so, and the cell cites the wording in force on its version's first day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 keeps the quoted words of paragraph 1; the cell's notes say so, and the cell cites the wording in force on its version's first day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-90"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It counts the Standing Orders' own periods of days in working days, which the reader listed for how the thirty days are counted; the cell's notes quote it and do not take it as the count of the Constitution's period."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-derogatoria"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It repeals the provisional standing orders of 13 October 1977, which the mirror does not hold; the cell's notes read it, and the cell's gap blocker before 24 February 1982 names those standing orders."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-final-primera"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It brings the Standing Orders into force on the day of their publication in the bulletin of the Cortes Generales; the cell's notes read it, and the cell takes the day from the mirror's record."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "1997-12-18"
+found_by = "reviewer"
+why = "Its paragraph 1 c) gives the approval of Royal Decree-laws to the Council of Ministers, the actor the cell already names; the cell's notes read it and say why the cell does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "2016-10-02"
+found_by = "reviewer"
+why = "The wording of 2016 keeps paragraph 1 c) with another spelling of the same words; the cell's notes read the article in its first wording and do not name this one."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "2025-04-03"
+found_by = "reviewer"
+why = "The wording of 2025 keeps paragraph 1 c) as the wording of 2016 writes it; the cell's notes read the article in its first wording and do not name this one."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-25"
+version = "1997-12-18"
+found_by = "reviewer"
+why = "Its letter a) says that Royal Decree-laws are the decisions that approve the norms of article 86 of the Constitution, which adds no step; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-24"
+version = "2016-10-02"
+found_by = "reviewer"
+why = "From 2016 its paragraph 1 a) holds what article 25 a) held before; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-26"
+version = "2016-10-02"
+found_by = "reviewer"
+why = "Its paragraph 11 leaves decree-laws out of the procedure for drafting norms, save a short report and four of its paragraphs, which adds no step; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1979-23709/articulo-28"
+version = "1979-10-25"
+found_by = "reviewer"
+why = "Its second paragraph names the decree-law among the measures that may not regulate what is kept for an organic law; the cell's notes quote it and read it as the reservation the topic leaves out, as the reader did."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-48"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "From 2025 its paragraph 2 b) has the Senate's standing committee take up as bills the decree-laws the Congress has validated, which is the bill of article 86.3 and not an approval; the cell's notes read it so."
