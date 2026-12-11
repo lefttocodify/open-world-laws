@@ -7,11 +7,17 @@ description: Cross-read a merged cell you were assigned, writing your provisions
 
 ## When to use it
 
-A cross-read is a second, independent reading of a merged cell, by an account that did not write it. An issue assigns it, and the issue's number names the review's folder. `owl review-next` will ask for an assignment, and a job will assign the cell, but neither is built yet: do a cross-read only when an issue has assigned one to the account. A dual-model reading is the pilot's weaker check, which a maintainer assigns by hand: a second model reads the cell from the author's own account, in a session that has not seen the cell's encoding, its cases or its notes. A model of another family than the author's is preferred where one is available, and is not required; the record names the model, so a reader sees when both readings are of one family, which is the weaker case. It takes the same steps, with `--dual-model`, and never gives the cell a level.
+A cross-read is a second, independent reading of a merged cell, by an account that did not write it. An issue assigns it, and the issue's number names the review's folder. `owl review-next` asks for one, and the review workflow assigns the cell: the reader never chooses it. Do a cross-read only when an issue has assigned one to the account. A dual-model reading is the pilot's weaker check, which a maintainer assigns by hand: a second model reads the cell from the author's own account, in a session that has not seen the cell's encoding, its cases or its notes. A model of another family than the author's is preferred where one is available, and is not required; the record names the model, so a reader sees when both readings are of one family, which is the weaker case. It takes the same steps, with `--dual-model`, and never gives the cell a level.
 
 ## Steps
 
-1. Run [start-here](../start-here/SKILL.md) up to the branch, from `main`. Do not open the cell's `Encoding.lean`, `Cases.lean` or `NOTES.md` until step 5.
+1. Unless an issue has assigned the account a review already, ask for one, once [CONTRIBUTING.md](../../CONTRIBUTING.md) says that reviews are assigned:
+
+   ```sh
+   tools/owl review-next
+   ```
+
+   It opens a review request in the account's name. The review workflow comments on it with the cell, or with why it cannot assign one. The request's number is the assignment. Then run [start-here](../start-here/SKILL.md) up to the branch, from `main`. Do not open the cell's `Encoding.lean`, `Cases.lean` or `NOTES.md` until step 5.
 
 2. Write the review's folder:
 

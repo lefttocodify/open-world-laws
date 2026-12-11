@@ -17,6 +17,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from owllib import (
+    assigning,
     checks,
     claiming,
     environment,
@@ -47,10 +48,6 @@ class Pending:
 
 
 PENDING: dict[str, Pending] = {
-    "review-next": Pending(
-        "Be assigned a cell to cross-read",
-        "the issue form that asks for a cross-read, and the job that assigns one",
-    ),
     "refresh": Pending(
         "Show which of a cell's provisions have a newer version in the mirror",
         "the export of each cell's citations as data, which comes with the Lean lint, "
@@ -242,6 +239,12 @@ def command_status(arguments: argparse.Namespace) -> int:
     """Show your open claims and pull requests."""
     del arguments
     return on_github(lambda: claiming.status(github(), datetime.now(UTC)), "status")
+
+
+def command_review_next(arguments: argparse.Namespace) -> int:
+    """Ask for a merged cell to cross-read; the review workflow assigns it."""
+    del arguments
+    return on_github(lambda: assigning.review_next(github()), "review-next")
 
 
 def command_new_cell(arguments: argparse.Namespace) -> int:
@@ -453,6 +456,13 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         "status", help="show your claims and pull requests", description=command_status.__doc__
     )
     status.set_defaults(handler=command_status)
+
+    review_next = commands.add_parser(
+        "review-next",
+        help="ask for a merged cell to cross-read",
+        description=command_review_next.__doc__,
+    )
+    review_next.set_defaults(handler=command_review_next)
 
     new_cell = commands.add_parser(
         "new-cell",

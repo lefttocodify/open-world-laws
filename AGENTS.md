@@ -37,12 +37,13 @@ Some coding tools read a file of their own instead of this one: [CLAUDE.md](CLAU
 | `owl request-source <jurisdiction> <link>` | Opens the text mirror's form to ask for a text, filled in |
 | `owl new-cell <cell id> --from <first day>` | Writes a new cell's five files from the template, with the places for the law marked |
 | `owl new-guide <jurisdiction>` | Writes a jurisdiction's source guide from the template, with what the registry says |
+| `owl review-next` | Asks for a merged cell to cross-read: opens a review request, and the review workflow assigns the cell or says why it cannot |
 | `owl review <cell id> --assignment <n> --model <model>` | Writes the three files of a review of a merged cell from the template, read at the commit where your branch left `main`; `--dual-model` for a dual-model reading |
 | `owl review <cell id> --assignment <n> --score` | Builds the cell and runs the review's cases against it: lists each that fails, with what the encoding answered, and drafts its mismatch for `review.toml` |
 | `owl check --kind <kind>` | Runs CI's checks on the commits of your branch: scope, schema, signoff, hash, lint, quote, number, conformance, cases and review |
 | `owl submit` | Pushes the branch and opens its pull request as a draft, with the template filled in from the commits and the cell; `--dry-run` prints it and sends nothing, and says why a real submit would refuse, if it would |
 
-`owl review-next` and `owl refresh` are not built yet, and each says what it waits for. The skills give their steps by hand.
+`owl refresh` is not built yet, and says what it waits for. Its skill gives the steps by hand.
 
 ## The loop
 
@@ -57,7 +58,7 @@ A jurisdiction with no `SOURCES.md` needs a source guide first, as a pull reques
 
 A pull request is opened as a draft. Only the account's owner marks it ready for review, after reading it.
 
-Claims open once the project switches them on; until then [CONTRIBUTING.md](CONTRIBUTING.md) says that cells cannot be claimed yet. While it says so, do not claim and do not submit: write the cell on a branch, make every check pass, and stop.
+Claims open once the project switches them on; until then [CONTRIBUTING.md](CONTRIBUTING.md) says that cells cannot be claimed yet. While it says so, do not claim and do not submit: write the cell on a branch, make every check pass, and stop. Reviews are assigned once the project switches that on too; until then CONTRIBUTING.md says that reviews are not assigned yet, and `owl review-next` is not for use.
 
 Other work has a skill of its own: [cross-read-cell](skills/cross-read-cell/SKILL.md), [refresh-cell](skills/refresh-cell/SKILL.md), [add-jurisdiction](skills/add-jurisdiction/SKILL.md), [report-finding](skills/report-finding/SKILL.md) and [propose-topic](skills/propose-topic/SKILL.md).
 

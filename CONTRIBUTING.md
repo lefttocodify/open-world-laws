@@ -4,7 +4,7 @@ Thank you for helping. This page says what you agree to when you contribute, how
 
 ## What you can contribute today
 
-The project is being set up, and cells cannot be claimed yet. Until the project opens claims, a cell can be written and checked on a branch, as [AGENTS.md](AGENTS.md) and the skills say, but cannot be claimed or submitted, and a pull request changes the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
+The project is being set up: cells cannot be claimed yet, and reviews are not assigned yet. Until the project opens claims, a cell can be written and checked on a branch, as [AGENTS.md](AGENTS.md) and the skills say, but cannot be claimed or submitted, and a pull request changes the foundations: the build, the checks, the contracts between the project's parts and the documents. Open an issue first for anything larger than a fix, so that it fits the design.
 
 Once cells open, each kind of pull request has its own template in [.github/PULL_REQUEST_TEMPLATE/](.github/PULL_REQUEST_TEMPLATE/), and may change only the files its kind allows: a cell pull request changes that cell's folder and nothing else. [The default template](.github/pull_request_template.md) lists the kinds.
 
@@ -60,6 +60,7 @@ tools/owl next --jurisdiction ES                    # the cells that can be clai
 tools/owl claim ES:labor.minimum-wage               # claim one
 tools/owl status                                    # your claims and pull requests
 tools/owl release ES:labor.minimum-wage --reason "..."  # give a claim up, and say why
+tools/owl review-next                               # ask for a merged cell to cross-read
 tools/owl new-guide ES                              # a source guide, from the template
 tools/owl new-cell ZZ/harbour:labor.annual-leave --from 2026-01-01  # a new cell, from the template
 tools/owl submit                                    # push, and open the pull request as a draft
@@ -73,14 +74,19 @@ tools/owl submit                                    # push, and open the pull re
 - `new-cell` writes a new cell's five files from the templates in `templates/cell/`, with its id, namespace, topic, first day and languages filled in. Where the law goes, `Encoding.lean` names `writeTheCitation` and `writeTheOutcome`, which the lint reports until the law is written in their place, and `Cases.lean` holds no case. `new-guide` writes a jurisdiction's `SOURCES.md` from `templates/source-guide/`, with the publishers, languages and calendar its `jurisdiction.toml` records. Both refuse to write over a file that is there.
 - `submit` runs every check of `check` on your branch and refuses while one fails, while `main`'s `tools/` differ from your branch's, and, for a cell, while you hold no granted claim on it. Then it pushes the branch to `origin` and opens the pull request as a draft, with the template of its kind filled in: the cell id, the topic version and the claim, the model from each commit's `Assisted-by` or `Co-Authored-By` line, each outcome that is not determined, and what could not be checked, from `NOTES.md` and the checks' flags. It ticks a box only where a check established it. Marking the pull request ready for review is yours to do, after reading it. `--dry-run` prints the pull request and sends nothing; where a real submit would refuse, its last line says why, and it exits with the same status.
 - `review <cell id> --assignment <n> --model <model>` writes the three files of a review of a merged cell you were assigned, from the template, and `review <cell id> --assignment <n> --score` runs the review's cases against the cell and drafts a mismatch for each that fails. [skills/cross-read-cell](skills/cross-read-cell/SKILL.md) gives the steps.
-- `review-next` and `refresh` are not built yet, and each says what it waits for.
+- `review-next` asks for a merged cell to cross-read. It opens a review request as the review form does, with the form's commitments ticked in your name, and the review workflow assigns the cell in a comment on it, or says why it cannot. You do not choose the cell.
+- `refresh` is not built yet, and says what it waits for.
 
 ## Claims
 
 A claim reserves one cell while you encode it. The claim workflow grants or refuses claims one at a time, and the earliest claim on a cell wins. An account holds at most 3 claims at once, or 10 once it has 5 merged cells and 1 merged cross-read. A claim lapses after 7 days without activity, that is without a comment from you on the claim or a change to your pull request for the cell, and after 21 days in all. A pull request whose checks have failed for 7 days is closed. These values are starting points, and may change after the closed beta.
 
+## Reviews
+
+A review request asks for a merged cell to cross-read, and the review workflow assigns it. It assigns the merged cell of real law that has waited longest for a cross-read, among those you did not write and were not assigned before; you do not choose it. An account holds one assignment at a time. An assignment lapses as a claim does, after 7 days without activity and after 21 days in all, and is done once its review is on `main`. Close the request to give it up, and say why. The workflow assigns an account that holds the Reviewer role in [GOVERNANCE.md](GOVERNANCE.md). In the closed beta it assigns only invited accounts, since it cannot yet read whether a cell is partial or whether a review stands. A maintainer assigns a cell by hand: a dual-model reading, or a cell of Zedland or Harbour City.
+
 ## Issues
 
-- To claim a cell, dispute one, ask for a new jurisdiction or report a finding, use the matching [issue form](https://github.com/lefttocodify/open-world-laws/issues/new/choose).
+- To claim a cell, ask for one to review, dispute one, ask for a new jurisdiction or report a finding, use the matching [issue form](https://github.com/lefttocodify/open-world-laws/issues/new/choose).
 - Missing or newer law text is requested in [open-world-texts](https://github.com/lefttocodify/open-world-texts), not here. `tools/owl request-source` fills in its form.
 - Security problems and takedown requests go through [SECURITY.md](SECURITY.md), not a public issue.
