@@ -12,6 +12,15 @@ fixtures/texts-82fc4de/ holds the same files as the mirror held them at commit
 82fc4de, with six snapshot files. Its parts follow texts-manifest-jurisdiction/1, and
 its lines texts-snapshot-entry/1: it shows that the reader still reads the first
 versions.
+
+fixtures/texts-markers/ holds the files of fixtures/texts and five snapshot files
+more, with its parts moved to texts-manifest-jurisdiction/3, as the mirror moved its
+own at commit 8fda205; its lines follow texts-snapshot-entry/3. Three of the five
+are Zedland's archives-act/6, copied byte for byte from that commit, with the lines
+that list them there: a wording, a marker, then a wording. Two were made up for
+these tests and are in no commit of the mirror: archives-act/8, a wording, then a
+marker as its last version. No commit of the mirror holds the whole fixture, so its
+pin names the commit it was made from, with the hash of its own manifest.json.
 """
 
 from __future__ import annotations
@@ -54,6 +63,24 @@ TAKEN_DOWN_ON = "2026-12-10"
 FIRST_VERSIONS = FIXTURES / "texts-82fc4de"
 FIRST_VERSIONS_MANIFEST_SHA256 = "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
 FIRST_VERSIONS_SNAPSHOTS = snapshot_files(FIRST_VERSIONS)
+
+# The fixture with markers, in version 3, made from commit 8fda205 and fixtures/texts.
+MARKERS = FIXTURES / "texts-markers"
+MARKERS_MANIFEST_SHA256 = "ce8ac7914e75c78641706087dc5581afd20df733d304a585ba1f4e49ede36b20"
+MARKERS_PIN = Pin(
+    repo="lefttocodify/open-world-texts",
+    commit="8fda2057b1a5e385d55bb6fdd6f04aef95d1c358",
+    manifest_sha256=MARKERS_MANIFEST_SHA256,
+    pinned_at="2026-12-11T13:19:37Z",
+)
+MARKERS_SNAPSHOTS = snapshot_files(MARKERS)
+# A marker between two wordings of archives-act/6, and the wordings on either side.
+BEFORE_MARKER = "ZZ/archives-act/6@2024-07-01.en.md"
+MARKER = "ZZ/archives-act/6@2025-07-01.en.md"
+AFTER_MARKER = "ZZ/archives-act/6@2026-01-01.en.md"
+# A wording of archives-act/8, and the marker that is its last version.
+BEFORE_LAST_MARKER = "ZZ/archives-act/8@2024-07-01.en.md"
+LAST_MARKER = "ZZ/archives-act/8@2026-07-01.en.md"
 AUTHOR = "Test Author"
 AUTHOR_EMAIL = "test@example.org"
 # Reports of the lint, from the examples of its contract: one that passed, and one that
@@ -123,9 +150,9 @@ def commit(root: Path, files: Mapping[str, bytes | str | None], message: str) ->
     return git(root, "rev-parse", "HEAD").strip()
 
 
-def copy_fixture(target: Path) -> Path:
-    """Copy the mirror fixture to `target` and return it."""
-    shutil.copytree(FIXTURE, target)
+def copy_fixture(target: Path, source: Path = FIXTURE) -> Path:
+    """Copy a mirror fixture, fixtures/texts unless another is named, to `target`."""
+    shutil.copytree(source, target)
     return target
 
 

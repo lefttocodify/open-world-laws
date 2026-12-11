@@ -14,11 +14,19 @@ from owllib import mirror
 from owllib.mirror import FolderSource, Mirror, MirrorError, SnapshotKey
 from owllib.tests import owl_testing
 from owllib.tests.owl_testing import (
+    AFTER_MARKER,
+    BEFORE_LAST_MARKER,
+    BEFORE_MARKER,
     FIRST_VERSIONS,
     FIRST_VERSIONS_MANIFEST_SHA256,
     FIRST_VERSIONS_SNAPSHOTS,
     FIXTURE,
     FIXTURE_MANIFEST_SHA256,
+    LAST_MARKER,
+    MARKER,
+    MARKERS,
+    MARKERS_MANIFEST_SHA256,
+    MARKERS_SNAPSHOTS,
     SNAPSHOTS,
     TAKEN_DOWN,
     TAKEN_DOWN_ON,
@@ -35,6 +43,10 @@ def fixture_mirror(root: Path = FIXTURE) -> Mirror:
 
 def first_versions_mirror() -> Mirror:
     return Mirror(FolderSource(FIRST_VERSIONS), FIRST_VERSIONS_MANIFEST_SHA256)
+
+
+def markers_mirror(root: Path = MARKERS) -> Mirror:
+    return Mirror(FolderSource(root), MARKERS_MANIFEST_SHA256)
 
 
 def entry_line(root: Path, path: str) -> dict[str, object]:
@@ -181,8 +193,8 @@ class FirstVersions(unittest.TestCase):
         self.assertIsNone(second.entry.fields["taken_down"])
 
     def test_a_part_of_a_version_the_reader_does_not_read(self) -> None:
-        data = (FIXTURE / "manifest/ZZ.json").read_bytes()
-        later = data.replace(b"texts-manifest-jurisdiction/2", b"texts-manifest-jurisdiction/3")
+        data = (MARKERS / "manifest/ZZ.json").read_bytes()
+        later = data.replace(b"texts-manifest-jurisdiction/3", b"texts-manifest-jurisdiction/4")
         with self.assertRaisesRegex(MirrorError, "is not a texts-manifest-jurisdiction/1 or"):
             mirror.parse_part(later, "manifest/ZZ.json")
 
@@ -208,7 +220,7 @@ class FirstVersions(unittest.TestCase):
             with self.subTest(version=version), self.assertRaises(MirrorError):
                 mirror.parse_snapshot_entry(value, "test", version=version)
         with self.assertRaisesRegex(MirrorError, "not a version it reads"):
-            mirror.parse_snapshot_entry(second, "test", version=3)
+            mirror.parse_snapshot_entry(second, "test", version=4)
 
 
 class TakenDown(unittest.TestCase):
@@ -253,6 +265,122 @@ class TakenDown(unittest.TestCase):
         for day in ("2026-02-30", "10 December 2026", 20261210):
             with self.subTest(day=day), self.assertRaises(MirrorError):
                 mirror.parse_snapshot_entry({**value, "taken_down": day}, "test", version=2)
+
+
+class Markers(unittest.TestCase):
+    """Snapshots whose status is not-held, in parts of version 3."""
+
+    def test_the_whole_manifest_matches_its_hashes(self) -> None:
+        # 35 snapshot entries, 9 norm entries and 1 capture entry.
+        self.assertEqual(len(MARKERS_SNAPSHOTS), 35)
+        self.assertEqual(markers_mirror().verify(), 45)
+
+    def test_a_part_of_version_3(self) -> None:
+        part = markers_mirror().part("ZZ")
+        assert part is not None
+        self.assertEqual(part.snapshot_version, 3)
+        self.assertEqual(
+            [item.path for item in part.capture_files], ["manifest/ZZ/captures/03.jsonl"]
+        )
+
+    def test_an_entry_of_version_3_has_the_fields_of_version_2(self) -> None:
+        value = entry_line(MARKERS, MARKER)
+        self.assertEqual(set(value), set(entry_line(FIXTURE, WAGE)))
+        entry = mirror.parse_snapshot_entry(value, "test", version=3)
+        self.assertTrue(entry.marker)
+        self.assertIsNone(entry.taken_down)
+
+    def test_every_snapshot_reads_but_a_marker_or_a_text_taken_down(self) -> None:
+        reader = markers_mirror()
+        for path in MARKERS_SNAPSHOTS:
+            with self.subTest(path=path):
+                if path in (MARKER, LAST_MARKER):
+                    with self.assertRaises(mirror.MarkerError):
+                        reader.read_snapshot(path)
+                elif path == TAKEN_DOWN:
+                    with self.assertRaises(mirror.TakenDownError):
+                        reader.read_snapshot(path)
+                else:
+                    self.assertFalse(reader.read_snapshot(path).entry.marker)
+
+    def test_a_marker_between_two_wordings(self) -> None:
+        reader = markers_mirror()
+        entries = reader.snapshot_entries("ZZ", "archives-act/6")
+        self.assertEqual(
+            sorted((entry.version, entry.marker) for entry in entries),
+            [("2024-07-01", False), ("2025-07-01", True), ("2026-01-01", False)],
+        )
+        before = reader.snapshot_entry(BEFORE_MARKER)
+        assert before is not None
+        marker = reader.next_version(before)
+        assert marker is not None
+        self.assertEqual((marker.path, marker.marker), (MARKER, True))
+        after = reader.next_version(marker)
+        assert after is not None
+        self.assertEqual(after.path, AFTER_MARKER)
+        self.assertIsNone(reader.next_version(after))
+        self.assertEqual(
+            reader.days_not_held(marker), "from 2025-07-01 until its next version, of 2026-01-01"
+        )
+        self.assertIn(b"10 crowns", reader.read_snapshot(BEFORE_MARKER).text)
+        self.assertIn(b"12 crowns", reader.read_snapshot(AFTER_MARKER).text)
+        message = (
+            f"{MARKER}: it is a marker, with no text: the mirror holds no wording of the "
+            "provision from 2025-07-01 until its next version, of 2026-01-01"
+        )
+        with self.assertRaisesRegex(mirror.MarkerError, f"^{message}$"):
+            reader.read_snapshot(MARKER)
+
+    def test_a_marker_as_the_last_version(self) -> None:
+        reader = markers_mirror()
+        marker = reader.snapshot_entry(LAST_MARKER)
+        assert marker is not None
+        self.assertTrue(marker.marker)
+        self.assertIsNone(reader.next_version(marker))
+        before = reader.snapshot_entry(BEFORE_LAST_MARKER)
+        assert before is not None
+        self.assertEqual(reader.next_version(before), marker)
+        self.assertEqual(reader.days_not_held(marker), "from 2026-07-01 on")
+        with self.assertRaisesRegex(mirror.MarkerError, "from 2026-07-01 on$"):
+            reader.read_snapshot(LAST_MARKER)
+
+    def test_a_marker_holds_no_title_and_no_text(self) -> None:
+        reader = markers_mirror()
+        for path in (MARKER, LAST_MARKER):
+            with self.subTest(path=path):
+                entry = reader.snapshot_entry(path)
+                assert entry is not None
+                data = (MARKERS / path).read_bytes()
+                self.assertEqual(mirror.split(data).text, b"")
+                self.assertEqual(entry.text_sha256, mirror.sha256(b""))
+                self.assertIsNone(entry.fields["title"])
+                self.assertEqual(entry.fields["status"], mirror.NOT_HELD)
+                self.assertEqual(reader.verify_file(path, data), [])
+
+    def test_a_marker_that_holds_a_text(self) -> None:
+        data = (MARKERS / MARKER).read_bytes() + b"6. Fees\n"
+        problems = markers_mirror().verify_file(MARKER, data)
+        self.assertIn(
+            "its manifest entry says it is a marker, whose status is not-held, but the file "
+            "holds a text",
+            problems,
+        )
+        self.assertTrue(any("the text's SHA-256" in problem for problem in problems))
+
+    def test_only_not_held_makes_a_marker(self) -> None:
+        value = entry_line(MARKERS, BEFORE_MARKER)
+        self.assertFalse(mirror.parse_snapshot_entry(value, "test", version=3).marker)
+        for status in ("in-force", "repealed", "annulled", "spent", "not-yet-in-force"):
+            with self.subTest(status=status):
+                entry = mirror.parse_snapshot_entry({**value, "status": status}, "test", version=3)
+                self.assertFalse(entry.marker)
+
+    def test_a_wording_whose_text_is_gone_is_not_a_marker(self) -> None:
+        parts = mirror.split((MARKERS / BEFORE_MARKER).read_bytes())
+        data = b"---\n" + parts.front_matter + b"---\n"
+        problems = markers_mirror().verify_file(BEFORE_MARKER, data)
+        self.assertTrue(any("the text's SHA-256" in problem for problem in problems))
+        self.assertIn("the text is empty", problems)
 
 
 class Captures(unittest.TestCase):
