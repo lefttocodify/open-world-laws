@@ -1,0 +1,98 @@
+# A made-up record of a cross-read of Zedland's minimum-wage cell, the review.toml in
+# OWL/World/ZZ/Cells/LaborMinimumWage/reviews/41/. Zedland and its law are invented,
+# and so are this reading, its assignment, its commit and its pull requests: in it,
+# the cell first left out the rate from 2027 and gave an apprentice the rate of section 3.
+schema = "review/1"
+cell = "ZZ:labor.minimum-wage"
+assignment = 41
+kind = "cross-read"
+model = "An example model"
+commit = "1111111111111111111111111111111111111111"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/3"
+version = "2026-01-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/3"
+version = "2027-01-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/4"
+version = "2026-01-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/5"
+version = "2026-07-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/7"
+version = "2026-01-01"
+language = "en"
+
+[[unmatched]]
+jurisdiction = "ZZ"
+provision = "wage-act/5"
+version = "2026-07-01"
+found_by = "reviewer"
+why = "Section 5, on the payment of wages, is repealed from 1 July 2026 and sets no rate."
+
+[[mismatches]]
+case = "rate_from_2027"
+statement = "(cell.answer { year := 2027, month := 1, day := 1 } standardWorker).value? = some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+date = "2027-01-01"
+facts = "standardWorker"
+expected = "some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+answered = "some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := OWL.Period.hour } }"
+ending = "fixed"
+reason = "Section 3 as in force from 1 January 2027 sets 13.00 an hour, and the cell had kept 12.50."
+pull_request = 45
+
+[mismatches.provision]
+jurisdiction = "ZZ"
+provision = "wage-act/3"
+version = "2027-01-01"
+language = "en"
+
+[[mismatches]]
+case = "rate_from_july_2026"
+statement = "(cell.answer { year := 2026, month := 7, day := 1 } standardWorker).value? = some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+date = "2026-07-01"
+facts = "standardWorker"
+expected = "some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+answered = "some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := OWL.Period.hour } }"
+ending = "withdrawn"
+reason = "Section 5 as in force from 1 July 2026 records its repeal and sets no rate; the new rate of section 3 is in force from 1 January 2027."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ZZ"
+provision = "wage-act/5"
+version = "2026-07-01"
+language = "en"
+
+[[mismatches]]
+case = "apprentice_rate_left_to_a_person"
+statement = "((cell.fire { year := 2026, month := 6, day := 1 } { apprentice := true, sector := .general }).2.stops.map Blocker.isHuman) = [true]"
+date = "2026-06-01"
+facts = "{ apprentice := true, sector := .general }"
+expected = "[true]"
+answered = "[]"
+ending = "blocker"
+reason = "Section 4 lets an apprentice be paid less where reasonable and sets no rate, so the cell now leaves it to a person."
+pull_request = 46
+
+[mismatches.provision]
+jurisdiction = "ZZ"
+provision = "wage-act/4"
+version = "2026-01-01"
+language = "en"
