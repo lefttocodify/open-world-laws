@@ -51,7 +51,7 @@ A cross-read is a second, independent reading of a merged cell, by an account th
    tools/owl review <cell id> --assignment <issue number> --mutants
    ```
 
-   It makes copies of the cell, each with one change to its encoding: an amount one unit up or down, or a version's first day one day later. It runs the cell's cases and every review's against each, and lists each change that no case notices. The verdict makes the same changes on your pull request, and flags each change that survives for a person. Say in `NOTES.md` what the text says at the place of each.
+   It makes copies of the cell, each with one change to its encoding: an amount one unit up or down, a version's first day one day later, or an exception's condition negated. It runs the cell's cases and every review's against each, and lists each change that no case notices. The verdict makes the same changes on your pull request, and flags each change that survives for a person. Say in `NOTES.md` what the text says at the place of each.
 
 6. Compare your provisions with those the cell's `Encoding.lean` cites. List under `[[unmatched]]` each that only one side has, with `found_by`, `reviewer` or `author`, and one sentence on why it bears on the cell or does not. Two languages of one version of a provision count as one.
 
