@@ -1,0 +1,178 @@
+# Review 154 of Spain's structure of the legislature cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.legislature.structure"
+assignment = 154
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "433b98029043207da86a59f450660b0ee5bfcac9"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-66"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-67"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "2026-05-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-78"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-115"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-141"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-octava"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-22"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-22"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentayuno"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentayuno"
+version = "2026-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentaydos"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentaycinco"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentaycinco"
+version = "2026-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentayseis"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-transitoria-primera"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-1"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-1"
+version = "2025-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-18"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-18"
+version = "2008-05-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-18"
+version = "2025-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-46"
+version = "1994-05-10"
+language = "es"
