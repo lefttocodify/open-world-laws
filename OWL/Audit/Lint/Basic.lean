@@ -102,6 +102,15 @@ def placeOf (file : String) (text : FileMap) (stx : Syntax) : Place :=
     { file, line := p.line, column := p.column + 1 }
   | none => { file }
 
+/-- The place just after the last character of a piece of syntax, from the file's text: where a
+span that ends with it stops. -/
+def placeAfter (file : String) (text : FileMap) (stx : Syntax) : Place :=
+  match stx.getTailPos? (canonicalOnly := false) with
+  | some pos =>
+    let p := text.toPosition pos
+    { file, line := p.line, column := p.column + 1 }
+  | none => { file }
+
 /-- The first token of a piece of syntax, such as `#eval` or `set_option`, to name it in a
 message. -/
 partial def firstAtom : Syntax → Option String

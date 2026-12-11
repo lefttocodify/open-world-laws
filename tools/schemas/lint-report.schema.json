@@ -100,6 +100,22 @@
         }
       }
     },
+    "span": {
+      "description": "Where a piece of text is written: the place of its first character and the place just after its last, in the same file.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start", "end"],
+      "properties": {
+        "start": {
+          "$ref": "#/$defs/place",
+          "description": "Its first character."
+        },
+        "end": {
+          "$ref": "#/$defs/place",
+          "description": "The place just after its last character: the column after it, on its line."
+        }
+      }
+    },
     "lint_problem": {
       "description": "Something the lint rejects: where it is, the rule it breaks, and what is wrong.",
       "type": "object",
@@ -585,7 +601,7 @@
       "description": "A branch or an exception of a rule: Core's Branch or Exception.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["name", "kind", "summary", "basis", "searched", "at"],
+      "required": ["name", "kind", "summary", "basis", "searched", "at", "condition"],
       "properties": {
         "name": {
           "description": "Its name, as written. Cases and answers refer to it.",
@@ -617,6 +633,31 @@
         "at": {
           "$ref": "#/$defs/place",
           "description": "Where it is written."
+        },
+        "condition": {
+          "description": "For an exception, where its condition is written, so that a copy of the cell can negate it there: the body of the fun its applies is, in parentheses or not. Null for a general branch, and for an exception whose applies is not written fun … => ….",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/span"
+            }
+          ]
+        }
+      },
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "general"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "condition": {
+            "type": "null"
+          }
         }
       }
     },
