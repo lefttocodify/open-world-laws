@@ -16,11 +16,12 @@ selection course that follows. A judge loses the post only for a cause the law s
 Consejo's decision.
 
 A judge serves to a retirement age. A transitional provision sets seventy until the end of 1986,
-sixty-nine in 1987 and sixty-eight in 1988. From 1 January 1989 a law that the text mirror does
-not hold set the schedule, so the age is a gap until article 386 sets seventy from 22 November
-1992. Another transitional provision sets seventy-two until the end of 2003 and seventy-one in
-2004, and article 386's seventy applies again from 2005. From 1 October 2015 a judge may stay to
-seventy-two, on a request that binds the Consejo.
+sixty-nine in 1987 and sixty-eight in 1988. The Organic Law 7/1988 replaced that schedule from 1
+January 1989, with sixty-eight, and the text mirror holds its provision only from 1 March 1989: so
+the age is a gap in January and February 1989, and sixty-eight from 1 March 1989 until article
+386 sets seventy from 22 November 1992. Another transitional provision sets seventy-two until the
+end of 2003 and seventy-one in 2004, and article 386's seventy applies again from 2005. From 1
+October 2015 a judge may stay to seventy-two, on a request that binds the Consejo.
 -/
 
 namespace OWL.World.ES.Cells.GovJudiciaryJudgeSelection
@@ -256,6 +257,23 @@ def t28y1988 : Cite :=
     version := "1985-07-03", language := "es"
     quote := "Durante 1988, los que vayan cumpliendo sesenta y ocho años." }
 
+/-- Organic Law 7/1988, first additional provision, in the wording of 1 March 1989: the schedule
+of transitional provision 28.1 from 1 January 1989. -/
+def l88 : Cite :=
+  { source := "ES", provision := "boe-a-1988-29621/disposicion-adicional-primera"
+    version := "1989-03-01", language := "es"
+    quote := "El régimen transitorio de jubilación forzosa por edad de los Magistrados del \
+      Tribunal Supremo, Magistrados, Jueces y Fiscales establecido en la disposición transitoria \
+      28.1 de la Ley Orgánica 6/1985, de 1 de julio, del Poder Judicial, aplicable a partir del 1 \
+      de enero de 1989, será el siguiente:" }
+
+/-- The first additional provision: sixty-eight from 1 January 1989. -/
+def l88y68 : Cite :=
+  { source := "ES", provision := "boe-a-1988-29621/disposicion-adicional-primera"
+    version := "1989-03-01", language := "es"
+    quote := "A partir de dicha fecha el personal mencionado se irá jubilando a medida que vaya \
+      cumpliendo sesenta y ocho años de edad." }
+
 /-- Organic Law 6/1985, transitional provision 36, in the wording of 24 December 2000:
 seventy-two until the end of 2003. -/
 def t36y2003 : Cite :=
@@ -279,12 +297,12 @@ def earlier : Blocker :=
     the repealing provision of the Organic Law 6/1985 names, so far as each was in force, which \
     the text mirror does not hold"
 
-/-- The law that set the schedule of retirement for age from 1 January 1989, which the mirror
-does not hold. -/
+/-- The provision that set the schedule of retirement for age from 1 January 1989, which the
+mirror holds only from 1 March 1989. -/
 def law1988 : Blocker :=
-  .gap "the first additional provision of the Organic Law 7/1988 of 28 December, in force from 1 \
-    January 1989, which set the schedule of retirement for age from that day and which the text \
-    mirror does not hold"
+  .gap "the first additional provision of the Organic Law 7/1988, which that law's own final \
+    provision brings into force on 1 January 1989 and which the mirror holds only from 1 March \
+    1989, the day the publisher dates it"
 
 /-- Until 23 December 2000: a candidate applies to sit the open examination. -/
 def entry1985 : Outcome Nomination :=
@@ -384,11 +402,11 @@ def since1988 : Rule Local Answer :=
             [j301y1985, j302y1985, j305, j307y1985, c117, j378, t28, t28y1988, c117causes,
               j379y1985, j388] } }
 
-/-- From 1 January 1989 to 21 November 1992: a law that the mirror does not hold set the
-schedule of retirement for age. -/
+/-- January and February 1989: the provision that set the schedule of retirement for age from 1
+January 1989 is in the mirror only from 1 March 1989. -/
 def since1989 : Rule Local Answer :=
   { inForce := { start := { year := 1989, month := 1, day := 1 },
-                 stop := some { year := 1992, month := 11, day := 21 } }
+                 stop := some { year := 1989, month := 2, day := 28 } }
     general :=
       { name := "juez"
         summary := "A Juez, the first category of the Carrera Judicial, in a first post."
@@ -401,6 +419,26 @@ def since1989 : Rule Local Answer :=
               term := .undetermined [law1988]
               remove := removal1985 }
             [j301y1985, j302y1985, j305, j307y1985, c117, j378, c117causes, j379y1985, j388] } }
+
+/-- Sixty-eight from 1 March 1989 to 21 November 1992, under the Organic Law 7/1988. -/
+def sinceMarch1989 : Rule Local Answer :=
+  { inForce := { start := { year := 1989, month := 3, day := 1 },
+                 stop := some { year := 1992, month := 11, day := 21 } }
+    general :=
+      { name := "juez"
+        summary := "A Juez, the first category of the Carrera Judicial, in a first post."
+        basis := [j301y1985, j302y1985, j305, j307y1985, c117, j378, l88, l88y68, c117causes,
+          j379y1985, j388]
+        outcome := fun _ _ =>
+          .determined
+            { nominate := entry1985
+              appoint := appointment1985
+              confirm := confirmation1985
+              term := .determined { retirement := some { years := 68 } }
+                [c117, j378, l88, l88y68]
+              remove := removal1985 }
+            [j301y1985, j302y1985, j305, j307y1985, c117, j378, l88, l88y68, c117causes,
+              j379y1985, j388] } }
 
 /-- Seventy from 22 November 1992. -/
 def since1992 : Rule Local Answer :=
@@ -515,7 +553,7 @@ def cell : Cell topic :=
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
     fromStandard := fun _ _ => {}
-    versions := [since1978, since1985, since1987, since1988, since1989, since1992, since2000,
-      since2004, since2005, since2015] }
+    versions := [since1978, since1985, since1987, since1988, since1989, sinceMarch1989, since1992,
+      since2000, since2004, since2005, since2015] }
 
 end OWL.World.ES.Cells.GovJudiciaryJudgeSelection
