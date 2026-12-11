@@ -1,0 +1,26 @@
+# Review 56 of Zedland's annual leave cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+# It is a trial of the verdict's mutants job, not a reading: no issue assigned it, its
+# assignment is the number of the trial's own pull request, and its cases were written
+# after reading the cell. Zedland and its law are invented.
+schema = "review/1"
+cell = "ZZ:labor.annual-leave"
+assignment = 56
+kind = "dual-model"
+model = "Claude Opus 5.5"
+commit = "06713463d724cccd1be99b5be12e9f75d61fa5e9"
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "working-time-act/3"
+version = "2011-04-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "working-time-act/4"
+version = "2011-04-01"
+language = "en"
