@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lefttocodify.com/schemas/review/1.schema.json",
+  "title": "review/1",
+  "description": "A review's record: the review.toml in a folder under a merged cell's reviews/, OWL/World/<jurisdiction>/Cells/<Topic>/reviews/<assignment>/. It holds what the reader declares: the cell, the assignment, the kind of reading and the model that did it, the commit of main at which the cell was read, the provisions the reader's own search found, each provision only one side found, and each blind case that the encoding failed, with how it ended. A level, a check date or a credit is never here: the ledger holds them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "cell",
+    "assignment",
+    "kind",
+    "model",
+    "commit",
+    "provisions",
+    "unmatched",
+    "mismatches"
+  ],
+  "properties": {
+    "schema": {
+      "description": "The contract and its version: always review/1.",
+      "const": "review/1"
+    },
+    "cell": {
+      "$ref": "#/$defs/cell_id",
+      "description": "The cell read: the one whose folder holds the review."
+    },
+    "assignment": {
+      "description": "The number of the issue that assigned the reading, which is also the name of the review's folder.",
+      "type": "integer",
+      "minimum": 1
+    },
+    "kind": {
+      "description": "The kind of reading: cross-read, by an account that did not write the cell; or dual-model, the pilot's weaker check, by a second model run from the author's own account in a session that has not seen the cell's encoding, its cases or its notes, which never gives a level. A model of another family than the author's is preferred where one is available, and is not required.",
+      "enum": ["cross-read", "dual-model"]
+    },
+    "model": {
+      "description": "The model that did the reading, such as the one named in its commits' Co-Authored-By lines.",
+      "type": "string",
+      "minLength": 1
+    },
+    "commit": {
+      "$ref": "#/$defs/commit",
+      "description": "The commit of main at which the cell was read."
+    },
+    "provisions": {
+      "description": "The provisions the reader's own search found relevant, listed before the reader saw the cell's.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/provision"
+      }
+    },
+    "unmatched": {
+      "description": "Each provision that only one side found: the reader or the cell's author. Provisions are compared by jurisdiction, provision and version, so two languages of one version are one provision.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unmatched"
+      }
+    },
+    "mismatches": {
+      "description": "Each blind case that the encoding failed, and how it ended.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/mismatch"
+      }
+    }
+  },
+  "$defs": {
+    "cell_id": {
+      "description": "A cell id: the jurisdiction id, a colon and the topic id, such as ZZ:labor.minimum-wage.",
+      "type": "string",
+      "pattern": "^(?:[A-Z]{2}(?:-[A-Z0-9]{1,3})?(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?|INT-[a-z0-9]+(?:-[a-z0-9]+)*):[a-z][a-z0-9-]*(?:\\.[a-z][a-z0-9-]*){1,2}$"
+    },
+    "commit": {
+      "description": "A git commit: 40 lowercase hexadecimal characters.",
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "date": {
+      "description": "A calendar date, YYYY-MM-DD.",
+      "type": "string",
+      "format": "date",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "jurisdiction_id": {
+      "description": "A jurisdiction id: an ISO 3166-1 code such as ZZ; an ISO 3166-2 code such as US-WA; either of those, a slash and a lowercase slug for a place below, such as US-WA/seattle; EU; or INT- and a slug for another supranational body.",
+      "type": "string",
+      "pattern": "^(?:[A-Z]{2}(?:-[A-Z0-9]{1,3})?(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?|INT-[a-z0-9]+(?:-[a-z0-9]+)*)$"
+    },
+    "provision": {
+      "description": "One version of one provision in one language: a snapshot in the text mirror, named as a citation names it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jurisdiction", "provision", "version", "language"],
+      "properties": {
+        "jurisdiction": {
+          "$ref": "#/$defs/jurisdiction_id",
+          "description": "The jurisdiction whose mirror folder holds the snapshot, as a citation's source names it."
+        },
+        "provision": {
+          "description": "The provision id: the publisher's citation form as a slug, with slashes for subdivisions, such as wage-act/3.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+        },
+        "version": {
+          "$ref": "#/$defs/date",
+          "description": "The day this wording came into force: the snapshot's version."
+        },
+        "language": {
+          "description": "The snapshot's language, as a BCP 47 tag.",
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(?:-[A-Za-z0-9]{1,8})*$"
+        }
+      }
+    },
+    "unmatched": {
+      "description": "A provision that only one side found, with who found it and why the other did not.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["jurisdiction", "provision", "version", "found_by", "why"],
+      "properties": {
+        "jurisdiction": {
+          "$ref": "#/$defs/jurisdiction_id",
+          "description": "The jurisdiction whose mirror folder holds the provision."
+        },
+        "provision": {
+          "description": "The provision id: the publisher's citation form as a slug, with slashes for subdivisions.",
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]*(?:/[A-Za-z0-9][A-Za-z0-9._-]*)*$"
+        },
+        "version": {
+          "$ref": "#/$defs/date",
+          "description": "The version found."
+        },
+        "found_by": {
+          "description": "Who found it: the reviewer, whose list has it and the cell does not cite it, or the author, whose cell cites it and the reviewer's list does not have it.",
+          "enum": ["reviewer", "author"]
+        },
+        "why": {
+          "description": "One sentence: why it bears on the cell, or why it does not.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "mismatch": {
+      "description": "A blind case that the encoding failed, and how it ended. A case that ended fixed stays in the review's Cases.lean, where it passes once the amendment is merged; one that ended withdrawn or blocker leaves it and stays here.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "case",
+        "statement",
+        "date",
+        "facts",
+        "expected",
+        "provision",
+        "answered",
+        "ending",
+        "reason",
+        "pull_request"
+      ],
+      "properties": {
+        "case": {
+          "description": "The name of the case's theorem.",
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_']*$"
+        },
+        "statement": {
+          "description": "What the theorem states, as the case writes it in Lean.",
+          "type": "string",
+          "minLength": 1
+        },
+        "date": {
+          "$ref": "#/$defs/date",
+          "description": "The date the case asks about."
+        },
+        "facts": {
+          "description": "The facts the case gives, as Lean writes them: a value of the cell's Local type, or the topic's standard facts.",
+          "type": "string",
+          "minLength": 1
+        },
+        "expected": {
+          "description": "The answer the text gives, as the case writes it in Lean.",
+          "type": "string",
+          "minLength": 1
+        },
+        "provision": {
+          "$ref": "#/$defs/provision",
+          "description": "The provision the case relies on, one of those the reader found."
+        },
+        "answered": {
+          "description": "What the encoding answered when the case ran.",
+          "type": "string",
+          "minLength": 1
+        },
+        "ending": {
+          "description": "How it ended: fixed, the encoding was amended; withdrawn, the case was wrong; or blocker, the provision became a human blocker in the encoding.",
+          "enum": ["fixed", "withdrawn", "blocker"]
+        },
+        "reason": {
+          "description": "Why it ended so.",
+          "type": "string",
+          "minLength": 1
+        },
+        "pull_request": {
+          "description": "The pull request that changed the cell, for an ending of fixed or blocker; 0 for withdrawn, which changes nothing.",
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "ending": {
+                "const": "withdrawn"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "pull_request": {
+                "const": 0
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "pull_request": {
+                "minimum": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

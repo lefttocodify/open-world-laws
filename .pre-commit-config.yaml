@@ -123,6 +123,11 @@ repos:
         types_or: [toml]
         args: [--schemafile, tools/schemas/cell-toml.schema.json]
       - id: check-jsonschema
+        name: Validate the reviews' records (contract review/1)
+        files: ^(OWL/World/.+/Cells/[^/]+/reviews/[^/]+/review\.toml|tools/schemas/examples/review[^/]*\.toml)$
+        types_or: [toml]
+        args: [--schemafile, tools/schemas/review.schema.json]
+      - id: check-jsonschema
         name: Validate the number tables (contract numbers/1)
         files: ^(tools/numbers/[^/]+\.toml|tools/schemas/examples/numbers[^/]*\.toml)$
         types_or: [toml]
