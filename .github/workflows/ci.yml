@@ -90,6 +90,13 @@ jobs:
         run: python3 tools/ci/jobs.py build --staged "$PWD" --image owl-build
       - name: Check the compiled files again with Lean's kernel and the audit, with no network
         run: python3 tools/ci/jobs.py recheck --staged "$PWD" --image owl-build
+      # As the publish stage does after each merge: the export runs the compiled
+      # cells, and every file it wrote is checked against its contract, so that
+      # a cell the contracts cannot hold fails here and not on main.
+      - name: Run the export with no network, and check every file it wrote
+        run: >-
+          python3 tools/ci/jobs.py data --out "$RUNNER_TEMP/data"
+          --inputs "$RUNNER_TEMP/inputs" --cache "$RUNNER_TEMP/owl-cache" --image owl-build
 
   commits:
     name: commits
