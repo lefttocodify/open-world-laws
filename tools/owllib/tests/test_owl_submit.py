@@ -174,11 +174,33 @@ class Submit(unittest.TestCase):
 
     def test_a_dry_run_sends_nothing(self) -> None:
         self.commit_cell()
+        claim = self.grant()
         status, output = self.submit(dry_run=True)
         self.assertEqual(status, 0, output)
-        self.assertIn("no granted claim", output)
-        self.assertIn(f"head: ana:{BRANCH}", output)
-        self.assertIn("- Claim: <!-- the claim issue", output)
+        lines = output.splitlines()
+        self.assertEqual(
+            lines[0], f"owl submit: would push {BRANCH} to origin and open, as a draft:"
+        )
+        self.assertEqual(lines[1:3], [f"title: {SUBJECT}", f"head: ana:{BRANCH}"])
+        self.assertIn(f"- Claim: #{claim}", lines)
+        self.assertNotIn("refuse", output)
+        self.assertEqual(self.fake.writes(), [])
+        self.assertEqual(self.pushed(), "")
+
+    def test_a_dry_run_says_that_a_real_submit_would_refuse(self) -> None:
+        self.commit_cell()
+        status, output = self.submit(dry_run=True)
+        self.assertEqual(status, 1, output)
+        lines = output.splitlines()
+        self.assertTrue(lines[0].startswith("owl submit: a real submit would refuse"), lines[0])
+        self.assertIn(f"head: ana:{BRANCH}", lines)
+        self.assertIn("- Claim: <!-- the claim issue, such as #123 -->", lines)
+        self.assertEqual(
+            lines[-1],
+            "owl submit: a real submit would refuse, and send nothing: you hold no granted "
+            "claim on ZZ:labor.minimum-wage; claim it with owl claim, and while "
+            "CONTRIBUTING.md says that cells cannot be claimed yet, do not submit",
+        )
         self.assertEqual(self.fake.writes(), [])
         self.assertEqual(self.pushed(), "")
 

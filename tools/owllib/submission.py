@@ -64,6 +64,8 @@ class Draft:
     branch: str
     head: str
     """The branch as the pull request names it: `owner:branch` from a fork."""
+    refusal: str | None = None
+    """Why a real submit would refuse, found by a dry run; None where it would go on."""
 
 
 def models(commits: Iterable[Commit]) -> list[str]:
@@ -295,7 +297,6 @@ def prepare(  # noqa: PLR0913  (each is one input of the pull request)
     model: str | None,
     title: str | None,
     run_checks: RunChecks,
-    write: Write,
     need_claim: bool = True,
 ) -> Draft:
     """Check a branch and return its pull request, filled in; nothing is sent.
@@ -329,6 +330,7 @@ def prepare(  # noqa: PLR0913  (each is one input of the pull request)
         )
     fields: dict[str, str] = {}
     sections: dict[str, str] = {"Model": "\n".join(f"- {name}" for name in named)}
+    refusal = None
     cells = cell_ids(context)
     if cells:
         fields["Cell id"] = ", ".join(cells)
@@ -340,14 +342,14 @@ def prepare(  # noqa: PLR0913  (each is one input of the pull request)
         claim = granted_claim(github, cells[0]) if cells else None
         if claim is not None:
             fields["Claim"] = f"#{claim}"
-        elif need_claim:
-            raise SubmitError(
+        else:
+            refusal = (
                 f"you hold no granted claim on {', '.join(cells) or 'the cell'}; claim it "
                 "with owl claim, and while CONTRIBUTING.md says that cells cannot be claimed "
                 "yet, do not submit"
             )
-        else:
-            write("note: no granted claim on the cell, so the Claim line is left empty")
+            if need_claim:
+                raise SubmitError(refusal)
         lines = outcome_lines(found)
         sections["Outcomes that are not determined"] = (
             "\n".join(lines) or "None: every branch gives a determined answer."
@@ -365,7 +367,24 @@ def prepare(  # noqa: PLR0913  (each is one input of the pull request)
         body,
         branch,
         remote_head(url, github.repository, branch),
+        refusal,
     )
+
+
+def show(draft: Draft, write: Write) -> int:
+    """Print what a submit would send, and return the status that it would end with."""
+    if draft.refusal is None:
+        write(f"owl submit: would push {draft.branch} to origin and open, as a draft:")
+    else:
+        write(
+            "owl submit: a real submit would refuse, for the reason on the last line; once "
+            f"that is resolved, it would push {draft.branch} to origin and open, as a draft:"
+        )
+    write(f"title: {draft.title}\nhead: {draft.head}\n\n{draft.body}")
+    if draft.refusal is None:
+        return 0
+    write(f"owl submit: a real submit would refuse, and send nothing: {draft.refusal}")
+    return 1
 
 
 def submit(  # noqa: PLR0913  (each is one input of the command)
@@ -388,13 +407,10 @@ def submit(  # noqa: PLR0913  (each is one input of the command)
             model=model,
             title=title,
             run_checks=run_checks,
-            write=write,
             need_claim=not dry_run,
         )
         if dry_run:
-            write(f"owl submit: would push {draft.branch} to origin and open, as a draft:")
-            write(f"title: {draft.title}\nhead: {draft.head}\n\n{draft.body}")
-            return 0
+            return show(draft, write)
         context.repository.git(
             "push", "--set-upstream", "origin", f"HEAD:refs/heads/{draft.branch}"
         )

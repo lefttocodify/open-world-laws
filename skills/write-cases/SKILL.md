@@ -52,7 +52,7 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
 6. Otherwise, open the pull request as a draft:
 
    ```sh
-   owl submit --dry-run   # prints the pull request, and sends nothing
+   owl submit --dry-run   # prints the pull request, sends nothing, and says if submit would refuse
    owl submit
    ```
 
