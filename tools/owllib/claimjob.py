@@ -11,6 +11,7 @@ waits, and the next run decides it again.
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import replace
 from datetime import datetime, timedelta
@@ -117,6 +118,23 @@ def dated(
     return pulls
 
 
+def written(action: claims.Action) -> list[str]:
+    """Return what an action writes, a line for each part.
+
+    The comment comes on one line, then the labels it adds and takes off, then whether
+    it closes the issue or the pull request.
+    """
+    lines = [f"  comment: {' '.join(action.comment.split())}"] if action.comment else []
+    labels = [f"adds {json.dumps(name)}" for name in action.add]
+    labels += [f"removes {json.dumps(name)}" for name in action.remove]
+    if labels:
+        lines.append(f"  labels: {', '.join(labels)}")
+    if action.close is not None:
+        closed = "" if action.pull_request else f", as {action.close.replace('_', ' ')}"
+        lines.append(f"  closes it{closed}")
+    return lines
+
+
 def is_claim_data(data: Mapping[str, Any]) -> bool:
     """Say whether an issue, as the REST API gives it, is a claim."""
     return str(data.get("title") or "").startswith(claims.TITLE) or claims.CLAIM in labels_of(data)
@@ -210,6 +228,8 @@ def run(  # noqa: PLR0913  (each is one input of the job)
     for action in actions:
         kind = "pull request" if action.pull_request else "issue"
         write(f"{'would ' if dry_run else ''}{action.what}: {kind} #{action.number}")
+        for line in written(action):
+            write(line)
         if not dry_run:
             apply(github, action)
     write(f"{len(actions)} actions" if actions else "nothing waits")

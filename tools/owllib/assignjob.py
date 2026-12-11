@@ -21,7 +21,7 @@ from typing import Any
 
 from owllib import assignments, claims, ids, world
 from owllib.assignments import Account, Cell, Lookups, MergedCell, Request, Standing
-from owllib.claimjob import apply, comment_from, dated, labels_of
+from owllib.claimjob import apply, comment_from, dated, labels_of, written
 from owllib.claims import PullRequest
 from owllib.gitdata import GitError, Repository
 from owllib.github import NOT_FOUND, GitHub, GitHubError
@@ -276,6 +276,8 @@ def run(  # noqa: PLR0913  (each is one input of the job)
     )
     for action in actions:
         write(f"{'would ' if dry_run else ''}{action.what}: issue #{action.number}")
+        for line in written(action):
+            write(line)
         if not dry_run:
             apply(github, action)
     write(f"{len(actions)} actions" if actions else "nothing waits")

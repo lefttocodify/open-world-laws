@@ -144,7 +144,8 @@ class Assigning(Job):
         self.assertEqual(
             self.marker(number), Assignment(JP, "cross-read", Account("ana", 101), NOW)
         )
-        self.assertEqual(self.output, [f"assign: issue #{number}", "1 actions"])
+        self.assertEqual(self.output[0], f"assign: issue #{number}")
+        self.assertEqual(self.output[-1], "1 actions")
 
     def test_the_comment_comes_before_the_labels(self) -> None:
         self.request("ana")
@@ -210,11 +211,40 @@ class Assigning(Job):
         self.run_job(invited=())
         self.assertIn("this one is 10 days old", self.fake.comments[number][-1]["body"])
 
-    def test_a_dry_run_writes_nothing(self) -> None:
+    def test_a_dry_run_writes_nothing_and_prints_what_a_run_writes(self) -> None:
         number = self.request("ana")
         self.run_job(dry_run=True)
         self.assertEqual(self.fake.writes(), [])
-        self.assertEqual(self.output, [f"would assign: issue #{number}", "1 actions"])
+        dry = list(self.output)
+        self.output.clear()
+        self.run_job()
+        comment = self.fake.comments[number][-1]["body"]
+        self.assertIn("\n", comment)
+        self.assertEqual(
+            self.output,
+            [
+                f"assign: issue #{number}",
+                f"  comment: {' '.join(comment.split())}",
+                f'  labels: adds "{assignments.ASSIGNED}"',
+                "1 actions",
+            ],
+        )
+        self.assertEqual(dry, [f"would {self.output[0]}", *self.output[1:]])
+
+    def test_a_dry_run_says_why_it_would_refuse(self) -> None:
+        commit_at(self.root, record_of(ZZ, 7), "2026-12-01T09:00:00Z")
+        number = self.request("keeper", body=form(ZZ, "", "dual-model"))
+        self.run_job(dry_run=True)
+        self.assertEqual(
+            self.output,
+            [
+                f"would refuse: issue #{number}",
+                f"  comment: Refused: {ZZ} has a merged review already.",
+                f'  labels: adds "{assignments.REFUSED}"',
+                "  closes it, as not planned",
+                "1 actions",
+            ],
+        )
 
     def test_nothing_waits(self) -> None:
         self.fake.add_issue("Something else", author="ana")
@@ -351,6 +381,26 @@ class EntryPoint(unittest.TestCase):
                 self.assertEqual(jobs.main(["reviews"]), 0)  # type: ignore[attr-defined]
                 self.assertEqual(run.call_args.kwargs["dry_run"], dry_run)
                 self.assertEqual(run.call_args.kwargs["invited"], frozenset({101, 102}))
+
+    def test_what_it_prints_is_never_a_workflow_command(self) -> None:
+        jobs = load_jobs()
+        environment = {"GITHUB_REPOSITORY": owl_github.REPOSITORY, "OWL_REVIEWS": ""}
+        output = io.StringIO()
+
+        def run(*_: object, **__: object) -> int:
+            print("  comment: Refused: ::error::x")
+            return 0
+
+        with (
+            mock.patch.dict(os.environ, environment),
+            mock.patch.object(assignjob, "run", side_effect=run),
+            contextlib.redirect_stdout(output),
+        ):
+            self.assertEqual(jobs.main(["reviews"]), 0)  # type: ignore[attr-defined]
+        lines = output.getvalue().splitlines()
+        token = lines[1].removeprefix("::stop-commands::")
+        self.assertRegex(token, r"\A[0-9a-f]{32}\Z")
+        self.assertEqual(lines[2:], ["  comment: Refused: ::error::x", f"::{token}::"])
 
     def test_the_invited_accounts_are_numeric_ids(self) -> None:
         jobs = load_jobs()
