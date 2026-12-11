@@ -11,7 +11,6 @@ commit = "ae05e17c743bed8fc6bef1e47b3cc691c746bf30"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -176,3 +175,136 @@ jurisdiction = "ES"
 provision = "boe-a-1985-11672/articulo-42"
 version = "1994-03-31"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-64"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its first paragraph has the President of the Congress countersign the dissolution of article 99; the cell's notes read it and take the countersignatures as part of the King's act."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its fourth paragraph ends the Deputies' term four years after the election or on the day of the dissolution, which shows that the end of the term is not a dissolution; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-113"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It is the motion of censure that article 115.2 names, proposed by a tenth of the Deputies and voted no sooner than five days later; the cell's notes do not name it and the bar does not need it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-101"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its second paragraph keeps a Government that has ceased in office until the new one takes over, which says when a President is acting; the cell's notes quote it for the fourth bar, and the cell cites the Government Act for the bar."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-octava"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It gave the President in office at the promulgation thirty days to use article 115 or resign; the cell's notes read it as adding no way and as spent."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes read it, and the cell takes the day from the snapshots' version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes the names of the presidents, of the King and of the senators and keeps the words the cell quotes from paragraph 2; the cell's notes say so, and the cell cites the wording in force on its version's first day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-172"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "Its second paragraph has the President of the Congress put the decree of article 99.5 to the King's signature; the cell's notes read it as an act the text obliges, which is not a step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-172"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes names and punctuation alone; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-176"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "Its first paragraph has the Bureau admit a motion of censure, which is the nearest the mirror comes to saying when one is in train; the cell's notes do not name it and the bar does not need it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-176"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 changes names alone in the first paragraph; the cell's notes do not name the article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-final-primera"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It brings the Standing Orders of the Congress into force on the day of their publication in the bulletin of the Cortes Generales; the cell's notes do not name it and take the day of the first wording the mirror holds."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-158"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "The wording of 2025 changes paragraphs 1 and 2 and keeps paragraph 3, which the cell quotes; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/disposicion-final"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It brings the Senate's text into force the day after its publication in the Senate's bulletin and repeals the Standing Orders of 26 May 1982; the cell's notes read the repeal, and the cell takes the day of the first wording the mirror holds."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-2"
+version = "1997-12-18"
+found_by = "reviewer"
+why = "Its paragraph 2 c) restates the President's power to propose the dissolution after the Council of Ministers deliberates; the cell's notes read it and say that the cell does not cite it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentaysiete"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It has the decree of dissolution hold the call of new elections and the President of the Congress countersign the decree of article 99.5; the cell's notes read it as acts the text obliges and as the election's date, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-42"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It says when the decrees that call elections are issued, save in the cases of early dissolution; the cell's notes read it as on the date of the election, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-42"
+version = "1991-03-15"
+found_by = "reviewer"
+why = "The wording of 1991 names the President of the Government's power of early dissolution and gives no way and no bar; the cell's notes name the wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-42"
+version = "1994-03-31"
+found_by = "reviewer"
+why = "The wording of 1994 changes the day of the elections and gives no way and no bar; the cell's notes name the wording."
