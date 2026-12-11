@@ -66,3 +66,63 @@ Twenty-five cases, written from the text alone:
 - the end of 2026: forty hours a week of normal time, overtime beyond forty hours a week, and eight hours a day at most for a worker of 17 and for a night worker (4).
 
 Before the encoding was opened the cases were checked against four stand-ins of the reader's own for the cell: all twenty-five hold against three that answer in ways the text allows, and nine fail against one made wrong on purpose.
+
+## After the encoding was read
+
+All twenty-five cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases was made before the encoding was opened, and it is the first of this review's two commits.
+
+The cell answers as the cases expected. It has one version, from 13 November 2015. For a worker of 18 or over who is no night worker, the normal working time is nine hours a day and forty hours a week, overtime starts beyond forty hours a week, and the maximum is `noRule`, resting on two searches. A worker under 18 and a night worker each have eight hours a day and forty hours a week as the normal working time and as the maximum, and the same start of overtime as every worker. The exception for workers under 18 prevails over the one for night workers.
+
+Six things in the cell's answer are pinned by no case of the reader's. They make no case fail, and each is a point the reader's notes had left open:
+
+- The nine hours a day. The cell lists them in the normal working time and not in the start of overtime, and its notes leave to a person whether work beyond nine ordinary hours of a day is overtime. The reader's cases hold with the nine hours in either list or in neither.
+- The maximum of the standard worker. The cell answers `noRule`: its notes say that the eighty hours of article 35.2 cap overtime in a year, with hours that do not count, and are no total that the answer can hold. The reader's two cases on that maximum hold for it and would hold for other answers.
+- The normal working time of a worker under 18 and of a night worker: eight hours a day and forty hours a week. No case of the reader's is on it.
+- The start of overtime for those two workers, forty hours a week, the same as for every worker: the cell's notes say that article 35.1 says what overtime is and that articles 6.3 and 36.1 only bar these workers from working it. No case of the reader's is on it.
+- The forty hours a week in the maximum of those two workers. The reader's cases pin the eight hours a day alone.
+- A night worker under 18, for whom the cell lets the exception for workers under 18 prevail, citing article 6.2, and a child under 16, whom the cell puts under the same exception as every worker under 18. The reader's case on a child of 15 says only that the answer is not the standard worker's.
+
+The reader saw nothing in the text that the cell's notes do not take up.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites nine quotes from four snapshots: articles 6, 34, 35 and 36 of the Workers' Statute, each in the wording of 13 November 2015. The reader listed all four. The reader alone listed five more, and `review.toml` says of each why it bears on the rule or does not: article 40 of the Constitution and the four later wordings of article 34. The cell's notes quote or name all five and come to the same view of each. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also quote articles 12 and 37 of the Workers' Statute, which the reader read only in part; the words quoted are in the lines read.
+
+## Citations
+
+Each of the cell's nine quotes was searched for, whole, in its snapshot at the pinned commit `9d06deb7375a`. All nine are there once as written.
+
+- `ordinary`: the second paragraph of article 34.1. It supports the forty hours a week of the normal working time and, with `extra`, of the start of overtime.
+- `daily`: the second paragraph of article 34.3. It supports the nine hours a day of the normal working time.
+- `minors`: the third paragraph of article 34.3. It supports the eight hours a day of a worker under 18.
+- `extra`: the first sentence of article 35.1. It supports that overtime is work beyond the maximum ordinary working time.
+- `minorsExtra` and `minorsNight`: article 6.3 and the opening of article 6.2. They support that a worker under 18 may work no overtime, and that the exception for workers under 18 prevails over the one for night workers.
+- `night`, `nightDefined` and `nightTime`: three passages of article 36.1. They support the eight hours a day of a night worker, the ban on overtime, and who is a night worker.
+
+The three quotes of article 34 are once in each of its four later wordings too, so the one version needs no other. The version cites each provision in the wording in force on its first day.
+
+The first search that the encoding lists was run again at `9d06deb7375a`, over the 33 norms. In the Workers' Statute it names the 24 provisions that the cell's notes list. It names snapshots of 17 norms in all: the Statute, the Social Security Act and 15 others, as the notes say. The reader read the hits in the Statute at articles 6, 11, 12, 23, 34, 35, 36, 37, 47, 53 and 84 and did not read the others, so the reader did not check that none of them states the most a worker may work.
+
+## The mutation check
+
+`owl review --mutants` found sixteen places to change and made eight changes: the condition of each of the two exceptions turned round, and six of the hours of those exceptions one up. All eight were caught. The check runs the cell's cases and this review's against each change.
+
+This review's twenty-five cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, thirty in all: the first day one day later; the age of 18 as 17 and as 19; the condition of the night worker turned round; and each of the thirteen numbers of hours one up and one down. They notice fourteen. The sixteen they do not notice are in the two exceptions: the eight hours a day and the forty hours a week of the normal working time, the forty hours a week of the start of overtime, and the forty hours a week of the maximum, of a worker under 18 and of a night worker. The reader's cases on those two workers pin only the eight hours a day of the maximum. Cases that pin the normal working time and the start of overtime of each, and the forty hours a week in the maximum of each, would have caught them; the reader had left those points open.
+
+The cell's own cases, run alone in the same way, notice all thirty.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated text, and each says `authentic: false`.
+- That no provision in the mirror states the most a worker may work, overtime included, on which the cell's `noRule` rests: the reader read the provisions named above and not every hit of the cell's search.
+- The law in force before 13 November 2015, which the mirror does not hold, and the day the Statute came into force beyond the mirror's record.
+- The decrees that the Government may make under articles 34.7, 35.2 and 36.1, and the rules of the special employment relationships. The mirror holds none, and the reader read none anywhere else.
+- The days of the later wordings of article 34, which are the mirror's.
+- Articles 11, 12, 23, 37, 47, 53 and 84 of the Workers' Statute beyond the lines that the searches name, and the snapshots of the Social Security Act.
+- Independence: the cell and this reading are from the same account, and the reader had read the same author's minimum-wage cell, which rests on the same Statute.
