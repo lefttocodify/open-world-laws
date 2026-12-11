@@ -5,7 +5,8 @@ import OWL.World.ES.Cells.GovConstitutionAmendment.Local
 
 Under article 167 of the Constitution an amendment passes each chamber by three fifths. Where the
 chambers do not agree, a joint committee's text goes back to both; failing that, the Congress may
-pass by two thirds a text the Senate passed by an absolute majority. A referendum follows when a
+pass the committee's text by two thirds if the Senate passed it by an absolute majority. A
+referendum follows when a
 tenth of the members of either chamber asks for one within fifteen days of the approval. Article
 168 sets a harder procedure for a total revision and for the parts it names: two thirds of each
 chamber, a general election, the new chambers' ratification and two thirds, and a referendum in
@@ -104,6 +105,17 @@ def rs156committee : Cite :=
     quote := "El texto elaborado por la Comisión a que se refiere el apartado anterior, deberá ser \
       aprobado por una mayoría de tres quintos de Senadores. Si no se alcanzase dicho número" }
 
+/-- The Senate's Standing Orders, article 156.4: the joint committee's text, and the Senate's
+absolute majority for article 167.2. -/
+def rs156override : Cite :=
+  { source := "ES", provision := "boe-a-1994-10830/articulo-156", version := "1994-05-10"
+    language := "es"
+    quote := "El texto elaborado por la Comisión a que se refiere el apartado anterior, deberá ser \
+      aprobado por una mayoría de tres quintos de Senadores. Si no se alcanzase dicho número, pero \
+      fuese votada favorablemente por la mayoría absoluta del Senado, el Presidente lo comunicará \
+      al del Congreso a los efectos previstos en el apartado segundo del artículo 167 de la \
+      Constitución." }
+
 /-- At least three fifths of all the members. -/
 def threeFifths : VoteThreshold :=
   { share := { num := 3, den := 5 }, base := .allMembers, bound := .atLeast }
@@ -201,23 +213,36 @@ def committeeReferendum : Exception Local Answer :=
     applies := fun _ l => l.part == .ordinary && l.passage == .committee && l.referendum
     outcome := fun _ _ => .undetermined [ratify167] }
 
-/-- Under article 167.2, with no referendum. -/
-def overrideText : Exception Local Answer :=
+/-- Under article 167.2, the joint committee's text, with no referendum: the Constitution
+alone. -/
+def override1978 : Exception Local Answer :=
   { name := "override"
-    summary := "The Senate passed the text by an absolute majority and the Congress by two \
-      thirds, and no referendum was asked for."
-    basis := [a167override, a167referendum]
+    summary := "The Senate passed the joint committee's text by an absolute majority and the \
+      Congress by two thirds, and no referendum was asked for."
+    basis := [a167committee, a167override, a167referendum]
     applies := fun _ l => l.part == .ordinary && l.passage == .override && !l.referendum
     outcome := fun _ _ =>
-      .determined { steps := [senateMajority, congressTwoThirds, fifteenDays] }
-        [a167override, a167referendum] }
+      .determined { steps := [jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
+        [a167committee, a167override, a167referendum] }
 
-/-- Under article 167.2, and a referendum was asked for. -/
+/-- Under article 167.2, the joint committee's text, with no referendum: with the Senate's
+Standing Orders. -/
+def override1994 : Exception Local Answer :=
+  { name := "override"
+    summary := "The Senate passed the joint committee's text by an absolute majority and the \
+      Congress by two thirds, and no referendum was asked for."
+    basis := [a167committee, a167override, rs156override, a167referendum]
+    applies := fun _ l => l.part == .ordinary && l.passage == .override && !l.referendum
+    outcome := fun _ _ =>
+      .determined { steps := [jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
+        [a167committee, a167override, rs156override, a167referendum] }
+
+/-- Under article 167.2, the joint committee's text, and a referendum was asked for. -/
 def overrideReferendum : Exception Local Answer :=
   { name := "override-referendum"
-    summary := "The Senate passed the text by an absolute majority and the Congress by two \
-      thirds, and a referendum was asked for."
-    basis := [a167override, a167referendum]
+    summary := "The Senate passed the joint committee's text by an absolute majority and the \
+      Congress by two thirds, and a referendum was asked for."
+    basis := [a167committee, a167override, a167referendum]
     applies := fun _ l => l.part == .ordinary && l.passage == .override && l.referendum
     outcome := fun _ _ => .undetermined [ratify167] }
 
@@ -242,7 +267,7 @@ def since1978 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { steps := [congressVote, senateVote, fifteenDays] } [a167, a167referendum] }
     exceptions :=
-      [agreedReferendum, committee1978, committeeReferendum, overrideText, overrideReferendum,
+      [agreedReferendum, committee1978, committeeReferendum, override1978, overrideReferendum,
         protectedPart] }
 
 /-- The Constitution and the Congress's Standing Orders of 1982, before the Senate's of 1994. -/
@@ -258,7 +283,7 @@ def since1982 : Rule Local Answer :=
           .determined { steps := [congressVote, senateVote, fifteenDays] }
             [a167, rc146, a167referendum] }
     exceptions :=
-      [agreedReferendum, committee1982, committeeReferendum, overrideText, overrideReferendum,
+      [agreedReferendum, committee1982, committeeReferendum, override1978, overrideReferendum,
         protectedPart] }
 
 /-- The Constitution and both chambers' Standing Orders. -/
@@ -273,7 +298,7 @@ def since1994 : Rule Local Answer :=
           .determined { steps := [congressVote, senateVote, fifteenDays] }
             [a167, rc146, rs156, a167referendum] }
     exceptions :=
-      [agreedReferendum, committee1994, committeeReferendum, overrideText, overrideReferendum,
+      [agreedReferendum, committee1994, committeeReferendum, override1994, overrideReferendum,
         protectedPart] }
 
 /-- Spain's constitutional amendment cell. The standard amendment touches a part that article 168
