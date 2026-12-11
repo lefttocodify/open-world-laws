@@ -1,21 +1,24 @@
-"""Make a new cell's folder, or a new source guide, from the templates in templates/.
+"""Make a new cell's folder, a new review or a new source guide, from templates/.
 
-`owl new-cell` writes the five files of a cell from templates/cell/, and `owl
+`owl new-cell` writes the five files of a cell from templates/cell/, `owl review`
+writes the three files of a review of a merged cell from templates/review/, and `owl
 new-guide` writes a jurisdiction's SOURCES.md from templates/source-guide/. A
 template is named after the file it makes, with `.tmpl` added, and each `{{name}}`
-in it is replaced by what the registry, the topic module and the command line say.
-A line whose placeholders are all empty is left out, and so is the blank line it
-would leave.
+in it is replaced by what the registry, the topic module, the cell and the command
+line say. A line whose placeholders are all empty is left out, and so is the blank
+line it would leave.
 
 What they write is a start, not a cell. Where the law goes, a new cell names
 something that nothing declares, such as `writeTheCitation`, and the lint reports
 each of those names until the law is written in; its Cases.lean holds no case, and
-the cases check says how many it needs.
+the cases check says how many it needs. A new review's lists and its Cases.lean are
+empty, and the review check says what they need.
 """
 
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections.abc import Mapping, Sequence
 from datetime import date
 from pathlib import Path
@@ -25,6 +28,10 @@ from owllib import ids, world
 TEMPLATES = "templates"
 CELL_TEMPLATE = "cell"
 GUIDE_TEMPLATE = "source-guide"
+REVIEW_TEMPLATE = "review"
+REVIEWS = "reviews"
+CROSS_READ = "cross-read"
+DUAL_MODEL = "dual-model"
 SUFFIX = ".tmpl"
 GUIDE_FILE = "SOURCES.md"
 INVENTED = "ZZ"
@@ -37,6 +44,7 @@ BLANK_LINES_RE = re.compile(r"\n{3,}")
 TITLE_RE = re.compile(r"^# (?P<title>.+), version [1-9][0-9]*$", re.MULTILINE)
 DATE_RE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 LANGUAGE_RE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{1,8})*")
+COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 
 
 class ScaffoldError(Exception):
@@ -244,6 +252,78 @@ def new_cell(root: Path, cell: str, covers_from: str, languages: Sequence[str] =
         "invented": invented(root, jurisdiction),
     }
     return write(root, folder, fill(root, CELL_TEMPLATE, values))
+
+
+def toml_string(text: str) -> str:
+    """Write a string as a TOML basic string, quoted, with what needs it escaped."""
+    escaped = "".join(
+        "\\" + character
+        if character in '"\\'
+        else f"\\u{ord(character):04X}"
+        if unicodedata.category(character) == "Cc"
+        else character
+        for character in text
+    )
+    return f'"{escaped}"'
+
+
+def new_review(  # noqa: PLR0913  (each is one field of the review's record)
+    root: Path,
+    cell: str,
+    assignment: int,
+    model: str,
+    commit: str,
+    *,
+    dual_model: bool = False,
+) -> list[str]:
+    """Write a new review's three files from the template; return their paths.
+
+    Args:
+        root: the checkout.
+        cell: the id of the merged cell read, such as ZZ:labor.minimum-wage.
+        assignment: the number of the issue that assigned the reading.
+        model: the model that does the reading.
+        commit: the commit of main at which the cell is read.
+        dual_model: whether the reading is a dual-model one, from the author's account,
+            rather than a cross-read.
+
+    Raises:
+        ScaffoldError: the review cannot be made, with the reason.
+        world.WorldError: the registry or the cell's declaration cannot be read.
+    """
+    try:
+        jurisdiction, topic = ids.split_cell(cell)
+        folder = ids.cell_folder(cell)
+    except ids.IdError as error:
+        raise ScaffoldError(str(error)) from error
+    declared = root / folder / ids.CELL_FILE
+    if not declared.is_file():
+        raise ScaffoldError(f"{cell} is not a merged cell: {folder}/{ids.CELL_FILE} is missing")
+    if assignment < 1:
+        raise ScaffoldError(f"the assignment is the number of an issue, not {assignment}")
+    if not model.strip():
+        raise ScaffoldError("name the model that does the reading, with --model")
+    if COMMIT_RE.fullmatch(commit) is None:
+        raise ScaffoldError(f"'{commit}' is not a commit, 40 hexadecimal characters")
+    review = f"{folder}/{REVIEWS}/{assignment}"
+    if (root / review).exists():
+        raise ScaffoldError(f"{review}/ is there already")
+    version = world.read_toml(declared, root).get("topic_version")
+    if not isinstance(version, int) or isinstance(version, bool):
+        raise ScaffoldError(f"{folder}/{ids.CELL_FILE} gives no topic_version")
+    values = {
+        "cell": cell,
+        "assignment": str(assignment),
+        "kind": DUAL_MODEL if dual_model else CROSS_READ,
+        "model": toml_string(model.strip()),
+        "commit": commit,
+        "namespace": folder.replace("/", "."),
+        "topic_module": ids.topic_module(topic, version).removesuffix(".lean").replace("/", "."),
+        "owner": possessive(name_of(root, jurisdiction)),
+        "subject": topic_subject(root, topic, version),
+        "invented": invented(root, jurisdiction),
+    }
+    return write(root, review, fill(root, REVIEW_TEMPLATE, values))
 
 
 def publisher_lines(entry: Mapping[str, object]) -> str:

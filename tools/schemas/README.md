@@ -129,7 +129,7 @@ A metaschema cannot compare one field with another or with the file's place, so 
 
 ## `review/1`: a review's record
 
-A review of a merged cell is one folder under the cell's `reviews/`, named after the number of the issue that assigned it, such as `OWL/World/ZZ/Cells/LaborMinimumWage/reviews/41/`. It holds three files: `review.toml`, under this contract; `Cases.lean`, the blind cases that pass, each a theorem like a cell's own cases; and `NOTES.md`. A level, a check date or a credit is never in it: the trusted stage of CI computes them and writes them to the ledger.
+A review of a merged cell is one folder under the cell's `reviews/`, named after the number of the issue that assigned it, such as `OWL/World/ZZ/Cells/LaborMinimumWage/reviews/41/`. It holds three files: `review.toml`, under this contract; `Cases.lean`, the blind cases that pass, each a theorem like a cell's own cases; and `NOTES.md`. `owl review` writes the folder from `templates/review/`. A level, a check date or a credit is never in it: the trusted stage of CI computes them and writes them to the ledger.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -178,7 +178,7 @@ A blind case that the encoding failed. A case that ended `fixed` stays in the re
 | `facts` | string | The facts the case gives, as Lean writes them: a value of the cell's `Local` type, such as `{ apprentice := true, sector := .general }`, or the topic's standard facts, such as `standardWorker`. |
 | `expected` | string | The answer the text gives, as the case writes it in Lean. |
 | `provision` | `provision` | The provision the case relies on, one of those in `provisions`. |
-| `answered` | string | What the encoding answered when the case ran. |
+| `answered` | string | What the encoding answered when the case ran, as `owl review --score` shows it. |
 | `ending` | `fixed`, `withdrawn` or `blocker` | `fixed`: the encoding was amended. `withdrawn`: the case was wrong. `blocker`: the provision became a `human` blocker in the encoding. |
 | `reason` | string | Why it ended so. |
 | `pull_request` | integer | The pull request that changed the cell, for `fixed` and `blocker`; `0` for `withdrawn`, which changes nothing. |
