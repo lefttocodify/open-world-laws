@@ -1,0 +1,11 @@
+# Spain's apex-court cell. The Constitution of 1978, articles 159 and 165; the Organic Law of the
+# Constitutional Court, Organic Law 2/1979, articles 14, 16, 22, 23 and 90; the Standing Orders of
+# the Congress, article 204, and of the Senate, articles 184 and 186; and the Organic Law of the
+# Judiciary, Organic Law 6/1985, articles 127, 599 and 630.
+schema = "cell-toml/1"
+id = "ES:gov.judiciary.apex-court"
+topic = "gov.judiciary.apex-court"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
