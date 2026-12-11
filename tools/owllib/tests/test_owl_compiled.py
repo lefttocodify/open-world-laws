@@ -1,4 +1,4 @@
-"""Tests for reading the compiled package as data: what the kernel replays, what is compared."""
+"""Tests for reading the compiled package as data: what is compared with main's build."""
 
 from __future__ import annotations
 
@@ -17,46 +17,6 @@ from owllib import compiled
 def write(path: Path, data: bytes = b"") -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_bytes(data)
-
-
-class Roots(unittest.TestCase):
-    def setUp(self) -> None:
-        self.folder = tempfile.TemporaryDirectory()
-        self.root = Path(self.folder.name)
-
-    def tearDown(self) -> None:
-        self.folder.cleanup()
-
-    def test_every_module_but_the_audit_is_under_one_root(self) -> None:
-        for name in (
-            "OWL/Core.lean",
-            "OWL/Core/Date.lean",
-            "OWL/Topics/Labor/MinimumWage/V1.lean",
-            "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean",
-            "OWL/Queries/AgeOfMajority.lean",
-            "OWL/Audit/Main.lean",
-            "OWL/Audit.lean",
-        ):
-            write(self.root / name)
-        self.assertEqual(
-            compiled.checked_roots(self.root),
-            ["OWL.Core", "OWL.Queries", "OWL.Topics", "OWL.World"],
-        )
-
-    def test_a_folder_without_lean_files_is_no_root(self) -> None:
-        write(self.root / "OWL/Core.lean")
-        write(self.root / "OWL/Notes/README.md")
-        self.assertEqual(compiled.checked_roots(self.root), ["OWL.Core"])
-
-    def test_links_are_not_followed(self) -> None:
-        write(self.root / "elsewhere/Evil.lean")
-        write(self.root / "OWL/Core.lean")
-        (self.root / "OWL/Linked").symlink_to(self.root / "elsewhere")
-        (self.root / "OWL/Evil.lean").symlink_to(self.root / "elsewhere/Evil.lean")
-        self.assertEqual(compiled.checked_roots(self.root), ["OWL.Core"])
-
-    def test_no_sources_no_roots(self) -> None:
-        self.assertEqual(compiled.checked_roots(self.root), [])
 
 
 class Library(unittest.TestCase):
