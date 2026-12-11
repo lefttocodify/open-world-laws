@@ -1,4 +1,5 @@
 import OWL.Audit.Lint.Report
+import OWL.Audit.Modules
 import OWL.Audit.Lint.Tree
 
 /-!
@@ -57,9 +58,11 @@ partial def topicModules (library : FilePath) : IO (Array Name) := do
 
 /-- Load Lean's library, and Core and the topics from a build: the build of `main` for syntax, and
 for names either that build or one of a pull request's Core and topics that passed the lint.
-Loading runs the modules' start-up code, which the library rules keep out of Core and the topics. -/
+Loading runs the modules' start-up code, which the library rules keep out of Core and the topics.
+Lean's own modules are looked up in the toolchain's folder first, so nothing in the build's folder
+stands in for one of them. -/
 unsafe def loadSyntaxUnsafe (library : FilePath) : IO Environment := do
-  initSearchPath (← findSysroot) [library]
+  searchPathRef.set [← toolchainFolder, library]
   enableInitializersExecution
   let modules := #[`OWL.Core] ++ (← topicModules library)
   importModules (modules.map ({ module := · })) {} (loadExts := true)
