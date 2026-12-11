@@ -41,7 +41,7 @@ Some coding tools read a file of their own instead of this one: [CLAUDE.md](CLAU
 | `owl review <cell id> --assignment <n> --model <model>` | Writes the three files of a review of a merged cell from the template, read at the commit where your branch left `main`; `--dual-model` for a dual-model reading |
 | `owl review <cell id> --assignment <n> --score` | Builds the cell and runs the review's cases against it: lists each that fails, with what the encoding answered, and drafts its mismatch for `review.toml` |
 | `owl check --kind <kind>` | Runs CI's checks on the commits of your branch: scope, schema, signoff, hash, lint, quote, number, conformance, cases and review |
-| `owl submit` | Pushes the branch and opens its pull request as a draft, with the template filled in from the commits and the cell; `--dry-run` prints it and sends nothing, and says why a real submit would refuse, if it would |
+| `owl submit` | Pushes the branch and opens its pull request as a draft, with the template filled in from the commits and the cell, or the review; `--dry-run` prints it and sends nothing, and says why a real submit would refuse, if it would |
 
 `owl refresh` is not built yet, and says what it waits for. Its skill gives the steps by hand.
 

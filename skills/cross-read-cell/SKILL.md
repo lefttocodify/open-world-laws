@@ -49,7 +49,7 @@ A cross-read is a second, independent reading of a merged cell, by an account th
 
 7. Confirm, quote by quote, that each of the cell's citations quotes words that are in its snapshot and supports the part of the rule that rests on it. Write in `NOTES.md` what you found, and what you could not check.
 
-8. Check, commit and open the pull request as a draft, as in [write-cases](../write-cases/SKILL.md), with `owl check --kind review` and the template `.github/PULL_REQUEST_TEMPLATE/review.md`, whose first line is `# Review`. The pull request changes only the new folder. The review check flags every new review, since no check reads GitHub or the ledger yet: a person confirms that the issue assigned the cell to the account and, for a cross-read, that the account did not write it.
+8. Check, commit and open the pull request as a draft, as in [write-cases](../write-cases/SKILL.md), with `owl check --kind review` and `owl submit`. It fills in the template `.github/PULL_REQUEST_TEMPLATE/review.md`, whose first line is `# Review`, from `review.toml` and the review's `NOTES.md`. The pull request changes only the new folder. The review check flags every new review, since no check reads GitHub or the ledger yet: a person confirms that the issue assigned the cell to the account and, for a cross-read, that the account did not write it.
 
 ## Done when
 
