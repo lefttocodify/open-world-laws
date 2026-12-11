@@ -51,7 +51,11 @@ jobs:
   probes:
     name: probes
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    # Each probe that reaches the build is built in a folder of its own, and Lean's
+    # kernel then replays every compiled module there: about 35 builds of two minutes
+    # or more, which grow with the cells and reviews. The limit is about twice a full
+    # run, so that it stops a run that hangs, not one that is slow.
+    timeout-minutes: 180
     permissions:
       contents: read # check out the repository
     steps:
