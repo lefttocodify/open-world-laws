@@ -32,6 +32,7 @@
       "l3": 0,
       "unrecorded": 0
     },
+    "merged_cells": 0,
     "partial": 0,
     "placeholder": 0,
     "open": 0,
@@ -41,6 +42,7 @@
     "jurisdictions": {
       "in_total": 0,
       "started": 0,
+      "with_merged_cells": 0,
       "completed": 0,
       "without_own_law": 0
     },
@@ -283,6 +285,7 @@
         "count": 2,
         "of": 7
       },
+      "merged_cells": 5,
       "cells": [
         {
           "cell": "ZZ:civic.age-of-majority",
@@ -428,6 +431,7 @@
         "count": 0,
         "of": 1
       },
+      "merged_cells": 1,
       "cells": [
         {
           "cell": "ZZ/harbour:civic.age-of-majority",

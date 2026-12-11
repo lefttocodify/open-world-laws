@@ -865,6 +865,8 @@ A cell is **in the total**, the number the headline is measured against, when it
 
 A cell is **done** when it is at `L2` or above and is neither partial, disputed nor under re-review. A stale cell, or one whose checklist is behind, still counts as done.
 
+Three counts came after the first boards were written: `totals.merged_cells`, `totals.jurisdictions.with_merged_cells` and each jurisdiction's `merged_cells`. Each counts cells merged at any level or with none recorded yet, so that a jurisdiction with merged cells but none done can be told from one with nothing merged. They are optional, since a contract's version gains only optional keys: the export writes all three in every board, and a board written before they were added has none of them.
+
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `totals` | `totals` | The counts about the whole board. |
@@ -885,6 +887,7 @@ Every count the site shows about the whole board, computed once, here. Each coun
 | `country_tier`.`cells` | integer | Country-tier cells in the total. |
 | `country_tier`.`done` | integer | Of those, how many are done. |
 | `levels` | `level_counts` | Merged cells, by level. |
+| `merged_cells` | integer | Merged cells, at any level or with none recorded yet: the four counts of levels added up. Optional. |
 | `partial` | integer | Merged cells that are partial. |
 | `placeholder` | integer | Merged cells that are placeholders. |
 | `open` | integer | Cells with nothing merged that are not blocked. |
@@ -894,6 +897,7 @@ Every count the site shows about the whole board, computed once, here. Each coun
 | `jurisdictions` | object | Counts of jurisdictions. |
 | `jurisdictions`.`in_total` | integer | Jurisdictions with at least one cell in the total. |
 | `jurisdictions`.`started` | integer | Of those, how many have at least one cell done. |
+| `jurisdictions`.`with_merged_cells` | integer | Of those, how many have at least one cell merged, at any level or with none recorded yet; every one that is started is among them. Optional. |
 | `jurisdictions`.`completed` | integer | Of those, how many have the cell of every launch topic done. |
 | `jurisdictions`.`without_own_law` | integer | Jurisdictions outside the total because they have no law of their own. |
 | `freshness` | `count_of` | Merged cells re-checked within their topic's review period, of all merged cells. |
@@ -981,6 +985,7 @@ Each entry of `jurisdictions`. One jurisdiction in the registry, with its cells.
 | `population` | `population` or null | Its population, or null where the registry records none. |
 | `human_points` | integer | Human blockers in its merged cells. |
 | `progress` | `count_of` | Its cells that are done, of its cells whose scope is known. This is what its tile and progress ring show. |
+| `merged_cells` | integer | How many of its cells are merged, at any level or with none recorded yet, counted over the same cells as `progress`: its cells whose scope is known. Beside `progress`, it tells a jurisdiction with merged cells but none done from one with nothing merged. Optional. |
 | `cells` | array of `board_cell` | One per topic, sorted by topic id; empty for a jurisdiction without law of its own. |
 
 #### `board_cell`
