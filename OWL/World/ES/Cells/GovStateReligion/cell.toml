@@ -1,4 +1,5 @@
-# Spain's state-religion cell. The Constitution of 1978, articles 14, 16 and 23.
+# Spain's state-religion cell. The Constitution of 1978, articles 14, 16 and 23, and the Organic
+# Law on religious freedom of 1980, article 1.
 schema = "cell-toml/1"
 id = "ES:gov.state-religion"
 topic = "gov.state-religion"
