@@ -20,6 +20,7 @@ from owllib.checks import (
     lint,
     number,
     quote,
+    review,
     schema,
     scope,
     signoff,
@@ -67,6 +68,11 @@ CHECKS: dict[str, Spec] = {
             "cases",
             "each cell has enough cases, and they exercise every branch with a determined answer",
             cases.check,
+        ),
+        Spec(
+            "review",
+            "each review records its reading whole, and agrees with the cell it read",
+            review.check,
         ),
     )
 }

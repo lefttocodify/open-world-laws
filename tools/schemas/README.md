@@ -183,6 +183,8 @@ A blind case that the encoding failed. A case that ended `fixed` stays in the re
 | `reason` | string | Why it ended so. |
 | `pull_request` | integer | The pull request that changed the cell, for `fixed` and `blocker`; `0` for `withdrawn`, which changes nothing. |
 
+A metaschema cannot compare a field with the file's place, with the cell, with the mirror or with git, so the review check, in `owl check` and the verdict, also confirms that the folder is named after `assignment` and sits in the folder of `cell`, which is on `main`; that `commit` is `main`'s or an ancestor of it; that each provision in `provisions` is a snapshot in the pinned mirror, listed once; that `unmatched` holds exactly the provisions only one side has, compared with those the cell's `Encoding.lean` cites on `main`, each with the side that has it; that the review has at least 8 blind cases, counting each case in `Cases.lean` and each mismatch that left it; and that each mismatch names a case once, which is in `Cases.lean` when it ended `fixed` and is not when it ended otherwise, and a provision in `provisions`. `docs/ci.md` says what it flags for a person.
+
 `examples/review.toml` is a made-up record of a cross-read of Zedland's minimum-wage cell, with one mismatch of each ending. `OWL/World/ZZ/Cells/LaborMinimumWage/reviews/1/` holds a worked example of a whole review, whose `NOTES.md` says how it was written.
 
 ## `lint-report/1`: what the lint read
