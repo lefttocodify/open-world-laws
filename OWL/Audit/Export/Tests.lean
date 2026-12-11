@@ -1,11 +1,15 @@
 import OWL.Audit.Export.Files
 
 /-!
-# Tests of the board's counts
+# Tests of the export
 
-The test writes the board of a small made-up registry with `boardFile`, and prints the counts of
-merged and done cells. `#guard_msgs` compares them with what is written above the test, so the
-build fails when the board counts otherwise. Nothing here is read from the checkout.
+Each test prints what the export writes, and `#guard_msgs` compares it with what is written above
+the test, so the build fails when the export writes otherwise. Nothing here is read from the
+checkout.
+
+The second test prints the cases of Core's `Period` as the shape of a time rate lists them, which
+are also the `case` values the export writes for a period. The first writes the board of a small
+made-up registry with `boardFile`, and prints the counts of merged and done cells.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
 two topics:
@@ -107,5 +111,24 @@ ZZ: 2 merged, 1 done of 2
 -/
 #guard_msgs in
 #eval boardCounts
+
+/-- Log the cases of a period, as the shape of a time rate lists them for its `per`, each with the
+keys of its fields. -/
+def periodCases : CommandElabM Unit := liftTermElabM do
+  let shape ← (shapeOf (mkConst ``OWL.TimeRate)).run' {}
+  let per := ((items shape "fields").find? (text · "key" == "per")).getD .null
+  let cases := (items (field per "shape") "cases").toList.map fun c =>
+    match (items c "fields").toList.map (text · "key") with
+    | [] => text c "case"
+    | keys => s!"{text c "case"} ({", ".intercalate keys})"
+  logInfo (", ".intercalate cases)
+
+-- A day as the text counts it is written by the one rule, as the other periods are: the
+-- constructor's name in kebab case, `unqualified-day`, with no field.
+/--
+info: hour, day, working-day (per_week), unqualified-day, week, month, year
+-/
+#guard_msgs in
+#eval periodCases
 
 end OWL.Audit.Export.Tests
