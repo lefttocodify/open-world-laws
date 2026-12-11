@@ -1,0 +1,214 @@
+# Review 124 of Spain's ombudsman cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.oversight.ombudsman"
+assignment = 124
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "135382b5def68090c7670b354a3913126f9e8776"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-54"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-72"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-81"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-70"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-1"
+version = "1981-05-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-2"
+version = "1981-05-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-3"
+version = "1981-05-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-4"
+version = "1981-05-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-5"
+version = "1981-05-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-7"
+version = "1981-05-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-22"
+version = "1981-05-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-2"
+version = "1992-03-26"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-10"
+version = "1992-03-26"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-10325/articulo-22"
+version = "1992-03-26"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-204"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-204"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-205"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-205"
+version = "2001-06-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-205"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-90"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2000-06-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2001-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2007-11-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-184"
+version = "2025-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-185"
+version = "2000-06-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-185"
+version = "2025-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-186"
+version = "2000-06-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-186"
+version = "2025-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-69"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-69"
+version = "2025-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-189-quater"
+version = "2025-11-15"
+language = "es"
