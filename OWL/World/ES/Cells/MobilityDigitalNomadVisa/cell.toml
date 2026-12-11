@@ -1,0 +1,9 @@
+# Spain's remote-work-visa cell. The Ley 14/2013, articles 61, 62 and 74 bis to 76, and its
+# twentieth additional and thirteenth final provisions.
+schema = "cell-toml/1"
+id = "ES:mobility.digital-nomad-visa"
+topic = "mobility.digital-nomad-visa"
+topic_version = 1
+covers_from = "2022-12-23"
+languages = ["es"]
+needs = []
