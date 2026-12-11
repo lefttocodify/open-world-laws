@@ -357,7 +357,7 @@ The unit a duration is counted in: a constructor of Core's `Period`, written out
 | `basis` | array of integer | The citations it rests on. |
 | `searched` | array of string | The searches it rests on, where no text says anything. |
 | `at` | `place` | Where it is written. |
-| `condition` | `span` or null | For an exception, where its condition is written: the body of the `fun` its `applies` is, in parentheses or not, such as `l.apprentice` in `applies := fun _ l => l.apprentice`. A copy of the cell can negate the condition there, as the mutation check is to do (`docs/ci.md`). Null for a general branch, and for an exception whose `applies` is not written `fun … => …`, such as one that names a definition. |
+| `condition` | `span` or null | For an exception, where its condition is written: the body of the `fun` its `applies` is, in parentheses or not, such as `l.apprentice` in `applies := fun _ l => l.apprentice`. The mutation check negates the condition there, in a copy of the cell (`docs/ci.md`). Null for a general branch, and for an exception whose `applies` is not written `fun … => …`, such as one that names a definition. |
 
 ### `lint_precedence`
 
