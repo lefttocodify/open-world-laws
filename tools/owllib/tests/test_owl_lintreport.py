@@ -76,11 +76,19 @@ class Reading(unittest.TestCase):
         cell = lintreport.load(owl_testing.LINT_REJECTED).cell(owl_testing.LINT_REJECTED_CELL)
         assert cell is not None
         units = [(amount.fields["count"], amount.fields["unit"]) for amount in cell.amounts]
-        self.assertEqual(units, [(24, lintreport.Unit("working-day", 6)), (22, None)])
+        self.assertEqual(
+            units,
+            [
+                (24, lintreport.Unit("working-day", 6)),
+                (22, None),
+                (30, lintreport.Unit("unqualified-day", None)),
+            ],
+        )
         rejected = json.loads(owl_testing.LINT_REJECTED.read_text(encoding="utf-8"))
         for unit in (
             {"case": "working-day", "per_week": None},
             {"case": "week", "per_week": 5},
+            {"case": "unqualified-day", "per_week": 5},
             {"case": "working-day", "per_week": 8},
             {"case": "Working day", "per_week": None},
         ):

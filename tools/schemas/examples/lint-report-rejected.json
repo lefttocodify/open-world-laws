@@ -92,6 +92,19 @@
             "line": 31,
             "column": 20
           }
+        },
+        {
+          "form": "duration",
+          "count": 30,
+          "unit": {
+            "case": "unqualified-day",
+            "per_week": null
+          },
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
+            "line": 34,
+            "column": 20
+          }
         }
       ],
       "dates": [

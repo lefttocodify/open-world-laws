@@ -337,7 +337,7 @@ The unit a duration is counted in: a constructor of Core's `Period`, written out
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `case` | string | The constructor, in kebab case: `hour`, `day`, `working-day`, `week`, `month` or `year`. |
+| `case` | string | The constructor, in kebab case: `hour`, `day`, `working-day`, `unqualified-day`, `week`, `month` or `year`. `unqualified-day` is a day as the text counts it, where neither the text nor a provision the cell cites says whether it is a calendar day or a working day. |
 | `per_week` | integer or null | For a working day, how many working days the law's week has, from 1 to 7: part of the unit, which the number check does not look for in a quote. Null for any other unit. |
 
 ### `lint_date`
@@ -426,7 +426,7 @@ The unit a duration is counted in: a constructor of Core's `Period`, written out
 | `in_force` | `lint_period` | When it holds. |
 | `at` | `place` | Where it is written. |
 
-`examples/lint-report.json` is the lint's report on Zedland's minimum-wage cell, and `examples/lint-report-rejected.json` a report on an annual-leave cell that breaks three rules, with a duration in working days of a six-day week and one whose unit the lint could not read. Both are made up.
+`examples/lint-report.json` is the lint's report on Zedland's minimum-wage cell, and `examples/lint-report-rejected.json` a report on an annual-leave cell that breaks three rules, with a duration in working days of a six-day week, one whose unit the lint could not read, and one in days as the text counts them. Both are made up.
 
 ## `numbers/1`: a language's number words
 
@@ -690,7 +690,7 @@ Answers and facts are Lean values, written as JSON by one rule, so that the expo
 | Core's `Rate` | A structure. `per` is a `Period`. | `{"amount": {"minor": 1250, "currency": "ZZD"}, "per": {"case": "hour"}}` |
 | Core's `Ratio` | A structure | `{"num": 2, "den": 3}` |
 | Core's `Duration` | A structure. `unit` is a `Period`. | `{"count": 5, "unit": {"case": "year"}}` |
-| Core's `Period` | An inductive type with fields, since one constructor has one: `{"case": "working-day", "per_week": 5}` is a working day in a week of five | `{"case": "hour"}` |
+| Core's `Period` | An inductive type with fields, since one constructor has one: `{"case": "working-day", "per_week": 5}` is a working day in a week of five, and `{"case": "unqualified-day"}` a day as the text counts it, where neither the text nor a provision the cell cites says whether it is a calendar day or a working day | `{"case": "hour"}` |
 | Core's `VoteThreshold` | A structure. `bound` is `at-least` for "at least the share" and `more-than` for "more than the share". | `{"share": {"num": 2, "den": 3}, "base": "all-members", "bound": "at-least"}` |
 | Core's `Actor` | An inductive type with fields | `{"case": "head-of-state"}`, `{"case": "independent-body", "name": "Electoral Board"}` |
 | Core's `Among` | An inductive type with fields: `only` or `all-but`, with `items` | `{"case": "all-but", "items": [{"case": "tax"}, {"case": "budget"}]}` |
