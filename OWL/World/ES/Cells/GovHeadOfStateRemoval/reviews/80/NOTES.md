@@ -48,3 +48,47 @@ Nine cases were written from the text alone, before the encoding was read. Two o
 - 28 December 1978 is before the cell, and 29 December 1978 is not;
 - 13 August 1980, the days of the Constitution's four later wordings, and a day in 2026, give the answer of the first day;
 - the cell's own facts change nothing.
+
+## After the encoding was read
+
+All nine cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers "no rule" for the whole answer, on its searches, and keeps articles 56.3, 59.2 and 59.5 as evidence. The reader's cases expected "no rule", not an empty list, not a determined way and not a delegation, and each holds.
+
+Two points where the cell and the reader read the text alike, which a person may want to look at since both readings are of one model family:
+
+- Article 59.2 is taken as a regency and not as a way to remove the King, since article 59.5 has the Regency exercised «siempre en nombre del Rey». The topic counts as a removal a body's declaration that the holder can no longer serve, and leaves a regency out. Nothing in the text says that the King ceases to be King, and nothing says what ends the Regency.
+- Article 56.3 is taken as evidence of silence and not as words that rule removal out. The topic's own test of a parliamentary monarchy whose monarch is inviolable gives "no rule".
+
+## Provisions that only one side found
+
+The cell cites articles 56 and 59 as evidence, and the reader listed both. The reader also listed articles 57, 64 and 102 and the final provision, which the cell does not cite. `review.toml` says of each why it does not bear on the answer. The cell's notes read articles 57 and 64 and the final provision and come to the same view, and its search for `acusaci` found article 102.
+
+## Citations
+
+Each of the cell's three quotes was searched for, whole, in its snapshot at the pinned commit `1c07a1104f0f`, and each is there once:
+
+- `a56`, the first sentence of article 56.3. As evidence it shows what the text says nearest to the point: the King is inviolable and answers for nothing. It sets no way and rules none out in words.
+- `a59`, the first sentence of article 59.2. It shows that a King who cannot exercise his authority is met with a Regency.
+- `a59name`, article 59.5, whole. It shows that the Regency is in the King's name, so the King keeps the office.
+
+The cell's answer is "no rule" and rests on searches, so its branch has no basis and the three quotes are evidence only.
+
+The two searches that `Encoding.lean` declares and the cell's notes report were run again at `1c07a1104f0f`, in both norms, term by term, and each named what the notes say: seven terms name nothing, `inhabilit` and `imposibilidad` name article 59 alone, `Rey` as a whole word names the articles the notes list, and `cesa` names article 101 and the ninth transitional provision as words of their own and otherwise only parts of words such as «necesario» and «procesal».
+
+## The mutation check
+
+`owl review --mutants` found one place to change, and the change was caught: the first day, one day later. Among this review's cases, `eve_of_the_constitution_is_before_the_removal_cell` and `no_way_on_the_day_of_publication` no longer hold under it.
+
+The cell has no amount, no exception and one version, so nothing else was changed. The mutation check does not change a "no rule" into another answer; this review's cases pin that the answer is "no rule" and none of an empty list, a determined way or a delegation.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated text, and each says `authentic: false`.
+- Whether a written rule outside the two norms in the mirror sets a way to remove the King. A "no rule" answer says that the searches of the mirror found none. The organic law that article 57.5 provides for is not in the mirror, and nothing outside the mirror was read.
+- Whether an unwritten rule bears on the point. The text gives no sign of one, and none was looked for outside the text.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the cell's answer in outline before the search, from the comment in `cell.toml` and from the commit's subject line, as said above.

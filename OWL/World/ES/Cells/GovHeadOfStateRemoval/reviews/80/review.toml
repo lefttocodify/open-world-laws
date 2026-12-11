@@ -11,7 +11,6 @@ commit = "25a94afb05afbd5b652bf4ff4185f6b78aef3199"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -50,3 +49,31 @@ jurisdiction = "ES"
 provision = "boe-a-1978-31229/disposicion-final"
 version = "1978-12-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Paragraph 5 leaves abdications and renunciations to an organic law and paragraph 4 excludes from the succession those who marry against a prohibition; neither is a removal of the King under the topic, and the cell's notes read both the same way, so the answer does not rest on them."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-64"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Paragraph 2 puts the responsibility for the King's acts on those who countersign them, which goes with the King's not answering for them under article 56.3; it sets no way to remove him, and the cell's notes read it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-102"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sets how the President and the other members of the Government answer for crimes, treason among them, and does not name the King; the reader listed it to show that the one procedure of that kind in the text is not for the head of state, and the cell's search for the charge found it and set it aside."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell's notes read it, and the cell takes the day from the snapshots' version and cites no text for it."
