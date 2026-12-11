@@ -55,3 +55,44 @@ Eleven cases, written from the text alone:
 - a worker of 17, a worker of 64, a worker with twenty years of service and a worker who works six days a week get what the standard worker gets (4).
 
 Before the encoding was opened the cases were checked against three stand-ins of the reader's own for the cell: all eleven hold against one that answers thirty calendar days from 13 November 2015, six fail against one with twenty-two working days from 14 November 2015, and four against one with thirty-one days.
+
+## After the encoding was read
+
+All eleven cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases was made before the encoding was opened, and it is the first of this review's two commits.
+
+The cell answers as the cases expected. It has one version, from 13 November 2015, with one branch and no exception: thirty calendar days, citing article 38.1.
+
+Nothing in the cell's answer is left unpinned by the reader's cases: they give the day the cell begins, the figure and the unit.
+
+One thing in the cell's notes does not say what the text says, and it changes no part of the answer. Under its search the notes list article 58 among the articles that speak of annual leave in passing, as on a penalty that may shorten the leave. Article 58.3 says the opposite: «No se podrán imponer sanciones que consistan en la reducción de la duración de las vacaciones u otra minoración de los derechos al descanso del trabajador o multa de haber.» The cell does not cite article 58.
+
+The reader saw nothing else in the text that the cell's notes do not take up.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites one quote from one snapshot, article 38 of the Workers' Statute in its one wording, and the reader listed it. The reader alone listed four more, and `review.toml` says of each why it bears on the rule or does not: article 40 of the Constitution, article 58 of the Workers' Statute, and article 4 of each decree on the minimum wage. The cell's notes quote or name all four. No provision that the cell cites is missing from the reader's list.
+
+## Citations
+
+The cell's one quote, `a38`, was searched for, whole, in its snapshot at the pinned commit `9d06deb7375a`. It is there once as written: the two sentences of article 38.1. It supports the thirty calendar days, in the words «treinta días naturales», and that they are a floor under what an agreement or a contract gives. Article 38 has one wording, so the one version needs no other, and it cites the wording in force on its first day.
+
+The search that the cell's notes list was run again at `9d06deb7375a`, over the 33 norms. It names the provisions that the notes list: articles 15, 38, 52, 58 and 84 of the Workers' Statute, articles 147, 166, 268, 269 and 271 of the Social Security Act, article 4 of each decree on the minimum wage, article 40 of the Constitution, article 172 ter of the Civil Code, six articles of the Organic Law 6/1985 and the single article of the Organic Law 7/2015, and article 4 of the Law 7/1988. The reader read the hits in the Workers' Statute, in the Constitution and in the two decrees, and did not read the hits in the Social Security Act or in the Organic Law 6/1985, so the reader did not check that none of them gives a worker more leave for an age or for longer service.
+
+## The mutation check
+
+`owl review --mutants` found two places to change and made three changes: the cell's first day one day later, and the thirty days as thirty-one and as twenty-nine. All three were caught. The check runs the cell's cases and this review's against each change.
+
+This review's eleven cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, six in all: the first day one day later; the thirty days as thirty-one and as twenty-nine; and the calendar days as working days of a five-day week, as weeks, and as days that the text does not qualify. They notice all six. The cell's own cases, run alone in the same way, notice all six too.
+
+## Not checked
+
+- The quote against the official edition of the Boletín Oficial del Estado. The mirror's snapshot is cut from the consolidated text and says `authentic: false`.
+- The law in force before 13 November 2015, which the mirror does not hold, and the day the Statute came into force beyond the mirror's record.
+- The rules of the special employment relationships and of sectors with rules of their own. The mirror holds none, and the reader read none anywhere else.
+- That no provision in the mirror gives a worker more leave for an age or for longer service, beyond the provisions read: the hits of the search in the Social Security Act and in the Organic Law 6/1985 were listed and not read.
+- Articles 15, 52, 58 and 84 of the Workers' Statute beyond the lines that the search names.
+- Independence: the cell and this reading are from the same account, and the reader had read the same author's cells on working hours and on the minimum wage, which rest on the same Statute.
