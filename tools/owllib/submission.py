@@ -9,7 +9,9 @@ each branch whose outcome is not determined, from the lint's report; and what co
 not be checked, from the cell's NOTES.md and the checks' flags. For a review, it
 fills in the assignment, the kind, the commit read, the provisions, the count of
 blind cases and the mismatches from the review's record, and what could not be
-checked from the review's NOTES.md and the checks' flags. It ticks a box only
+checked from the review's NOTES.md and the checks' flags. For a refresh or an
+amendment, it lists each case of a merged review that the change moves to
+superseded. It ticks a box only
 where a check established it, and never the account owner's. It pushes the branch
 to origin and opens the pull request on the project's repository as a draft.
 Marking it ready for review is the account owner's sign-off, so no command here
@@ -340,6 +342,24 @@ def review_parts(
     return fields, sections
 
 
+def superseded_parts(context: check_base.Context) -> dict[str, str]:
+    """Return the section of a refresh or an amendment that lists the cases it supersedes."""
+    if context.kind not in ("refresh", "amendment"):
+        return {}
+    lines: list[str] = []
+    for review in check_review.reviews(context):
+        if not context.base_tree.exists(f"{review.folder}/{check_review.RECORD}"):
+            continue
+        before = check_review.read_record(context.base_tree, review)
+        after = check_review.read_record(context.head_tree, review)
+        kept = len(check_review.tables(before, check_review.SUPERSEDED))
+        lines.extend(
+            f"- `{table['case']}`, of review {review.name}: {table['reason']}"
+            for table in check_review.tables(after, check_review.SUPERSEDED)[kept:]
+        )
+    return {"Superseded cases": "\n".join(lines) or "None."}
+
+
 def kind_of(context: check_base.Context, kind: str | None) -> str:
     """Return the kind of pull request: the one named, or the one the change fits.
 
@@ -445,6 +465,7 @@ def prepare(  # noqa: PLR0913  (each is one input of the pull request)
     review_fields, review_sections = review_parts(context, outcomes)
     fields.update(review_fields)
     sections.update(review_sections)
+    sections.update(superseded_parts(context))
     places = jurisdiction_ids(context)
     if places:
         fields["Jurisdiction id"] = ", ".join(places)
