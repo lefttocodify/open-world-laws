@@ -11,7 +11,6 @@ commit = "5ffa5c2cae4184cee873d8044dbe4c73e86961da"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -122,3 +121,73 @@ jurisdiction = "ES"
 provision = "boe-a-1994-10830/articulo-4"
 version = "1994-05-10"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "2026-05-20"
+found_by = "reviewer"
+why = "It gives Ibiza and Formentera a Senator each and keeps the two ways of filling the Senate; the cell's notes describe it and say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentayuno"
+version = "2026-07-03"
+found_by = "reviewer"
+why = "It names Ibiza and Formentera as two constituencies for the Senate; the cell's notes say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentaycuatro"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It gives a vacant seat of the Congress to the next candidate of the same list; it adds no way of filling a seat, and the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentaycinco"
+version = "2026-07-03"
+found_by = "reviewer"
+why = "It gives Ibiza and Formentera a Senator each and keeps the designated Senators; the cell's notes say that the quoted words stand in it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientosesentayseis"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It calls the election of the Senators of the provinces, the islands, Ceuta and Melilla a direct election, which agrees with the cell's entry; the cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It repeals the electoral rules of 1977, which the mirror does not hold; the cell's notes quote it for the gap before 21 June 1985."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It brings the law into force the day after its publication; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-1"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It has the elected Senators and the designated ones present different credentials; the cell's notes quote its paragraph 2."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-1"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "It keeps the two kinds of credential; the cell's notes quote the article from its first wording and do not name this one."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-4"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It sets the Senate up once the Senators of direct election are confirmed, which agrees with the cell's entry; the cell's notes do not name it."
