@@ -1,0 +1,9 @@
+# Spain's standard rate of consumption tax cell. The Law 37/1992 on value added tax,
+# articles 1 and 90.
+schema = "cell-toml/1"
+id = "ES:tax.vat-standard-rate"
+topic = "tax.vat-standard-rate"
+topic_version = 1
+covers_from = "1993-01-01"
+languages = ["es"]
+needs = []
