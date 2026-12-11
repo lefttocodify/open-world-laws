@@ -1,15 +1,17 @@
-about = "Drops the one case that evaluates the cell in 2027, so no case exercises the rate that the amended section 3 sets."
+about = "Drops the one case of Zedland's annual leave for a worker under 18, so no case exercises the young worker's 30 working days. Not the minimum-wage cell: its review's cases exercise each of its rates, and a reviewer's case counts for a branch as the author's does."
 check = "cases"
-message = "no case exercises `statutory-rate`"
+message = "no case exercises `young-worker`"
+cell = "ZZ/Cells/LaborAnnualLeave"
 
 [[change]]
 file = "Cases.lean"
 at = "replace"
 old = '''
-/-- The amended rate applies from 1 January 2027. -/
-theorem amended_rate_from_2027 :
-    (cell.answer { year := 2027, month := 1, day := 1 } standardWorker).value? =
-      some { rate := { amount := { minor := 1300, currency := "ZZD" }, per := .hour } } := by
-  decide
+/-- A worker of 17 is entitled to 30 working days. -/
+theorem thirty_working_days_under_18 :
+    (cell.fire day2026 { age := 17 }).1 = "young-worker" ∧
+    cell.answer day2026 { age := 17, daysPerWeek := 5, yearsOfService := 1 } =
+      .determined { leave := { count := 30, unit := .workingDay 5 } } [s4, s3days] := by
+  decide +kernel
 '''
 text = ""
