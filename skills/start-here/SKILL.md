@@ -29,7 +29,7 @@ At the start of a contribution, in a fresh checkout or before a new cell. Read [
    uvx --python 3.12 pre-commit install
    ```
 
-   `owl setup` checks Lean, Lake and the GitHub CLI, fetches the text mirror at the commit that `texts-pin.toml` pins, and builds. Each line starts with `ok` or says what is wrong, and the last says whether setup passed. Lean comes from [elan](https://github.com/leanprover/elan), which installs the version `lean-toolchain` names. If the GitHub CLI, `gh`, is not signed in, ask the person to run `gh auth login`; the other steps run without it. Keep the folder that the line `text mirror` names: the law text is there, and [find-sources](../find-sources/SKILL.md) reads it.
+   `owl setup` checks Lean, Lake and the GitHub CLI, fetches the text mirror at the commit that `texts-pin.toml` pins, and builds; the first `lake exe owl-audit lint` after it builds the audit program too, so it takes longer than later runs. Each line starts with `ok` or says what is wrong, and the last says whether setup passed. Lean comes from [elan](https://github.com/leanprover/elan), which installs the version `lean-toolchain` names. If the GitHub CLI, `gh`, is not signed in, ask the person to run `gh auth login`; the other steps run without it. Keep the folder that the line `text mirror` names: the law text is there, and [find-sources](../find-sources/SKILL.md) reads it.
 
 4. List the cells that can be taken:
 
