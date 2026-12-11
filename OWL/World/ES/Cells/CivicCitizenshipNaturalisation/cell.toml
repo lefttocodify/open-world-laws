@@ -1,0 +1,9 @@
+# Spain's naturalisation cell. Articles 18 to 22 of the Civil Code, and article 11.1 of the
+# Constitution.
+schema = "cell-toml/1"
+id = "ES:civic.citizenship.naturalisation"
+topic = "civic.citizenship.naturalisation"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
