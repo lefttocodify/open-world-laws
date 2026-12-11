@@ -61,3 +61,64 @@ Twenty-two cases, written from the text alone:
 - the upper chamber, where the cell lists its seats: some filled by the voters, on 21 June 1985 and at the end of 2026 (2); some filled by the Comunidades Autónomas, on 21 June 1985, 20 May 2026 and at the end of 2026 (3); none filled another way, on 1 January 1982, 21 June 1985 and at the end of 2026 (3); and the seats that the Comunidades Autónomas fill not one exact number, on 21 June 1985 and 3 July 2026 (2).
 
 Before the encoding was opened the cases were checked against four stand-ins of the reader's own for the cell: all twenty-two hold against three that answer in ways the text allows, and thirteen fail against one made wrong on purpose.
+
+## After the encoding was read
+
+All twenty-two cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases or in the sections above changed after the encoding was read. The commit that holds the provisions, those sections and the cases, `597a0b1`, was made before the encoding was opened, and it is the first of this review's two commits.
+
+The cell answers as the cases expected. It has two versions. On every day the lower chamber is one entry, filled by the voters: its seats are undetermined until 20 June 1985, with a gap that names the electoral rules of 1977, and exactly 350 from 21 June 1985. On every day the upper chamber is two entries, one filled by the voters and one by the Comunidades Autónomas, and the seats of both are undetermined.
+
+Four things in the cell's answer are pinned by no case of the reader's. They make no case fail, and each is a point the reader's notes had left open:
+
+- The designation. The cell writes the seats of the Comunidades Autónomas as `indirect .regions`, an election by a body, and its notes say why: under article 69.5 a body of the Comunidad, its assembly or failing one its highest collegiate body, chooses them. One of the cell's own cases says that the entry is not an appointment. The reader's cases hold for either.
+- The seats that the voters fill in the Senate. The cell writes them as undetermined, with a gap for the norms that fix which the provinces are, and until 20 June 1985 the gap for the electoral rules of 1977 too. The reader's cases say nothing of that number.
+- The seats that the Comunidades Autónomas fill. The cell writes them as undetermined, with a gap for the Statutes of Autonomy and a fact: the inhabitants of each Comunidad until 20 June 1985, and its population in the census of article 165.4 from 21 June 1985. The two cases on that number hold because the cell gives no size.
+- The seats that the voters fill are one entry for the provinces, the islands, Ceuta and Melilla together.
+
+One thing the reader saw in the text that the cell's notes do not take up. It changes no part of the answer, and it is the point that review 154 made on the cell for the structure of the legislature:
+
+- The cell's gap on the seats that the voters fill names the norms that fix which the provinces are. The cell's notes quote paragraphs 2 and 3 of article 162 of the Organic Law 5/1985 and do not draw the number of provinces from them: of 350 Diputados, two go to each province, one each to Ceuta and Melilla, and «Los doscientos cuarenta y ocho Diputados restantes» are shared out by population, which leaves a hundred for the provinces, two each. The number of Senators that the voters elect still cannot be read from the text, since no provision in the mirror says how many of the provinces are island provinces.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites twelve quotes from eight snapshots: articles 66, 68, 69 and 141 of the Constitution and its eighth transitional provision, each in the wording of 29 December 1978, and articles 161, 162 and 165 of the Organic Law 5/1985 in the wording of 21 June 1985. The reader listed all eight. The reader alone listed ten more, and `review.toml` says of each why it bears on the rule or does not.
+
+The cell's notes quote or name six of the ten and come to the same view of each: the wordings of 2026 of article 69 of the Constitution and of articles 161 and 165 of the Organic Law 5/1985, that law's repealing and final provisions, and article 1 of the Standing Orders of the Senate in its first wording. They do not name four: articles 164 and 166 of the Organic Law 5/1985, the second wording of article 1 of the Standing Orders of the Senate, and article 4 of those Standing Orders. Articles 166 and 4 call the election of the Senators of the provinces, the islands, Ceuta and Melilla a direct election, which agrees with the cell's entry. No provision that the cell cites is missing from the reader's list.
+
+The cell's notes also quote what the reader did not list: the first transitional provision of the Organic Law 2/1980 on referendums, the final provision of the Constitution, and article 18 of the Standing Orders of the Senate. Each was read for review 154 and has the words the notes quote.
+
+## Citations
+
+Each of the cell's twelve quotes was searched for, whole, in its snapshot at the pinned commit `9d06deb7375a`. All twelve are there once as written.
+
+- `c66`: article 66.1 of the Constitution. It supports two chambers.
+- `c68seats` and `c68population`: paragraph 1 and the last sentence of paragraph 2 of article 68. They support that the voters elect every Diputado, the range of 300 to 400, and that the Congress is the chamber shared out by population.
+- `c69provinces`, `c69islands`, `c69cities` and `c69designated`: paragraphs 2, 4 and 5 of article 69 and part of paragraph 3. They support the election by the voters of the Senators of the provinces, the islands, Ceuta and Melilla, and the designation by the Comunidades Autónomas. Each is once in the wording of 20 May 2026 too.
+- `c141`: the second sentence of article 141.1. It supports that the provinces are presupposed.
+- `cdt8`: paragraph 3 of the eighth transitional provision, to the words «las normas vigentes con anterioridad». It supports that elections followed the earlier rules until the law.
+- `l161`: the first sentence of article 161.1 of the Organic Law 5/1985; `l162`: article 162.1; `l165`: the last sentence of article 165.4. They support the provincial constituencies, the 350 Diputados and the census that counts the designated Senators. The quotes of articles 161 and 165 are once in the wordings of 3 July 2026 too.
+
+Each version cites each provision in the wording in force on its first day.
+
+The three searches that the cell's notes report were made at the pin of that time, `b09dbad`, over 29 norms. They were run again at that pin and at `9d06deb7375a`, over 33 norms. At the old pin each names what the notes say. At the new pin the first and the third name the same, and the second names one provision more, the single article of the law published as BOE-A-2015-8167, read for review 154: it names a court of Andalucía and lists no Comunidad Autónoma.
+
+## The mutation check
+
+`owl review --mutants` found three places to change and made four changes: the first day of each of the two versions, one day later, and the 350 seats, one up and one down. All four were caught. The check runs the cell's cases and this review's against each change.
+
+This review's twenty-two cases alone were then run against copies of the encoding in a folder outside the checkout, each with one change, eleven in all: the two first days one day later; the 350 seats one up and one down; the lower chamber's way of filling, in each version, changed to an election by a body; the Senate's entry of the voters, in each version, changed to an appointment by the head of state; and the Senate's entry of the Comunidades Autónomas changed to an appointment by them in the second version, and to an election by another body in each version. They notice ten. They do not notice the entry of the Comunidades Autónomas written as an appointment by them: the reader left open whether the designation is an election by a body or an appointment, and the cases hold for both. The cell's own `designated_by_an_assembly_not_appointed` catches it.
+
+The cell's own cases, run alone in the same way, notice all eleven.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The electoral rules of 1977, the Statutes of Autonomy and the norms that fix the provinces. The mirror holds none of them, and the reader read none anywhere else. So the reader could not check how a Comunidad Autónoma designates its Senators, on which the choice between an election by a body and an appointment turns.
+- How the chambers that approved the Constitution were made up, and the day they were dissolved.
+- The days of the wordings of 2026, which are the mirror's.
+- The articles numbered 56 bis of the Standing Orders of the Senate, articles 170, 172 and 199 of the Organic Law 5/1985, and the other provisions that the searches name and the notes above do not list as read.
+- Independence from the cell for the structure of the legislature: the reader knew how that cell writes the seats before writing these cases, as the first section says.
