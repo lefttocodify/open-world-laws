@@ -657,7 +657,8 @@ def command_recheck(
     if ended.status == 1:
         say_failure(
             "The kernel replay failed: Lean's kernel did not accept a compiled"
-            " declaration, or a module has no compiled file.",
+            " declaration, a module has no compiled file, or a module imports one"
+            " that the replay does not check.",
             ended,
         )
         return FAILED

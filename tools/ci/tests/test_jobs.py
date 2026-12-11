@@ -611,9 +611,9 @@ class Recheck(Runner):
         self.assertEqual(len(self.commands), 1)
         self.assertIn(
             "::error::The kernel replay failed: Lean's kernel did not accept a compiled "
-            "declaration, or a module has no compiled file. It ended with exit status 1, "
-            "after 9 s. The end of its error output:%0Aerror: OWL.World.ZZ.Bad: (kernel) "
-            "type mismatch",
+            "declaration, a module has no compiled file, or a module imports one that the "
+            "replay does not check. It ended with exit status 1, after 9 s. The end of its "
+            "error output:%0Aerror: OWL.World.ZZ.Bad: (kernel) type mismatch",
             printed,
         )
 
