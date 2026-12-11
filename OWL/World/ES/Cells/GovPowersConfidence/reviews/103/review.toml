@@ -1,0 +1,136 @@
+# Review 103 of Spain's confidence cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.powers.confidence"
+assignment = 103
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "d966e7928ad317c266c090666d34c6bf7558dcac"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-113"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-114"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-108"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-101"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-99"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-115"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-175"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-175"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-176"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-177"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-177"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-178"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-179"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-85"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-90"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-final-primera"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-21"
+version = "1997-12-18"
+language = "es"
