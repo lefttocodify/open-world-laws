@@ -58,7 +58,7 @@ No probe changes Core or the topics: a person merges every change to them.
 | `code` | the checkout's audit program reads what every declaration is compiled from |
 | `quote`, `number`, `conformance`, `cases` | owllib's checks, with the lint's report |
 
-The checkout is built once, and its build is the program the lint, the kernel replay and the two audits run. The lint reads every probe in one run, each in a copy of its cell under a folder name of its own, but a probe that changes a file outside its cell is linted alone. Each probe that the lint lets through is built in a folder of its own, from the checkout's build.
+The checkout is built once, and its build is the program the lint, the kernel replay and the two audits run. The lint reads every probe in one run, each in a copy of its cell under a folder name of its own, but a probe that changes a file outside its cell is linted alone. Each probe that the lint lets through is built in a folder of its own, from the checkout's build. The checkout's audit program is built before its files, because each of those two builds compiles the program's root module again after the other, and the runner stops unless Lake then finds nothing left to build. A probe's build thus compiles only what its change touches, and a cell that writes over a compiled file while it builds is never compiled beside a module that reads that file.
 
 ## With the lint switched off
 

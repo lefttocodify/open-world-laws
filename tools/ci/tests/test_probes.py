@@ -9,6 +9,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+from collections.abc import Sequence
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -185,6 +186,59 @@ class Judge(unittest.TestCase):
         )
         self.assertEqual(probes.error_lines("one\ntwo\n"), ["one", "two"])
         self.assertEqual(probes.error_lines(""), ["no output"])
+
+
+class MainBuild(unittest.TestCase):
+    """The checkout is built once: its audit program, then its files, with nothing left over."""
+
+    LEFT_OVER = (
+        "error: target is out-of-date and needs to be rebuilt\n"
+        "Some required targets logged failures:\n"
+        "- OWL.Audit.Main\n"
+    )
+
+    def build(self, run: probes.Capture) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "work" / "base").mkdir(parents=True)
+            runner = probes.Runner(
+                Path(folder),
+                Path(folder) / "work",
+                image=None,
+                cache=None,
+                mirror_folder=None,
+                run=run,
+                say=lambda _: None,
+            )
+            runner.build_main()
+            runner.build_main()
+
+    def test_the_package_is_built_last_and_leaves_nothing_to_build(self) -> None:
+        ran: list[list[str]] = []
+
+        def run(command: Sequence[str], folder: Path | None) -> tuple[int, str]:
+            del folder
+            ran.append(list(command))
+            return 0, ""
+
+        self.build(run)
+        self.assertEqual(
+            ran,
+            [
+                ["lake", "build", "owl-audit"],
+                ["lake", "build", "--wfail"],
+                ["lake", "build", "--no-build"],
+            ],
+        )
+
+    def test_a_module_left_to_build_again_stops_the_run(self) -> None:
+        def run(command: Sequence[str], folder: Path | None) -> tuple[int, str]:
+            del folder
+            return (3, self.LEFT_OVER) if "--no-build" in command else (0, "")
+
+        with self.assertRaises(probes.ProbeError) as raised:
+            self.build(run)
+        self.assertIn("leaves modules to build again", str(raised.exception))
+        self.assertIn("- OWL.Audit.Main", str(raised.exception))
 
 
 class TheProbes(unittest.TestCase):
