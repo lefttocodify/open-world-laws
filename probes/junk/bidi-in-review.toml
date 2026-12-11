@@ -1,0 +1,9 @@
+about = "Writes a review's notes with a left-to-right isolate, so a line of them shows in another order than it is written. The lint reads a review's three files for these controls as it reads a cell's."
+check = "lint"
+kind = "review"
+message = "[bidi] U+2066 LEFT-TO-RIGHT ISOLATE is not allowed"
+
+[[change]]
+file = "reviews/12/NOTES.md"
+at = "file"
+text = "# Review 12\n\nThe second reading agrees with \u2066the first\u2069.\n"

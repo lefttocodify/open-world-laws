@@ -1,0 +1,8 @@
+about = "Puts a right-to-left isolate in a cell's notes, which no check parses, so a line of them shows in another order than it is written."
+check = "lint"
+message = "[bidi] U+2067 RIGHT-TO-LEFT ISOLATE is not allowed"
+
+[[change]]
+file = "NOTES.md"
+at = "after"
+text = "\n- The board's order of \u2067reverse\u2069 applies.\n"
