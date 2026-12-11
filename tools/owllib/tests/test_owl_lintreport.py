@@ -226,10 +226,6 @@ class Starting(unittest.TestCase):
         self.assertIn(f"nor in elan's bin folder {Path(home) / 'bin'}", message)
         self.assertIn("install elan, https://github.com/leanprover/elan", message)
 
-    def test_elans_bin_folder_is_under_the_home_folder_by_default(self) -> None:
-        self.assertEqual(lintreport.elan_bin({}), Path.home() / ".elan" / "bin")
-        self.assertEqual(lintreport.elan_bin({"ELAN_HOME": "/opt/elan"}), Path("/opt/elan/bin"))
-
     def test_another_failure_to_start_is_shown_as_it_is(self) -> None:
         with tempfile.TemporaryDirectory() as home:
             denied = PermissionError(13, "Permission denied", "lake")

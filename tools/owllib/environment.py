@@ -1,7 +1,9 @@
 """owl setup: check what a contributor needs, fetch the pinned mirror, and build.
 
 Setup checks that Lean is the version lean-toolchain pins and that Lake belongs to
-it, and that the GitHub CLI is signed in. It fetches the text mirror's pinned
+it, and that the GitHub CLI is signed in. Where lean or lake is not on the PATH, it
+says whether elan's bin folder holds it, since the shell that runs owl need not
+have that folder on its PATH. It fetches the text mirror's pinned
 commit into the cache, outside the repository, and checks every file of its
 manifest against the pin. Then it builds the Lean package's default targets, Core
 among them.
@@ -9,9 +11,10 @@ among them.
 
 from __future__ import annotations
 
+import os
 import re
 import subprocess
-from collections.abc import Callable, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -62,6 +65,23 @@ class Step:
     detail: str
 
 
+def elan_bin(environ: Mapping[str, str]) -> Path:
+    """Return the folder where elan keeps lean and lake: bin under ELAN_HOME, or ~/.elan/bin."""
+    home = environ.get("ELAN_HOME")
+    return (Path(home) if home else Path.home() / ".elan") / "bin"
+
+
+def not_on_path(program: str, environ: Mapping[str, str]) -> str:
+    """Say that lean or lake is not on the PATH, and where elan keeps it, if it does."""
+    folder = elan_bin(environ)
+    if any((folder / name).is_file() for name in (program, f"{program}.exe")):
+        return (
+            f"{program} is not on the PATH, but elan's bin folder holds it: "
+            f"add {folder} to the PATH"
+        )
+    return f"{program} is not on the PATH, nor in elan's bin folder {folder}: {INSTALL_ELAN}"
+
+
 def pinned_lean(root: Path) -> str:
     """Return the Lean version that lean-toolchain pins, such as 4.36.0.
 
@@ -78,7 +98,7 @@ def pinned_lean(root: Path) -> str:
     return match["version"]
 
 
-def check_lean(root: Path, runner: Runner = run) -> Step:
+def check_lean(root: Path, runner: Runner = run, environ: Mapping[str, str] | None = None) -> Step:
     """Check that `lean` runs, in the version lean-toolchain pins."""
     try:
         wanted = pinned_lean(root)
@@ -86,7 +106,11 @@ def check_lean(root: Path, runner: Runner = run) -> Step:
         return Step("Lean", ok=False, detail=str(error))
     result = runner(("lean", "--version"), root)
     if result.status == NOT_FOUND:
-        return Step("Lean", ok=False, detail=f"lean is not installed: {INSTALL_ELAN}")
+        return Step(
+            "Lean",
+            ok=False,
+            detail=not_on_path("lean", os.environ if environ is None else environ),
+        )
     match = LEAN_RE.search(result.output)
     if result.status != 0 or match is None:
         return Step("Lean", ok=False, detail=f"'lean --version' failed: {result.output.strip()}")
@@ -100,7 +124,7 @@ def check_lean(root: Path, runner: Runner = run) -> Step:
     return Step("Lean", ok=True, detail=f"Lean {wanted}, the version {TOOLCHAIN_FILE} pins")
 
 
-def check_lake(root: Path, runner: Runner = run) -> Step:
+def check_lake(root: Path, runner: Runner = run, environ: Mapping[str, str] | None = None) -> Step:
     """Check that `lake` runs and belongs to the pinned Lean."""
     try:
         wanted = pinned_lean(root)
@@ -108,7 +132,11 @@ def check_lake(root: Path, runner: Runner = run) -> Step:
         return Step("Lake", ok=False, detail=str(error))
     result = runner(("lake", "--version"), root)
     if result.status == NOT_FOUND:
-        return Step("Lake", ok=False, detail=f"lake is not installed: {INSTALL_ELAN}")
+        return Step(
+            "Lake",
+            ok=False,
+            detail=not_on_path("lake", os.environ if environ is None else environ),
+        )
     match = LAKE_RE.search(result.output)
     if result.status != 0 or match is None:
         return Step("Lake", ok=False, detail=f"'lake --version' failed: {result.output.strip()}")
@@ -170,19 +198,25 @@ def build(root: Path, runner: Runner = run) -> Step:
     return Step("build", ok=True, detail="lake build")
 
 
-def setup(
+def setup(  # noqa: PLR0913  (each is one input of setup)
     root: Path,
     cache: Path,
     *,
     build_package: bool = True,
     runner: Runner = run,
     url: str | None = None,
+    environ: Mapping[str, str] | None = None,
 ) -> list[Step]:
     """Run every step of setup and return how each went.
 
-    The build is skipped when Lean or Lake is not ready, or when asked to.
+    The build is skipped when Lean or Lake is not ready, or when asked to. `environ`
+    is where ELAN_HOME is read, the process's environment by default.
     """
-    steps = [check_lean(root, runner), check_lake(root, runner), check_github(root, runner)]
+    steps = [
+        check_lean(root, runner, environ),
+        check_lake(root, runner, environ),
+        check_github(root, runner),
+    ]
     steps.append(fetch_mirror(root, cache, url))
     if not build_package:
         steps.append(Step("build", ok=True, detail="skipped, as asked"))

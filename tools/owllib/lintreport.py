@@ -28,7 +28,7 @@ from pathlib import Path
 from typing import Any
 
 from owllib import jsonschema
-from owllib.environment import INSTALL_ELAN
+from owllib.environment import not_on_path
 from owllib.gitdata import REGULAR, Tree
 
 SCHEMA = Path(__file__).resolve().parents[1] / "schemas" / "lint-report.schema.json"
@@ -546,20 +546,11 @@ def write_lean_files(tree: Tree, target: Path) -> int:
     return count
 
 
-def elan_bin(environ: Mapping[str, str]) -> Path:
-    """Return the folder where elan keeps lean and lake: bin under ELAN_HOME, or ~/.elan/bin."""
-    home = environ.get("ELAN_HOME")
-    return (Path(home) if home else Path.home() / ".elan") / "bin"
-
-
 def not_started(program: Sequence[str], error: OSError, environ: Mapping[str, str]) -> str:
     """Say why the lint could not start: for lake missing from the PATH, where elan keeps it."""
     if program[0] != LAKE or not isinstance(error, FileNotFoundError):
         return f"{error}; install Lean with tools/owl setup"
-    folder = elan_bin(environ)
-    if any((folder / name).is_file() for name in (LAKE, f"{LAKE}.exe")):
-        return f"lake is not on the PATH, but elan's bin folder holds it: add {folder} to the PATH"
-    return f"lake is not on the PATH, nor in elan's bin folder {folder}: {INSTALL_ELAN}"
+    return not_on_path(LAKE, environ)
 
 
 def run(root: Path, tree: Tree, program: Sequence[str] = LINT) -> Report:
