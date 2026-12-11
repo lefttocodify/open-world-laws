@@ -169,6 +169,12 @@ so its figure prevails over the daily one. -/
 def shortOverDays2026 : Precedence :=
   { prevails := "short-contract", over := "by-days", basis := [short2026] }
 
+/-- 2026: article 4.2 fixes the hourly minimum of a domestic employee who works by the hour and
+lives out with no condition on how the salary is fixed, so its figure prevails over the daily
+one. -/
+def domesticOverDays2026 : Precedence :=
+  { prevails := "hourly-domestic", over := "by-days", basis := [domestic2026] }
+
 /-- 2027, a salary fixed by days: 42,87 euros a day. -/
 def byDays2027 : Exception Local Answer :=
   { name := "by-days"
@@ -205,6 +211,12 @@ so its figure prevails over the daily one. -/
 def shortOverDays2027 : Precedence :=
   { prevails := "short-contract", over := "by-days", basis := [short2027] }
 
+/-- 2027: article 4.2 fixes the hourly minimum of a domestic employee who works by the hour and
+lives out with no condition on how the salary is fixed, so its figure prevails over the daily
+one. -/
+def domesticOverDays2027 : Precedence :=
+  { prevails := "hourly-domestic", over := "by-days", basis := [domestic2027] }
+
 /-- Before Real Decreto 126/2026: the decrees then in force are not in the mirror. -/
 def since2015 : Rule Local Answer :=
   { inForce := { start := { year := 2015, month := 11, day := 13 },
@@ -228,7 +240,7 @@ def in2026 : Rule Local Answer :=
             { rate := { amount := { minor := 122100, currency := "EUR" }, per := .month } }
             [rate2026] }
     exceptions := [byDays2026, shortContract2026, hourlyDomestic2026]
-    precedence := [shortOverDays2026] }
+    precedence := [shortOverDays2026, domesticOverDays2026] }
 
 /-- Real Decreto 1013/2026, from 1 January to 31 December 2027. -/
 def in2027 : Rule Local Answer :=
@@ -243,7 +255,7 @@ def in2027 : Rule Local Answer :=
             { rate := { amount := { minor := 128600, currency := "EUR" }, per := .month } }
             [rate2027] }
     exceptions := [byDays2027, shortContract2027, hourlyDomestic2027]
-    precedence := [shortOverDays2027] }
+    precedence := [shortOverDays2027, domesticOverDays2027] }
 
 /-- From 1 January 2028: no decree in the mirror fixes the minimum wage, which article 27.1 leaves
 to the Government. -/
