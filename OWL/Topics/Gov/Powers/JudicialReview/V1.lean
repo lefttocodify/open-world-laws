@@ -38,8 +38,11 @@ government or a quarter of the lower chamber's members, and on a person's compla
 `person` among the movers after a law is in force.
 
 Left out of version 1: the review of regulations, treaties and amendments to the constitution;
-review against international law; time limits for bringing a challenge; and when a ruling takes
-effect.
+review against international law; time limits for bringing a challenge; when a ruling takes
+effect; and the condition a text puts on a mover's standing, such as that the law may affect a
+region's own powers, or that a court must apply the law in the case before it. A mover whose
+standing has such a condition is named like any other, and the cell's notes give the condition:
+it is a judgment in each case, not a point that the answer leaves open.
 -/
 
 namespace OWL.Topics.Gov.Powers.JudicialReview.V1
