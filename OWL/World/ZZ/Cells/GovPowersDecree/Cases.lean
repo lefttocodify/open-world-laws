@@ -33,11 +33,11 @@ cast, in an emergency as in ordinary times. -/
 theorem approved_within_thirty_days :
     (cell.standard day2026).2.value?.map (·.approve.value?) =
       some (some
-        [.deadline { count := 30, unit := .day } .fails,
+        [.deadline { count := 30, unit := .unqualifiedDay } .fails,
           .vote .legislature [majorityOfVotesCast]]) ∧
     (cell.fire day2026 { emergency := true }).2.value?.map (·.approve.value?) =
       some (some
-        [.deadline { count := 30, unit := .day } .fails,
+        [.deadline { count := 30, unit := .unqualifiedDay } .fails,
           .vote .legislature [majorityOfVotesCast]]) := by
   decide +kernel
 

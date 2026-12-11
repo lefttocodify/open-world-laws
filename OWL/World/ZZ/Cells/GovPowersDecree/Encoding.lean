@@ -7,7 +7,9 @@ Article 44 of the constitution lets the Government make a decree with the force 
 matter is urgent. A decree may not deal with the constitution, elections, criminal offences,
 taxes or the budget, though during a state of emergency it may also deal with the budget, and it
 lapses unless the Assembly approves it within 30 days of its publication, by a majority of the
-votes cast. The law is invented.
+votes cast. Article 44 does not say whether those are calendar days or working days, and no text
+says how a period of days is counted, so they are days as the text counts them. The law is
+invented.
 -/
 
 namespace OWL.World.ZZ.Cells.GovPowersDecree
@@ -48,7 +50,8 @@ def made : Outcome (List Step) :=
 /-- The Assembly approves a decree within 30 days, by a majority of the votes cast. -/
 def approval : Outcome (List Step) :=
   .determined
-    [.deadline { count := 30, unit := .day } .fails, .vote .legislature [majorityOfVotesCast]]
+    [.deadline { count := 30, unit := .unqualifiedDay } .fails,
+      .vote .legislature [majorityOfVotesCast]]
     [a44lapse]
 
 /-- During a state of emergency, a decree may also deal with the budget. -/
