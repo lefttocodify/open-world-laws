@@ -3,6 +3,8 @@
 ## What the text says
 
 - Constitución Española (`boe-a-1978-31229`), in the wording of 29 December 1978. The mirror holds no later wording of the provisions below.
+  - The final provision: "Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado." The pinned manifest gives its publication as 29 December 1978, the cell's first day. It gives that day and changes no part of the answer.
+  - Article 68.1: "El Congreso se compone de un mínimo de 300 y un máximo de 400 Diputados, elegidos por sufragio universal, libre, igual, directo y secreto, en los términos que establezca la ley." Article 68 says how the Congreso is elected, and article 68.4 gives it four years. It names no body that runs the elections, and the board's term follows the Congreso's by article 9.3 of the electoral law, so article 68 changes no part of the answer.
   - The eighth transitional provision, paragraph 3: "En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación en las elecciones las normas vigentes con anterioridad, con las solas excepciones de que en lo referente a inelegibilidades e incompatibilidades se aplicará directamente lo previsto en el inciso segundo de la letra b) del apartado 1 del artículo 70 de la Constitución, así como lo dispuesto en la misma respecto a la edad para el voto y lo establecido en el artículo 69,3."
   - Article 62 opens "Corresponde al Rey:", and its letter f) reads: "Expedir los decretos acordados en el Consejo de Ministros, conferir los empleos civiles y militares y conceder honores y distinciones con arreglo a las leyes."
   - Article 70.1 has the electoral law make certain people ineligible, "que comprenderán, en todo caso:", and its letter f) reads: "A los miembros de las Juntas Electorales." The Constitution names the boards there and nowhere says who they are or what they do.
@@ -13,6 +15,8 @@
 - The Organic Law 5/1985 on the General Electoral Regime (`boe-a-1985-11672`). The mirror dates its first wording 21 June 1985, and its final provision reads: "La presente Ley entrará en vigor al día siguiente de su publicación en el «Boletín Oficial del Estado»."
   - The repealing provision: "Quedan derogados el Real Decreto-ley 20/1977, de 18 de marzo, sobre normas electorales; la Ley 39/1978, de 17 de julio, de elecciones locales; la Ley Orgánica 6/1983, de 2 de marzo, que modifica determinados artículos de la anterior; la Ley 14/1980, de 18 de abril, sobre régimen de encuestas electorales y cuantas disposiciones se opongan a lo establecido en la presente Ley." The mirror does not hold the Real Decreto-ley 20/1977.
   - The second transitional provision: "La primera designación de los miembros de la Junta Electoral Central debe realizarse, según el procedimiento del artículo 9, dentro de los noventa días siguientes a la entrada en vigor de esta Ley."
+  - Article 1.1 a), in its wordings of 21 June 1985 and 4 April 1987: the law applies "A las elecciones de Diputados y Senadores a Cortes Generales sin perjuicio de lo dispuesto en los Estatutos de Autonomía para la designación de los Senadores previstos en el artículo 69.5 de la Constitución." It brings the general elections under the law, and the boards' routes are the same for every election the law governs, so it changes no part of the answer.
+  - Article 119, in its one wording: "Los plazos a los que se refiere esta Ley son improrrogables y se entienden referidos, siempre, en días naturales." It counts the law's periods, such as the ninety days of article 9.2 and of the second transitional provision, in calendar days. The answer holds no period, so it changes no part of it.
   - Article 8, in its one wording, of 21 June 1985:
     - 8.1: "La Administración electoral tiene por finalidad garantizar en los términos de la presente Ley la transparencia y objetividad del proceso electoral y del principio de igualdad."
     - 8.2: "Integran la Administración Electoral las Juntas Electorales, Central, Provincial, de Zona y, en su caso, de Comunidad Autónoma, así como las Mesas Electorales."
@@ -54,7 +58,7 @@
 
 ## Choices
 
-- The cell covers the Constitution from 29 December 1978, as the mirror dates its wording. It has three versions, and each cites each provision in the wording in force on its first day:
+- The cell covers the Constitution from 29 December 1978, the day its final provision brings it into force, as the mirror dates its wording. It has three versions, and each cites each provision in the wording in force on its first day:
   - until 20 June 1985, the Constitution alone, with the earlier rules;
   - from 21 June 1985, the day the mirror dates the electoral law's first wording;
   - from 15 March 1991, the day the mirror dates the wording of article 9 that adds "o de Ciencias Políticas y de Sociología" to 9.1 b). The answer does not change on that day.
@@ -82,7 +86,13 @@
 ## Searches
 
 1. Text mirror, ES at b09dbad, `boe-a-1985-11672`, every provision and wording: reeleg, reelec, renovaci, nuevo mandato, sucesiv, reiter. They find articles 24, 39, 48, 105, 127, 160 and 163 and the fourth additional and fourth transitional provisions, none on the boards' members.
-2. The same law: cese, cesar, cesan, separaci, separad, remoci, removid, destitu, inamovib. For the boards' members they find article 16 alone.
+2. The same law: cese, cesar, cesan, separaci, separad, remoci, removid, destitu, inamovib. For the boards' members they find article 16 alone. Redone at 9d06deb, with each word taken at the start of a word, they also find:
+   - the removal of a mayor, and of the presidents of the provincial and island councils, by a motion of censure or a lost question of confidence (articles 197, 197 bis, 201.7 and 207);
+   - the members of local councils whose term has ended (article 194.2);
+   - the declaration of "separación y rechazo" by which a person elected on the list of a party later declared illegal escapes an incompatibility (article 6, from 30 January 2011);
+   - "separado", "separadas" and "separadamente" in other senses (articles 23, 159, 160, 172 and 206).
+
+   Each of those hits was read at the paragraph found, and none is on the boards' members. Article 16 was read in full.
 3. Every norm but the electoral law: Junta Electoral, Juntas Electorales, Administración electoral. They find article 70.1 f) of the Constitution, the referendum law, the law on the popular legislative initiative, the Standing Orders of both chambers on members' credentials and vacancies, and articles 74, 151, 350, 551 and 576 of the Organic Law of the Judiciary. None says who runs the general elections or who sits on the Junta Electoral Central, but for article 350.3 on the Supreme Court's judges.
 4. Every norm: 20/1977. It finds the referendum law's first transitional provision and the electoral law's repealing provision.
 5. The electoral law: Ministerio del Interior, Administración del Estado, Gobiernos Civiles, el Gobierno, al Gobierno. The Ministry of the Interior is not named. The others find the provisions on means, ballots and the provisional count given above, and others that give the Government tasks other than taking or counting the vote.
