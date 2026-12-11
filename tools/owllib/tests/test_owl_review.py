@@ -20,7 +20,7 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from owllib import checks
+from owllib import checks, jsonschema
 from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome
 from owllib.gitdata import Repository
 from owllib.tests import owl_cells, owl_testing
@@ -42,6 +42,17 @@ CASES = (
     ("board_sets_an_agricultural_apprentice_rate", "2027-03-15"),
 )
 WITHDRAWN = "new_rate_from_july_2026"
+LATER = "amended_rate_in_2028"
+LATER_STATEMENT = (
+    "(cell.answer { year := 2028, month := 6, day := 30 } standardWorker).value? = some { rate "
+    ':= { amount := { minor := 1300, currency := "ZZD" }, per := .hour } }'
+)
+# The withdrawn case as a theorem, for a review in which it ended fixed and stayed.
+WITHDRAWN_CASE = """/-- From 1 July 2026 the standard worker gets 13.00 an hour. -/
+theorem new_rate_from_july_2026 :
+    (cell.answer { year := 2026, month := 7, day := 1 } standardWorker).value? =
+      some { rate := { amount := { minor := 1300, currency := "ZZD" }, per := .hour } } := by
+  decide"""
 UNSEEN = (
     f"{REVIEW}: a person confirms what needs GitHub or the ledger: that issue #1 assigned "
     "ZZ:labor.minimum-wage to the account that opens this pull request, that the account "
@@ -122,18 +133,22 @@ def toml(data: Mapping[str, Any]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def review_files(text: str, *, notes: bool = True) -> dict[str, str | bytes | None]:
-    """Return the review's three files, with `text` as its record."""
+def review_files(
+    text: str, *, notes: bool = True, cases: str | None = None
+) -> dict[str, str | bytes | None]:
+    """Return the review's three files, with `text` as its record and `cases` as its cases."""
     files: dict[str, str | bytes | None] = {
         f"{REVIEW}/review.toml": text,
-        f"{REVIEW}/Cases.lean": (WORKED / "Cases.lean").read_text(encoding="utf-8"),
+        f"{REVIEW}/Cases.lean": (
+            (WORKED / "Cases.lean").read_text(encoding="utf-8") if cases is None else cases
+        ),
     }
     if notes:
         files[f"{REVIEW}/NOTES.md"] = (WORKED / "NOTES.md").read_text(encoding="utf-8")
     return files
 
 
-class Review(unittest.TestCase):
+class Harness(unittest.TestCase):
     """A repository whose main holds Zedland and the cell, and a review on top."""
 
     def setUp(self) -> None:
@@ -156,6 +171,7 @@ class Review(unittest.TestCase):
         data: Mapping[str, Any] | None = None,
         *,
         everything: bool = False,
+        kind: str | None = None,
     ) -> Outcome:
         """Commit `files`, or the worked review, on main and run the review check."""
         owl_testing.git(self.repo, "checkout", "--quiet", "--detach", self.main)
@@ -171,6 +187,7 @@ class Review(unittest.TestCase):
             mirror_folder=owl_testing.FIXTURE,
             pinned=owl_testing.FIXTURE_PIN,
             everything=everything,
+            kind=kind,
             lint_report=path,
         )
         return checks.run(context, ["review"])[0]
@@ -184,6 +201,8 @@ class Review(unittest.TestCase):
         self.assertEqual(result.status, FAILED, result.flags)
         self.assertIn(f"{REVIEW}: {problem}", result.problems)
 
+
+class Review(Harness):
     def test_the_cases_listed_are_the_worked_reviews(self) -> None:
         text = (WORKED / "Cases.lean").read_text(encoding="utf-8")
         declared = re.findall(r"^theorem ([A-Za-z0-9_']+)", text, flags=re.MULTILINE)
@@ -411,6 +430,32 @@ class Review(unittest.TestCase):
             result.flags,
         )
 
+    def test_a_review_has_no_superseded_until_a_later_change(self) -> None:
+        self.assertNotIn("superseded", tomllib.loads(record(self.read_at)))
+        absent, empty = self.run_check(), self.changed(lambda data: data.update(superseded=[]))
+        self.assertEqual(empty.status, FLAGGED, empty.problems)
+        self.assertEqual(
+            (empty.flags, empty.notes, empty.problems),
+            (absent.flags, absent.notes, absent.problems),
+        )
+
+    def test_a_new_review_supersedes_nothing(self) -> None:
+        self.assert_problem(
+            self.changed(supersede()),
+            "a new review supersedes no case: superseded is written by a refresh or an amendment "
+            "that makes a case of a merged review false",
+        )
+
+    def test_a_new_review_is_read_against_the_cell_on_main(self) -> None:
+        data = with_review()
+        for citation in cell_of(data)["citations"]:
+            citation["version"] = "2030-01-01"
+        self.assert_problem(
+            self.run_check(None, data),
+            "only the cell's Encoding.lean has ZZ wage-act/3@2030-01-01, and unmatched does not "
+            "list it",
+        )
+
     def test_a_dual_model_reading_names_the_authors_account(self) -> None:
         result = self.changed(lambda data: data.update(kind="dual-model"))
         self.assertEqual(result.status, FLAGGED, result.problems)
@@ -423,6 +468,202 @@ class Review(unittest.TestCase):
                 "it",
             ),
         )
+
+
+def without(text: str, theorem: str) -> str:
+    """Return a Cases.lean with one case, and its doc comment, taken out whole."""
+    blocks = text.split("\n\n")
+    kept = [block for block in blocks if f"theorem {theorem} :" not in block]
+    if len(kept) != len(blocks) - 1:
+        raise ValueError(f"{theorem} is not one block")
+    return "\n\n".join(kept)
+
+
+def supersede(
+    case: str = LATER, statement: str = LATER_STATEMENT, pull_request: int = 12
+) -> Callable[[dict[str, Any]], None]:
+    """Return a change to a record that adds a case to superseded, which it may not have yet."""
+
+    def change(data: dict[str, Any]) -> None:
+        data.setdefault("superseded", []).append(
+            {
+                "case": case,
+                "statement": statement,
+                "reason": "A refresh gave section 3 a new rate, which this case does not expect.",
+                "pull_request": pull_request,
+            }
+        )
+
+    return change
+
+
+class Superseding(Harness):
+    """The worked review on main, and a refresh or an amendment that moves its cases."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.worked = (WORKED / "Cases.lean").read_text(encoding="utf-8")
+        self.move_main(review_files(record(self.read_at)))
+
+    def moved(
+        self,
+        change: Callable[[dict[str, Any]], None] | None = None,
+        cases: str | None = None,
+        *,
+        kind: str | None = "refresh",
+        more: Mapping[str, str | bytes | None] | None = None,
+        lint: tuple[tuple[str, str], ...] | None = None,
+    ) -> Outcome:
+        """Run the check on a change to the merged review: by default, LATER superseded."""
+        text = record(self.read_at, supersede() if change is None else change)
+        files = review_files(text, cases=without(self.worked, LATER) if cases is None else cases)
+        remaining = tuple(case for case in CASES if case[0] != LATER)
+        return self.run_check(
+            {**files, **(more or {})},
+            with_review(remaining if lint is None else lint),
+            kind=kind,
+        )
+
+    def test_a_refresh_moves_a_case_that_no_longer_holds(self) -> None:
+        for kind in ("refresh", "amendment", None):
+            with self.subTest(kind=kind):
+                result = self.moved(kind=kind)
+                self.assertEqual(result.status, FLAGGED, result.problems)
+                self.assertEqual(
+                    result.flags,
+                    (
+                        f"{REVIEW}: this pull request changes a merged review: a person "
+                        "confirms that each case it moves to superseded no longer holds because "
+                        "the pull request changes the cell, and that superseded names this pull "
+                        "request",
+                    ),
+                )
+
+    def test_superseded_absent_or_empty_on_main_reads_alike(self) -> None:
+        flags = self.moved().flags
+        self.move_main(review_files(record(self.read_at, lambda data: data.update(superseded=[]))))
+        result = self.moved()
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(result.flags, flags)
+
+    def test_a_record_with_a_superseded_table_follows_its_contract(self) -> None:
+        text = record(self.read_at, supersede())
+        self.assertIn("\n[[superseded]]\n", text)
+        contract = owl_testing.TOOLS / "schemas" / "review.schema.json"
+        validator = jsonschema.Validator(jsonschema.load(contract))
+        self.assertEqual(validator.errors(tomllib.loads(text)), [])
+        self.assertEqual(validator.errors(tomllib.loads(record(self.read_at))), [])
+
+    def test_a_case_that_leaves_is_superseded(self) -> None:
+        result = self.moved(lambda data: None)
+        self.assert_problem(
+            result, f"the case {LATER} leaves Cases.lean, and superseded does not list it"
+        )
+
+    def test_superseded_keeps_the_statement_as_it_stood(self) -> None:
+        reworded = LATER_STATEMENT.replace("1300", "1350")
+        result = self.moved(supersede(statement=reworded))
+        self.assert_problem(
+            result,
+            f"superseded gives the case {LATER} another statement than Cases.lean wrote: "
+            f"{LATER_STATEMENT}",
+        )
+        spread = LATER_STATEMENT.replace(" = some", "\n      = some")
+        self.assertEqual(self.moved(supersede(statement=spread)).status, FLAGGED)
+
+    def test_a_comment_after_a_proof_ends_its_case(self) -> None:
+        before = "theorem rate_when_the_amendment_begins :"
+        start = self.worked.index(before)
+        end = self.worked.index("  decide\n", start) + len("  decide")
+        commented = f"{self.worked[:end]} -- the amended rate{self.worked[end:]}"
+        self.move_main(review_files(record(self.read_at), cases=commented))
+        result = self.moved(cases=without(commented, LATER))
+        self.assertEqual(result.status, FLAGGED, result.problems)
+
+    def test_no_case_is_reworded_or_added(self) -> None:
+        cases = without(self.worked, LATER)
+        reworded = cases.replace("gets 12.50 an hour. -/", "gets 12.50. -/", 1)
+        self.assert_problem(
+            self.moved(cases=reworded),
+            "Cases.lean changes more than the cases that leave it: a change to a merged review "
+            "only moves the cases that no longer hold from its Cases.lean to superseded, and "
+            "rewords none",
+        )
+        added = f"{cases}\n\n{WITHDRAWN_CASE.replace(WITHDRAWN, 'new_case')}\n"
+        self.assert_problem(
+            self.moved(cases=added),
+            "Cases.lean adds the case new_case: a change to a merged review only moves the "
+            "cases that no longer hold from its Cases.lean to superseded",
+        )
+
+    def test_nothing_else_in_the_review_changes(self) -> None:
+        def changed(data: dict[str, Any]) -> None:
+            supersede()(data)
+            data["model"] = "Another model"
+
+        result = self.moved(changed, more={f"{REVIEW}/NOTES.md": "# Notes, rewritten\n"})
+        self.assert_problem(
+            result,
+            "review.toml changes model: a change to a merged review only moves the cases that "
+            "no longer hold from its Cases.lean to superseded",
+        )
+        self.assert_problem(
+            result,
+            "NOTES.md changes: a change to a merged review only moves the cases that no longer "
+            "hold from its Cases.lean to superseded",
+        )
+
+    def test_superseded_lists_only_cases_that_leave(self) -> None:
+        result = self.moved(supersede(), cases=self.worked, lint=CASES)
+        self.assert_problem(result, f"the case {LATER} is superseded, so it leaves Cases.lean")
+        self.assert_problem(
+            result,
+            f"superseded lists the case {LATER}, which does not leave Cases.lean in this change",
+        )
+
+    def test_a_pull_request_not_yet_open_is_flagged(self) -> None:
+        result = self.moved(supersede(pull_request=0))
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertIn(
+            f"{REVIEW}: superseded names no pull request for the case {LATER}: write this pull "
+            "request's number in it once the pull request is open",
+            result.flags,
+        )
+
+    def test_the_blind_cases_still_count_those_superseded(self) -> None:
+        result = self.moved(lint=CASES[:5])
+        self.assert_problem(
+            result,
+            "7 blind cases: 5 in Cases.lean, 1 that left it and 1 superseded; a review has at "
+            "least 8",
+        )
+
+    def test_a_fixed_case_that_a_later_change_supersedes_leaves_the_cases(self) -> None:
+        fixed = record(
+            self.read_at,
+            lambda data: data["mismatches"][0].update(ending="fixed", pull_request=7),
+        )
+        with_case = f"{self.worked.rstrip()}\n\n{WITHDRAWN_CASE}\n"
+        self.move_main(review_files(fixed, cases=with_case))
+
+        def change(data: dict[str, Any]) -> None:
+            data["mismatches"][0].update(ending="fixed", pull_request=7)
+            supersede(WITHDRAWN, str(data["mismatches"][0]["statement"]))(data)
+
+        result = self.moved(change, cases=self.worked, lint=CASES)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+
+    def test_a_maintenance_pull_request_is_read_by_a_person(self) -> None:
+        result = self.moved(kind="maintenance", more={f"{REVIEW}/NOTES.md": "# Notes\n"})
+        self.assertEqual(result.status, PASSED, result.problems + result.flags)
+
+    def test_a_merged_review_is_not_read_against_the_cell_as_it_is_now(self) -> None:
+        self.move_main({owl_cells.ENCODING: "-- the encoding, refreshed\n"})
+        data = with_review()
+        for citation in cell_of(data)["citations"]:
+            citation["version"] = "2030-01-01"
+        result = self.run_check({"README.md": "elsewhere\n"}, data, everything=True)
+        self.assertEqual(result.status, PASSED, result.problems + result.flags)
 
 
 if __name__ == "__main__":

@@ -7,7 +7,9 @@ first heading names it, and may change only these paths:
                         jurisdiction.toml
     cell                one new cell's folder
     review              one new folder in a merged cell's reviews/
-    refresh, amendment  one merged cell's folder, outside its reviews/
+    refresh, amendment  one merged cell's folder; in its reviews/, only the
+                        Cases.lean and review.toml of a merged review, to move a
+                        case that no longer holds to superseded
     interaction record  a jurisdiction's Interactions.lean
     jurisdiction entry  one new jurisdiction.toml, below a jurisdiction that exists
     finding, query      files in OWL/Queries/
@@ -43,6 +45,9 @@ JURISDICTION_FILES = (ids.REGISTRY_FILE, SOURCES, INTERACTIONS)
 TOP_LEVEL_DEPTH = 3
 # reviews/<review>/<file>: the shortest path of a file in a review, inside its cell.
 REVIEW_DEPTH = 3
+SUPERSEDING_FILES = ("Cases.lean", "review.toml")
+"""The files of a merged review that a refresh or an amendment changes, to move a case that
+no longer holds out of its Cases.lean and into superseded in its review.toml."""
 
 Rules = Callable[[Sequence[Change], Tree, Tree], list[str]]
 
@@ -123,8 +128,13 @@ def one_cell(changes: Sequence[Change], base: Tree, head: Tree, *, merged: bool)
     folder = folders[0]
     problems = [
         f"{change.path}: a cell's reviews/ changes only in a review pull request"
+        if not merged
+        else f"{change.path}: a refresh or an amendment changes a merged review only to move "
+        "a case that no longer holds to superseded, in its Cases.lean and review.toml"
         for change in changes
-        if (place := cell_of(change.path)) is not None and place[1].split("/")[0] == REVIEWS
+        if (place := cell_of(change.path)) is not None
+        and place[1].split("/")[0] == REVIEWS
+        and not (merged and superseding(change, folder, base))
     ]
     declared = f"{folder}/{ids.CELL_FILE}"
     if merged and not base.exists(declared):
@@ -136,13 +146,29 @@ def one_cell(changes: Sequence[Change], base: Tree, head: Tree, *, merged: bool)
     return problems
 
 
+def superseding(change: Change, folder: str, base: Tree) -> bool:
+    """Say whether a change to a cell's reviews/ is one a refresh or an amendment may make.
+
+    It changes the Cases.lean or the review.toml of a review that is on main; the review
+    check reads what it changes in them.
+    """
+    inner = change.path.removeprefix(f"{folder}/").split("/")
+    return (
+        change.status == "M"
+        and len(inner) == REVIEW_DEPTH
+        and inner[0] == REVIEWS
+        and inner[2] in SUPERSEDING_FILES
+        and base.exists(f"{folder}/{REVIEWS}/{inner[1]}/{SUPERSEDING_FILES[1]}")
+    )
+
+
 def new_cell(changes: Sequence[Change], base: Tree, head: Tree) -> list[str]:
     """A cell pull request: one new cell's folder."""
     return one_cell(changes, base, head, merged=False)
 
 
 def merged_cell(changes: Sequence[Change], base: Tree, head: Tree) -> list[str]:
-    """A refresh or an amendment: one merged cell's folder, outside its reviews/."""
+    """A refresh or an amendment: one merged cell's folder, and in its reviews/ superseded cases."""
     return one_cell(changes, base, head, merged=True)
 
 

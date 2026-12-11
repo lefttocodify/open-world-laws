@@ -396,6 +396,8 @@ pull_request = 0
 
 The review check wants at least 8 blind cases, counting those in `Cases.lean` and the mismatches that left it, and compares the reader's provisions with the citations of the cell's `Encoding.lean` ([ci.md](ci.md#the-checks-that-read-the-lints-report)).
 
+Once a review is merged, its cases are built with the cell. A refresh or an amendment that makes one of them false takes it out of the review's `Cases.lean`, with its doc comment, and adds a `[[superseded]]` table for it at the end of the review's `review.toml` ([`superseded`](../tools/schemas/README.md#superseded)): its name, its statement as it stood, on one line as `owl review <cell id> --assignment <n> --score` writes it, the reason, and the pull request's number. It changes nothing else in the review and rewords no case. Such a pull request is flagged for a person, and the ledger puts the cell back at `L1` until a reviewer reads the difference. A review has no `superseded` until a later change to the cell moves one of its cases out, and only an amendment or a refresh may add it.
+
 ## What the checks reject most often
 
 Each line below is a mistake, what reports it, and what to write instead. The rules are in [lint.md](lint.md), [core.md](core.md) and [ci.md](ci.md).
