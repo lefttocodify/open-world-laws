@@ -1,0 +1,388 @@
+# Review 143 of Spain's party pluralism cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.parties.pluralism"
+assignment = 143
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "9335e8ac41bee457f4e4370c7b31406fba19673e"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-6"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-22"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-55"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-13"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-22"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-32"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-derogatoria"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-final"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2011-01-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/articulo-61"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-31-bis"
+version = "2010-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-31-bis"
+version = "2013-01-17"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-33"
+version = "2010-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-33"
+version = "2015-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "1996-05-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2010-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "1996-05-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2000-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2004-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2010-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2015-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2021-06-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-520"
+version = "1996-05-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-539"
+version = "1996-05-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-1"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-1"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-2"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-3"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-3"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-4"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-4"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-5"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2024-08-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-8"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-9"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-9"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-9-bis"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-10"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-10"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2011-01-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-12"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-12-bis"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-primera"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-segunda"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-tercera"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-adicional-cuarta"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-transitoria-unica"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-final-primera"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-final-segunda"
+version = "2002-06-29"
+language = "es"
