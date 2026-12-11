@@ -1,0 +1,9 @@
+# Spain's minimum-wage cell. The Workers' Statute of 2015, article 27, and the Real Decretos
+# 126/2026 and 1013/2026, which fix the minimum wage for 2026 and 2027.
+schema = "cell-toml/1"
+id = "ES:labor.minimum-wage"
+topic = "labor.minimum-wage"
+topic_version = 1
+covers_from = "2015-11-13"
+languages = ["es"]
+needs = []
