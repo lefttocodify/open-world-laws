@@ -1,0 +1,292 @@
+# Review 115 of Spain's emergency powers cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.emergency-powers"
+assignment = 115
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "9c05ea0df2eabd7d0283b4670a14b410a0c2a403"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-55"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-17"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-18"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-19"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-20"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-21"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-28"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-37"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-78"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-1"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-13"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-14"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-15"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-16"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-17"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-18"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-20"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-21"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-22"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-23"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-32"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-derogatoria"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/disposicion-final"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-163"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-163"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-162"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-162"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-165"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-165"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-57"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-57"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-58"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-78"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2011-09-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-90"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-final-primera"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-derogatoria"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "1997-12-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "2016-10-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-5"
+version = "2025-04-03"
+language = "es"
