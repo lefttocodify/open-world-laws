@@ -100,7 +100,7 @@ def boardCounts : CommandElabM Unit := do
 info: totals: 7 cells, 3 merged, 1 done
 jurisdictions in the total: 4, 3 with merged cells, 1 started
 AA: 1 merged, 0 done of 2
-AA/town: 1 merged, 1 done of 1
+AA/town: 1 merged, 0 done of 1
 BB: 0 merged, 0 done of 2
 CC: 1 merged, 1 done of 2
 ZZ: 2 merged, 1 done of 2

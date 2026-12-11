@@ -592,7 +592,8 @@ def boardFile (ctx : Context) (topics : Array TopicDef) (slots : Array Slot)
       ("stewards", .arr #[]), ("population", (populationOf p).getD .null),
       ("human_points", natJson (merged.foldl (fun n m =>
         if m.run.jurisdiction == p.id then n + m.humanPoints else n) 0)),
-      ("progress", countOf (countIf own (·.done)) (countIf own (·.scopeKnown))),
+      ("progress", countOf (countIf own fun s => s.scopeKnown && s.done)
+        (countIf own (·.scopeKnown))),
       ("merged_cells", natJson (countIf own fun s => s.scopeKnown && s.isMerged)),
       ("cells", .arr (own.map (·.json)))]
   Json.mkObj (header ctx "board/1" ++ [("totals", totals), ("topics", .arr (topics.map topicJson)),
