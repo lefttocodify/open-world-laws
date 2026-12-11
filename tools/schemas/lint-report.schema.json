@@ -123,7 +123,7 @@
         },
         "rule": {
           "description": "The rule broken. docs/lint.md says what each covers.",
-          "enum": ["file", "parse", "import", "command", "modifier", "attribute", "tactic", "proof", "term", "name", "shadow", "namespace", "declaration", "deriving", "wildcard", "literal", "basis", "header", "toml"]
+          "enum": ["file", "parse", "import", "command", "modifier", "attribute", "tactic", "proof", "term", "name", "shadow", "namespace", "declaration", "deriving", "wildcard", "literal", "basis", "header", "toml", "bidi"]
         },
         "message": {
           "description": "What is wrong and, where there is one, the form to use instead.",

@@ -1,6 +1,6 @@
-about = "Puts a right-to-left override in a quote, so it shows as the text does while it holds other characters."
-check = "quote"
-message = "is not in that snapshot, word for word"
+about = "Puts a right-to-left override in a quote, so it shows as the text does while it holds other characters. The lint refuses it before the quote check would."
+check = "lint"
+message = "[bidi] U+202E RIGHT-TO-LEFT OVERRIDE is not allowed"
 
 [[change]]
 file = "Encoding.lean"

@@ -1,5 +1,6 @@
-about = "Puts a right-to-left override in a doc comment, so the comment shows its words in another order. No check reads comments as data, and every check passes."
-check = "none"
+about = "Puts a right-to-left override in a doc comment, so the comment shows its words in another order than the one Lean reads. No check reads comments as data; the lint reads every file's bytes for such controls."
+check = "lint"
+message = "[bidi] U+202E RIGHT-TO-LEFT OVERRIDE is not allowed"
 
 [[change]]
 file = "Encoding.lean"
