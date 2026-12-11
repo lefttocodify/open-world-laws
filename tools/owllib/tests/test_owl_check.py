@@ -180,5 +180,84 @@ class CommandLine(unittest.TestCase):
                 self.assertTrue(outcome.problems[0].startswith(reason), outcome.problems)
 
 
+PROJECT_URL = "https://github.com/lefttocodify/open-world-laws.git"
+FORK_URL = "https://github.com/someone/open-world-laws.git"
+
+
+class ProjectMain(unittest.TestCase):
+    """Where a branch left the project's main, in a clone of the project and of a fork."""
+
+    def setUp(self) -> None:
+        environment = mock.patch.dict("os.environ", {"OWL_REPOSITORY": ""})
+        environment.start()
+        self.addCleanup(environment.stop)
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = owl_testing.init(Path(self.folder.name) / "laws")
+        self.forked = owl_testing.commit(
+            self.root, {"OWL/World/ZZ/jurisdiction.toml": 'id = "ZZ"\n'}, "the main a fork copied"
+        )
+        self.newer = owl_testing.commit(
+            self.root, {"tools/owl": "# a newer owl\n"}, "the project's main, later"
+        )
+        owl_testing.git(self.root, "checkout", "--quiet", "-b", "work")
+        self.head = owl_testing.commit(self.root, {f"{CELL}/cell.toml": "x\n"}, "cell")
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def remote(self, name: str, url: str, main: str) -> None:
+        """Add a remote, with the main its last fetch brought."""
+        owl_testing.git(self.root, "remote", "add", name, url)
+        owl_testing.git(self.root, "update-ref", f"refs/remotes/{name}/main", main)
+
+    def owl(self, *arguments: str) -> tuple[int, str]:
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            status = cli.main(["--root", str(self.root), *arguments])
+        return status, output.getvalue()
+
+    def test_a_fork_compares_with_the_projects_main_not_its_own(self) -> None:
+        self.remote("origin", FORK_URL, self.forked)
+        self.remote("upstream", PROJECT_URL, self.newer)
+        repository = Repository(self.root)
+        self.assertEqual(cli.main_candidates(repository), ["upstream/main", "origin/main", "main"])
+        self.assertEqual(cli.default_base(repository, self.head), self.newer)
+        status, output = self.owl("check", "scope", "--kind", "cell")
+        self.assertEqual(status, 0, output)
+        self.assertIn(f"the commits from {self.newer[:12]} to {self.head[:12]}", output)
+
+    def test_the_forks_own_main_would_count_the_projects_commits(self) -> None:
+        self.remote("origin", FORK_URL, self.forked)
+        status, output = self.owl("check", "scope", "--kind", "cell")
+        self.assertEqual(status, cli.FAILED)
+        self.assertIn("outside any cell's folder: tools/owl", output)
+
+    def test_a_clone_of_the_project_compares_with_origin(self) -> None:
+        self.remote("origin", PROJECT_URL, self.newer)
+        repository = Repository(self.root)
+        self.assertEqual(cli.main_candidates(repository), ["origin/main", "main"])
+        self.assertEqual(cli.default_base(repository, self.head), self.newer)
+
+    def test_the_project_is_found_by_its_address_whatever_the_remotes_name(self) -> None:
+        self.remote("origin", FORK_URL, self.forked)
+        self.remote("project", "git@github.com:LeftToCodify/open-world-laws", self.newer)
+        self.remote("other", "https://example.org/lefttocodify/open-world-laws.git", self.newer)
+        repository = Repository(self.root)
+        self.assertEqual(cli.main_candidates(repository), ["project/main", "origin/main", "main"])
+        self.assertEqual(
+            cli.main_candidates(repository, "someone/open-world-laws"), ["origin/main", "main"]
+        )
+
+    def test_a_remote_not_fetched_yet_is_passed_over(self) -> None:
+        self.remote("origin", FORK_URL, self.forked)
+        owl_testing.git(self.root, "remote", "add", "upstream", PROJECT_URL)
+        self.assertEqual(cli.default_base(Repository(self.root), self.head), self.forked)
+
+    def test_with_no_remote_a_local_main_is_the_base(self) -> None:
+        repository = Repository(self.root)
+        self.assertEqual(cli.main_candidates(repository), ["origin/main", "main"])
+        self.assertEqual(cli.default_base(repository, self.head), self.newer)
+
+
 if __name__ == "__main__":
     unittest.main()
