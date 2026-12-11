@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import sys
 import tempfile
 import unittest
@@ -65,6 +66,13 @@ MARKER_PROBLEM = (
     "cites ZZ/archives-act/6@2025-07-01.en.md, a marker: the pinned text mirror holds no "
     "wording of the provision from 2025-07-01 until its next version, of 2026-01-01, so there "
     "is nothing to quote"
+)
+# What the record of the Archives Act's cut, in the fixture with markers, says of the
+# section it left out whole.
+LEFT_OUT_WHOLE_PROBLEM = (
+    "cites ZZ/archives-act/7@2024-07-01.en.md, which the pinned text mirror does not hold; "
+    "the mirror's record of the norm ZZ-A-2024-12 lists archives-act/7 as left out whole "
+    "(before-made): s7 (Section 7): version 2014-07-01 comes before the norm was made; not cut"
 )
 
 
@@ -465,6 +473,78 @@ class MarkerQuotes(owl_cells.ReportTest):
 
     def test_the_wording_after_a_marker(self) -> None:
         result = self.rests_on(AFTER_MARKER, STATUTORY_2027)
+        self.assertEqual(result.status, PASSED, (result.problems, result.flags))
+
+
+class RecordQuotes(owl_cells.ReportTest):
+    """Citations that do not resolve, read against the record of a norm's cut."""
+
+    check_name = "quote"
+    texts = owl_testing.MARKERS
+    pinned = owl_testing.MARKERS_PIN
+
+    def cite(self, provision: str, version: str) -> Outcome:
+        """Run the check with the example cell's citation of 2027's wording moved."""
+        data = report()
+        cell_of(data)["citations"][WAGE_2027].update(provision=provision, version=version)
+        return self.run_check(data)
+
+    def test_a_provision_its_cut_left_out_whole(self) -> None:
+        for texts, pinned, problem in (
+            (
+                owl_testing.MARKERS,
+                owl_testing.MARKERS_PIN,
+                LEFT_OUT_WHOLE_PROBLEM,
+            ),
+            (
+                owl_testing.FIXTURE,
+                owl_testing.FIXTURE_PIN,
+                "cites ZZ/archives-act/7@2024-07-01.en.md, which the pinned text mirror does "
+                "not hold",
+            ),
+        ):
+            with self.subTest(texts=texts.name):
+                self.texts, self.pinned = texts, pinned
+                result = self.cite(owl_testing.LEFT_OUT_WHOLE, "2024-07-01")
+                self.assertEqual(result.status, FAILED)
+                self.assertEqual(result.problems, (f"{owl_cells.ENCODING}:29:3: {problem}",))
+
+    def test_a_quote_of_another_version_from_the_same_day(self) -> None:
+        line = (owl_testing.MARKERS / "manifest/ZZ/cuts/34.jsonl").read_text().splitlines()[0]
+        remark = json.loads(line)["left_out"][0]["remark"]
+        result = self.cite("archives-act/6", "2026-01-01")
+        self.assertEqual(result.status, FAILED)
+        self.assertEqual(
+            result.problems,
+            (
+                f"{owl_cells.ENCODING}:29:3: the quote it gives from "
+                "ZZ/archives-act/6@2026-01-01.en.md is not in that snapshot, word for word, "
+                "even with each run of white space read as one space; the mirror's record of "
+                "the norm ZZ-A-2024-12 lists another version of archives-act/6 of 2026-01-01 as "
+                f"left out (out-of-order): {remark}",
+            ),
+        )
+
+    def test_a_version_the_record_does_not_list(self) -> None:
+        for provision, version in (
+            ("archives-act/6", "2025-09-01"),
+            ("archives-act/9", "2024-07-01"),
+        ):
+            with self.subTest(provision=provision):
+                result = self.cite(provision, version)
+                self.assertEqual(result.status, FAILED)
+                self.assertEqual(
+                    result.problems,
+                    (
+                        f"{owl_cells.ENCODING}:29:3: cites ZZ/{provision}@{version}.en.md, which "
+                        "the pinned text mirror does not hold",
+                    ),
+                )
+
+    def test_a_quote_found_in_a_snapshot_of_a_day_the_record_lists(self) -> None:
+        data = report()
+        cell_of(data)["citations"].append(AFTER_MARKER)
+        result = self.run_check(data)
         self.assertEqual(result.status, PASSED, (result.problems, result.flags))
 
 

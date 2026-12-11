@@ -498,6 +498,55 @@ class Cuts(unittest.TestCase):
             with self.subTest(case=name), self.assertRaises(MirrorError):
                 mirror.parse_cut_entry(wrong, "test")
 
+    def test_what_a_record_lists_said(self) -> None:
+        record = markers_mirror().record("ZZ", ARCHIVES_ACT)
+        assert record is not None
+        dated, whole = record.left_out
+        said = "the mirror's record of the norm ZZ-A-2024-12 lists"
+        self.assertEqual(
+            mirror.left_out_said(record, whole),
+            f"{said} archives-act/7 as left out whole (before-made): {whole.remark}",
+        )
+        self.assertEqual(
+            mirror.left_out_said(record, dated),
+            f"{said} a version of archives-act/6 of 2026-01-01 as left out (out-of-order): "
+            f"{dated.remark}",
+        )
+        self.assertEqual(
+            mirror.left_out_said(record, dated, another=True),
+            f"{said} another version of archives-act/6 of 2026-01-01 as left out "
+            f"(out-of-order): {dated.remark}",
+        )
+        undated = dataclasses.replace(dated, version=None, reason="no-day", remark="no day")
+        self.assertEqual(
+            mirror.left_out_said(record, undated),
+            f"{said} a version of archives-act/6 that gives no day as left out (no-day): no day",
+        )
+        unnamed = dataclasses.replace(whole, provision=None, reason="no-provision-id")
+        self.assertTrue(
+            mirror.left_out_said(record, unnamed).startswith(
+                f"{said} a block that gets no provision id as left out whole (no-provision-id)"
+            )
+        )
+
+    def test_what_the_records_list_of_a_version(self) -> None:
+        reader = markers_mirror()
+
+        def key(provision: str, version: str) -> SnapshotKey:
+            return SnapshotKey("ZZ", provision, version, "en")
+
+        whole = reader.left_out_of(key(LEFT_OUT_WHOLE, "2024-07-01"), held=False)
+        self.assertEqual(len(whole), 1)
+        self.assertIn("lists archives-act/7 as left out whole (before-made)", whole[0])
+        self.assertEqual(reader.left_out_of(key(LEFT_OUT_WHOLE, "2024-07-01"), held=True), [])
+        for held, expected in ((False, "a version"), (True, "another version")):
+            with self.subTest(held=held):
+                said = reader.left_out_of(key("archives-act/6", "2026-01-01"), held=held)
+                self.assertEqual(len(said), 1)
+                self.assertIn(f"lists {expected} of archives-act/6 of 2026-01-01", said[0])
+        self.assertEqual(reader.left_out_of(key("archives-act/6", "2025-09-01"), held=False), [])
+        self.assertEqual(reader.left_out_of(key("archives-act/6", "2024-07-01"), held=True), [])
+
     def test_a_changed_file_of_cut_entries(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
             root = owl_testing.copy_fixture(Path(folder) / "texts", MARKERS)

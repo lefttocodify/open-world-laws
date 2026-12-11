@@ -319,6 +319,27 @@ class Review(Harness):
                     f"mirror holds no wording of the provision {days}",
                 )
 
+    def test_a_provision_its_cut_left_out_whole(self) -> None:
+        self.texts, self.pinned = owl_testing.MARKERS, owl_testing.MARKERS_PIN
+
+        def add(data: dict[str, Any]) -> None:
+            data["provisions"].append(
+                {
+                    "jurisdiction": "ZZ",
+                    "provision": owl_testing.LEFT_OUT_WHOLE,
+                    "version": "2024-07-01",
+                    "language": "en",
+                }
+            )
+
+        self.assert_problem(
+            self.changed(add),
+            "provisions lists ZZ/archives-act/7@2024-07-01.en.md, which the pinned mirror lacks; "
+            "the mirror's record of the norm ZZ-A-2024-12 lists archives-act/7 as left out whole "
+            "(before-made): s7 (Section 7): version 2014-07-01 comes before the norm was made; "
+            "not cut",
+        )
+
     def test_a_provision_listed_twice(self) -> None:
         result = self.changed(lambda data: data["provisions"].append(data["provisions"][0]))
         self.assert_problem(result, "provisions lists ZZ/wage-act/3@2026-01-01.en.md twice")

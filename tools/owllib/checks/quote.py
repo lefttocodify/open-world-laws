@@ -16,6 +16,13 @@ because the text was taken down or its licence is restricted, so nothing can con
 the quote; when it is not in the snapshot's text; and when its matching form has
 fewer than MINIMUM characters.
 
+A norm's record, the latest cut entry of its current raw copy, lists what the cut
+left out, and why. Where the snapshot is not in the mirror, the failure says what
+the record lists of the provision as a whole, of its version from the snapshot's
+day, and of a version that gives no day. Where the quote is not in the snapshot's
+text, it says what the record lists of another version from the same day, as where
+the page listed wordings out of order. The record changes nothing that may be cited.
+
 A citation that a version of a cell's rule, or an interaction record, rests on is
 also read against the dates the mirror gives, and flagged for a person, never failed:
 
@@ -72,7 +79,11 @@ def quote_problems(key: SnapshotKey, quote: str, context: Context) -> list[str]:
     reader = context.mirror()
     entry = reader.find(key)
     if entry is None:
-        return [*problems, f"cites {path}, which the pinned text mirror does not hold"]
+        return [
+            *problems,
+            f"cites {path}, which the pinned text mirror does not hold"
+            + "".join(f"; {said}" for said in reader.left_out_of(key, held=False)),
+        ]
     if entry.marker:
         return [
             *problems,
@@ -96,6 +107,7 @@ def quote_problems(key: SnapshotKey, quote: str, context: Context) -> list[str]:
         problems.append(
             f"the quote it gives from {path} is not in that snapshot, word for word, even "
             "with each run of white space read as one space"
+            + "".join(f"; {said}" for said in reader.left_out_of(key, held=True))
         )
     return problems
 
