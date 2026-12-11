@@ -1,0 +1,82 @@
+# Review 1 of Zedland's minimum-wage cell: a worked example of a review's record, which
+# NOTES.md describes. No issue assigned it, so its assignment is part of the example.
+# Zedland and its law are invented.
+schema = "review/1"
+cell = "ZZ:labor.minimum-wage"
+assignment = 1
+kind = "cross-read"
+model = "Claude Opus 5.5"
+commit = "b30b3b8c70b66c32554bbdeb0a66df62ddc2395a"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/3"
+version = "2026-01-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/3"
+version = "2026-01-01"
+language = "fr"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/3"
+version = "2027-01-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/4"
+version = "2026-01-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/5"
+version = "2026-07-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/6"
+version = "2026-01-01"
+language = "en"
+
+[[provisions]]
+jurisdiction = "ZZ"
+provision = "wage-act/7"
+version = "2026-01-01"
+language = "en"
+
+[[unmatched]]
+jurisdiction = "ZZ"
+provision = "wage-act/5"
+version = "2026-07-01"
+found_by = "reviewer"
+why = "Section 5, on the payment of wages, is repealed from 1 July 2026 and sets no rate."
+
+[[unmatched]]
+jurisdiction = "ZZ"
+provision = "wage-act/6"
+version = "2026-01-01"
+found_by = "reviewer"
+why = "Section 6 lets a city set a minimum wage higher than section 3's and sets no rate of Zedland's own; Zedland's interaction record cites it."
+
+[[mismatches]]
+case = "new_rate_from_july_2026"
+statement = "(cell.answer { year := 2026, month := 7, day := 1 } standardWorker).value? = some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+date = "2026-07-01"
+facts = "standardWorker"
+expected = "some { rate := { amount := { minor := 1300, currency := \"ZZD\" }, per := .hour } }"
+answered = "some { rate := { amount := { minor := 1250, currency := \"ZZD\" }, per := OWL.Period.hour } }"
+ending = "withdrawn"
+reason = "The wording of section 3 that sets 13.00 per hour is the version in force from 1 January 2027; the repeal of section 5 from 1 July 2026 does not change section 3."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ZZ"
+provision = "wage-act/3"
+version = "2027-01-01"
+language = "en"

@@ -183,7 +183,7 @@ A blind case that the encoding failed. A case that ended `fixed` stays in the re
 | `reason` | string | Why it ended so. |
 | `pull_request` | integer | The pull request that changed the cell, for `fixed` and `blocker`; `0` for `withdrawn`, which changes nothing. |
 
-`examples/review.toml` is a made-up record of a cross-read of Zedland's minimum-wage cell, with one mismatch of each ending.
+`examples/review.toml` is a made-up record of a cross-read of Zedland's minimum-wage cell, with one mismatch of each ending. `OWL/World/ZZ/Cells/LaborMinimumWage/reviews/1/` holds a worked example of a whole review, whose `NOTES.md` says how it was written.
 
 ## `lint-report/1`: what the lint read
 
