@@ -110,8 +110,9 @@ def value(item: object) -> str:
 def toml(data: Mapping[str, Any]) -> str:
     """Write a record that follows review/1 as TOML."""
     lines = [f"{key} = {value(item)}" for key, item in data.items() if not isinstance(item, list)]
-    for key in ("provisions", "unmatched", "mismatches"):
-        for table in data[key]:
+    lines += [f"{key} = []" for key, item in data.items() if isinstance(item, list) and not item]
+    for key in ("provisions", "unmatched", "mismatches", "superseded"):
+        for table in data.get(key, []):
             lines += ["", f"[[{key}]]"]
             lines += [f"{k} = {value(v)}" for k, v in table.items() if not isinstance(v, dict)]
             for k, v in table.items():

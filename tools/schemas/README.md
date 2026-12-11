@@ -143,8 +143,9 @@ A review of a merged cell is one folder under the cell's `reviews/`, named after
 | `provisions` | array of `provision` | The provisions the reader's own search found relevant, listed before the reader saw the cell's. |
 | `unmatched` | array of `unmatched` | Each provision that only one side found. |
 | `mismatches` | array of `mismatch` | Each blind case that the encoding failed, and how it ended. |
+| `superseded` | array of `superseded` | Each case that a later refresh or amendment made false, and moved out of `Cases.lean`. Absent until then. |
 
-Every key is present, as in a cell's declaration: a list with nothing in it is written `[]`.
+Every key but `superseded` is present, as in a cell's declaration: a list with nothing in it is written `[]`. `superseded` is absent until a later change to the cell moves a case out of `Cases.lean`, and only an amendment or a refresh may add it, as `[[superseded]]` tables; an absent key and an empty list mean the same, that no case was superseded.
 
 ### `provision`
 
@@ -183,6 +184,19 @@ A blind case that the encoding failed. A case that ended `fixed` stays in the re
 | `ending` | `fixed`, `withdrawn` or `blocker` | `fixed`: the encoding was amended. `withdrawn`: the case was wrong. `blocker`: the provision became a `human` blocker in the encoding. |
 | `reason` | string | Why it ended so. |
 | `pull_request` | integer | The pull request that changed the cell, for `fixed` and `blocker`; `0` for `withdrawn`, which changes nothing. |
+
+### `superseded`
+
+A merged review is a reading of the cell as it was, and its cases are built with the cell. A refresh or an amendment that makes one of them false moves it, whole, out of the review's `Cases.lean` and records it here; it is the only change such a pull request makes to a review, and it rewords no case. A new review supersedes nothing.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `case` | string | The name of the case's theorem. |
+| `statement` | string | What the theorem stated, as `Cases.lean` wrote it, on one line as `owl review --score` writes it. |
+| `reason` | string | Why the case no longer holds: what the pull request changed in the cell. |
+| `pull_request` | integer | The refresh or amendment that changed the cell and moved the case here. It is `0` only until that pull request is open, which the review check flags. |
+
+A superseded case still counts among the review's blind cases. The level is the ledger's: after a refresh where the text changed, or an amendment that fixes the encoding, the cell is back at `L1` until a reviewer reads the difference, as [the ledger's revisions](#ledger1-what-the-trusted-stage-records-about-each-cell) say.
 
 A metaschema cannot compare a field with the file's place, with the cell, with the mirror or with git, so the review check, in `owl check` and the verdict, also confirms that the folder is named after `assignment` and sits in the folder of `cell`, which is on `main`; that `commit` is `main`'s or an ancestor of it; that each provision in `provisions` is a snapshot in the pinned mirror, listed once; that `unmatched` holds exactly the provisions only one side has, compared with those the cell's `Encoding.lean` cites on `main`, each with the side that has it; that the review has at least 8 blind cases, counting each case in `Cases.lean` and each mismatch that left it; and that each mismatch names a case once, which is in `Cases.lean` when it ended `fixed` and is not when it ended otherwise, and a provision in `provisions`. `docs/ci.md` says what it flags for a person.
 

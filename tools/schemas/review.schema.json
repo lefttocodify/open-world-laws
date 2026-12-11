@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://lefttocodify.com/schemas/review/1.schema.json",
   "title": "review/1",
-  "description": "A review's record: the review.toml in a folder under a merged cell's reviews/, OWL/World/<jurisdiction>/Cells/<Topic>/reviews/<assignment>/. It holds what the reader declares: the cell, the assignment, the kind of reading and the model that did it, the commit of main at which the cell was read, the provisions the reader's own search found, each provision only one side found, and each blind case that the encoding failed, with how it ended. A level, a check date or a credit is never here: the ledger holds them.",
+  "description": "A review's record: the review.toml in a folder under a merged cell's reviews/, OWL/World/<jurisdiction>/Cells/<Topic>/reviews/<assignment>/. It holds what the reader declares: the cell, the assignment, the kind of reading and the model that did it, the commit of main at which the cell was read, the provisions the reader's own search found, each provision only one side found, each blind case that the encoding failed, with how it ended, and each case that a later refresh or amendment made false and moved out of the review's Cases.lean. A level, a check date or a credit is never here: the ledger holds them.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -62,6 +62,13 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/mismatch"
+      }
+    },
+    "superseded": {
+      "description": "Each case of the review that a later refresh or amendment made false, which that pull request moved out of the review's Cases.lean, the only change it may make to a merged review. Absent until then: an absent key and an empty list both mean that no case was superseded.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/superseded"
       }
     }
   },
@@ -233,6 +240,34 @@
           }
         }
       ]
+    },
+    "superseded": {
+      "description": "A case of the review that a later change to the cell made false: the refresh or amendment that changed the cell moved it out of Cases.lean, whole, and recorded it here.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case", "statement", "reason", "pull_request"],
+      "properties": {
+        "case": {
+          "description": "The name of the case's theorem.",
+          "type": "string",
+          "pattern": "^[A-Za-z_][A-Za-z0-9_']*$"
+        },
+        "statement": {
+          "description": "What the theorem stated, as Cases.lean wrote it, on one line as owl review --score writes it.",
+          "type": "string",
+          "minLength": 1
+        },
+        "reason": {
+          "description": "Why the case no longer holds: what the pull request changed in the cell.",
+          "type": "string",
+          "minLength": 1
+        },
+        "pull_request": {
+          "description": "The refresh or amendment that changed the cell and moved the case here; 0 only until that pull request is open, which the review check flags.",
+          "type": "integer",
+          "minimum": 0
+        }
+      }
     }
   }
 }
