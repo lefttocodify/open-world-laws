@@ -693,9 +693,9 @@ Core's `Outcome`: the answer to a question under an encoding. `case` says which 
 | --- | --- | --- |
 | `determined` | `value`, a value; `basis`, an array of `citation`, never empty | The text settles it. |
 | `undetermined` | `blockers`, an array of `blocker`, never empty | Something specific stands in the way, and every blocker is listed. |
-| `not-applicable` | `why`, a string; `basis`, an array of `citation` | The institution the question is about does not exist here, as the text that sets up what exists instead shows. |
-| `no-rule` | `searched`, the official indexes searched and the search terms used; `evidence`, an array of `citation`: what was read on the point and found silent, the nearest provisions, or a statement by an authority that there is no rule, where one exists, and empty where there is neither | No written rule on this at this tier. |
-| `delegated` | `to`, a `target`; `basis`, an array of `citation` | Another tier or body sets the rule. |
+| `not-applicable` | `why`, a string; `basis`, an array of `citation`, never empty | The institution the question is about does not exist here, as the text that sets up what exists instead shows. |
+| `no-rule` | `searched`, the official indexes searched and the search terms used, never empty; `evidence`, an array of `citation`: what was read on the point and found silent, the nearest provisions, or a statement by an authority that there is no rule, where one exists, and empty where there is neither | No written rule on this at this tier. |
+| `delegated` | `to`, a `target`; `basis`, an array of `citation`, never empty | Another tier or body sets the rule. |
 
 #### `blocker`
 

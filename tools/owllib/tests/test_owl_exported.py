@@ -92,21 +92,24 @@ class Folders(unittest.TestCase):
                 self.assertIn(expected, problems)
 
 
-class Targets(unittest.TestCase):
-    """A delegated answer's target, as a cell file and a matrix row write it."""
+class Outcomes(unittest.TestCase):
+    """Outcomes as a cell file and a matrix row write them: targets, and lists never empty."""
 
     def setUp(self) -> None:
         self.temporary = tempfile.TemporaryDirectory()
         self.folder = Path(self.temporary.name)
+        self.basis = example("cell.json")["answer"]["outcome"]["basis"]
 
     def tearDown(self) -> None:
         self.temporary.cleanup()
 
     def problems(self, target: object) -> str:
         """Write the examples with their answer delegated to target, and return the problems."""
+        return self.problems_of({"case": "delegated", "to": target, "basis": self.basis})
+
+    def problems_of(self, outcome: object) -> str:
+        """Write the examples with outcome as their answer, and return the problems."""
         cell, matrix = example("cell.json"), example("matrix.json")
-        basis = cell["answer"]["outcome"]["basis"]
-        outcome = {"case": "delegated", "to": target, "basis": basis}
         cell["answer"]["outcome"] = outcome
         matrix["rows"][0]["outcome"] = outcome
         files = {"board.json": example("board.json"), "cell.json": cell, "matrix.json": matrix}
@@ -139,6 +142,20 @@ class Targets(unittest.TestCase):
         ):
             with self.subTest(target):
                 problems = self.problems(target)
+                self.assertIn(PLACES["cell.json"], problems)
+                self.assertIn(PLACES["matrix.json"], problems)
+
+    def test_what_core_never_leaves_empty_is_never_empty(self) -> None:
+        searched = ["Official Gazette index, 2020 to 2026: parental leave"]
+        tier = {"case": "tier", "jurisdiction": "ZZ/harbour"}
+        for outcome, empty in (
+            ({"case": "not-applicable", "why": "No senate.", "basis": self.basis}, "basis"),
+            ({"case": "no-rule", "searched": searched, "evidence": []}, "searched"),
+            ({"case": "delegated", "to": tier, "basis": self.basis}, "basis"),
+        ):
+            with self.subTest(outcome["case"]):
+                self.assertEqual(self.problems_of(outcome), "")
+                problems = self.problems_of({**outcome, empty: []})
                 self.assertIn(PLACES["cell.json"], problems)
                 self.assertIn(PLACES["matrix.json"], problems)
 
