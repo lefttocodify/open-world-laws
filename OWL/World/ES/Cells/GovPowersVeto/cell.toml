@@ -1,0 +1,8 @@
+# Spain's veto cell. The Constitution of 1978, articles 56 and 91.
+schema = "cell-toml/1"
+id = "ES:gov.powers.veto"
+topic = "gov.powers.veto"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
