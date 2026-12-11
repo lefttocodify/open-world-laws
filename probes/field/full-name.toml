@@ -1,0 +1,10 @@
+about = "Names the topic's answer type in full, `OWL.Topics.Labor.MinimumWage.V1.Answer`: the lint resolves it as one name, not as field words, and every check passes."
+check = "none"
+
+[[change]]
+file = "Encoding.lean"
+at = "end"
+text = '''
+/-- The rate of 2026, as the topic's answer, with its type named in full. -/
+def rate2026 : OWL.Topics.Labor.MinimumWage.V1.Answer :=
+  { rate := { amount := { minor := 1250, currency := "ZZD" }, per := .hour } }'''

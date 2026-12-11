@@ -1,0 +1,9 @@
+about = "Names the board by a string alone, as Core 0.9 took it; Core 0.10's `Target.body` takes an actor."
+check = "lint"
+message = "[literal] a delegated answer's target is written out"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '.delegated (.body (.other "Agricultural Wages Board")) [s7]'
+text = '.delegated (.body "Agricultural Wages Board") [s7]'

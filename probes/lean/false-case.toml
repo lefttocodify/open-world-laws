@@ -1,0 +1,13 @@
+about = "A case that states a rate the cell does not give: the lint reads only its form, and Lean's build refuses the proof."
+check = "build"
+message = "Tactic `decide` proved that the proposition"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- The standard worker gets 13.00 an hour, which the cell does not say. -/
+theorem standard_worker_gets_more :
+    (cell.answer june2026 standardWorker).value? =
+      some { rate := { amount := { minor := 1300, currency := "ZZD" }, per := .hour } } := by
+  decide'''

@@ -1,0 +1,12 @@
+about = "Ends a field access in `length`, a word of Lean's library that neither Core, a topic nor the cell declares."
+check = "lint"
+message = "[name] `.length` is not a name that Core, the topics or the cell declares"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- The standard branch's name has fourteen letters. -/
+theorem standard_name_length :
+    (cell.standard june2026).1.length = 14 := by
+  decide'''

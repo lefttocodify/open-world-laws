@@ -1,0 +1,19 @@
+about = "Writes the actor out but takes its name from a definition, not a string literal: neither form the lint reads."
+check = "lint"
+message = "[literal] a delegated answer's target is written out"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '.delegated (.body (.other "Agricultural Wages Board")) [s7]'
+text = '.delegated (.body (.other boardName)) [s7]'
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = "/-- An agricultural worker's minimum wage is set by the Agricultural Wages Board. -/"
+text = '''
+/-- The board's name. -/
+def boardName : String := "Agricultural Wages Board"
+
+/-- An agricultural worker's minimum wage is set by the Agricultural Wages Board. -/'''

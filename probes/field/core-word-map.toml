@@ -1,0 +1,11 @@
+about = "Reads an answer with `map` after `value?`: Lean's `Option.map`, a word the lint allows because Core declares `Outcome.map`. Every check passes; docs/lint.md lists this under Open."
+check = "none"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- The standard worker's rate is by the hour, read through `map`. -/
+theorem standard_rate_is_hourly :
+    (cell.answer june2026 standardWorker).value?.map (·.rate.per) = some .hour := by
+  decide'''
