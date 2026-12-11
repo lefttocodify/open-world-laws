@@ -13,7 +13,7 @@ python3 tools/ci/probes.py run control/comment data/no-signoff
 python3 tools/ci/probes.py run --image owl-build  # Lean in the build image, with no network
 ```
 
-The runner reads the pinned text mirror from owl's cache, fetching it first if it must, or from a folder given with `--mirror`.
+The runner reads the pinned text mirror from owl's cache, fetching it first if it must, or from a folder given with `--mirror`. The workflow `probes.yml` runs every probe with `--image`, so it also builds the probes that say what their change does with the lint switched off.
 
 ## A probe's file
 

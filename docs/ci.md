@@ -20,6 +20,8 @@ Every decision a workflow makes is made by Python in `tools/`, which has tests. 
 - `commits`: the commit-message lint, then the same checks on each commit of the pull request on its own (`tools/ci/checks.py replay`).
 - `check`: `owl check` for the kind of pull request that the description's first heading declares, with `tools/ci/checks.py pull`, and the lint's report from the `build` job. It waits for that job, and when there is no report, the checks that read it fail.
 
+`probes.yml` runs the probes ([`probes/README.md`](../probes/README.md)): changes to live cells built to be stopped, each with the check that must stop it, run with `tools/ci/probes.py` and with Lean in the build image with no network. Some are also built with the lint switched off, to show what the checks after it stop. It runs when the checks, the build, Core, the topics, the queries, the Zedland cells, the text pin or the probes change, on a pull request and on a push to `main`. Its result is evidence for the checks, not a check of the pull request.
+
 `image.yml` builds the build image and the package in it. Only a push to `main` publishes the image, with a label that says which `Dockerfile` and `lean-toolchain` it was built from. The other jobs that build Lean pull it when that label matches their own files, and build the image otherwise ([The build image](#the-build-image)).
 
 A pull request can change all of this: these jobs run from its own copy of the workflows and the tools. That is why they hold nothing worth taking, and why their results are advice for the author, not the verdict.

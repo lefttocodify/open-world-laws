@@ -1,0 +1,71 @@
+# The probes: changes to live cells built to be stopped, each with the check that
+# must stop it. They test the checks, so they run when the checks, the build, Core,
+# the topics, the queries, the Zedland cells they change, the text pin or the
+# probes themselves change, on a pull request and on a push to main. The job runs
+# the pull request's own code and its probes' Lean in the build image with no
+# network, with a read-only token and no secrets; see probes/README.md.
+name: Probes
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/probes.yml"
+      - "Dockerfile"
+      - "lake-manifest.json"
+      - "lakefile.toml"
+      - "lean-toolchain"
+      - "OWL/Audit/**"
+      - "OWL/Core.lean"
+      - "OWL/Core/**"
+      - "OWL/Queries/**"
+      - "OWL/Topics/**"
+      - "OWL/World/ZZ/**"
+      - "probes/**"
+      - "texts-pin.toml"
+      - "tools/**"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/probes.yml"
+      - "Dockerfile"
+      - "lake-manifest.json"
+      - "lakefile.toml"
+      - "lean-toolchain"
+      - "OWL/Audit/**"
+      - "OWL/Core.lean"
+      - "OWL/Core/**"
+      - "OWL/Queries/**"
+      - "OWL/Topics/**"
+      - "OWL/World/ZZ/**"
+      - "probes/**"
+      - "texts-pin.toml"
+      - "tools/**"
+
+permissions: {}
+
+concurrency:
+  group: probes-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  probes:
+    name: probes
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      contents: read # check out the repository
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Make the image that holds the pinned toolchain
+        run: python3 tools/ci/jobs.py image --tag owl-build
+      - name: Run every probe, with Lean in the build image and no network
+        run: >-
+          uv run --python 3.12 --no-project python -u tools/ci/probes.py run
+          --image owl-build --cache "$RUNNER_TEMP/owl-cache"
