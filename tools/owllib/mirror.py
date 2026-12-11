@@ -44,6 +44,21 @@ its current norm entry; a norm with none has no record. The reader gives the rec
 so that a reader can say why the mirror lacks a provision or a version. It holds no
 text, and nothing in it can be cited.
 
+texts-manifest-jurisdiction/5 lists snapshot entries of texts-snapshot-entry/4, norm
+entries of texts-norm-entry/2 and cut entries of texts-cut-entry/2, with capture
+entries as before. Each adds what a first-published wording needs: a snapshot cut
+from a norm as its official gazette first published it, not from a consolidated
+text, gives first_published, true, in its front matter, after every other field,
+and in its entry; the norm entry of that raw copy gives it too, with related, the
+records of other norms that the cut read. Such a wording says no more than this: it
+is the one the gazette first published, and from the norm's first day until the
+provision's next version, a marker, the publisher's record of the norm lists no
+later change that names the provision. A change by a norm that does not name it is
+not shown, so the wording is never shown as the one in force on a day; FIRST_PUBLISHED
+is how the tools label it. Version 2 of a cut entry also gives the reasons
+corrected, changed-from-start and changed, for the first-published wording that a
+marker stands for. Each new version reads what the version before it wrote.
+
 Every read is checked against a chain of hashes that starts at the pin. The pin
 gives the SHA-256 of manifest.json, manifest.json gives that of each part, each
 part gives that of each file of entries, and each snapshot entry gives that of its
@@ -73,17 +88,36 @@ from owllib.pin import Pin
 
 MANIFEST = "manifest.json"
 MANIFEST_SCHEMA = "texts-manifest/1"
-# Each version of a jurisdiction's part that the reader reads: the version of
-# texts-snapshot-entry that its snapshot files hold, and the lists of files it gives.
-PART_VERSIONS: dict[str, tuple[int, tuple[str, ...]]] = {
-    "texts-manifest-jurisdiction/1": (1, ("snapshot_files", "norm_files")),
-    "texts-manifest-jurisdiction/2": (2, ("snapshot_files", "norm_files", "capture_files")),
-    "texts-manifest-jurisdiction/3": (3, ("snapshot_files", "norm_files", "capture_files")),
-    "texts-manifest-jurisdiction/4": (
-        3,
-        ("snapshot_files", "norm_files", "capture_files", "cut_files"),
-    ),
+
+
+@dataclass(frozen=True)
+class PartVersion:
+    """What one version of a jurisdiction's part lists, and the versions of its lines."""
+
+    snapshots: int
+    """The version of texts-snapshot-entry that its snapshot files hold."""
+    norms: int
+    """The version of texts-norm-entry that its norm files hold."""
+    cuts: int
+    """The version of texts-cut-entry that its cut files hold, where it lists any."""
+    lists: tuple[str, ...]
+    """The lists of files of entries that it gives."""
+
+
+_ALL_FILES = ("snapshot_files", "norm_files", "capture_files", "cut_files")
+# Each version of a jurisdiction's part that the reader reads.
+PART_VERSIONS: dict[str, PartVersion] = {
+    "texts-manifest-jurisdiction/1": PartVersion(1, 1, 1, ("snapshot_files", "norm_files")),
+    "texts-manifest-jurisdiction/2": PartVersion(2, 1, 1, _ALL_FILES[:3]),
+    "texts-manifest-jurisdiction/3": PartVersion(3, 1, 1, _ALL_FILES[:3]),
+    "texts-manifest-jurisdiction/4": PartVersion(3, 1, 1, _ALL_FILES),
+    "texts-manifest-jurisdiction/5": PartVersion(4, 2, 2, _ALL_FILES),
 }
+FIRST_PUBLISHED = (
+    "as first published; the publisher's record lists no later change naming the provision"
+)
+"""How the tools label a first-published wording, wherever they show one: in these words
+and no stronger ones, and never as the wording in force on a day."""
 
 SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
 DATE = r"[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
@@ -143,7 +177,12 @@ FIELDS: tuple[tuple[str, Kind], ...] = (
     ("capture_url", Kind.BARE),
     ("sha256", Kind.BARE),
 )
-KINDS = dict(FIELDS)
+FIRST_PUBLISHED_FIELD = "first_published"
+"""The field that texts-snapshot/4 adds after every other, given only in a snapshot of a
+first-published wording, and only as true."""
+OPTIONAL_FIELDS: tuple[tuple[str, Kind], ...] = ((FIRST_PUBLISHED_FIELD, Kind.BOOLEAN),)
+"""The fields a snapshot's front matter may add after FIELDS, in this order."""
+KINDS = dict(FIELDS + OPTIONAL_FIELDS)
 # Front matter names that the manifest gives under the names every contract shares.
 RENAMED = {"act": "norm", "norm": "normalisation", "sha256": "text_sha256"}
 
@@ -166,13 +205,20 @@ SNAPSHOT_ENTRY_1: dict[str, tuple[type, ...]] = {
         for name, kind in FIELDS
     },
 }
-# Each version of texts-snapshot-entry: version 2 adds taken_down, and version 3 adds
-# no field, since what it adds is a status, NOT_HELD.
+# Each version of texts-snapshot-entry: version 2 adds taken_down, version 3 adds no
+# field, since what it adds is a status, NOT_HELD, and version 4 adds first_published,
+# which SNAPSHOT_OPTIONAL lists, since an entry gives it only for a first-published
+# wording.
 SNAPSHOT_ENTRIES: dict[int, dict[str, tuple[type, ...]]] = {
     1: SNAPSHOT_ENTRY_1,
     2: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
     3: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
+    4: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
 }
+SNAPSHOT_OPTIONAL: dict[int, dict[str, tuple[type, ...]]] = {
+    4: {FIRST_PUBLISHED_FIELD: _FLAG},
+}
+"""The keys each version of texts-snapshot-entry may give, beyond those it always gives."""
 NOT_HELD = "not-held"
 """The status of a marker. It is the mirror's own, never a status the publisher gives
 the provision."""
@@ -200,6 +246,18 @@ NORM_ENTRY: dict[str, tuple[type, ...]] = {
     "fetched_at": _TEXT,
     "licence": _TEXT,
     "licence_class": _TEXT,
+}
+NORM_OPTIONAL: dict[int, dict[str, tuple[type, ...]]] = {
+    1: {},
+    2: {FIRST_PUBLISHED_FIELD: _FLAG, "related": (list,)},
+}
+"""The keys each version of texts-norm-entry may give, beyond NORM_ENTRY: version 2 gives
+first_published and related together, for the raw copy of a first publication."""
+RELATED: dict[str, tuple[type, ...]] = {
+    "norm": _TEXT,
+    "url": _TEXT,
+    "raw_sha256": _TEXT,
+    "fetched_at": _TEXT,
 }
 CUT_ENTRY: dict[str, tuple[type, ...]] = {
     "jurisdiction": _TEXT,
@@ -232,6 +290,12 @@ REASONS = frozenset(
     }
 )
 """Why a cut left a block or a version out, as texts-cut-entry/1 lists the codes."""
+FIRST_PUBLISHED_REASONS = frozenset({"corrected", "changed-from-start", "changed"})
+"""The codes texts-cut-entry/2 adds, for a first-published wording that a marker stands
+for: one that a correction of errors corrected, or that a later change reaches from the
+norm's first day, both marked from that day, and one that a later change ends."""
+CUT_REASONS: dict[int, frozenset[str]] = {1: REASONS, 2: REASONS | FIRST_PUBLISHED_REASONS}
+"""The codes each version of texts-cut-entry lists."""
 WHOLE_BLOCK = frozenset({"before-made", "unknown-kind", "no-provision-id", "shared-id"})
 """The reasons for which a cut leaves out a whole block, as the mirror's contract says.
 Each other reason leaves out one version of it."""
@@ -573,6 +637,9 @@ READERS = {Kind.QUOTED: _quoted, Kind.BOOLEAN: _boolean, Kind.INTEGER: _integer,
 def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
     """Read front matter into its fields.
 
+    Every field of FIELDS is given, in its order, and the fields of OPTIONAL_FIELDS may
+    follow them, in theirs. first_published, the one there is, is given only as true.
+
     Returns:
         The fields that could be read, and the problems found, each naming the
         line of the file it is on. The fields are complete only when there is no
@@ -582,6 +649,7 @@ def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
         lines = front.decode("utf-8").split("\n")[:-1]
     except UnicodeDecodeError:
         return {}, ["line 2: the front matter is not UTF-8"]
+    order = FIELDS + OPTIONAL_FIELDS
     fields: dict[str, Value] = {}
     seen: set[str] = set()
     problems: list[str] = []
@@ -596,10 +664,13 @@ def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
             problems.append(f"line {number}: '{key}' appears twice")
             continue
         seen.add(key)
-        expected = FIELDS[index][0] if index < len(FIELDS) else None
+        expected = order[index][0] if index < len(order) else None
         if key != expected:
             problems.append(f"line {number}: expected '{expected}' here, found '{key}'")
         raw = match["value"]
+        if raw is None and key == FIRST_PUBLISHED_FIELD:
+            problems.append(f"line {number}: '{key}' is given only as true")
+            continue
         if raw is None:
             fields[key] = None
             continue
@@ -607,6 +678,8 @@ def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
             problems.append(f"line {number}: '{key}' has a space after the colon but no value")
             continue
         value, problem = READERS[KINDS[key]](raw)
+        if problem is None and key == FIRST_PUBLISHED_FIELD and value is not True:
+            problem = "is given only as true"
         if problem is not None:
             problems.append(f"line {number}: '{key}' {problem}")
             continue
@@ -743,6 +816,10 @@ class Part:
     """Empty in a part of version 1, which lists no capture entries."""
     cut_files: tuple[EntryFile, ...]
     """Empty in a part before version 4, which lists no cut entries."""
+    norm_version: int = 1
+    """The version of texts-norm-entry that its norm files hold."""
+    cut_version: int = 1
+    """The version of texts-cut-entry that its cut files hold."""
 
     def files(self, kind: str) -> tuple[EntryFile, ...]:
         """Return the files of one kind of entry: snapshots, norms, captures or cuts."""
@@ -784,6 +861,26 @@ class SnapshotEntry:
         """
         return self.fields.get("status") == NOT_HELD
 
+    @property
+    def first_published(self) -> bool:
+        """Whether the snapshot was cut from a norm as its official gazette first published it.
+
+        Such a wording is shown as FIRST_PUBLISHED says, never as the one in force on a
+        day. A marker can give it too, and holds no wording all the same.
+        """
+        return self.fields.get(FIRST_PUBLISHED_FIELD) is True
+
+    @property
+    def shown(self) -> str:
+        """Return the snapshot's path, as the tools show it to a person.
+
+        A first-published wording's path is followed by FIRST_PUBLISHED, in brackets. A
+        marker's is not, since it holds no wording.
+        """
+        if self.first_published and not self.marker:
+            return f"{self.path} ({FIRST_PUBLISHED})"
+        return self.path
+
 
 @dataclass(frozen=True)
 class CaptureEntry:
@@ -797,6 +894,18 @@ class CaptureEntry:
 
 
 @dataclass(frozen=True)
+class Related:
+    """The record of another norm that the cut of a first publication read."""
+
+    norm: str
+    url: str
+    """The page its record was fetched from."""
+    raw_sha256: str
+    """The SHA-256 of that page as fetched, its key in the evidence store."""
+    fetched_at: str
+
+
+@dataclass(frozen=True)
 class NormEntry:
     """What the publisher said about one norm when one raw copy of it was fetched."""
 
@@ -805,6 +914,14 @@ class NormEntry:
     fetched_at: str
     raw_sha256: str
     fields: Mapping[str, object]
+    related: tuple[Related, ...] = ()
+    """For the raw copy of a first publication, the records of other norms its cut
+    read, by norm; empty otherwise, and when it read none."""
+
+    @property
+    def first_published(self) -> bool:
+        """Whether the raw copy is the norm as its official gazette first published it."""
+        return self.fields.get(FIRST_PUBLISHED_FIELD) is True
 
 
 @dataclass(frozen=True)
@@ -824,7 +941,7 @@ class LeftOut:
     another wording: where the page lists wordings out of the order of their days, the
     mirror keeps the page's last wording from the latest of them."""
     reason: str
-    """One of REASONS."""
+    """One of the codes CUT_REASONS gives for the version of its entry."""
     remark: str
     """The import's remark on it, in words, which can name more than this item."""
 
@@ -874,11 +991,22 @@ def _object(data: bytes, where: str) -> dict[str, object]:
     return value
 
 
-def _typed(value: dict[str, object], spec: Mapping[str, tuple[type, ...]], where: str) -> None:
-    """Check that an object has exactly the keys of a spec, each of its type."""
-    if set(value) != set(spec):
+def _typed(
+    value: dict[str, object],
+    spec: Mapping[str, tuple[type, ...]],
+    where: str,
+    optional: Mapping[str, tuple[type, ...]] | None = None,
+) -> None:
+    """Check that an object has the keys of a spec, each of its type.
+
+    It has every key of `spec`, and may have those of `optional`, and no other.
+    """
+    extra = optional or {}
+    if not set(spec) <= set(value) <= set(spec) | set(extra):
         raise MirrorError(f"{where}: the keys are not those its contract lists")
-    for key, kinds in spec.items():
+    for key, kinds in {**spec, **extra}.items():
+        if key not in value:
+            continue
         item = value[key]
         wrong_bool = isinstance(item, bool) and bool not in kinds
         if wrong_bool or not isinstance(item, kinds):
@@ -967,7 +1095,7 @@ def parse_part(data: bytes, where: str) -> Part:
     if version is None:
         known = " or ".join(PART_VERSIONS)
         raise MirrorError(f"{where} is not a {known} document")
-    snapshot_version, lists = version
+    lists = version.lists
     if set(value) != {"schema", "jurisdiction", "folder", *lists}:
         raise MirrorError(f"{where}: the keys are not those {schema} lists")
     file_keys = {"path": _TEXT, "file_sha256": _TEXT, "entries": _NUMBER}
@@ -983,11 +1111,13 @@ def parse_part(data: bytes, where: str) -> Part:
     return Part(
         jurisdiction=_text(value, "jurisdiction"),
         folder=_text(value, "folder"),
-        snapshot_version=snapshot_version,
+        snapshot_version=version.snapshots,
         snapshot_files=found["snapshot_files"],
         norm_files=found["norm_files"],
         capture_files=found.get("capture_files", ()),
         cut_files=found.get("cut_files", ()),
+        norm_version=version.norms,
+        cut_version=version.cuts,
     )
 
 
@@ -1009,7 +1139,9 @@ def parse_snapshot_entry(value: dict[str, object], where: str, *, version: int) 
     spec = SNAPSHOT_ENTRIES.get(version)
     if spec is None:
         raise MirrorError(f"{where}: texts-snapshot-entry/{version} is not a version it reads")
-    _typed(value, spec, where)
+    _typed(value, spec, where, SNAPSHOT_OPTIONAL.get(version))
+    if value.get(FIRST_PUBLISHED_FIELD, True) is not True:
+        raise MirrorError(f"{where}: '{FIRST_PUBLISHED_FIELD}' is given only as true")
     texts = {key: item for key, item in value.items() if isinstance(item, str)}
     required = (
         "path",
@@ -1057,19 +1189,42 @@ def parse_capture_entry(value: dict[str, object], where: str) -> CaptureEntry:
     )
 
 
-def parse_norm_entry(value: dict[str, object], where: str) -> NormEntry:
-    """Read one line of a file of norm entries.
+def parse_norm_entry(value: dict[str, object], where: str, *, version: int = 1) -> NormEntry:
+    """Read one line of a file of norm entries, of the version its part names.
+
+    Version 2 adds first_published and related, which an entry gives together or not at
+    all: first_published only as true, and related as the records of other norms that the
+    cut of its raw copy read.
 
     Raises:
-        MirrorError: it is not a texts-norm-entry/1 entry.
+        MirrorError: it is not a texts-norm-entry of that version.
     """
-    _typed(value, NORM_ENTRY, where)
+    optional = NORM_OPTIONAL.get(version)
+    if optional is None:
+        raise MirrorError(f"{where}: texts-norm-entry/{version} is not a version it reads")
+    _typed(value, NORM_ENTRY, where, optional)
+    if (FIRST_PUBLISHED_FIELD in value) != ("related" in value):
+        raise MirrorError(f"{where}: it gives one of '{FIRST_PUBLISHED_FIELD}' and 'related'")
+    if value.get(FIRST_PUBLISHED_FIELD, True) is not True:
+        raise MirrorError(f"{where}: '{FIRST_PUBLISHED_FIELD}' is given only as true")
+    related: list[Related] = []
+    for number, item in enumerate(_items(value, "related", where) if "related" in value else []):
+        _typed(item, RELATED, f"{where}: related {number + 1}")
+        related.append(
+            Related(
+                norm=_text(item, "norm"),
+                url=_text(item, "url"),
+                raw_sha256=_text(item, "raw_sha256"),
+                fetched_at=_text(item, "fetched_at"),
+            )
+        )
     return NormEntry(
         _text(value, "jurisdiction"),
         _text(value, "norm"),
         _text(value, "fetched_at"),
         _text(value, "raw_sha256"),
         fields=dict(value),
+        related=tuple(related),
     )
 
 
@@ -1077,19 +1232,24 @@ def _text_or_none(value: dict[str, object], key: str) -> str | None:
     return None if value[key] is None else _text(value, key)
 
 
-def parse_cut_entry(value: dict[str, object], where: str) -> CutEntry:
-    """Read one line of a file of cut entries.
+def parse_cut_entry(value: dict[str, object], where: str, *, version: int = 1) -> CutEntry:
+    """Read one line of a file of cut entries, of the version its part names.
+
+    Version 2 adds the reasons of FIRST_PUBLISHED_REASONS.
 
     Raises:
-        MirrorError: it is not a texts-cut-entry/1 entry.
+        MirrorError: it is not a texts-cut-entry of that version.
     """
+    reasons = CUT_REASONS.get(version)
+    if reasons is None:
+        raise MirrorError(f"{where}: texts-cut-entry/{version} is not a version it reads")
     _typed(value, CUT_ENTRY, where)
     items: list[LeftOut] = []
     for number, item in enumerate(_items(value, "left_out", where), start=1):
         at = f"{where}: left_out {number}"
         _typed(item, LEFT_OUT, at)
         reason = _text(item, "reason")
-        if reason not in REASONS:
+        if reason not in reasons:
             raise MirrorError(f"{at}: '{reason}' is not a reason its contract lists")
         items.append(
             LeftOut(
@@ -1132,11 +1292,15 @@ def left_out_said(record: CutEntry, item: LeftOut, *, another: bool = False) -> 
     """Say what a norm's record lists as left out, with the reason and the import's remark.
 
     `another` says that the mirror holds a snapshot of the same provision and day, so
-    that the version left out is another wording than the one the snapshot holds.
+    that the version left out is another wording than the one the snapshot holds. An
+    item of FIRST_PUBLISHED_REASONS is the first-published wording from the day of the
+    marker that stands for it, which is its version, so `another` does not change it.
     """
     name = item.provision or "a block that gets no provision id"
     if item.whole:
         what = f"{name} as left out whole"
+    elif item.reason in FIRST_PUBLISHED_REASONS and item.version is not None:
+        what = f"the wording of {name} as first published, from {item.version}, as left out"
     elif item.version is None:
         what = f"a version of {name} that gives no day as left out"
     else:
@@ -1150,7 +1314,8 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
     """Say how a snapshot file's bytes differ from its manifest entry.
 
     The file must hash to the entry's file_sha256 and its text to text_sha256; its
-    front matter must give every field of the entry; its path must say the same
+    front matter must give every field of the entry, and first_published exactly where
+    the entry gives it; its path must say the same
     provision, version and language; and its text must be in the stored form of
     its normalisation version. A file whose text was taken down holds no text, and
     its front matter still gives the hash of the text it held. A marker never held a
@@ -1195,6 +1360,13 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
             for name, _ in FIELDS
             if fields[name] != entry.fields.get(RENAMED.get(name, name))
         )
+        given = fields.get(FIRST_PUBLISHED_FIELD) is True
+        if given != entry.first_published:
+            problems.append(
+                f"the front matter {'gives' if given else 'does not give'} "
+                f"'{FIRST_PUBLISHED_FIELD}', but the manifest entry "
+                f"{'does not' if given else 'does'}"
+            )
         normalisation = fields["norm"]
         if isinstance(normalisation, int) and entry.taken_down is None and not entry.marker:
             problems.extend(text_problems(parts.text, normalisation, parts.text_line))
@@ -1365,8 +1537,11 @@ class Mirror:
 
     def norm_entries(self, jurisdiction: str, norm: str) -> list[NormEntry]:
         """Return every entry of one norm, oldest fetch first."""
+        part = self.part(jurisdiction)
+        if part is None:
+            return []
         entries = [
-            parse_norm_entry(value, where)
+            parse_norm_entry(value, where, version=part.norm_version)
             for value, where in self._lines(jurisdiction, "norms", norm)
         ]
         return sorted(
@@ -1406,8 +1581,11 @@ class Mirror:
 
         A part before version 4 lists none.
         """
+        part = self.part(jurisdiction)
+        if part is None:
+            return []
         entries = [
-            parse_cut_entry(value, where)
+            parse_cut_entry(value, where, version=part.cut_version)
             for value, where in self._lines(jurisdiction, "cuts", norm)
         ]
         return sorted(
@@ -1442,7 +1620,7 @@ class Mirror:
         norms: set[str] = set()
         for listed in part.cut_files:
             for value, where in self._file_lines(listed):
-                entry = parse_cut_entry(value, where)
+                entry = parse_cut_entry(value, where, version=part.cut_version)
                 if entry.jurisdiction == jurisdiction and any(
                     item.provision == provision for item in entry.left_out
                 ):
@@ -1472,6 +1650,23 @@ class Mirror:
             left_out_said(record, item, another=held)
             for record, item in self.left_out(key.jurisdiction, key.provision)
             if item.version in days
+        ]
+
+    def stands_for(self, marker: SnapshotEntry) -> list[str]:
+        """Say what the norms' records list as left out on a marker's day: what it stands for.
+
+        A first-published wording's record lists each marker of it, with the reason and
+        the change that gave its day. A marker that no record lists on its day gets
+        nothing: where the page listed wordings out of order, the record lists the
+        wording of a later day instead, which left_out_of gives.
+
+        Raises:
+            MirrorError: the manifest cannot be read.
+        """
+        return [
+            left_out_said(record, item)
+            for record, item in self.left_out(marker.jurisdiction, marker.provision)
+            if item.version == marker.version
         ]
 
     def verify_file(self, path: str, data: bytes) -> list[str]:

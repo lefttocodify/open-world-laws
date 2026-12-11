@@ -117,7 +117,7 @@ class Markers(HashTest):
     def test_every_snapshot_of_the_fixture_with_markers(self) -> None:
         result = self.check(*owl_testing.MARKERS_SNAPSHOTS)
         self.assertTrue(result.passed, result.problems)
-        self.assertEqual(result.notes, ("35 snapshots match the pinned mirror's manifest",))
+        self.assertEqual(result.notes, ("40 snapshots match the pinned mirror's manifest",))
 
     def test_a_marker_matches_without_a_text(self) -> None:
         for path in (owl_testing.MARKER, owl_testing.LAST_MARKER):

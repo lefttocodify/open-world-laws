@@ -19,13 +19,19 @@ from owllib.tests.owl_testing import (
     ARCHIVES_ACT,
     BEFORE_LAST_MARKER,
     BEFORE_MARKER,
+    CORRECTED,
     FIRST_VERSIONS,
     FIRST_VERSIONS_MANIFEST_SHA256,
     FIRST_VERSIONS_SNAPSHOTS,
     FIXTURE,
     FIXTURE_MANIFEST_SHA256,
+    FOG_SIGNALS,
+    FOG_SIGNALS_REPEALED,
+    KEEPERS,
+    KEEPERS_CHANGED,
     LAST_MARKER,
     LEFT_OUT_WHOLE,
+    LIGHTHOUSES_ACT,
     MARKER,
     MARKERS,
     MARKERS_MANIFEST_SHA256,
@@ -197,7 +203,7 @@ class FirstVersions(unittest.TestCase):
 
     def test_a_part_of_a_version_the_reader_does_not_read(self) -> None:
         data = (MARKERS / "manifest/ZZ.json").read_bytes()
-        later = data.replace(b"texts-manifest-jurisdiction/4", b"texts-manifest-jurisdiction/5")
+        later = data.replace(b"texts-manifest-jurisdiction/5", b"texts-manifest-jurisdiction/6")
         with self.assertRaisesRegex(MirrorError, "is not a texts-manifest-jurisdiction/1 or"):
             mirror.parse_part(later, "manifest/ZZ.json")
 
@@ -223,7 +229,7 @@ class FirstVersions(unittest.TestCase):
             with self.subTest(version=version), self.assertRaises(MirrorError):
                 mirror.parse_snapshot_entry(value, "test", version=version)
         with self.assertRaisesRegex(MirrorError, "not a version it reads"):
-            mirror.parse_snapshot_entry(second, "test", version=4)
+            mirror.parse_snapshot_entry(second, "test", version=5)
 
 
 class TakenDown(unittest.TestCase):
@@ -274,9 +280,9 @@ class Markers(unittest.TestCase):
     """Snapshots whose status is not-held, which snapshot entries of version 3 give."""
 
     def test_the_whole_manifest_matches_its_hashes(self) -> None:
-        # 35 snapshot entries, 9 norm entries, 1 capture entry and 1 cut entry.
-        self.assertEqual(len(MARKERS_SNAPSHOTS), 35)
-        self.assertEqual(markers_mirror().verify(), 46)
+        # 40 snapshot entries, 10 norm entries, 1 capture entry and 2 cut entries.
+        self.assertEqual(len(MARKERS_SNAPSHOTS), 40)
+        self.assertEqual(markers_mirror().verify(), 53)
 
     def test_an_entry_of_version_3_has_the_fields_of_version_2(self) -> None:
         value = entry_line(MARKERS, MARKER)
@@ -289,7 +295,7 @@ class Markers(unittest.TestCase):
         reader = markers_mirror()
         for path in MARKERS_SNAPSHOTS:
             with self.subTest(path=path):
-                if path in (MARKER, LAST_MARKER):
+                if path in (MARKER, LAST_MARKER, KEEPERS_CHANGED, CORRECTED, FOG_SIGNALS_REPEALED):
                     with self.assertRaises(mirror.MarkerError):
                         reader.read_snapshot(path)
                 elif path == TAKEN_DOWN:
@@ -386,28 +392,32 @@ class Cuts(unittest.TestCase):
         value: dict[str, object] = json.loads(line)
         return value
 
-    def test_a_part_of_version_4(self) -> None:
+    def test_a_part_of_version_5(self) -> None:
         part = markers_mirror().part("ZZ")
         assert part is not None
-        self.assertEqual(part.snapshot_version, 3)
+        self.assertEqual((part.snapshot_version, part.norm_version, part.cut_version), (4, 2, 2))
         self.assertEqual(
             [item.path for item in part.capture_files], ["manifest/ZZ/captures/03.jsonl"]
         )
-        self.assertEqual([item.path for item in part.cut_files], ["manifest/ZZ/cuts/34.jsonl"])
+        self.assertEqual(
+            [item.path for item in part.cut_files],
+            ["manifest/ZZ/cuts/34.jsonl", "manifest/ZZ/cuts/79.jsonl"],
+        )
         self.assertEqual(mirror.shard(ARCHIVES_ACT), "34")
+        self.assertEqual(mirror.shard(LIGHTHOUSES_ACT), "79")
         harbour = markers_mirror().part("ZZ/harbour")
         assert harbour is not None
         self.assertEqual(harbour.cut_files, ())
 
     def test_a_part_of_version_3_lists_no_cut_entries(self) -> None:
-        fourth = json.loads((MARKERS / "manifest/ZZ.json").read_bytes())
-        third = {key: value for key, value in fourth.items() if key != "cut_files"}
+        fifth = json.loads((MARKERS / "manifest/ZZ.json").read_bytes())
+        third = {key: value for key, value in fifth.items() if key != "cut_files"}
         third["schema"] = "texts-manifest-jurisdiction/3"
         part = mirror.parse_part(json.dumps(third).encode(), "test")
         self.assertEqual((part.snapshot_version, part.cut_files), (3, ()))
         cases = {
             "version 4 without its cuts": {**third, "schema": "texts-manifest-jurisdiction/4"},
-            "version 3 with cuts": {**fourth, "schema": "texts-manifest-jurisdiction/3"},
+            "version 3 with cuts": {**fifth, "schema": "texts-manifest-jurisdiction/3"},
         }
         for name, value in cases.items():
             with self.subTest(case=name), self.assertRaisesRegex(MirrorError, "the keys are not"):
@@ -556,6 +566,260 @@ class Cuts(unittest.TestCase):
                 markers_mirror(root).verify()
             with self.assertRaisesRegex(MirrorError, "as listed"):
                 markers_mirror(root).left_out("ZZ", LEFT_OUT_WHOLE)
+
+
+def manifest_line(kind: str, shard: str) -> dict[str, object]:
+    """Return the one line of a file of entries of the fixture with markers, as JSON."""
+    lines = (MARKERS / f"manifest/ZZ/{kind}/{shard}.jsonl").read_text().splitlines()
+    value: dict[str, object] = json.loads(lines[0])
+    return value
+
+
+class FirstPublished(unittest.TestCase):
+    """The Lighthouses Act, a norm held as its gazette first published it, from parts of
+    version 5: snapshot entries of version 4, norm entries of version 2 and cut entries of
+    version 2."""
+
+    def test_its_sections(self) -> None:
+        reader = markers_mirror()
+        found = {
+            provision: sorted(
+                (entry.version, entry.marker, entry.first_published)
+                for entry in reader.snapshot_entries("ZZ", provision)
+            )
+            for provision in ("lighthouses-act/1", "lighthouses-act/2", "lighthouses-act/3")
+        }
+        self.assertEqual(
+            found,
+            {
+                "lighthouses-act/1": [("1976-03-01", False, True), ("1982-05-10", True, True)],
+                "lighthouses-act/2": [("1976-03-01", True, True)],
+                "lighthouses-act/3": [("1976-03-01", False, True), ("1990-01-01", True, True)],
+            },
+        )
+        self.assertIn(b"Each lighthouse has a keeper", reader.read_snapshot(KEEPERS).text)
+        self.assertIn(b"sounds its fog signal", reader.read_snapshot(FOG_SIGNALS).text)
+        for path in (KEEPERS_CHANGED, CORRECTED, FOG_SIGNALS_REPEALED):
+            with self.subTest(path=path), self.assertRaises(mirror.MarkerError):
+                reader.read_snapshot(path)
+
+    def test_no_other_snapshot_is_first_published(self) -> None:
+        reader = markers_mirror()
+        for path in MARKERS_SNAPSHOTS:
+            entry = reader.snapshot_entry(path)
+            assert entry is not None
+            with self.subTest(path=path):
+                self.assertEqual(entry.first_published, "lighthouses-act/" in path)
+                self.assertEqual(
+                    mirror.FIRST_PUBLISHED_FIELD in entry.fields, entry.first_published
+                )
+
+    def test_a_first_published_wording_is_shown_with_its_label(self) -> None:
+        reader = markers_mirror()
+        label = (
+            "as first published; the publisher's record lists no later change naming the provision"
+        )
+        self.assertEqual(mirror.FIRST_PUBLISHED, label)
+        shown = {}
+        for path in (KEEPERS, KEEPERS_CHANGED, CORRECTED, BEFORE_MARKER, MARKER):
+            entry = reader.snapshot_entry(path)
+            assert entry is not None
+            shown[path] = entry.shown
+        self.assertEqual(
+            shown,
+            {
+                KEEPERS: f"{KEEPERS} ({label})",
+                KEEPERS_CHANGED: KEEPERS_CHANGED,
+                CORRECTED: CORRECTED,
+                BEFORE_MARKER: BEFORE_MARKER,
+                MARKER: MARKER,
+            },
+        )
+        self.assertNotIn("in force", label)
+
+    def test_every_file_matches_its_entry(self) -> None:
+        reader = markers_mirror()
+        for path in (KEEPERS, KEEPERS_CHANGED, CORRECTED, FOG_SIGNALS, FOG_SIGNALS_REPEALED):
+            with self.subTest(path=path):
+                data = (MARKERS / path).read_bytes()
+                self.assertEqual(reader.verify_file(path, data), [])
+                fields, problems = mirror.parse_front_matter(mirror.split(data).front_matter)
+                self.assertEqual(problems, [])
+                self.assertIs(fields[mirror.FIRST_PUBLISHED_FIELD], True)
+                self.assertEqual(list(fields)[-1], mirror.FIRST_PUBLISHED_FIELD)
+
+    def test_the_front_matter_and_the_entry_agree(self) -> None:
+        reader = markers_mirror()
+        data = (MARKERS / KEEPERS).read_bytes()
+        without = data.replace(b"first_published: true\n", b"")
+        self.assertIn(
+            "the front matter does not give 'first_published', but the manifest entry does",
+            reader.verify_file(KEEPERS, without),
+        )
+        consolidated = (MARKERS / BEFORE_MARKER).read_bytes()
+        added = consolidated.replace(b"\n---\n", b"\nfirst_published: true\n---\n", 1)
+        self.assertNotEqual(added, consolidated)
+        self.assertIn(
+            "the front matter gives 'first_published', but the manifest entry does not",
+            reader.verify_file(BEFORE_MARKER, added),
+        )
+
+    def test_front_matter_the_reader_refuses(self) -> None:
+        front = mirror.split((MARKERS / KEEPERS).read_bytes()).front_matter.decode()
+        line = "first_published: true\n"
+        cases = {
+            "false": front.replace(line, "first_published: false\n"),
+            "empty": front.replace(line, "first_published:\n"),
+            "twice": front.replace(line, line + line),
+            "before the hash": front.replace(line, "").replace("\nsha256: ", f"\n{line}sha256: "),
+            "a field after it": front.replace(line, line + "rank: statute\n"),
+            "not a field": front.replace(line, line + "related: none\n"),
+        }
+        for name, text in cases.items():
+            with self.subTest(case=name):
+                self.assertNotEqual(text, front)
+                _, problems = mirror.parse_front_matter(text.encode())
+                self.assertNotEqual(problems, [])
+
+    def test_snapshot_entries_of_each_version(self) -> None:
+        value = entry_line(MARKERS, KEEPERS)
+        self.assertIs(value[mirror.FIRST_PUBLISHED_FIELD], True)
+        self.assertTrue(mirror.parse_snapshot_entry(value, "test", version=4).first_published)
+        plain = {key: item for key, item in value.items() if key != mirror.FIRST_PUBLISHED_FIELD}
+        self.assertFalse(mirror.parse_snapshot_entry(plain, "test", version=4).first_published)
+        self.assertFalse(mirror.parse_snapshot_entry(plain, "test", version=3).first_published)
+        with self.assertRaisesRegex(MirrorError, "the keys are not"):
+            mirror.parse_snapshot_entry(value, "test", version=3)
+        for wrong in (False, None, "true", 1):
+            with self.subTest(value=wrong), self.assertRaises(MirrorError):
+                mirror.parse_snapshot_entry(
+                    {**value, mirror.FIRST_PUBLISHED_FIELD: wrong}, "test", version=4
+                )
+
+    def test_its_norm_entry(self) -> None:
+        reader = markers_mirror()
+        current = reader.current_norm("ZZ", LIGHTHOUSES_ACT)
+        assert current is not None
+        self.assertTrue(current.first_published)
+        self.assertEqual(
+            current.related,
+            (
+                mirror.Related(
+                    norm="ZZ-A-1976-9",
+                    url="https://laws.zz.example/gazette/1976/9.xml",
+                    raw_sha256="68c2bfb36d23cce23cadbf586fe4c683bd31130692235f349b47b26a6ac36da3",
+                    fetched_at="2026-12-10T10:00:01Z",
+                ),
+            ),
+        )
+        other = reader.current_norm("ZZ", ARCHIVES_ACT)
+        assert other is not None
+        self.assertEqual((other.first_published, other.related), (False, ()))
+
+    def test_norm_entries_of_each_version(self) -> None:
+        value = manifest_line("norms", "79")
+        self.assertTrue(mirror.parse_norm_entry(value, "test", version=2).first_published)
+        plain = {
+            key: item
+            for key, item in value.items()
+            if key not in (mirror.FIRST_PUBLISHED_FIELD, "related")
+        }
+        for version in (1, 2):
+            with self.subTest(version=version):
+                entry = mirror.parse_norm_entry(plain, "test", version=version)
+                self.assertEqual((entry.first_published, entry.related), (False, ()))
+        related = value["related"]
+        assert isinstance(related, list)
+        cases = {
+            "version 1": (value, 1),
+            "a version it does not read": (value, 3),
+            "first_published alone": (
+                {key: item for key, item in value.items() if key != "related"},
+                2,
+            ),
+            "related alone": (
+                {key: item for key, item in value.items() if key != mirror.FIRST_PUBLISHED_FIELD},
+                2,
+            ),
+            "first_published false": ({**value, mirror.FIRST_PUBLISHED_FIELD: False}, 2),
+            "related not a list": ({**value, "related": related[0]}, 2),
+            "a record with a key more": ({**value, "related": [{**related[0], "title": "x"}]}, 2),
+            "a record with a key missing": (
+                {**value, "related": [{"norm": "ZZ-A-1976-9"}]},
+                2,
+            ),
+        }
+        for name, (wrong, version) in cases.items():
+            with self.subTest(case=name), self.assertRaises(MirrorError):
+                mirror.parse_norm_entry(wrong, "test", version=version)
+        empty = mirror.parse_norm_entry({**value, "related": []}, "test", version=2)
+        self.assertEqual((empty.first_published, empty.related), (True, ()))
+
+    def test_cut_entries_of_each_version(self) -> None:
+        value = manifest_line("cuts", "79")
+        entry = mirror.parse_cut_entry(value, "test", version=2)
+        self.assertEqual(
+            [(item.provision, item.version, item.reason, item.whole) for item in entry.left_out],
+            [
+                ("lighthouses-act/1", "1982-05-10", "changed", False),
+                ("lighthouses-act/2", "1976-03-01", "corrected", False),
+                ("lighthouses-act/3", "1990-01-01", "changed", False),
+            ],
+        )
+        self.assertEqual(
+            mirror.parse_cut_entry(manifest_line("cuts", "34"), "test", version=2).norm,
+            ARCHIVES_ACT,
+        )
+        with self.assertRaisesRegex(MirrorError, "'changed' is not a reason its contract lists"):
+            mirror.parse_cut_entry(value, "test", version=1)
+        with self.assertRaisesRegex(MirrorError, "not a version it reads"):
+            mirror.parse_cut_entry(value, "test", version=3)
+        items = value["left_out"]
+        assert isinstance(items, list)
+        for reason in ("changed-from-start", "corrected", "changed"):
+            with self.subTest(reason=reason):
+                one = {**value, "left_out": [{**items[0], "reason": reason}]}
+                self.assertEqual(
+                    mirror.parse_cut_entry(one, "test", version=2).left_out[0].reason, reason
+                )
+
+    def test_what_each_marker_stands_for(self) -> None:
+        reader = markers_mirror()
+        record = reader.record("ZZ", LIGHTHOUSES_ACT)
+        assert record is not None
+        self.assertEqual(record.cut_at, "2026-12-10T10:00:05Z")
+        changed, corrected, repealed = record.left_out
+        said = "the mirror's record of the norm ZZ-A-1976-5 lists the wording of"
+        expected = {
+            KEEPERS_CHANGED: [
+                f"{said} lighthouses-act/1 as first published, from 1982-05-10, as left out "
+                f"(changed): {changed.remark}"
+            ],
+            CORRECTED: [
+                f"{said} lighthouses-act/2 as first published, from 1976-03-01, as left out "
+                f"(corrected): {corrected.remark}"
+            ],
+            FOG_SIGNALS_REPEALED: [
+                f"{said} lighthouses-act/3 as first published, from 1990-01-01, as left out "
+                f"(changed): {repealed.remark}"
+            ],
+            # The record of the Archives Act lists the wording of a later day for this
+            # marker, and none for the last marker of archives-act/8.
+            MARKER: [],
+            LAST_MARKER: [],
+        }
+        for path, sentences in expected.items():
+            marker = reader.snapshot_entry(path)
+            assert marker is not None
+            with self.subTest(path=path):
+                self.assertEqual(reader.stands_for(marker), sentences)
+        self.assertEqual(
+            mirror.left_out_said(record, changed, another=True),
+            mirror.left_out_said(record, changed),
+        )
+        marker = reader.snapshot_entry(CORRECTED)
+        assert marker is not None
+        self.assertEqual(reader.days_not_held(marker), "from 1976-03-01 on")
 
 
 class Captures(unittest.TestCase):
