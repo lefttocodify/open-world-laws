@@ -92,13 +92,48 @@ def command_mirror(arguments: argparse.Namespace) -> int:
     return 0
 
 
+def project_remotes(repository: Repository, project: str) -> list[str]:
+    """Return the remotes whose address is the project's repository, `owner/name`, by name.
+
+    A clone of the project names it `origin`; a clone of a fork, such as
+    `gh repo fork --clone` makes, names the fork `origin` and the project `upstream`.
+    """
+    try:
+        listed = repository.git("config", "--get-regexp", r"^remote\..*\.url$").decode()
+    except GitError:
+        return []
+    found: list[str] = []
+    for line in listed.splitlines():
+        key, _, url = line.partition(" ")
+        match = submission.REMOTE_RE.search(url.strip())
+        owner_name = f"{match['owner']}/{match['name']}" if match else ""
+        if owner_name.lower() == project.lower():
+            found.append(key.removeprefix("remote.").removesuffix(".url"))
+    return sorted(found)
+
+
+def main_candidates(repository: Repository, project: str = REPOSITORY) -> list[str]:
+    """Return the branches that may hold the project's main, the likeliest first.
+
+    The main of a remote that fetches the project comes first. In a clone of a fork,
+    origin/main is the fork's own main, which lags the project's until someone brings
+    it up to date, so comparing with it would count the project's newer commits as the
+    branch's own. Then origin/main, then a local main.
+    """
+    remotes = [f"{name}/main" for name in project_remotes(repository, project)]
+    return list(dict.fromkeys([*remotes, "origin/main", "main"]))
+
+
 def default_base(repository: Repository, head: str) -> str:
-    """Return where a branch left main: its merge base with origin/main, or with main.
+    """Return where a branch left the project's main: its merge base with it.
+
+    The project's main is the first of `main_candidates` that the clone holds.
 
     Raises:
         GitError: there is no main branch to compare with.
     """
-    for candidate in ("origin/main", "main"):
+    project = os.environ.get("OWL_REPOSITORY") or REPOSITORY
+    for candidate in main_candidates(repository, project):
         try:
             return repository.merge_base(repository.resolve(candidate), head)
         except GitError:
@@ -443,7 +478,7 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
     check.add_argument("name", nargs="?", choices=tuple(checks.CHECKS), help="one check only")
     check.add_argument("targets", nargs="*", metavar="snapshot", help="for hash: mirror paths")
     check.add_argument("--kind", choices=tuple(KINDS), help="the kind of pull request")
-    check.add_argument("--base", help="the commit to compare with (default: main)")
+    check.add_argument("--base", help="the commit to compare with (default: the project's main)")
     check.add_argument("--head", default="HEAD", help="the commit to check (default: HEAD)")
     check.add_argument("--mirror", type=Path, help="read the mirror from a folder, not the cache")
     check.add_argument("--cache", type=Path, help="where setup keeps the mirror")
@@ -582,7 +617,7 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         help="the agent and the model (default: each commit's Assisted-by or Co-Authored-By line)",
     )
     submit.add_argument("--title", help="the title (default: the first commit's subject)")
-    submit.add_argument("--base", help="the commit to compare with (default: main)")
+    submit.add_argument("--base", help="the commit to compare with (default: the project's main)")
     submit.add_argument("--cache", type=Path, help="where setup keeps the mirror")
     submit.add_argument(
         "--dry-run", action="store_true", help="print the pull request; push and open nothing"
