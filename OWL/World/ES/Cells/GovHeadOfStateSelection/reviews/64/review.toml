@@ -1,0 +1,139 @@
+# Review 64 of Spain's selection of the head of state cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.head-of-state.selection"
+assignment = 64
+kind = "dual-model"
+model = "Claude Code with Claude Fable 5.2"
+commit = "c7f5eb91ff9673e3ebfb7e69d5981f21aaa85d2f"
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-56"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-59"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-61"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-66"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-74"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 1.3 makes the parliamentary monarchy the political form of the State and does not say how the King comes to the Crown, so the rule does not rest on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-59"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 59 sets up the Regency, which paragraph 5 has exercised always in the King's name, so it is not a way of choosing the head of state and does not bear on the rule."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-61"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 61.1 has the King proclaimed before the Cortes Generales and gives them no approval of him, so it shows that no body vets the heir; the cell's notes read it and its rule rests on article 57 alone."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-74"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 74.1 has the two chambers meet in joint session for the powers that Title II gives the Cortes Generales, which bears on how they would act under article 57.3; the cell leaves that whole answer to them and needs no citation for it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Paragraph 1 repeals the law of 1947 on the succession to the office of head of state, so no earlier rule stands beside article 57; it sets no rule of its own."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell takes that day from the snapshots' version and cites no text for it."
+
+[[mismatches]]
+case = "cortes_generales_provide_once_lines_are_extinct"
+statement = "(cell.fire r64late { extinct := true }).2.value?.map (fun a => Same.same a.method (.delegated (.body .legislature) [r64cortes])) = some true"
+date = "2026-12-01"
+facts = "{ extinct := true }"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case took the answer once every line is extinct to be a determined answer whose method is delegated to the legislature. The cell delegates the whole answer to the legislature, citing article 57.3. Both say that the Cortes Generales set how the holder is chosen, and the text's «en la forma que más convenga a los intereses de España» does not set the method apart from the rest of the form, so the case's shape was wrong and the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "no_text_names_a_mover_or_a_vetting_body"
+statement = "(cell.fire r64late { extinct := true }).2.value?.map (·.nominate.value?) = some none ∧ ((cell.fire r64late { extinct := true }).2.value?.map (·.vetting.value?) = some none ∨ (cell.fire r64late { extinct := true }).2.value?.map (·.vetting.value?) = some (some []))"
+date = "2026-12-01"
+facts = "{ extinct := true }"
+expected = "some none"
+answered = "none"
+ending = "withdrawn"
+reason = "The case took the answer once every line is extinct to be a determined answer, with nomination and vetting as outcomes inside it. The cell delegates the whole answer to the legislature, so it determines no mover and no vetting body, which is what the case meant; the shape the case wrote was wrong."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+language = "es"
