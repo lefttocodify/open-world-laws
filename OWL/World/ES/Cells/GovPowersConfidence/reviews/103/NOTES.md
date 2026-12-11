@@ -79,3 +79,56 @@ Eleven cases were written from the text alone, before the encoding was read:
 - a majority of the deputies present is not the majority that adopts the motion in 2026;
 - the answer in 2026 leaves nothing open and nothing to a person;
 - the whole answer in 2026, both parts at once.
+
+## After the encoding was read
+
+All eleven cases hold, and they are in `Cases.lean` as they were written. Nothing in the cases changed after the encoding was read.
+
+## Mismatches
+
+None.
+
+The cell answers, in both of its versions, an initiative of a tenth of all the deputies, a wait of five days as the text counts them, and a vote of the Congress by more than half of all its members, with `successor` for what follows. Its version from 24 February 1982 adds article 177.5 of the Standing Orders to the citations of the vote and changes nothing in the answer. The reader's cases expected the same steps and the same consequence. On the five days the cell's notes give the reason the reader gave: the period is the Constitution's, no provision says how the Constitution's periods of days are counted, and article 90.1 of the Standing Orders is quoted and not taken as their count.
+
+One point for a person, which is not a mismatch:
+
+- The base of the majority before 24 February 1982. The cell's first version answers more than half of all the members of the Congress on article 113.1 alone, and its notes say that article 113.1 does not say of whom the majority is and that the cell keeps its own reading before the Standing Orders. The reader's notes, written before the encoding was read, left the same point open and no case of the reader's pins it, so no case fails. What the mirror gives on it: article 113.1 says «por mayoría absoluta» and no more; article 99.3 says «la mayoría absoluta de sus miembros» for the investiture, whose effects article 114.2 gives to the motion's candidate; article 79.2 sets «la mayoría de los miembros presentes» for decisions with no special majority; and article 112 asks «la mayoría simple de los Diputados» for the question of confidence. The Constitution has no provision that says what «mayoría absoluta» means where it stands alone, and the provisional standing orders of 1977 are not in the mirror. Whether these words settle the base for the three years before the Standing Orders of 1982, or leave it to a person, is for the coordinator and the author; the reader did not pin either reading.
+
+## Provisions that only one side found
+
+The cell cites six quotes from four snapshots: articles 108, 113 and 114 of the Constitution and article 177 of the Standing Orders of the Congress in its wording of 1982. The reader listed all four. The reader alone listed sixteen more, and `review.toml` says of each why it bears on the rule or does not: articles 79, 99, 101 and 115 of the Constitution and its final provision; articles 79, 85, 90, 175, 176, 178 and 179 of the Standing Orders, their first final provision, and the wordings of 2025 of articles 175 and 177; and article 21 of the Government Act. The cell's notes say what each of them says and come to the same view, but for articles 79, 99 and 115 of the Constitution and article 79 of the Standing Orders; they name articles 99 and 115 among the hits of their searches. The cell's notes also read article 91 of the Standing Orders, on the bureau extending or shortening the periods the Standing Orders set, which the reader had not read before the cases; it was read afterwards in the mirror and says what the notes say.
+
+## Citations
+
+Each of the cell's six quotes was searched for, whole, in its snapshot at the pinned commit `a23bcefb8931`, and each is there once:
+
+- `a108`: article 108 of the Constitution, whole. It supports that the Government answers to the Congress.
+- `a113`: article 113.1, whole. It supports the vote of the Congress by absolute majority.
+- `a113move`: article 113.2, whole. It supports the movers, a tenth of the deputies.
+- `a113wait`: the first sentence of article 113.3. It supports the wait of five days.
+- `a114`: the first sentence of article 114.2. It supports `successor`.
+- `rc177`: article 177.5 of the Standing Orders in its wording of 24 February 1982, up to «de los miembros del Congreso». It supports that the majority is of the members of the Congress. The same words are once in the wording of 31 July 2025, so the cell needs no later version, as its notes say.
+
+The searches that the cell's notes report were run again at `a23bcefb8931` in all 28 norms. `censura`, `confianza`, `responsabilidad política` and `dimisión` name the provisions the notes list; `confianza` also names article 10 of the Government Act, on the cabinets of advisers, which is among the hits the notes call not about the Government's responsibility. Of the terms on counting days, `hábil`, `inhábil`, `cómputo`, `se computará`, `se computarán`, `días hábiles`, `plazos señalados por días` and `de fecha a fecha` name nothing in the Constitution, and `días naturales` names its article 90 alone. Article 69.2 of the Standing Orders of the Senate, in its wording of 15 November 2025, article 80 of the organic law on the Constitutional Court, article 185 of the organic law on the judiciary and article 5 of the Civil Code say what the notes say. The hits in the other norms were read by their terms and not each in full.
+
+## The mutation check
+
+`owl review --mutants` found six places to change and made eight changes. Six were caught and two were invalid, since the encoding does not build with them:
+
+- the tenth of the movers, numerator one up: caught;
+- the half of the majority, numerator one up: caught;
+- the cell's first day, 29 December 1978, one day later: caught;
+- the five days of the first version, one up: caught;
+- the first day of the second version, 24 February 1982, one day later: caught;
+- the five days of the second version, one up: caught;
+- the two numerators one down, to zero: invalid.
+
+By reading, and not by a run: this review's cases would notice five of the six. The change at 24 February 1982 would not be noticed by them, since they pin the steps and the steps are the same on both sides of that day. The cell's own case `article_177_from_24_february_1982` pins the citations on both sides of the day and would notice it.
+
+## Not checked
+
+- The quotes against the official editions of the Boletín Oficial del Estado and of the bulletin of the Cortes Generales. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The day the Standing Orders of the Congress came into force. Their first final provision gives the day of their publication in the bulletin of the Cortes Generales, which the mirror does not hold; the mirror's record of the norm gives 24 February 1982 as the first day in force and 5 March 1982 as the day of publication in the official gazette.
+- The provisional standing orders of the Congress of 13 October 1977, in force until the Standing Orders of 1982 repealed them. The mirror does not hold them, so what they said of the majority for a motion of censure could not be read.
+- That the mirror's chain of wordings of each provision is complete.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, which is the weaker case of a dual-model reading. The reader knew the four cited provisions from `cell.toml` and `Local.lean` before the search, and the four conventions from the assignment.

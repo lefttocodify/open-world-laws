@@ -11,7 +11,6 @@ commit = "d966e7928ad317c266c090666d34c6bf7558dcac"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -134,3 +133,115 @@ jurisdiction = "ES"
 provision = "boe-a-1997-25336/articulo-21"
 version = "1997-12-18"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-101"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It says that the Government ceases on a loss of parliamentary confidence and goes on in office until the new one takes possession; the cell's notes read it, and the topic leaves out who governs after a resignation."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-99"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 114.2 sends to it, and its third paragraph says an absolute majority of the members of the Congress for the investiture; the cell cites article 114.2 for what follows and does not need it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-115"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Its second paragraph bars a proposal to dissolve while a motion of censure is pending, which the reader read for what follows the motion; the cell answers what follows on article 114.2."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sets a majority of the members present for decisions with no special majority, which the reader read against the absolute majority of article 113.1; the cell rests the majority on article 113.1 and article 177.5 of the Standing Orders."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, the cell's first day; the cell's notes read it, and the cell takes the day from the snapshots' version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-175"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It restates the movers of article 113.2 and adds a reasoned writing to the bureau and a candidate who has accepted; the cell's notes read it, and the cell cites the Constitution for the movers."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-175"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 says a tenth of the chamber and a candidate of either sex; the cell's notes read it, and the cell cites the Constitution for the movers."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-176"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "The bureau admits a motion that meets the requirements, an act the text obliges and not a step; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-177"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "The wording of 2025 of article 177.5 keeps the words the cell quotes from the wording of 1982, so the cell needs no version for it, as its notes say."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-178"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It restates article 114.2: the candidate is taken to have the confidence of the chamber; the cell's notes read it, and the cell cites the Constitution for what follows."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-179"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It restates the limit of article 113.4 on the signatories of a rejected motion, which the topic leaves out; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-85"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It makes the vote on a motion of censure public, by call, which the topic does not ask; the cell's notes read it so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-90"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It counts the periods of days set in the Standing Orders in working days; the cell's notes quote it and do not take it as the count of the Constitution's five days, as the reader did not."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It sets a simple majority of the members present for decisions with no special majority, which the reader read against article 177.5; the cell's notes do not name it and the answer does not need it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/disposicion-final-primera"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It brings the Standing Orders into force on the day of their publication in the bulletin of the Cortes Generales, a day the mirror does not give; the cell's notes read it and take the day the mirror dates them."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1997-25336/articulo-21"
+version = "1997-12-18"
+found_by = "reviewer"
+why = "It restates article 101 of the Constitution on when the Government ceases and adds nothing on the motion; the cell's notes read it so."
