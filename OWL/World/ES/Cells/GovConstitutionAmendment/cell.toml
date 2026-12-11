@@ -1,0 +1,9 @@
+# Spain's constitutional amendment cell. The Constitution of 1978, articles 167 and 168, and the
+# Standing Orders of the Congress of 1982 and of the Senate of 1994.
+schema = "cell-toml/1"
+id = "ES:gov.constitution.amendment"
+topic = "gov.constitution.amendment"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
