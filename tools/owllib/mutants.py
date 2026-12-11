@@ -19,8 +19,9 @@ at a place the report gives:
 - the first day of each version, where the version writes it, one day later. Core holds a
   cell's versions to follow one another with no gap, from the cell's first day, so the
   day that joins it moves with it: the last day of the version before, or, for the first
-  version, the cell's own first day. A first version that begins before the cell's first
-  day is left as it is, since no case can see it;
+  version, the cell's own first day, which the copy's cell.toml then gives as its
+  `covers_from` too, since the lint holds the two to each other. A first version that
+  begins before the cell's first day is left as it is, since no case can see it;
 - the condition of each exception, negated: the report gives where the body of the `fun`
   that its `applies` is written, and the copy writes `!(` before it and `)` after it. An
   exception whose `applies` is written otherwise, such as the name of a definition, has no
@@ -51,6 +52,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from owllib.checks.base import counted
+from owllib.ids import CELL_FILE
 from owllib.lintreport import (
     LAKE,
     Branch,
@@ -93,6 +95,9 @@ WORDS = (CAUGHT, SURVIVED, NOTHING, UNJUDGED)
 """What a run gives the verdict, in one word: every change caught, one survived, nothing to
 change, or something that could not be judged."""
 
+COVERS_FROM_RE = r'^(covers_from[ \t]*=[ \t]*"){}("[ \t]*)$'
+"""A line of cell.toml that gives the cell's first day, the day in braces."""
+
 NUMERAL_RE = re.compile(r"[0-9]+(?![\w.'])")
 IDENTIFIER_RE = re.compile(r"[A-Za-z_][A-Za-z0-9_']*")
 
@@ -131,6 +136,12 @@ class Change:
         """Return every edit the change makes."""
         return (self.edit,) if self.joined is None else (self.edit, self.joined)
 
+    @property
+    def moves_cell(self) -> bool:
+        """Whether the change moves the cell's own first day, which cell.toml gives too."""
+        joined = self.joined
+        return self.edit.form == DATE and joined is not None and joined.before == self.edit.before
+
     def shown(self) -> str:
         """Write the change on one line, with its place."""
         edit = self.edit
@@ -145,7 +156,7 @@ class Change:
             )
         moved = (
             "the cell's first day with it"
-            if self.joined is not None and self.joined.before == edit.before
+            if self.moves_cell
             else "the version before it ending a day later"
         )
         return f"{edit.place.shown()}: first day {edit.before} → {edit.after}, {moved}"
@@ -531,6 +542,24 @@ def changed(text: str, change: Change) -> str:
     return text
 
 
+def covered(text: str, change: Change) -> str:
+    """Return a cell.toml's text with `covers_from` moved as the change moves the first day.
+
+    The lint holds `covers_from` to the first day of the cell's `covers` (its rule `toml`), so
+    a copy that moves the one moves the other, and the lint reads the copy as a whole cell.
+
+    Raises:
+        MutantError: cell.toml does not give `covers_from` as the day the change moves, on
+            one line.
+    """
+    before, after = change.edit.before, change.edit.after
+    pattern = re.compile(COVERS_FROM_RE.format(re.escape(before)), re.MULTILINE)
+    written, count = pattern.subn(rf"\g<1>{after}\g<2>", text)
+    if count != 1:
+        raise MutantError(f'{CELL_FILE} does not give covers_from = "{before}" on one line')
+    return written
+
+
 def took(report: Report, folder: str, change: Change, text: str) -> bool:
     """Say whether the report of a changed copy shows each edit of the change at its place.
 
@@ -622,14 +651,24 @@ def judge(  # noqa: PLR0913  (each is one input of the judgement)
     lint: Linter,
     build: Builder,
 ) -> Ending:
-    """Make one change in a copy of the base, read it, build it with the cases, and remove it."""
+    """Make one change in a copy of the base, read it, build it with the cases, and remove it.
+
+    A change that moves the cell's own first day also moves `covers_from` in the copy's
+    cell.toml.
+    """
+    toml = base / folder / CELL_FILE
     try:
         written = changed(text, change)
+        stated = covered(toml.read_text(encoding="utf-8"), change) if change.moves_cell else None
+    except OSError:
+        return Ending(change, NOT_MADE, f"{CELL_FILE} cannot be read")
     except MutantError as error:
         return Ending(change, NOT_MADE, str(error))
     shutil.copytree(base, copy, symlinks=True)
     try:
         (copy / folder / ENCODING).write_text(written, encoding="utf-8")
+        if stated is not None:
+            (copy / folder / CELL_FILE).write_text(stated, encoding="utf-8")
         try:
             report = lint(copy)
         except MutantError as error:
