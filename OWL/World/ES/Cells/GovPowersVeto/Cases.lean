@@ -26,18 +26,16 @@ theorem nothing_to_override :
         [a91]) := by
   decide +kernel
 
-/-- How the fifteen days are counted is left to a person. -/
-theorem counting_the_days_is_left_to_a_person :
-    ((cell.standard day2026).2.value?.map (·.time.stops)) =
-      some [.human a91 "quince días"
-        "Whether the fifteen days are calendar days or working days: article 91 does not say, \
-          and article 90.3 says días naturales where it means calendar days."] := by
+/-- The King has fifteen days, as article 91 counts them. -/
+theorem the_king_has_fifteen_days :
+    ((cell.standard day2026).2.value?.map (·.time)) =
+      some (.determined { count := 15, unit := .unqualifiedDay } [a91]) := by
   decide +kernel
 
-/-- Nothing in the answer is a gap: the one open point is a person's. -/
-theorem answer_has_no_gap :
+/-- Nothing in the answer is a gap or left to a person. -/
+theorem nothing_is_left_open :
     isPartial (cell.standard day2026).2 = false ∧
-    humanPoints (cell.standard day2026).2 ≠ [] := by
+    humanPoints (cell.standard day2026).2 = [] := by
   decide +kernel
 
 /-- The first day the Constitution was in force is covered. -/
