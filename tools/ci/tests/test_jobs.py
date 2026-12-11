@@ -778,6 +778,8 @@ class Data(Runner):
         self.root.mkdir()
         self.out = self.place / "data"
         self.commands: list[tuple[Sequence[str], Mapping[str, str]]] = []
+        self.inputs = jobs.ExportInputs(self.place / "inputs" / "texts", REPOSITORY, HEAD)
+        self.prepared: list[Path] = []
 
     def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
         """Stand in for a command: the export writes the examples, the upload nothing."""
@@ -786,10 +788,30 @@ class Data(Runner):
             write_examples(self.out)
         return 0
 
-    def data(self) -> tuple[int, str]:
+    def prepare(
+        self, root: Path, into: Path, cache: Path, environ: Mapping[str, str]
+    ) -> jobs.ExportInputs:
+        """Stand in for fetching the mirror and the ledger: give the inputs of the test."""
+        del root, environ
+        self.prepared.extend((into, cache))
+        return self.inputs
+
+    def data(self, cache: str = "cache") -> tuple[int, str]:
         """Run the data job in the image."""
-        arguments = argparse.Namespace(root=self.root, out=self.out, image="owl-build")
-        return quietly(jobs.command_data, arguments, self.environ(), runner=self.runner)
+        arguments = argparse.Namespace(
+            root=self.root,
+            out=self.out,
+            inputs=self.place / "inputs",
+            cache=str(self.place / cache) if cache else "",
+            image="owl-build",
+        )
+        return quietly(
+            jobs.command_data,
+            arguments,
+            self.environ(),
+            runner=self.runner,
+            prepare=self.prepare,
+        )
 
     def upload(self, **extra: str) -> tuple[int, str]:
         """Run the upload job."""
@@ -808,12 +830,59 @@ class Data(Runner):
         (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
         status, printed = self.data()
         self.assertEqual(status, 0, printed)
+        self.assertEqual(self.prepared, [self.place / "inputs", self.place / "cache"])
         command = self.commands[0][0]
         self.assertEqual(command[:2], ["docker", "run"])
         self.assertIn("--network", command)
         self.assertEqual(command[command.index("--network") + 1], "none")
+        self.assertIn(f"{self.place / 'inputs' / 'texts'}:/texts:ro", command)
+        tail = command[command.index("owl-export") :]
+        self.assertEqual(
+            tail,
+            ["owl-export", "/out", "--texts", "/texts", "--repo", REPOSITORY, "--commit", HEAD],
+        )
+        self.assertIn("no ledger, since the repository has no ledger branch yet", printed)
         self.assertIn("3 data files checked, 0 problems", printed)
         self.assertEqual(self.outputs(), ["files=3"])
+
+    def test_the_ledger_is_read_only_to_the_export(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        ledger = self.place / "inputs" / "ledger"
+        self.inputs = jobs.ExportInputs(self.inputs.texts, REPOSITORY, HEAD, ledger, "cd" * 20)
+        status, printed = self.data()
+        self.assertEqual(status, 0, printed)
+        command = self.commands[0][0]
+        self.assertIn(f"{ledger}:/ledger:ro", command)
+        self.assertEqual(command[-4:], ["--ledger", "/ledger", "--ledger-commit", "cd" * 20])
+        self.assertIn(f"the ledger at {'cd' * 20}", printed)
+
+    def test_without_the_export_s_inputs_nothing_runs(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+
+        def refuse(*_: object) -> jobs.ExportInputs:
+            raise jobs.InputError("the text mirror: texts-pin.toml pins no mirror commit yet")
+
+        arguments = argparse.Namespace(
+            root=self.root,
+            out=self.out,
+            inputs=self.place / "inputs",
+            cache=str(self.place / "cache"),
+            image="owl-build",
+        )
+        status, printed = quietly(
+            jobs.command_data, arguments, self.environ(), runner=self.runner, prepare=refuse
+        )
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("::error::the text mirror: texts-pin.toml pins no mirror commit yet", printed)
+        self.assertEqual(self.commands, [])
+        self.assertEqual(self.outputs(), ["files=0"])
+
+    def test_the_mirror_needs_a_cache(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        status, printed = self.data(cache="")
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("name the mirror's cache", printed)
+        self.assertEqual((self.commands, self.prepared), ([], []))
 
     def test_files_that_break_their_contract_fail(self) -> None:
         write_examples(self.out, keep_fixture=True)
@@ -876,6 +945,98 @@ class Data(Runner):
         self.assertEqual(status, jobs.FAILED)
         self.assertIn("CLOUDFLARE_ACCOUNT_ID", printed)
         self.assertEqual(self.commands, [])
+
+
+LEDGER_FILE = "cells/ZZ/labor.minimum-wage.json"
+
+
+class Inputs(unittest.TestCase):
+    """What the data job makes ready for the export, from git repositories on disk."""
+
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        base = Path(self.folder.name)
+        texts = owl_testing.init(base / "texts")
+        fixture = {
+            path.relative_to(owl_testing.FIXTURE).as_posix(): path.read_bytes()
+            for path in owl_testing.FIXTURE.rglob("*")
+            if path.is_file()
+        }
+        self.texts_commit = owl_testing.commit(texts, fixture, "the fixture")
+        self.environ = {"GITHUB_REPOSITORY": REPOSITORY, "OWL_TEXTS_URL": texts.as_uri()}
+        self.origin = base / "origin.git"
+        owl_testing.git(base, "init", "--bare", "--quiet", str(self.origin))
+        self.root = owl_testing.init(base / "laws")
+        self.head = self.pin(owl_testing.FIXTURE_MANIFEST_SHA256)
+        owl_testing.git(self.root, "remote", "add", "origin", str(self.origin))
+        self.into = base / "inputs"
+        self.cache = base / "cache"
+        self.base = base
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def pin(self, manifest: str) -> str:
+        """Commit a pin of the fixture's commit, with the manifest hash given."""
+        text = (
+            'schema = "texts-pin/1"\nrepo = "lefttocodify/open-world-texts"\n'
+            f'commit = "{self.texts_commit}"\nmanifest_sha256 = "{manifest}"\n'
+            'pinned_at = "2026-12-10T04:18:58Z"\n'
+        )
+        return owl_testing.commit(self.root, {"texts-pin.toml": text}, "pin the mirror")
+
+    def prepare(self) -> tuple[jobs.ExportInputs, str]:
+        printed = io.StringIO()
+        with contextlib.redirect_stdout(printed):
+            inputs = jobs.prepare_inputs(self.root, self.into, self.cache, self.environ)
+        return inputs, printed.getvalue()
+
+    def test_the_mirror_at_the_pin_and_no_ledger(self) -> None:
+        inputs, printed = self.prepare()
+        self.assertIn("every manifest file matches the pin", printed)
+        self.assertEqual(
+            inputs, jobs.ExportInputs(self.into / "texts", REPOSITORY, self.head, None, None)
+        )
+        written = {
+            path.relative_to(inputs.texts).as_posix(): path.read_bytes()
+            for path in inputs.texts.rglob("*")
+            if path.is_file()
+        }
+        self.assertEqual(
+            written,
+            {
+                path.relative_to(owl_testing.FIXTURE).as_posix(): path.read_bytes()
+                for path in owl_testing.FIXTURE.rglob("*")
+                if path.is_file()
+            },
+        )
+
+    def test_the_ledger_branch_when_there_is_one(self) -> None:
+        ledger = owl_testing.init(self.base / "ledger")
+        entry = (EXAMPLES / "ledger.json").read_text(encoding="utf-8")
+        ledger_commit = owl_testing.commit(ledger, {LEDGER_FILE: entry}, "a ledger entry")
+        owl_testing.git(ledger, "push", "--quiet", str(self.origin), "HEAD:refs/heads/ledger")
+        inputs, _ = self.prepare()
+        self.assertEqual(inputs.ledger, self.into / "ledger")
+        self.assertEqual(inputs.ledger_commit, ledger_commit)
+        self.assertEqual((self.into / "ledger" / LEDGER_FILE).read_text(encoding="utf-8"), entry)
+
+    def test_a_pin_the_mirror_does_not_match(self) -> None:
+        self.pin("1" * 64)
+        with self.assertRaisesRegex(jobs.InputError, "the text mirror"):
+            self.prepare()
+        self.assertFalse((self.into / "texts").exists())
+
+    def test_a_folder_that_is_not_empty(self) -> None:
+        self.into.mkdir()
+        (self.into / "left-over").write_text("x")
+        with self.assertRaisesRegex(jobs.InputError, "is not empty"):
+            self.prepare()
+
+    def test_a_remote_that_cannot_be_asked(self) -> None:
+        owl_testing.git(self.root, "remote", "set-url", "origin", str(self.base / "nowhere"))
+        with self.assertRaisesRegex(jobs.InputError, "could not list the ledger branch"):
+            self.prepare()
 
 
 if __name__ == "__main__":

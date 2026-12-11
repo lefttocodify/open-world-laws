@@ -78,9 +78,14 @@
         head the verdict judged, when AUTOMATIC is "yes"; stop it otherwise. It
         does nothing unless OWL_AUTOMERGE is "on", nor on a closed pull request.
 
-    python3 tools/ci/jobs.py data --out FOLDER [--image IMAGE]
-        Run the export into FOLDER, in the image with no network, where main's
+    python3 tools/ci/jobs.py data --out FOLDER --inputs FOLDER --cache FOLDER [--image IMAGE]
+        Run the export into OUT, in the image with no network, where main's
         lakefile declares it, and check every file it wrote against its contract.
+        First it fetches the text mirror's pinned commit into the cache, checks
+        it against the pin, and writes its files to INPUTS/texts; and when the
+        repository has a ledger branch, it fetches it and writes its files to
+        INPUTS/ledger. The export reads both read-only. It names the repository
+        from GITHUB_REPOSITORY and the commit from the checkout.
 
     python3 tools/ci/jobs.py upload --from FOLDER
         Check the data files again, and upload them to storage once its settings
@@ -102,6 +107,7 @@ import re
 import signal
 import subprocess
 import sys
+import tarfile
 import time
 import tomllib
 from collections import deque
@@ -120,10 +126,12 @@ from owllib import (
     environment,
     exported,
     lintreport,
+    mirror,
+    pin,
     verdict,
     world,
 )
-from owllib.gitdata import GitError
+from owllib.gitdata import GitError, clean_environment
 from owllib.github import GitHub, GitHubError
 from owllib.verdict import Request, VerdictError
 
@@ -135,6 +143,12 @@ INVITED = "OWL_INVITED"
 AUTOMERGE = "OWL_AUTOMERGE"
 ON = "on"
 EXPORT_PROGRAM = "owl-export"
+# Where the data job writes what the export reads besides main's checkout, in its inputs folder.
+TEXTS_FOLDER = "texts"
+LEDGER_FOLDER = "ledger"
+LEDGER_BRANCH = "refs/heads/ledger"
+# git ls-remote --exit-code ends with this status when the remote has no such ref.
+NO_SUCH_REF = 2
 # The step outputs when the verdict decides nothing: no automatic merge.
 UNDECIDED = {"state": verdict.FAILURE, "automatic": verdict.NO, "kind": verdict.MAINTENANCE}
 PENDING_DESCRIPTION = "Checking the pull request as it is now."
@@ -418,10 +432,157 @@ def has_export(root: Path) -> bool:
     )
 
 
-def export_command(root: Path, out: Path, image: str | None) -> list[str]:
-    """Return the command that runs the export into `out`: in the image with no network."""
+class InputError(Exception):
+    """Something the export reads could not be made ready."""
+
+
+@dataclass(frozen=True)
+class ExportInputs:
+    """What the export reads besides main's checkout, and what it records about the checkout."""
+
+    texts: Path
+    """A folder that holds the text mirror at the pinned commit."""
+    repo: str
+    commit: str
+    ledger: Path | None = None
+    """A folder that holds the ledger branch, when the repository has one."""
+    ledger_commit: str | None = None
+
+    def describe(self) -> str:
+        """Say what the export reads."""
+        ledger = (
+            f"the ledger at {self.ledger_commit}"
+            if self.ledger_commit is not None
+            else "no ledger, since the repository has no ledger branch yet"
+        )
+        return (
+            f"The export reads {self.repo} at {self.commit}, the pinned text mirror and {ledger}."
+        )
+
+
+def git_text(repository: Sequence[str], *arguments: str) -> subprocess.CompletedProcess[str]:
+    """Run git on a repository, named by -C or --git-dir, with no inherited GIT_ variable."""
+    return subprocess.run(
+        ["git", *repository, *arguments],
+        check=False,
+        capture_output=True,
+        text=True,
+        env={**clean_environment(), "GIT_TERMINAL_PROMPT": "0"},
+    )
+
+
+def unpack(repository: Sequence[str], commit: str, into: Path) -> None:
+    """Write the files of a commit to a new folder, as `git archive` gives them.
+
+    Only regular files and folders are written, each inside the folder.
+
+    Raises:
+        InputError: git could not give the commit's files.
+    """
+    into.mkdir(parents=True)
+    command = ["git", *repository, "archive", "--format=tar", commit]
+    with subprocess.Popen(
+        command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=clean_environment()
+    ) as process:
+        try:
+            with tarfile.open(fileobj=process.stdout, mode="r|") as archive:
+                archive.extractall(into, filter="data")
+        except tarfile.TarError as error:
+            process.kill()
+            raise InputError(f"the files of {commit} could not be written: {error}") from error
+    if process.returncode != 0:
+        raise InputError(f"git archive could not give the files of {commit}")
+
+
+def fetch_ledger(root: Path, into: Path) -> tuple[Path, str] | None:
+    """Fetch the ledger branch, if the repository has one, and write its files under `into`.
+
+    Return the folder and the commit, or None when there is no ledger branch.
+
+    Raises:
+        InputError: the remote could not be asked, or the branch could not be fetched.
+    """
+    checkout = ["-C", str(root)]
+    listed = git_text(checkout, "ls-remote", "--exit-code", "origin", LEDGER_BRANCH)
+    if listed.returncode == NO_SUCH_REF:
+        return None
+    if listed.returncode != 0:
+        raise InputError(f"git ls-remote could not list the ledger branch: {listed.stderr.strip()}")
+    commit = listed.stdout.split()[0]
+    fetched = git_text(checkout, "fetch", "--quiet", "--no-tags", "--depth=1", "origin", commit)
+    if fetched.returncode != 0:
+        raise InputError(f"the ledger branch could not be fetched: {fetched.stderr.strip()}")
+    folder = into / LEDGER_FOLDER
+    unpack(checkout, commit, folder)
+    return folder, commit
+
+
+def prepare_inputs(root: Path, into: Path, cache: Path, environ: Mapping[str, str]) -> ExportInputs:
+    """Make ready what the export reads besides main's checkout, in the empty folder `into`.
+
+    The text mirror's pinned commit is fetched into the cache, from OWL_TEXTS_URL or
+    the pin's repository, and checked against the pin before its files are written.
+
+    Raises:
+        InputError: something could not be fetched, checked or written.
+    """
+    repo = environ.get("GITHUB_REPOSITORY", "")
+    if not repo:
+        raise InputError("GITHUB_REPOSITORY does not name the repository")
+    into.mkdir(parents=True, exist_ok=True)
+    if any(into.iterdir()):
+        raise InputError(f"{into} is not empty")
+    fetched = environment.fetch_mirror(root, cache, environ.get("OWL_TEXTS_URL") or None)
+    if not fetched.ok:
+        raise InputError(f"the text mirror: {fetched.detail}")
+    print(fetched.detail)
+    pinned = pin.read(root)
+    git_dir = mirror.cache_repository(cache, pinned.repo)
+    unpack(["--git-dir", str(git_dir)], pinned.commit, into / TEXTS_FOLDER)
+    head = git_text(["-C", str(root)], "rev-parse", "HEAD")
+    if head.returncode != 0:
+        raise InputError(f"the checkout's commit cannot be read: {head.stderr.strip()}")
+    ledger = fetch_ledger(root, into)
+    if ledger is None:
+        return ExportInputs(into / TEXTS_FOLDER, repo, head.stdout.strip())
+    return ExportInputs(into / TEXTS_FOLDER, repo, head.stdout.strip(), *ledger)
+
+
+def export_command(root: Path, out: Path, image: str | None, inputs: ExportInputs) -> list[str]:
+    """Return the command that runs the export into `out`: in the image with no network.
+
+    In the image, the checkout is the working folder, and the mirror and the ledger
+    are read-only.
+    """
+    named = ["--repo", inputs.repo, "--commit", inputs.commit]
     if image is None:
-        return ["lake", "exe", EXPORT_PROGRAM, str(out)]
+        ledger = (
+            ["--ledger", str(inputs.ledger), "--ledger-commit", inputs.ledger_commit]
+            if inputs.ledger is not None and inputs.ledger_commit is not None
+            else []
+        )
+        return [
+            "lake",
+            "exe",
+            EXPORT_PROGRAM,
+            str(out),
+            "--texts",
+            str(inputs.texts),
+            *named,
+            *ledger,
+        ]
+    volumes = [
+        "--volume",
+        f"{root}:/work",
+        "--volume",
+        f"{out}:/out",
+        "--volume",
+        f"{inputs.texts}:/texts:ro",
+    ]
+    ledger = []
+    if inputs.ledger is not None and inputs.ledger_commit is not None:
+        volumes += ["--volume", f"{inputs.ledger}:/ledger:ro"]
+        ledger = ["--ledger", "/ledger", "--ledger-commit", inputs.ledger_commit]
     return [
         "docker",
         "run",
@@ -430,10 +591,7 @@ def export_command(root: Path, out: Path, image: str | None) -> list[str]:
         "none",
         "--user",
         f"{os.getuid()}:{os.getgid()}",
-        "--volume",
-        f"{root}:/work",
-        "--volume",
-        f"{out}:/out",
+        *volumes,
         "--workdir",
         "/work",
         image,
@@ -441,6 +599,10 @@ def export_command(root: Path, out: Path, image: str | None) -> list[str]:
         "exe",
         EXPORT_PROGRAM,
         "/out",
+        "--texts",
+        "/texts",
+        *named,
+        *ledger,
     ]
 
 
@@ -876,8 +1038,14 @@ def report_files(folder: Path) -> exported.Report:
     return report
 
 
+Preparer = Callable[[Path, Path, Path, Mapping[str, str]], ExportInputs]
+
+
 def command_data(
-    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    runner: Runner = run,
+    prepare: Preparer = prepare_inputs,
 ) -> int:
     """Run the export where main declares it, and check the files it wrote.
 
@@ -895,7 +1063,18 @@ def command_data(
         )
         append(environ, "GITHUB_OUTPUT", "files=0\n")
         return 0
-    command = export_command(arguments.root, arguments.out, arguments.image)
+    if not arguments.cache:
+        print("jobs.py data: name the mirror's cache with --cache or OWL_CACHE")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    try:
+        inputs = prepare(arguments.root, arguments.inputs, Path(arguments.cache), environ)
+    except (InputError, pin.PinError) as error:
+        print(f"::error::{error}")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    print(inputs.describe())
+    command = export_command(arguments.root, arguments.out, arguments.image, inputs)
     if runner(command, {}) != 0:
         print(f"::error::{EXPORT_PROGRAM} failed")
         append(environ, "GITHUB_OUTPUT", "files=0\n")
@@ -974,6 +1153,12 @@ def build_parser() -> argparse.ArgumentParser:
     merge.set_defaults(handler=command_merge)
     data = jobs.add_parser("data", help="run the export and check its files")
     data.add_argument("--out", type=Path, required=True, help="an empty folder")
+    data.add_argument(
+        "--inputs", type=Path, required=True, help="an empty folder for the mirror and the ledger"
+    )
+    data.add_argument(
+        "--cache", default=os.environ.get("OWL_CACHE", ""), help="where to keep the mirror"
+    )
     data.add_argument("--image", help="run the export in this image, with no network")
     data.set_defaults(handler=command_data)
     upload = jobs.add_parser("upload", help="check and upload the data files")
