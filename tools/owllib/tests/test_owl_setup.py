@@ -157,19 +157,21 @@ class Setup(unittest.TestCase):
         steps = self.steps(ready() | {"gh auth status": Result(1, "not logged in")})
         self.assertFalse(steps["GitHub"].ok)
 
-    def test_a_mirror_whose_parts_follow_version_4(self) -> None:
+    def test_a_mirror_whose_parts_follow_version_5(self) -> None:
         remote = owl_testing.init(Path(self.folder.name) / "texts-markers")
         files = {
             path.relative_to(owl_testing.MARKERS).as_posix(): path.read_bytes()
             for path in owl_testing.MARKERS.rglob("*")
             if path.is_file()
         }
-        commit = owl_testing.commit(remote, files, "the fixture with markers and cut entries")
+        commit = owl_testing.commit(
+            remote, files, "the fixture with markers, cut entries and first-published wordings"
+        )
         self.url = remote.as_uri()
         self.pin(commit, owl_testing.MARKERS_MANIFEST_SHA256)
         steps = self.steps(ready())
         self.assertTrue(steps["text mirror"].ok, steps["text mirror"].detail)
-        self.assertIn("46 entries", steps["text mirror"].detail)
+        self.assertIn("53 entries", steps["text mirror"].detail)
 
     def test_a_pin_whose_manifest_does_not_match(self) -> None:
         self.pin(self.commit, "1" * 64)

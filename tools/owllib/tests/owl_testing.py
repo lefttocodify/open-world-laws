@@ -13,18 +13,25 @@ fixtures/texts-82fc4de/ holds the same files as the mirror held them at commit
 its lines texts-snapshot-entry/1: it shows that the reader still reads the first
 versions.
 
-fixtures/texts-markers/ holds the files of fixtures/texts and five snapshot files
-more, with its parts moved to texts-manifest-jurisdiction/4, as the mirror's own are
-at commit da24ebd; its snapshot lines follow texts-snapshot-entry/3. Three of the
-five are Zedland's archives-act/6, copied byte for byte from that commit, with the
-lines that list them there: a wording, a marker, then a wording. Its one file of cut
+fixtures/texts-markers/ holds the files of fixtures/texts and ten snapshot files
+more, with its parts moved to texts-manifest-jurisdiction/5, as the mirror's own are
+at commit 1a74568; its lines follow texts-snapshot-entry/4, texts-norm-entry/2 and
+texts-cut-entry/2, and those written under the versions before still read. Three of
+the ten are Zedland's archives-act/6, copied byte for byte from commit da24ebd, with
+the lines that list them there: a wording, a marker, then a wording. A file of cut
 entries is copied from that commit too: the record of the Archives Act, ZZ-A-2024-12,
 which lists the wording of archives-act/6 that the marker stands for, which the page
-gives for 2026-01-01, and archives-act/7, which the cut left out whole. Two snapshot
-files were made up for these tests and are in no commit of the mirror:
-archives-act/8, a wording, then a marker as its last version, which the record does
-not list. No commit of the mirror holds the whole fixture, so its pin
-names the commit it was made from, with the hash of its own manifest.json.
+gives for 2026-01-01, and archives-act/7, which the cut left out whole. Five are the
+Lighthouses Act, ZZ-A-1976-5, copied byte for byte from commit 1a74568 with the lines
+that list them there, its norm entry and its cut entry: a norm held as its gazette
+first published it. lighthouses-act/1 is a wording, then a marker from the day of the
+change its record lists; lighthouses-act/2 is a marker from the norm's first day,
+which a correction of errors corrected; and lighthouses-act/3 is a wording, then a
+marker from the day of its repeal. Two snapshot files were made up for these tests
+and are in no commit of the mirror: archives-act/8, a wording, then a marker as its
+last version, which the record does not list. No commit of the mirror holds the whole
+fixture, so its pin names the commit it was last moved to, with the hash of its own
+manifest.json.
 """
 
 from __future__ import annotations
@@ -68,15 +75,15 @@ FIRST_VERSIONS = FIXTURES / "texts-82fc4de"
 FIRST_VERSIONS_MANIFEST_SHA256 = "da3f00da6b3cb7946dd3d3aa817806f17e40a57f8a29b23acd7e5c32527701a3"
 FIRST_VERSIONS_SNAPSHOTS = snapshot_files(FIRST_VERSIONS)
 
-# The fixture with markers and cut entries, in version 4, made from commit da24ebd and
-# fixtures/texts.
+# The fixture with markers, cut entries and first-published wordings, in version 5,
+# made from commits da24ebd and 1a74568 and fixtures/texts.
 MARKERS = FIXTURES / "texts-markers"
-MARKERS_MANIFEST_SHA256 = "efa3c5cb738a2c8e36c4de9076f8282c091878a82093f4a25d1266dae0a5bda2"
+MARKERS_MANIFEST_SHA256 = "2fb86fda5600edef17edd92d34339c3f70e9f93e3428db6a50128618985015e0"
 MARKERS_PIN = Pin(
     repo="lefttocodify/open-world-texts",
-    commit="da24ebdf7c6fcb5a404e8bd1fad1172576783572",
+    commit="1a74568e4c3db6a26e34649345a2cf99fe8ce8f0",
     manifest_sha256=MARKERS_MANIFEST_SHA256,
-    pinned_at="2026-12-11T14:08:14Z",
+    pinned_at="2026-12-11T17:00:00Z",
 )
 MARKERS_SNAPSHOTS = snapshot_files(MARKERS)
 # A marker between two wordings of archives-act/6, and the wordings on either side.
@@ -90,6 +97,16 @@ LAST_MARKER = "ZZ/archives-act/8@2026-07-01.en.md"
 # that its cut left out whole.
 ARCHIVES_ACT = "ZZ-A-2024-12"
 LEFT_OUT_WHOLE = "archives-act/7"
+# The Lighthouses Act, held as its gazette first published it: section 1, on keepers,
+# a wording until the marker from the day of the change its record lists; section 2, a
+# marker from the first day, which a correction of errors corrected; and section 3, on
+# fog signals, a wording until the marker from the day its repeal took effect.
+LIGHTHOUSES_ACT = "ZZ-A-1976-5"
+KEEPERS = "ZZ/lighthouses-act/1@1976-03-01.en.md"
+KEEPERS_CHANGED = "ZZ/lighthouses-act/1@1982-05-10.en.md"
+CORRECTED = "ZZ/lighthouses-act/2@1976-03-01.en.md"
+FOG_SIGNALS = "ZZ/lighthouses-act/3@1976-03-01.en.md"
+FOG_SIGNALS_REPEALED = "ZZ/lighthouses-act/3@1990-01-01.en.md"
 AUTHOR = "Test Author"
 AUTHOR_EMAIL = "test@example.org"
 # Reports of the lint, from the examples of its contract: one that passed, and one that
