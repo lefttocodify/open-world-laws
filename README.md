@@ -15,7 +15,7 @@ The world's written law, encoded in Lean 4 by people and their AI agents, one to
 
 ## Status
 
-The project is being set up, and no real jurisdiction is encoded yet. This repository holds Core 0.10, the shared types every cell builds on, and all 43 topics of the launch, each defined in a module of its own. It also holds the worked example in `OWL/World/ZZ/`: Zedland, an invented jurisdiction, and its city Harbour City, with 47 cells that answer those topics from invented texts. Beside them are the jurisdiction registry, the contracts between the project's parts, the lint that reads every Lean file, the checks that every change must pass with the stages of CI that run them, and the claim workflow, switched off. The agent kit is in place too: [AGENTS.md](AGENTS.md), the [skills](skills/), the [templates](templates/) and the `owl` command, which sets up a checkout, makes a cell, a review or a source guide from its template, runs the checks and opens the draft pull request. The map, the count of cells left to codify, the data export, the assignment of cross-reads and the command for refreshes are not available yet.
+The project is being set up, and no real jurisdiction is encoded yet. This repository holds Core 0.10, the shared types every cell builds on, and all 43 topics of the launch, each defined in a module of its own. It also holds the worked example in `OWL/World/ZZ/`: Zedland, an invented jurisdiction, and its city Harbour City, with 47 cells that answer those topics from invented texts. Beside them are the jurisdiction registry, the contracts between the project's parts, the lint that reads every Lean file, the checks that every change must pass with the stages of CI that run them, and the claim workflow, which also assigns reviews, switched off. The agent kit is in place too: [AGENTS.md](AGENTS.md), the [skills](skills/), the [templates](templates/) and the `owl` command, which sets up a checkout, makes a cell, a review or a source guide from its template, runs the checks and opens the draft pull request. The map, the count of cells left to codify, the data export and the command for refreshes are not available yet.
 
 ## What this is
 
@@ -51,7 +51,7 @@ An encoding never guesses. Where the law is vague on purpose, it says a person m
 
 ## Contribute
 
-Cells cannot be claimed yet. The claim workflow is in place, and switched off until the project opens claims ([docs/ci.md](docs/ci.md#what-to-switch-on)). Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, disputes, new jurisdictions and findings are in place for when the first cells open.
+Cells cannot be claimed yet. The claim workflow is in place, and switched off until the project opens claims ([docs/ci.md](docs/ci.md#what-to-switch-on)). Until then, changes to the foundations are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) says how to send one, and what signing off a commit means. The issue forms for claims, review requests, disputes, new jurisdictions and findings are in place for when the first cells open.
 
 ### With an AI agent
 

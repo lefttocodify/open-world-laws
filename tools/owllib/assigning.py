@@ -1,0 +1,62 @@
+"""owl review-next: asking for a cell to review, from the reader's side.
+
+It opens a review request in the form the review form writes, with the form's
+commitments ticked in the account owner's name and the maintainers' fields left
+empty. The review workflow assigns the cell, or says why it cannot, in a comment on
+the request. The reader does not choose the cell.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Callable
+
+from owllib import assignments, claims
+from owllib.assignjob import is_request_data, request_from
+from owllib.github import GitHub
+
+Write = Callable[[str], None]
+FAILED = 1
+COMMITMENTS = (
+    "I will list my provisions and write my cases from the law's text before I read the "
+    "cell's encoding, cases or notes.",
+    "I will sign off every commit, and I will read the pull request myself before I mark it "
+    "ready for review.",
+    "If I cannot finish, I will close this issue and say why.",
+)
+
+
+def request_body() -> str:
+    """Return the body of a review request, as the review form writes it."""
+    ticked = "\n".join(f"- [X] {commitment}" for commitment in COMMITMENTS)
+    empty = "".join(f"### {label}\n\n{claims.NO_RESPONSE}\n\n" for label in assignments.FIELDS)
+    return f"### Before you ask\n\n{ticked}\n\n{empty}".rstrip("\n") + "\n"
+
+
+def review_next(github: GitHub, write: Write = print) -> int:
+    """Ask for a cell to review, unless the account has a request open already."""
+    login = github.login()
+    mine = [
+        request_from(item)
+        for item in github.issues("open")
+        if is_request_data(item)
+        and str((item.get("user") or {}).get("login") or "").lower() == login.lower()
+    ]
+    if mine:
+        request = mine[0]
+        state = "assigned" if request.outcome == assignments.ASSIGNED else "waiting"
+        write(
+            f"owl review-next: #{request.number}, your review request, is open and {state}; "
+            "an account holds one at a time"
+        )
+        return FAILED
+    write("Asking in your name, with the review form's commitments:")
+    for commitment in COMMITMENTS:
+        write(f"  - {commitment}")
+    issue = github.create_issue(assignments.TITLE, request_body())
+    number = issue["number"]
+    write(str(issue["html_url"]))
+    write(
+        "The review workflow assigns a cell in a comment there, or says why it cannot. Then "
+        f'run `tools/owl review <cell id> --assignment {number} --model "<agent and model>"`.'
+    )
+    return 0
