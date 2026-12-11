@@ -184,7 +184,7 @@ The claim workflow, `claims.yml`, also runs the review job (`jobs.py reviews`, w
 
 It assigns an account that holds GOVERNANCE.md's Reviewer role, with the numbers as named constants in `owllib.assignments`, or one that `OWL_INVITED` lists. Two parts of the rule wait:
 
-- whether a cell is partial is a flag of the export, which is not built. Until it is, no merged cell counts toward the role.
+- whether a cell is partial is a flag of the export, which the review job does not read yet. Until it does, no merged cell counts toward the role.
 - whether a review stands is the ledger's to say, and no job writes the ledger yet. Until one does, no review counts toward it.
 
 So today the job assigns only invited accounts, and its refusal says so. Until the ledger records who wrote each cell, a cell's author is the author of the pull request that merged the commit that added its `cell.toml`; the ledger replaces this once it does. That an issue assigned a review to the account that opens its pull request is not checked yet: the review check flags each new review for a person, and the verdict can read the marker once it checks it.

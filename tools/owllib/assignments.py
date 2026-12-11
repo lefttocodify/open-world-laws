@@ -29,8 +29,9 @@ numeric id the repository variable OWL_INVITED lists, cross-reads pilot cells wi
 it, and 2 of its reviews that stand earn it the role. Every merged cell of real law
 counts as a pilot cell while the beta lasts. Two parts of the rule cannot be read yet:
 
-- whether a cell is partial is a flag of the export, which is not built. Until it
-  is, no merged cell counts toward the role, and only invited accounts are assigned.
+- whether a cell is partial is a flag of the export, which the review job does not
+  read yet. Until it does, no merged cell counts toward the role, and only invited
+  accounts are assigned.
 - whether a review stands is the ledger's to say, and no job writes the ledger yet.
   Until one does, no review counts toward the role.
 
@@ -165,7 +166,7 @@ class MergedCell:
 
     merged_at: datetime
     partial: bool | None = None
-    """Whether the cell is partial; None until the export says."""
+    """Whether the cell is partial; None while the job does not read the export's flag."""
 
 
 @dataclass(frozen=True)
@@ -354,8 +355,8 @@ def counted_days(cells: Iterable[MergedCell]) -> int:
 def reviewer_refusal(standing: Standing, now: datetime) -> str | None:  # noqa: PLR0911
     """Say why an account does not hold the Reviewer role, or return None when it does.
 
-    A merged cell counts only once the export says that it is not partial, and a
-    review only once the ledger says that it stands; neither says anything yet.
+    A merged cell counts only once the export's flag says that it is not partial, and a
+    review only once the ledger says that it stands; the job reads neither yet.
     """
     if standing.standing_reviews is not None and standing.standing_reviews >= EARNED_REVIEWS:
         return None
@@ -377,8 +378,8 @@ def reviewer_refusal(standing: Standing, now: datetime) -> str | None:  # noqa: 
         return None
     if any(cell.partial is None for cell in merged):
         return (
-            "the role counts merged cells that are not partial, and whether a cell is "
-            "partial is not known until the export is built, so none counts yet"
+            "the role counts merged cells that are not partial, and this job does not "
+            "read yet which cells the export marks partial, so none counts yet"
         )
     return (
         f"the role needs {REVIEWER_CELLS} merged cells that are not partial, merged on at "

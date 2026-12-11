@@ -243,7 +243,7 @@ class Reviewer(unittest.TestCase):
 
     def test_whether_a_cell_is_partial_is_not_known_yet(self) -> None:
         comment = self.refusal(Standing(ago(90), (MergedCell(ago(5)), MergedCell(ago(9)))))
-        self.assertIn("not known until the export is built, so none counts yet", comment)
+        self.assertIn("which cells the export marks partial, so none counts yet", comment)
 
     def test_partial_cells_do_not_count(self) -> None:
         merged = (MergedCell(ago(5), partial=True), MergedCell(ago(9), partial=False))

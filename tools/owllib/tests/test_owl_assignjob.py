@@ -202,7 +202,7 @@ class Assigning(Job):
         self.assertEqual(self.fake.labels(number), {"review", assignments.REFUSED})
         self.assertEqual(self.fake.issues[number]["state_reason"], claims.NOT_PLANNED)
         comment = self.fake.comments[number][-1]["body"]
-        self.assertIn("whether a cell is partial is not known until the export is built", comment)
+        self.assertIn("does not read yet which cells the export marks partial", comment)
         self.assertIn("for now, only invited accounts are", comment)
 
     def test_a_young_account_is_told_its_age(self) -> None:
