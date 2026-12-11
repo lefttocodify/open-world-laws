@@ -541,7 +541,7 @@
       "required": ["case", "per_week"],
       "properties": {
         "case": {
-          "description": "The constructor, in kebab case: hour, day, working-day, week, month or year.",
+          "description": "The constructor, in kebab case: hour, day, working-day, unqualified-day, week, month or year. unqualified-day is a day as the text counts it, where neither the text nor a provision the cell cites says whether it is a calendar day or a working day.",
           "type": "string",
           "pattern": "^[a-z]+(-[a-z]+)*$"
         },

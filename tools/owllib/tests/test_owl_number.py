@@ -40,6 +40,10 @@ class Figures(unittest.TestCase):
             ),
             "ratio": (amount("ratio", num=1, den=2, bound=None), [(Fraction(1, 2), "")]),
             "duration": (amount("duration", count=20, unit=week), [(Fraction(20), "")]),
+            "days as counted": (
+                amount("duration", count=15, unit=lintreport.Unit("unqualified-day", None)),
+                [(Fraction(15), "")],
+            ),
             "age": (amount("age", years=18, months=0), [(Fraction(18), "")]),
             "age and months": (
                 amount("age", years=16, months=6),
