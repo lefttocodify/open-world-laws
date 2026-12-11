@@ -14,9 +14,23 @@ open OWL {{topic_module}}
 /-
 Write the law here, then delete this comment. `writeTheCitation` and `writeTheOutcome` mark
 where it goes, and the lint names each of them until it is written: a `def` of type `Cite` for
-each provision the rule rests on, its quote copied from the snapshot in the text mirror, or an
-`abbrev` of the searches where the text says nothing; the outcome the text gives; a version for
-each wording in force; and each exception the text makes. docs/cells.md shows each shape.
+each provision the rule rests on, its quote copied from the snapshot in the text mirror; the
+outcome the text gives; a version for each wording in force; and each exception the text makes.
+docs/cells.md shows each shape.
+
+Where the text says nothing and the topic says that silence is "no rule", the branch cites
+nothing and rests on the searches, declared once with `abbrev`, as "An answer resting on
+searches" in docs/cells.md shows:
+
+    /-- Where the law was searched, and for what. -/
+    abbrev searches : List String :=
+      ["text mirror, <folder> at <pinned commit>, <what was read>: <the words searched for>"]
+
+The branch then has these two lines in place of its `basis`, and its outcome is
+`.noRule searches []`:
+
+        basis := []
+        searched := searches
 -/
 
 /-- The rule from {{covers_from}}. -/
