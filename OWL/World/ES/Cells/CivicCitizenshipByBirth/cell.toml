@@ -1,0 +1,9 @@
+# Spain's citizenship-by-birth cell. Article 17 of the Civil Code, and articles 11.1 and 14 and
+# the repealing provision of the Constitution.
+schema = "cell-toml/1"
+id = "ES:civic.citizenship.by-birth"
+topic = "civic.citizenship.by-birth"
+topic_version = 1
+covers_from = "1978-12-29"
+languages = ["es"]
+needs = []
