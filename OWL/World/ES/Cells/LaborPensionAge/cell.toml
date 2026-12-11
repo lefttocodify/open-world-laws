@@ -1,0 +1,9 @@
+# Spain's pension-age cell. The General Social Security Act of 2015, articles 205, 206 and
+# 206 bis and its fourth and seventh transitional provisions.
+schema = "cell-toml/1"
+id = "ES:labor.pension-age"
+topic = "labor.pension-age"
+topic_version = 1
+covers_from = "2016-01-02"
+languages = ["es"]
+needs = []
