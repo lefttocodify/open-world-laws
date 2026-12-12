@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.parties.pluralism",
   "level": "L1",
-  "revision": 1,
+  "revision": 2,
   "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T16:40:41Z",
+  "last_checked": "2026-12-11T20:47:41Z",
   "review_due": null,
   "revisions": [
     {
@@ -169,6 +169,169 @@
       "sources_commit": "35a15541387989ceae1f6b98f7b0f18233c7c7a8",
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "8981746ee2c85a1577591418fe684dd22ed61fb2",
+      "merged_at": "2026-12-11T20:47:41Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-6",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1995-25444/articulo-515",
+          "version": "2000-02-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1995-25444/articulo-515",
+          "version": "2010-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-1",
+          "version": "2002-06-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-1",
+          "version": "2015-04-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-10",
+          "version": "2002-06-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-10",
+          "version": "2015-04-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-12",
+          "version": "2002-06-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-12-bis",
+          "version": "2015-04-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-2",
+          "version": "2002-06-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-3",
+          "version": "2002-06-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-3",
+          "version": "2015-04-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-4",
+          "version": "2015-04-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-9",
+          "version": "2002-06-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2002-12756/articulo-9",
+          "version": "2015-04-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:58Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -195,6 +358,19 @@
       "commit": "3ae8289bb33b1a5a7f9d5dd15d54cab086a85c58",
       "agent": null,
       "model": "Claude Fable 5.2",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "8981746ee2c85a1577591418fe684dd22ed61fb2",
+      "agent": null,
+      "model": "Claude Opus 5.5",
       "date": "2026-12-11",
       "withdrawn": null
     }
