@@ -13,7 +13,8 @@ Each merge gives a new cell file from the old one:
 - a new cell, a refresh, an amendment or a migration makes a new revision, which
   starts at L1, one reading. It records every snapshot the revision cites, as the
   mirror records it, and whether the revision settles some answer, as the export
-  read it;
+  read it. Where the export read the cell at a later commit, because a later merge
+  changed it before its revision was recorded, the revision names that commit;
 - a review keeps the revision and raises its level: to L2 when the reviewer did not
   write the revision, and to L3 when that reviewer is a named expert. It records again
   whether the revision settles some answer, since a need another cell fills can change
@@ -33,8 +34,9 @@ maintainer's command (owllib.ledgerjob):
 After each export, the firsts the board shows are recorded once (`new_firsts`), so that a
 later change to the board never takes one away.
 
-Nothing creates the branch yet. Until it exists, the writer has nowhere to write and
-says so.
+The repository's owner creates the branch, with no history, and protects it so that only
+the project's GitHub App can push to it (docs/opening.md). Until it exists, the writer has
+nowhere to write and says so.
 """
 
 from __future__ import annotations
@@ -169,7 +171,10 @@ class Merge:
     None for a review, which adds credit and a level to the newest revision. `settles`
     is what the export, run after the merge, says of the cell: whether some branch of
     its rule settles an answer. `sources` is every snapshot a new revision cites; a
-    review brings none, since the revision keeps its own.
+    review brings none, since the revision keeps its own. `sources_commit` is the later
+    commit of main whose files the sources were read at, when a later merge had changed
+    the cell's Lean files, or those of a cell it needs, before the revision was recorded;
+    None when they are the revision's own.
     """
 
     cell: str
@@ -182,6 +187,7 @@ class Merge:
     sources: tuple[Cited, ...] = ()
     correction: str | None = None
     review_due: str | None = None
+    sources_commit: str | None = None
 
 
 @dataclass(frozen=True)
@@ -303,6 +309,11 @@ def _source_problems(revisions: Sequence[Mapping[str, Any]]) -> list[str]:
         ]
         if keys != sorted(set(keys)):
             found.append(f"revision {entry['revision']}'s sources are not sorted, once each")
+        if entry["sources_commit"] == entry["commit"]:
+            found.append(
+                f"revision {entry['revision']} names its own commit as where its sources were "
+                "read later"
+            )
     return found
 
 
@@ -587,6 +598,7 @@ def revised(revisions: list[Record], merge: Merge) -> int:
             "level": L1,
             "correction": merge.correction,
             "sources": [cited.record() for cited in sorted(merge.sources, key=Cited.key)],
+            "sources_commit": merge.sources_commit,
             "settles": merge.settles,
             "withdrawn": None,
         }
@@ -604,7 +616,7 @@ def reviewed(before: Record | None, merge: Merge) -> int:
         raise LedgerError(f"{merge.cell} is not in the ledger, so there is nothing to review")
     if any(credit.role not in REVIEWS for credit in merge.credits):
         raise LedgerError("a review credits reviewers, experts and second models only")
-    if merge.sources:
+    if merge.sources or merge.sources_commit is not None:
         raise LedgerError("a review keeps the revision's sources, so it brings none")
     number = int(before["revision"])
     before["revisions"][number - 1]["settles"] = merge.settles

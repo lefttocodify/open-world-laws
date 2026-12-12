@@ -20,6 +20,8 @@ REGULAR = "100644"
 EXECUTABLE = "100755"
 SYMLINK = "120000"
 SUBMODULE = "160000"
+EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+"""The id of a tree with no file, which git reads without storing it."""
 REVISION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/@{}^~-]*")
 AUTHOR_RE = re.compile(r"author (?P<name>.*) <(?P<email>[^<>]*)> [0-9]+ [+-][0-9]{4}")
 

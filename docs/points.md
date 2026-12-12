@@ -25,7 +25,7 @@ A revision is settled at L2 when a cross-read by someone who did not write it ta
 ## When points are paid
 
 - Points are pending from the day the ledger records the work, and paid from the day the rule's condition is met. The board shows both, and only paid points set its order.
-- A refresh or an amendment starts a new revision at L1. Points already paid stay paid; the new revision's writer and its cross-reader wait for its own review.
+- A refresh or an amendment of any kind, even one that changes only `NOTES.md`, starts a new revision at L1, so a cell at L2 goes back to L1 until the new revision is cross-read. Points already paid stay paid; the new revision's writer and its cross-reader wait for its own review. A maintainer does not merge an amendment that changes nothing of substance.
 - A dispute is pending while it is open. A maintainer records it once a steward or maintainer has checked that it is specific and cites text, and records the decision.
 - The points are computed again from the whole ledger each time, so a change to the formula applies to past work too.
 

@@ -163,7 +163,7 @@ Do this in a maintenance pull request.
 Create it with these repository permissions, and no others: Contents, read and write; Pull requests, read and write. Install it on this repository only.
 
 - Do: put its client id and its private key in the environment `trusted`, as `APP_CLIENT_ID` and `APP_PRIVATE_KEY`. Use `gh secret set APP_CLIENT_ID --repo lefttocodify/open-world-laws --env trusted` for the id, and the same command for the key, reading it from its file with `< <file>`.
-- Check: `gh secret list --repo lefttocodify/open-world-laws --env trusted` lists both names. Only the `merge` job of `verdict.yml` reads them, once `OWL_AUTOMERGE` is `on` (step 20); the ledger's job will read them too.
+- Check: `gh secret list --repo lefttocodify/open-world-laws --env trusted` lists both names. Only two jobs read them: the `merge` job of `verdict.yml`, once `OWL_AUTOMERGE` is `on` (step 20), and the last step of the `ledger` job of `publish.yml` (step 18).
 - Undo: `gh secret delete <name> --repo lefttocodify/open-world-laws --env trusted`, then uninstall or delete the App. After any suspected leak, rotate the key from the App's settings.
 
 ### 17. The upload of the data
@@ -175,15 +175,50 @@ Create it with these repository permissions, and no others: Contents, read and w
 
 ### 18. The ledger branch
 
-The job that writes the ledger, and the format it writes, `ledger/1`, are being built. Step 6 of [ci.md](ci.md#what-to-switch-on) gives the order:
+The `ledger` job of `publish.yml` records in the ledger what merged on `main`, and pushes it with a token of the App ([ci.md](ci.md#the-ledger)). It needs no variable: it writes once the branch `ledger` exists, and until then it says that there is none. Do these three steps in order, and only once that job is on `main`: an older `main` cannot read a ledger with no file, and every job that reads the ledger then fails, on pull requests too.
 
-1. create `ledger` as a branch with no history;
-2. protect it so that only the App can push;
-3. add the job.
+First, create the branch as one commit with no parent and no file. Run this in a new shell, with the git credentials you push to GitHub with. Keep the braces in `${commit}`: in zsh, `$commit:refs` would not name the branch.
 
-Follow the steps that come with that job's pull request.
+```sh
+cd "$(mktemp -d)" && git init --quiet
+commit=$(git commit-tree "$(git hash-object -w -t tree /dev/null)" -m "ledger: start")
+git push https://github.com/lefttocodify/open-world-laws.git "${commit}:refs/heads/ledger"
+```
 
-- Check: once the branch exists, the review job's next run says that it reads the ledger, at the branch's commit.
+- Check: `gh api repos/lefttocodify/open-world-laws/commits/ledger --jq '[.commit.tree.sha, (.parents | length)]'` prints `["4b825dc642cb6eb9a060e54bf8d69288fbee4904",0]`, the empty tree and no parent.
+- Undo: undo the next step, if it is done, then `gh api -X DELETE repos/lefttocodify/open-world-laws/git/refs/heads/ledger`.
+
+Second, add the ruleset that lets only the App write to the branch. Branch protection would not do: GitHub lets an account with admin permission push to a branch whose pushes it restricts. 6163419 is the id of the project's App, `open-world-laws-bot`.
+
+```sh
+gh api -X POST repos/lefttocodify/open-world-laws/rulesets --input - <<'EOF'
+{
+  "name": "ledger: only the project's App writes",
+  "target": "branch",
+  "enforcement": "active",
+  "conditions": {"ref_name": {"include": ["refs/heads/ledger"], "exclude": []}},
+  "rules": [{"type": "update"}, {"type": "deletion"}, {"type": "non_fast_forward"}],
+  "bypass_actors": [{"actor_id": 6163419, "actor_type": "Integration", "bypass_mode": "always"}]
+}
+EOF
+```
+
+- Check: `gh api repos/lefttocodify/open-world-laws/rules/branches/ledger --jq 'map(.type)'` prints `["update","deletion","non_fast_forward"]`.
+- Check: a maintainer's own push is declined. In the same shell as the first step:
+
+  ```sh
+  refused=$(git commit-tree "${commit}^{tree}" -p "${commit}" -m "ledger: refused")
+  git push https://github.com/lefttocodify/open-world-laws.git "${refused}:refs/heads/ledger"
+  ```
+
+  GitHub answers `Cannot update this protected ref`. If it accepts the push, undo both steps and start again.
+- Undo: `gh api -X DELETE repos/lefttocodify/open-world-laws/rulesets/<id>`, with the id that `gh api repos/lefttocodify/open-world-laws/rulesets --jq '.[] | select(.name | startswith("ledger")).id'` prints.
+
+Third, start the publish stage by hand, so that its first run records everything merged so far: `gh workflow run publish.yml --repo lefttocodify/open-world-laws --ref main`.
+
+- Check: the summary of the run's `ledger` job lists what it recorded and what it left out, and why, and `git ls-remote https://github.com/lefttocodify/open-world-laws.git refs/heads/ledger` no longer prints the commit of the first step.
+- Check: the review job's next run says that it reads the ledger, at the branch's commit. While the branch holds no cell, it says so, and reads `main` alone.
+- Undo: undo the second step, then the first. The ledger is then gone, and the next run writes none; the data files say that each cell's level is unknown, as they did before.
 
 ## What stays off
 

@@ -1,6 +1,6 @@
 # Amendment
 
-<!-- One merged cell's folder, to fix an error that a review, a dispute or an audit found. -->
+<!-- One merged cell's folder, to fix an error that a review, a dispute or an audit found. An amendment of any kind, even to NOTES.md alone, starts a new revision at L1: a cell at L2 goes back to L1 until the new revision is cross-read. -->
 
 ## Cell
 

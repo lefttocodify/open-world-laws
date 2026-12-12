@@ -152,6 +152,35 @@ def read_board(path: Path) -> dict[str, Any]:
     return board
 
 
+NO_FIRST = "The board shows no first that the ledger does not record."
+
+
+def found_firsts(
+    files: Mapping[str, Record], board: Mapping[str, Any]
+) -> tuple[dict[str, Record], str] | None:
+    """Return the files that record the firsts a board shows and the ledger does not, and why.
+
+    `files` is every file of the ledger, by path. It returns None when there is no such first.
+
+    Raises:
+        LedgerError: a file breaks a rule.
+    """
+    records = {
+        record["cell"]: record
+        for path, record in files.items()
+        if path.startswith(f"{ledger.FOLDER}/")
+    }
+    found = ledger.new_firsts(board, records)
+    if not found:
+        return None
+    changed: dict[str, Record] = {}
+    for first in found:
+        path = ledger.path_for(first.cell)
+        changed[path] = ledger.reached(changed.get(path, records[first.cell]), first)
+    named = ", ".join(f"{first.first} {first.cell}" for first in found)
+    return changed, f"ledger: firsts: {named}"
+
+
 def firsts(root: Path, board: Mapping[str, Any]) -> Written:
     """Record the firsts a board shows that no file of the ledger records yet.
 
@@ -161,17 +190,7 @@ def firsts(root: Path, board: Mapping[str, Any]) -> Written:
     files = _files(root)
     if files is None:
         return Written(None, NO_BRANCH)
-    records = {
-        record["cell"]: record
-        for path, record in files.items()
-        if path.startswith(f"{ledger.FOLDER}/")
-    }
-    found = ledger.new_firsts(board, records)
-    if not found:
-        return Written(None, "The board shows no first that the ledger does not record.")
-    changed: dict[str, Record] = {}
-    for first in found:
-        path = ledger.path_for(first.cell)
-        changed[path] = ledger.reached(changed.get(path, records[first.cell]), first)
-    named = ", ".join(f"{first.first} {first.cell}" for first in found)
-    return _commit(root, changed, f"ledger: firsts: {named}")
+    found = found_firsts(files, board)
+    if found is None:
+        return Written(None, NO_FIRST)
+    return _commit(root, *found)

@@ -218,6 +218,12 @@ def blockOf (place : Place) (topic : String) : Option String :=
 def tierRank (tier : String) : Nat :=
   if tier == "official" then 0 else if tier == "official-transcribed" then 1 else 2
 
+/-- A revision of the ledger as cell/1 writes it: every key but `sources_commit`, the later commit
+of `main` at which the trusted stage read the revision's sources, which only the ledger keeps. -/
+def cellRevision : Json → Json
+  | .obj fields => Json.mkObj (fields.toArray.filter (·.1 != "sources_commit")).toList
+  | other => other
+
 /-- A merged cell, with what the inputs say about it. -/
 structure Merged where
   /-- What running it gave. -/
@@ -277,9 +283,9 @@ def delegatedTo (m : Merged) : Array String :=
 def ledgerField (m : Merged) (key : String) : Json :=
   (m.entry.map (field · key)).getD .null
 
-/-- Its revisions, as the ledger records them. -/
+/-- Its revisions, as the ledger records them and cell/1 writes them. -/
 def revisions (m : Merged) : Array Json :=
-  (m.entry.map (items · "revisions")).getD #[]
+  ((m.entry.map (items · "revisions")).getD #[]).map cellRevision
 
 /-- Its newest revision, as the ledger records it. -/
 def newest (m : Merged) : Option Json :=
