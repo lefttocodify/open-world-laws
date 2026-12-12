@@ -1,0 +1,61 @@
+{
+  "schema": "ledger/1",
+  "cell": "ES:gov.powers.veto",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "1c07a1104f0f6c68cb075af5fd39de404f6845a6",
+  "last_checked": "2026-12-11T08:58:21Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "853e98196e5b31f46f8169b472851faf5bd2375c",
+      "merged_at": "2026-12-11T08:58:21Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-56",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-91",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "853e98196e5b31f46f8169b472851faf5bd2375c",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
