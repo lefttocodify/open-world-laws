@@ -1,0 +1,71 @@
+{
+  "schema": "ledger/1",
+  "cell": "ES:civic.age-of-criminal-responsibility",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
+  "last_checked": "2026-12-11T22:07:42Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "73fcae05fcb2be210e3ccc415f036bd2fde2fa0e",
+      "merged_at": "2026-12-11T22:07:42Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1995-25444/articulo-19",
+          "version": "2001-01-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2000-641/articulo-1",
+          "version": "2001-01-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:52Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2000-641/articulo-3",
+          "version": "2001-01-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:52Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "73fcae05fcb2be210e3ccc415f036bd2fde2fa0e",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
