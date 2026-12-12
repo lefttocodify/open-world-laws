@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:labor.pension-age",
   "level": "L1",
-  "revision": 1,
+  "revision": 2,
   "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T18:38:36Z",
+  "last_checked": "2026-12-11T21:21:51Z",
   "review_due": null,
   "revisions": [
     {
@@ -89,6 +89,89 @@
       "sources_commit": "35a15541387989ceae1f6b98f7b0f18233c7c7a8",
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "8ff5aa28488e035d7c8aaf4a6bb3db8bf0a7f685",
+      "merged_at": "2026-12-11T21:21:51Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11724/articulo-205",
+          "version": "2016-01-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:20:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11724/articulo-206",
+          "version": "2016-01-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:20:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11724/articulo-206",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:20:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11724/articulo-206-bis",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:20:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11724/disposicion-transitoria-cuarta",
+          "version": "2016-01-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:20:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11724/disposicion-transitoria-cuarta",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:20:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11724/disposicion-transitoria-septima",
+          "version": "2016-01-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:20:49Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -100,6 +183,19 @@
       },
       "revision": 1,
       "commit": "363b6cb860b783c760890b20ae8256e02b466c9f",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "8ff5aa28488e035d7c8aaf4a6bb3db8bf0a7f685",
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
