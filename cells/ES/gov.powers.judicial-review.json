@@ -4,7 +4,7 @@
   "level": "L1",
   "revision": 1,
   "texts_commit": "a23bcefb89319047e8730dd47271fc967a5c5a7c",
-  "last_checked": "2026-12-11T11:02:42Z",
+  "last_checked": "2026-12-11T11:27:22Z",
   "review_due": null,
   "revisions": [
     {
@@ -242,6 +242,19 @@
       "commit": "d302bc598d4520e4b6424862d08f48bfcacbee5e",
       "agent": null,
       "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "837d3ec23de48f9287293992eca73d3fbbf0807b",
+      "agent": null,
+      "model": "Claude Fable 5.2",
       "date": "2026-12-11",
       "withdrawn": null
     }
