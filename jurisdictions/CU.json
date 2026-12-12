@@ -1,0 +1,19 @@
+{
+  "schema": "ledger-jurisdiction/1",
+  "jurisdiction": "CU",
+  "work": [
+    {
+      "kind": "source-guide",
+      "publisher": null,
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "commit": "c0b963ab2338fa94f4546df5b6cb74568e90d2fc",
+      "merged_at": "2026-12-12T06:37:54Z",
+      "agent": "Codex",
+      "model": "GPT-6",
+      "withdrawn": null
+    }
+  ]
+}
