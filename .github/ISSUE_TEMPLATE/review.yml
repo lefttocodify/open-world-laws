@@ -6,13 +6,15 @@ body:
   - type: markdown
     attributes:
       value: >-
-        A cross-read is a second reading of a merged cell, by an account that did not write it,
-        from the law's text before the reader opens the cell's encoding. The review workflow
-        assigns the merged cell of real law that has waited longest for one, and you do not
-        choose it. An account holds one assignment at a time. An assignment lapses after 7 days
-        without activity, and after 21 days in all. In the closed beta, only invited accounts
-        are assigned: the workflow cannot yet read all of the Reviewer role's rule in
-        GOVERNANCE.md.
+        A cross-read is a second reading of a merged cell, by an account that did not write the
+        revision it reads, from the law's text before the reader opens the cell's encoding. The
+        review workflow assigns the merged cell of real law that has waited longest for one, and
+        you do not choose it. It assigns an account at least 60 days old, or one that holds the
+        Reviewer role, as GOVERNANCE.md says. An account holds at most 2 assignments at a time.
+        An assignment lapses after 7 days without activity, and after 21 days in all, but not
+        while your pull request for the review is ready with no required check failed, or while
+        a dispute you opened on the cell is open. If you find a fault in the cell, open a
+        dispute rather than amending it.
   - type: checkboxes
     id: terms
     attributes:

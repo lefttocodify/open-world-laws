@@ -31,7 +31,9 @@
 #   report, takes the lean job's result and the mutants job's word, gives the
 #   pull request the label of the kind it declares, and sets the commit status.
 #   A word from mutants can make a pull request wait for a person, never fail.
-#   It can write commit statuses and labels, nothing else.
+#   On a review, it reads the review request that assigned each cross-read, and
+#   fetches the ledger branch, if there is one, for a dual-model reading's cell.
+#   It can write commit statuses and labels, and read issues, nothing else.
 # - merge turns automatic merge on or off with the project's GitHub App, as the
 #   verdict decided. It runs only once the repository variable OWL_AUTOMERGE is
 #   "on", in the protected environment "trusted" that holds the App's secrets.
@@ -173,6 +175,7 @@ jobs:
       contents: read # check out main
       statuses: write # set the commit status "verdict" on the pull request's head
       pull-requests: write # give the pull request the label of its kind
+      issues: read # read the review request that assigned a cross-read
     outputs:
       automatic: ${{ steps.verdict.outputs.automatic }}
     steps:

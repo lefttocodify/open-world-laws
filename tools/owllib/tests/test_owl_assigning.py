@@ -35,23 +35,37 @@ class ReviewNext(unittest.TestCase):
         self.assertIn(issue["html_url"], self.output)
         self.assertIn("--assignment 1 ", self.output[-1])
 
-    def test_one_request_at_a_time(self) -> None:
+    def test_a_request_that_waits_is_decided_first(self) -> None:
         self.fake.add_issue(assignments.TITLE, author="ana", labels=["review"])
         self.assertEqual(assigning.review_next(self.fake.github(), self.output.append), 1)
         self.assertEqual(
             self.output,
             [
-                "owl review-next: #1, your review request, is open and waiting; an account "
-                "holds one at a time"
+                "owl review-next: #1, your review request, is open and waiting; ask again "
+                "once the review workflow has decided it"
             ],
         )
         self.assertEqual(len(self.fake.issues), 1)
 
-    def test_an_assigned_request_is_said_to_be(self) -> None:
+    def test_an_account_with_one_assignment_asks_for_a_second(self) -> None:
         labels = ["review", assignments.ASSIGNED]
         self.fake.add_issue(assignments.TITLE, author="Ana", labels=labels)
+        self.assertEqual(assigning.review_next(self.fake.github(), self.output.append), 0)
+        self.assertEqual(len(self.fake.issues), 2)
+
+    def test_an_account_holds_two_assignments_at_most(self) -> None:
+        labels = ["review", assignments.ASSIGNED]
+        self.fake.add_issue(assignments.TITLE, author="Ana", labels=labels)
+        self.fake.add_issue(assignments.TITLE, author="ana", labels=labels)
         self.assertEqual(assigning.review_next(self.fake.github(), self.output.append), 1)
-        self.assertIn("is open and assigned", self.output[0])
+        self.assertEqual(
+            self.output,
+            [
+                "owl review-next: you hold #1 and #2, open assignments, and an account holds "
+                "at most 2 at a time"
+            ],
+        )
+        self.assertEqual(len(self.fake.issues), 2)
 
     def test_another_accounts_request_is_not_yours(self) -> None:
         self.fake.add_issue(assignments.TITLE, author="ben", labels=["review"])

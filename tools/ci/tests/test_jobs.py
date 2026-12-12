@@ -23,15 +23,19 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import jobs
-from owllib import compiled, ledger, mutants
+from owllib import assignjob, assignments, claims, compiled, ledger, mutants
 from owllib.checks.base import FAILED, PASSED, Outcome
 from owllib.github import GitHub, GitHubError
 from owllib.lintreport import Place
 from owllib.tests import owl_testing
-from owllib.tests.owl_github import REPOSITORY, FakeGitHub
-from owllib.verdict import Examined, Request, VerdictError
+from owllib.tests.owl_github import BOT, REPOSITORY, FakeGitHub
+from owllib.verdict import Examined, NewReview, Request, VerdictError
 
 HEAD = "ab" * 20
+ZZ_CELL = "ZZ:labor.minimum-wage"
+REVIEWED = "OWL/World/ZZ/Cells/LaborMinimumWage/reviews"
+AUTHOR = assignments.Account("zz-author", 41)
+ASSIGNED_AT = claims.parse_time("2026-12-01T12:00:00Z")
 EXAMPLES = owl_testing.TOOLS / "schemas" / "examples"
 ACCOUNT = "0123456789abcdef0123456789abcdef"
 # A made-up storage secret, built so that it is plainly not a real one.
@@ -114,9 +118,16 @@ def quietly(job: Any, *arguments: Any, **options: Any) -> tuple[int, str]:  # no
 
 class Verdict(Runner):
     def verdict(
-        self, found: Sequence[Outcome], tooling: Sequence[str] = (), **extra: str
+        self,
+        found: Sequence[Outcome],
+        tooling: Sequence[str] = (),
+        reviews: Sequence[NewReview | str] = (),
+        **extra: str,
     ) -> tuple[int, str]:
-        """Run the verdict job with checks that find `found`, on a change to `tooling`."""
+        """Run the verdict job with checks that find `found`, on a change to `tooling`.
+
+        `reviews` are the reviews the checks found that the pull request adds.
+        """
         report = self.place / "lint-report.json"
         arguments = argparse.Namespace(
             root=self.place, cache=str(self.place / "cache"), lint_report=report
@@ -128,7 +139,7 @@ class Verdict(Runner):
             del root, cache
             self.assertEqual(request.head, HEAD)
             self.assertEqual(lint_report, report)
-            return Examined(tuple(found), tuple(tooling))
+            return Examined(tuple(found), tuple(tooling), tuple(reviews))
 
         return quietly(
             jobs.command_verdict,
@@ -261,6 +272,87 @@ class Verdict(Runner):
         self.assertEqual(status, jobs.FAILED)
         self.assertIn("HTTP 500", printed)
         self.assertEqual(self.outputs()[0], "state=failure")
+
+    def assigned(self, cell: str = ZZ_CELL, reader: assignments.Account = AUTHOR) -> int:
+        """Open a review request that the review job assigned, and return its number."""
+        number = self.github.add_issue(
+            assignments.TITLE, author="zz-author", labels=["review", assignments.ASSIGNED]
+        )
+        made = assignments.Assignment(cell, "cross-read", reader, ASSIGNED_AT)
+        self.github.add_comment(number, f"Assigned.\n\n{assignments.marker(made)}")
+        return number
+
+    def review(self, *reviews: NewReview | str) -> tuple[int, str]:
+        """Run the verdict job on a review pull request by @zz-author that adds `reviews`."""
+        self.event(pull_event(body="# Review\n", user={"login": "zz-author", "id": 41}))
+        return self.verdict(
+            [Outcome("scope", PASSED)],
+            reviews=reviews,
+            LEAN_RESULT="success",
+            MUTANTS_RESULT="success",
+            MUTANTS_WORD="caught",
+        )
+
+    def test_a_cross_read_the_review_job_assigned_to_its_author_passes(self) -> None:
+        number = self.assigned()
+        status, _ = self.review(NewReview(f"{REVIEWED}/{number}", ZZ_CELL, "cross-read", number))
+        self.assertEqual(status, 0)
+        self.assertEqual(self.github.statuses[-1]["state"], "success")
+        summary = (self.place / "summary").read_text()
+        self.assertIn(
+            f"issue #{number} assigned this cross-read of {ZZ_CELL} to @zz-author", summary
+        )
+
+    def test_a_cross_read_without_an_assignment_the_job_granted_cannot_pass(self) -> None:
+        forged = self.assigned()
+        self.github.comments[forged][0]["user"] = {"login": BOT["login"], "id": 7, "type": "Bot"}
+        unmarked = self.assigned()
+        self.github.comments[unmarked].clear()
+        pull = self.assigned()
+        self.github.issues[pull]["pull_request"] = {"url": "a pull request"}
+        lapsed = self.assigned()
+        self.github.issues[lapsed] |= {
+            "state": "closed",
+            "labels": [{"name": "review"}, {"name": assignments.EXPIRED}],
+        }
+        others = self.assigned(reader=assignments.Account("ben", 102))
+        elsewhere = self.assigned(cell="ZZ:labor.annual-leave")
+        missing = 40
+        for number in (forged, unmarked, pull, lapsed, others, elsewhere, missing):
+            with self.subTest(issue=number):
+                status, _ = self.review(
+                    NewReview(f"{REVIEWED}/{number}", ZZ_CELL, "cross-read", number)
+                )
+                self.assertEqual(status, 0)
+                posted = self.github.statuses[-1]
+                self.assertEqual(posted["state"], "failure")
+                self.assertEqual(posted["description"], "Failed: assignment")
+
+    def test_a_dual_model_reading_passes_only_from_a_writer_of_the_cell(self) -> None:
+        reading = NewReview(f"{REVIEWED}/2", ZZ_CELL, "dual-model", 2)
+        for writers, state in (
+            ((assignments.Account("ben", 102), AUTHOR), "success"),
+            ((assignments.Account("ben", 102),), "failure"),
+            (None, "failure"),
+        ):
+            with (
+                self.subTest(writers=writers),
+                mock.patch.object(jobs, "fetch_ledger", return_value=None) as fetched,
+                mock.patch.object(assignjob, "cell_writers", return_value=writers) as asked,
+            ):
+                self.review(reading, NewReview(f"{REVIEWED}/3", ZZ_CELL, "dual-model", 3))
+                self.assertEqual(self.github.statuses[-1]["state"], state)
+                fetched.assert_called_once()
+                self.assertIsNone(asked.call_args.args[3])
+
+    def test_a_review_record_that_cannot_be_read_cannot_pass(self) -> None:
+        self.review(f"{REVIEWED}/5/review.toml names no cell and kind of review")
+        self.assertEqual(self.github.statuses[-1]["description"], "Failed: assignment")
+
+    def test_another_kind_of_pull_request_reads_no_assignment(self) -> None:
+        self.verdict([Outcome("scope", PASSED)], LEAN_RESULT="success")
+        self.assertEqual(self.github.statuses[-1]["state"], "success")
+        self.assertNotIn("assignment", (self.place / "summary").read_text())
 
     def test_outputs_outside_their_lists_are_refused(self) -> None:
         for values in (

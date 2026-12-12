@@ -6,13 +6,35 @@ How decisions are made in Open World Laws: who can do what, how changes to the s
 
 | Role | Can do | How it is earned |
 | --- | --- | --- |
-| Contributor | Claim cells, open pull requests, open disputes | Any GitHub account that signs off its commits |
-| Reviewer | Cross-reads that count toward L2, when the tooling assigns them | 2 merged cells that are not partial, on at least 2 different days, from an account at least 60 days old. In the closed beta, invited contributors cross-read pilot cells without it, and 2 such reviews that stand also earn the role |
+| Contributor | Claim cells, open pull requests, open disputes, and cross-read cells once the account is 60 days old ([Cross-reads](#cross-reads)) | Any GitHub account that signs off its commits |
+| Reviewer | Cross-reads that count toward L2, when the tooling assigns them, from an account of any age | 2 merged cells that are not partial, on at least 2 different days, from an account at least 60 days old, or 2 cross-reads that stand |
 | Steward, for one jurisdiction | Maintains the approved publishers and the source guide for that jurisdiction, and triages its disputes | Sustained work in that jurisdiction, confirmed by maintainers |
 | Expert reviewer | Signs off cells already at L2, which takes them to L3 | Legal training in the jurisdiction, checked by maintainers, and a listing by name in [EXPERTS.md](EXPERTS.md) |
 | Maintainer | Core, topics, tools, CI, decisions on proposals, the monthly audit sample | Appointed by the project's owner. The maintainers are the accounts named in [.github/CODEOWNERS](.github/CODEOWNERS) |
 
 Stewards are not code owners, because GitHub gives that role only to accounts with write access. Their approval is checked against the list of stewards on `main`.
+
+A maintainer does not merge an amendment that changes nothing of substance. Any amendment starts a new revision at L1 and pays its writer once it is read again, so empty amendments could be farmed.
+
+## Cross-reads
+
+Any account may ask the review workflow for a merged cell to cross-read. It is assigned one when:
+
+- the account is at least 60 days old, or holds the Reviewer role;
+- it holds fewer than 2 open assignments;
+- it did not write the revision the cell stands at, as its author, refresher or fixer;
+- the cell has no open assignment, and no cross-read of that revision on `main`.
+
+A cross-read by an account that did not write the revision takes it to L2, while the cross-read stands. Two cross-reads that stand earn the Reviewer role. A dual-model reading, a second model's blind cases run from the account of a writer of the cell, never raises a level.
+
+An assignment lapses after 7 days with no activity from its reader, or 21 days in all. It does not lapse while it is held:
+
+- by the reader's pull request for the review, while it is open, not a draft, and none of its required checks has failed;
+- by a dispute that the reader opened on the cell, while the dispute is open. A reader who finds a fault in the cell opens a dispute, and does not amend the cell.
+
+When a hold ends, the 7 days count from that day at the earliest, and the 21 days end no sooner than 7 days after it.
+
+This rule was set before the project opened, when there was nobody to comment on it. From then on, a proposal in `rfcs/` changes or ends it. While the repository variable `OWL_INVITED` lists accounts, the workflow assigns a cross-read only to those accounts and to Reviewers. It lists none when reviews open.
 
 ## Proposals
 

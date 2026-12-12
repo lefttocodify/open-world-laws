@@ -31,11 +31,14 @@ check reads the record, the lint's report and the history of main, and says:
   folder did not change, a mismatch that changed the cell is a problem: its amendment
   is not on main yet.
 
-Three things need GitHub or the ledger, which no check reads yet: that the issue
-assigned this cell to the account that opens the pull request, that a cross-read's
-account did not write the cell, and that each pull request a mismatch names is merged
-and changed the cell. Until a check reads them, a review that a change adds is flagged
-for a person, who confirms them, so that no review merges without one.
+The verdict reads from GitHub and the ledger what this check cannot: that the review
+job assigned a cross-read to the account that opens the pull request, on the issue its
+record names, and that the account that opens a dual-model reading wrote the cell
+(owllib.verdict). Two things no check reads yet: that a cross-read's account did not
+write the revision it reads, and that each pull request a mismatch names is merged and
+changed the cell; for a dual-model reading, that its record names the model that read
+it. A review that a change adds is flagged for a person, who confirms them, so that no
+review merges without one.
 
 A review on main is a reading of the cell as it was. Its record is not compared again
 with the cell as it is now: neither its provisions with the cell's citations nor its
@@ -459,11 +462,14 @@ def history_problems(
 
 
 def unseen(record: Record) -> str:
-    """Say what a person confirms for a review a change adds, which no check reads yet."""
+    """Say what a person confirms for a review a change adds, which no check reads yet.
+
+    The verdict reads the assignment from GitHub, and so does not leave it to a person.
+    """
     who = (
-        "that the account did not write the cell"
+        "that the account did not write the revision it reads"
         if record["kind"] == CROSS_READ
-        else "that the account wrote the cell and that the record names the model that read it"
+        else "that the record names the model that read it"
     )
     changes = sorted(
         {
@@ -479,10 +485,7 @@ def unseen(record: Record) -> str:
         if changes
         else ""
     )
-    return (
-        f"a person confirms what needs GitHub or the ledger: that issue #{record['assignment']} "
-        f"assigned {record['cell']} to the account that opens this pull request, {who}{merged}"
-    )
+    return f"a person confirms what no check reads yet: {who}{merged}"
 
 
 def merged_problems(

@@ -17,7 +17,7 @@ from typing import Any
 from owllib.github import GitHub, Result
 
 REPOSITORY = "lefttocodify/open-world-laws"
-BOT = {"login": "github-actions[bot]", "type": "Bot"}
+BOT = {"login": "github-actions[bot]", "id": 41898282, "type": "Bot"}
 NOW = "2026-12-10T12:00:00Z"
 TOO_MANY_NODES = (
     "GraphQL: By the time this query traverses to the authors connection, it is requesting"
@@ -51,7 +51,7 @@ class FakeGitHub:
     """The state of a repository on GitHub, and the calls made to it."""
 
     login: str = "ana"
-    actor: dict[str, str] = field(default_factory=lambda: dict(BOT))
+    actor: dict[str, Any] = field(default_factory=lambda: dict(BOT))
     issues: dict[int, dict[str, Any]] = field(default_factory=dict)
     comments: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     pulls: list[dict[str, Any]] = field(default_factory=list)
@@ -65,6 +65,8 @@ class FakeGitHub:
     commit_pulls: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     commit_dates: dict[str, str] = field(default_factory=dict)
     """The committer's date of each commit that `commits/<sha>` finds, by its hash."""
+    timelines: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
+    """The events of each pull request's timeline, by its number."""
     statuses: list[dict[str, Any]] = field(default_factory=list)
     merges: list[tuple[str, ...]] = field(default_factory=list)
     calls: list[Call] = field(default_factory=list)
@@ -100,7 +102,7 @@ class FakeGitHub:
         return number
 
     def add_comment(
-        self, number: int, body: str, *, author: dict[str, str] | None = None, at: str = NOW
+        self, number: int, body: str, *, author: dict[str, Any] | None = None, at: str = NOW
     ) -> None:
         """Add a comment to an issue."""
         self.comments[number].append({"user": author or dict(BOT), "created_at": at, "body": body})
@@ -192,6 +194,8 @@ class FakeGitHub:
             self.statuses.append({"sha": parts[1], **body})
             return body
         number = int(parts[1])
+        if parts[0] == "issues" and parts[2:] == ["timeline"] and method == "GET":
+            return self.timelines.get(number, [])
         if parts[0] == "pulls" and method == "PATCH":
             self.closed_pulls.append(number)
             self.pulls = [pull for pull in self.pulls if pull["number"] != number]

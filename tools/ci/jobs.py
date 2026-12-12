@@ -16,10 +16,14 @@
         Assign each review request a cell or refuse it, and close the assignments
         that are done, have lapsed or were released. It writes to GitHub only when
         OWL_REVIEWS is "on", the switch that opens assignments; otherwise it says
-        what it would do. It prints its decisions as the claim job does. It assigns
-        a cross-read to the accounts whose numeric ids OWL_INVITED lists, comma- or
-        space-separated, and reads the repository, the token and the trusted
-        accounts as the claim job does. The checkout of main must hold its history.
+        what it would do. It prints its decisions as the claim job does. While
+        OWL_INVITED lists no account, it assigns a cross-read to every account that
+        qualifies; while it lists numeric ids, comma- or space-separated, only to
+        those accounts and to Reviewers. It reads the repository and the token as
+        the claim job does, and fetches the ledger branch, if the repository has
+        one, for the revisions, their writers and the cross-reads that stand. It
+        trusts only the comments of the account its token writes as, by its
+        numeric id. The checkout of main must hold its history.
 
     python3 tools/ci/jobs.py stage --into FOLDER
         Write main's files, with the Lean changes of the pull request in the event
@@ -172,6 +176,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from owllib import (
     assignjob,
+    assignments,
     claimjob,
     compiled,
     environment,
@@ -186,8 +191,10 @@ from owllib import (
     verdict,
     world,
 )
+from owllib.checks import base as check_base
 from owllib.gitdata import GitError, clean_environment
 from owllib.github import GitHub, GitHubError
+from owllib.scaffold import DUAL_MODEL
 from owllib.verdict import Request, VerdictError
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -328,7 +335,7 @@ def invited(environ: Mapping[str, str]) -> frozenset[int]:
 
 
 def command_reviews(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
-    """Run the review job."""
+    """Run the review job, with the ledger branch if the repository has one."""
     repository = environ.get("GITHUB_REPOSITORY", "")
     if not repository:
         print("jobs.py reviews: GITHUB_REPOSITORY is not set")
@@ -337,16 +344,27 @@ def command_reviews(arguments: argparse.Namespace, environ: Mapping[str, str]) -
     if not switched_on:
         print(f"{REVIEWS} is not '{ON}', so assignments are not open: deciding without writing")
     try:
-        with commands_stopped():
+        with commands_stopped(), tempfile.TemporaryDirectory() as scratch:
+            fetched = fetch_ledger(arguments.root, Path(scratch))
+            if fetched is None:
+                print("There is no ledger branch, so the review job reads main alone")
+            else:
+                print(f"The review job reads the ledger at {fetched[1]}")
+            allowed = invited(environ)
+            if allowed:
+                print(
+                    f"{INVITED} lists {len(allowed)} accounts, so only they and Reviewers "
+                    "are assigned a cross-read"
+                )
             return assignjob.run(
                 GitHub(repository),
                 arguments.root,
-                bots=bots(environ),
-                invited=invited(environ),
+                invited=allowed,
                 now=datetime.now(UTC),
                 dry_run=arguments.dry_run or not switched_on,
+                files=assignjob.ledger_files(None if fetched is None else fetched[0]),
             )
-    except (GitHubError, world.WorldError) as error:
+    except (GitHubError, world.WorldError, InputError, ledger.LedgerError) as error:
         print(f"jobs.py reviews: {error}")
         return FAILED
 
@@ -445,11 +463,14 @@ def command_verdict(
     link = run_link(environ)
     try:
         examined = checker(arguments.root, request, Path(arguments.cache), arguments.lint_report)
+        outcomes = examined.outcomes
+        if verdict.declared_kind(request.body)[0] == verdict.REVIEW:
+            outcomes = (*outcomes, assignment_check(arguments.root, request, examined, calls))
         known = verdict.LOGIN_RE.fullmatch(request.author) is not None
         merged = calls.merged_pulls(request.author) if known else 0
         decided = verdict.judge(
             request,
-            examined.outcomes,
+            outcomes,
             environ.get("LEAN_RESULT", ""),
             merged,
             tooling=examined.tooling,
@@ -461,7 +482,14 @@ def command_verdict(
         if add:
             calls.add_labels(request.number, add)
         calls.set_status(request.head, decided.state, verdict.CONTEXT, decided.description(), link)
-    except (VerdictError, GitError, GitHubError) as error:
+    except (
+        VerdictError,
+        GitError,
+        GitHubError,
+        InputError,
+        world.WorldError,
+        ledger.LedgerError,
+    ) as error:
         print(f"jobs.py verdict: {error}")
         write_outputs(environ, UNDECIDED)
         try:
@@ -476,6 +504,45 @@ def command_verdict(
     append(environ, "GITHUB_STEP_SUMMARY", summary)
     print(summary)
     return 0
+
+
+def assignment_check(
+    root: Path, request: Request, examined: verdict.Examined, calls: GitHub
+) -> check_base.Outcome:
+    """Read from GitHub and the ledger what the assignment check needs, and run it.
+
+    For each cross-read the pull request adds, the issue its record names, with its
+    comments; for each dual-model reading, the writers of its cell, from the ledger
+    branch if the repository has one.
+
+    Raises:
+        GitHubError: a call to GitHub failed.
+        InputError: the ledger branch could not be fetched.
+        world.WorldError: main's history cannot be read.
+        ledger.LedgerError: a file of the ledger breaks a rule.
+    """
+    issues: dict[int, assignments.Request | None] = {}
+    writers: dict[str, tuple[assignments.Account, ...] | None] = {}
+    with tempfile.TemporaryDirectory() as scratch:
+        files: Mapping[str, Mapping[str, Any]] | None = None
+        fetched = False
+        for review in examined.reviews:
+            if isinstance(review, str):
+                continue
+            if review.kind == DUAL_MODEL:
+                if not fetched:
+                    found = fetch_ledger(root, Path(scratch))
+                    files = assignjob.ledger_files(None if found is None else found[0])
+                    fetched = True
+                writers[review.cell] = assignjob.cell_writers(root, calls, review.cell, files)
+            elif review.assignment not in issues:
+                data = calls.issue(review.assignment)
+                issues[review.assignment] = (
+                    None
+                    if data is None or "pull_request" in data
+                    else assignjob.request_from(data, calls.comments(review.assignment))
+                )
+    return verdict.assignment_outcome(request, examined.reviews, issues, writers)
 
 
 def command_merge(
