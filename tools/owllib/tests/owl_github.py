@@ -65,6 +65,8 @@ class FakeGitHub:
     commit_pulls: dict[str, list[dict[str, Any]]] = field(default_factory=dict)
     commit_dates: dict[str, str] = field(default_factory=dict)
     """The committer's date of each commit that `commits/<sha>` finds, by its hash."""
+    events: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
+    """The events of each issue or pull request that `issues/<n>/events` lists, by number."""
     statuses: list[dict[str, Any]] = field(default_factory=list)
     merges: list[tuple[str, ...]] = field(default_factory=list)
     calls: list[Call] = field(default_factory=list)
@@ -192,6 +194,8 @@ class FakeGitHub:
             self.statuses.append({"sha": parts[1], **body})
             return body
         number = int(parts[1])
+        if parts[0] == "issues" and parts[2:] == ["events"] and method == "GET":
+            return self.events.get(number, [])
         if parts[0] == "pulls" and method == "PATCH":
             self.closed_pulls.append(number)
             self.pulls = [pull for pull in self.pulls if pull["number"] != number]
@@ -260,12 +264,13 @@ def pull(  # noqa: PLR0913  (each is one field of the pull request)
     created: str = NOW,
     checks: Sequence[Mapping[str, Any]] = (),
     bot: bool = False,
+    draft: bool = False,
 ) -> dict[str, Any]:
     """Return an open pull request in the shape `gh pr list` gives, with the fields it asks."""
     return {
         "number": number,
         "title": f"Pull request {number}",
-        "isDraft": False,
+        "isDraft": draft,
         "author": {"login": author, "is_bot": bot},
         "createdAt": created,
         "files": [{"path": path} for path in files],
@@ -283,3 +288,24 @@ def check_run(name: str, conclusion: str, completed: str) -> dict[str, Any]:
         "conclusion": conclusion,
         "completedAt": completed,
     }
+
+
+def running(name: str) -> dict[str, Any]:
+    """Return a check run that has not completed, in the shape `gh pr list` gives."""
+    return {
+        "__typename": "CheckRun",
+        "name": name,
+        "status": "IN_PROGRESS",
+        "conclusion": "",
+        "completedAt": "0001-01-01T00:00:00Z",
+    }
+
+
+def status(context: str, state: str, started: str) -> dict[str, Any]:
+    """Return a commit status in the shape `gh pr list` gives."""
+    return {"__typename": "StatusContext", "context": context, "state": state, "startedAt": started}
+
+
+def event(name: str, created: str) -> dict[str, Any]:
+    """Return an event of an issue or a pull request, as `issues/<n>/events` lists it."""
+    return {"event": name, "created_at": created, "actor": user("ana")}

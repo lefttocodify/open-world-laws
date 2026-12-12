@@ -26,6 +26,10 @@ BOTS = ("github-actions[bot]",)
 RECENT = timedelta(days=7)
 FAILED_CONCLUSIONS = frozenset({"FAILURE", "TIMED_OUT", "STARTUP_FAILURE"})
 FAILED_STATES = frozenset({"FAILURE", "ERROR"})
+PASSED_CONCLUSIONS = frozenset({"SUCCESS", "NEUTRAL", "SKIPPED"})
+"""The conclusions that branch protection takes as a pass of a required check."""
+RUNNING_STATES = frozenset({"PENDING", "EXPECTED"})
+COMPLETED = "COMPLETED"
 
 
 def is_bot(login: str, flagged: object = False) -> bool:
@@ -73,19 +77,28 @@ def issue_from(data: Mapping[str, Any], comments: Iterable[Mapping[str, Any]] = 
 
 
 def check_from(data: Mapping[str, Any]) -> Check:
-    """Read one entry of a pull request's check rollup, as `gh pr list` gives it."""
+    """Read one entry of a pull request's check rollup, as `gh pr list` gives it.
+
+    A check run that has not completed has no time of completion, whatever date the
+    rollup gives it.
+    """
     if data.get("__typename") == "StatusContext":
-        started = data.get("startedAt")
+        started, state = data.get("startedAt"), data.get("state")
         return Check(
             str(data.get("context") or ""),
-            data.get("state") in FAILED_STATES,
+            state in FAILED_STATES,
             claims.parse_time(str(started)) if started else None,
+            passed=state == "SUCCESS",
+            running=state in RUNNING_STATES,
         )
-    completed = data.get("completedAt")
+    completed, conclusion = data.get("completedAt"), data.get("conclusion")
+    running = data.get("status", COMPLETED) != COMPLETED
     return Check(
         str(data.get("name") or ""),
-        data.get("conclusion") in FAILED_CONCLUSIONS,
-        claims.parse_time(str(completed)) if completed else None,
+        conclusion in FAILED_CONCLUSIONS,
+        claims.parse_time(str(completed)) if completed and not running else None,
+        passed=conclusion in PASSED_CONCLUSIONS,
+        running=running,
     )
 
 
@@ -101,6 +114,7 @@ def pull_from(data: Mapping[str, Any]) -> PullRequest:
         head_date=None,
         files=tuple(str(item["path"]) for item in data.get("files") or []),
         checks=tuple(check_from(item) for item in data.get("statusCheckRollup") or []),
+        draft=bool(data.get("isDraft")),
     )
 
 
@@ -112,16 +126,20 @@ def dated(
     A pull request is activity on a lease when its author holds the lease and it changes
     a file in the lease's folder: `holders` maps each holder's login, in lower case, to
     those folders, each ending in a slash. The head commit of such a pull request is read
-    alone, one call each, since `gh pr list` cannot ask for commits (owllib.github).
+    alone, one call each, since `gh pr list` cannot ask for commits (owllib.github), and
+    so is when it last went back to draft, where it is a draft.
     """
     pulls: list[PullRequest] = []
     for item in items:
         pull = pull_from(item)
         folders = tuple(holders.get(pull.author.lower(), ()))
         head = str(item.get("headRefOid") or "")
-        if head and folders and any(path.startswith(folders) for path in pull.files):
-            date = github.commit_date(head)
+        if folders and any(path.startswith(folders) for path in pull.files):
+            date = github.commit_date(head) if head else None
             pull = replace(pull, head_date=claims.parse_time(date) if date else None)
+            if pull.draft:
+                drafted = github.drafted_at(pull.number)
+                pull = replace(pull, drafted_at=claims.parse_time(drafted) if drafted else None)
         pulls.append(pull)
     return pulls
 

@@ -6,7 +6,11 @@ is waiting, so a run that GitHub drops from its queue loses nothing:
 
 - a granted claim lapses after 7 days without activity, and after 21 days in all;
   the claimant's comments on the claim and their pull requests on the cell are
-  activity. A claim whose cell has merged is done and is closed.
+  activity. While a pull request of the claimant on the cell is ready for review,
+  and every check that branch protection requires has passed, the claim does not
+  lapse at all; a draft does not keep it. Once that pull request goes back to draft
+  or one of those checks fails, the claim has at least 7 days more. A claim whose
+  cell has merged is done and is closed.
 - a granted claim that its claimant closed is released, and the cell is open again.
 - every pending claim, oldest first, is granted or refused. The earliest claim on a
   cell wins, and an account holds at most 3 claims at once, or 10 once it has 5
@@ -56,6 +60,9 @@ PROVEN_CROSS_READS = 1
 LEASE = timedelta(days=7)
 LONGEST = timedelta(days=21)
 FAILING_FOR = timedelta(days=7)
+REQUIRED = ("lint", "test", "build", "commits", "check", "image", "verdict")
+"""The checks that branch protection on main requires, as docs/ci.md lists them: six jobs
+of the CI and image workflows, and the commit status that the verdict sets."""
 
 COMPLETED = "completed"
 NOT_PLANNED = "not_planned"
@@ -129,6 +136,8 @@ class Check:
     name: str
     failed: bool
     completed_at: datetime | None
+    passed: bool = False
+    running: bool = False
 
 
 @dataclass(frozen=True)
@@ -143,6 +152,9 @@ class PullRequest:
     """When its head commit was made, as the commit says."""
     files: tuple[str, ...]
     checks: tuple[Check, ...]
+    draft: bool = False
+    drafted_at: datetime | None = None
+    """When it last went back to draft, where it is a draft and the job read that."""
 
 
 @dataclass(frozen=True)
@@ -238,6 +250,17 @@ def requested_cell(issue: Issue) -> tuple[str | None, str | None]:
     return cell, None
 
 
+def claimants_pulls(issue: Issue, grant: Grant, pulls: Sequence[PullRequest]) -> list[PullRequest]:
+    """Return the claimant's open pull requests that change a file of the claimed cell."""
+    claimant = issue.author.lower()
+    folder = f"{ids.cell_folder(grant.cell)}/"
+    return [
+        pull
+        for pull in pulls
+        if pull.author.lower() == claimant and any(f.startswith(folder) for f in pull.files)
+    ]
+
+
 def last_activity(
     issue: Issue, grant: Grant, pulls: Sequence[PullRequest], now: datetime
 ) -> datetime:
@@ -245,13 +268,49 @@ def last_activity(
     times = [grant.granted_at]
     claimant = issue.author.lower()
     times.extend(c.created_at for c in issue.comments if c.author.lower() == claimant)
-    folder = f"{ids.cell_folder(grant.cell)}/"
-    for pull in pulls:
-        if pull.author.lower() == claimant and any(f.startswith(folder) for f in pull.files):
-            times.append(pull.created_at)
-            if pull.head_date is not None:
-                times.append(min(pull.head_date, now))
+    for pull in claimants_pulls(issue, grant, pulls):
+        times.append(pull.created_at)
+        if pull.head_date is not None:
+            times.append(min(pull.head_date, now))
     return max(times)
+
+
+def waits_for_a_maintainer(pull: PullRequest) -> bool:
+    """Say whether a pull request waits for a maintainer, and so keeps its claim.
+
+    It does when it is not a draft and each check that branch protection requires has
+    passed, with none failed. A check that runs again after a push or an edit does not
+    end the wait: only a failed one does.
+    """
+    if pull.draft:
+        return False
+    for name in REQUIRED:
+        found = [check for check in pull.checks if check.name == name]
+        if any(check.failed for check in found):
+            return False
+        if not any(check.passed or check.running for check in found):
+            return False
+    return True
+
+
+def stopped_waiting(pull: PullRequest) -> tuple[datetime, str] | None:
+    """Return when a pull request stopped keeping its claim, and how; None where it did not.
+
+    That is when it last went back to draft, or when a check that branch protection
+    requires first failed on its head commit, whichever came later, since each gives
+    the claim 7 days more.
+    """
+    failed = [
+        check.completed_at
+        for check in pull.checks
+        if check.name in REQUIRED and check.failed and check.completed_at is not None
+    ]
+    ends: list[tuple[datetime, str]] = []
+    if failed:
+        ends.append((min(failed), "a required check of your pull request for the cell failed"))
+    if pull.draft and pull.drafted_at is not None:
+        ends.append((pull.drafted_at, "your pull request for the cell went back to draft"))
+    return max(ends, default=None)
 
 
 def lease_action(
@@ -265,16 +324,32 @@ def lease_action(
             f"{grant.cell} has merged, so this claim is done.",
             close=COMPLETED,
         )
-    if now - grant.granted_at >= LONGEST:
+    mine = claimants_pulls(issue, grant, pulls)
+    if any(waits_for_a_maintainer(pull) for pull in mine):
+        return None
+    ends = [found for found in map(stopped_waiting, mine) if found is not None]
+    ended, how = max(ends, default=(None, ""))
+    latest = last_activity(issue, grant, pulls, now)
+    if ended is not None:
+        ended = min(ended, now)
+        latest = max(latest, ended)
+    if ended is not None and ended + LEASE > grant.granted_at + LONGEST:
+        if now - ended < LEASE:
+            return None
+        reason = (
+            f"it was granted on {day(grant.granted_at)}, more than 21 days ago, and 7 days "
+            f"have passed since {day(ended)}, when {how}"
+        )
+    elif now - grant.granted_at >= LONGEST:
         reason = (
             f"it was granted on {day(grant.granted_at)}, and 21 days is the longest a "
-            "claim can be held"
+            "claim can be held unless your pull request for the cell is ready for review "
+            "with its required checks passed"
         )
-    else:
-        latest = last_activity(issue, grant, pulls, now)
-        if now - latest < LEASE:
-            return None
+    elif now - latest >= LEASE:
         reason = f"there has been no activity on it or on a pull request since {day(latest)}"
+    else:
+        return None
     return Action(
         issue.number,
         "expire",
@@ -296,7 +371,10 @@ def grant_message(repository: str, cell: str, now: datetime) -> str:
     """Return the comment that grants a claim, with its marker."""
     return (
         f"Granted: you hold {cell}. The claim lapses after 7 days without activity here "
-        f"or on your pull request for the cell, and on {day(now + LONGEST)} at the latest. "
+        f"or on your pull request for the cell, and on {day(now + LONGEST)} at the latest, "
+        "unless that pull request is then ready for review with its required checks "
+        "passed. Marking it ready is what keeps the claim: while it is ready and its "
+        "checks pass, the claim does not lapse, and a draft does not keep it. "
         f"If you cannot finish, release it with `tools/owl release {cell} --reason "
         '"..."`, so that the next person knows why. Earlier claims on this cell, and '
         f"why they ended, are [in this search]({earlier_claims(repository, cell)}).\n\n"

@@ -226,6 +226,7 @@ class Status(Commands):
         lines = output.splitlines()
         self.assertEqual(lines[0], "Claims of @ana:")
         self.assertIn("granted on 2026-12-08, lapses on 2026-12-29 at the latest", lines[1])
+        self.assertIn("unless your pull request for it is ready for review", lines[1])
         self.assertIn("ZZ:gov.head-of-state.term-limit: waiting for the claim workflow", lines[2])
         self.assertEqual(lines[3], "Open pull requests of @ana:")
         self.assertIn("#9 Pull request 9: checks failing since 2026-12-09", lines[4])

@@ -1287,11 +1287,16 @@ def command_data(
 def command_upload(
     arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
 ) -> int:
-    """Check the data files again, and upload them once the storage settings exist."""
+    """Check the data files again, and upload them once the storage settings exist.
+
+    After the sync, it says how many files the bucket now holds and which bucket it is,
+    or that the sync failed.
+    """
     if not arguments.source.is_dir() or not any(arguments.source.iterdir()):
         print("No data files: nothing to upload.")
         return 0
-    if not report_files(arguments.source).passed:
+    report = report_files(arguments.source)
+    if not report.passed:
         return FAILED
     try:
         plan = exported.upload_plan(arguments.source, environ)
@@ -1302,7 +1307,12 @@ def command_upload(
         missing = ", ".join(exported.missing_settings(environ))
         print(f"::notice title=Nothing uploaded::The storage settings are not set yet: {missing}.")
         return 0
-    return 0 if runner(plan.command, plan.environment) == 0 else FAILED
+    status = runner(plan.command, plan.environment)
+    if status != 0:
+        print(f"::error::the sync to the bucket {plan.bucket} failed, with exit status {status}")
+        return FAILED
+    print(f"{report.files} data files synced to the bucket {plan.bucket}")
+    return 0
 
 
 def today() -> str:

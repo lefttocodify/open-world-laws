@@ -300,6 +300,7 @@ class Upload(unittest.TestCase):
         assert plan is not None
         self.assertEqual(plan.command[:5], ("aws", "s3", "sync", "data", "s3://owl-data/"))
         self.assertEqual(plan.environment["AWS_DEFAULT_REGION"], "auto")
+        self.assertEqual(plan.bucket, "owl-data")
 
     def test_malformed_settings_are_refused(self) -> None:
         for key, value in (

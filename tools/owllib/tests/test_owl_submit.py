@@ -74,7 +74,7 @@ class Submit(unittest.TestCase):
                     f"{submission.TEMPLATES}/{kind}.md": (TEMPLATES / f"{kind}.md").read_text(
                         encoding="utf-8"
                     )
-                    for kind in ("cell", "review", "amendment")
+                    for kind in ("cell", "review", "amendment", "refresh")
                 },
                 "tools/owl": "# the command\n",
             },
@@ -221,6 +221,67 @@ class Submit(unittest.TestCase):
             "section 3 a new rate, which this case does not expect.\n",
             output,
         )
+
+    def test_a_cell_gives_its_choices(self) -> None:
+        self.commit_cell()
+        self.grant()
+        status, output = self.submit(dry_run=True)
+        self.assertEqual(status, 0, output)
+        notes = f"`{owl_cells.FOLDER}/NOTES.md`"
+        self.assertIn("## Outcomes that are not determined\n\n- `apprentice`, an exception", output)
+        self.assertIn(
+            f"## Choices\n\nFrom {notes}, under Choices:\n\n- None.\n\n"
+            "## What could not be checked\n\n"
+            f"From {notes}, under Left to a person:\n\nWhat counts as an apprenticeship.",
+            output,
+        )
+        self.assertNotIn("<!-- Each decision the encoding makes", output)
+
+    def test_a_cell_whose_notes_name_no_choice(self) -> None:
+        self.commit_cell()
+        owl_testing.commit(
+            self.repo,
+            {f"{owl_cells.FOLDER}/NOTES.md": NOTES.replace("- None.\n\n", "")},
+            f"docs(ZZ:labor.minimum-wage): no choices\n\n{TRAILERS}",
+        )
+        self.grant()
+        _, output = self.submit(dry_run=True)
+        self.assertIn("## Choices\n\nNone: no NOTES.md names a choice.\n", output)
+
+    def test_an_amendment_or_a_refresh_says_what_a_cell_does(self) -> None:
+        self.base = owl_testing.commit(self.repo, {**owl_cells.CELL}, "the merged cell")
+        notes = NOTES.replace("an apprenticeship", "an apprenticeship, after the change")
+        owl_testing.commit(
+            self.repo,
+            {
+                owl_cells.ENCODING: "-- the encoding, amended\n",
+                f"{owl_cells.FOLDER}/NOTES.md": notes,
+            },
+            f"fix(ZZ:labor.minimum-wage): amend the rate\n\n{TRAILERS}",
+        )
+        for kind in ("amendment", "refresh"):
+            with self.subTest(kind=kind):
+                status, output = self.submit(kind=kind, dry_run=True)
+                self.assertEqual(status, 0, output)
+                self.assertIn(f"\n# {kind.capitalize()}\n", output)
+                self.assertIn(
+                    "## Outcomes that are not determined\n\n- `apprentice`, an exception in the "
+                    "versions from 2026-01-01 and 2027-01-01: undetermined, with a `human` "
+                    "blocker. The worker is an apprentice.",
+                    output,
+                )
+                self.assertIn(
+                    f"## What could not be checked\n\nFrom `{owl_cells.FOLDER}/NOTES.md`, under "
+                    "Left to a person:\n\nWhat counts as an apprenticeship, after the change.\n\n"
+                    "Flagged by the checks, for a person to read:\n\n"
+                    "- number: a figure no quote is seen to state",
+                    output,
+                )
+                self.assertIn("## Superseded cases\n\nNone.\n", output)
+                self.assertNotIn("## Choices", output)
+                self.assertNotIn("<!-- What NOTES.md leaves to a person", output)
+                self.assertNotIn("- Claim:", output)
+        self.assertEqual(self.fake.writes(), [])
 
     def test_no_claim_no_pull_request(self) -> None:
         self.commit_cell()

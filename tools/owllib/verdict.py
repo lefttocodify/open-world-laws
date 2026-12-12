@@ -332,7 +332,8 @@ def judge(  # noqa: PLR0913  (each is one input the verdict reads)
     if request.draft:
         waiting.append("it is a draft")
     if merged < MERGED_NEEDED:
-        waiting.append(f"its author has {merged} merged pull requests; {MERGED_NEEDED} are needed")
+        pulls = "pull request" if merged == 1 else "pull requests"
+        waiting.append(f"its author has {merged} merged {pulls}; {MERGED_NEEDED} are needed")
     return Verdict(
         state=FAILURE if failed else SUCCESS,
         kind=kind,

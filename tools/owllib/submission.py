@@ -5,17 +5,18 @@ main, when main's tools/ differ from the branch's, when a check of `owl check`
 fails, and, for a cell, while the account holds no granted claim on it. Then it
 fills in the template of the pull request's kind: the cell id, the topic version
 and the claim; the model, from each commit's Assisted-by or Co-Authored-By line;
-each branch whose outcome is not determined, from the lint's report; and what could
-not be checked, from the cell's NOTES.md and the checks' flags. For a review, it
-fills in the assignment, the kind, the commit read, the provisions, the count of
-blind cases and the mismatches from the review's record, and what could not be
-checked from the review's NOTES.md and the checks' flags. For a refresh or an
-amendment, it lists each case of a merged review that the change moves to
-superseded. It ticks a box only
-where a check established it, and never the account owner's. It pushes the branch
-to origin and opens the pull request on the project's repository as a draft.
-Marking it ready for review is the account owner's sign-off, so no command here
-does that.
+each branch whose outcome is not determined, from the lint's report; the choices
+the encoding makes, from the cell's NOTES.md; and what could not be checked, from
+the cell's NOTES.md and the checks' flags. For a review, it fills in the
+assignment, the kind, the commit read, the provisions, the count of blind cases
+and the mismatches from the review's record, and what could not be checked from
+the review's NOTES.md and the checks' flags. For a refresh or an amendment, it
+lists each case of a merged review that the change moves to superseded, each
+branch whose outcome is not determined and what could not be checked, as for a
+cell. It ticks a box only where a check established it, and never the account
+owner's. It pushes the branch to origin and opens the pull request on the
+project's repository as a draft. Marking it ready for review is the account
+owner's sign-off, so no command here does that.
 """
 
 from __future__ import annotations
@@ -38,6 +39,10 @@ MAIN = "main"
 TOOLS = "tools"
 NOTES = "NOTES.md"
 LEFT_TO_A_PERSON = "Left to a person"
+CHOICES = "Choices"
+"""The heading of a cell's NOTES.md, and of the cell template, for the decisions of the encoding."""
+CHANGES_A_CELL = ("cell", "refresh", "amendment")
+"""The kinds whose pull request says which outcomes are not determined, and what was not checked."""
 NOT_CHECKED = "Not checked"
 """The heading of a review's NOTES.md under which the reader says what they could not check."""
 TRAILER_RE = re.compile(
@@ -245,6 +250,27 @@ def granted_claim(github: GitHub, cell: str) -> int | None:
     return None
 
 
+def notes_parts(
+    context: check_base.Context, heading: str, folders: Sequence[str] | None = None
+) -> list[str]:
+    """Return what each NOTES.md says under a heading: a block for each that says anything.
+
+    The NOTES.md read are the cells' own, or those of `folders` where given.
+    """
+    parts: list[str] = []
+    for folder in check_cells.folders(context) if folders is None else folders:
+        raw = context.head_tree.read(f"{folder}/{NOTES}")
+        text = section(raw.decode("utf-8", "replace"), heading) if raw else ""
+        if text:
+            parts.append(f"From `{folder}/{NOTES}`, under {heading}:\n\n{text}")
+    return parts
+
+
+def choices(context: check_base.Context) -> str:
+    """Return each decision the encoding makes, as the cells' NOTES.md give it under Choices."""
+    return "\n\n".join(notes_parts(context, CHOICES)) or f"None: no {NOTES} names a choice."
+
+
 def what_was_not_checked(
     context: check_base.Context,
     outcomes: Sequence[check_base.Outcome],
@@ -255,12 +281,7 @@ def what_was_not_checked(
 
     The NOTES.md read are the cells' own, or those of `folders` where given, under `heading`.
     """
-    parts: list[str] = []
-    for folder in check_cells.folders(context) if folders is None else folders:
-        raw = context.head_tree.read(f"{folder}/{NOTES}")
-        left = section(raw.decode("utf-8", "replace"), heading) if raw else ""
-        if left:
-            parts.append(f"From `{folder}/{NOTES}`, under {heading}:\n\n{left}")
+    parts = notes_parts(context, heading, folders)
     flags = [f"- {item.name}: {flag}" for item in outcomes for flag in item.flags]
     if flags:
         parts.append("Flagged by the checks, for a person to read:\n\n" + "\n".join(flags))
@@ -360,6 +381,46 @@ def superseded_parts(context: check_base.Context) -> dict[str, str]:
     return {"Superseded cases": "\n".join(lines) or "None."}
 
 
+def cell_parts(
+    context: check_base.Context,
+    github: GitHub,
+    outcomes: Sequence[check_base.Outcome],
+    cells: Sequence[str],
+) -> tuple[dict[str, str], dict[str, str], str | None]:
+    """Return the fields and sections of a pull request that changes a cell, and any refusal.
+
+    Each such kind says which outcomes are not determined and what could not be checked.
+    A cell also gives its topic version, its claim and its choices, and is refused while
+    the account holds no granted claim on it.
+    """
+    fields: dict[str, str] = {}
+    sections: dict[str, str] = {}
+    if context.kind not in CHANGES_A_CELL:
+        return fields, sections, None
+    found, _ = check_cells.read(context)
+    lines = outcome_lines(found)
+    sections["Outcomes that are not determined"] = (
+        "\n".join(lines) or "None: every branch gives a determined answer."
+    )
+    sections["What could not be checked"] = what_was_not_checked(context, outcomes)
+    if context.kind != "cell":
+        return fields, sections, None
+    headers = [cell.header for cell in found if cell.header is not None]
+    if headers:
+        fields["Topic version"] = str(headers[0].topic_version)
+    sections[CHOICES] = choices(context)
+    claim = granted_claim(github, cells[0]) if cells else None
+    if claim is not None:
+        fields["Claim"] = f"#{claim}"
+        return fields, sections, None
+    refusal = (
+        f"you hold no granted claim on {', '.join(cells) or 'the cell'}; claim it "
+        "with owl claim, and while CONTRIBUTING.md says that cells cannot be claimed "
+        "yet, do not submit"
+    )
+    return fields, sections, refusal
+
+
 def kind_of(context: check_base.Context, kind: str | None) -> str:
     """Return the kind of pull request: the one named, or the one the change fits.
 
@@ -437,31 +498,14 @@ def prepare(  # noqa: PLR0913  (each is one input of the pull request)
         )
     fields: dict[str, str] = {}
     sections: dict[str, str] = {"Model": "\n".join(f"- {name}" for name in named)}
-    refusal = None
     cells = cell_ids(context)
     if cells:
         fields["Cell id"] = ", ".join(cells)
-    if context.kind == "cell":
-        found, _ = check_cells.read(context)
-        headers = [cell.header for cell in found if cell.header is not None]
-        if headers:
-            fields["Topic version"] = str(headers[0].topic_version)
-        claim = granted_claim(github, cells[0]) if cells else None
-        if claim is not None:
-            fields["Claim"] = f"#{claim}"
-        else:
-            refusal = (
-                f"you hold no granted claim on {', '.join(cells) or 'the cell'}; claim it "
-                "with owl claim, and while CONTRIBUTING.md says that cells cannot be claimed "
-                "yet, do not submit"
-            )
-            if need_claim:
-                raise SubmitError(refusal)
-        lines = outcome_lines(found)
-        sections["Outcomes that are not determined"] = (
-            "\n".join(lines) or "None: every branch gives a determined answer."
-        )
-        sections["What could not be checked"] = what_was_not_checked(context, outcomes)
+    cell_fields, cell_sections, refusal = cell_parts(context, github, outcomes, cells)
+    if refusal is not None and need_claim:
+        raise SubmitError(refusal)
+    fields.update(cell_fields)
+    sections.update(cell_sections)
     review_fields, review_sections = review_parts(context, outcomes)
     fields.update(review_fields)
     sections.update(review_sections)
