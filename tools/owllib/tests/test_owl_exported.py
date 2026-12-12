@@ -161,6 +161,24 @@ class BeforeTheLedger(unittest.TestCase):
                 self.cell["sources"][0]["first_published"] = value
                 self.assertIn(f"{PLACES['cell.json']}: sources[0].first_published", self.problems())
 
+    def test_a_source_can_omit_the_requester_or_give_an_account(self) -> None:
+        source = self.cell["sources"][0]
+        self.assertEqual(
+            source["requested_by"], self.cell["revisions"][0]["sources"][0]["requested_by"]
+        )
+        self.assertEqual(self.problems(), "")
+        del source["requested_by"]
+        self.assertEqual(self.problems(), "")
+        for bad in (
+            None,
+            "zz-asker",
+            {"login": "zz-asker"},
+            {"login": "zz-asker", "account_id": 0},
+        ):
+            with self.subTest(bad=bad):
+                source["requested_by"] = bad
+                self.assertIn(f"{PLACES['cell.json']}: sources[0].requested_by", self.problems())
+
 
 class MergedCells(unittest.TestCase):
     """The board's counts of merged cells, which board/1 gained within its version."""

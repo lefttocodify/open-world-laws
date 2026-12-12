@@ -32,6 +32,12 @@ and are in no commit of the mirror: archives-act/8, a wording, then a marker as 
 last version, which the record does not list. No commit of the mirror holds the whole
 fixture, so its pin names the commit it was last moved to, with the hash of its own
 manifest.json.
+
+fixtures/texts-notes/ holds a version 6 manifest for four of the snapshots in
+texts-markers, their norms and the note entry for wage-act/3, from the mirror's
+invented Zedland at f598589. Two entries give a made-up requester, one with
+first_published and one without. The tests add the requester to temporary copies
+of those files. The fixture has its own hashes.
 """
 
 from __future__ import annotations
@@ -86,6 +92,7 @@ MARKERS_PIN = Pin(
     pinned_at="2026-12-11T17:00:00Z",
 )
 MARKERS_SNAPSHOTS = snapshot_files(MARKERS)
+
 # A marker between two wordings of archives-act/6, and the wordings on either side.
 BEFORE_MARKER = "ZZ/archives-act/6@2024-07-01.en.md"
 MARKER = "ZZ/archives-act/6@2025-07-01.en.md"
@@ -107,6 +114,10 @@ KEEPERS_CHANGED = "ZZ/lighthouses-act/1@1982-05-10.en.md"
 CORRECTED = "ZZ/lighthouses-act/2@1976-03-01.en.md"
 FOG_SIGNALS = "ZZ/lighthouses-act/3@1976-03-01.en.md"
 FOG_SIGNALS_REPEALED = "ZZ/lighthouses-act/3@1990-01-01.en.md"
+
+NOTES = FIXTURES / "texts-notes"
+NOTES_MANIFEST_SHA256 = "3be0b2f2223910b6d29ed307da6f110e893846e0b771088dae54201c68a4dd33"
+
 AUTHOR = "Test Author"
 AUTHOR_EMAIL = "test@example.org"
 # Reports of the lint, from the examples of its contract: one that passed, and one that

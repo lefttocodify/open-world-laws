@@ -16,8 +16,8 @@ outcomes with `settlesOutcome`, the fourth reads the day a made-up cell reached 
 file, which leave out `sources_commit`. The sixth writes the source record of section 1 of
 Zedland's Lighthouses Act, from the text mirror's own invented example, with `sourceRecord`, and
 prints whether it gives `first_published`: only a wording the mirror holds as its gazette first
-published it does. The
-last ones print the reviews a cell file lists for made-up records under a cell's `reviews/`, and
+published it does. The next checks which entries give a requester's account. The last ones print
+the reviews a cell file lists for made-up records under a cell's `reviews/`, and
 why the export refuses a folder or a kind of reading it does not know.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
@@ -289,6 +289,26 @@ info: first_published true, no first_published, no first_published
 -/
 #guard_msgs in
 #eval firstPublished
+
+/-- A source gives the account from the snapshot, including its login at the time of the request.
+An older snapshot with a login alone gives none, as does a project import. -/
+def requester : CommandElabM Unit := do
+  let given (fields : List (String × Json)) : String :=
+    let record := sourceRecord "ZZ" "lighthouses-act/1" "1976-03-01" "en" (Json.mkObj fields)
+      .null .null
+    match record.getObjVal? "requested_by" with
+    | .ok account => account.compress
+    | .error _ => "absent"
+  let older := keepers ++ [("requested_by", .str "zz-asker")]
+  let asked := older ++ [("requested_by_id", natJson 9000000004)]
+  let project := keepers ++ [("requested_by", .null)]
+  logInfo (", ".intercalate [given asked, given older, given project])
+
+/--
+info: {"account_id":9000000004,"login":"zz-asker"}, absent, absent
+-/
+#guard_msgs in
+#eval requester
 
 /-- Log the reviews a cell file lists for made-up records, each the name of a folder under the
 cell's `reviews/` and its `review.toml`, or why the export refuses them. -/

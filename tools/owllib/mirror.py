@@ -5,8 +5,8 @@ version of one provision in one language, at
 
     <folder>/<provision>@<version>.<language>.md
 
-and the manifest lists every snapshot file, every norm entry, every capture entry and
-every cut entry with its hashes:
+and the manifest lists each snapshot file and each norm, capture, cut and note entry
+with its hashes:
 
     manifest.json                            the licences, and each jurisdiction's part
     manifest/<folder>.json                   a jurisdiction's part: its files of entries
@@ -14,9 +14,10 @@ every cut entry with its hashes:
     manifest/<folder>/norms/<xx>.jsonl       norm entries, one per fetch of a norm
     manifest/<folder>/captures/<xx>.jsonl    capture entries, one per later capture
     manifest/<folder>/cuts/<xx>.jsonl        cut entries, one per cut of a raw copy
+    manifest/<folder>/notes/<xx>.jsonl       note entries, one per read of a wording's notes
 
-<xx> is the first two hexadecimal characters of the SHA-256 of the entry's
-provision id, of its norm id, for a norm entry or a cut entry, or of its raw_sha256.
+<xx> is the first two hexadecimal characters of the SHA-256 of the provision id for
+snapshots and notes, the norm id for norms and cuts, or raw_sha256 for captures.
 
 Each part of the contract has its own version, and the reader reads the old
 versions beside the new. A jurisdiction's part names its version, which says what
@@ -48,7 +49,7 @@ texts-manifest-jurisdiction/5 lists snapshot entries of texts-snapshot-entry/4, 
 entries of texts-norm-entry/2 and cut entries of texts-cut-entry/2, with capture
 entries as before. Each adds what a first-published wording needs: a snapshot cut
 from a norm as its official gazette first published it, not from a consolidated
-text, gives first_published, true, in its front matter, after every other field,
+text, gives first_published, true, in its front matter
 and in its entry; the norm entry of that raw copy gives it too, with related, the
 records of other norms that the cut read. Such a wording says no more than this: it
 is the one the gazette first published, and from the norm's first day until the
@@ -57,7 +58,13 @@ later change that names the provision. A change by a norm that does not name it 
 not shown, so the wording is never shown as the one in force on a day; FIRST_PUBLISHED
 is how the tools label it. Version 2 of a cut entry also gives the reasons
 corrected, changed-from-start and changed, for the first-published wording that a
-marker stands for. Each new version reads what the version before it wrote.
+marker stands for.
+
+texts-manifest-jurisdiction/6 adds the files of texts-note-entry/1. The reader
+checks them with the rest of the manifest. Notes cannot be cited. Snapshot entries
+follow texts-snapshot-entry/5. Where requested_by names a login, requested_by_id
+gives the account's permanent numeric id in both the entry and the front matter.
+An older entry can give the login alone.
 
 Every read is checked against a chain of hashes that starts at the pin. The pin
 gives the SHA-256 of manifest.json, manifest.json gives that of each part, each
@@ -84,7 +91,7 @@ from typing import Protocol
 
 from owllib import ids
 from owllib.gitdata import clean_environment
-from owllib.pin import Pin
+from owllib.pin import SHA256_RE, TIME_RE, Pin
 
 MANIFEST = "manifest.json"
 MANIFEST_SCHEMA = "texts-manifest/1"
@@ -104,14 +111,15 @@ class PartVersion:
     """The lists of files of entries that it gives."""
 
 
-_ALL_FILES = ("snapshot_files", "norm_files", "capture_files", "cut_files")
+_ALL_FILES = ("snapshot_files", "norm_files", "capture_files", "cut_files", "note_files")
 # Each version of a jurisdiction's part that the reader reads.
 PART_VERSIONS: dict[str, PartVersion] = {
     "texts-manifest-jurisdiction/1": PartVersion(1, 1, 1, ("snapshot_files", "norm_files")),
     "texts-manifest-jurisdiction/2": PartVersion(2, 1, 1, _ALL_FILES[:3]),
     "texts-manifest-jurisdiction/3": PartVersion(3, 1, 1, _ALL_FILES[:3]),
-    "texts-manifest-jurisdiction/4": PartVersion(3, 1, 1, _ALL_FILES),
-    "texts-manifest-jurisdiction/5": PartVersion(4, 2, 2, _ALL_FILES),
+    "texts-manifest-jurisdiction/4": PartVersion(3, 1, 1, _ALL_FILES[:4]),
+    "texts-manifest-jurisdiction/5": PartVersion(4, 2, 2, _ALL_FILES[:4]),
+    "texts-manifest-jurisdiction/6": PartVersion(5, 2, 2, _ALL_FILES),
 }
 FIRST_PUBLISHED = (
     "as first published; the publisher's record lists no later change naming the provision"
@@ -138,6 +146,7 @@ OPEN = b"---\n"
 CLOSE = b"\n---\n"
 LINE_RE = re.compile(r"(?P<key>[a-z][a-z0-9_]*):(?: (?P<value>.*))?")
 INTEGER_RE = re.compile(r"0|[1-9][0-9]*")
+LOGIN_RE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")
 BOM = chr(0xFEFF)
 
 Value = str | bool | int | None
@@ -178,9 +187,11 @@ FIELDS: tuple[tuple[str, Kind], ...] = (
     ("sha256", Kind.BARE),
 )
 FIRST_PUBLISHED_FIELD = "first_published"
-"""The field that texts-snapshot/4 adds after every other, given only in a snapshot of a
-first-published wording, and only as true."""
-OPTIONAL_FIELDS: tuple[tuple[str, Kind], ...] = ((FIRST_PUBLISHED_FIELD, Kind.BOOLEAN),)
+REQUESTED_BY_ID = "requested_by_id"
+OPTIONAL_FIELDS: tuple[tuple[str, Kind], ...] = (
+    (FIRST_PUBLISHED_FIELD, Kind.BOOLEAN),
+    (REQUESTED_BY_ID, Kind.INTEGER),
+)
 """The fields a snapshot's front matter may add after FIELDS, in this order."""
 KINDS = dict(FIELDS + OPTIONAL_FIELDS)
 # Front matter names that the manifest gives under the names every contract shares.
@@ -206,17 +217,18 @@ SNAPSHOT_ENTRY_1: dict[str, tuple[type, ...]] = {
     },
 }
 # Each version of texts-snapshot-entry: version 2 adds taken_down, version 3 adds no
-# field, since what it adds is a status, NOT_HELD, and version 4 adds first_published,
-# which SNAPSHOT_OPTIONAL lists, since an entry gives it only for a first-published
-# wording.
+# field, since what it adds is a status, NOT_HELD. Version 4 adds first_published
+# and version 5 adds requested_by_id, each only where the snapshot gives it.
 SNAPSHOT_ENTRIES: dict[int, dict[str, tuple[type, ...]]] = {
     1: SNAPSHOT_ENTRY_1,
     2: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
     3: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
     4: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
+    5: {**SNAPSHOT_ENTRY_1, "taken_down": _TEXT_OR_NULL},
 }
 SNAPSHOT_OPTIONAL: dict[int, dict[str, tuple[type, ...]]] = {
     4: {FIRST_PUBLISHED_FIELD: _FLAG},
+    5: {FIRST_PUBLISHED_FIELD: _FLAG, REQUESTED_BY_ID: _NUMBER},
 }
 """The keys each version of texts-snapshot-entry may give, beyond those it always gives."""
 NOT_HELD = "not-held"
@@ -228,6 +240,26 @@ CAPTURE_ENTRY: dict[str, tuple[type, ...]] = {
     "url": _TEXT,
     "capture_url": _TEXT,
     "captured_at": _TEXT,
+}
+NOTE_ENTRY: dict[str, tuple[type, ...]] = {
+    "jurisdiction": _TEXT,
+    "path": _TEXT,
+    "norm": _TEXT,
+    "provision": _TEXT,
+    "version": _TEXT,
+    "raw_sha256": _TEXT,
+    "read_at": _TEXT,
+    "block": _TEXT_OR_NULL,
+    "written_by": _TEXT,
+    "page_day": _TEXT,
+    "notes": (list,),
+}
+NOTE: dict[str, tuple[type, ...]] = {
+    "class": _TEXT_OR_NULL,
+    "text": _TEXT_OR_NULL,
+    "quotes_earlier": _FLAG,
+    "class_day": _TEXT_OR_NULL,
+    "word_days": (list,),
 }
 NORM_ENTRY: dict[str, tuple[type, ...]] = {
     "jurisdiction": _TEXT,
@@ -634,11 +666,28 @@ def _bare(raw: str) -> tuple[Value, str | None]:
 READERS = {Kind.QUOTED: _quoted, Kind.BOOLEAN: _boolean, Kind.INTEGER: _integer, Kind.BARE: _bare}
 
 
+def _front_value(key: str, raw: str | None) -> tuple[Value, str | None]:
+    """Read one field, including the restrictions on the two optional fields."""
+    value: Value = None
+    if raw is not None:
+        if not raw:
+            return None, "has a space after the colon but no value"
+        value, problem = READERS[KINDS[key]](raw)
+        if problem is not None:
+            return None, problem
+    if key == FIRST_PUBLISHED_FIELD and value is not True:
+        return None, "is given only as true"
+    if key == REQUESTED_BY_ID and (value is None or value == 0):
+        return None, "must be a positive whole number"
+    return value, None
+
+
 def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
     """Read front matter into its fields.
 
     Every field of FIELDS is given, in its order, and the fields of OPTIONAL_FIELDS may
-    follow them, in theirs. first_published, the one there is, is given only as true.
+    follow them, in theirs. Either optional field may appear without the other.
+    The manifest entry tells us whether a login alone is from an older snapshot.
 
     Returns:
         The fields that could be read, and the problems found, each naming the
@@ -649,7 +698,8 @@ def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
         lines = front.decode("utf-8").split("\n")[:-1]
     except UnicodeDecodeError:
         return {}, ["line 2: the front matter is not UTF-8"]
-    order = FIELDS + OPTIONAL_FIELDS
+    tail = {line.partition(":")[0] for line in lines[len(FIELDS) :]}
+    order = FIELDS + tuple(field for field in OPTIONAL_FIELDS if field[0] in tail)
     fields: dict[str, Value] = {}
     seen: set[str] = set()
     problems: list[str] = []
@@ -667,19 +717,11 @@ def parse_front_matter(front: bytes) -> tuple[dict[str, Value], list[str]]:
         expected = order[index][0] if index < len(order) else None
         if key != expected:
             problems.append(f"line {number}: expected '{expected}' here, found '{key}'")
-        raw = match["value"]
-        if raw is None and key == FIRST_PUBLISHED_FIELD:
-            problems.append(f"line {number}: '{key}' is given only as true")
-            continue
-        if raw is None:
-            fields[key] = None
-            continue
-        if not raw:
-            problems.append(f"line {number}: '{key}' has a space after the colon but no value")
-            continue
-        value, problem = READERS[KINDS[key]](raw)
-        if problem is None and key == FIRST_PUBLISHED_FIELD and value is not True:
-            problem = "is given only as true"
+        value, problem = _front_value(key, match["value"])
+        if key == REQUESTED_BY_ID:
+            login = fields.get("requested_by")
+            if not isinstance(login, str) or not LOGIN_RE.fullmatch(login):
+                problem = "requires a login in 'requested_by'"
         if problem is not None:
             problems.append(f"line {number}: '{key}' {problem}")
             continue
@@ -820,14 +862,17 @@ class Part:
     """The version of texts-norm-entry that its norm files hold."""
     cut_version: int = 1
     """The version of texts-cut-entry that its cut files hold."""
+    note_files: tuple[EntryFile, ...] = ()
+    """Empty in a part before version 6, which lists no note entries."""
 
     def files(self, kind: str) -> tuple[EntryFile, ...]:
-        """Return the files of one kind of entry: snapshots, norms, captures or cuts."""
+        """Return the files of one kind of entry: snapshots, norms, captures, cuts or notes."""
         return {
             "snapshots": self.snapshot_files,
             "norms": self.norm_files,
             "captures": self.capture_files,
             "cuts": self.cut_files,
+            "notes": self.note_files,
         }[kind]
 
 
@@ -1116,6 +1161,7 @@ def parse_part(data: bytes, where: str) -> Part:
         norm_files=found["norm_files"],
         capture_files=found.get("capture_files", ()),
         cut_files=found.get("cut_files", ()),
+        note_files=found.get("note_files", ()),
         norm_version=version.norms,
         cut_version=version.cuts,
     )
@@ -1139,9 +1185,18 @@ def parse_snapshot_entry(value: dict[str, object], where: str, *, version: int) 
     spec = SNAPSHOT_ENTRIES.get(version)
     if spec is None:
         raise MirrorError(f"{where}: texts-snapshot-entry/{version} is not a version it reads")
-    _typed(value, spec, where, SNAPSHOT_OPTIONAL.get(version))
+    optional = SNAPSHOT_OPTIONAL.get(version, {})
+    _typed(value, spec, where, optional)
     if value.get(FIRST_PUBLISHED_FIELD, True) is not True:
         raise MirrorError(f"{where}: '{FIRST_PUBLISHED_FIELD}' is given only as true")
+    if REQUESTED_BY_ID in optional:
+        login = value["requested_by"]
+        if (login is not None) != (REQUESTED_BY_ID in value):
+            raise MirrorError(f"{where}: give 'requested_by' and 'requested_by_id' together")
+        if isinstance(login, str) and not LOGIN_RE.fullmatch(login):
+            raise MirrorError(f"{where}: 'requested_by' is not a login")
+        if REQUESTED_BY_ID in value and _count(value, REQUESTED_BY_ID) < 1:
+            raise MirrorError(f"{where}: 'requested_by_id' must be a positive whole number")
     texts = {key: item for key, item in value.items() if isinstance(item, str)}
     required = (
         "path",
@@ -1187,6 +1242,35 @@ def parse_capture_entry(value: dict[str, object], where: str) -> CaptureEntry:
         capture_url=_text(value, "capture_url"),
         captured_at=_text(value, "captured_at"),
     )
+
+
+def _check_note_entry(value: dict[str, object], where: str, part: Part, path: str) -> None:
+    """Check one texts-note-entry/1 line without making its notes available as text."""
+    _typed(value, NOTE_ENTRY, where)
+    key = parse_snapshot_path(_text(value, "path"))
+    if (key.jurisdiction, key.provision, key.version) != (
+        value["jurisdiction"],
+        value["provision"],
+        value["version"],
+    ):
+        raise MirrorError(f"{where}: the path and the note entry name different snapshots")
+    expected = f"manifest/{part.folder}/notes/{shard(key.provision)}.jsonl"
+    if key.jurisdiction != part.jurisdiction or path != expected:
+        raise MirrorError(f"{where}: the note entry is in the wrong file")
+    if not SHA256_RE.fullmatch(_text(value, "raw_sha256")):
+        raise MirrorError(f"{where}: 'raw_sha256' is not a SHA-256")
+    if not TIME_RE.fullmatch(_text(value, "read_at")):
+        raise MirrorError(f"{where}: 'read_at' is not a time")
+    _date_or_none(value, "page_day", where)
+    for number, note in enumerate(_items(value, "notes", where), start=1):
+        at = f"{where}: note {number}"
+        _typed(note, NOTE, at)
+        _date_or_none(note, "class_day", at)
+        days = note["word_days"]
+        if not isinstance(days, list) or not all(
+            isinstance(day, str) and is_date(day) for day in days
+        ):
+            raise MirrorError(f"{at}: 'word_days' is not a list of dates")
 
 
 def parse_norm_entry(value: dict[str, object], where: str, *, version: int = 1) -> NormEntry:
@@ -1310,12 +1394,31 @@ def left_out_said(record: CutEntry, item: LeftOut, *, another: bool = False) -> 
     )
 
 
+def _field_problems(entry: SnapshotEntry, fields: Mapping[str, Value]) -> list[str]:
+    """Compare the fields, including the presence of each optional field."""
+    problems: list[str] = []
+    for name in KINDS:
+        key = RENAMED.get(name, name)
+        given = name in fields
+        if given != (key in entry.fields):
+            problems.append(
+                f"the front matter {'gives' if given else 'does not give'} "
+                f"'{name}', but the manifest entry {'does not' if given else 'does'}"
+            )
+        elif given and fields[name] != entry.fields[key]:
+            problems.append(
+                f"front matter '{name}' is {fields[name]!r}, "
+                f"but the manifest entry gives {entry.fields[key]!r}"
+            )
+    return problems
+
+
 def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
     """Say how a snapshot file's bytes differ from its manifest entry.
 
     The file must hash to the entry's file_sha256 and its text to text_sha256; its
-    front matter must give every field of the entry, and first_published exactly where
-    the entry gives it; its path must say the same
+    front matter must give each optional field exactly where the entry gives it,
+    with the same value for every field. Its path must say the same
     provision, version and language; and its text must be in the stored form of
     its normalisation version. A file whose text was taken down holds no text, and
     its front matter still gives the hash of the text it held. A marker never held a
@@ -1354,19 +1457,7 @@ def entry_problems(entry: SnapshotEntry, data: bytes) -> list[str]:
     fields, found = parse_front_matter(parts.front_matter)
     problems.extend(found)
     if not found:
-        problems.extend(
-            f"front matter '{name}' is {fields[name]!r}, "
-            f"but the manifest entry gives {entry.fields.get(RENAMED.get(name, name))!r}"
-            for name, _ in FIELDS
-            if fields[name] != entry.fields.get(RENAMED.get(name, name))
-        )
-        given = fields.get(FIRST_PUBLISHED_FIELD) is True
-        if given != entry.first_published:
-            problems.append(
-                f"the front matter {'gives' if given else 'does not give'} "
-                f"'{FIRST_PUBLISHED_FIELD}', but the manifest entry "
-                f"{'does not' if given else 'does'}"
-            )
+        problems.extend(_field_problems(entry, fields))
         normalisation = fields["norm"]
         if isinstance(normalisation, int) and entry.taken_down is None and not entry.marker:
             problems.extend(text_problems(parts.text, normalisation, parts.text_line))
@@ -1728,4 +1819,10 @@ class Mirror:
                 if data.count(b"\n") != item.entries:
                     raise MirrorError(f"{item.path} does not hold the {item.entries} lines listed")
                 count += item.entries
+            for item in part.note_files:
+                if item.entries < 1:
+                    raise MirrorError(f"{item.path} must list at least one note entry")
+                for value, where in self._file_lines(item):
+                    _check_note_entry(value, where, part, item.path)
+                    count += 1
         return count

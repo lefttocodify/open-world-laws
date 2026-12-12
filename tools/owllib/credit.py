@@ -33,9 +33,10 @@ is read as data, and nothing of it is run:
   before it is read: the snapshots each cell cites, whether it settles some answer, and the
   board;
 - each cited snapshot's entry in the text mirror at the pin: its publisher, tier, fetch time
-  and requester. A requester's numeric id is taken from the export where it gives one, and
-  otherwise looked up by the login that the mirror records; a login that GitHub does not know
-  leaves the snapshot with no requester, and the run names it.
+  and requester. The mirror's numeric id identifies the requester even if the login
+  changes hands. For older snapshots the job takes the id from the export or, if
+  neither gives one, looks up the login. A login that GitHub does not know leaves
+  the snapshot with no requester, and the run names it.
 
 The export reads each cell as it stands at the commit the run reads. Where a later merge
 changed the cell's Local.lean or Encoding.lean, or those of a cell it needs, before a run
@@ -70,7 +71,7 @@ from owllib import exported, ids, ledger, ledgerjob, pin
 from owllib.checks import scope
 from owllib.gitdata import EMPTY_TREE, Change, Commit, Repository, Tree
 from owllib.ledger import Account, Cited, Credit, LedgerError, Merge, Record, Work
-from owllib.mirror import SnapshotKey
+from owllib.mirror import REQUESTED_BY_ID, SnapshotKey
 from owllib.submission import EMAIL_RE, TRAILER_RE, section
 from owllib.verdict import KIND_LABELS
 
@@ -402,20 +403,31 @@ def own_sources(merged: Tree, read: Tree, folder: str) -> bool:
 
 
 def requester(
-    source: Mapping[str, Any], login: str | None, accounts: Accounts, shown: str, notes: list[str]
+    source: Mapping[str, Any],
+    entry: Mapping[str, object],
+    accounts: Accounts,
+    shown: str,
+    notes: list[str],
 ) -> Account | None:
     """Return the account that asked for a snapshot, or None.
 
-    The export's source gives its numeric id, where it gives one; otherwise it is looked up
-    by the login that the mirror records. A login that GitHub does not know gives None, and
-    a note that names it.
+    Only a snapshot without a recorded id can need a login lookup. Never use a
+    later owner of the login in place of the account that asked for the import.
     """
+    login = entry.get("requested_by")
+    if login is None and REQUESTED_BY_ID not in entry:
+        return None
+    if not isinstance(login, str) or not login:
+        raise CreditError(f"the mirror's entry of {shown} gives a malformed requester")
+    if REQUESTED_BY_ID in entry:
+        number = entry[REQUESTED_BY_ID]
+        if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+            raise CreditError(f"the mirror's entry of {shown} gives a malformed requester")
+        return Account(number, login)
     given = source.get("requested_by")
     if isinstance(given, Mapping) and isinstance(given.get("account_id"), int):
         name = given.get("login")
         return Account(given["account_id"], name if isinstance(name, str) else None)
-    if login is None:
-        return None
     account = accounts(login)
     if account is None:
         notes.append(f"GitHub has no account {login}, who asked for {shown}: no requester")
@@ -439,12 +451,9 @@ def cited(source: Mapping[str, Any], reading: Reading, notes: list[str]) -> Cite
     if entry is None:
         raise CreditError(f"the text mirror holds no snapshot of {shown}")
     publisher, tier = entry.get("publisher"), entry.get("tier")
-    fetched_at, login = entry.get("fetched_at"), entry.get("requested_by")
+    fetched_at = entry.get("fetched_at")
     if not (
-        isinstance(publisher, str)
-        and isinstance(tier, str)
-        and isinstance(fetched_at, str | None)
-        and isinstance(login, str | None)
+        isinstance(publisher, str) and isinstance(tier, str) and isinstance(fetched_at, str | None)
     ):
         raise CreditError(f"the mirror's entry of {shown} gives a field malformed")
     return Cited(
@@ -455,7 +464,7 @@ def cited(source: Mapping[str, Any], reading: Reading, notes: list[str]) -> Cite
         publisher,
         tier,
         fetched_at,
-        requester(source, login, reading.accounts, shown, notes),
+        requester(source, entry, reading.accounts, shown, notes),
     )
 
 

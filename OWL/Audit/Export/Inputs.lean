@@ -167,13 +167,17 @@ def snapshotText (contents : String) : Option String := do
   | _ => none
 
 /-- A source as cell/1 writes it, from the snapshot's manifest entry, the capture of its page and
-its text. `first_published` is written only where the entry gives it, for a wording that the mirror
-holds as its official gazette first published it, so that the site can label it so; it is never
-false. -/
+its text. Only a wording held as first published gives `first_published`. Only an entry with a
+requester's numeric id gives `requested_by`, since a login alone can change hands. -/
 def sourceRecord (jurisdiction provision version language : String) (entry capture body : Json) :
     Json :=
   let firstPublished : List (String × Json) :=
     if field entry "first_published" == .bool true then [("first_published", .bool true)] else []
+  let requester : List (String × Json) :=
+    match entry.getObjVal? "requested_by_id" with
+    | .ok id => [("requested_by", Json.mkObj [("account_id", id),
+        ("login", field entry "requested_by")])]
+    | .error _ => []
   Json.mkObj ([("jurisdiction", .str jurisdiction), ("provision", .str provision),
     ("version", .str version), ("language", .str language), ("norm", field entry "norm"),
     ("title", field entry "title"), ("publisher", field entry "publisher"),
@@ -183,7 +187,7 @@ def sourceRecord (jurisdiction provision version language : String) (entry captu
     ("authentic", field entry "authentic"), ("gazette", field entry "gazette"),
     ("rank", field entry "rank"), ("status", field entry "status"),
     ("text_sha256", field entry "text_sha256"), ("raw_sha256", field entry "raw_sha256"),
-    ("capture_url", capture), ("text", body)] ++ firstPublished)
+    ("capture_url", capture), ("text", body)] ++ firstPublished ++ requester)
 
 /-- One snapshot a cell cites, as cell/1 writes a source: its manifest entry, the newest capture of
 its page, and its text, which is null for a restricted source and for one taken down. -/
