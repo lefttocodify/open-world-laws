@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.oversight.supreme-audit",
   "level": "L1",
-  "revision": 1,
-  "texts_commit": "b09dbade90a170f3f094751208dc68b1681136af",
-  "last_checked": "2026-12-11T14:53:41Z",
+  "revision": 2,
+  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
+  "last_checked": "2026-12-11T20:19:01Z",
   "review_due": null,
   "revisions": [
     {
@@ -12,6 +12,119 @@
       "commit": "3978913d52b4d9c3e70416513ff001780ca4d3e0",
       "merged_at": "2026-12-11T14:05:22Z",
       "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-136",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-10",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-12",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-13",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-21",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-29",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-21",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-25",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-28",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-3",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "d2b0c278af70b5e43b8c980f3fbcc9f9727e2a98",
+      "merged_at": "2026-12-11T20:19:01Z",
+      "change": "amendment",
       "level": "L1",
       "correction": null,
       "sources": [
@@ -145,6 +258,19 @@
       "commit": "b112a7e15cac684be1ed68e69fd447f605edcef6",
       "agent": null,
       "model": "Claude Fable 5.2",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "d2b0c278af70b5e43b8c980f3fbcc9f9727e2a98",
+      "agent": null,
+      "model": "Claude Opus 5.5",
       "date": "2026-12-11",
       "withdrawn": null
     }
