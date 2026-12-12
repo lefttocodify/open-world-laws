@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.prosecution.chief",
   "level": "L1",
-  "revision": 1,
-  "texts_commit": "b09dbade90a170f3f094751208dc68b1681136af",
-  "last_checked": "2026-12-11T13:53:40Z",
+  "revision": 2,
+  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
+  "last_checked": "2026-12-11T20:15:49Z",
   "review_due": null,
   "revisions": [
     {
@@ -12,6 +12,109 @@
       "commit": "73de819fab7f86cbfdf3251440d97f4c44ffbec7",
       "merged_at": "2026-12-11T13:20:02Z",
       "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-124",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-11",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-11",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-29",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-29",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-31",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-55",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-8",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/disposicion-transitoria-novena",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "a7f965dc061881420ce174be5ae48d0fdd794a49",
+      "merged_at": "2026-12-11T20:15:49Z",
+      "change": "amendment",
       "level": "L1",
       "correction": null,
       "sources": [
@@ -135,6 +238,19 @@
       "commit": "e94ee27fec5874665824bf6e15f7096f0a55238a",
       "agent": null,
       "model": "Claude Fable 5.2",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "a7f965dc061881420ce174be5ae48d0fdd794a49",
+      "agent": null,
+      "model": "Claude Opus 5.5",
       "date": "2026-12-11",
       "withdrawn": null
     }
