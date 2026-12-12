@@ -3,8 +3,8 @@
   "cell": "ES:gov.parties.pluralism",
   "level": "L1",
   "revision": 1,
-  "texts_commit": "b09dbade90a170f3f094751208dc68b1681136af",
-  "last_checked": "2026-12-11T15:27:08Z",
+  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
+  "last_checked": "2026-12-11T16:40:41Z",
   "review_due": null,
   "revisions": [
     {
@@ -182,6 +182,19 @@
       "commit": "0c92abf88f33ae1403f4fdb1a21f2f395a9da34f",
       "agent": null,
       "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "3ae8289bb33b1a5a7f9d5dd15d54cab086a85c58",
+      "agent": null,
+      "model": "Claude Fable 5.2",
       "date": "2026-12-11",
       "withdrawn": null
     }
