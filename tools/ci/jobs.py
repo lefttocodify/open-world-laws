@@ -99,6 +99,7 @@
         does nothing unless OWL_AUTOMERGE is "on", nor on a closed pull request.
 
     python3 tools/ci/jobs.py data --out FOLDER --inputs FOLDER --cache FOLDER [--image IMAGE]
+            [--library FILE | --built FILE]
         Run the export into OUT, in the image with no network, where main's
         lakefile declares it, and check every file it wrote against its contract.
         First it fetches the text mirror's pinned commit into the cache, checks
@@ -107,7 +108,31 @@
         INPUTS/ledger, and writes the points computed from them with the formula
         of tools/points.toml to INPUTS/points/points.json. The export reads them
         read-only. It names the repository from GITHUB_REPOSITORY and the commit
-        from the checkout.
+        from the checkout. With --library, once every file passed, it writes the
+        compiled library and the export program that the build left in .lake to
+        FILE, a tar file. With --built, it writes those that such a file holds
+        into the checkout first, and runs the export program with no build.
+
+    python3 tools/ci/jobs.py credit --export FOLDER --cache FOLDER [--no-fetch] [--dry-run]
+        Record in the ledger each pull request merged into main that it does not
+        hold yet, and the firsts the board shows, on the local ledger branch, one
+        commit each (owllib.credit). It reads the files the export wrote in
+        FOLDER, each checked against its contract first, for the commit the
+        checkout is at; the pull requests from GitHub, with the token in
+        GH_TOKEN; main's history from the checkout, which must hold it; and the
+        text mirror at the pin, fetched into the cache. It fetches the ledger
+        branch first, unless --no-fetch keeps the local one, and writes nothing
+        without one. It writes the step outputs base and tip, the branch's
+        commits before and after, and recorded and failed, how many merges it
+        recorded and could not record, and a summary. It fails when one could
+        not be recorded, after it recorded the others. --dry-run commits
+        nothing.
+
+    python3 tools/ci/jobs.py ledger-push --base SHA
+        Push the local ledger branch to GitHub, where it must stand at SHA, with
+        a token of the App that this step mints from APP_CLIENT_ID and
+        APP_PRIVATE_KEY, once it checked the branch again, and revoke the token
+        (owllib.ledgerpush). It pushes nothing when the branch stands at SHA.
 
     python3 tools/ci/jobs.py upload --from FOLDER
         Check the data files again, and upload them to storage once its settings
@@ -141,7 +166,8 @@
 
     The ledger jobs (owllib.ledgerjob) read the checkout's local ledger branch and
     commit to it, leaving the work tree as it is; the workflow fetches the branch
-    before and pushes it after. Without the branch, they write nothing and say so.
+    before and pushes it after, with ledger-push. Without the branch, they write
+    nothing and say so.
 
 The jobs on a pull request read it from the event file GitHub writes,
 GITHUB_EVENT_PATH, and treat everything in it as data. Each job decides with code in tools/owllib/,
@@ -179,10 +205,12 @@ from owllib import (
     assignments,
     claimjob,
     compiled,
+    credit,
     environment,
     exported,
     ledger,
     ledgerjob,
+    ledgerpush,
     lintreport,
     mirror,
     mutants,
@@ -192,8 +220,8 @@ from owllib import (
     world,
 )
 from owllib.checks import base as check_base
-from owllib.gitdata import GitError, clean_environment
-from owllib.github import GitHub, GitHubError
+from owllib.gitdata import EMPTY_TREE, GitError, Repository, clean_environment
+from owllib.github import NOT_FOUND, REPOSITORY, GitHub, GitHubError
 from owllib.scaffold import DUAL_MODEL
 from owllib.verdict import Request, VerdictError
 
@@ -206,6 +234,9 @@ AUTOMERGE = "OWL_AUTOMERGE"
 ON = "on"
 INVITED_ONLY = "invited"
 EXPORT_PROGRAM = "owl-export"
+# What the data job keeps of a build for the second export: the compiled library, which the
+# export loads, and the export program itself.
+LIBRARY_PARTS = (".lake/build/lib/lean", f".lake/build/bin/{EXPORT_PROGRAM}")
 # Where the data job writes what the export reads besides main's checkout, in its inputs folder.
 TEXTS_FOLDER = "texts"
 LEDGER_FOLDER = "ledger"
@@ -346,8 +377,14 @@ def command_reviews(arguments: argparse.Namespace, environ: Mapping[str, str]) -
     try:
         with commands_stopped(), tempfile.TemporaryDirectory() as scratch:
             fetched = fetch_ledger(arguments.root, Path(scratch))
+            files = assignjob.ledger_files(None if fetched is None else fetched[0])
             if fetched is None:
                 print("There is no ledger branch, so the review job reads main alone")
+            elif files is None:
+                print(
+                    f"The ledger at {fetched[1]} holds no cell yet, so the review job reads "
+                    "main alone"
+                )
             else:
                 print(f"The review job reads the ledger at {fetched[1]}")
             allowed = invited(environ)
@@ -362,7 +399,7 @@ def command_reviews(arguments: argparse.Namespace, environ: Mapping[str, str]) -
                 invited=allowed,
                 now=datetime.now(UTC),
                 dry_run=arguments.dry_run or not switched_on,
-                files=assignjob.ledger_files(None if fetched is None else fetched[0]),
+                files=files,
             )
     except (GitHubError, world.WorldError, InputError, ledger.LedgerError) as error:
         print(f"jobs.py reviews: {error}")
@@ -632,12 +669,17 @@ def git_text(repository: Sequence[str], *arguments: str) -> subprocess.Completed
 def unpack(repository: Sequence[str], commit: str, into: Path) -> None:
     """Write the files of a commit to a new folder, as `git archive` gives them.
 
-    Only regular files and folders are written, each inside the folder.
+    Only regular files and folders are written, each inside the folder. A commit with no
+    file, as the ledger branch starts, gives an empty folder: tarfile cannot read the
+    archive that git makes of an empty tree.
 
     Raises:
         InputError: git could not give the commit's files.
     """
     into.mkdir(parents=True)
+    tree = git_text(repository, "rev-parse", "--verify", "--quiet", f"{commit}^{{tree}}")
+    if tree.returncode == 0 and tree.stdout.strip() == EMPTY_TREE:
+        return
     command = ["git", *repository, "archive", "--format=tar", commit]
     with subprocess.Popen(
         command, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, env=clean_environment()
@@ -655,7 +697,10 @@ def unpack(repository: Sequence[str], commit: str, into: Path) -> None:
 def fetch_ledger(root: Path, into: Path) -> tuple[Path, str] | None:
     """Fetch the ledger branch, if the repository has one, and write its files under `into`.
 
-    Return the folder and the commit, or None when there is no ledger branch.
+    Return the folder and the commit, or None when there is no ledger branch. Its last
+    commit alone is fetched, into a repository of its own that is then deleted: fetched
+    into the checkout, it would make the checkout shallow, and the review job and the
+    verdict read main's whole history there.
 
     Raises:
         InputError: the remote could not be asked, or the branch could not be fetched.
@@ -667,11 +712,19 @@ def fetch_ledger(root: Path, into: Path) -> tuple[Path, str] | None:
     if listed.returncode != 0:
         raise InputError(f"git ls-remote could not list the ledger branch: {listed.stderr.strip()}")
     commit = listed.stdout.split()[0]
-    fetched = git_text(checkout, "fetch", "--quiet", "--no-tags", "--depth=1", "origin", commit)
-    if fetched.returncode != 0:
-        raise InputError(f"the ledger branch could not be fetched: {fetched.stderr.strip()}")
+    address = git_text(checkout, "remote", "get-url", "origin").stdout.strip()
     folder = into / LEDGER_FOLDER
-    unpack(checkout, commit, folder)
+    with tempfile.TemporaryDirectory() as scratch:
+        # Run in the checkout, as its remote's address may be relative to it.
+        own = [*checkout, "--git-dir", scratch]
+        for arguments in (
+            ("init", "--quiet", "--bare"),
+            ("fetch", "--quiet", "--no-tags", "--depth=1", address, commit),
+        ):
+            done = git_text(own, *arguments)
+            if done.returncode != 0:
+                raise InputError(f"the ledger branch could not be fetched: {done.stderr.strip()}")
+        unpack(own, commit, folder)
     return folder, commit
 
 
@@ -726,13 +779,16 @@ def prepare_inputs(root: Path, into: Path, cache: Path, environ: Mapping[str, st
     return ExportInputs(into / TEXTS_FOLDER, repo, head.stdout.strip(), folder, commit, scores)
 
 
-def export_command(root: Path, out: Path, image: str | None, inputs: ExportInputs) -> list[str]:
+def export_command(
+    root: Path, out: Path, image: str | None, inputs: ExportInputs, *, built: bool = False
+) -> list[str]:
     """Return the command that runs the export into `out`: in the image with no network.
 
     In the image, the checkout is the working folder, and the mirror, the ledger and the
-    points are read-only.
+    points are read-only. Where `built`, the export program in .lake runs with no build.
     """
     named = ["--repo", inputs.repo, "--commit", inputs.commit]
+    program = ["lake", "env", f"{LIBRARY_PARTS[1]}"] if built else ["lake", "exe", EXPORT_PROGRAM]
     if image is None:
         ledger = (
             ["--ledger", str(inputs.ledger), "--ledger-commit", inputs.ledger_commit]
@@ -741,16 +797,7 @@ def export_command(root: Path, out: Path, image: str | None, inputs: ExportInput
         )
         if ledger and inputs.points is not None:
             ledger += ["--points", str(inputs.points)]
-        return [
-            "lake",
-            "exe",
-            EXPORT_PROGRAM,
-            str(out),
-            "--texts",
-            str(inputs.texts),
-            *named,
-            *ledger,
-        ]
+        return [*program, str(out), "--texts", str(inputs.texts), *named, *ledger]
     volumes = [
         "--volume",
         f"{root}:/work",
@@ -778,9 +825,7 @@ def export_command(root: Path, out: Path, image: str | None, inputs: ExportInput
         "--workdir",
         "/work",
         image,
-        "lake",
-        "exe",
-        EXPORT_PROGRAM,
+        *program,
         "/out",
         "--texts",
         "/texts",
@@ -1308,6 +1353,66 @@ def report_files(folder: Path) -> exported.Report:
 Preparer = Callable[[Path, Path, Path, Mapping[str, str]], ExportInputs]
 
 
+def write_library(root: Path, into: Path) -> None:
+    """Write the compiled library and the export program in the checkout's .lake to a tar file.
+
+    Raises:
+        InputError: the build left one of them out.
+    """
+    missing = [part for part in LIBRARY_PARTS if not (root / part).exists()]
+    if missing:
+        raise InputError(f"the build left no {', '.join(missing)}")
+    into.parent.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(into, "w") as archive:
+        for part in LIBRARY_PARTS:
+            archive.add(root / part, arcname=part)
+
+
+def kept(arguments: argparse.Namespace) -> bool:
+    """Keep the compiled library where --library names a file, and say whether that went well."""
+    if arguments.library is None:
+        return True
+    try:
+        write_library(arguments.root, arguments.library)
+    except (InputError, OSError, tarfile.TarError) as error:
+        print(f"::error::the compiled library could not be kept: {error}")
+        return False
+    return True
+
+
+def in_library(member: tarfile.TarInfo) -> bool:
+    """Say whether a member of a kept library is a file or a folder of LIBRARY_PARTS.
+
+    Its name must be one of the parts, or below one, with no segment that is empty, `.`
+    or `..`, as tarfile writes the names of what it adds.
+    """
+    segments = member.name.split("/")
+    return (
+        (member.isfile() or member.isdir())
+        and not {"", ".", ".."} & set(segments)
+        and any(member.name == part or member.name.startswith(f"{part}/") for part in LIBRARY_PARTS)
+    )
+
+
+def unpack_library(archive: Path, root: Path) -> None:
+    """Write the compiled library and the export program that a tar file holds into .lake.
+
+    Only regular files and folders of LIBRARY_PARTS are written (`in_library`).
+
+    Raises:
+        InputError: the file cannot be read, or holds anything else.
+    """
+    try:
+        with tarfile.open(archive, "r") as opened:
+            members = opened.getmembers()
+            strays = [member.name for member in members if not in_library(member)]
+            if strays:
+                raise InputError(f"{archive} holds more than the build: {', '.join(strays[:3])}")
+            opened.extractall(root, members=members, filter="data")
+    except (OSError, tarfile.TarError) as error:
+        raise InputError(f"{archive} cannot be read: {error}") from error
+
+
 def command_data(
     arguments: argparse.Namespace,
     environ: Mapping[str, str],
@@ -1335,20 +1440,24 @@ def command_data(
         append(environ, "GITHUB_OUTPUT", "files=0\n")
         return FAILED
     try:
+        if arguments.built is not None:
+            unpack_library(arguments.built, arguments.root)
         inputs = prepare(arguments.root, arguments.inputs, Path(arguments.cache), environ)
     except (InputError, pin.PinError) as error:
         print(f"::error::{error}")
         append(environ, "GITHUB_OUTPUT", "files=0\n")
         return FAILED
     print(inputs.describe())
-    command = export_command(arguments.root, arguments.out, arguments.image, inputs)
+    built = arguments.built is not None
+    command = export_command(arguments.root, arguments.out, arguments.image, inputs, built=built)
     if runner(command, {}) != 0:
         print(f"::error::{EXPORT_PROGRAM} failed")
         append(environ, "GITHUB_OUTPUT", "files=0\n")
         return FAILED
     report = report_files(arguments.out)
-    append(environ, "GITHUB_OUTPUT", f"files={report.files if report.passed else 0}\n")
-    return 0 if report.passed else FAILED
+    passed = report.passed and kept(arguments)
+    append(environ, "GITHUB_OUTPUT", f"files={report.files if passed else 0}\n")
+    return 0 if passed else FAILED
 
 
 def command_upload(
@@ -1443,6 +1552,138 @@ def command_ledger_firsts(arguments: argparse.Namespace, environ: Mapping[str, s
     )
 
 
+def fetch_ledger_branch(root: Path) -> bool:
+    """Fetch the ledger branch from origin to the local branch, and say whether origin has one.
+
+    Raises:
+        InputError: the remote could not be asked, or the branch could not be fetched.
+    """
+    checkout = ["-C", str(root)]
+    listed = git_text(checkout, "ls-remote", "--exit-code", "origin", LEDGER_BRANCH)
+    if listed.returncode == NO_SUCH_REF:
+        return False
+    if listed.returncode != 0:
+        raise InputError(f"git ls-remote could not list the ledger branch: {listed.stderr.strip()}")
+    wanted = f"+{LEDGER_BRANCH}:{LEDGER_BRANCH}"
+    fetched = git_text(checkout, "fetch", "--quiet", "--no-tags", "origin", wanted)
+    if fetched.returncode != 0:
+        raise InputError(f"the ledger branch could not be fetched: {fetched.stderr.strip()}")
+    return True
+
+
+def snapshot_fields(root: Path, cache: Path, environ: Mapping[str, str]) -> credit.Snapshots:
+    """Fetch the pinned text mirror into the cache, check it, and return a reader of its entries.
+
+    Raises:
+        InputError: the mirror could not be fetched, or does not match the pin.
+    """
+    fetched = environment.fetch_mirror(root, cache, environ.get("OWL_TEXTS_URL") or None)
+    if not fetched.ok:
+        raise InputError(f"the text mirror: {fetched.detail}")
+    print(fetched.detail)
+    reader = mirror.open_pinned(pin.read(root), cache=cache)
+
+    def fields(key: mirror.SnapshotKey) -> Mapping[str, object] | None:
+        entry = reader.find(key)
+        return None if entry is None else entry.fields
+
+    return fields
+
+
+def account_lookup(calls: GitHub) -> credit.Accounts:
+    """Return a lookup of GitHub accounts by login, which asks GitHub once for each login."""
+    known: dict[str, ledger.Account | None] = {}
+
+    def lookup(login: str) -> ledger.Account | None:
+        if login not in known:
+            try:
+                found = calls.account(login)
+            except GitHubError as error:
+                if NOT_FOUND not in str(error):
+                    raise
+                known[login] = None
+            else:
+                known[login] = ledger.Account(int(found["id"]), str(found["login"]))
+        return known[login]
+
+    return lookup
+
+
+CREDIT_OUTPUT_RE = re.compile(r"(?:base|tip)=[0-9a-f]{40}|(?:recorded|failed)=[0-9]+")
+
+
+def command_credit(
+    arguments: argparse.Namespace, environ: Mapping[str, str], github: GitHub | None = None
+) -> int:
+    """Record each merge on main that the ledger does not hold yet, and the firsts."""
+    root = arguments.root
+    try:
+        export = credit.read_export(arguments.export)
+        repository = Repository(root)
+        head = repository.resolve("HEAD")
+        if export.commit != head:
+            raise credit.CreditError(f"the export read {export.commit}, not the checkout's {head}")
+        if not arguments.no_fetch and not fetch_ledger_branch(root):
+            print(ledgerjob.NO_BRANCH)
+            return 0
+        calls = github or GitHub(environ.get("GITHUB_REPOSITORY") or REPOSITORY)
+        reading = credit.Reading(
+            repository,
+            export,
+            snapshot_fields(root, Path(arguments.cache), environ),
+            account_lookup(calls),
+        )
+        listed = calls.get_all(calls.path("pulls"), {"state": "closed", "base": "main"})
+        merges = credit.placed(credit.pulls(listed), credit.history(repository, head))
+        written = credit.write(root, merges, reading, dry_run=arguments.dry_run)
+    except (
+        credit.CreditError,
+        InputError,
+        ledger.LedgerError,
+        GitError,
+        GitHubError,
+        mirror.MirrorError,
+        pin.PinError,
+    ) as error:
+        print(f"::error::{error}")
+        return FAILED
+    if written is None:
+        print(ledgerjob.NO_BRANCH)
+        return 0
+    text = credit.summary(written)
+    with commands_stopped():
+        print(text)
+    append(environ, "GITHUB_STEP_SUMMARY", text)
+    result = written.result
+    lines = [
+        f"base={written.base}",
+        f"tip={written.tip}",
+        f"recorded={len(result.recorded)}",
+        f"failed={len(result.failed)}",
+    ]
+    if any(CREDIT_OUTPUT_RE.fullmatch(line) is None for line in lines):
+        print("::error::an output is not a commit or a count")
+        return FAILED
+    append(environ, "GITHUB_OUTPUT", "".join(f"{line}\n" for line in lines))
+    if result.failed:
+        print(f"::error::{len(result.failed)} merges could not be recorded; the summary says why.")
+        return FAILED
+    return 0
+
+
+def command_ledger_push(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
+    """Check the local ledger branch again, and push it with a token of the App minted here."""
+    server = environ.get("GITHUB_SERVER_URL") or "https://github.com"
+    remote = f"{server}/{environ.get('GITHUB_REPOSITORY', '')}.git"
+    try:
+        done = ledgerpush.push(arguments.root, arguments.base, remote, environ)
+    except (ledgerpush.PushError, ledger.LedgerError) as error:
+        print(f"::error::{error}")
+        return FAILED
+    print(done)
+    return 0
+
+
 def add_ledger_jobs(jobs: Any) -> None:  # noqa: ANN401  (argparse's subparsers have no public type)
     """Add the ledger jobs to the parser's subcommands."""
     withdraw = jobs.add_parser("ledger-withdraw", help="withdraw what a reverted merge made")
@@ -1483,6 +1724,17 @@ def add_ledger_jobs(jobs: Any) -> None:  # noqa: ANN401  (argparse's subparsers 
     firsts = jobs.add_parser("ledger-firsts", help="record the firsts a board shows")
     firsts.add_argument("--board", type=Path, required=True, help="the board.json the export wrote")
     firsts.set_defaults(handler=command_ledger_firsts)
+    record = jobs.add_parser("credit", help="record each merge on main the ledger does not hold")
+    record.add_argument("--export", type=Path, required=True, help="the files the export wrote")
+    record.add_argument(
+        "--cache", default=os.environ.get("OWL_CACHE", ""), help="where to keep the mirror"
+    )
+    record.add_argument("--no-fetch", action="store_true", help="keep the local ledger branch")
+    record.add_argument("--dry-run", action="store_true", help="say what it would record, only")
+    record.set_defaults(handler=command_credit)
+    push = jobs.add_parser("ledger-push", help="push the ledger branch with the App's token")
+    push.add_argument("--base", required=True, help="where the branch stands on GitHub")
+    push.set_defaults(handler=command_ledger_push)
 
 
 def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement per argument)
@@ -1546,6 +1798,13 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         "--cache", default=os.environ.get("OWL_CACHE", ""), help="where to keep the mirror"
     )
     data.add_argument("--image", help="run the export in this image, with no network")
+    kept = data.add_mutually_exclusive_group()
+    kept.add_argument(
+        "--library", type=Path, help="keep the compiled library and export program in this file"
+    )
+    kept.add_argument(
+        "--built", type=Path, help="run the export with the compiled library in this file"
+    )
     data.set_defaults(handler=command_data)
     upload = jobs.add_parser("upload", help="check and upload the data files")
     upload.add_argument("--from", dest="source", type=Path, required=True, help="the files")
@@ -1557,8 +1816,8 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
 def main(argv: Sequence[str] | None = None, environ: Mapping[str, str] | None = None) -> int:
     """Run the job named on the command line and return its exit status."""
     arguments = build_parser().parse_args(argv)
-    if arguments.job == "verdict" and not arguments.cache:
-        print("jobs.py verdict: name the mirror's cache with --cache or OWL_CACHE")
+    if arguments.job in ("verdict", "credit") and not arguments.cache:
+        print(f"jobs.py {arguments.job}: name the mirror's cache with --cache or OWL_CACHE")
         return FAILED
     return int(arguments.handler(arguments, os.environ if environ is None else environ))
 

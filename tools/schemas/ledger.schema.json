@@ -52,7 +52,7 @@
       "description": "Every revision, oldest first, numbered from 1.",
       "type": "array",
       "items": {
-        "$ref": "#/$defs/revision"
+        "$ref": "#/$defs/ledger_revision"
       },
       "minItems": 1
     },
@@ -309,15 +309,11 @@
       "type": "string",
       "pattern": "^(?:[A-Z]{2}(?:-[A-Z0-9]{1,3})?(?:/[a-z0-9]+(?:-[a-z0-9]+)*)?|INT-[a-z0-9]+(?:-[a-z0-9]+)*)$"
     },
-    "level": {
-      "description": "A trust level: L1 drafted, one reading; L2 cross-read, two independent readings; L3 reviewed by a named expert.",
-      "enum": ["L1", "L2", "L3"]
-    },
-    "revision": {
-      "description": "One revision of the cell's content, as the ledger records it.",
+    "ledger_revision": {
+      "description": "One revision of the cell's content, as the ledger records it: the revision of cell/1, with one key more, sources_commit, which only the ledger keeps and the export leaves out of the cell file.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["revision", "commit", "merged_at", "change", "level", "correction", "sources", "settles", "withdrawn"],
+      "required": ["revision", "commit", "merged_at", "change", "level", "correction", "sources", "sources_commit", "settles", "withdrawn"],
       "properties": {
         "revision": {
           "description": "The revision number.",
@@ -359,6 +355,10 @@
             "$ref": "#/$defs/cited"
           }
         },
+        "sources_commit": {
+          "description": "The commit of main whose files the trusted stage read the revision's sources at, when a later merge had changed the cell's Local.lean or Encoding.lean, or those of a cell it needs, before the revision was recorded; null when the sources are the revision's own. Whether the revision settles some answer was read there too.",
+          "anyOf": [{"type": "null"}, {"$ref": "#/$defs/commit"}]
+        },
         "settles": {
           "description": "Whether the revision settles some answer: some branch of some version of its rule, as the export reads it, gives determined, not-applicable, no-rule or delegated, and not a determined value whose every part is undetermined. Recorded with the revision and again with each review of it.",
           "type": "boolean"
@@ -375,6 +375,10 @@
           ]
         }
       }
+    },
+    "level": {
+      "description": "A trust level: L1 drafted, one reading; L2 cross-read, two independent readings; L3 reviewed by a named expert.",
+      "enum": ["L1", "L2", "L3"]
     },
     "source_tier": {
       "description": "How the text was obtained: official, machine-readable official text; official-transcribed, official scans typed out and read again by a second person; secondary, a recognised database that is not the publisher.",

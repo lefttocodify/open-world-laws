@@ -81,14 +81,21 @@ def file_problems(path: str, raw: bytes, validators: dict[str, jsonschema.Valida
     return errors or path_problems(path, data)
 
 
-def check(folder: Path) -> Report:
-    """Check every file below a folder that the export wrote."""
+class ExportError(ValueError):
+    """Files that are not all what the export writes."""
+
+
+def _read(folder: Path) -> tuple[dict[str, bytes], list[str]]:
+    """Read each plain file below a folder once, and check every file against its contract.
+
+    Return the bytes of each file by its path, and the problems, in the order of the paths.
+    """
     validators = {
         name: jsonschema.Validator(jsonschema.load(SCHEMAS / f"{name}.schema.json"))
         for name in ("board", "cell", "matrix")
     }
     problems: list[str] = []
-    files = 0
+    files: dict[str, bytes] = {}
     for item in sorted(folder.rglob("*")):
         path = item.relative_to(folder).as_posix()
         if item.is_symlink() or not (item.is_file() or item.is_dir()):
@@ -96,13 +103,34 @@ def check(folder: Path) -> Report:
             continue
         if item.is_dir():
             continue
-        files += 1
-        problems.extend(
-            f"{path}: {line}" for line in file_problems(path, item.read_bytes(), validators)
-        )
-    if files and not (folder / BOARD_PATH).is_file():
+        files[path] = item.read_bytes()
+        problems.extend(f"{path}: {line}" for line in file_problems(path, files[path], validators))
+    if files and BOARD_PATH not in files:
         problems.append(f"{BOARD_PATH} is missing")
-    return Report(files, tuple(problems))
+    return files, problems
+
+
+def check(folder: Path) -> Report:
+    """Check every file below a folder that the export wrote."""
+    files, problems = _read(folder)
+    return Report(len(files), tuple(problems))
+
+
+def read_checked(folder: Path) -> dict[str, dict[str, Any]]:
+    """Return what each file below a folder holds, by its path, once every file passes.
+
+    Each file is read once, and what was read is checked as `check` checks it before it is
+    parsed, so nothing is used that was not checked.
+
+    Raises:
+        ExportError: a file breaks its contract, or the folder holds no board.
+    """
+    files, problems = _read(folder)
+    if not files:
+        problems.append(f"{BOARD_PATH} is missing")
+    if problems:
+        raise ExportError("; ".join(problems))
+    return {path: json.loads(raw.decode("utf-8")) for path, raw in files.items()}
 
 
 # The upload, once the storage secrets exist.

@@ -12,9 +12,11 @@ are also the `case` values the export writes for a period. The first writes the 
 made-up registry with `boardFile`, and prints the counts of merged and done cells, of the
 disputes the ledger records, and of the contributors a points file gives. The third reads made-up
 outcomes with `settlesOutcome`, the fourth reads the day a made-up cell reached its level with
-`sinceOf`, the fifth writes the source record of section 1 of Zedland's Lighthouses Act, from the
-text mirror's own invented example, with `sourceRecord`, and prints whether it gives
-`first_published`: only a wording the mirror holds as its gazette first published it does. The
+`sinceOf`, and the fifth prints the keys of the revisions a cell file copies from a made-up ledger
+file, which leave out `sources_commit`. The sixth writes the source record of section 1 of
+Zedland's Lighthouses Act, from the text mirror's own invented example, with `sourceRecord`, and
+prints whether it gives `first_published`: only a wording the mirror holds as its gazette first
+published it does. The
 last ones print the reviews a cell file lists for made-up records under a cell's `reviews/`, and
 why the export refuses a folder or a kind of reading it does not know.
 
@@ -240,6 +242,26 @@ info: L1 since 2027-01-06, L2 since 2027-01-20
 -/
 #guard_msgs in
 #eval reachedOn
+
+/-- Log the keys of each revision a cell file lists, from a made-up ledger file whose second
+revision's sources the trusted stage read at a later commit: that commit stays in the ledger. -/
+def revisionKeys : CommandElabM Unit := do
+  let revision (number : Nat) (later : Json) : Json :=
+    Json.mkObj [("revision", natJson number), ("merged_at", .str "2027-01-06T10:31:05Z"),
+      ("sources", .arr #[]), ("sources_commit", later), ("settles", .bool true)]
+  let entry := Json.mkObj [("revision", natJson 2),
+    ("revisions", .arr #[revision 1 .null, revision 2 (.str "ab")])]
+  let keys : Json → String
+    | .obj fields => " ".intercalate (fields.toArray.map (·.1)).toList
+    | _ => "not an object"
+  let m := merged (place "AA") "labor.annual-leave" (some "L1") false (some entry)
+  logInfo ("; ".intercalate (m.revisions.map keys).toList)
+
+/--
+info: merged_at revision settles sources; merged_at revision settles sources
+-/
+#guard_msgs in
+#eval revisionKeys
 
 /-- The manifest entry of section 1 of Zedland's Lighthouses Act, in part, as the text mirror's own
 invented example gives it: a wording that the mirror holds as the gazette first published it. -/

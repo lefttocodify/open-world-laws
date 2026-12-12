@@ -12,6 +12,7 @@ import tomllib
 import unittest
 from collections.abc import Iterator
 from pathlib import Path
+from typing import Any
 
 type Json = bool | int | float | str | list[Json] | dict[str, Json] | None
 
@@ -182,6 +183,17 @@ class TestSchemas(unittest.TestCase):
                         self.assertEqual(definition, first_definition)
                 else:
                     seen[def_name] = (name, definition)
+
+    def test_the_ledger_keeps_cell_1s_revision_and_where_its_sources_were_read(self) -> None:
+        # The export copies each revision of the ledger into the cell file without
+        # sources_commit, so the two must differ by that key and their descriptions alone.
+        cell: Any = json.loads(json.dumps(self.schemas["cell"]["$defs"]))["revision"]
+        recorded: Any = json.loads(json.dumps(self.schemas["ledger"]["$defs"]))["ledger_revision"]
+        added = recorded["properties"].pop("sources_commit")
+        recorded["required"].remove("sources_commit")
+        recorded["description"] = cell["description"]
+        self.assertEqual(recorded, cell)
+        self.assertEqual(added["anyOf"], [{"type": "null"}, {"$ref": "#/$defs/commit"}])
 
     def test_each_has_an_example_that_names_it(self) -> None:
         for name, schema in self.schemas.items():

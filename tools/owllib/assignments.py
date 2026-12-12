@@ -47,7 +47,8 @@ whether a cross-read of it stands; a cross-read that came to main after the revi
 merged counts too, before the ledger records it. Until a ledger branch exists, a
 cell's writer is the author of the pull request that added its cell.toml on main,
 and any merged cross-read of the cell counts. Once one exists, the workflow picks
-only cells that the ledger holds, since the ledger credits no review of another.
+only cells that the ledger holds, since the ledger credits no review of another. A
+ledger branch that holds no cell yet, as it starts, is read as none.
 
 Nothing here talks to GitHub. The review job reads the requests, the disputes, the
 open pull requests, main's cells and the ledger, passes them here with lookups that

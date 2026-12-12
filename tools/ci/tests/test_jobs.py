@@ -12,6 +12,7 @@ import io
 import json
 import shutil
 import sys
+import tarfile
 import tempfile
 import unittest
 from collections.abc import Mapping, Sequence
@@ -23,8 +24,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 import jobs
-from owllib import assignjob, assignments, claims, compiled, ledger, mutants
+from owllib import (
+    assignjob,
+    assignments,
+    claims,
+    compiled,
+    ledger,
+    ledgerjob,
+    ledgerpush,
+    mutants,
+)
 from owllib.checks.base import FAILED, PASSED, Outcome
+from owllib.gitdata import Repository
 from owllib.github import GitHub, GitHubError
 from owllib.lintreport import Place
 from owllib.tests import owl_testing
@@ -1020,7 +1031,7 @@ class Data(Runner):
     def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
         """Stand in for a command: the export writes the examples, the upload nothing."""
         self.commands.append((list(command), dict(extra)))
-        if "owl-export" in command:
+        if any(part.endswith(jobs.EXPORT_PROGRAM) for part in command):
             write_examples(self.out)
         return 0
 
@@ -1032,7 +1043,9 @@ class Data(Runner):
         self.prepared.extend((into, cache))
         return self.inputs
 
-    def data(self, cache: str = "cache") -> tuple[int, str]:
+    def data(
+        self, cache: str = "cache", library: Path | None = None, built: Path | None = None
+    ) -> tuple[int, str]:
         """Run the data job in the image."""
         arguments = argparse.Namespace(
             root=self.root,
@@ -1040,6 +1053,8 @@ class Data(Runner):
             inputs=self.place / "inputs",
             cache=str(self.place / cache) if cache else "",
             image="owl-build",
+            library=library,
+            built=built,
         )
         return quietly(
             jobs.command_data,
@@ -1128,6 +1143,8 @@ class Data(Runner):
             inputs=self.place / "inputs",
             cache=str(self.place / "cache"),
             image="owl-build",
+            library=None,
+            built=None,
         )
         status, printed = quietly(
             jobs.command_data, arguments, self.environ(), runner=self.runner, prepare=refuse
@@ -1136,6 +1153,72 @@ class Data(Runner):
         self.assertIn("::error::the text mirror: texts-pin.toml pins no mirror commit yet", printed)
         self.assertEqual(self.commands, [])
         self.assertEqual(self.outputs(), ["files=0"])
+
+    def build_library(self) -> None:
+        """Leave in the checkout's .lake what a build leaves: a compiled module and the program."""
+        write(self.root / ".lake/build/lib/lean/OWL/Core.olean", "compiled\n")
+        write(self.root / ".lake/build/bin/owl-export", "program\n")
+        write(self.root / ".lake/build/ir/OWL/Core.c", "not kept\n")
+
+    def test_the_compiled_library_is_kept_once_every_file_passed(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        self.build_library()
+        library = self.place / "library" / "library.tar"
+        status, printed = self.data(library=library)
+        self.assertEqual(status, 0, printed)
+        with tarfile.open(library) as archive:
+            names = sorted(member.name for member in archive.getmembers() if member.isfile())
+        self.assertEqual(
+            names, [".lake/build/bin/owl-export", ".lake/build/lib/lean/OWL/Core.olean"]
+        )
+        self.assertEqual(self.outputs(), ["files=3"])
+
+    def test_a_build_that_left_no_library_publishes_nothing(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        status, printed = self.data(library=self.place / "library.tar")
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("::error::the compiled library could not be kept", printed)
+        self.assertEqual(self.outputs(), ["files=0"])
+
+    def test_the_second_export_runs_the_kept_program_with_no_build(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        self.build_library()
+        library = self.place / "library.tar"
+        jobs.write_library(self.root, library)
+        shutil.rmtree(self.root / ".lake")
+        status, printed = self.data(built=library)
+        self.assertEqual(status, 0, printed)
+        self.assertEqual((self.root / ".lake/build/bin/owl-export").read_text(), "program\n")
+        self.assertFalse((self.root / ".lake/build/ir").exists())
+        command = self.commands[0][0]
+        self.assertEqual(
+            command[command.index("owl-build") + 1 :][:4],
+            ["lake", "env", ".lake/build/bin/owl-export", "/out"],
+        )
+        self.assertEqual(self.outputs(), ["files=3"])
+
+    def test_a_kept_library_that_holds_anything_else_is_never_unpacked(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        for name, kind in (
+            ("lakefile.toml", tarfile.REGTYPE),
+            (".lake/build/lib/lean/../../../../lakefile.toml", tarfile.REGTYPE),
+            (".lake/build/bin/owl-export", tarfile.SYMTYPE),
+        ):
+            with self.subTest(name):
+                library = self.place / "stray.tar"
+                with tarfile.open(library, "w") as archive:
+                    member = tarfile.TarInfo(name)
+                    member.type = kind
+                    member.linkname = "/bin/sh" if kind == tarfile.SYMTYPE else ""
+                    archive.addfile(member, io.BytesIO(b"") if kind == tarfile.REGTYPE else None)
+                self.commands.clear()
+                status, printed = self.data(built=library)
+                self.assertEqual(status, jobs.FAILED)
+                self.assertIn("holds more than the build", printed)
+                self.assertEqual(self.commands, [])
+                self.assertEqual(
+                    (self.root / "lakefile.toml").read_text(), '[[lean_exe]]\nname = "owl-export"\n'
+                )
 
     def test_the_mirror_needs_a_cache(self) -> None:
         (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
@@ -1287,6 +1370,40 @@ class Inputs(unittest.TestCase):
         self.assertEqual(computed["ledger_commit"], ledger_commit)
         self.assertEqual(computed["accounts"], [], "Zedland's law is invented: no points")
 
+    def test_a_ledger_branch_with_no_file_is_read_as_no_files(self) -> None:
+        # The branch starts as one commit with no parent and the empty tree, which the build
+        # job, the data job and the credit job all read before the first entry is written.
+        ledger = owl_testing.init(self.base / "ledger")
+        tree = owl_testing.git(ledger, "hash-object", "-w", "-t", "tree", "/dev/null").strip()
+        commit = owl_testing.git(ledger, "commit-tree", tree, "-m", "ledger: start").strip()
+        owl_testing.git(ledger, "push", "--quiet", str(self.origin), f"{commit}:refs/heads/ledger")
+        inputs, _ = self.prepare()
+        self.assertEqual((inputs.ledger, inputs.ledger_commit), (self.into / "ledger", commit))
+        self.assertIn(f"the ledger at {commit}", inputs.describe())
+        self.assertEqual(list((self.into / "ledger").iterdir()), [])
+        assert inputs.points is not None
+        computed = json.loads(inputs.points.read_text(encoding="utf-8"))
+        self.assertEqual((computed["ledger_commit"], computed["accounts"]), (commit, []))
+
+    def test_reading_the_ledger_leaves_the_checkout_its_whole_history(self) -> None:
+        # The review job and the verdict read the ledger, then who wrote a cell in main's
+        # history, which they refuse to read in a checkout that is shallow.
+        cell = f"{CELL_FOLDER}/cell.toml"
+        added = owl_testing.commit(self.root, {cell: "a cell"}, "feat: a cell")
+        book = owl_testing.init(self.base / "ledger")
+        entry = (EXAMPLES / "ledger.json").read_text(encoding="utf-8")
+        owl_testing.commit(book, {"README.md": "a first commit"}, "ledger: start")
+        owl_testing.commit(book, {LEDGER_FILE: entry}, "ledger: a cell")
+        owl_testing.git(book, "push", "--quiet", str(self.origin), "HEAD:refs/heads/ledger")
+        fetched = jobs.fetch_ledger(self.root, self.into)
+        assert fetched is not None
+        self.assertEqual(list(assignjob.ledger_files(fetched[0]) or {}), [LEDGER_FILE])
+        self.assertEqual(
+            owl_testing.git(self.root, "rev-parse", "--is-shallow-repository").strip(), "false"
+        )
+        commit, _ = assignjob.added_cells(Repository(self.root))[cell]
+        self.assertEqual(commit, added)
+
     def test_a_ledger_whose_points_cannot_be_computed(self) -> None:
         ledger = owl_testing.init(self.base / "ledger")
         entry = (EXAMPLES / "ledger.json").read_text(encoding="utf-8")
@@ -1397,6 +1514,192 @@ class LedgerJobs(unittest.TestCase):
         self.assertIn("no first", printed)
         status, printed = self.job("ledger-firsts", "--board", str(path.with_name("none.json")))
         self.assertEqual(status, jobs.FAILED)
+
+
+CELL_FOLDER = "OWL/World/ZZ/Cells/LaborMinimumWage"
+PIN = owl_testing.FIXTURE_PIN
+PIN_TEXT = (
+    f'schema = "texts-pin/1"\nrepo = "{PIN.repo}"\ncommit = "{PIN.commit}"\n'
+    f'manifest_sha256 = "{PIN.manifest_sha256}"\npinned_at = "{PIN.pinned_at}"\n'
+)
+ASKER: dict[str, Any] = {"login": "zz-asker", "id": 9000000004}
+
+
+def snapshot(key: object) -> dict[str, object]:
+    """Return a snapshot's entry in the mirror, as far as the credit job reads it."""
+    del key
+    return {
+        "publisher": "Zedland Office of Legislation",
+        "tier": "official",
+        "fetched_at": "2026-12-09T09:00:00Z",
+        "requested_by": ASKER["login"],
+    }
+
+
+class Credit(Runner):
+    """The credit job on a main where one cell merged, with its export and a ledger branch."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.root = owl_testing.init(self.place / "laws")
+        kit = {"texts-pin.toml": PIN_TEXT, "OWL/World/ZZ/jurisdiction.toml": 'id = "ZZ"\n'}
+        first = owl_testing.commit(self.root, kit, "chore: start")
+        cell = {
+            f"{CELL_FOLDER}/cell.toml": 'id = "ZZ:labor.minimum-wage"\n',
+            **{
+                f"{CELL_FOLDER}/{name}": "-- invented\n" for name in ("Local.lean", "Encoding.lean")
+            },
+            **{f"{CELL_FOLDER}/{name}": "-- invented\n" for name in ("Cases.lean", "NOTES.md")},
+        }
+        message = "feat(ZZ:labor.minimum-wage): encode\n\nAssisted-by: Agent (Model 1)\n"
+        self.merged = owl_testing.commit(self.root, cell, message)
+        self.github.accounts[ASKER["login"]] = ASKER
+        self.github.listed_pulls = [
+            self.pull(1, first, []),
+            self.pull(2, self.merged, ["kind: cell"]),
+            {**self.pull(3, "c" * 40, ["kind: cell"]), "merged_at": None},
+        ]
+        self.remote = self.place / "remote.git"
+        owl_testing.git(self.place, "init", "--quiet", "--bare", str(self.remote))
+        owl_testing.git(self.root, "remote", "add", "origin", str(self.remote))
+        empty = owl_testing.git(self.root, "hash-object", "-t", "tree", "/dev/null").strip()
+        self.start = owl_testing.git(self.root, "commit-tree", empty, "-m", "ledger: start").strip()
+        owl_testing.git(self.root, "push", "--quiet", "origin", f"{self.start}:refs/heads/ledger")
+        self.export(self.merged, self.start)
+
+    def pull(self, number: int, sha: str, labels: list[str]) -> dict[str, Any]:
+        """Return a merged pull request as the REST API lists it."""
+        return {
+            "number": number,
+            "merge_commit_sha": sha,
+            "merged_at": f"2026-12-0{number}T10:00:00Z",
+            "user": {"login": "zz-author", "id": 9000000001},
+            "labels": [{"name": label} for label in labels],
+            "body": "",
+        }
+
+    def export(self, commit: str, ledger_commit: str | None) -> None:
+        """Write the export's examples, as the export of a commit with a ledger commit."""
+        folder = self.place / "export"
+        shutil.rmtree(folder, ignore_errors=True)
+        write_examples(folder)
+        board = json.loads((folder / "board.json").read_text(encoding="utf-8"))
+        board["built_from"].update(commit=commit, ledger_commit=ledger_commit)
+        (folder / "board.json").write_text(json.dumps(board), encoding="utf-8")
+
+    def credit(self, *, dry_run: bool = False) -> tuple[int, str]:
+        """Run the credit job, with the mirror's entries made up."""
+        arguments = argparse.Namespace(
+            root=self.root,
+            export=self.place / "export",
+            cache=str(self.place / "cache"),
+            no_fetch=False,
+            dry_run=dry_run,
+        )
+        with mock.patch.object(jobs, "snapshot_fields", return_value=snapshot):
+            return quietly(
+                jobs.command_credit, arguments, self.environ(), github=self.github.github()
+            )
+
+    def test_a_merge_is_recorded_once_on_the_branch_as_fetched(self) -> None:
+        status, printed = self.credit()
+        self.assertEqual(status, 0, printed)
+        tip = ledger.tip(self.root)
+        assert tip is not None
+        self.assertEqual(
+            self.outputs(), [f"base={self.start}", f"tip={tip}", "recorded=1", "failed=0"]
+        )
+        summary = (self.place / "summary").read_text(encoding="utf-8")
+        self.assertIn("#2, the cell of ZZ:labor.minimum-wage", summary)
+        record = ledger.read(owl_testing.git(self.root, "show", f"ledger:{LEDGER_FILE}"))
+        author = record["contributors"][0]
+        self.assertEqual(
+            (author["account"]["account_id"], author["agent"], author["model"]),
+            (9000000001, "Agent", "Model 1"),
+        )
+        cited = record["revisions"][0]["sources"]
+        self.assertEqual([source["provision"] for source in cited], ["wage-act/3", "wage-act/4"])
+        self.assertEqual(cited[0]["requested_by"], {"account_id": 9000000004, "login": "zz-asker"})
+        # The push step moves the remote; the next run fetches it and writes nothing.
+        owl_testing.git(self.root, "push", "--quiet", "origin", "ledger")
+        (self.place / "output").unlink()
+        status, printed = self.credit()
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(self.outputs(), [f"base={tip}", f"tip={tip}", "recorded=0", "failed=0"])
+        self.assertIn(f"The ledger branch stays at `{tip[:12]}`.", printed)
+
+    def test_a_dry_run_commits_nothing(self) -> None:
+        status, printed = self.credit(dry_run=True)
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(ledger.tip(self.root), self.start)
+        self.assertIn("recorded=1", self.outputs())
+
+    def test_a_merge_that_cannot_be_recorded_fails_the_job_after_the_others(self) -> None:
+        stray = {f"{CELL_FOLDER}/Encoding.lean": "-- amended\n", "README.md": "stray\n"}
+        amended = owl_testing.commit(self.root, stray, "fix: amend, and more")
+        self.github.listed_pulls.append(self.pull(4, amended, ["kind: amendment"]))
+        self.export(amended, self.start)
+        status, printed = self.credit()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("recorded=1", self.outputs())
+        self.assertIn("failed=1", self.outputs())
+        self.assertIn("#4: its changes do not fit its kind", printed)
+
+    def test_an_export_of_another_commit_is_refused(self) -> None:
+        self.export("d" * 40, self.start)
+        status, printed = self.credit()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn(f"::error::the export read {'d' * 40}", printed)
+        self.assertEqual(self.outputs(), [])
+
+    def test_an_export_that_breaks_its_contract_is_never_read(self) -> None:
+        (self.place / "export" / "cells" / "ZZ" / "notes.txt").write_text("x", encoding="utf-8")
+        status, printed = self.credit()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("break their contracts", printed)
+        self.assertEqual(ledger.tip(self.root), None)
+
+    def test_without_the_branch_on_github_nothing_is_written(self) -> None:
+        owl_testing.git(self.root, "push", "--quiet", "origin", "--delete", "ledger")
+        status, printed = self.credit()
+        self.assertEqual(status, 0, printed)
+        self.assertIn(ledgerjob.NO_BRANCH, printed)
+        self.assertEqual(self.outputs(), [])
+
+
+class LedgerPush(Runner):
+    def test_the_branch_is_pushed_to_the_repository_on_github(self) -> None:
+        seen: list[tuple[object, ...]] = []
+
+        def push(root: Path, base: str, remote: str, environ: Mapping[str, str]) -> str:
+            seen.append((root, base, remote, environ["GITHUB_REPOSITORY"]))
+            return "The ledger branch moved."
+
+        arguments = argparse.Namespace(root=self.place, base="a" * 40)
+        with mock.patch.object(ledgerpush, "push", push):
+            status, printed = quietly(jobs.command_ledger_push, arguments, self.environ())
+        self.assertEqual(status, 0, printed)
+        remote = f"https://github.com/{REPOSITORY}.git"
+        self.assertEqual(seen, [(self.place, "a" * 40, remote, REPOSITORY)])
+        self.assertIn("The ledger branch moved.", printed)
+
+    def test_a_refused_push_fails_the_step(self) -> None:
+        def refuse(*_: object) -> str:
+            raise ledgerpush.PushError("the ledger branch no longer stands at aaaa")
+
+        arguments = argparse.Namespace(root=self.place, base="a" * 40)
+        with mock.patch.object(ledgerpush, "push", refuse):
+            status, printed = quietly(jobs.command_ledger_push, arguments, self.environ())
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("::error::the ledger branch no longer stands at aaaa", printed)
+
+    def test_the_command_lines(self) -> None:
+        parser = jobs.build_parser()
+        parsed = parser.parse_args(["credit", "--export", "x", "--cache", "c", "--dry-run"])
+        self.assertEqual((parsed.export, parsed.no_fetch, parsed.dry_run), (Path("x"), False, True))
+        self.assertEqual(parser.parse_args(["ledger-push", "--base", "b" * 40]).base, "b" * 40)
+        with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
+            parser.parse_args(["data", "--out", "o", "--library", "a", "--built", "b"])
 
 
 if __name__ == "__main__":

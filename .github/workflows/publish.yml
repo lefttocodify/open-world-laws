@@ -1,13 +1,26 @@
-# The publish stage: after each merge, build the data files the site reads and
-# upload them. See docs/ci.md.
+# The publish stage: after each merge, build the data files the site reads, record
+# what merged in the ledger, and upload the files built from the new ledger. See
+# docs/ci.md.
 #
-# - data runs the export, main's Lean program owl-export, in the build image with
-#   no network, and checks every file it wrote against its contract (board/1,
-#   cell/1 and matrix/1). Before it, it fetches the text mirror's pinned commit
-#   and checks it against the pin, and fetches the ledger branch once one
-#   exists; the export reads both read-only. It holds a read-only token and no
-#   secret. Until main's lakefile declares the export, it says so and builds
-#   nothing.
+# - build compiles main once, in the build image with no network, with main's Lean
+#   program owl-export; then it runs the export and checks every file it wrote
+#   against its contract (board/1, cell/1 and matrix/1). Before it, it fetches the
+#   text mirror's pinned commit and checks it against the pin, and fetches the
+#   ledger branch once one exists; the export reads both read-only. It keeps the
+#   data files for the ledger job, and the compiled library for the data job. It
+#   holds a read-only token and no secret. Until main's lakefile declares the
+#   export, it says so and builds nothing.
+# - ledger records, in the protected environment "trusted", every merge on main
+#   that the ledger does not hold yet, and the firsts the board shows, and pushes
+#   the ledger branch. It downloads the data files alone, never the compiled
+#   library, checks each against its contract before it reads it, and runs nothing
+#   of them. Only its last step, the push, holds the App's client id and private
+#   key: after every check, it mints the App's token, pushes and revokes it. It
+#   runs for main alone, and without a ledger branch it writes nothing and says so.
+# - data runs the export again with what the build job compiled, with no build and
+#   no network, so that the files hold the ledger as the ledger job left it. It
+#   runs whether the ledger job wrote something, wrote nothing or failed, so every
+#   merge publishes once.
 # - upload checks the files again, since it runs no Lean and trusts nothing it
 #   did not check, and uploads them in the protected environment "trusted". It
 #   runs only once the repository variable OWL_DATA_BUCKET names the bucket and
@@ -27,8 +40,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  data:
-    name: data
+  build:
+    name: build
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     permissions:
@@ -42,11 +55,98 @@ jobs:
           persist-credentials: false
       - name: Build the image that holds the pinned toolchain
         run: docker build --tag owl-build .
-      - name: Run the export with no network, and check every file it wrote
+      - name: Build the export, run it with no network, and check every file it wrote
+        id: data
+        run: >-
+          python3 tools/ci/jobs.py data --out "$RUNNER_TEMP/export"
+          --inputs "$RUNNER_TEMP/inputs" --cache "$RUNNER_TEMP/cache" --image owl-build
+          --library "$RUNNER_TEMP/library/library.tar"
+      - name: Keep the data files for the ledger job
+        if: steps.data.outputs.files != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: export
+          path: ${{ runner.temp }}/export
+          if-no-files-found: error
+          retention-days: 7
+      - name: Keep the compiled library for the data job
+        if: steps.data.outputs.files != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: library
+          path: ${{ runner.temp }}/library/library.tar
+          if-no-files-found: error
+          retention-days: 1
+
+  ledger:
+    name: ledger
+    needs: build
+    if: github.ref == 'refs/heads/main' && needs.build.outputs.files != '0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: trusted
+    permissions:
+      contents: read # check out main with its history
+      pull-requests: read # list the merged pull requests
+    steps:
+      - name: Check out main with its history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fetch the data files, and nothing the build compiled
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: export
+          path: ${{ runner.temp }}/export
+      - name: Record every merge the ledger does not hold, and the firsts
+        id: credit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          python3 tools/ci/jobs.py credit --export "$RUNNER_TEMP/export"
+          --cache "$RUNNER_TEMP/cache"
+      # What was recorded is pushed even when another merge could not be, which
+      # fails the step above. No other step sees the App's key.
+      - name: Check the branch again, and push it with a token of the App minted here
+        if: >-
+          ${{ !cancelled() && steps.credit.outputs.base != ''
+          && steps.credit.outputs.tip != steps.credit.outputs.base }}
+        env:
+          APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
+          APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}
+          BASE: ${{ steps.credit.outputs.base }}
+        run: python3 tools/ci/jobs.py ledger-push --base "$BASE"
+
+  data:
+    name: data
+    needs: [build, ledger]
+    # Whatever the ledger job did, so that every merge publishes once.
+    if: ${{ !cancelled() && needs.build.result == 'success' && needs.build.outputs.files != '0' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read # check out main
+    outputs:
+      files: ${{ steps.data.outputs.files }}
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the image that holds the pinned toolchain
+        run: docker build --tag owl-build .
+      - name: Fetch what the build job compiled
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: library
+          path: ${{ runner.temp }}/library
+      - name: Run the export on the new ledger with no build and no network, and check every file
         id: data
         run: >-
           python3 tools/ci/jobs.py data --out "$RUNNER_TEMP/data"
           --inputs "$RUNNER_TEMP/inputs" --cache "$RUNNER_TEMP/cache" --image owl-build
+          --built "$RUNNER_TEMP/library/library.tar"
       - name: Keep the data files for the upload
         if: steps.data.outputs.files != '0'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -59,7 +159,10 @@ jobs:
   upload:
     name: upload
     needs: data
-    if: vars.OWL_DATA_BUCKET != '' && needs.data.outputs.files != '0'
+    # success() would look at every job before it, and the ledger job may have failed.
+    if: >-
+      ${{ !cancelled() && needs.data.result == 'success' && github.ref == 'refs/heads/main'
+      && vars.OWL_DATA_BUCKET != '' && needs.data.outputs.files != '0' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     environment: trusted

@@ -447,6 +447,10 @@ class Ledgers(Job):
             (folder / path).write_text(ledger.dumps(record), encoding="utf-8")
         self.assertEqual(assignjob.ledger_files(folder), book.files)
         self.assertIsNone(assignjob.ledger_files(None))
+        # The branch starts with no file. Read as a ledger, it would leave no cell to assign.
+        empty = Path(self.folder.name) / "empty"
+        empty.mkdir()
+        self.assertIsNone(assignjob.ledger_files(empty))
         elsewhere = folder / ledger.path_for(DE)
         elsewhere.parent.mkdir()
         (folder / ledger.path_for(JP)).rename(elsewhere)
@@ -787,12 +791,19 @@ class EntryPoint(unittest.TestCase):
         jobs = load_jobs()
         book = Ledger().main()
         with tempfile.TemporaryDirectory() as scratch:
-            folder = Path(scratch)
+            folder, empty = Path(scratch) / "ledger", Path(scratch) / "empty"
+            empty.mkdir()
             for path, record in book.files.items():
                 (folder / path).parent.mkdir(parents=True, exist_ok=True)
                 (folder / path).write_text(ledger.dumps(record), encoding="utf-8")
             for fetched, files, said in (
                 (None, None, "There is no ledger branch, so the review job reads main alone"),
+                (
+                    (empty, "d" * 40),
+                    None,
+                    f"The ledger at {'d' * 40} holds no cell yet, so the review job reads main "
+                    "alone",
+                ),
                 ((folder, "c" * 40), book.files, f"The review job reads the ledger at {'c' * 40}"),
             ):
                 output = io.StringIO()

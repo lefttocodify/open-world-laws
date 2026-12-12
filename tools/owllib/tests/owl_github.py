@@ -68,6 +68,8 @@ class FakeGitHub:
     timelines: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
     """The events of each pull request's timeline, by its number."""
     statuses: list[dict[str, Any]] = field(default_factory=list)
+    listed_pulls: list[dict[str, Any]] = field(default_factory=list)
+    """The pull requests that `pulls` lists, as the REST API gives them, whatever is asked."""
     merges: list[tuple[str, ...]] = field(default_factory=list)
     calls: list[Call] = field(default_factory=list)
 
@@ -190,6 +192,8 @@ class FakeGitHub:
             return self.commit_pulls.get(parts[1], [])
         if parts[0] == "commits" and len(parts) == 2 and method == "GET":
             return self.commit(parts[1])
+        if parts == ["pulls"] and method == "GET":
+            return self.listed_pulls
         if parts[0] == "statuses" and method == "POST":
             self.statuses.append({"sha": parts[1], **body})
             return body

@@ -269,7 +269,8 @@ def added_reviews(repository: Repository) -> dict[str, tuple[str, datetime]]:
 def ledger_files(folder: Path | None) -> dict[str, Record] | None:
     """Read the cells' files of the ledger branch, written to a folder, by their paths.
 
-    None stands for a repository with no ledger branch.
+    None stands for a repository with no ledger branch, or with one that holds no cell
+    yet, as the branch starts: main alone then says what each cell stands at.
 
     Raises:
         ledger.LedgerError: a file cannot be read, breaks a rule, or is not at its path.
@@ -285,7 +286,7 @@ def ledger_files(folder: Path | None) -> dict[str, Record] | None:
         except (OSError, UnicodeDecodeError) as error:
             raise ledger.LedgerError(f"{where} cannot be read: {error}") from error
         files[where] = ledger.read_file(where, text)
-    return files
+    return files or None
 
 
 def ledger_account(entry: Mapping[str, Any]) -> Account:
@@ -523,8 +524,9 @@ def run(  # noqa: PLR0913  (each is one input of the job)
 ) -> int:
     """Run the review job on a checkout of main and return its exit status.
 
-    `files` holds the ledger's files by their paths, or None where the repository has
-    no ledger branch. `trusted` holds the numeric id of the account the job writes as.
+    `files` holds the ledger's files by their paths, or None where there is no ledger to
+    read, as `ledger_files` gives them. `trusted` holds the numeric id of the account the
+    job writes as.
 
     Raises:
         world.WorldError: main's cells, reviews or history cannot be read.
