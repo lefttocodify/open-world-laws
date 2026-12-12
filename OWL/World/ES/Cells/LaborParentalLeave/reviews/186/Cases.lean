@@ -194,13 +194,6 @@ theorem r186_ten_weeks_are_shared_on_2_january_2016 :
     r186is [[r186w10]] (r186s r186act r186one) = true := by
   decide
 
-/-- Article 48.7 as first worded says four weeks for the other parent, and the seventh
-transitional provision says thirteen days until the Law 9/2009 comes into force. The mirror does
-not hold that law or the day it came into force. -/
-theorem r186_the_other_parents_leave_waits_for_the_law_9_2009_on_2_january_2016 :
-    r186open (r186o r186act r186one) = true := by
-  decide
-
 /-- Article 48.4 as first worded: two weeks more for each child from the second, on the
 sixteen weeks. The mother's own six weeks stay. -/
 theorem r186_twins_add_two_weeks_to_the_shared_leave_on_2_january_2016 :

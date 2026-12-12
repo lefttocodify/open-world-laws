@@ -260,3 +260,9 @@ provision = "boe-a-2015-11724/articulo-19"
 version = "2024-01-01"
 found_by = "author"
 why = "Its paragraph 2 keeps the words on the maximum contribution base that the cell quotes for pay above the ceiling from 1 January 2024; the reviewer read the wording of 2016 before the cases and this one after them."
+
+[[superseded]]
+case = "r186_the_other_parents_leave_waits_for_the_law_9_2009_on_2_january_2016"
+statement = "r186open (r186o r186act r186one) = true"
+reason = "The mirror now holds the Ley 9/2009, whose second final provision, in the wording the mirror dates 1 January 2016, brings it into force on 1 January 2017. So on 2 January 2016 the cell gives the other parent the thirteen days of the seventh transitional provision of the Statute, at 100 per cent of the base under articles 185 and 179.1 of the General Social Security Act, and the other parent's field is no longer open."
+pull_request = 0

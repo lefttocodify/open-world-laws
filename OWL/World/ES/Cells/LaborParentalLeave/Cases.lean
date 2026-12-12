@@ -88,6 +88,11 @@ def days4 : Part :=
   { lasts := { count := 4, unit := .unqualifiedDay }
     pay := .share { num := 100, den := 100 } none }
 
+/-- Thirteen days, as the text counts them, at full pay. -/
+def days13 : Part :=
+  { lasts := { count := 13, unit := .unqualifiedDay }
+    pay := .share { num := 100, den := 100 } none }
+
 /-- Twins. -/
 def twinBirth : Local :=
   { children := 2, disability := false, hospital := false, aboveCeiling := false }
@@ -119,6 +124,9 @@ def twinsWithDisability : Local :=
 /-- Twins, in hospital for more than seven days. -/
 def twinsInHospital : Local :=
   { children := 2, disability := false, hospital := true, aboveCeiling := false }
+
+/-- A day in 2016. -/
+def day2016 : Date := { year := 2016, month := 6, day := 1 }
 
 /-- A day in 2017. -/
 def day2017 : Date := { year := 2017, month := 3, day := 1 }
@@ -152,64 +160,123 @@ theorem day_before_coverage :
     (cell.standard { year := 2015, month := 11, day := 12 }).1 = "outside-coverage" := by
   decide
 
-/-- On the Statute's first day, every field waits for the Act of 1994, and the other parent's
-also for the day the Ley 9/2009 came into force. -/
+/-- On the Statute's first day, every field waits for the Act of 1994. The Ley 9/2009 is not in
+force, so the other parent's leave is the thirteen days, whose pay waits for that Act too. On 1
+January 2016 the mirror holds the wording of the second final provision that puts the law's first
+day on 1 January 2017, so the same holds. -/
 theorem first_day_waits_for_the_act_of_1994 :
     (cell.standard { year := 2015, month := 11, day := 13 }).1 = "before-the-act" ∧
     ((cell.standard { year := 2015, month := 11, day := 13 }).2.bind (·.mother)).stops =
       [act1994] ∧
     ((cell.standard { year := 2015, month := 11, day := 13 }).2.bind (·.otherParent)).stops =
-      [act1994, law2009] ∧
+      [act1994] ∧
     ((cell.standard { year := 2015, month := 11, day := 13 }).2.bind (·.shared)).stops =
-      [act1994] := by
+      [act1994] ∧
+    ((cell.standard { year := 2016, month := 1, day := 1 }).2.bind (·.otherParent)).stops =
+      [act1994] ∧
+    before2016.general.basis = [birth2015, paternity2015, thirteenDays, entry2016, entry2017] := by
   decide +kernel
 
-/-- From 2 January 2016: the mother's six weeks, ten to share, and the other parent's leave
-waits for the day the Ley 9/2009 came into force. The day before is still the first version. -/
-theorem from_2016_six_weeks_and_ten_to_share :
+/-- From 2 January 2016 to 31 December 2016: the mother's six weeks, ten to share, and the
+thirteen days of the seventh transitional provision for the other parent, since the second final
+provision of the Ley 9/2009 brings that law into force only on 1 January 2017. The day before is
+still the first version. -/
+theorem from_2016_thirteen_days :
     (cell.standard { year := 2016, month := 1, day := 1 }).1 = "before-the-act" ∧
-    (cell.standard { year := 2016, month := 1, day := 2 }).1 = "maternity" ∧
+    (cell.standard { year := 2016, month := 1, day := 2 }).1 = "thirteen-days" ∧
     ((cell.standard { year := 2016, month := 1, day := 2 }).2.bind (·.mother)).value? =
       some [weeks6] ∧
     ((cell.standard { year := 2016, month := 1, day := 2 }).2.bind (·.shared)).value? =
       some [weeks10] ∧
-    ((cell.standard { year := 2016, month := 1, day := 2 }).2.bind (·.otherParent)).stops =
-      [law2009] := by
+    (cell.standard { year := 2016, month := 1, day := 2 }).2.bind (·.otherParent) =
+      .determined [days13] [thirteenDays, exclusive2015, entry2017, paternityPay2016, pay2016] ∧
+    (cell.standard { year := 2016, month := 12, day := 31 }).1 = "thirteen-days" ∧
+    ((cell.standard { year := 2016, month := 12, day := 31 }).2.bind (·.otherParent)).value? =
+      some [days13] := by
   decide +kernel
 
-/-- From 2 January 2016: twins and triplets add two weeks a child to the leave to share, and so
-does a disability; more children and a stay in hospital wait for a number the cell is not given;
-pay above the maximum contribution base waits for that maximum. -/
-theorem exceptions_from_2016 :
+/-- From 2 January 2016 to 31 December 2016: twins and triplets add two weeks a child to the
+leave to share, and so does a disability; more children and a stay in hospital wait for a number
+the cell is not given; pay above the maximum contribution base waits for that maximum. Where the
+birth brings more than one child, the other parent's leave waits for the law that says whether it
+makes the family large; for a child with a disability, it waits for a person's reading of the
+twenty days; a newborn in hospital leaves the thirteen days as they are. -/
+theorem exceptions_in_2016 :
+    (cell.fire day2016 twinBirth).1 = "twins" ∧
+    ((cell.fire day2016 twinBirth).2.bind (·.mother)).value? = some [weeks6] ∧
+    ((cell.fire day2016 twinBirth).2.bind (·.otherParent)).stops = [law2003] ∧
+    ((cell.fire day2016 twinBirth).2.bind (·.shared)).value? = some [weeks12] ∧
+    (cell.fire day2016 tripletBirth).1 = "triplets" ∧
+    ((cell.fire day2016 tripletBirth).2.bind (·.mother)).value? = some [weeks6] ∧
+    ((cell.fire day2016 tripletBirth).2.bind (·.otherParent)).stops = [law2003] ∧
+    ((cell.fire day2016 tripletBirth).2.bind (·.shared)).value? = some [weeks14] ∧
+    (cell.fire day2016 fourChildren).1 = "four-or-more" ∧
+    ((cell.fire day2016 fourChildren).2.bind (·.mother)).value? = some [weeks6] ∧
+    ((cell.fire day2016 fourChildren).2.bind (·.otherParent)).stops = [law2003, daysMore] ∧
+    ((cell.fire day2016 fourChildren).2.bind (·.shared)).stops = [weeksMore] ∧
+    (cell.fire day2016 withDisability).1 = "disability" ∧
+    ((cell.fire day2016 withDisability).2.bind (·.mother)).value? = some [weeks6] ∧
+    ((cell.fire day2016 withDisability).2.bind (·.otherParent)).stops = [disabled2016] ∧
+    humanPoints (cell.fire day2016 withDisability).2 = [disabled2016] ∧
+    ((cell.fire day2016 withDisability).2.bind (·.shared)).value? = some [weeks12] ∧
+    (cell.fire day2016 inHospital).1 = "hospital" ∧
+    ((cell.fire day2016 inHospital).2.bind (·.mother)).value? = some [weeks6] ∧
+    ((cell.fire day2016 inHospital).2.bind (·.otherParent)).value? = some [days13] ∧
+    ((cell.fire day2016 inHospital).2.bind (·.shared)).stops = [stay] ∧
+    (cell.fire day2016 aboveMaximum).1 = "above-ceiling" ∧
+    ((cell.fire day2016 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
+    ((cell.fire day2016 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
+    ((cell.fire day2016 aboveMaximum).2.bind (·.shared)).stops = [ceiling] := by
+  decide +kernel
+
+/-- From 1 January 2017, the day the second final provision of the Ley 9/2009 names, to 4 July
+2018: four weeks for the other parent, as article 48.7 says. The version cites that provision. -/
+theorem from_2017_four_weeks :
+    (cell.standard { year := 2016, month := 12, day := 31 }).1 = "thirteen-days" ∧
+    (cell.standard { year := 2017, month := 1, day := 1 }).1 = "four-weeks" ∧
+    (cell.standard { year := 2017, month := 1, day := 1 }).2.bind (·.otherParent) =
+      .determined [weeks4] [paternity2015, exclusive2015, entry2017, paternityPay2016, pay2016] ∧
+    ((cell.standard { year := 2017, month := 1, day := 1 }).2.bind (·.mother)).value? =
+      some [weeks6] ∧
+    ((cell.standard { year := 2017, month := 1, day := 1 }).2.bind (·.shared)).value? =
+      some [weeks10] ∧
+    (cell.standard { year := 2018, month := 7, day := 4 }).1 = "four-weeks" ∧
+    ((cell.standard { year := 2018, month := 7, day := 4 }).2.bind (·.otherParent)).value? =
+      some [weeks4] := by
+  decide +kernel
+
+/-- From 1 January 2017 to 4 July 2018: twins and triplets also add two days a child to the
+paternity leave; a disability and a stay in hospital leave the four weeks as they are. -/
+theorem exceptions_from_2017 :
     (cell.fire day2017 twinBirth).1 = "twins" ∧
     ((cell.fire day2017 twinBirth).2.bind (·.mother)).value? = some [weeks6] ∧
-    ((cell.fire day2017 twinBirth).2.bind (·.otherParent)).stops = [law2009] ∧
+    ((cell.fire day2017 twinBirth).2.bind (·.otherParent)).value? = some [weeks4, days2] ∧
     ((cell.fire day2017 twinBirth).2.bind (·.shared)).value? = some [weeks12] ∧
     (cell.fire day2017 tripletBirth).1 = "triplets" ∧
     ((cell.fire day2017 tripletBirth).2.bind (·.mother)).value? = some [weeks6] ∧
-    ((cell.fire day2017 tripletBirth).2.bind (·.otherParent)).stops = [law2009] ∧
+    ((cell.fire day2017 tripletBirth).2.bind (·.otherParent)).value? = some [weeks4, days4] ∧
     ((cell.fire day2017 tripletBirth).2.bind (·.shared)).value? = some [weeks14] ∧
     (cell.fire day2017 fourChildren).1 = "four-or-more" ∧
     ((cell.fire day2017 fourChildren).2.bind (·.mother)).value? = some [weeks6] ∧
-    ((cell.fire day2017 fourChildren).2.bind (·.otherParent)).stops = [law2009, daysMore] ∧
+    ((cell.fire day2017 fourChildren).2.bind (·.otherParent)).stops = [daysMore] ∧
     ((cell.fire day2017 fourChildren).2.bind (·.shared)).stops = [weeksMore] ∧
     (cell.fire day2017 withDisability).1 = "disability" ∧
     ((cell.fire day2017 withDisability).2.bind (·.mother)).value? = some [weeks6] ∧
-    ((cell.fire day2017 withDisability).2.bind (·.otherParent)).stops = [law2009] ∧
+    ((cell.fire day2017 withDisability).2.bind (·.otherParent)).value? = some [weeks4] ∧
     ((cell.fire day2017 withDisability).2.bind (·.shared)).value? = some [weeks12] ∧
     (cell.fire day2017 inHospital).1 = "hospital" ∧
     ((cell.fire day2017 inHospital).2.bind (·.mother)).value? = some [weeks6] ∧
-    ((cell.fire day2017 inHospital).2.bind (·.otherParent)).stops = [law2009] ∧
+    ((cell.fire day2017 inHospital).2.bind (·.otherParent)).value? = some [weeks4] ∧
     ((cell.fire day2017 inHospital).2.bind (·.shared)).stops = [stay] ∧
     (cell.fire day2017 aboveMaximum).1 = "above-ceiling" ∧
     ((cell.fire day2017 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
-    ((cell.fire day2017 aboveMaximum).2.bind (·.otherParent)).stops = [law2009, ceiling] ∧
+    ((cell.fire day2017 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     ((cell.fire day2017 aboveMaximum).2.bind (·.shared)).stops = [ceiling] := by
   decide +kernel
 
 /-- From 5 July 2018 the other parent has five weeks of paternity leave. -/
 theorem from_july_2018_five_weeks :
-    (cell.standard { year := 2018, month := 7, day := 4 }).1 = "maternity" ∧
+    (cell.standard { year := 2018, month := 7, day := 4 }).1 = "four-weeks" ∧
     (cell.standard { year := 2018, month := 7, day := 5 }).1 = "five-weeks" ∧
     ((cell.standard { year := 2018, month := 7, day := 5 }).2.bind (·.otherParent)).value? =
       some [weeks5] ∧

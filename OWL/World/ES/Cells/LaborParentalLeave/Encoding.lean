@@ -6,8 +6,9 @@ import OWL.World.ES.Cells.LaborParentalLeave.Local
 Article 48 of the Workers' Statute suspends a parent's contract at a birth, and the General Social
 Security Act pays a benefit of 100 per cent of the parent's base during it. Until 31 March 2019
 the mother has sixteen weeks, six of them hers alone after the birth, and may let the other
-parent take part of the rest; the other parent has paternity leave of their own, five weeks from
-5 July 2018. From 1 April 2019 each parent has leave of their own, phased in for the other parent
+parent take part of the rest; the other parent has paternity leave of their own: thirteen days
+until the Ley 9/2009 came into force on 1 January 2017, then four weeks, and five weeks from 5
+July 2018. From 1 April 2019 each parent has leave of their own, phased in for the other parent
 until 2021: sixteen weeks each, nineteen from 31 July 2025 and twenty from 26 November 2026.
 Twins, triplets and a disability lengthen the leave; more children, and a newborn's stay in
 hospital, lengthen it by a number the cell is not given.
@@ -82,6 +83,33 @@ def thirteenDays : Cite :=
       de trece días ininterrumpidos ampliables en los supuestos de parto, adopción, guarda con \
       fines de adopción o acogimiento múltiples en dos días más por cada hijo a partir del \
       segundo." }
+
+/-- Workers' Statute, seventh transitional provision: twenty days in a large family or where a
+family member has a disability. -/
+def twentyDays : Cite :=
+  { source := "ES", provision := "boe-a-2015-11430/disposicion-transitoria-septima"
+    version := "2015-11-13", language := "es"
+    quote := "dicho permiso tendrá una duración de veinte días cuando el nuevo nacimiento, \
+      adopción, guarda con fines de adopción o acogimiento se produzca en una familia numerosa, \
+      cuando la familia adquiera dicha condición con el nuevo nacimiento, adopción, guarda con \
+      fines de adopción o acogimiento o cuando en la familia haya una persona con discapacidad. La \
+      duración indicada se ampliará en los supuestos de parto, adopción, guarda con fines de \
+      adopción o acogimiento múltiples en dos días más por cada hijo o menor a partir del segundo, \
+      o si uno de ellos es una persona con discapacidad." }
+
+/-- Ley 9/2009, second final provision, in the wording the mirror dates 1 January 2015: in force
+from 1 January 2016. -/
+def entry2016 : Cite :=
+  { source := "ES", provision := "boe-a-2009-15958/disposicion-final-segunda"
+    version := "2015-01-01", language := "es"
+    quote := "La presente ley entrará en vigor a partir del 1 de enero de 2016." }
+
+/-- Ley 9/2009, second final provision, in the wording the mirror dates 1 January 2016: in force
+from 1 January 2017. -/
+def entry2017 : Cite :=
+  { source := "ES", provision := "boe-a-2009-15958/disposicion-final-segunda"
+    version := "2016-01-01", language := "es"
+    quote := "La presente Ley entrará en vigor a partir del 1 de enero de 2017." }
 
 /-- Workers' Statute, article 48.4 (2018): sixteen weeks, six after the birth. -/
 def birth2018 : Cite :=
@@ -405,12 +433,21 @@ def act1994 : Blocker :=
     Decreto Legislativo 1/1994, de 20 de junio, which the Act of 2015 repealed and which set the \
     benefit during the leave before it; the text mirror does not hold it"
 
-/-- The day the Ley 9/2009 came into force, which ends the thirteen days. -/
-def law2009 : Blocker :=
-  .gap "the day the Ley 9/2009, de 6 de octubre, de ampliación de la duración del permiso de \
-    paternidad en los casos de nacimiento, adopción o acogida, came into force: until then the \
-    seventh transitional provision of the Statute gives thirteen days in place of the four weeks \
-    of article 48.7, and no text in the text mirror gives that day"
+/-- The law that says when a family is large, which the mirror does not hold. -/
+def law2003 : Blocker :=
+  .gap "the Ley 40/2003, de 18 de noviembre, de Protección a las Familias Numerosas, as article \
+    182 of the General Social Security Act names it, which says when a family is large: until \
+    the Ley 9/2009 came into force, the seventh transitional provision of the Statute gives the \
+    other parent twenty days in place of thirteen where the birth makes the family large, and \
+    the text mirror does not hold that law"
+
+/-- Whether a child's disability gives the other parent twenty days, or more, in 2016. -/
+def disabled2016 : Blocker :=
+  .human twentyDays "o si uno de ellos es una persona con discapacidad"
+    "Whether a child with a disability, as article 48.6 says, is a person with a disability in \
+      the family, for whom the seventh transitional provision gives the other parent twenty days \
+      in place of thirteen; and whether, at the birth of one child, the two days more of «o si \
+      uno de ellos es una persona con discapacidad» add to them."
 
 /-- The decree-law of 2019, whose own provisions the mirror does not hold. -/
 def decree2019 : Blocker :=
@@ -465,32 +502,33 @@ def totalTwelve : Blocker :=
 /-- Where the law was searched for leave the parents may share from 1 January 2021, and for
 what. -/
 abbrev searches : List String :=
-  ["text mirror, ES at 9d06deb, all 33 norms it holds, every provision and wording: transferir, \
-    compartid, a opción de los interesados, permiso parental",
-   "text mirror, ES at 9d06deb, boe-a-2015-11430, article 48 and the thirteenth transitional \
+  ["text mirror, ES at f665a6c, all 51 norms whose texts it holds, every provision and wording: \
+    transferir, compartid, a opción de los interesados, permiso parental",
+   "text mirror, ES at f665a6c, boe-a-2015-11430, article 48 and the thirteenth transitional \
     provision, every wording, read in full"]
 
 /-- From 13 November 2015, the Statute's first day in the mirror, to 1 January 2016: the pay waits
-for the Act of 1994. -/
+for the Act of 1994. The Ley 9/2009 is not in force on any of these days, so the other parent's
+leave is the thirteen days of the seventh transitional provision, whose pay waits too. -/
 def before2016 : Rule Local Answer :=
   { inForce := { start := { year := 2015, month := 11, day := 13 },
                  stop := some { year := 2016, month := 1, day := 1 } }
     general :=
       { name := "before-the-act"
         summary := "Any birth, before the General Social Security Act of 2015."
-        basis := [birth2015, paternity2015, thirteenDays]
+        basis := [birth2015, paternity2015, thirteenDays, entry2016, entry2017]
         outcome := fun _ _ =>
           .determined
             { mother := .undetermined [act1994]
-              otherParent := .undetermined [act1994, law2009]
+              otherParent := .undetermined [act1994]
               shared := .undetermined [act1994] }
-            [birth2015, paternity2015, thirteenDays] } }
+            [birth2015, paternity2015, thirteenDays, entry2016, entry2017] } }
 
-/-- Twins, from 2 January 2016. -/
+/-- Twins, from 2 January 2016 to 31 December 2016. -/
 def twinsIn2016 : Exception Local Answer :=
   { name := "twins"
     summary := "Twins."
-    basis := [birth2015, cession2015, pay2016]
+    basis := [birth2015, cession2015, pay2016, thirteenDays, twentyDays]
     applies := fun _ l => l.children == 2
     outcome := fun _ _ =>
       .determined
@@ -499,19 +537,19 @@ def twinsIn2016 : Exception Local Answer :=
               [{ lasts := { count := 6, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, pay2016]
-          otherParent := .undetermined [law2009]
+          otherParent := .undetermined [law2003]
           shared :=
             .determined
               [{ lasts := { count := 12, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, cession2015, pay2016] }
-        [birth2015, cession2015, pay2016] }
+        [birth2015, cession2015, pay2016, thirteenDays, twentyDays] }
 
-/-- Triplets, from 2 January 2016. -/
+/-- Triplets, from 2 January 2016 to 31 December 2016. -/
 def tripletsIn2016 : Exception Local Answer :=
   { name := "triplets"
     summary := "Triplets."
-    basis := [birth2015, cession2015, pay2016]
+    basis := [birth2015, cession2015, pay2016, thirteenDays, twentyDays]
     applies := fun _ l => l.children == 3
     outcome := fun _ _ =>
       .determined
@@ -520,19 +558,19 @@ def tripletsIn2016 : Exception Local Answer :=
               [{ lasts := { count := 6, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, pay2016]
-          otherParent := .undetermined [law2009]
+          otherParent := .undetermined [law2003]
           shared :=
             .determined
               [{ lasts := { count := 14, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, cession2015, pay2016] }
-        [birth2015, cession2015, pay2016] }
+        [birth2015, cession2015, pay2016, thirteenDays, twentyDays] }
 
-/-- Four children or more, from 2 January 2016. -/
+/-- Four children or more, from 2 January 2016 to 31 December 2016. -/
 def moreIn2016 : Exception Local Answer :=
   { name := "four-or-more"
     summary := "Four children or more at one birth."
-    basis := [birth2015, cession2015, pay2016]
+    basis := [birth2015, cession2015, pay2016, thirteenDays, twentyDays]
     applies := fun _ l => 3 < l.children
     outcome := fun _ _ =>
       .determined
@@ -541,15 +579,15 @@ def moreIn2016 : Exception Local Answer :=
               [{ lasts := { count := 6, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, pay2016]
-          otherParent := .undetermined [law2009, daysMore]
+          otherParent := .undetermined [law2003, daysMore]
           shared := .undetermined [weeksMore] }
-        [birth2015, cession2015, pay2016] }
+        [birth2015, cession2015, pay2016, thirteenDays, twentyDays] }
 
-/-- A child with a disability, from 2 January 2016. -/
+/-- A child with a disability, from 2 January 2016 to 31 December 2016. -/
 def disabilityIn2016 : Exception Local Answer :=
   { name := "disability"
     summary := "A child with a disability."
-    basis := [birth2015, cession2015, pay2016, disability2015]
+    basis := [birth2015, cession2015, pay2016, disability2015, thirteenDays, twentyDays]
     applies := fun _ l => l.disability
     outcome := fun _ _ =>
       .determined
@@ -558,19 +596,20 @@ def disabilityIn2016 : Exception Local Answer :=
               [{ lasts := { count := 6, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, pay2016]
-          otherParent := .undetermined [law2009]
+          otherParent := .undetermined [disabled2016]
           shared :=
             .determined
               [{ lasts := { count := 12, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, cession2015, pay2016, disability2015] }
-        [birth2015, cession2015, pay2016, disability2015] }
+        [birth2015, cession2015, pay2016, disability2015, thirteenDays, twentyDays] }
 
-/-- A newborn in hospital for more than seven days, from 2 January 2016. -/
+/-- A newborn in hospital for more than seven days, from 2 January 2016 to 31 December 2016. -/
 def hospitalIn2016 : Exception Local Answer :=
   { name := "hospital"
     summary := "A newborn in hospital after the birth for more than seven days."
-    basis := [birth2015, cession2015, pay2016, hospital2015]
+    basis := [birth2015, cession2015, pay2016, hospital2015, thirteenDays, twentyDays,
+      exclusive2015, entry2017, paternityPay2016]
     applies := fun _ l => l.hospital
     outcome := fun _ _ =>
       .determined
@@ -579,31 +618,40 @@ def hospitalIn2016 : Exception Local Answer :=
               [{ lasts := { count := 6, unit := .week }
                  pay := .share { num := 100, den := 100 } none }]
               [birth2015, pay2016]
-          otherParent := .undetermined [law2009]
+          otherParent :=
+            .determined
+              [{ lasts := { count := 13, unit := .unqualifiedDay }
+                 pay := .share { num := 100, den := 100 } none }]
+              [thirteenDays, exclusive2015, entry2017, paternityPay2016, pay2016]
           shared := .undetermined [stay] }
-        [birth2015, cession2015, pay2016, hospital2015] }
+        [birth2015, cession2015, pay2016, hospital2015, thirteenDays, twentyDays, exclusive2015,
+         entry2017, paternityPay2016] }
 
-/-- A parent whose pay exceeds the maximum contribution base, from 2 January 2016. -/
+/-- A parent whose pay exceeds the maximum contribution base, from 2 January 2016 to 31 December
+2016. -/
 def capIn2016 : Exception Local Answer :=
   { name := "above-ceiling"
     summary := "A parent whose pay exceeds the maximum contribution base."
-    basis := [ceiling2016, pay2016]
+    basis := [ceiling2016, pay2016, paternityPay2016]
     applies := fun _ l => l.aboveCeiling
     outcome := fun _ _ =>
       .determined
         { mother := .undetermined [ceiling]
-          otherParent := .undetermined [law2009, ceiling]
+          otherParent := .undetermined [ceiling]
           shared := .undetermined [ceiling] }
-        [ceiling2016, pay2016] }
+        [ceiling2016, pay2016, paternityPay2016] }
 
-/-- From 2 January 2016, the first day of the General Social Security Act of 2015 in the mirror. -/
+/-- From 2 January 2016, the first day of the General Social Security Act of 2015 in the mirror,
+to 31 December 2016: the Ley 9/2009 is not yet in force, so the other parent has the thirteen
+days of the seventh transitional provision. -/
 def from2016 : Rule Local Answer :=
   { inForce := { start := { year := 2016, month := 1, day := 2 },
-                 stop := some { year := 2018, month := 7, day := 4 } }
+                 stop := some { year := 2016, month := 12, day := 31 } }
     general :=
-      { name := "maternity"
-        summary := "Any birth to two employees."
-        basis := [birth2015, cession2015, paternity2015, thirteenDays, pay2016]
+      { name := "thirteen-days"
+        summary := "Any birth to two employees, before the Ley 9/2009 came into force."
+        basis := [birth2015, cession2015, paternity2015, exclusive2015, thirteenDays, twentyDays,
+          entry2017, paternityPay2016, pay2016]
         outcome := fun _ _ =>
           .determined
             { mother :=
@@ -611,15 +659,193 @@ def from2016 : Rule Local Answer :=
                   [{ lasts := { count := 6, unit := .week }
                      pay := .share { num := 100, den := 100 } none }]
                   [birth2015, pay2016]
-              otherParent := .undetermined [law2009]
+              otherParent :=
+                .determined
+                  [{ lasts := { count := 13, unit := .unqualifiedDay }
+                     pay := .share { num := 100, den := 100 } none }]
+                  [thirteenDays, exclusive2015, entry2017, paternityPay2016, pay2016]
               shared :=
                 .determined
                   [{ lasts := { count := 10, unit := .week }
                      pay := .share { num := 100, den := 100 } none }]
                   [birth2015, cession2015, pay2016] }
-            [birth2015, cession2015, paternity2015, thirteenDays, pay2016] }
+            [birth2015, cession2015, paternity2015, exclusive2015, thirteenDays, twentyDays,
+             entry2017, paternityPay2016, pay2016] }
     exceptions := [twinsIn2016, tripletsIn2016, moreIn2016, disabilityIn2016, hospitalIn2016,
       capIn2016] }
+
+/-- Twins, from 1 January 2017 to 4 July 2018. -/
+def twinsIn2017 : Exception Local Answer :=
+  { name := "twins"
+    summary := "Twins."
+    basis := [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+      paternityPay2016]
+    applies := fun _ l => l.children == 2
+    outcome := fun _ _ =>
+      .determined
+        { mother :=
+            .determined
+              [{ lasts := { count := 6, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, pay2016]
+          otherParent :=
+            .determined
+              [{ lasts := { count := 4, unit := .week }
+                 pay := .share { num := 100, den := 100 } none },
+               { lasts := { count := 2, unit := .unqualifiedDay }
+                 pay := .share { num := 100, den := 100 } none }]
+              [paternity2015, exclusive2015, entry2017, paternityPay2016, pay2016]
+          shared :=
+            .determined
+              [{ lasts := { count := 12, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, cession2015, pay2016] }
+        [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+         paternityPay2016] }
+
+/-- Triplets, from 1 January 2017 to 4 July 2018. -/
+def tripletsIn2017 : Exception Local Answer :=
+  { name := "triplets"
+    summary := "Triplets."
+    basis := [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+      paternityPay2016]
+    applies := fun _ l => l.children == 3
+    outcome := fun _ _ =>
+      .determined
+        { mother :=
+            .determined
+              [{ lasts := { count := 6, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, pay2016]
+          otherParent :=
+            .determined
+              [{ lasts := { count := 4, unit := .week }
+                 pay := .share { num := 100, den := 100 } none },
+               { lasts := { count := 4, unit := .unqualifiedDay }
+                 pay := .share { num := 100, den := 100 } none }]
+              [paternity2015, exclusive2015, entry2017, paternityPay2016, pay2016]
+          shared :=
+            .determined
+              [{ lasts := { count := 14, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, cession2015, pay2016] }
+        [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+         paternityPay2016] }
+
+/-- Four children or more, from 1 January 2017 to 4 July 2018. -/
+def moreIn2017 : Exception Local Answer :=
+  { name := "four-or-more"
+    summary := "Four children or more at one birth."
+    basis := [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+      paternityPay2016]
+    applies := fun _ l => 3 < l.children
+    outcome := fun _ _ =>
+      .determined
+        { mother :=
+            .determined
+              [{ lasts := { count := 6, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, pay2016]
+          otherParent := .undetermined [daysMore]
+          shared := .undetermined [weeksMore] }
+        [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+         paternityPay2016] }
+
+/-- A child with a disability, from 1 January 2017 to 4 July 2018. -/
+def disabilityIn2017 : Exception Local Answer :=
+  { name := "disability"
+    summary := "A child with a disability."
+    basis := [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+      paternityPay2016, disability2015]
+    applies := fun _ l => l.disability
+    outcome := fun _ _ =>
+      .determined
+        { mother :=
+            .determined
+              [{ lasts := { count := 6, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, pay2016]
+          otherParent :=
+            .determined
+              [{ lasts := { count := 4, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [paternity2015, exclusive2015, entry2017, paternityPay2016, pay2016]
+          shared :=
+            .determined
+              [{ lasts := { count := 12, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, cession2015, pay2016, disability2015] }
+        [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+         paternityPay2016, disability2015] }
+
+/-- A newborn in hospital for more than seven days, from 1 January 2017 to 4 July 2018. -/
+def hospitalIn2017 : Exception Local Answer :=
+  { name := "hospital"
+    summary := "A newborn in hospital after the birth for more than seven days."
+    basis := [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+      paternityPay2016, hospital2015]
+    applies := fun _ l => l.hospital
+    outcome := fun _ _ =>
+      .determined
+        { mother :=
+            .determined
+              [{ lasts := { count := 6, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [birth2015, pay2016]
+          otherParent :=
+            .determined
+              [{ lasts := { count := 4, unit := .week }
+                 pay := .share { num := 100, den := 100 } none }]
+              [paternity2015, exclusive2015, entry2017, paternityPay2016, pay2016]
+          shared := .undetermined [stay] }
+        [birth2015, cession2015, pay2016, paternity2015, exclusive2015, entry2017,
+         paternityPay2016, hospital2015] }
+
+/-- A parent whose pay exceeds the maximum contribution base, from 1 January 2017 to 4 July
+2018. -/
+def capIn2017 : Exception Local Answer :=
+  { name := "above-ceiling"
+    summary := "A parent whose pay exceeds the maximum contribution base."
+    basis := [ceiling2016, pay2016, paternityPay2016]
+    applies := fun _ l => l.aboveCeiling
+    outcome := fun _ _ =>
+      .determined
+        { mother := .undetermined [ceiling]
+          otherParent := .undetermined [ceiling]
+          shared := .undetermined [ceiling] }
+        [ceiling2016, pay2016, paternityPay2016] }
+
+/-- From 1 January 2017, the day the second final provision of the Ley 9/2009 brings that law into
+force, to 4 July 2018: four weeks of paternity leave, as article 48.7 says. -/
+def from2017 : Rule Local Answer :=
+  { inForce := { start := { year := 2017, month := 1, day := 1 },
+                 stop := some { year := 2018, month := 7, day := 4 } }
+    general :=
+      { name := "four-weeks"
+        summary := "Any birth to two employees, from the day the Ley 9/2009 came into force."
+        basis := [birth2015, cession2015, paternity2015, exclusive2015, thirteenDays, entry2017,
+          paternityPay2016, pay2016]
+        outcome := fun _ _ =>
+          .determined
+            { mother :=
+                .determined
+                  [{ lasts := { count := 6, unit := .week }
+                     pay := .share { num := 100, den := 100 } none }]
+                  [birth2015, pay2016]
+              otherParent :=
+                .determined
+                  [{ lasts := { count := 4, unit := .week }
+                     pay := .share { num := 100, den := 100 } none }]
+                  [paternity2015, exclusive2015, entry2017, paternityPay2016, pay2016]
+              shared :=
+                .determined
+                  [{ lasts := { count := 10, unit := .week }
+                     pay := .share { num := 100, den := 100 } none }]
+                  [birth2015, cession2015, pay2016] }
+            [birth2015, cession2015, paternity2015, exclusive2015, thirteenDays, entry2017,
+             paternityPay2016, pay2016] }
+    exceptions := [twinsIn2017, tripletsIn2017, moreIn2017, disabilityIn2017, hospitalIn2017,
+      capIn2017] }
 
 /-- Twins, from 5 July 2018. -/
 def twinsIn2018 : Exception Local Answer :=
@@ -1733,7 +1959,8 @@ def from2026 : Rule Local Answer :=
       capIn2026] }
 
 /-- Spain's parental-leave cell. The standard birth is of one child, at full term, with no
-disability, to two employees whose pay is within the maximum contribution base. -/
+disability, to two employees whose pay is within the maximum contribution base, in a family of the
+two parents and the newborn. -/
 def cell : Cell topic :=
   { jurisdiction := "ES"
     covers := { start := { year := 2015, month := 11, day := 13 } }
@@ -1741,7 +1968,7 @@ def cell : Cell topic :=
     fromStandard := fun _ _ =>
       { children := 1, disability := false, hospital := false, aboveCeiling := false }
     versions :=
-      [before2016, from2016, from2018, fromMarch2019, fromApril2019, from2020, from2021,
-        from2023, from2025, from2026] }
+      [before2016, from2016, from2017, from2018, fromMarch2019, fromApril2019, from2020,
+        from2021, from2023, from2025, from2026] }
 
 end OWL.World.ES.Cells.LaborParentalLeave
