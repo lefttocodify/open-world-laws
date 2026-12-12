@@ -3,8 +3,8 @@
   "cell": "ES:gov.oversight.ombudsman",
   "level": "L1",
   "revision": 1,
-  "texts_commit": "a23bcefb89319047e8730dd47271fc967a5c5a7c",
-  "last_checked": "2026-12-11T12:44:15Z",
+  "texts_commit": "b09dbade90a170f3f094751208dc68b1681136af",
+  "last_checked": "2026-12-11T13:25:57Z",
   "review_due": null,
   "revisions": [
     {
@@ -82,6 +82,19 @@
       "commit": "5192ce6653f249ec8ed5999349782d15eed57675",
       "agent": null,
       "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "0c74bf8566146ff240b462748771bdb6d9bcff48",
+      "agent": null,
+      "model": "Claude Fable 5.2",
       "date": "2026-12-11",
       "withdrawn": null
     }
