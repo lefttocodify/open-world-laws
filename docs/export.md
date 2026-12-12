@@ -84,7 +84,7 @@ Each cell is placed as `OWL.Placed` places it: each answer it needs is the answe
 | Each account's points, firsts and models | The points, computed from the ledger | `contributors` is null. |
 | Names, aliases, Wikidata item, publishers, blocks, population, source guide | The registry, under `OWL/World/` | Always read. |
 | Minor units of currencies | `tools/currencies.toml` | Always read. A currency it does not list fails the cell. |
-| Sources: title, publisher, links, licence, tier, status, hashes, text, and whether a wording is as first published | The mirror | Always read. A cited snapshot the mirror does not hold fails the cell. |
+| Sources, including title, publisher, links, licence, tier, status, hashes, text, first publication and requester | The mirror | Always read. A cited snapshot the mirror does not hold fails the cell. |
 
 The ledger branch does not exist yet, and nothing writes a claims file yet, so the files the publish stage writes say that both, and the points, are unknown. A cell the trusted stage has not recorded yet, as just after its merge, is `merged` in the same way while the ledger exists.
 
@@ -132,6 +132,8 @@ A period then gained a case, from Core 0.11: a day as the text counts it, `Perio
 Within version 1, a source in `cell/1` then gained an optional key, `first_published`, given only as true, as the text mirror's contract `texts-snapshot-entry/4` gives it: for a wording that the mirror holds as its official gazette first published it, not from a consolidated text. The export copies it from the mirror's entry for the snapshot, and writes nothing for any other source, so a file written before it is still valid. Such a wording shows only that, from the norm's first day until the provision's next version in the mirror, the publisher's record of the norm lists no later change that names the provision; a change by a norm that does not name it is not shown. So the site shows it as "as first published; the publisher's record lists no later change naming the provision", in these words, and never as the wording in force on a day.
 
 Within version 1, `cell/1` then gained `reviews`: each folder under the cell's `reviews/` on `main`, by number, with the kind of reading its `review.toml` gives, and an empty list when it has none. It lets the site say whether a cell has been reviewed, and how, before the ledger exists: a review's cases alone do not say what kind of reading it was. Unlike the board's counts, `trust.settles` and a source's `first_published`, it is required: no file had been published, so the contract was amended in place, and a cell file written before it is not valid under it. `matrix/1` and `board/1` did not change: a level still comes from the ledger alone.
+
+Within version 1, a source in `cell/1` gained an optional `requested_by` account. When the mirror's `texts-snapshot-entry/5` gives `requested_by_id`, the export copies it to `account_id` and copies the login at the time of the request to `login`. The export runs offline and omits the account for project imports and older snapshots with only a login. The [credit job](ci.md#the-ledger) can look up those older logins.
 
 ## How long it takes
 

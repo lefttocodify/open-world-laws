@@ -131,8 +131,8 @@ class Credit:
 class Cited:
     """One snapshot a revision cites, as the trusted stage read it in the text mirror.
 
-    `requested_by` is the account whose login the snapshot's front matter gives, with
-    the numeric id the trusted stage looked up, or None for the project's own imports.
+    `requested_by` identifies the account by the snapshot's numeric id where given.
+    It is None for the project's own imports and for an older login GitHub cannot find.
     `fetched_at` is None for a text a person imported by hand.
     """
 

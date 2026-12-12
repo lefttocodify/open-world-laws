@@ -38,6 +38,7 @@ from owllib.checks.base import FAILED, PASSED, Outcome
 from owllib.gitdata import Repository
 from owllib.github import GitHub, GitHubError
 from owllib.lintreport import Place
+from owllib.mirror import SnapshotKey
 from owllib.tests import owl_testing
 from owllib.tests.owl_github import BOT, REPOSITORY, FakeGitHub
 from owllib.verdict import Examined, NewReview, Request, VerdictError
@@ -1525,15 +1526,17 @@ PIN_TEXT = (
 ASKER: dict[str, Any] = {"login": "zz-asker", "id": 9000000004}
 
 
-def snapshot(key: object) -> dict[str, object]:
-    """Return a snapshot's entry in the mirror, as far as the credit job reads it."""
-    del key
-    return {
+def snapshot(key: SnapshotKey) -> dict[str, object]:
+    """Give section 3 the requester's id. Section 4 has only a login."""
+    fields: dict[str, object] = {
         "publisher": "Zedland Office of Legislation",
         "tier": "official",
         "fetched_at": "2026-12-09T09:00:00Z",
         "requested_by": ASKER["login"],
     }
+    if key.provision == "wage-act/3":
+        fields["requested_by_id"] = ASKER["id"]
+    return fields
 
 
 class Credit(Runner):
@@ -1553,7 +1556,8 @@ class Credit(Runner):
         }
         message = "feat(ZZ:labor.minimum-wage): encode\n\nAssisted-by: Agent (Model 1)\n"
         self.merged = owl_testing.commit(self.root, cell, message)
-        self.github.accounts[ASKER["login"]] = ASKER
+        # Another account owns the login now.
+        self.github.accounts[ASKER["login"]] = {**ASKER, "id": 9000000005}
         self.github.listed_pulls = [
             self.pull(1, first, []),
             self.pull(2, self.merged, ["kind: cell"]),
@@ -1620,6 +1624,7 @@ class Credit(Runner):
         cited = record["revisions"][0]["sources"]
         self.assertEqual([source["provision"] for source in cited], ["wage-act/3", "wage-act/4"])
         self.assertEqual(cited[0]["requested_by"], {"account_id": 9000000004, "login": "zz-asker"})
+        self.assertEqual(cited[1]["requested_by"], {"account_id": 9000000005, "login": "zz-asker"})
         # The push step moves the remote; the next run fetches it and writes nothing.
         owl_testing.git(self.root, "push", "--quiet", "origin", "ledger")
         (self.place / "output").unlink()

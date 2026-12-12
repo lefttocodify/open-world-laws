@@ -1,0 +1,21 @@
+{
+  "schema": "texts-manifest/1",
+  "licences": [
+    {
+      "licence": "cc-by-4.0",
+      "name": "Creative Commons Attribution 4.0 International",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "licence_class": "open"
+    }
+  ],
+  "jurisdictions": [
+    {
+      "jurisdiction": "ZZ",
+      "folder": "ZZ",
+      "path": "manifest/ZZ.json",
+      "file_sha256": "282ec33b9f492385ca3245ac8a1fa408860a13fa44e4f4cac486e544e4c28599",
+      "snapshots": 4,
+      "norms": 3
+    }
+  ]
+}

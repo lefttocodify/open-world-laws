@@ -485,6 +485,34 @@ class TestNotRecorded(History):
         record = self.files()[ledger.path_for(CELL)]
         self.assertEqual(record["revisions"][0]["sources"][0]["requested_by"], given)
 
+    def test_the_mirrors_requester_takes_precedence_even_if_the_login_changed_hands(self) -> None:
+        entry = {**snapshot("old-login"), "requested_by_id": ASKER.account_id}
+        reading = self.reading(snapshots={WAGE_ACT: entry})
+
+        def refuse(login: str) -> Account | None:
+            raise AssertionError(f"looked up {login}")
+
+        reading = Reading(reading.repository, reading.export, reading.snapshots, refuse)
+        different = {"account_id": 9000000009, "login": "old-login"}
+        for exported in (source(WAGE_ACT), source(WAGE_ACT, requested_by=different)):
+            with self.subTest(source=exported):
+                cited = credit.cited(exported, reading, [])
+                self.assertEqual(cited.requested_by, Account(ASKER.account_id, "old-login"))
+
+    def test_an_invalid_id_cannot_fall_back_to_the_login(self) -> None:
+        for bad in (None, True, 0, -1, "1"):
+            entry = {**snapshot("aa-asker"), "requested_by_id": bad}
+            reading = self.reading(snapshots={WAGE_ACT: entry})
+            with self.subTest(bad=bad), self.assertRaisesRegex(CreditError, "requester"):
+                credit.cited(source(WAGE_ACT), reading, [])
+
+    def test_a_project_import_has_no_requester(self) -> None:
+        reading = self.reading(snapshots={WAGE_ACT: snapshot()})
+        exported = source(WAGE_ACT, requested_by=ASKER.record())
+        notes: list[str] = []
+        self.assertIsNone(credit.cited(exported, reading, notes).requested_by)
+        self.assertEqual(notes, [])
+
     def test_a_new_cell_already_in_the_ledger_fails(self) -> None:
         self.merge(2, "cell", cell_files(CELL), "feat: the cell")
         self.start_ledger()

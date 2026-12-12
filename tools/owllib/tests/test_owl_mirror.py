@@ -36,6 +36,8 @@ from owllib.tests.owl_testing import (
     MARKERS,
     MARKERS_MANIFEST_SHA256,
     MARKERS_SNAPSHOTS,
+    NOTES,
+    NOTES_MANIFEST_SHA256,
     SNAPSHOTS,
     TAKEN_DOWN,
     TAKEN_DOWN_ON,
@@ -44,6 +46,8 @@ from owllib.tests.owl_testing import (
 WAGE = "ZZ/wage-act/3@2026-01-01.en.md"
 # Its capture failed at import, and was made the next day.
 FRENCH = "ZZ/wage-act/3@2026-01-01.fr.md"
+REQUESTED = "ZZ/wage-act/3@2027-01-01.en.md"
+NOTE_FILE = "manifest/ZZ/notes/9e.jsonl"
 
 
 def fixture_mirror(root: Path = FIXTURE) -> Mirror:
@@ -202,8 +206,8 @@ class FirstVersions(unittest.TestCase):
         self.assertIsNone(second.entry.fields["taken_down"])
 
     def test_a_part_of_a_version_the_reader_does_not_read(self) -> None:
-        data = (MARKERS / "manifest/ZZ.json").read_bytes()
-        later = data.replace(b"texts-manifest-jurisdiction/5", b"texts-manifest-jurisdiction/6")
+        data = (NOTES / "manifest/ZZ.json").read_bytes()
+        later = data.replace(b"texts-manifest-jurisdiction/6", b"texts-manifest-jurisdiction/7")
         with self.assertRaisesRegex(MirrorError, "is not a texts-manifest-jurisdiction/1 or"):
             mirror.parse_part(later, "manifest/ZZ.json")
 
@@ -229,7 +233,156 @@ class FirstVersions(unittest.TestCase):
             with self.subTest(version=version), self.assertRaises(MirrorError):
                 mirror.parse_snapshot_entry(value, "test", version=version)
         with self.assertRaisesRegex(MirrorError, "not a version it reads"):
-            mirror.parse_snapshot_entry(second, "test", version=5)
+            mirror.parse_snapshot_entry(second, "test", version=6)
+
+
+class Notes(unittest.TestCase):
+    def test_verification_counts_the_note_entries(self) -> None:
+        reader = Mirror(FolderSource(NOTES), NOTES_MANIFEST_SHA256)
+        part = reader.part("ZZ")
+        assert part is not None
+        self.assertEqual((part.snapshot_version, part.norm_version, part.cut_version), (5, 2, 2))
+        self.assertEqual(part.files("notes"), part.note_files)
+        self.assertEqual([item.path for item in part.note_files], [NOTE_FILE])
+        # Four snapshots, three norm entries and one note entry with two notes.
+        self.assertEqual(reader.verify(), 8)
+
+    def test_only_version_six_lists_note_files_even_when_empty(self) -> None:
+        data = json.loads((NOTES / "manifest/ZZ.json").read_bytes())
+        data["note_files"] = []
+        self.assertEqual(mirror.parse_part(json.dumps(data).encode(), "test").note_files, ())
+        older = {**data, "schema": "texts-manifest-jurisdiction/5"}
+        del data["note_files"]
+        for value in (data, older):
+            with self.subTest(schema=value["schema"]), self.assertRaises(MirrorError):
+                mirror.parse_part(json.dumps(value).encode(), "test")
+        for version, snapshot in ((4, 3), (5, 4)):
+            data["schema"] = f"texts-manifest-jurisdiction/{version}"
+            part = mirror.parse_part(json.dumps(data).encode(), "test")
+            self.assertEqual((part.snapshot_version, part.note_files), (snapshot, ()))
+
+    def test_a_missing_or_changed_note_file_fails_verification(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = owl_testing.copy_fixture(Path(folder) / "texts", NOTES)
+            target = root / NOTE_FILE
+            target.write_bytes(target.read_bytes() + b"\n")
+            with self.assertRaisesRegex(MirrorError, f"{NOTE_FILE} has SHA-256"):
+                Mirror(FolderSource(root), NOTES_MANIFEST_SHA256).verify()
+            target.unlink()
+            with self.assertRaisesRegex(MirrorError, f"{NOTE_FILE} is missing"):
+                Mirror(FolderSource(root), NOTES_MANIFEST_SHA256).verify()
+
+    def test_a_matching_hash_is_not_enough_for_a_note_file(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = owl_testing.copy_fixture(Path(folder) / "texts", NOTES)
+            part = json.loads((root / "manifest/ZZ.json").read_bytes())
+            manifest = json.loads((root / mirror.MANIFEST).read_bytes())
+            entry = json.loads((root / NOTE_FILE).read_bytes())
+            del entry["notes"][0]["word_days"]
+            for count, problem in ((2, "lines listed"), (1, "note 1: the keys")):
+                data = json.dumps(entry).encode() + b"\n"
+                (root / NOTE_FILE).write_bytes(data)
+                part["note_files"][0].update(entries=count, file_sha256=mirror.sha256(data))
+                data = json.dumps(part).encode()
+                (root / "manifest/ZZ.json").write_bytes(data)
+                manifest["jurisdictions"][0]["file_sha256"] = mirror.sha256(data)
+                data = json.dumps(manifest).encode()
+                (root / mirror.MANIFEST).write_bytes(data)
+                with self.subTest(count=count), self.assertRaisesRegex(MirrorError, problem):
+                    Mirror(FolderSource(root), mirror.sha256(data)).verify()
+
+
+class Requesters(unittest.TestCase):
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.root = owl_testing.copy_fixture(Path(folder.name) / "texts", NOTES)
+        for path in (WAGE, REQUESTED, KEEPERS, FOG_SIGNALS):
+            data = (MARKERS / path).read_bytes()
+            if path in (REQUESTED, KEEPERS):
+                data = data.replace(b"requested_by:\n", b'requested_by: "zz-asker"\n')
+                data = data.replace(b"\n---\n", b"\nrequested_by_id: 9000000004\n---\n", 1)
+            target = self.root / path
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+
+    def test_both_optional_fields_are_independent(self) -> None:
+        reader = Mirror(FolderSource(self.root), NOTES_MANIFEST_SHA256)
+        for path, first, asked in (
+            (WAGE, False, False),
+            (REQUESTED, False, True),
+            (FOG_SIGNALS, True, False),
+            (KEEPERS, True, True),
+        ):
+            with self.subTest(path=path):
+                snapshot = reader.read_snapshot(path)
+                self.assertEqual(snapshot.entry.first_published, first)
+                for fields in (snapshot.front_matter, snapshot.entry.fields):
+                    self.assertEqual("first_published" in fields, first)
+                    self.assertEqual("requested_by_id" in fields, asked)
+                    self.assertEqual(fields["requested_by"], "zz-asker" if asked else None)
+                    if asked:
+                        self.assertEqual(fields["requested_by_id"], 9000000004)
+
+    def test_only_older_entries_may_give_a_login_alone(self) -> None:
+        entry = entry_line(NOTES, REQUESTED)
+        older = {k: v for k, v in entry.items() if k != "requested_by_id"}
+        legacy = mirror.parse_snapshot_entry(older, "test", version=4)
+        original = (self.root / REQUESTED).read_bytes()
+        data = original.replace(b"requested_by_id: 9000000004\n", b"")
+        legacy = dataclasses.replace(legacy, file_sha256=mirror.sha256(data))
+        self.assertEqual(mirror.entry_problems(legacy, data), [])
+        self.assertIn(
+            "the front matter gives 'requested_by_id', but the manifest entry does not",
+            mirror.entry_problems(legacy, original),
+        )
+        with self.assertRaisesRegex(MirrorError, "together"):
+            mirror.parse_snapshot_entry(older, "test", version=5)
+        with self.assertRaisesRegex(MirrorError, "the keys"):
+            mirror.parse_snapshot_entry(entry, "test", version=4)
+        with self.assertRaisesRegex(MirrorError, "together"):
+            mirror.parse_snapshot_entry({**entry, "requested_by": None}, "test", version=5)
+
+    def test_the_id_is_a_positive_integer(self) -> None:
+        entry = entry_line(NOTES, REQUESTED)
+        for bad in (None, False, True, 0, -1, 1.5, "1"):
+            with self.subTest(bad=bad), self.assertRaises(MirrorError):
+                mirror.parse_snapshot_entry({**entry, "requested_by_id": bad}, "test", version=5)
+
+    def test_the_id_needs_a_login(self) -> None:
+        entry = entry_line(NOTES, REQUESTED)
+        for bad in ("", "ends-", "two--hyphens", "two words", "x" * 40):
+            with self.subTest(bad=bad), self.assertRaisesRegex(MirrorError, "login"):
+                mirror.parse_snapshot_entry({**entry, "requested_by": bad}, "test", version=5)
+
+    def test_bad_front_matter(self) -> None:
+        front = mirror.split((self.root / KEEPERS).read_bytes()).front_matter
+        line = b"requested_by_id: 9000000004\n"
+        first = b"first_published: true\n"
+        cases = [
+            front.replace(first + line, line + first),
+            front + line,
+            front.replace(b'requested_by: "zz-asker"', b"requested_by:"),
+            *(
+                front.replace(line, b"requested_by_id:" + bad + b"\n")
+                for bad in (b"", b" 0", b" 01", b" -1", b" true", b' "1"')
+            ),
+        ]
+        for data in cases:
+            with self.subTest(tail=data[-60:]):
+                self.assertNotEqual(data, front)
+                self.assertTrue(mirror.parse_front_matter(data)[1])
+
+    def test_the_id_must_agree_even_when_the_file_hash_matches(self) -> None:
+        entry = mirror.parse_snapshot_entry(entry_line(NOTES, REQUESTED), "test", version=5)
+        original = (self.root / REQUESTED).read_bytes()
+        for line in (b"", b"requested_by_id: 9000000005\n"):
+            data = original.replace(b"requested_by_id: 9000000004\n", line)
+            changed = dataclasses.replace(entry, file_sha256=mirror.sha256(data))
+            with self.subTest(line=line):
+                problems = mirror.entry_problems(changed, data)
+                self.assertEqual(len(problems), 1)
+                self.assertIn("requested_by_id", problems[0])
 
 
 class TakenDown(unittest.TestCase):
