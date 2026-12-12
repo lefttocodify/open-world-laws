@@ -14,6 +14,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "withdrawn": null
+    },
+    {
+      "kind": "source-guide",
+      "publisher": null,
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "commit": "e81ca3db5c9b9d79421ca523ff3abf3aa1761d3e",
+      "merged_at": "2026-12-11T12:20:49Z",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "withdrawn": null
     }
   ]
 }
