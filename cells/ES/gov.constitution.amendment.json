@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.constitution.amendment",
   "level": "L1",
-  "revision": 1,
+  "revision": 2,
   "texts_commit": "a23bcefb89319047e8730dd47271fc967a5c5a7c",
-  "last_checked": "2026-12-11T12:30:55Z",
+  "last_checked": "2026-12-11T13:01:32Z",
   "review_due": null,
   "revisions": [
     {
@@ -59,6 +59,59 @@
       "sources_commit": "35a15541387989ceae1f6b98f7b0f18233c7c7a8",
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "c05c0abc7406805f6d361b70b7d741407dcae613",
+      "merged_at": "2026-12-11T13:01:32Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "The determined answer of `override` changes in every version: its steps now start with the joint committee's initiative, then the Senate's absolute majority, the Congress's two thirds and the fifteen days, as before. From 10 May 1994 it also cites article 156.4 of the Senate's Standing Orders. Reason: the text that article 167.2 lets the Congress pass by two thirds is the joint committee's text of article 167.1. The standard answer and the other ways do not change.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-167",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-168",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-5196/articulo-146",
+          "version": "1982-02-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-156",
+          "version": "1994-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -85,6 +138,19 @@
       "commit": "ae05e17c743bed8fc6bef1e47b3cc691c746bf30",
       "agent": null,
       "model": "Claude Fable 5.2",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "c05c0abc7406805f6d361b70b7d741407dcae613",
+      "agent": null,
+      "model": "Claude Opus 5.5",
       "date": "2026-12-11",
       "withdrawn": null
     }
