@@ -1,0 +1,19 @@
+{
+  "schema": "ledger-jurisdiction/1",
+  "jurisdiction": "ES",
+  "work": [
+    {
+      "kind": "source-guide",
+      "publisher": null,
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "commit": "1449e034e76165c6b0c397b25376332e3990f623",
+      "merged_at": "2026-12-11T07:23:32Z",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "withdrawn": null
+    }
+  ]
+}
