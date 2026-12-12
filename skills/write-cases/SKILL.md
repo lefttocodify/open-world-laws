@@ -13,22 +13,31 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
 
 1. Write `Cases.lean`: theorems about what the cell answers, each with a doc comment that says what it tests, and each proved `by decide` or `by decide +kernel` ([docs/cells.md](../../docs/cells.md#cases) shows the forms). Write at least 5:
    - the standard question, on a date of each version;
-   - each exception, with local facts that bring it into play;
-   - each boundary: the first day of each version, and the day before the cell's first day, whose branch is `outside-coverage`;
-   - for every branch or exception that gives a determined answer, a case on a date of its version that names the branch, as `(cell.standard d).1 = "standard-rate"`, or pins an amount it gives.
+   - each exception, with local facts that bring it into play, in each version, pinning each figure it gives;
+   - each boundary: the first day of each version, the cell's own first day, which is inside the cell, and the day before it, whose branch is `outside-coverage`;
+   - a day after the last figure the texts date, such as the last year of a schedule;
+   - where a version changes the words a citation quotes and not the answer, a case on each side of its first day that pins the citations, as `(cell.standard d).2 = .determined … [s3]`;
+   - for every branch or exception that gives a determined answer, a case on a date of its version that names the branch, as `(cell.standard d).1 = "standard-rate"`, or pins an amount it gives;
+   - each overlap of exceptions that the notes leave open, pinned as Core's `conflict` gap ([Two exceptions for one person](../../docs/cells.md#two-exceptions-for-one-person)).
 
-   A case that fails tells you the encoding and the case disagree: read the text again before you change either.
+   Write each case so that a change to the encoding fails it. Once the cell is merged, the mutation check of each review of it makes up to 8 copies of the encoding, each with one change: an amount one unit up or down, a version's first day one day later, or an exception's condition negated. It asks whether a case notices each ([docs/ci.md](../../docs/ci.md#the-mutation-check)). So:
+   - write each figure and date in the case as a literal, not through the encoding's own definitions: a case that takes its figure from the encoding still holds when that figure changes;
+   - write a case so that it is false where the cell gives no answer. A case that says only that something is not so, such as that a kind is not found, also holds where the whole answer is undetermined, and pins nothing: pin what the answer is, or name the branch that fires;
+   - write each exception's `applies` as a `fun` in the exception, as `applies := fun _ l => l.apprentice`, since the check cannot negate a condition written as the name of a definition.
 
-2. Run the checks that need the build:
+   A case states only what the notes settle. A point the notes leave to a person is pinned as undetermined, with its blocker, and never as one of its readings. A case that fails tells you the encoding and the case disagree: read the text again before you change either.
+
+2. Stage the folder, then run the checks that need the build. The style kit, the last of them, reads only files that git tracks or has staged, so a new folder that is not staged passes it unread. It holds lines to 100 characters in Lean, which no other check does:
 
    ```sh
+   git add OWL/World/ZZ/Harbour/Cells/LaborAnnualLeave
    lake exe owl-audit lint
    lake build --wfail
    lake exe owl-audit axioms
    uvx --python 3.12 pre-commit run --all-files
    ```
 
-3. Commit the folder, and nothing else, signed off, with a trailer that names the model ([docs/style.md](../../docs/style.md#the-message)):
+3. Commit the folder as it now is, and nothing else, signed off, with a trailer that names the model ([docs/style.md](../../docs/style.md#the-message)):
 
    ```sh
    git add OWL/World/ZZ/Harbour/Cells/LaborAnnualLeave
@@ -45,7 +54,7 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
    owl check --kind cell
    ```
 
-   It runs scope, schema, signoff, hash, lint, quote, number, conformance, cases and review, and prints a line for each: passed, failed, flagged for a person, or not built. Fix every failure in the commit it belongs to (`git commit --amend -s`, or `git commit --fixup` and `git rebase --autosquash`), and check again. A flag does not fail the pull request: note why each flag is right, for the pull request.
+   It runs scope, schema, signoff, hash, lint, quote, number, conformance, cases and review, and prints a line for each: passed, failed, flagged for a person, or not built. Fix every failure in the commit it belongs to (`git commit --amend -s`, or `git commit --fixup` and `git rebase --autosquash`), and check again. A flag does not fail the pull request: note why each flag is right, for the pull request. The number check flags a figure that no quote is seen to state, such as a sum of figures the text gives: write the arithmetic in `NOTES.md` under "Choices", with the provisions it rests on, and say in the pull request that the flag is that sum.
 
 5. If [CONTRIBUTING.md](../../CONTRIBUTING.md) says that cells cannot be claimed yet, stop here: the cell is done on its branch. Tell the person what you made and what you could not check.
 
@@ -60,10 +69,12 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
 
    Never mark the pull request ready for review: that is the owner's confirmation that they have read it.
 
-7. Watch the pull request's checks, with `gh pr checks`, and fix what fails, in the commit it belongs to.
+7. Watch the pull request's checks, with `gh pr checks`, and fix what fails, in the commit it belongs to, which `git push --force-with-lease` then sends. Do not add a commit for each fix: CI's `commits` job builds and checks each commit on its own, and stops after 45 minutes, which is time for two. While an account has nothing merged here, only one check, the verdict, starts by itself on its pull requests. It repeats the build and `owl check` with `main`'s code ([docs/ci.md](../../docs/ci.md#the-verdict)). The others wait until a maintainer starts them, and the pull request's page shows each as "Expected". That is not a failure, and nothing you do starts them: fix what the verdict fails, tell the person that the rest waits for a maintainer, and stop.
+
+   The claim can lapse while the pull request waits for its review: after 7 days with no comment from the account on the claim and no change to the pull request, and after 21 days in all ([CONTRIBUTING.md](../../CONTRIBUTING.md#claims)). Tell the person, who can comment on the claim to keep it.
 
 ## Done when
 
 - `lake exe owl-audit lint`, `lake build --wfail`, `lake exe owl-audit axioms` and pre-commit pass, and `owl check --kind cell` shows no failure;
-- the draft pull request is open with the template filled in and its checks pass, or, while claims are not open, the cell is committed on its branch;
+- the draft pull request is open with the template filled in, and its checks pass or wait for a maintainer to start them, or, while claims are not open, the cell is committed on its branch;
 - you have told the account's owner, who reads it and marks it ready for review.

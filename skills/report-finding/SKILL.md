@@ -17,9 +17,10 @@ Merged cells show a problem in the written law itself: a lower tier's rule that 
 
 3. Write the theorem in a module under `OWL/Queries/`. `OWL/Queries/ZZ/MinimumWage.lean` is a worked query, over invented law: it places two cells, fills one cell's need from the other, and checks the city's rate against the national floor that the interaction record sets. Until the registry of cells is generated, a query imports the cells it needs, as that one does, and the topics; the lint holds it to the rules for Core and the topics, not those for cells ([docs/lint.md](../../docs/lint.md#the-rules-for-core-the-topics-and-the-queries)).
 
-4. Run the checks:
+4. Stage the module, so that the style kit reads it, and run the checks:
 
    ```sh
+   git add OWL/Queries/<your module>
    lake exe owl-audit lint
    lake build --wfail
    lake exe owl-audit axioms
