@@ -3,8 +3,8 @@
   "cell": "ES:gov.legislature.dissolution",
   "level": "L1",
   "revision": 1,
-  "texts_commit": "f0969ee5be892783924d99e083a30c14e62a50da",
-  "last_checked": "2026-12-11T08:16:13Z",
+  "texts_commit": "1c07a1104f0f6c68cb075af5fd39de404f6845a6",
+  "last_checked": "2026-12-11T08:35:32Z",
   "review_due": null,
   "revisions": [
     {
@@ -112,6 +112,19 @@
       "commit": "a33a8a32efe1518091837d7eb40264125e155ce3",
       "agent": null,
       "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "e7db73e9d9a1e884ecb71a0e73a76e9bcae38127",
+      "agent": null,
+      "model": "Claude Fable 5.2",
       "date": "2026-12-11",
       "withdrawn": null
     }
