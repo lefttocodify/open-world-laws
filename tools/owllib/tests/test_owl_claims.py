@@ -23,6 +23,10 @@ OTHER = "ZZ:gov.head-of-state.term-limit"
 FOLDER = "OWL/World/ZZ/Cells/LaborMinimumWage"
 NEW = Record(0, 0)
 PROVEN = Record(claims.PROVEN_CELLS, claims.PROVEN_CROSS_READS)
+PASSED = tuple(
+    Check(name, False, NOW - timedelta(days=30), passed=True) for name in claims.REQUIRED
+)
+"""Every check that branch protection requires, passed 30 days ago."""
 
 
 def ago(days: float) -> datetime:
@@ -88,9 +92,10 @@ class Decisions(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         root = owl_testing.make_world(
             Path(self.folder.name),
-            places={"ZZ": True, "ZZ/harbour": True, "AQ": False, "XX": True},
+            places={"ZZ": True, "ZZ/harbour": True, "AQ": False, "XX": True, "YY": True},
             blocked={"XX": ["*"]},
             merged=["ZZ/harbour:gov.head-of-state.term-limit"],
+            guides=["ZZ", "ZZ/harbour", "XX"],
         )
         self.world = world.read(root)
         self.records: dict[str, Record] = {}
@@ -129,6 +134,8 @@ class Pending(Decisions):
         self.assertEqual(action.add, (claims.GRANTED,))
         self.assertIn(claims.marker(Grant(CELL, NOW)), action.comment)
         self.assertIn("on 2026-12-31 at the latest", action.comment)
+        self.assertIn("Marking it ready is what keeps the claim", action.comment)
+        self.assertIn("a draft does not keep it", action.comment)
         self.assertIn(
             "is%3Aissue%20in%3Atitle%20%22Claim%3A%20ZZ%3Alabor.minimum-wage%22", action.comment
         )
@@ -164,6 +171,25 @@ class Pending(Decisions):
                 self.assertIn(reason, action.comment)
                 self.assertIn(claims.REFUSED, action.add)
 
+    def test_a_place_with_no_source_guide_must_be_opened_first(self) -> None:
+        action = self.only([claim(1, "YY:labor.minimum-wage")])
+        self.assertEqual((action.what, action.close), ("refuse", claims.NOT_PLANNED))
+        self.assertIn(
+            "YY has no source guide yet, so nobody can write its cells: it must be opened first",
+            action.comment,
+        )
+        link = f"https://github.com/{REPOSITORY}/blob/main/{world.OPENING}"
+        self.assertIn(f"[{world.OPENING}]({link}) says how to open it.", action.comment)
+        self.assertIn(claims.NEXT_HINT, action.comment)
+
+    def test_only_a_place_to_open_points_to_the_skill(self) -> None:
+        for cell in ("XX:labor.minimum-wage", "AQ:labor.minimum-wage", "QQ:labor.minimum-wage"):
+            with self.subTest(cell=cell):
+                action = self.only([claim(1, cell)])
+                self.assertEqual(action.what, "refuse")
+                self.assertNotIn(world.OPENING, action.comment)
+                self.assertIn(claims.NEXT_HINT, action.comment)
+
     def test_the_title_and_the_field_must_agree(self) -> None:
         body = f"### Cell\r\n\r\n{OTHER}\r\n\r\n### Notes\r\n\r\n_No response_\r\n"
         action = self.only([claim(1, body=body)])
@@ -186,6 +212,7 @@ class Pending(Decisions):
             {**self.world.jurisdictions, "XX": world.Jurisdiction("XX", True, {})},
             self.world.topics,
             self.world.merged,
+            self.world.guides,
         )
         action = self.only([*issues, claim(9, "XX:labor.minimum-wage")])
         self.assertEqual(action.what, "refuse")
@@ -364,6 +391,126 @@ class Leases(Decisions):
     def test_issues_that_are_not_claims_are_passed_over(self) -> None:
         issue = Issue(1, "Dispute: ZZ:labor.minimum-wage", "", "ana", NOW, True, frozenset())
         self.assertEqual(self.plan([issue]), [])
+
+
+class Held(Decisions):
+    """A ready pull request whose required checks have passed keeps its claim."""
+
+    def pull(
+        self,
+        checks: Sequence[Check] = PASSED,
+        *,
+        author: str = "ana",
+        draft: bool = False,
+        drafted: float | None = None,
+        path: str = f"{FOLDER}/cell.toml",
+    ) -> PullRequest:
+        return PullRequest(
+            5,
+            author,
+            False,
+            ago(35),
+            ago(30),
+            (path,),
+            tuple(checks),
+            draft=draft,
+            drafted_at=None if drafted is None else ago(drafted),
+        )
+
+    def with_check(self, check: Check) -> tuple[Check, ...]:
+        """Return the passed checks, with one of them replaced."""
+        return (*[c for c in PASSED if c.name != check.name], check)
+
+    def test_it_keeps_the_claim_past_21_days(self) -> None:
+        self.assertEqual(self.plan([granted(1, days=60)], [self.pull()]), [])
+
+    def test_a_draft_does_not_keep_it(self) -> None:
+        action = self.only([granted(1, days=60)], [self.pull(draft=True)])
+        self.assertEqual(action.what, "expire")
+        self.assertIn(
+            "21 days is the longest a claim can be held unless your pull request for the cell "
+            "is ready for review with its required checks passed",
+            action.comment,
+        )
+
+    def test_every_required_check_must_have_passed(self) -> None:
+        for name in claims.REQUIRED:
+            with self.subTest(missing=name):
+                checks = [check for check in PASSED if check.name != name]
+                action = self.only([granted(1, days=60)], [self.pull(checks)])
+                self.assertEqual(action.what, "expire")
+        cancelled = self.with_check(Check("image", False, ago(30)))
+        self.assertEqual(self.only([granted(1, days=60)], [self.pull(cancelled)]).what, "expire")
+
+    def test_a_check_that_is_not_required_does_not_count(self) -> None:
+        checks = (*PASSED, Check("probes", True, ago(3)), Check("mutants", False, ago(30)))
+        self.assertEqual(self.plan([granted(1, days=60)], [self.pull(checks)]), [])
+
+    def test_a_check_running_again_does_not_end_it(self) -> None:
+        checks = self.with_check(Check("verdict", False, None, running=True))
+        self.assertEqual(self.plan([granted(1, days=60)], [self.pull(checks)]), [])
+        earlier = (*checks, Check("verdict", False, ago(30), passed=True))
+        self.assertEqual(self.plan([granted(1, days=60)], [self.pull(earlier)]), [])
+
+    def test_a_failed_check_gives_7_days_more(self) -> None:
+        recent = self.with_check(Check("verdict", True, ago(6)))
+        self.assertEqual(self.plan([granted(1, days=60)], [self.pull(recent)]), [])
+        old = self.with_check(Check("verdict", True, ago(7)))
+        actions = self.plan([granted(1, days=60)], [self.pull(old)])
+        [action] = [action for action in actions if action.number == 1]
+        self.assertEqual(action.what, "expire")
+        self.assertIn(
+            "it was granted on 2026-10-11, more than 21 days ago, and 7 days have passed since "
+            "2026-12-03, when a required check of your pull request for the cell failed",
+            action.comment,
+        )
+
+    def test_going_back_to_draft_gives_7_days_more(self) -> None:
+        recent = self.pull(draft=True, drafted=6)
+        self.assertEqual(self.plan([granted(1, days=60)], [recent]), [])
+        action = self.only([granted(1, days=60)], [self.pull(draft=True, drafted=7)])
+        self.assertEqual(action.what, "expire")
+        self.assertIn(
+            "7 days have passed since 2026-12-03, when your pull request for the cell went back "
+            "to draft",
+            action.comment,
+        )
+
+    def test_the_later_end_counts(self) -> None:
+        checks = self.with_check(Check("lint", True, ago(5)))
+        pull = self.pull(checks, draft=True, drafted=3)
+        self.assertEqual(self.plan([granted(1, days=60)], [pull]), [])
+        drafted_first = self.pull(checks, draft=True, drafted=8)
+        self.assertEqual(self.plan([granted(1, days=60)], [drafted_first]), [])
+
+    def test_activity_after_the_end_does_not_lengthen_the_7_days(self) -> None:
+        comment = Comment("ana", False, ago(1), "Fixing it.")
+        pull = self.pull(draft=True, drafted=8)
+        action = self.only([granted(1, days=60, comments=[comment])], [pull])
+        self.assertEqual(action.what, "expire")
+
+    def test_within_21_days_the_ordinary_rules_resume(self) -> None:
+        pull = self.pull(draft=True, drafted=2)
+        self.assertEqual(self.plan([granted(1, days=10)], [pull]), [])
+        action = self.only([granted(1, days=21)], [self.pull(draft=True, drafted=14)])
+        self.assertIn("21 days is the longest", action.comment)
+        stale = self.only([granted(1, days=16)], [self.pull(draft=True, drafted=8)])
+        self.assertIn("no activity on it or on a pull request since 2026-12-02", stale.comment)
+
+    def test_at_least_7_days_from_the_end_even_after_21_days(self) -> None:
+        pull = self.pull(draft=True, drafted=6)
+        self.assertEqual(self.plan([granted(1, days=25)], [pull]), [])
+
+    def test_only_the_claimants_pull_request_on_the_cell_keeps_it(self) -> None:
+        theirs = self.pull(author="ben")
+        self.assertEqual(self.only([granted(1, days=60)], [theirs]).what, "expire")
+        elsewhere = self.pull(path="OWL/World/ZZ/Cells/LaborOvertime/cell.toml")
+        self.assertEqual(self.only([granted(1, days=60)], [elsewhere]).what, "expire")
+
+    def test_a_merged_cell_still_closes_its_claim(self) -> None:
+        issue = granted(1, "ZZ/harbour:gov.head-of-state.term-limit", days=60)
+        pull = self.pull(path="OWL/World/ZZ/Harbour/Cells/GovHeadOfStateTermLimit/cell.toml")
+        self.assertEqual(self.only([issue], [pull]).what, "done")
 
 
 class Failing(Decisions):

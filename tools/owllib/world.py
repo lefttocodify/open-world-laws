@@ -1,12 +1,14 @@
 """What a checkout says about the world: jurisdictions, topics and merged cells.
 
 Claims and `owl next` read this from a checkout of main. A cell can be claimed when
-its jurisdiction is registered, has law of its own and is not blocked for the
-topic, its topic is defined in OWL/Topics/, and it has not merged: a cell whose
-cell.toml is on main is merged, and a refresh or an amendment changes it from then
-on. A topic is defined by its newest file OWL/Topics/<Domain>/<Subject>/V<n>.lean,
-and its id is read back from the folders: Gov/HeadOfState/TermLimit is
-gov.head-of-state.term-limit.
+its jurisdiction is registered, has law of its own, has a source guide, SOURCES.md
+in its folder, and is not blocked for the topic, its topic is defined in
+OWL/Topics/, and it has not merged: a cell whose cell.toml is on main is merged, and
+a refresh or an amendment changes it from then on. A place with law of its own and
+no source guide must be opened first, as skills/open-country/SKILL.md says: until
+then nobody can write its cells, so none of them can be claimed. A topic is defined
+by its newest file OWL/Topics/<Domain>/<Subject>/V<n>.lean, and its id is read back
+from the folders: Gov/HeadOfState/TermLimit is gov.head-of-state.term-limit.
 """
 
 from __future__ import annotations
@@ -19,6 +21,9 @@ from pathlib import Path
 
 from owllib import ids
 
+GUIDE_FILE = "SOURCES.md"
+OPENING = "skills/open-country/SKILL.md"
+"""The skill that opens a place with no source guide, so that its cells can be written."""
 VERSION_RE = re.compile(r"V([1-9][0-9]*)\.lean")
 WORD_RE = re.compile(r"[A-Z][a-z0-9]*")
 EVERY_TOPIC = "*"
@@ -50,6 +55,8 @@ class World:
     topics: Mapping[str, int]
     """Each topic id, with its newest version."""
     merged: frozenset[str]
+    guides: frozenset[str]
+    """The jurisdictions with a source guide, SOURCES.md, in their folder."""
 
     def refusal(self, cell: str) -> str | None:
         """Say why a cell cannot be claimed, or return None when it can."""
@@ -70,8 +77,34 @@ class World:
             return f"{jurisdiction} is not in the registry"
         if not entry.own_law:
             return f"{jurisdiction} has no law of its own, so it has no cells"
+        if jurisdiction not in self.guides:
+            return (
+                f"{jurisdiction} has no source guide yet, so nobody can write its cells: it must "
+                "be opened first"
+            )
         reason = entry.block(topic)
         return None if reason is None else f"{jurisdiction}:{topic} is blocked: {reason}"
+
+    def unopened(self, jurisdiction: str) -> bool:
+        """Say whether a place has law of its own and no source guide, so must be opened first."""
+        entry = self.jurisdictions.get(jurisdiction)
+        return entry is not None and entry.own_law and jurisdiction not in self.guides
+
+    def must_open(self, cell: str) -> bool:
+        """Say whether a cell is refused because its place must be opened first."""
+        try:
+            jurisdiction, topic = ids.split_cell(cell)
+        except ids.IdError:
+            return False
+        return topic in self.topics and cell not in self.merged and self.unopened(jurisdiction)
+
+    def unopened_places(self, jurisdiction: str | None = None) -> list[str]:
+        """Return the places that must be opened first: a jurisdiction and those below it."""
+        return sorted(
+            place
+            for place in self.jurisdictions
+            if _within(place, jurisdiction) and self.unopened(place)
+        )
 
     def open_cells(self, jurisdiction: str | None = None, topic: str | None = None) -> list[str]:
         """Return the cells that can be claimed, a place's own before those below it.
@@ -143,10 +176,13 @@ def read(root: Path) -> World:
     """
     world = root / ids.WORLD
     jurisdictions: dict[str, Jurisdiction] = {}
+    guides: set[str] = set()
     for path in sorted(world.rglob(ids.REGISTRY_FILE)):
         where = path.relative_to(root).as_posix()
         jurisdiction = jurisdiction_from(read_toml(path, root), where)
         jurisdictions[jurisdiction.id] = jurisdiction
+        if (path.parent / GUIDE_FILE).is_file():
+            guides.add(jurisdiction.id)
     merged: set[str] = set()
     for path in sorted(world.rglob(f"{ids.CELLS}/*/{ids.CELL_FILE}")):
         cell = read_toml(path, root).get("id")
@@ -163,4 +199,4 @@ def read(root: Path) -> World:
         version = int(match[1])
         if ids.topic_module(topic, version) == path.relative_to(root).as_posix():
             topics[topic] = max(version, topics.get(topic, 0))
-    return World(jurisdictions, topics, frozenset(merged))
+    return World(jurisdictions, topics, frozenset(merged), frozenset(guides))

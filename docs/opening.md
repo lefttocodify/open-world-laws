@@ -188,7 +188,7 @@ Create it with these repository permissions, and no others: Contents, read and w
 
 - Do: put `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` in the environment `trusted`.
 - Do: `gh variable set OWL_DATA_BUCKET --repo lefttocodify/open-world-laws --body <bucket name>`.
-- Check: after the next merge, the `upload` job of `publish.yml` runs and says what it uploaded.
+- Check: after the next merge, the `upload` job of `publish.yml` runs, and its log ends with how many data files it synced and to which bucket.
 - Undo: `gh variable delete OWL_DATA_BUCKET --repo lefttocodify/open-world-laws`. The `upload` job then no longer runs. What it uploaded stays in the bucket.
 
 ### 20. The ledger branch

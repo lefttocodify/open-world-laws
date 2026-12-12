@@ -36,7 +36,7 @@ def load_jobs() -> object:
 class Job(unittest.TestCase):
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
-        self.root = owl_testing.make_world(Path(self.folder.name))
+        self.root = owl_testing.make_world(Path(self.folder.name), guides=["ZZ", "ZZ/harbour"])
         self.fake = FakeGitHub()
         self.output: list[str] = []
 
@@ -154,6 +154,57 @@ class Claims(Job):
         self.assertEqual(self.output[0], "close failing: pull request #40")
         self.assertEqual(self.output[3], "  closes it")
 
+    def passed(self) -> list[dict[str, object]]:
+        """Return every check that branch protection requires, passed, as the rollup gives."""
+        runs = [
+            owl_github.check_run(name, "SUCCESS", EIGHT_DAYS_AGO)
+            for name in claims.REQUIRED
+            if name != "verdict"
+        ]
+        return [*runs, owl_github.status("verdict", "SUCCESS", EIGHT_DAYS_AGO)]
+
+    def test_a_ready_pull_request_with_its_checks_passed_keeps_the_claim(self) -> None:
+        old = "2026-10-01T12:00:00Z"
+        number = self.fake.add_issue(f"Claim: {CELL}", labels=["claim"], created_at=old)
+        self.grant(number, at=old)
+        files = [f"{FOLDER}/Encoding.lean"]
+        self.fake.pulls.append(owl_github.pull(40, files=files, checks=self.passed()))
+        self.fake.commit_dates[owl_github.head(40)] = old
+        self.run_job()
+        self.assertEqual(self.fake.writes(), [])
+        self.assertIn(claims.GRANTED, self.fake.labels(number))
+
+    def test_a_draft_is_read_for_when_it_went_back_to_draft(self) -> None:
+        old = "2026-10-01T12:00:00Z"
+        number = self.fake.add_issue(f"Claim: {CELL}", labels=["claim"], created_at=old)
+        self.grant(number, at=old)
+        files = [f"{FOLDER}/Encoding.lean"]
+        self.fake.pulls += [
+            owl_github.pull(40, files=files, checks=self.passed(), draft=True),
+            owl_github.pull(41, author="ben", files=files, draft=True),
+        ]
+        self.fake.commit_dates[owl_github.head(40)] = old
+        self.fake.events[40] = [
+            owl_github.event("ready_for_review", "2026-11-01T12:00:00Z"),
+            owl_github.event("convert_to_draft", "2026-11-20T12:00:00Z"),
+            owl_github.event("convert_to_draft", "2026-12-07T12:00:00Z"),
+            owl_github.event("labeled", "2026-12-09T12:00:00Z"),
+        ]
+        self.run_job()
+        self.assertEqual(self.fake.writes(), [])
+        events = [
+            argument
+            for call in self.fake.calls
+            for argument in call.arguments
+            if argument.endswith("/events")
+        ]
+        self.assertEqual(events, [f"repos/{owl_github.REPOSITORY}/issues/40/events"])
+        self.fake.events[40] = self.fake.events[40][:2]
+        self.run_job()
+        self.assertEqual(self.fake.labels(number), {claims.CLAIM, claims.EXPIRED})
+        comment = self.fake.comments[number][-1]["body"]
+        self.assertIn("7 days have passed since 2026-11-20, when your pull request", comment)
+
     def test_a_dry_run_writes_nothing_and_prints_what_a_run_writes(self) -> None:
         number = self.fake.add_issue(f"Claim: {CELL}", body=FORM, labels=["claim"])
         self.run_job(dry_run=True)
@@ -194,6 +245,52 @@ class Claims(Job):
         self.fake.counts = {f'{query} label:"kind: cell"': 5, f'{query} label:"kind: review"': 1}
         record = claimjob.records(self.fake.github())("ana")
         self.assertEqual(record, claims.Record(5, 1))
+
+
+class Rollup(unittest.TestCase):
+    def test_a_check_run(self) -> None:
+        cases = {
+            "SUCCESS": (False, True),
+            "NEUTRAL": (False, True),
+            "SKIPPED": (False, True),
+            "FAILURE": (True, False),
+            "TIMED_OUT": (True, False),
+            "STARTUP_FAILURE": (True, False),
+            "CANCELLED": (False, False),
+            "ACTION_REQUIRED": (False, False),
+        }
+        for conclusion, (failed, passed) in cases.items():
+            with self.subTest(conclusion=conclusion):
+                check = claimjob.check_from(
+                    owl_github.check_run("lint", conclusion, EIGHT_DAYS_AGO)
+                )
+                self.assertEqual(
+                    (check.failed, check.passed, check.running), (failed, passed, False)
+                )
+                self.assertEqual(check.completed_at, claims.parse_time(EIGHT_DAYS_AGO))
+
+    def test_a_check_run_that_has_not_completed(self) -> None:
+        check = claimjob.check_from(owl_github.running("build"))
+        self.assertEqual((check.failed, check.passed, check.running), (False, False, True))
+        self.assertIsNone(check.completed_at)
+
+    def test_a_commit_status(self) -> None:
+        cases = {
+            "SUCCESS": (False, True, False),
+            "FAILURE": (True, False, False),
+            "ERROR": (True, False, False),
+            "PENDING": (False, False, True),
+            "EXPECTED": (False, False, True),
+        }
+        for state, expected in cases.items():
+            with self.subTest(state=state):
+                check = claimjob.check_from(owl_github.status("verdict", state, EIGHT_DAYS_AGO))
+                self.assertEqual(check.name, "verdict")
+                self.assertEqual((check.failed, check.passed, check.running), expected)
+
+    def test_a_draft(self) -> None:
+        self.assertTrue(claimjob.pull_from(owl_github.pull(40, draft=True)).draft)
+        self.assertFalse(claimjob.pull_from(owl_github.pull(40)).draft)
 
 
 class Hostile(Job):

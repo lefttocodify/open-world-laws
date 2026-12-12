@@ -432,6 +432,24 @@ class Decisions(unittest.TestCase):
                 self.assertEqual(decided.outputs()["automatic"], "no")
                 self.assertLessEqual(len(decided.description()), verdict.DESCRIPTION_LIMIT)
 
+    def test_an_author_with_fewer_than_2_merged_pull_requests_waits(self) -> None:
+        reasons = {
+            0: "its author has 0 merged pull requests; 2 are needed",
+            1: "its author has 1 merged pull request; 2 are needed",
+        }
+        for merged, reason in reasons.items():
+            with self.subTest(merged=merged):
+                decided = verdict.judge(self.request, self.built, "success", merged=merged)
+                self.assertEqual(decided.state, verdict.SUCCESS)
+                self.assertFalse(decided.automatic)
+                self.assertEqual(decided.waiting, (reason,))
+                self.assertIn(reason, decided.description())
+        for merged in (2, 9):
+            with self.subTest(merged=merged):
+                decided = verdict.judge(self.request, self.built, "success", merged=merged)
+                self.assertEqual(decided.waiting, ())
+                self.assertTrue(decided.automatic)
+
     def test_a_flag_passes_and_waits_for_a_person(self) -> None:
         flag = "OWL/World/ZZ/Cells/LaborMinimumWage/Encoding.lean:78:45: no quote states 12.75"
         found = [*self.built[:6], Outcome("number", FLAGGED, flags=(flag,)), self.built[7]]

@@ -27,7 +27,9 @@ class Commands(unittest.TestCase):
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
         self.root = owl_testing.make_world(
-            Path(self.folder.name), merged=["ZZ/harbour:gov.head-of-state.term-limit"]
+            Path(self.folder.name),
+            merged=["ZZ/harbour:gov.head-of-state.term-limit"],
+            guides=["ZZ", "ZZ/harbour"],
         )
         self.fake = FakeGitHub(login="ana")
         self.fake.actor = owl_github.user("ana")
@@ -70,6 +72,43 @@ class Next(Commands):
             [
                 "ZZ:gov.head-of-state.term-limit",
                 "1 of 2 cells that can be claimed; add --limit 2 to list them all",
+            ],
+        )
+
+    def test_a_place_to_open_first(self) -> None:
+        (self.root / "OWL/World/ZZ/Harbour/SOURCES.md").unlink()
+        status, output = self.owl("next", "--jurisdiction", "ZZ/harbour")
+        self.assertEqual(status, 0)
+        self.assertEqual(
+            output.splitlines(),
+            [
+                "ZZ/harbour has no source guide yet, so nobody can write its cells and none can "
+                "be claimed: it must be opened first, as skills/open-country/SKILL.md says.",
+                "0 of 0 cells that can be claimed",
+            ],
+        )
+        _, output = self.owl("next", "--jurisdiction", "ZZ")
+        self.assertEqual(
+            output.splitlines(),
+            [
+                "1 place below ZZ with law of its own has no source guide yet; it must be opened "
+                "first, as skills/open-country/SKILL.md says.",
+                "ZZ:gov.head-of-state.term-limit",
+                "ZZ:labor.minimum-wage",
+                "2 of 2 cells that can be claimed",
+            ],
+        )
+
+    def test_places_to_open_first_are_counted(self) -> None:
+        (self.root / "OWL/World/ZZ/SOURCES.md").unlink()
+        (self.root / "OWL/World/ZZ/Harbour/SOURCES.md").unlink()
+        _, output = self.owl("next")
+        self.assertEqual(
+            output.splitlines(),
+            [
+                "2 registered places with law of their own have no source guide yet; each must "
+                "be opened first, as skills/open-country/SKILL.md says.",
+                "0 of 0 cells that can be claimed",
             ],
         )
 
@@ -125,6 +164,17 @@ class Claim(Commands):
         self.assertIn("no law of its own", output)
         self.assertEqual(self.fake.writes(), [])
 
+    def test_a_place_to_open_first_points_to_the_skill(self) -> None:
+        (self.root / "OWL/World/ZZ/Harbour/SOURCES.md").unlink()
+        status, output = self.owl("claim", "ZZ/harbour:labor.minimum-wage")
+        self.assertEqual(status, cli.FAILED)
+        self.assertIn(
+            "owl claim: ZZ/harbour has no source guide yet, so nobody can write its cells: it "
+            "must be opened first, as skills/open-country/SKILL.md says",
+            output,
+        )
+        self.assertEqual(self.fake.writes(), [])
+
     def test_a_cell_already_claimed(self) -> None:
         self.fake.add_issue(f"Claim: {CELL}", author="ben", labels=["claim"])
         status, output = self.owl("claim", CELL)
@@ -176,6 +226,7 @@ class Status(Commands):
         lines = output.splitlines()
         self.assertEqual(lines[0], "Claims of @ana:")
         self.assertIn("granted on 2026-12-08, lapses on 2026-12-29 at the latest", lines[1])
+        self.assertIn("unless your pull request for it is ready for review", lines[1])
         self.assertIn("ZZ:gov.head-of-state.term-limit: waiting for the claim workflow", lines[2])
         self.assertEqual(lines[3], "Open pull requests of @ana:")
         self.assertIn("#9 Pull request 9: checks failing since 2026-12-09", lines[4])

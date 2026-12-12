@@ -8,7 +8,10 @@ body:
       value: >-
         A claim reserves one open cell, so that two people do not encode the same one.
         A workflow grants or refuses claims one at a time, and the earliest claim wins.
-        A claim lapses after 7 days without activity, and after 21 days in all.
+        A cell can be claimed once its place has a source guide.
+        A claim lapses after 7 days without activity, and after 21 days in all,
+        unless your pull request for the cell is ready for review with its required checks passed:
+        marking it ready is what keeps the claim.
         Put the cell id in the title, after "Claim: ".
   - type: input
     id: cell

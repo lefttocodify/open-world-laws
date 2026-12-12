@@ -139,6 +139,16 @@ class GitHub:
         """Return every comment on an issue, oldest first."""
         return self.get_all(self.path("issues", number, "comments"))
 
+    def drafted_at(self, number: int) -> str | None:
+        """Return when a pull request last went back to draft, from its events; None if never."""
+        events = self.get_all(self.path("issues", number, "events"))
+        times = [
+            str(event["created_at"])
+            for event in events
+            if event.get("event") == "convert_to_draft" and event.get("created_at")
+        ]
+        return max(times, default=None)
+
     def create_issue(self, title: str, body: str) -> Any:  # noqa: ANN401
         """Open an issue and return it."""
         return self.send("POST", self.path("issues"), {"title": title, "body": body})

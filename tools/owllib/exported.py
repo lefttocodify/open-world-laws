@@ -128,10 +128,11 @@ def missing_settings(environ: Mapping[str, str]) -> tuple[str, ...]:
 
 @dataclass(frozen=True)
 class Upload:
-    """The command that uploads the data files, and the settings it reads."""
+    """The command that uploads the data files, the settings it reads, and the bucket."""
 
     command: tuple[str, ...]
     environment: dict[str, str]
+    bucket: str
 
 
 def upload_plan(folder: Path, environ: Mapping[str, str]) -> Upload | None:
@@ -167,4 +168,5 @@ def upload_plan(folder: Path, environ: Mapping[str, str]) -> Upload | None:
             "AWS_SECRET_ACCESS_KEY": environ["R2_SECRET_ACCESS_KEY"],
             "AWS_DEFAULT_REGION": "auto",
         },
+        bucket,
     )

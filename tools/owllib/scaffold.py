@@ -33,7 +33,7 @@ REVIEWS = "reviews"
 CROSS_READ = "cross-read"
 DUAL_MODEL = "dual-model"
 SUFFIX = ".tmpl"
-GUIDE_FILE = "SOURCES.md"
+GUIDE_FILE = world.GUIDE_FILE
 INVENTED = "ZZ"
 """The code the project reserves for invented law: Zedland, and the places in it."""
 ABOVE = ("part-of", "territory-of")
@@ -213,15 +213,15 @@ def new_cell(root: Path, cell: str, covers_from: str, languages: Sequence[str] =
     if (root / folder).exists():
         raise ScaffoldError(f"{folder}/ is there already")
     found = world.read(root)
-    refusal = found.refusal(cell)
-    if refusal is not None:
-        raise ScaffoldError(refusal)
     place = ids.jurisdiction_folder(jurisdiction)
-    if not (root / place / GUIDE_FILE).is_file():
+    if found.must_open(cell):
         raise ScaffoldError(
             f"{jurisdiction} has no source guide, {place}/{GUIDE_FILE}; it comes first, in a "
             f"pull request of its own: owl new-guide {jurisdiction}"
         )
+    refusal = found.refusal(cell)
+    if refusal is not None:
+        raise ScaffoldError(refusal)
     start = start_date(covers_from)
     entry = registry(root, jurisdiction)
     tags = list(languages) or authentic_languages(entry)
