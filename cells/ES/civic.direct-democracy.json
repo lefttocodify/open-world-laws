@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:civic.direct-democracy",
   "level": "L1",
-  "revision": 2,
+  "revision": 3,
   "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T21:08:41Z",
+  "last_checked": "2026-12-11T22:57:31Z",
   "review_due": null,
   "revisions": [
     {
@@ -872,6 +872,439 @@
       "sources_commit": "35a15541387989ceae1f6b98f7b0f18233c7c7a8",
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "ee6b4be8408a86db3b4b8f7942860db4e59b6e5e",
+      "merged_at": "2026-12-11T22:57:31Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "`agenda` changes from 16 April 1984, in every version from that day, for every proposal: its steps now start with the Government's consultation. Article 126.2 requires the proposal to go to the Government for its view before the plenary's vote, that view does not bind, and the rule for a consultation step counts it as a step. The signatures, the period, the matters excluded and the other three parts of the answer do not change. Nothing changes before 16 April 1984.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-104",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-107",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-116",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-122",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-131",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-134",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-136",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-141",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-144",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-147",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-148",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-149",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-150",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-151",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-152",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-157",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-161",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-162",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-165",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-166",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-168",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-54",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-55",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-57",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-69",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-79",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-8",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-81",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-87",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-92",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-93",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/disposicion-adicional-cuarta",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/disposicion-transitoria-quinta",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-5196/articulo-126",
+          "version": "1982-02-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-5196/articulo-127",
+          "version": "1982-02-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1984-7249/articulo-13",
+          "version": "1984-04-16",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:56Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1984-7249/articulo-13",
+          "version": "2006-05-28",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:56Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1984-7249/articulo-2",
+          "version": "1984-04-16",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:56Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1984-7249/articulo-3",
+          "version": "1984-04-16",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:56Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1984-7249/articulo-3",
+          "version": "2006-05-28",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:56Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1984-7249/articulo-7",
+          "version": "1984-04-16",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:56Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1984-7249/articulo-7",
+          "version": "2006-05-28",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:56Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -909,6 +1342,19 @@
       },
       "revision": 2,
       "commit": "f7bf5f252c252bcea3924b5af255485dab1d3826",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "ee6b4be8408a86db3b4b8f7942860db4e59b6e5e",
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
