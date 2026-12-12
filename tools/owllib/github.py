@@ -135,9 +135,26 @@ class GitHub:
             item for item in self.get_all(self.path("issues"), values) if "pull_request" not in item
         ]
 
+    def issue(self, number: int) -> Any | None:  # noqa: ANN401
+        """Return an issue or a pull request by its number, or None where there is none.
+
+        Raises:
+            GitHubError: the call failed for another reason.
+        """
+        try:
+            return self.get(self.path("issues", number))
+        except GitHubError as error:
+            if NOT_FOUND in str(error):
+                return None
+            raise
+
     def comments(self, number: int) -> list[Any]:
         """Return every comment on an issue, oldest first."""
         return self.get_all(self.path("issues", number, "comments"))
+
+    def timeline(self, number: int) -> list[Any]:
+        """Return the events of an issue's or a pull request's timeline, oldest first."""
+        return self.get_all(self.path("issues", number, "timeline"))
 
     def create_issue(self, title: str, body: str) -> Any:  # noqa: ANN401
         """Open an issue and return it."""

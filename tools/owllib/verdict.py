@@ -25,6 +25,11 @@ whether the pull request passed and whether it may merge with no person, in word
 from fixed lists: nothing the pull request wrote reaches the commit status, the
 step outputs, a label or a command.
 
+On a review pull request, it also checks what only GitHub and the ledger know
+(`assignment_outcome`): that the review job assigned each cross-read the pull request
+adds to the account that opens it, and that the account that opens a dual-model
+reading wrote the cell. A review pull request that fails it cannot pass.
+
 It also gives the pull request the label of the kind it declares, such as
 "kind: cell". Once it merges, the claim job counts an account's merged cells and
 cross-reads by those labels. A closed pull request is left alone, so that editing
@@ -35,16 +40,18 @@ from __future__ import annotations
 
 import html
 import re
+import tomllib
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from owllib import checks, mutants
+from owllib import assignments, checks, ids, mutants
 from owllib.checks import base as check_base
-from owllib.checks.scope import KINDS, SAFE_PATH_RE, cell_of, kind_from_body
+from owllib.checks.scope import KINDS, REVIEW_DEPTH, SAFE_PATH_RE, cell_of, kind_from_body
 from owllib.gitdata import REGULAR, GitError, Repository
 from owllib.pin import Pin
+from owllib.scaffold import CROSS_READ, DUAL_MODEL
 
 SHA_RE = re.compile(r"[0-9a-f]{40}")
 LOGIN_RE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})(?:\[bot\])?")
@@ -82,6 +89,9 @@ REVIEW = "review"
 MUTANTS = "mutants"
 """The mutation check's name among the outcomes, as its job is named."""
 REVIEWS = "reviews"
+ASSIGNMENT = "assignment"
+"""The assignment check's name among the outcomes."""
+RECORD = "review.toml"
 
 
 class VerdictError(ValueError):
@@ -98,6 +108,8 @@ class Request:
     author: str
     draft: bool
     closed: bool = False
+    author_id: int = 0
+    """The author's numeric account id, or 0 where the event gives none."""
 
     @classmethod
     def from_event(cls, event: Mapping[str, Any]) -> Request:
@@ -128,7 +140,18 @@ class Request:
         if state not in STATES:
             raise VerdictError("the pull request is neither open nor closed")
         author = field(pull, "user", "login")
-        return cls(number, head, body, author, draft, closed=state == "closed")
+        user = pull.get("user")
+        known = user.get("id") if isinstance(user, Mapping) else None
+        author_id = known if isinstance(known, int) and not isinstance(known, bool) else 0
+        return cls(
+            number,
+            head,
+            body,
+            author,
+            draft,
+            closed=state == "closed",
+            author_id=max(author_id, 0),
+        )
 
 
 def field(data: Mapping[str, Any], outer: str, inner: str) -> str:
@@ -362,11 +385,24 @@ def head_of(repository: Repository, request: Request) -> str:
 
 
 @dataclass(frozen=True)
+class NewReview:
+    """A review that a pull request adds, as its review.toml names it."""
+
+    folder: str
+    cell: str
+    kind: str
+    assignment: int
+    """The issue that the record names as the one that assigned it."""
+
+
+@dataclass(frozen=True)
 class Examined:
     """What the verdict's checks found in a pull request, and the build tooling it changes."""
 
     outcomes: tuple[check_base.Outcome, ...]
     tooling: tuple[str, ...] = ()
+    reviews: tuple[NewReview | str, ...] = ()
+    """On a review pull request, each review it adds, or why its record cannot be read."""
 
 
 def examine(  # noqa: PLR0913  (each is one input the checks read)
@@ -392,7 +428,8 @@ def examine(  # noqa: PLR0913  (each is one input the checks read)
         pinned=pinned,
         lint_report=lint_report,
     )
-    return Examined(tuple(outcomes), tooling_changes(root, request))
+    added = new_reviews(root, request) if declared_kind(request.body)[0] == REVIEW else ()
+    return Examined(tuple(outcomes), tooling_changes(root, request), added)
 
 
 def run_checks(  # noqa: PLR0913  (each is one input the checks read)
@@ -533,3 +570,142 @@ def reviewed_cells(root: Path, request: Request) -> tuple[str, ...]:
         ):
             found.add(place[0])
     return tuple(sorted(found))
+
+
+def new_reviews(root: Path, request: Request) -> tuple[NewReview | str, ...]:
+    """Return each review the pull request adds, or why its record cannot be read.
+
+    A review is added where the head holds a review.toml in a cell's `reviews/` that
+    was not there where the head left main. Its record is read as data, for the cell,
+    the kind and the issue it names; the review check says whether it keeps its
+    contract.
+
+    Raises:
+        VerdictError: the head was not fetched.
+        GitError: git cannot read the commits.
+    """
+    repository = Repository(root)
+    head = head_of(repository, request)
+    base = repository.merge_base(repository.resolve("HEAD"), head)
+    before, after = repository.tree(base), repository.tree(head)
+    found: list[NewReview | str] = []
+    for change in repository.changes(base, head):
+        place = cell_of(change.path)
+        if place is None or change.status == "D" or before.exists(change.path):
+            continue
+        inner = place[1].split("/")
+        if len(inner) == REVIEW_DEPTH and inner[0] == REVIEWS and inner[-1] == RECORD:
+            found.append(review_record(change.path, after.read(change.path)))
+    return tuple(found)
+
+
+def review_record(path: str, data: bytes | None) -> NewReview | str:
+    """Read the cell, the kind and the issue that a new review's record names, or say why not."""
+    folder = path.rsplit("/", 1)[0]
+    try:
+        record = tomllib.loads((data or b"").decode("utf-8"))
+    except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+        return f"{folder}/{RECORD} cannot be read, so the assignment of its review cannot be"
+    cell, kind, number = record.get("cell"), record.get("kind"), record.get("assignment")
+    if not (isinstance(cell, str) and ids.CELL_RE.fullmatch(cell)) or kind not in (
+        CROSS_READ,
+        DUAL_MODEL,
+    ):
+        return f"{folder}/{RECORD} names no cell and kind of review"
+    if not isinstance(number, int) or isinstance(number, bool) or number < 1:
+        return f"{folder}/{RECORD} names no issue that assigned its review"
+    return NewReview(folder, cell, kind, number)
+
+
+def granted(  # noqa: PLR0911  (one return per reason the assignment is not the author's)
+    review: NewReview,
+    issue: assignments.Request | None,
+    author: assignments.Account,
+    trusted: Iterable[int],
+) -> str | None:
+    """Say why an issue does not hold an open assignment of a cross-read to its author, or None.
+
+    The assignment is the one the review job's own comment records, told by the
+    numeric id of its author; it is open while the issue is open and carries the
+    assigned label, and none that says the assignment ended.
+    """
+    number = review.assignment
+    if issue is None or not issue.is_request:
+        return f"issue #{number}, which {review.folder}/{RECORD} names, is not a review request"
+    made = assignments.assignment_of(issue, trusted)
+    if made is None:
+        return f"issue #{number} holds no assignment that the review job wrote"
+    if made.kind != CROSS_READ or made.cell != review.cell:
+        return (
+            f"issue #{number} assigned a {made.kind} of {made.cell}, not a cross-read of "
+            f"{review.cell}"
+        )
+    if not made.reader.same(author):
+        return (
+            f"issue #{number} assigned {review.cell} to @{made.reader.login}, and "
+            f"@{author.login} opens this pull request"
+        )
+    ended = sorted(issue.labels & {assignments.REFUSED, assignments.RELEASED, assignments.EXPIRED})
+    if ended:
+        return f'issue #{number} carries "{ended[0]}": its assignment has ended'
+    if not issue.is_open or assignments.ASSIGNED not in issue.labels:
+        return (
+            f'issue #{number} is closed or does not carry "{assignments.ASSIGNED}": its '
+            "assignment is not open"
+        )
+    return None
+
+
+def assignment_outcome(
+    request: Request,
+    reviews: Sequence[NewReview | str],
+    issues: Mapping[int, assignments.Request | None],
+    writers: Mapping[str, tuple[assignments.Account, ...] | None],
+    trusted: Iterable[int] = assignments.JOB_ACCOUNTS,
+) -> check_base.Outcome:
+    """Check that each review a review pull request adds is its author's to add.
+
+    A cross-read needs an open assignment of its cell to the pull request's author,
+    on the issue its record names, as the review job's own comment there records it.
+    A dual-model reading is assigned by no job: the pull request's author is a writer
+    of the cell. `issues` holds each issue a cross-read names, or None where GitHub has
+    no such issue; `writers`, the writers of each cell a dual-model reading reads, or
+    None where they cannot be read.
+    """
+    author = assignments.Account(request.author, request.author_id)
+    problems: list[str] = []
+    notes: list[str] = []
+    for review in reviews:
+        if isinstance(review, str):
+            problems.append(review)
+        elif review.kind == DUAL_MODEL:
+            found = writers.get(review.cell)
+            if found is None:
+                problems.append(
+                    f"the writers of {review.cell} cannot be read, and a dual-model reading "
+                    "is made from the account of a writer of the cell"
+                )
+            elif not assignments.wrote(found, author):
+                problems.append(
+                    f"@{author.login} did not write {review.cell}, and a dual-model reading "
+                    "is made from the account of a writer of the cell"
+                )
+            else:
+                notes.append(f"@{author.login} wrote {review.cell}")
+        else:
+            problem = granted(review, issues.get(review.assignment), author, trusted)
+            if problem is None:
+                notes.append(
+                    f"issue #{review.assignment} assigned this cross-read of {review.cell} "
+                    f"to @{author.login}"
+                )
+            else:
+                problems.append(problem)
+    if not reviews:
+        notes.append("the pull request adds no review")
+    return check_base.Outcome(
+        ASSIGNMENT,
+        check_base.FAILED if problems else check_base.PASSED,
+        problems=tuple(problems),
+        notes=tuple(notes),
+    )

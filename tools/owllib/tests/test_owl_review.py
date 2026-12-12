@@ -54,9 +54,8 @@ theorem new_rate_from_july_2026 :
       some { rate := { amount := { minor := 1300, currency := "ZZD" }, per := .hour } } := by
   decide"""
 UNSEEN = (
-    f"{REVIEW}: a person confirms what needs GitHub or the ledger: that issue #1 assigned "
-    "ZZ:labor.minimum-wage to the account that opens this pull request, that the account "
-    "did not write the cell"
+    f"{REVIEW}: a person confirms what no check reads yet: that the account did not write "
+    "the revision it reads"
 )
 MAIN: dict[str, str | bytes | None] = {
     **owl_cells.BASE,
@@ -521,10 +520,8 @@ class Review(Harness):
         self.assertEqual(
             result.flags,
             (
-                f"{REVIEW}: a person confirms what needs GitHub or the ledger: that issue #1 "
-                "assigned ZZ:labor.minimum-wage to the account that opens this pull request, "
-                "that the account wrote the cell and that the record names the model that read "
-                "it",
+                f"{REVIEW}: a person confirms what no check reads yet: that the record names "
+                "the model that read it",
             ),
         )
 

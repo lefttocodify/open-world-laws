@@ -17,12 +17,14 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from owllib import mutants, verdict
+from owllib import assignments, claims, mutants, verdict
+from owllib.assignments import Account, Comment
 from owllib.checks.base import FAILED, FLAGGED, NOT_BUILT, PASSED, Outcome
 from owllib.tests import owl_testing
-from owllib.verdict import Request, VerdictError
+from owllib.verdict import NewReview, Request, VerdictError
 
 CELL = "OWL/World/ZZ/Cells/LaborMinimumWage"
+ZZ_CELL = "ZZ:labor.minimum-wage"
 LABELS = owl_testing.TOOLS.parent / ".github" / "labels.yml"
 CELL_TOML = (owl_testing.TOOLS / "schemas" / "examples" / "cell-toml.toml").read_text(
     encoding="utf-8"
@@ -344,12 +346,47 @@ class Reviewed(Repository):
         )
         self.assertEqual(verdict.reviewed_cells(self.root, request), (CELL,))
 
+    def test_the_reviews_a_pull_request_adds_are_read_as_data(self) -> None:
+        other = "OWL/World/ZZ/Cells/LaborAnnualLeave"
+        third = "OWL/World/ZZ/Cells/LaborWorkingTime"
+        fourth = "OWL/World/ZZ/Cells/LaborNoticePeriod"
+        request = self.pull(
+            {
+                f"{CELL}/reviews/7/review.toml": (
+                    f'cell = "{ZZ_CELL}"\nkind = "cross-read"\nassignment = 7\n'
+                ),
+                f"{CELL}/reviews/7/Cases.lean": "-- the reader's cases\n",
+                f"{other}/reviews/8/review.toml": "kind = 'glance'\nassignment = 8\n",
+                f"{third}/reviews/9/review.toml": "cell = [\n",
+                f"{fourth}/reviews/2/review.toml": (
+                    f'cell = "{ZZ_CELL}"\nkind = "dual-model"\nassignment = true\n'
+                ),
+            },
+            body="# Review\n",
+        )
+        self.assertEqual(
+            verdict.new_reviews(self.root, request),
+            (
+                f"{other}/reviews/8/review.toml names no cell and kind of review",
+                NewReview(f"{CELL}/reviews/7", ZZ_CELL, "cross-read", 7),
+                f"{fourth}/reviews/2/review.toml names no issue that assigned its review",
+                f"{third}/reviews/9/review.toml cannot be read, so the assignment of its "
+                "review cannot be",
+            ),
+        )
+
 
 class Events(unittest.TestCase):
     def test_a_pull_request_is_read_from_its_event(self) -> None:
         request = Request.from_event(event(body=None, draft=True))
         self.assertEqual(request, Request(7, "0" * 40, "", "zz-author", draft=True))
         self.assertTrue(Request.from_event(event(state="closed")).closed)
+
+    def test_the_authors_numeric_id_is_read_where_the_event_gives_one(self) -> None:
+        for given, found in ((41, 41), (None, 0), (True, 0), ("41", 0), (-1, 0)):
+            with self.subTest(given=given):
+                user = {"login": "zz-author", "id": given}
+                self.assertEqual(Request.from_event(event(user=user)).author_id, found)
 
     def test_malformed_events_are_refused(self) -> None:
         refused = {
@@ -556,6 +593,100 @@ class Labels(unittest.TestCase):
         plain = Request(7, "0" * 40, "Fix a typo. # Cell\n", "zz-author", draft=False)
         undeclared = verdict.judge(plain, outcomes(PASSED), "success", merged=2)
         self.assertEqual(undeclared.labels(["kind: cell"]), (["kind: maintenance"], ["kind: cell"]))
+
+
+class Assigned(unittest.TestCase):
+    """A review pull request passes only with the assignment of each review it adds."""
+
+    AT = claims.parse_time("2026-12-01T12:00:00Z")
+    AUTHOR = Account("zz-author", 41)
+    JOB = Account("github-actions[bot]", 41898282)
+
+    def setUp(self) -> None:
+        self.request = Request(7, "0" * 40, "# Review\n", "zz-author", draft=False, author_id=41)
+        self.review = NewReview(f"{CELL}/reviews/5", ZZ_CELL, "cross-read", 5)
+
+    def issue(  # noqa: PLR0913  (each is one field of the issue)
+        self,
+        *,
+        cell: str = ZZ_CELL,
+        kind: str = "cross-read",
+        reader: Account = AUTHOR,
+        by: Account = JOB,
+        labels: frozenset[str] = frozenset({assignments.REQUEST, assignments.ASSIGNED}),
+        is_open: bool = True,
+        title: str = assignments.TITLE,
+    ) -> assignments.Request:
+        """Return issue 5, with the marker of an assignment in a comment."""
+        marker = assignments.marker(assignments.Assignment(cell, kind, reader, self.AT))
+        comment = Comment(by, self.AT, f"Assigned.\n\n{marker}")
+        return assignments.Request(5, title, "", reader, self.AT, is_open, labels, (comment,))
+
+    def outcome(self, issue: assignments.Request | None) -> Outcome:
+        return verdict.assignment_outcome(self.request, [self.review], {5: issue}, {})
+
+    def test_a_cross_read_the_review_job_assigned_to_its_author_passes(self) -> None:
+        found = self.outcome(self.issue())
+        self.assertEqual((found.name, found.status), (verdict.ASSIGNMENT, PASSED))
+        self.assertEqual(
+            found.notes, (f"issue #5 assigned this cross-read of {ZZ_CELL} to @zz-author",)
+        )
+        renamed = Request(7, "0" * 40, "# Review\n", "zz-renamed", draft=False, author_id=41)
+        moved = verdict.assignment_outcome(renamed, [self.review], {5: self.issue()}, {})
+        self.assertEqual(moved.status, PASSED)
+
+    def test_a_cross_read_without_its_assignment_fails(self) -> None:
+        ended = frozenset({assignments.REQUEST, assignments.EXPIRED})
+        for issue, problem in (
+            (None, "is not a review request"),
+            (self.issue(title="Something else", labels=frozenset()), "is not a review request"),
+            (
+                self.issue(by=Account("github-actions[bot]", 7)),
+                "holds no assignment that the review job wrote",
+            ),
+            (self.issue(by=self.AUTHOR), "holds no assignment that the review job wrote"),
+            (self.issue(cell="ZZ:labor.annual-leave"), "not a cross-read of"),
+            (self.issue(kind="dual-model"), "assigned a dual-model of"),
+            (self.issue(reader=Account("ben", 102)), "to @ben, and @zz-author opens"),
+            (self.issue(labels=ended), f'carries "{assignments.EXPIRED}": its assignment has'),
+            (self.issue(is_open=False), "its assignment is not open"),
+            (self.issue(labels=frozenset({assignments.REQUEST})), "its assignment is not open"),
+        ):
+            with self.subTest(problem=problem, issue=issue):
+                found = self.outcome(issue)
+                self.assertEqual(found.status, FAILED)
+                self.assertIn(problem, found.problems[0])
+
+    def test_an_author_with_no_id_is_told_by_login_alone(self) -> None:
+        unknown = Request(7, "0" * 40, "# Review\n", "zz-author", draft=False)
+        found = verdict.assignment_outcome(unknown, [self.review], {5: self.issue()}, {})
+        self.assertEqual(found.status, PASSED)
+        other = Request(7, "0" * 40, "# Review\n", "ben", draft=False)
+        found = verdict.assignment_outcome(other, [self.review], {5: self.issue()}, {})
+        self.assertEqual(found.status, FAILED)
+
+    def test_a_dual_model_reading_is_by_a_writer_of_the_cell(self) -> None:
+        reading = NewReview(f"{CELL}/reviews/2", ZZ_CELL, "dual-model", 2)
+        for writers, status, text in (
+            ((Account("ben", 102), self.AUTHOR), PASSED, f"@zz-author wrote {ZZ_CELL}"),
+            ((Account("ben", 102),), FAILED, f"@zz-author did not write {ZZ_CELL}"),
+            (None, FAILED, f"the writers of {ZZ_CELL} cannot be read"),
+        ):
+            with self.subTest(text=text):
+                found = verdict.assignment_outcome(self.request, [reading], {}, {ZZ_CELL: writers})
+                self.assertEqual(found.status, status)
+                self.assertIn(text, (*found.notes, *found.problems)[0])
+
+    def test_a_record_that_cannot_be_read_fails(self) -> None:
+        why = f"{CELL}/reviews/5/review.toml names no cell and kind of review"
+        found = verdict.assignment_outcome(self.request, [why], {}, {})
+        self.assertEqual((found.status, found.problems), (FAILED, (why,)))
+
+    def test_a_pull_request_that_adds_no_review_is_left_to_the_scope_check(self) -> None:
+        found = verdict.assignment_outcome(self.request, [], {}, {})
+        self.assertEqual(
+            (found.status, found.notes), (PASSED, ("the pull request adds no review",))
+        )
 
 
 if __name__ == "__main__":

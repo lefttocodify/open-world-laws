@@ -33,7 +33,11 @@ def request_body() -> str:
 
 
 def review_next(github: GitHub, write: Write = print) -> int:
-    """Ask for a cell to review, unless the account has a request open already."""
+    """Ask for a cell to review, unless a request of the account's waits or it holds 2.
+
+    An account holds at most 2 open assignments at a time, and asks again only once its
+    request is decided.
+    """
     login = github.login()
     mine = [
         request_from(item)
@@ -41,12 +45,19 @@ def review_next(github: GitHub, write: Write = print) -> int:
         if is_request_data(item)
         and str((item.get("user") or {}).get("login") or "").lower() == login.lower()
     ]
-    if mine:
-        request = mine[0]
-        state = "assigned" if request.outcome == assignments.ASSIGNED else "waiting"
+    waiting = [request for request in mine if request.outcome is None]
+    if waiting:
         write(
-            f"owl review-next: #{request.number}, your review request, is open and {state}; "
-            "an account holds one at a time"
+            f"owl review-next: #{waiting[0].number}, your review request, is open and waiting; "
+            "ask again once the review workflow has decided it"
+        )
+        return FAILED
+    held = sorted(request.number for request in mine if request.outcome == assignments.ASSIGNED)
+    if len(held) >= assignments.HELD_AT_ONCE:
+        listed = " and ".join(f"#{number}" for number in held)
+        write(
+            f"owl review-next: you hold {listed}, open assignments, and an account holds at "
+            f"most {assignments.HELD_AT_ONCE} at a time"
         )
         return FAILED
     write("Asking in your name, with the review form's commitments:")

@@ -418,10 +418,10 @@ class Workflow(unittest.TestCase):
         self.assertIn("OWL_CLAIMS: ${{ vars.OWL_CLAIMS }}", workflow_step("claims"))
         self.assertIn("OWL_INVITED: ${{ vars.OWL_INVITED }}", workflow_step("reviews"))
 
-    def test_both_jobs_are_given_the_trusted_accounts(self) -> None:
-        for command in ("claims", "reviews"):
-            with self.subTest(command=command):
-                self.assertIn("OWL_CLAIM_BOTS: ${{ vars.OWL_CLAIM_BOTS }}", workflow_step(command))
+    def test_only_the_claim_job_is_given_the_trusted_accounts(self) -> None:
+        self.assertIn("OWL_CLAIM_BOTS: ${{ vars.OWL_CLAIM_BOTS }}", workflow_step("claims"))
+        # The review job tells its own comments by their account's numeric id.
+        self.assertNotIn("OWL_CLAIM_BOTS", workflow_step("reviews"))
 
 
 if __name__ == "__main__":
