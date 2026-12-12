@@ -1,0 +1,81 @@
+{
+  "schema": "ledger/1",
+  "cell": "ES:gov.powers.confidence",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "a23bcefb89319047e8730dd47271fc967a5c5a7c",
+  "last_checked": "2026-12-11T10:32:15Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "d966e7928ad317c266c090666d34c6bf7558dcac",
+      "merged_at": "2026-12-11T10:32:15Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-108",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-113",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-114",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-5196/articulo-177",
+          "version": "1982-02-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:49Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "d966e7928ad317c266c090666d34c6bf7558dcac",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
