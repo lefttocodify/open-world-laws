@@ -3,8 +3,8 @@
   "cell": "ES:gov.prosecution.chief",
   "level": "L1",
   "revision": 1,
-  "texts_commit": "a23bcefb89319047e8730dd47271fc967a5c5a7c",
-  "last_checked": "2026-12-11T13:20:02Z",
+  "texts_commit": "b09dbade90a170f3f094751208dc68b1681136af",
+  "last_checked": "2026-12-11T13:53:40Z",
   "review_due": null,
   "revisions": [
     {
@@ -122,6 +122,19 @@
       "commit": "73de819fab7f86cbfdf3251440d97f4c44ffbec7",
       "agent": null,
       "model": "Claude Opus 5.5",
+      "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 1,
+      "commit": "e94ee27fec5874665824bf6e15f7096f0a55238a",
+      "agent": null,
+      "model": "Claude Fable 5.2",
       "date": "2026-12-11",
       "withdrawn": null
     }
