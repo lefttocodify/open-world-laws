@@ -8,9 +8,14 @@ native_names = [
 aliases = []
 wikidata = "Q241"
 own_law = true
-calendar = ""
-languages = []
+calendar = "gregory"
+languages = [{ language = "es", authentic = true }]
 relations = []
-publishers = []
 blocked = []
 population = []
+
+[[publishers]]
+name = "Ministerio de Justicia, Gaceta Oficial de la República de Cuba"
+tier = "official"
+domains = ["www.gacetaoficial.gob.cu"]
+licence = "cu-ley-154-2022-art-9"
