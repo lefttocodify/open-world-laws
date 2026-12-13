@@ -73,21 +73,20 @@ def next_cells(  # noqa: PLR0913  (each is one input of the command)
     if not current.topics:
         write("No topic is defined in OWL/Topics/ yet, so there is no cell to claim.")
         return 0
-    unopened = current.unopened_places(jurisdiction)
-    if jurisdiction in unopened:
-        write(
-            f"{jurisdiction} has no source guide yet, so nobody can write its cells and none can "
-            f"be claimed: it must be opened first, as {world.OPENING} says."
-        )
-    others = len([place for place in unopened if place != jurisdiction])
+    missing = None if jurisdiction is None else current.unopened(jurisdiction)
+    if missing is not None:
+        write(f"{missing}, as {world.OPENING} says.")
+    others = len(
+        [place for place in current.unopened_places(jurisdiction) if place != jurisdiction]
+    )
     if others:
         one = others == 1
         noun = "place" if one else "places"
         where = f"registered {noun}" if jurisdiction is None else f"{noun} below {jurisdiction}"
         write(
-            f"{others} {where} with law of {'its' if one else 'their'} own "
-            f"{'has' if one else 'have'} no source guide yet; {'it' if one else 'each'} must be "
-            f"opened first, as {world.OPENING} says."
+            f"{others} {where} with law of {'its' if one else 'their'} own still "
+            f"{'lacks' if one else 'lack'} a source guide or a publisher; "
+            f"{'it' if one else 'each'} must be opened first, as {world.OPENING} says."
         )
     try:
         taken = claimed(open_claims(github))

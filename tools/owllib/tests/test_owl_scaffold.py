@@ -45,6 +45,12 @@ languages = [{ language = "en", authentic = true }]
 [[relations]]
 relation = "part-of"
 jurisdiction = "ZZ"
+
+[[publishers]]
+name = "Harbour City Council"
+tier = "official"
+domains = ["council.harbour.zz.example"]
+licence = "cc-by-4.0"
 """
 SPAIN = """schema = "jurisdiction/1"
 id = "ES"
@@ -53,6 +59,17 @@ own_law = true
 calendar = ""
 languages = []
 """
+BOE = """
+[[publishers]]
+name = "Boletín"
+tier = "official"
+domains = ["www.boe.es", "boe.es"]
+licence = "es-boe-2024"
+"""
+SPAIN_OPENED = {
+    ids.registry_path("ES"): SPAIN + BOE,
+    "OWL/World/ES/SOURCES.md": "# Spain: source guide\n",
+}
 ANTARCTICA = """schema = "jurisdiction/1"
 id = "AQ"
 name = "Antarctica"
@@ -184,7 +201,7 @@ class NewCell(World):
                 self.assertTrue(text.endswith("\n") and not text.endswith("\n\n"))
 
     def test_a_real_place_says_nothing_is_invented(self) -> None:
-        owl_testing.write(self.root, {"OWL/World/ES/SOURCES.md": "# Spain: source guide\n"})
+        owl_testing.write(self.root, SPAIN_OPENED)
         written = scaffold.new_cell(self.root, "ES:labor.annual-leave", "2020-03-01", ["es", "ca"])
         for path in written:
             with self.subTest(path=path):
@@ -219,6 +236,15 @@ class NewCell(World):
                 scaffold.new_cell(self.root, cell, start)
         self.assertFalse((self.root / FOLDER).exists())
 
+    def test_a_place_that_waits_for_a_publisher(self) -> None:
+        owl_testing.write(self.root, {"OWL/World/ES/SOURCES.md": "# Spain: source guide\n"})
+        with self.assertRaisesRegex(
+            scaffold.ScaffoldError,
+            "^ES has a source guide but no publisher in OWL/World/ES/jurisdiction.toml yet",
+        ):
+            scaffold.new_cell(self.root, "ES:labor.annual-leave", "2026-01-01", ["es"])
+        self.assertFalse((self.root / "OWL/World/ES/Cells").exists())
+
     def test_a_folder_that_is_there_already(self) -> None:
         owl_testing.write(self.root, {f"{FOLDER}/NOTES.md": "# Notes\n"})
         with self.assertRaisesRegex(scaffold.ScaffoldError, "is there already"):
@@ -228,7 +254,7 @@ class NewCell(World):
     def test_languages(self) -> None:
         with self.assertRaisesRegex(scaffold.ScaffoldError, "not language tags"):
             scaffold.new_cell(self.root, CELL, "2026-01-01", ["English"])
-        owl_testing.write(self.root, {"OWL/World/ES/SOURCES.md": "# Spain: source guide\n"})
+        owl_testing.write(self.root, SPAIN_OPENED)
         with self.assertRaisesRegex(scaffold.ScaffoldError, "--language"):
             scaffold.new_cell(self.root, "ES:labor.annual-leave", "2026-01-01")
 
@@ -375,14 +401,7 @@ class NewGuide(World):
         self.assertNotIn("{{", guide)
 
     def test_a_real_place_with_little_in_the_registry(self) -> None:
-        owl_testing.write(
-            self.root,
-            {
-                ids.registry_path("ES"): SPAIN
-                + '\n[[publishers]]\nname = "Boletín"\ntier = "official"\n'
-                'domains = ["www.boe.es", "boe.es"]\nlicence = "es-boe-2024"\n'
-            },
-        )
+        owl_testing.write(self.root, {ids.registry_path("ES"): SPAIN + BOE})
         guide = self.read(scaffold.new_guide(self.root, "ES")[0])
         self.assertIn(
             "- Boletín, official, at `www.boe.es` and `boe.es`, under the licence `es-boe-2024`.\n",

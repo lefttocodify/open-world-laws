@@ -72,7 +72,7 @@ Every key is present in every entry. TOML has no empty value, so a value that is
 | `calendar` | string | The calendar its laws are dated in, as a Unicode BCP 47 calendar identifier such as `gregory` or `persian`; empty until the source guide records it. |
 | `languages` | array of `law_language` | The languages its law is published in; empty until the source guide records them. |
 | `relations` | array of `relation` | Its relations to other jurisdictions, each citing the law that states it. |
-| `publishers` | array of `approved_publisher` | The approved publishers of its law. A snapshot's link must be on one of their domains. An empty list means the jurisdiction needs a source guide before any cell there can merge. |
+| `publishers` | array of `approved_publisher` | The approved publishers of its law. A snapshot's link must be on one of their domains. While the list is empty, no cell there can be claimed: a maintainer records a publisher once the source guide is reviewed. |
 | `blocked` | array of `block` | What no official source that the mirror can import covers yet. |
 | `population` | array of `population` | Population figures, each with its source and the date it is for; the export uses the latest. Empty until one is recorded. |
 

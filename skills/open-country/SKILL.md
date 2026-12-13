@@ -19,7 +19,7 @@ Run steps 1 to 3 of [start-here](../start-here/SKILL.md) first, up to `owl setup
 `main` shows which step comes next:
 
 - no `SOURCES.md`: step 1, then step 2;
-- a `SOURCES.md`, and `publishers` empty in `jurisdiction.toml`: a maintainer has still to record a publisher, so tell the person, and stop;
+- a `SOURCES.md`, and `publishers` empty in `jurisdiction.toml`: a maintainer has still to record a publisher, and no cell there can be claimed until then, so tell the person, and stop;
 - a publisher there, and no folder of the jurisdiction in the text mirror at the pinned commit, as step 2 of [find-sources](../find-sources/SKILL.md) lists it: step 3;
 - texts there: step 4.
 
