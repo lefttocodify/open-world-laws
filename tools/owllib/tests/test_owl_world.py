@@ -56,10 +56,14 @@ class Read(unittest.TestCase):
     def test_refusals(self) -> None:
         owl_testing.make_world(
             self.root,
-            places={"ZZ": True, "AQ": False, "XX": True, "YY": True, "UU": True},
-            blocked={"XX": [MINIMUM_WAGE], "YY": ["*"]},
+            places={
+                **dict.fromkeys(("ZZ", "XX", "YY", "UU", "VV", "WW"), True),
+                "AQ": False,
+            },
+            blocked={"XX": [MINIMUM_WAGE], "YY": ["*"], "WW": ["*"]},
             merged=["ZZ:gov.head-of-state.term-limit"],
-            guides=["ZZ", "XX", "YY"],
+            guides=["ZZ", "XX", "YY", "WW"],
+            publishers=["ZZ", "XX", "YY", "VV"],
         )
         found = world.read(self.root)
         cases = {
@@ -73,6 +77,11 @@ class Read(unittest.TestCase):
             "YY:gov.head-of-state.term-limit": "is blocked",
             "ZZ:gov.head-of-state.term-limit": "has merged",
             "UU:labor.minimum-wage": "UU has no source guide yet, so nobody can write its cells",
+            "VV:labor.minimum-wage": "VV has no source guide yet, so nobody can write its cells",
+            "WW:labor.minimum-wage": (
+                "WW has a source guide but no publisher in OWL/World/WW/jurisdiction.toml yet, so "
+                "nobody can write its cells: a maintainer records one once the guide is reviewed"
+            ),
         }
         for cell, reason in cases.items():
             with self.subTest(cell=cell):
@@ -110,16 +119,18 @@ class Read(unittest.TestCase):
             self.root,
             places={"ZZ": True, "ZZ/harbour": True, "ZZ-AB": True, "YY": True, "AQ": False},
             merged=["YY:labor.minimum-wage"],
-            guides=["ZZ"],
+            guides=["ZZ", "ZZ-AB"],
+            publishers=["ZZ", "YY"],
         )
         found = world.read(self.root)
-        self.assertEqual(found.guides, frozenset({"ZZ"}))
+        self.assertEqual(found.guides, frozenset({"ZZ", "ZZ-AB"}))
         self.assertEqual(found.unopened_places(), ["YY", "ZZ-AB", "ZZ/harbour"])
         self.assertEqual(found.unopened_places("ZZ"), ["ZZ-AB", "ZZ/harbour"])
         self.assertEqual(found.unopened_places("ZZ/harbour"), ["ZZ/harbour"])
         self.assertEqual(found.unopened_places("AQ"), [])
         cases = {
             "ZZ/harbour:labor.minimum-wage": True,
+            "ZZ-AB:labor.minimum-wage": True,
             "YY:gov.head-of-state.term-limit": True,
             "YY:labor.minimum-wage": False,
             "ZZ:labor.minimum-wage": False,
@@ -157,7 +168,10 @@ class Read(unittest.TestCase):
             with self.subTest(place=place):
                 self.assertTrue(found.jurisdictions[place].own_law)
         unopened = found.unopened_places()
-        self.assertNotIn("ES", unopened)
+        for place in ("ES", "ZZ", "ZZ/harbour"):
+            with self.subTest(place=place):
+                self.assertTrue(found.jurisdictions[place].has_publisher)
+                self.assertNotIn(place, unopened)
         self.assertNotIn("AQ", unopened)
         self.assertGreater(len(unopened), 100)
 

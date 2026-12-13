@@ -201,20 +201,30 @@ def make_world(  # noqa: PLR0913  (each is one part of the world)
     blocked: Mapping[str, Sequence[str]] | None = None,
     merged: Sequence[str] = (),
     guides: Sequence[str] = (),
+    publishers: Sequence[str] | None = None,
 ) -> Path:
     """Write a small world under `root`: registry entries, topics, merged cells and guides.
 
-    `guides` lists the places that have a source guide; the others must be opened first.
+    `guides` lists the places that have a source guide, and `publishers` those whose
+    entry records a publisher, by default the same places. A place with law of its own
+    that lacks either must be opened first.
     """
+    recorded = guides if publishers is None else publishers
     files: dict[str, str | bytes | None] = {}
     for place, own_law in (places or {"ZZ": True, "ZZ/harbour": True, "AQ": False}).items():
         blocks = "".join(
             f'\n[[blocked]]\ntopic = "{topic}"\nreason = "No source the mirror can import."\n'
             for topic in (blocked or {}).get(place, ())
         )
+        publisher = (
+            '\n[[publishers]]\nname = "The Gazette"\ntier = "official"\n'
+            'domains = ["gazette.example"]\nlicence = "cc-by-4.0"\n'
+            if place in recorded
+            else "publishers = []\n"
+        )
         files[ids.registry_path(place)] = (
             f'schema = "jurisdiction/1"\nid = "{place}"\n'
-            f"own_law = {'true' if own_law else 'false'}\n{blocks}"
+            f"own_law = {'true' if own_law else 'false'}\n{publisher}{blocks}"
         )
     for topic in topics:
         files[ids.topic_module(topic, 1)] = "-- a topic\n"

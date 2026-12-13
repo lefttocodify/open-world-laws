@@ -88,10 +88,14 @@ class Decisions(unittest.TestCase):
         self.folder = tempfile.TemporaryDirectory()
         root = owl_testing.make_world(
             Path(self.folder.name),
-            places={"ZZ": True, "ZZ/harbour": True, "AQ": False, "XX": True, "YY": True},
+            places={
+                **dict.fromkeys(("ZZ", "ZZ/harbour", "XX", "YY", "WW"), True),
+                "AQ": False,
+            },
             blocked={"XX": ["*"]},
             merged=["ZZ/harbour:gov.head-of-state.term-limit"],
-            guides=["ZZ", "ZZ/harbour", "XX"],
+            guides=["ZZ", "ZZ/harbour", "XX", "WW"],
+            publishers=["ZZ", "ZZ/harbour", "XX"],
         )
         self.world = world.read(root)
         self.records: dict[str, Record] = {}
@@ -173,7 +177,18 @@ class Pending(Decisions):
             action.comment,
         )
         link = f"https://github.com/{REPOSITORY}/blob/main/{world.OPENING}"
-        self.assertIn(f"[{world.OPENING}]({link}) says how to open it.", action.comment)
+        self.assertIn(f"[{world.OPENING}]({link}) says how a place is opened.", action.comment)
+        self.assertIn(claims.NEXT_HINT, action.comment)
+
+    def test_a_place_with_a_guide_waits_for_its_publisher(self) -> None:
+        action = self.only([claim(1, "WW:labor.minimum-wage")])
+        self.assertEqual((action.what, action.close), ("refuse", claims.NOT_PLANNED))
+        self.assertIn(
+            "WW has a source guide but no publisher in OWL/World/WW/jurisdiction.toml yet, so "
+            "nobody can write its cells: a maintainer records one once the guide is reviewed. "
+            f"[{world.OPENING}](",
+            action.comment,
+        )
         self.assertIn(claims.NEXT_HINT, action.comment)
 
     def test_only_a_place_to_open_points_to_the_skill(self) -> None:
@@ -203,7 +218,10 @@ class Pending(Decisions):
         action = self.only([*issues, claim(9, "XX:labor.minimum-wage")])
         self.assertIn("is blocked", action.comment)
         self.world = world.World(
-            {**self.world.jurisdictions, "XX": world.Jurisdiction("XX", True, {})},
+            {
+                **self.world.jurisdictions,
+                "XX": world.Jurisdiction("XX", own_law=True, has_publisher=True, blocked={}),
+            },
             self.world.topics,
             self.world.merged,
             self.world.guides,

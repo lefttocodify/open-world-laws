@@ -82,8 +82,8 @@ class Next(Commands):
         self.assertEqual(
             output.splitlines(),
             [
-                "ZZ/harbour has no source guide yet, so nobody can write its cells and none can "
-                "be claimed: it must be opened first, as skills/open-country/SKILL.md says.",
+                "ZZ/harbour has no source guide yet, so nobody can write its cells: it must be "
+                "opened first, as skills/open-country/SKILL.md says.",
                 "0 of 0 cells that can be claimed",
             ],
         )
@@ -91,23 +91,41 @@ class Next(Commands):
         self.assertEqual(
             output.splitlines(),
             [
-                "1 place below ZZ with law of its own has no source guide yet; it must be opened "
-                "first, as skills/open-country/SKILL.md says.",
+                "1 place below ZZ with law of its own still lacks a source guide or a publisher; "
+                "it must be opened first, as skills/open-country/SKILL.md says.",
                 "ZZ:gov.head-of-state.term-limit",
                 "ZZ:labor.minimum-wage",
                 "2 of 2 cells that can be claimed",
             ],
         )
 
+    def test_a_place_that_waits_for_a_publisher(self) -> None:
+        owl_testing.make_world(self.root, guides=["ZZ", "ZZ/harbour"], publishers=["ZZ"])
+        status, output = self.owl("next", "--jurisdiction", "ZZ/harbour")
+        self.assertEqual(status, 0)
+        self.assertEqual(
+            output.splitlines(),
+            [
+                "ZZ/harbour has a source guide but no publisher in "
+                "OWL/World/ZZ/Harbour/jurisdiction.toml yet, so nobody can write its cells: a "
+                "maintainer records one once the guide is reviewed, as "
+                "skills/open-country/SKILL.md says.",
+                "0 of 0 cells that can be claimed",
+            ],
+        )
+        _, output = self.owl("next", "--jurisdiction", "ZZ")
+        self.assertIn("1 place below ZZ with law of its own still lacks a source guide", output)
+        self.assertIn("2 of 2 cells that can be claimed", output)
+
     def test_places_to_open_first_are_counted(self) -> None:
-        (self.root / "OWL/World/ZZ/SOURCES.md").unlink()
         (self.root / "OWL/World/ZZ/Harbour/SOURCES.md").unlink()
+        owl_testing.make_world(self.root, guides=["ZZ"], publishers=["ZZ/harbour"])
         _, output = self.owl("next")
         self.assertEqual(
             output.splitlines(),
             [
-                "2 registered places with law of their own have no source guide yet; each must "
-                "be opened first, as skills/open-country/SKILL.md says.",
+                "2 registered places with law of their own still lack a source guide or a "
+                "publisher; each must be opened first, as skills/open-country/SKILL.md says.",
                 "0 of 0 cells that can be claimed",
             ],
         )
@@ -171,6 +189,19 @@ class Claim(Commands):
         self.assertIn(
             "owl claim: ZZ/harbour has no source guide yet, so nobody can write its cells: it "
             "must be opened first, as skills/open-country/SKILL.md says",
+            output,
+        )
+        self.assertEqual(self.fake.writes(), [])
+
+    def test_a_place_that_waits_for_a_publisher_cannot_be_claimed(self) -> None:
+        owl_testing.make_world(self.root, guides=["ZZ", "ZZ/harbour"], publishers=["ZZ"])
+        status, output = self.owl("claim", "ZZ/harbour:labor.minimum-wage")
+        self.assertEqual(status, cli.FAILED)
+        self.assertIn(
+            "owl claim: ZZ/harbour has a source guide but no publisher in "
+            "OWL/World/ZZ/Harbour/jurisdiction.toml yet, so nobody can write its cells: a "
+            "maintainer records one once the guide is reviewed, as skills/open-country/SKILL.md "
+            "says",
             output,
         )
         self.assertEqual(self.fake.writes(), [])

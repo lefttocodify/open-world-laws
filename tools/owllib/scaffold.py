@@ -214,7 +214,7 @@ def new_cell(root: Path, cell: str, covers_from: str, languages: Sequence[str] =
         raise ScaffoldError(f"{folder}/ is there already")
     found = world.read(root)
     place = ids.jurisdiction_folder(jurisdiction)
-    if found.must_open(cell):
+    if found.must_open(cell) and jurisdiction not in found.guides:
         raise ScaffoldError(
             f"{jurisdiction} has no source guide, {place}/{GUIDE_FILE}; it comes first, in a "
             f"pull request of its own: owl new-guide {jurisdiction}"

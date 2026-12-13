@@ -2,13 +2,15 @@
 
 Claims and `owl next` read this from a checkout of main. A cell can be claimed when
 its jurisdiction is registered, has law of its own, has a source guide, SOURCES.md
-in its folder, and is not blocked for the topic, its topic is defined in
-OWL/Topics/, and it has not merged: a cell whose cell.toml is on main is merged, and
-a refresh or an amendment changes it from then on. A place with law of its own and
-no source guide must be opened first, as skills/open-country/SKILL.md says: until
-then nobody can write its cells, so none of them can be claimed. A topic is defined
-by its newest file OWL/Topics/<Domain>/<Subject>/V<n>.lean, and its id is read back
-from the folders: Gov/HeadOfState/TermLimit is gov.head-of-state.term-limit.
+in its folder, and at least one publisher in its jurisdiction.toml, and is not
+blocked for the topic, its topic is defined in OWL/Topics/, and it has not merged: a
+cell whose cell.toml is on main is merged, and a refresh or an amendment changes it
+from then on. A place with law of its own that lacks the guide or the publisher must
+be opened first, as skills/open-country/SKILL.md says: the text mirror imports only
+from a recorded publisher, so until then nobody can write the place's cells, and
+none of them can be claimed. A topic is defined by its newest file
+OWL/Topics/<Domain>/<Subject>/V<n>.lean, and its id is read back from the folders:
+Gov/HeadOfState/TermLimit is gov.head-of-state.term-limit.
 """
 
 from __future__ import annotations
@@ -23,7 +25,7 @@ from owllib import ids
 
 GUIDE_FILE = "SOURCES.md"
 OPENING = "skills/open-country/SKILL.md"
-"""The skill that opens a place with no source guide, so that its cells can be written."""
+"""The skill that opens a place, so that its cells can be written."""
 VERSION_RE = re.compile(r"V([1-9][0-9]*)\.lean")
 WORD_RE = re.compile(r"[A-Z][a-z0-9]*")
 EVERY_TOPIC = "*"
@@ -39,6 +41,8 @@ class Jurisdiction:
 
     id: str
     own_law: bool
+    has_publisher: bool
+    """Whether its entry records a publisher of its law."""
     blocked: Mapping[str, str]
     """The reason each blocked topic is blocked; `*` blocks every topic."""
 
@@ -77,18 +81,29 @@ class World:
             return f"{jurisdiction} is not in the registry"
         if not entry.own_law:
             return f"{jurisdiction} has no law of its own, so it has no cells"
+        missing = self.unopened(jurisdiction)
+        if missing is not None:
+            return missing
+        reason = entry.block(topic)
+        return None if reason is None else f"{jurisdiction}:{topic} is blocked: {reason}"
+
+    def unopened(self, jurisdiction: str) -> str | None:
+        """Say why a place with law of its own must be opened first, or return None."""
+        entry = self.jurisdictions.get(jurisdiction)
+        if entry is None or not entry.own_law:
+            return None
         if jurisdiction not in self.guides:
             return (
                 f"{jurisdiction} has no source guide yet, so nobody can write its cells: it must "
                 "be opened first"
             )
-        reason = entry.block(topic)
-        return None if reason is None else f"{jurisdiction}:{topic} is blocked: {reason}"
-
-    def unopened(self, jurisdiction: str) -> bool:
-        """Say whether a place has law of its own and no source guide, so must be opened first."""
-        entry = self.jurisdictions.get(jurisdiction)
-        return entry is not None and entry.own_law and jurisdiction not in self.guides
+        if not entry.has_publisher:
+            return (
+                f"{jurisdiction} has a source guide but no publisher in "
+                f"{ids.registry_path(jurisdiction)} yet, so nobody can write its cells: a "
+                "maintainer records one once the guide is reviewed"
+            )
+        return None
 
     def must_open(self, cell: str) -> bool:
         """Say whether a cell is refused because its place must be opened first."""
@@ -96,14 +111,15 @@ class World:
             jurisdiction, topic = ids.split_cell(cell)
         except ids.IdError:
             return False
-        return topic in self.topics and cell not in self.merged and self.unopened(jurisdiction)
+        named = topic in self.topics and cell not in self.merged
+        return named and self.unopened(jurisdiction) is not None
 
     def unopened_places(self, jurisdiction: str | None = None) -> list[str]:
         """Return the places that must be opened first: a jurisdiction and those below it."""
         return sorted(
             place
             for place in self.jurisdictions
-            if _within(place, jurisdiction) and self.unopened(place)
+            if _within(place, jurisdiction) and self.unopened(place) is not None
         )
 
     def open_cells(self, jurisdiction: str | None = None, topic: str | None = None) -> list[str]:
@@ -165,7 +181,7 @@ def jurisdiction_from(entry: Mapping[str, object], where: str) -> Jurisdiction:
         if not isinstance(topic, str) or not isinstance(reason, str):
             raise WorldError(f"{where} has a block that is not in the form of jurisdiction/1")
         reasons[topic] = reason
-    return Jurisdiction(identifier, own_law, reasons)
+    return Jurisdiction(identifier, own_law, bool(entry.get("publishers")), reasons)
 
 
 def read(root: Path) -> World:
