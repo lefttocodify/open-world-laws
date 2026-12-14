@@ -52,13 +52,15 @@ from a norm as its official gazette first published it, not from a consolidated
 text, gives first_published, true, in its front matter
 and in its entry; the norm entry of that raw copy gives it too, with related, the
 records of other norms that the cut read. Such a wording says no more than this: it
-is the one the gazette first published, and from the norm's first day until the
-provision's next version, a marker, the publisher's record of the norm lists no
-later change that names the provision. A change by a norm that does not name it is
-not shown, so the wording is never shown as the one in force on a day; FIRST_PUBLISHED
-is how the tools label it. Version 2 of a cut entry also gives the reasons
-corrected, changed-from-start and changed, for the first-published wording that a
-marker stands for.
+is the one the gazette first published, and from its version's day until the
+provision's next version, the publisher's record of the norm lists no later change
+that names the provision. That day is the norm's first day. The next version is a
+marker or, in a manual import, the wording that an amending norm printed, which is a
+first-published wording too and starts on the day that norm gives. A change by a norm
+that does not name the provision is not shown, so the wording is never shown as the
+one in force on a day; FIRST_PUBLISHED is how the tools label it. Version 2 of a cut
+entry also gives the reasons corrected, changed-from-start and changed, for the
+first-published wording that a marker stands for.
 
 texts-manifest-jurisdiction/6 adds the files of texts-note-entry/1. The reader
 checks them with the rest of the manifest. Notes cannot be cited. Snapshot entries
