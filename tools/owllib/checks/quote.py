@@ -27,13 +27,15 @@ first-published wording that a correction of errors or a later change reached. T
 record changes nothing that may be cited.
 
 A wording whose snapshot gives first_published is the one the official gazette
-first published, and the mirror holds it until the provision's next version, a
-marker. It shows only that the publisher's record lists no later change naming the
-provision until then: a change by a norm that does not name it is not shown. So the
-check never calls such a wording in force: every message that names its snapshot
-labels it in the words of owllib.mirror's FIRST_PUBLISHED. And for each one a cell
-cites, the check gives a note, which fails nothing, asking the author to say in
-NOTES.md what the wording shows and what it does not.
+first published, and the mirror holds it until the provision's next version: a
+marker or, in a manual import, the wording that an amending norm printed, which
+gives first_published too and starts on the day that norm gives. It shows only that
+the publisher's record lists no later change naming the provision until then: a
+change by a norm that does not name it is not shown. So the check never calls such a
+wording in force: every message that names its snapshot labels it in the words of
+owllib.mirror's FIRST_PUBLISHED. And for each one a cell cites, the check gives a
+note, which fails nothing, asking the author to say in NOTES.md what the wording
+shows and what it does not.
 
 A citation that a version of a cell's rule, or an interaction record, rests on is
 also read against the dates the mirror gives, and flagged for a person, never failed:
@@ -193,7 +195,7 @@ def dated(
     flags: list[str] = []
     if holds.stop is not None and key.version > holds.stop:
         # A first-published wording is never called in force: the mirror holds it from
-        # the norm's first day, and the record shows no more than FIRST_PUBLISHED says.
+        # its version's day, and the record shows no more than FIRST_PUBLISHED says.
         since = "that the mirror holds" if entry.first_published else "in force"
         flags.append(
             f"cites {entry.shown}, a wording {since} from {key.version}, after {what} ends "
