@@ -9,10 +9,15 @@
         where the commit has one, the build, then, where the package declares the
         owl-audit program, Lean's kernel over the compiled modules, the axiom
         audit and the compiled-code audit. The build runs only once the Lean lint
-        passed. With --image the Lean steps run in that container image, with no
-        network; without it, `lake exe owl-audit lint`, `lake build --wfail`,
-        `lake exe owl-audit kernel`, `lake exe owl-audit axioms` and `lake exe
-        owl-audit code` run on this machine.
+        passed. It builds what the commit can affect, from where the range left
+        BASE (the merge base of BASE and HEAD), as owllib.buildplan plans it with
+        the imports the commit's own audit program reads; a commit whose program
+        cannot read them, or that changes the build tooling, is built whole. The
+        plan of each commit is printed and added to the run summary. With --image
+        the Lean steps run in that container image, with no network; without it,
+        `lake exe owl-audit lint`, `lake build --wfail`, `lake exe owl-audit
+        kernel`, `lake exe owl-audit axioms` and `lake exe owl-audit code` run on
+        this machine.
 
     python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER] [--lint-report FILE]
         Run owl check on the pull request of the event, as the check stage does: for
@@ -41,8 +46,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from owllib import buildplan, cli, compiled, environment, verdict
 from owllib import checks as owl_checks
-from owllib import cli, compiled, environment, verdict
 from owllib.checks.base import Context
 from owllib.gitdata import GitError, Repository, clean_environment
 
@@ -56,6 +61,10 @@ CODE_AUDIT = ("lake", "exe", AUDIT_PROGRAM, "code")
 LEAN_LINT = ("lake", "exe", AUDIT_PROGRAM, "lint")
 KERNEL_CHECK = ("lake", "exe", AUDIT_PROGRAM, "kernel")
 LINT_SOURCE = "OWL/Audit/Lint.lean"
+IMPORTS_SOURCE = "OWL/Audit/Imports.lean"
+IMPORTS = ("lake", "exe", AUDIT_PROGRAM, "imports")
+# Where the container sees the folder of a commit's plan.
+PLAN_MOUNT = "/plan"
 
 Runner = Callable[[Sequence[str], Path], int]
 
@@ -128,16 +137,24 @@ def has_lint(root: Path) -> bool:
     return has_audit(root) and (root / LINT_SOURCE).is_file()
 
 
+def has_imports(root: Path) -> bool:
+    """Return whether the package's audit program reads the imports and takes a module list."""
+    return has_audit(root) and (root / IMPORTS_SOURCE).is_file()
+
+
 def build_command(
-    root: Path, image: str | None, command: Sequence[str] = LAKE_BUILD
+    root: Path, image: str | None, command: Sequence[str] = LAKE_BUILD, mounts: Sequence[str] = ()
 ) -> tuple[str, ...]:
     """Return the command that runs a Lake command, by default the build, in `root`.
 
     With an image, the command runs in a container with no network, as the current
-    user, with the folder mounted at /work.
+    user, with the folder mounted at /work, and `mounts` besides.
     """
     if image is None:
         return tuple(command)
+    volumes = [
+        part for mount in (f"{root.resolve()}:/work", *mounts) for part in ("--volume", mount)
+    ]
     return (
         "docker",
         "run",
@@ -146,8 +163,7 @@ def build_command(
         "none",
         "--user",
         f"{os.getuid()}:{os.getgid()}",
-        "--volume",
-        f"{root.resolve()}:/work",
+        *volumes,
         "--workdir",
         "/work",
         image,
@@ -155,37 +171,145 @@ def build_command(
     )
 
 
-def check_tree(root: Path, image: str | None, runner: Runner = run) -> list[str]:
+def add_to_summary(text: str) -> None:
+    """Add Markdown to the run summary, when the job has one."""
+    summary = os.environ.get("GITHUB_STEP_SUMMARY")
+    if summary:
+        with Path(summary).open("a", encoding="utf-8") as file:
+            file.write(f"{text}\n")
+
+
+def plan_commit(
+    root: Path, base: str | None, image: str | None, runner: Runner, folder: Path
+) -> buildplan.Plan | None:
+    """Plan the build of the commit checked out in `root`, write it to `folder`, and say it.
+
+    The change is what the commit changes from `base`, where the range left its
+    base. Unless a path asks for a whole build, the commit's own audit program,
+    which its Lean lint step built, reads the imports. Without a base, or with a
+    program that cannot read them, the build is whole. None when it could not be
+    planned, which it then says.
+    """
+    try:
+        if base is None:
+            plan = buildplan.whole("the range names no base to compare with")
+        elif not has_imports(root):
+            plan = buildplan.whole("this commit's audit program cannot read the imports")
+        else:
+            repository = Repository(root)
+            paths = [change.path for change in repository.changes(base, repository.resolve("HEAD"))]
+            if reasons := buildplan.full_reasons(paths):
+                plan = buildplan.Plan(full=reasons)
+            else:
+                written = f"{PLAN_MOUNT if image else folder}/{buildplan.IMPORTS_FILE}"
+                command = (*IMPORTS, "--root", "/work" if image else ".", "--out", written)
+                mounts = (f"{folder}:{PLAN_MOUNT}",)
+                if runner(build_command(root, image, command, mounts), root) != 0:
+                    raise buildplan.PlanError("the audit program could not read the imports")
+                imports = buildplan.read_imports(folder / buildplan.IMPORTS_FILE)
+                plan = buildplan.make_plan(paths, imports)
+    except (buildplan.PlanError, GitError, OSError) as error:
+        print(f"::error::The build could not be planned: {error}")
+        return None
+    buildplan.write_plan(plan, folder)
+    text = buildplan.describe(plan)
+    print(text)
+    add_to_summary(text)
+    return plan
+
+
+def audit_steps(
+    root: Path, image: str | None, plan: buildplan.Plan, folder: Path
+) -> list[tuple[str, tuple[str, ...]]]:
+    """Return the readers of a build, each with the name its failure goes by.
+
+    After a build of part of the package, each takes the plan's list of modules,
+    from the plan's folder, read-only.
+    """
+    listed: tuple[str, ...] = ()
+    mounts: tuple[str, ...] = ()
+    if not plan.whole:
+        listed = ("--modules", f"{PLAN_MOUNT if image else folder}/{buildplan.MODULES_FILE}")
+        mounts = (f"{folder}:{PLAN_MOUNT}:ro",)
+    return [
+        (name, build_command(root, image, (*command, *listed), mounts))
+        for name, command in (
+            ("kernel check", KERNEL_CHECK),
+            ("axiom audit", AXIOM_AUDIT),
+            ("compiled-code audit", CODE_AUDIT),
+        )
+    ]
+
+
+def build_and_read(
+    root: Path, image: str | None, runner: Runner, plan: buildplan.Plan, folder: Path
+) -> list[str]:
+    """Build a checkout as its plan says, then read the build as data; return what failed.
+
+    Where the package declares the audit program, the library folder must hold
+    only the package's compiled files, and after a build of part of the package,
+    exactly those of the modules the plan lists. Then Lean's kernel replays them,
+    the axiom audit and the compiled-code audit run, each once the one before
+    passed.
+    """
+    targets = () if plan.whole else ("Core", "Topics", *plan.targets)
+    if runner(build_command(root, image, (*LAKE_BUILD, *targets)), root) != 0:
+        return ["build"]
+    if not has_audit(root):
+        return []
+    problems = compiled.library_problems(root)
+    if not plan.whole:
+        problems += compiled.plan_problems(root, plan.modules)
+    if problems:
+        for problem in problems:
+            print(f"::error::{problem}")
+        return ["library folder"]
+    for name, command in audit_steps(root, image, plan, folder):
+        if runner(command, root) != 0:
+            return [name]
+    return []
+
+
+def check_tree(
+    root: Path, image: str | None, runner: Runner = run, base: str | None = None
+) -> list[str]:
     """Run the lint, the unit tests, the Lean lint, the build and its re-check in one checkout.
 
     The Lean lint reads the Lean files before anything builds them, and the build
-    runs only once it passed. After a build that passed, where the package declares
-    the audit program, the library folder must hold only the package's compiled
-    files, then Lean's kernel replays them and the axiom audit runs. Return what
-    failed.
+    runs only once it passed, as the commit's plan says (plan_commit, from `base`).
+    After a build that passed, the build is read as data (build_and_read). Return
+    what failed.
     """
     failed: list[str] = []
     if runner(LINT, root) != 0:
         failed.append("lint")
     failed.extend(f"unit tests in {name}" for name in run_tests(root, runner))
-    audit = has_audit(root)
     if not has_lake_package(root):
         print("::notice::No Lake package at this commit, so there is nothing to build.")
-    elif has_lint(root) and runner(build_command(root, image, LEAN_LINT), root) != 0:
-        failed.append("Lean lint")
-    elif runner(build_command(root, image), root) != 0:
-        failed.append("build")
-    elif audit and (problems := compiled.library_problems(root)):
-        for problem in problems:
-            print(f"::error::{problem}")
-        failed.append("library folder")
-    elif audit and runner(build_command(root, image, KERNEL_CHECK), root) != 0:
-        failed.append("kernel check")
-    elif audit and runner(build_command(root, image, AXIOM_AUDIT), root) != 0:
-        failed.append("axiom audit")
-    elif audit and runner(build_command(root, image, CODE_AUDIT), root) != 0:
-        failed.append("compiled-code audit")
-    return failed
+        return failed
+    if has_lint(root) and runner(build_command(root, image, LEAN_LINT), root) != 0:
+        return [*failed, "Lean lint"]
+    with tempfile.TemporaryDirectory(prefix="plan-") as temporary:
+        folder = Path(temporary)
+        plan = plan_commit(root, base, image, runner, folder)
+        if plan is None:
+            return [*failed, "build plan"]
+        return [*failed, *build_and_read(root, image, runner, plan, folder)]
+
+
+def range_base(root: Path, revisions: str) -> str | None:
+    """Return where a range BASE..HEAD left BASE: the merge base of the two, or None.
+
+    Each commit of the range is planned from there, so a commit's change is the
+    pull request's own up to it, whatever its base has done since.
+    """
+    first, separator, last = revisions.partition("..")
+    if not separator or not first or not last or last.startswith("."):
+        return None
+    try:
+        return Repository(root).merge_base(first, last)
+    except GitError:
+        return None
 
 
 def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) -> int:
@@ -201,6 +325,7 @@ def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) 
         )
         return 0
     failures = 0
+    base = range_base(root, revisions)
     with tempfile.TemporaryDirectory(prefix="replay-") as temporary:
         for commit in commits:
             subject = git(root, "log", "-n", "1", "--format=%s", commit).strip()
@@ -208,7 +333,8 @@ def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) 
             git(root, "worktree", "add", "--detach", "--quiet", str(tree), commit)
             try:
                 print(f"::group::{commit[:12]} {subject}")
-                failed = check_tree(tree, image, runner)
+                add_to_summary(f"#### {commit[:12]} {subject}\n")
+                failed = check_tree(tree, image, runner, base)
                 print("::endgroup::")
             finally:
                 git(root, "worktree", "remove", "--force", str(tree))

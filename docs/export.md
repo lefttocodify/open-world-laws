@@ -17,7 +17,7 @@ lake exe owl-export OUT --texts DIR --repo OWNER/NAME --commit SHA \
 
 It runs from the package root, and `lake exe` builds Core, the topics and the jurisdictions first. It prints how many cells it wrote, and each cell or file that failed, with the reason. It exits with 0 when every file was written, 1 when a cell or a file failed, and 2 when it was not understood or could not run. A cell that is in the folders and not in the files is always a failure.
 
-The code is in `OWL/Audit/Export/`: what runs in the interpreter in `Values.lean`, the one rule for every type in `Encode.lean`, the inputs in `Inputs.lean`, the topics and cells in `Cells.lean`, the files in `Files.lean`, and the program in `Main.lean`.
+The code is in `OWL/Audit/Export/`: what runs in the interpreter in `Values.lean`, the one rule for every type in `Encode.lean`, the inputs in `Inputs.lean`, the topics and cells in `Cells.lean`, the files in `Files.lean`, the run in `Run.lean`, and the program in `Main.lean`. `CellsMain.lean` is a second program, which runs given cells alone ([below](#the-export-of-given-cells)).
 
 ## Where it runs
 
@@ -28,9 +28,30 @@ The `data` job of the publish stage runs it after each merge, with `jobs.py data
 3. It runs the export in the build image with no network. The checkout is the working folder, so the build can write `.lake`; the mirror, the ledger and the points are read-only, and `OUT` is the only other folder it can write.
 4. It checks every file the export wrote against its contract with `owllib.exported`, and the upload job checks them again.
 
-The check stage's `build` job runs the same command on each pull request, after the build and the re-check, with the pull request's own code ([docs/ci.md](ci.md#the-check-stage)). So a cell whose files a contract does not allow fails before it merges, and does not stop the publish stage on `main`.
+The check stage's `build` job runs the same command after the build and the re-check, with the code of the commit it checks ([docs/ci.md](ci.md#the-check-stage)): after a push to `main`, in the merge queue, and on a pull request whose build is of the whole package, where it is the pull request's own code. On any other pull request, it runs the export of given cells instead, on the cells the plan marks ([below](#the-export-of-given-cells)). So a cell whose files a contract does not allow fails before it merges, and does not stop the publish stage on `main`.
 
 To run it the same way on your machine, without the image: `GITHUB_REPOSITORY=lefttocodify/open-world-laws python3 tools/ci/jobs.py data --out OUT --inputs INPUTS --cache ~/.cache/open-world-laws`, with `OUT` and `INPUTS` empty.
+
+## The export of given cells
+
+A pull request's build compiles only what its change can affect ([docs/ci.md](ci.md#what-a-pull-requests-build-compiles)), so `owl-export`, whose `lake exe` builds every jurisdiction first, cannot run after it without building the whole package. `owl-export-cells` runs the cells the build compiled whole, the cells the plan marks, and writes their files alone:
+
+```sh
+lake exe owl-export-cells OUT --cells FILE --texts DIR --repo OWNER/NAME --commit SHA \
+  [--ledger DIR --ledger-commit SHA] [--now YYYY-MM-DDTHH:MM:SSZ]
+```
+
+- `--cells`: a file that lists the folders of the cells to run, one a line, such as `OWL/World/ZZ/Cells/LaborMinimumWage`, as the plan's `cells.txt` gives them. A line that is not the folder of a cell of the package stops the program before it runs anything.
+- The other options are those of `owl-export`. It takes no `--claims` and no `--points`, which feed only the board.
+
+Its needs in the lakefile are Core and the topics, so `lake exe` builds those and nothing of the jurisdictions: each cell listed must have been built whole before, its `Local`, `Encoding`, `Cases` and every review's `Cases`, and a module of one with no compiled file fails the run. It loads Core, the topics and the modules of the cells listed, after it reads each of them as `owl-export` does ([What it runs](#what-it-runs)), runs each cell, and writes each cell's file under `cell/1`. It writes no board and no matrix, which count every cell: only the publish stage, which runs them all, writes those. It exits with 0 when it wrote the file of every cell listed, 1 when a cell or a file failed, and 2 when it was not understood or could not run.
+
+A cell's file can then differ from the one the publish stage writes in two ways, each of which the contract allows as an unknown:
+
+- **A need on a cell it did not run** reads as missing, as a need on a cell that is not merged does: the answer holds the fact blocker `cell:<id>` where the publish stage fills the answer in.
+- **A scope that only another cell or an interaction record makes known** reads as unknown, and the cell is then outside the total: it reads the delegations of the cells it runs, and loads no interaction record. The scope of a cell of an ISO 3166-1 entry is always known ([Choices](#choices)).
+
+`jobs.py data --plan` checks the files against `cell/1` alone, and fails on any other file. The log and the run summary name the cells it ran, or say that the plan marked none and it ran nothing, and name each file that reads a need as missing, or a scope as unknown, for want of a cell it did not run.
 
 ## What it runs
 

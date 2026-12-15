@@ -27,6 +27,7 @@ import jobs
 from owllib import (
     assignjob,
     assignments,
+    buildplan,
     claims,
     compiled,
     ledger,
@@ -871,9 +872,10 @@ class Recheck(Runner):
         self.assertEqual(len(self.commands), 1)
         self.assertIn(
             "::error::The kernel replay failed: Lean's kernel did not accept a compiled "
-            "declaration, a module has no compiled file, or a module imports one that the "
-            "replay does not check. It ended with exit status 1, after 9 s. The end of its "
-            "error output:%0Aerror: OWL.World.ZZ.Bad: (kernel) type mismatch",
+            "declaration, a module has no compiled file, a compiled module is not one the plan "
+            "lists, or a module imports one that the replay does not check. It ended with exit "
+            "status 1, after 9 s. The end of its error output:%0Aerror: OWL.World.ZZ.Bad: "
+            "(kernel) type mismatch",
             printed,
         )
 
@@ -895,9 +897,10 @@ class Recheck(Runner):
         status, printed = self.recheck()
         self.assertEqual(status, jobs.FAILED)
         self.assertIn(
-            "::error::The axiom audit failed: a declaration rests on another axiom, or a "
-            "module has no compiled file. It ended with exit status 1, after 1 s. The end of "
-            "its error output:%0Aerror: x depends on [sorryAx]",
+            "::error::The axiom audit failed: a declaration rests on another axiom, a module "
+            "has no compiled file, or a compiled module is not one the plan lists. It ended "
+            "with exit status 1, after 1 s. The end of its error output:%0Aerror: x depends on "
+            "[sorryAx]",
             printed,
         )
 
@@ -923,9 +926,9 @@ class Recheck(Runner):
         self.assertEqual(status, jobs.FAILED)
         self.assertIn(
             "::error::The compiled-code audit failed: a declaration is compiled from something "
-            "other than the definition the kernel checked, or a module has no compiled file. "
-            "It ended with exit status 1, after 1 s. The end of its error output:%0Aerror: "
-            "OWL.World.ZZ.X: x is compiled as y",
+            "other than the definition the kernel checked, a module has no compiled file, or a "
+            "compiled module is not one the plan lists. It ended with exit status 1, after 1 s. "
+            "The end of its error output:%0Aerror: OWL.World.ZZ.X: x is compiled as y",
             printed,
         )
 
@@ -1705,6 +1708,384 @@ class LedgerPush(Runner):
         self.assertEqual(parser.parse_args(["ledger-push", "--base", "b" * 40]).base, "b" * 40)
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             parser.parse_args(["data", "--out", "o", "--library", "a", "--built", "b"])
+
+
+CELL = "OWL/World/ZZ/Cells/LaborMinimumWage"
+TOPIC = "OWL/Topics/Labor/MinimumWage/V1.lean"
+
+
+def imports_of(*cells: str) -> dict[str, list[str]]:
+    """Return the imports of a package of Core, one topic and the given cells."""
+    files: dict[str, list[str]] = {"OWL/Core.lean": [], TOPIC: ["OWL/Core.lean"]}
+    for cell in cells:
+        files[f"{cell}/Local.lean"] = ["OWL/Core.lean", TOPIC]
+        files[f"{cell}/Encoding.lean"] = ["OWL/Core.lean", TOPIC, f"{cell}/Local.lean"]
+        files[f"{cell}/Cases.lean"] = [f"{cell}/Encoding.lean"]
+    return files
+
+
+class Plan(Runner):
+    """The plan of a build, with a stand-in for the audit program that reads the imports."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.main = owl_testing.init(self.place / "main")
+        self.files = {
+            "OWL/Core.lean": "-- Core\n",
+            TOPIC: "import OWL.Core\n",
+            f"{CELL}/Local.lean": "-- Local\n",
+            f"{CELL}/Encoding.lean": "-- Encoding\n",
+            f"{CELL}/Cases.lean": "-- Cases\n",
+            f"{CELL}/cell.toml": "id = 'ZZ:labor.minimum-wage'\n",
+            "docs/ci.md": "# CI\n",
+        }
+        self.base = owl_testing.commit(self.main, self.files, "base")
+        self.out = self.place / "plan"
+        self.commands: list[list[str]] = []
+
+    def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
+        """Stand in for the audit program: write the imports where the plan's folder is."""
+        del extra
+        self.commands.append(list(command))
+        write(
+            self.out / "imports.json",
+            json.dumps({"schema": "imports/1", "files": imports_of(CELL)}),
+        )
+        return 0
+
+    def plan(self, **options: Any) -> tuple[int, str]:  # noqa: ANN401
+        arguments = argparse.Namespace(
+            out=self.out,
+            image="owl-build",
+            main=None,
+            staged=None,
+            base=None,
+            checkout=self.main,
+            full=None,
+        )
+        for key, value in options.items():
+            setattr(arguments, key, value)
+        return quietly(jobs.command_plan, arguments, self.environ(), runner=self.runner)
+
+    def stage(self, changes: Mapping[str, str | None]) -> Path:
+        """Write main's files under OWL/ to a staged folder, with changes."""
+        staged = self.place / "staged"
+        for path, text in {**self.files, **changes}.items():
+            if path.startswith("OWL/") and text is not None:
+                write(staged / path, text)
+        return staged
+
+    def test_the_verdict_compares_mains_tree_with_the_staged_folder(self) -> None:
+        staged = self.stage({f"{CELL}/Encoding.lean": "-- Encoding, changed\n"})
+        status, printed = self.plan(main=self.main, staged=staged)
+        self.assertEqual(status, 0, printed)
+        [command] = self.commands
+        self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertEqual(
+            volumes(command), [f"{self.main}:/main:ro", f"{staged}:/work:ro", f"{self.out}:/plan"]
+        )
+        self.assertEqual(
+            command[command.index("owl-build") + 1 :],
+            [jobs.MAIN_AUDIT, "imports", "--root", "/work", "--out", "/plan/imports.json"],
+        )
+        plan = buildplan.read_plan(self.out)
+        self.assertEqual(plan.changed, (f"{CELL}/Encoding.lean",))
+        self.assertEqual(plan.cells, (CELL,))
+        summary = (self.place / "summary").read_text(encoding="utf-8")
+        self.assertIn("2 modules affected, 1 of them changed", summary)
+        self.assertIn(f"- {CELL}/Encoding.lean", summary)
+
+    def test_the_staged_folder_holding_main_s_files_builds_core_and_the_topics(self) -> None:
+        status, printed = self.plan(main=self.main, staged=self.stage({}))
+        self.assertEqual(status, 0, printed)
+        plan = buildplan.read_plan(self.out)
+        self.assertEqual((plan.affected, plan.targets, plan.cells), ((), (), ()))
+        self.assertEqual(plan.modules, ("OWL/Core.lean", TOPIC))
+
+    def test_the_check_stage_compares_its_commit_with_the_base(self) -> None:
+        owl_testing.commit(self.main, {f"{CELL}/cell.toml": "id = 'ZZ:labor.minimum-wage' \n"}, "c")
+        status, printed = self.plan(base=self.base)
+        self.assertEqual(status, 0, printed)
+        [command] = self.commands
+        self.assertEqual(volumes(command), [f"{self.main}:/work:ro", f"{self.out}:/plan"])
+        self.assertEqual(command[command.index("owl-build") + 1], jobs.OWN_AUDIT)
+        plan = buildplan.read_plan(self.out)
+        self.assertEqual(plan.affected, ())
+        self.assertEqual(plan.cells, (CELL,))
+        self.assertEqual(len(plan.targets), 3)
+
+    def test_a_path_that_asks_for_a_whole_build_reads_no_imports(self) -> None:
+        owl_testing.commit(self.main, {"lean-toolchain": "leanprover/lean4:v4.36.0\n"}, "c")
+        status, printed = self.plan(base=self.base)
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(self.commands, [])
+        self.assertTrue(buildplan.read_plan(self.out).whole)
+        self.assertIn("lean-toolchain: the Lean toolchain", printed)
+        self.assertFalse((self.out / buildplan.MODULES_FILE).exists())
+
+    def test_a_push_builds_the_whole_package(self) -> None:
+        status, printed = self.plan(full="a push to main")
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(self.commands, [])
+        self.assertEqual(buildplan.read_plan(self.out).full, ("a push to main",))
+
+    def test_a_program_that_cannot_read_the_imports_fails_the_plan(self) -> None:
+        staged = self.stage({f"{CELL}/Encoding.lean": "-- changed\n"})
+        arguments = argparse.Namespace(
+            out=self.out,
+            image="owl-build",
+            main=self.main,
+            staged=staged,
+            base=None,
+            checkout=self.main,
+            full=None,
+        )
+        status, printed = quietly(
+            jobs.command_plan, arguments, self.environ(), runner=lambda command, extra: 2
+        )
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("could not read the imports", printed)
+        self.assertFalse((self.out / buildplan.PLAN_FILE).exists())
+
+    def test_options_that_name_no_change_fail(self) -> None:
+        status, printed = self.plan()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("give --main with --staged, --base, or --full", printed)
+
+
+class PlannedBuild(Runner):
+    """The build, re-check and export after a plan of part of the package."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.staged = self.place / "lean"
+        self.planned = self.place / "plan"
+        self.plan = buildplan.make_plan(
+            [f"{CELL}/Encoding.lean"], imports_of(CELL, "OWL/World/ZZ/Cells/B")
+        )
+        buildplan.write_plan(self.plan, self.planned)
+        for module in self.plan.modules:
+            write(self.staged / compiled.compiled_file(module), f"compiled {module}\n")
+        self.commands: list[list[str]] = []
+
+    def reporter(self, command: Sequence[str]) -> jobs.Ended:
+        self.commands.append(list(command))
+        return jobs.Ended(0, 2.0, "")
+
+    def recheck(self, plan: Path | None) -> tuple[int, str]:
+        arguments = argparse.Namespace(main=None, staged=self.staged, image="owl-build", plan=plan)
+        return quietly(jobs.command_recheck, arguments, self.environ(), reporter=self.reporter)
+
+    def test_the_build_is_given_core_the_topics_and_the_targets(self) -> None:
+        commands: list[list[str]] = []
+
+        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
+            del extra
+            commands.append(list(command))
+            return 0
+
+        arguments = argparse.Namespace(staged=self.staged, image="owl-build", plan=self.planned)
+        status, printed = quietly(jobs.command_build, arguments, self.environ(), runner=runner)
+        self.assertEqual(status, 0, printed)
+        [command] = commands
+        self.assertEqual(
+            volumes(command), [f"{self.staged}:/work:ro", f"{self.staged}/.lake:/work/.lake"]
+        )
+        self.assertEqual(
+            command[command.index("owl-build") + 1 :],
+            ["lake", "build", "--wfail", "Core", "Topics", *self.plan.targets],
+        )
+        self.assertIn("the plan's 3 targets: 5 modules in all", printed)
+
+    def test_a_whole_plan_builds_the_whole_package(self) -> None:
+        buildplan.write_plan(buildplan.whole("a push to main"), self.planned)
+        commands: list[list[str]] = []
+
+        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
+            del extra
+            commands.append(list(command))
+            return 0
+
+        arguments = argparse.Namespace(staged=self.staged, image="owl-build", plan=self.planned)
+        quietly(jobs.command_build, arguments, self.environ(), runner=runner)
+        self.assertEqual(commands[0][-3:], ["lake", "build", "--wfail"])
+
+    def test_each_reader_is_given_the_plans_list_read_only(self) -> None:
+        status, printed = self.recheck(self.planned)
+        self.assertEqual(status, 0, printed)
+        self.assertIn("The build compiled the 5 modules its plan lists, and no other.", printed)
+        for command, word in zip(self.commands, ("kernel", "axioms", "code"), strict=True):
+            self.assertEqual(
+                volumes(command), [f"{self.staged}:/work:ro", f"{self.planned}:/plan:ro"]
+            )
+            self.assertEqual(
+                command[command.index("owl-build") + 1 :],
+                [jobs.OWN_AUDIT, word, "--modules", "/plan/modules.txt"],
+            )
+
+    def test_a_listed_module_with_no_compiled_file_fails_before_anything_reads(self) -> None:
+        (self.staged / compiled.compiled_file(f"{CELL}/Cases.lean")).unlink()
+        status, printed = self.recheck(self.planned)
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(self.commands, [])
+        self.assertIn(f"Cases.olean: missing, so the build left out {CELL}/Cases.lean", printed)
+
+    def test_a_compiled_file_the_plan_does_not_list_fails_before_anything_reads(self) -> None:
+        stray = "OWL/World/ZZ/Cells/B/Encoding.lean"
+        write(self.staged / compiled.compiled_file(stray), "compiled, and not planned\n")
+        audit = "OWL/Audit/Lint.lean"
+        write(self.staged / compiled.compiled_file(audit), "the audit's, outside the rule\n")
+        status, printed = self.recheck(self.planned)
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(self.commands, [])
+        self.assertIn(f"compiled for {stray}, which the build's plan does not list", printed)
+        self.assertNotIn(audit, printed)
+
+    def test_without_a_plan_the_readers_read_every_module(self) -> None:
+        write(self.staged / compiled.compiled_file("OWL/World/ZZ/Cells/B/Encoding.lean"), "x\n")
+        status, _ = self.recheck(None)
+        self.assertEqual(status, 0)
+        for command in self.commands:
+            self.assertNotIn("--modules", command)
+
+
+class PlannedData(Runner):
+    """The export of the cells a plan marks."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.root = self.place / "laws"
+        write(
+            self.root / "lakefile.toml",
+            '[[lean_exe]]\nname = "owl-export"\n\n[[lean_exe]]\nname = "owl-export-cells"\n',
+        )
+        self.out = self.place / "data"
+        self.planned = self.place / "plan"
+        self.commands: list[list[str]] = []
+        self.inputs = jobs.ExportInputs(self.place / "inputs" / "texts", REPOSITORY, HEAD)
+        self.written = {"needs": [], "scope_known": True}
+
+    def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
+        """Stand in for the export of given cells: write the cell example, changed."""
+        del extra
+        self.commands.append(list(command))
+        data = json.loads((EXAMPLES / "cell.json").read_text(encoding="utf-8"))
+        data.pop("fixture", None)
+        data.update(self.written)
+        write(self.out / "cells/ZZ/labor.minimum-wage.json", json.dumps(data))
+        return 0
+
+    def data(self, plan: buildplan.Plan, library: Path | None = None) -> tuple[int, str]:
+        buildplan.write_plan(plan, self.planned)
+        arguments = argparse.Namespace(
+            root=self.root,
+            out=self.out,
+            inputs=self.place / "inputs",
+            cache=str(self.place / "cache"),
+            image="owl-build",
+            library=library,
+            built=None,
+            plan=self.planned,
+        )
+        return quietly(
+            jobs.command_data,
+            arguments,
+            self.environ(),
+            runner=self.runner,
+            prepare=lambda root, into, cache, environ: self.inputs,
+        )
+
+    def marked(self) -> buildplan.Plan:
+        return buildplan.make_plan([f"{CELL}/cell.toml"], imports_of(CELL))
+
+    def test_the_marked_cells_alone_are_exported_and_checked(self) -> None:
+        status, printed = self.data(self.marked())
+        self.assertEqual(status, 0, printed)
+        [command] = self.commands
+        self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
+        self.assertIn(f"{self.planned}:/plan:ro", volumes(command))
+        self.assertEqual(
+            command[command.index("owl-build") + 1 :],
+            [
+                "lake",
+                "exe",
+                "owl-export-cells",
+                "/out",
+                "--texts",
+                "/texts",
+                "--cells",
+                "/plan/cells.txt",
+                "--repo",
+                REPOSITORY,
+                "--commit",
+                HEAD,
+            ],
+        )
+        self.assertIn("1 data files checked, 0 problems", printed)
+        self.assertEqual(self.outputs(), ["files=1"])
+        summary = (self.place / "summary").read_text(encoding="utf-8")
+        self.assertIn(f"- {CELL}", summary)
+        self.assertIn("No file reads a need as missing", summary)
+
+    def test_a_need_and_a_scope_this_export_could_not_know_are_said(self) -> None:
+        self.written = {"needs": ["ZZ:gov.judiciary.apex-court"], "scope_known": False}
+        status, printed = self.data(self.marked())
+        self.assertEqual(status, 0, printed)
+        summary = (self.place / "summary").read_text(encoding="utf-8")
+        self.assertIn(
+            "ZZ:labor.minimum-wage needs ZZ:gov.judiciary.apex-court, "
+            "which this export did not run",
+            summary,
+        )
+        self.assertIn("ZZ:labor.minimum-wage: its scope reads as unknown here", summary)
+
+    def test_no_cell_marked_runs_no_export(self) -> None:
+        status, printed = self.data(buildplan.make_plan(["docs/ci.md"], imports_of(CELL)))
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(self.commands, [])
+        self.assertEqual(self.outputs(), ["files=0"])
+        self.assertIn("No cell is marked", (self.place / "summary").read_text(encoding="utf-8"))
+
+    def test_a_board_from_the_export_of_cells_fails(self) -> None:
+        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
+            self.runner(command, extra)
+            write_examples(self.out)
+            return 0
+
+        buildplan.write_plan(self.marked(), self.planned)
+        arguments = argparse.Namespace(
+            root=self.root,
+            out=self.out,
+            inputs=self.place / "inputs",
+            cache=str(self.place / "cache"),
+            image="owl-build",
+            library=None,
+            built=None,
+            plan=self.planned,
+        )
+        status, printed = quietly(
+            jobs.command_data,
+            arguments,
+            self.environ(),
+            runner=runner,
+            prepare=lambda root, into, cache, environ: self.inputs,
+        )
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("board.json: not a cell's file", printed)
+
+    def test_a_partial_build_keeps_no_library(self) -> None:
+        status, printed = self.data(self.marked(), library=self.place / "library.tar")
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("keeps no library", printed)
+        self.assertEqual(self.commands, [])
+
+    def test_a_whole_plan_runs_the_whole_export(self) -> None:
+        status, printed = self.data(buildplan.whole("lakefile.toml: Lake's configuration"))
+        # The stand-in writes a cell's file and no board, which the whole export must write.
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("board.json is missing", printed)
+        self.assertIn("owl-export", self.commands[0])
+        self.assertNotIn("owl-export-cells", self.commands[0])
 
 
 if __name__ == "__main__":

@@ -5,11 +5,13 @@ from __future__ import annotations
 import contextlib
 import io
 import json
+import os
 import sys
 import tempfile
 import unittest
 from collections.abc import Callable, Sequence
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -319,6 +321,129 @@ class Replay(unittest.TestCase):
         self.assertEqual(failures, 0)
         self.assertEqual(runner.commands, [])
         self.assertIn("Replay skipped", output.getvalue())
+
+
+CELL = "OWL/World/ZZ/Cells/LaborMinimumWage"
+
+
+class PlannedReplay(unittest.TestCase):
+    """Each commit is built as its plan says, from where the range left its base."""
+
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name) / "repo"
+        self.root.mkdir()
+        self.git("init", "--quiet", "--initial-branch=main", str(self.root))
+        self.git("config", "user.name", "Ada Example")
+        self.git("config", "user.email", "ada@example.org")
+        self.git("config", "commit.gpgsign", "false")
+        self.base = self.commit(
+            {
+                "lakefile.toml": AUDIT_LAKEFILE,
+                checks.LINT_SOURCE: "-- the lint\n",
+                checks.IMPORTS_SOURCE: "-- the imports\n",
+                "OWL/Core.lean": "-- Core\n",
+                f"{CELL}/Encoding.lean": "import OWL.Core\n",
+                f"{CELL}/Cases.lean": f"import {CELL.replace('/', '.')}.Encoding\n",
+                "OWL/World/ZZ/Cells/Other/Encoding.lean": "import OWL.Core\n",
+            }
+        )
+        self.imports = {
+            "OWL/Core.lean": [],
+            f"{CELL}/Encoding.lean": ["OWL/Core.lean"],
+            f"{CELL}/Cases.lean": [f"{CELL}/Encoding.lean"],
+            "OWL/World/ZZ/Cells/Other/Encoding.lean": ["OWL/Core.lean"],
+            checks.LINT_SOURCE: [],
+            checks.IMPORTS_SOURCE: [],
+        }
+        self.commands: list[tuple[str, ...]] = []
+        self.plan_folder: Path | None = None
+        self.summary = Path(self.folder.name) / "summary"
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def git(self, *arguments: str) -> str:
+        return checks.git(self.root, *arguments)
+
+    def commit(self, files: dict[str, str]) -> str:
+        for name, text in files.items():
+            write(self.root / name, text)
+        self.git("add", "--all")
+        self.git("commit", "--quiet", "--message", "chore: change")
+        return self.git("rev-parse", "HEAD").strip()
+
+    def runner(self, command: Sequence[str], cwd: Path) -> int:
+        """Stand in for the tools: the audit reads the imports, the build compiles the plan."""
+        self.commands.append(tuple(command))
+        if tuple(command[:4]) == checks.IMPORTS:
+            out = Path(command[command.index("--out") + 1])
+            self.plan_folder = out.parent
+            out.write_text(json.dumps({"schema": "imports/1", "files": self.imports}))
+        elif tuple(command[:3]) == checks.LAKE_BUILD:
+            listed = (self.plan_folder or cwd) / "modules.txt"
+            modules = listed.read_text().split() if listed.exists() else ["OWL/Core.lean"]
+            for module in modules:
+                write(cwd / compiled.compiled_file(module), "compiled")
+        return 0
+
+    def check(self) -> list[str]:
+        with mock.patch.dict(os.environ, {"GITHUB_STEP_SUMMARY": str(self.summary)}):
+            return quietly(checks.check_tree, self.root, None, self.runner, self.base)
+
+    def test_a_cell_edited_builds_that_cell_and_reads_the_plans_list(self) -> None:
+        self.commit({f"{CELL}/Encoding.lean": "import OWL.Core\n-- changed\n"})
+        self.assertEqual(self.check(), [])
+        assert self.plan_folder is not None
+        listed = f"{self.plan_folder}/modules.txt"
+        self.assertEqual(
+            self.commands[2:],
+            [
+                (*checks.IMPORTS, "--root", ".", "--out", f"{self.plan_folder}/imports.json"),
+                (
+                    *checks.LAKE_BUILD,
+                    "Core",
+                    "Topics",
+                    f"{CELL}/Cases.lean",
+                    f"{CELL}/Encoding.lean",
+                ),
+                (*checks.KERNEL_CHECK, "--modules", listed),
+                (*checks.AXIOM_AUDIT, "--modules", listed),
+                (*checks.CODE_AUDIT, "--modules", listed),
+            ],
+        )
+        self.assertIn("2 modules affected, 1 of them changed", self.summary.read_text())
+
+    def test_a_compiled_module_outside_the_plan_fails_the_commit(self) -> None:
+        self.commit({f"{CELL}/Encoding.lean": "import OWL.Core\n-- changed\n"})
+        stray = "OWL/World/ZZ/Cells/Other/Encoding.lean"
+        write(self.root / compiled.compiled_file(stray), "compiled before")
+        self.assertEqual(self.check(), ["library folder"])
+        self.assertNotIn(checks.KERNEL_CHECK, [command[:4] for command in self.commands])
+
+    def test_a_change_to_the_tooling_builds_the_whole_package(self) -> None:
+        self.commit({"lakefile.toml": AUDIT_LAKEFILE + "\n"})
+        self.assertEqual(self.check(), [])
+        self.assertEqual(
+            self.commands[2:],
+            [checks.LAKE_BUILD, checks.KERNEL_CHECK, checks.AXIOM_AUDIT, checks.CODE_AUDIT],
+        )
+        self.assertIn("lakefile.toml: Lake's configuration", self.summary.read_text())
+
+    def test_a_commit_whose_audit_cannot_read_imports_builds_the_whole_package(self) -> None:
+        self.git("rm", "--quiet", checks.IMPORTS_SOURCE)
+        self.git("commit", "--quiet", "--message", "chore: an older audit")
+        self.assertEqual(self.check(), [])
+        self.assertIn(checks.LAKE_BUILD, self.commands)
+        self.assertIn("cannot read the imports", self.summary.read_text())
+
+    def test_the_range_is_planned_from_where_it_left_its_base(self) -> None:
+        head = self.commit({f"{CELL}/Encoding.lean": "-- changed\n"})
+        self.git("checkout", "--quiet", "-b", "later", self.base)
+        later = self.commit({"OWL/Core.lean": "-- Core, changed on main\n"})
+        self.assertEqual(checks.range_base(self.root, f"{later}..{head}"), self.base)
+        self.assertIsNone(checks.range_base(self.root, head))
+        self.assertIsNone(checks.range_base(self.root, f"{later}..."))
 
 
 if __name__ == "__main__":

@@ -49,10 +49,23 @@
         Print the label the image workflow writes on the image it publishes: the
         digest of the Dockerfile and lean-toolchain it was built from.
 
-    python3 tools/ci/jobs.py build --staged FOLDER --image IMAGE
+    python3 tools/ci/jobs.py plan --out FOLDER (--main FOLDER --staged FOLDER | --base REV
+            [--checkout FOLDER] | --full WHY) [--image IMAGE]
+        Plan the build of what a change can affect (owllib.buildplan), write the
+        plan to OUT, print it, and add it to the run summary: whether the build is
+        whole and why, or how many modules the change affects, with the first
+        twenty, and the cells it marks. For the verdict, the change is what the
+        staged folder holds under OWL/ that main's tree does not, byte for byte,
+        and main's audit program, built before any file of the pull request was
+        present, reads the staged files' imports, read-only. For the check stage,
+        it is what the checkout's commit changes from REV, and the checkout's own
+        program reads them. With --full, the build is whole, for that reason.
+
+    python3 tools/ci/jobs.py build --staged FOLDER --image IMAGE [--plan FOLDER]
         Build the folder with warnings as errors, in the image with no network.
         The folder is read-only to the build but for .lake, so its sources and
-        tooling stay as they were staged.
+        tooling stay as they were staged. With --plan, a plan of part of the
+        package, it builds Core, the topics and the plan's targets.
 
     python3 tools/ci/jobs.py mutants --main FOLDER --staged FOLDER --work FOLDER --image IMAGE
         The mutation check, on a review pull request. For each cell whose reviews
@@ -65,15 +78,20 @@
         failure. The log names each change and how it ended.
 
     python3 tools/ci/jobs.py recheck --staged FOLDER [--main FOLDER] --image IMAGE
+            [--plan FOLDER]
         Check what the build wrote, as data, in the image with no network, with
         both folders read-only. With --main, the compiled files of Core and the
         topics must be main's, byte for byte, when the pull request does not
         change them, and the audit program is the one main's checkout built.
-        Then Lean's kernel replays every compiled module but the audit's, one
-        module after another in a few processes at once (owl-audit kernel), and
-        the axiom audit walks every declaration. A step that fails says how its
-        program ended: the exit status, the signal that killed it, if any, and
-        the end of what it wrote to its error output.
+        With --plan, a plan of part of the package, each module the plan lists
+        must have its compiled file and no other module but the audit's may have
+        one. Then Lean's kernel replays every compiled module but the audit's, one
+        module after another in a few processes at once (owl-audit kernel), the
+        axiom audit walks every declaration and the compiled-code audit reads
+        what each is compiled from; after a plan of part of the package, each
+        reads the plan's list, read-only, and checks it again. A step that fails
+        says how its program ended: the exit status, the signal that killed it,
+        if any, and the end of what it wrote to its error output.
 
     python3 tools/ci/jobs.py pending
         Set the commit status "verdict" on the head of the pull request in the
@@ -99,7 +117,7 @@
         does nothing unless OWL_AUTOMERGE is "on", nor on a closed pull request.
 
     python3 tools/ci/jobs.py data --out FOLDER --inputs FOLDER --cache FOLDER [--image IMAGE]
-            [--library FILE | --built FILE]
+            [--library FILE | --built FILE | --plan FOLDER]
         Run the export into OUT, in the image with no network, where main's
         lakefile declares it, and check every file it wrote against its contract.
         First it fetches the text mirror's pinned commit into the cache, checks
@@ -111,7 +129,12 @@
         from the checkout. With --library, once every file passed, it writes the
         compiled library and the export program that the build left in .lake to
         FILE, a tar file. With --built, it writes those that such a file holds
-        into the checkout first, and runs the export program with no build.
+        into the checkout first, and runs the export program with no build. With
+        --plan, a plan of part of the package, it runs the export of the cells
+        the plan marks, owl-export-cells, which writes their files and no board
+        or matrix, checks those, and says in the log and the run summary which
+        cells it exported, or that it exported none, and each need it read as
+        missing and each scope it read as unknown for want of another cell.
 
     python3 tools/ci/jobs.py credit --export FOLDER --cache FOLDER [--no-fetch] [--dry-run]
         Record in the ledger each pull request merged into main that it does not
@@ -203,6 +226,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from owllib import (
     assignjob,
     assignments,
+    buildplan,
     claimjob,
     compiled,
     credit,
@@ -234,6 +258,8 @@ AUTOMERGE = "OWL_AUTOMERGE"
 ON = "on"
 INVITED_ONLY = "invited"
 EXPORT_PROGRAM = "owl-export"
+# The export of given cells, after a build of part of the package.
+EXPORT_CELLS_PROGRAM = "owl-export-cells"
 # What the data job keeps of a build for the second export: the compiled library, which the
 # export loads, and the export program itself.
 LIBRARY_PARTS = (".lake/build/lib/lean", f".lake/build/bin/{EXPORT_PROGRAM}")
@@ -613,15 +639,15 @@ def command_merge(
     return 0
 
 
-def has_export(root: Path) -> bool:
-    """Say whether main's lakefile declares the export program."""
+def has_export(root: Path, name: str = EXPORT_PROGRAM) -> bool:
+    """Say whether main's lakefile declares the export program, or the program `name`."""
     try:
         package = tomllib.loads((root / "lakefile.toml").read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError):
         return False
     programs = package.get("lean_exe", [])
     return isinstance(programs, list) and any(
-        isinstance(program, dict) and program.get("name") == EXPORT_PROGRAM for program in programs
+        isinstance(program, dict) and program.get("name") == name for program in programs
     )
 
 
@@ -844,6 +870,8 @@ STAGED_LIBRARY = "/work/.lake/build/lib/lean"
 # the check stage runs it, which runs the pull request's code anyway.
 OWN_AUDIT = "/work/.lake/build/bin/owl-audit"
 LIBRARY_PATHS = ("OWL/Core.lean", "OWL/Core/", "OWL/Topics/")
+# Where a container sees the folder of the build's plan (owllib.buildplan).
+PLAN_MOUNT = "/plan"
 # The tag the image workflow publishes from main, the label it writes on the image,
 # and the files that label digests: those the image is built from.
 PUBLISHED_TAG = "main"
@@ -909,9 +937,16 @@ def library_build_command(staged: Path, image: str | None) -> list[str]:
     return in_image(image, build_mounts(staged), ["lake", "build", "Core", "Topics"])
 
 
-def build_command(staged: Path, image: str | None) -> list[str]:
-    """Return the command that builds the staged files, with warnings as errors."""
-    return in_image(image, build_mounts(staged), ["lake", "build", "--wfail"])
+def build_command(
+    staged: Path, image: str | None, targets: Sequence[str] | None = None
+) -> list[str]:
+    """Return the command that builds the staged files, with warnings as errors.
+
+    Without `targets`, it builds the whole package; with them, Core, the topics
+    and those source paths, as a plan gives them (owllib.buildplan).
+    """
+    parts = [] if targets is None else ["Core", "Topics", *targets]
+    return in_image(image, build_mounts(staged), ["lake", "build", "--wfail", *parts])
 
 
 def lint_once(runner: Runner, command: Sequence[str]) -> int | None:
@@ -961,13 +996,142 @@ def command_lint(
     return FAILED if status is None else status
 
 
+def planned(arguments: argparse.Namespace) -> buildplan.Plan | None:
+    """Read the plan in the folder --plan names, or None without one.
+
+    Raises:
+        PlanError: the folder holds no plan that can be read.
+    """
+    folder = getattr(arguments, "plan", None)
+    return None if folder is None else buildplan.read_plan(folder)
+
+
+def partial(plan: buildplan.Plan | None) -> buildplan.Plan | None:
+    """Return a plan of part of the package, or None for a whole build."""
+    return None if plan is None or plan.whole else plan
+
+
 def command_build(
     arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
 ) -> int:
-    """Build the staged files with warnings as errors, where the build can write only `.lake`."""
+    """Build the staged files with warnings as errors, where the build can write only `.lake`.
+
+    With --plan, a build of part of the package builds what the plan lists.
+    """
     del environ
+    try:
+        plan = partial(planned(arguments))
+    except buildplan.PlanError as error:
+        print(f"::error::{annotation(str(error))}")
+        return FAILED
+    if plan is not None:
+        print(
+            f"Building Core, the topics and the plan's {len(plan.targets)} targets: "
+            f"{len(plan.modules)} modules in all."
+        )
+    targets = None if plan is None else plan.targets
     (arguments.staged / ".lake").mkdir(exist_ok=True)
-    return 0 if runner(build_command(arguments.staged, arguments.image), {}) == 0 else FAILED
+    status = runner(build_command(arguments.staged, arguments.image, targets), {})
+    return 0 if status == 0 else FAILED
+
+
+def main_imports_command(main: Path, staged: Path, out: Path, image: str | None) -> list[str]:
+    """Return the command that reads the staged files' imports with main's audit program.
+
+    The program was built in main's checkout before any file of the pull request
+    was present. The staged folder is read-only to it; it writes the plan's folder.
+    """
+    if image is None:
+        program = str(main / ".lake" / "build" / "bin" / "owl-audit")
+        return [
+            program,
+            "imports",
+            "--root",
+            str(staged),
+            "--out",
+            str(out / buildplan.IMPORTS_FILE),
+        ]
+    mounts = (f"{main}:/main:ro", f"{staged}:/work:ro", f"{out}:{PLAN_MOUNT}")
+    written = f"{PLAN_MOUNT}/{buildplan.IMPORTS_FILE}"
+    return in_image(image, mounts, [MAIN_AUDIT, "imports", "--root", "/work", "--out", written])
+
+
+def own_imports_command(checkout: Path, out: Path, image: str | None) -> list[str]:
+    """Return the command that reads a checkout's imports with the audit program it built.
+
+    The lint step built the program; the checkout is read-only to it. Only the
+    check stage runs it, which runs the pull request's code anyway.
+    """
+    if image is None:
+        program = str(checkout / ".lake" / "build" / "bin" / "owl-audit")
+        written = str(out / buildplan.IMPORTS_FILE)
+        return [program, "imports", "--root", str(checkout), "--out", written]
+    mounts = (f"{checkout}:/work:ro", f"{out}:{PLAN_MOUNT}")
+    written = f"{PLAN_MOUNT}/{buildplan.IMPORTS_FILE}"
+    return in_image(image, mounts, [OWN_AUDIT, "imports", "--root", "/work", "--out", written])
+
+
+def changed_paths(arguments: argparse.Namespace) -> tuple[list[str], list[str]]:
+    """Return the paths a change touches and the command that reads the head's imports.
+
+    With --main and --staged, for the verdict: main's tree against the staged
+    folder, under OWL/, byte for byte; the stage wrote main's files everywhere
+    else. With --base, for the check stage: the commit it names against the
+    checkout's.
+
+    Raises:
+        PlanError: the options name neither.
+        GitError: git cannot read the commits.
+    """
+    out, image = arguments.out, arguments.image
+    if arguments.staged is not None and arguments.main is not None:
+        repository = Repository(arguments.main)
+        base = buildplan.tree_files(repository, repository.resolve("HEAD"))
+        paths = buildplan.differing(base, buildplan.folder_files(arguments.staged))
+        return paths, main_imports_command(arguments.main, arguments.staged, out, image)
+    if arguments.base is not None and arguments.staged is None and arguments.main is None:
+        checkout = arguments.checkout
+        repository = Repository(checkout)
+        head = repository.resolve("HEAD")
+        paths = [
+            change.path for change in repository.changes(repository.resolve(arguments.base), head)
+        ]
+        return paths, own_imports_command(checkout, out, image)
+    raise buildplan.PlanError("give --main with --staged, --base, or --full")
+
+
+def command_plan(
+    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+) -> int:
+    """Plan the build of a change, write the plan to OUT, print it, and add it to the summary.
+
+    With --full, the build is whole, for the reason given. Otherwise the plan
+    comes from the paths the change touches (`changed_paths`) and, unless one of
+    them asks for a whole build, from the imports the audit program reads in the
+    head's headers (owllib.buildplan).
+    """
+    out: Path = arguments.out
+    try:
+        if arguments.full is not None:
+            plan = buildplan.whole(arguments.full)
+        else:
+            paths, imports = changed_paths(arguments)
+            if reasons := buildplan.full_reasons(paths):
+                plan = buildplan.Plan(full=reasons)
+            else:
+                out.mkdir(parents=True, exist_ok=True)
+                if runner(imports, {}) != 0:
+                    raise buildplan.PlanError("the audit program could not read the imports")
+                found = buildplan.read_imports(out / buildplan.IMPORTS_FILE)
+                plan = buildplan.make_plan(paths, found)
+    except (buildplan.PlanError, GitError, OSError) as error:
+        print(f"::error::The build could not be planned: {annotation(str(error))}")
+        return FAILED
+    buildplan.write_plan(plan, out)
+    text = buildplan.describe(plan)
+    print(text)
+    append(environ, "GITHUB_STEP_SUMMARY", f"### The build's plan\n\n{text}\n")
+    return 0
 
 
 Capturer = Callable[[Sequence[str]], mutants.Built]
@@ -1054,7 +1218,21 @@ def command_mutants(
     return 0
 
 
-def kernel_command(main: Path | None, staged: Path, image: str) -> list[str]:
+def plan_options(plan: Path | None, image: str | None) -> tuple[tuple[str, ...], list[str]]:
+    """Return the mount of a plan's folder, read-only, and the option that names its list.
+
+    Without a plan, there is neither, and a reader reads every module of the package.
+    """
+    if plan is None:
+        return (), []
+    if image is None:
+        return (), ["--modules", str(plan / buildplan.MODULES_FILE)]
+    return (f"{plan}:{PLAN_MOUNT}:ro",), ["--modules", f"{PLAN_MOUNT}/{buildplan.MODULES_FILE}"]
+
+
+def kernel_command(
+    main: Path | None, staged: Path, image: str, plan: Path | None = None
+) -> list[str]:
     """Return the command that replays the staged compiled files through Lean's kernel.
 
     The audit program's `kernel` command replays every declaration of each compiled
@@ -1064,35 +1242,44 @@ def kernel_command(main: Path | None, staged: Path, image: str) -> list[str]:
     lookup of compiled files then reads memory that another module's replay has
     freed, so it dies of a segmentation fault on some runs. With `main`, it is
     main's program; without it, the checkout's own. Both folders are read-only.
+    With `plan`, the folder of a plan of part of the package, it reads the
+    modules the plan lists, read-only too (`plan_options`).
     """
-    if main is None:
-        return in_image(image, (f"{staged}:/work:ro",), [OWN_AUDIT, "kernel"])
-    return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, "kernel"])
+    return audit_command(main, staged, image, "kernel", plan)
 
 
-def audit_command(main: Path | None, staged: Path, image: str, audit: str) -> list[str]:
+def audit_command(
+    main: Path | None, staged: Path, image: str, audit: str, plan: Path | None = None
+) -> list[str]:
     """Return the command that runs one of the audits over the staged build, read-only.
 
     With `main`, it is main's program, built before any file of the pull request
     was present, in a folder the build never saw; without it, the checkout's own.
+    With `plan`, it reads the modules the plan lists (`plan_options`).
     """
+    mounts, listed = plan_options(plan, image)
     if main is None:
-        return in_image(image, (f"{staged}:/work:ro",), [OWN_AUDIT, audit])
-    return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro"), [MAIN_AUDIT, audit])
+        return in_image(image, (f"{staged}:/work:ro", *mounts), [OWN_AUDIT, audit, *listed])
+    command = [MAIN_AUDIT, audit, *listed]
+    return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro", *mounts), command)
 
 
-def axioms_command(main: Path | None, staged: Path, image: str) -> list[str]:
+def axioms_command(
+    main: Path | None, staged: Path, image: str, plan: Path | None = None
+) -> list[str]:
     """Return the command that runs the axiom audit over the staged build, read-only."""
-    return audit_command(main, staged, image, "axioms")
+    return audit_command(main, staged, image, "axioms", plan)
 
 
-def code_command(main: Path | None, staged: Path, image: str) -> list[str]:
+def code_command(
+    main: Path | None, staged: Path, image: str, plan: Path | None = None
+) -> list[str]:
     """Return the command that runs the compiled-code audit over the staged build, read-only.
 
     The audit refuses a declaration that is compiled from anything but the
     definition the kernel checked: the data export runs compiled code.
     """
-    return audit_command(main, staged, image, "code")
+    return audit_command(main, staged, image, "code", plan)
 
 
 @dataclass(frozen=True)
@@ -1215,7 +1402,7 @@ class BuildReader:
     other status but 0. `passed` is said with the seconds it took.
     """
 
-    command: Callable[[Path | None, Path, str], list[str]]
+    command: Callable[[Path | None, Path, str, Path | None], list[str]]
     failed: str
     stopped: str
     passed: str
@@ -1226,27 +1413,48 @@ BUILD_READERS = (
     BuildReader(
         kernel_command,
         "The kernel replay failed: Lean's kernel did not accept a compiled"
-        " declaration, a module has no compiled file, or a module imports one"
-        " that the replay does not check.",
+        " declaration, a module has no compiled file, a compiled module is not"
+        " one the plan lists, or a module imports one that the replay does not"
+        " check.",
         "The kernel replay could not run to its end.",
         "Lean's kernel replayed every compiled declaration in {:.0f} s.",
     ),
     BuildReader(
         axioms_command,
-        "The axiom audit failed: a declaration rests on another axiom, or a"
-        " module has no compiled file.",
+        "The axiom audit failed: a declaration rests on another axiom, a"
+        " module has no compiled file, or a compiled module is not one the plan"
+        " lists.",
         "The axiom audit could not run to its end.",
         "The axiom audit read the compiled package in {:.0f} s.",
     ),
     BuildReader(
         code_command,
         "The compiled-code audit failed: a declaration is compiled from something"
-        " other than the definition the kernel checked, or a module has no"
-        " compiled file.",
+        " other than the definition the kernel checked, a module has no compiled"
+        " file, or a compiled module is not one the plan lists.",
         "The compiled-code audit could not run to its end.",
         "The compiled-code audit read the compiled package in {:.0f} s.",
     ),
 )
+
+
+def plan_failed(plan: buildplan.Plan, staged: Path) -> bool:
+    """Print where the build did not compile exactly what its plan lists; say whether it did not.
+
+    Each listed module must have its compiled file, and no other module but the
+    audit's may have one (compiled.plan_problems).
+    """
+    problems = compiled.plan_problems(staged, plan.modules)
+    for problem in problems:
+        print(f"::error::{annotation(problem)}")
+    if problems:
+        print(
+            "::error::The build did not compile exactly the modules its plan lists, so "
+            "nothing reads them."
+        )
+        return True
+    print(f"The build compiled the {len(plan.modules)} modules its plan lists, and no other.")
+    return False
 
 
 def command_recheck(
@@ -1254,17 +1462,27 @@ def command_recheck(
 ) -> int:
     """Check what the build wrote, as data, with programs it could not reach.
 
-    First the library folder (library_failed). Then Lean's kernel replays every
-    compiled module but the audit's, the axiom audit walks every declaration, and
-    the compiled-code audit reads what each declaration is compiled from: BUILD_READERS,
-    each run only once the one before it passed.
+    First the library folder (library_failed), and after a build of part of the
+    package, whether it compiled exactly what its plan lists (plan_failed). Then
+    Lean's kernel replays every compiled module but the audit's, the axiom audit
+    walks every declaration, and the compiled-code audit reads what each
+    declaration is compiled from: BUILD_READERS, each run only once the one before
+    it passed, and each given the plan's list, which it checks again itself.
     """
     del environ
     main, staged, image = arguments.main, arguments.staged, arguments.image
+    try:
+        plan = partial(planned(arguments))
+    except buildplan.PlanError as error:
+        print(f"::error::{annotation(str(error))}")
+        return FAILED
     if library_failed(main, staged):
         return FAILED
+    if plan is not None and plan_failed(plan, staged):
+        return FAILED
+    folder = None if plan is None else arguments.plan
     for reader in BUILD_READERS:
-        ended = reporter(reader.command(main, staged, image))
+        ended = reporter(reader.command(main, staged, image, folder))
         if ended.status != 0:
             say_failure(reader.failed if ended.status == 1 else reader.stopped, ended)
             return FAILED
@@ -1341,9 +1559,75 @@ def command_image_label(arguments: argparse.Namespace, environ: Mapping[str, str
     return 0
 
 
-def report_files(folder: Path) -> exported.Report:
+def export_cells_command(
+    root: Path, out: Path, image: str | None, inputs: ExportInputs, plan: Path
+) -> list[str]:
+    """Return the command that runs the export of the cells a plan marks, into `out`.
+
+    As `export_command`, in the image with no network, with the plan's folder
+    read-only too. It reads no points, which feed only the board it does not write.
+    """
+    listed = (
+        str(plan / buildplan.CELLS_FILE)
+        if image is None
+        else f"{PLAN_MOUNT}/{buildplan.CELLS_FILE}"
+    )
+    named = ["--cells", listed, "--repo", inputs.repo, "--commit", inputs.commit]
+    program = ["lake", "exe", EXPORT_CELLS_PROGRAM]
+    has_ledger = inputs.ledger is not None and inputs.ledger_commit is not None
+    if image is None:
+        ledger = ["--ledger", str(inputs.ledger), "--ledger-commit", str(inputs.ledger_commit)]
+        return [
+            *program,
+            str(out),
+            "--texts",
+            str(inputs.texts),
+            *named,
+            *(ledger if has_ledger else []),
+        ]
+    volumes = [
+        f"{root}:/work",
+        f"{out}:/out",
+        f"{inputs.texts}:/texts:ro",
+        f"{plan}:{PLAN_MOUNT}:ro",
+    ]
+    ledger = []
+    if has_ledger:
+        volumes.append(f"{inputs.ledger}:/ledger:ro")
+        ledger = ["--ledger", "/ledger", "--ledger-commit", str(inputs.ledger_commit)]
+    return in_image(image, volumes, [*program, "/out", "--texts", "/texts", *named, *ledger])
+
+
+def cell_notes(folder: Path) -> list[str]:
+    """Say where the files of the export of given cells, in `folder`, may not be Publish's.
+
+    A need on a cell the export did not run reads as missing, and a scope that only
+    another cell's delegation or an interaction record makes known reads as unknown.
+    The files have passed their check before they are read here.
+    """
+    written: dict[str, dict[str, Any]] = {}
+    for path in sorted((folder / "cells").rglob("*.json")):
+        data = json.loads(path.read_text(encoding="utf-8"))
+        written[str(data["cell"])] = data
+    notes: list[str] = []
+    for cell, data in sorted(written.items()):
+        missing = [str(need) for need in data.get("needs", []) if need not in written]
+        if missing:
+            notes.append(
+                f"{cell} needs {', '.join(missing)}, which this export did not run: its file "
+                "reads that answer as missing, as for a cell not written yet."
+            )
+        if data.get("scope_known") is False:
+            notes.append(
+                f"{cell}: its scope reads as unknown here. Only another cell's delegation or an "
+                "interaction record can make it known, and this export ran neither."
+            )
+    return notes
+
+
+def report_files(folder: Path, *, cells_only: bool = False) -> exported.Report:
     """Check the data files in a folder against their contracts, and print what was found."""
-    report = exported.check(folder)
+    report = exported.check(folder, cells_only=cells_only)
     for problem in report.problems:
         print(f"::error::{problem}")
     print(f"{report.files} data files checked, {len(report.problems)} problems")
@@ -1413,16 +1697,11 @@ def unpack_library(archive: Path, root: Path) -> None:
         raise InputError(f"{archive} cannot be read: {error}") from error
 
 
-def command_data(
-    arguments: argparse.Namespace,
-    environ: Mapping[str, str],
-    runner: Runner = run,
-    prepare: Preparer = prepare_inputs,
-) -> int:
-    """Run the export where main declares it, and check the files it wrote.
+def data_refused(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int | None:
+    """Return the status of a data job that runs no export, having said why; None when it runs one.
 
-    The step output `files` says how many files passed, for the upload job: 0 when
-    there is no export yet, or when a file failed.
+    It runs none when OUT is not empty, when main's lakefile declares no export
+    yet, which is no failure, or when no cache for the mirror is named.
     """
     arguments.out.mkdir(parents=True, exist_ok=True)
     if any(arguments.out.iterdir()):
@@ -1439,6 +1718,31 @@ def command_data(
         print("jobs.py data: name the mirror's cache with --cache or OWL_CACHE")
         append(environ, "GITHUB_OUTPUT", "files=0\n")
         return FAILED
+    return None
+
+
+def command_data(
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    runner: Runner = run,
+    prepare: Preparer = prepare_inputs,
+) -> int:
+    """Run the export where main declares it, and check the files it wrote.
+
+    The step output `files` says how many files passed, for the upload job: 0 when
+    there is no export yet, or when a file failed. After a build of part of the
+    package, it runs the export of the cells the plan marks (`export_cells`).
+    """
+    if (refused := data_refused(arguments, environ)) is not None:
+        return refused
+    try:
+        plan = partial(planned(arguments))
+    except buildplan.PlanError as error:
+        print(f"::error::{annotation(str(error))}")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    if plan is not None:
+        return export_cells(arguments, environ, plan, runner, prepare)
     try:
         if arguments.built is not None:
             unpack_library(arguments.built, arguments.root)
@@ -1458,6 +1762,67 @@ def command_data(
     passed = report.passed and kept(arguments)
     append(environ, "GITHUB_OUTPUT", f"files={report.files if passed else 0}\n")
     return 0 if passed else FAILED
+
+
+def export_cells(
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    plan: buildplan.Plan,
+    runner: Runner,
+    prepare: Preparer,
+) -> int:
+    """Run the export of the cells a plan of part of the package marks, and check their files.
+
+    The build compiled those cells whole, and nothing of the other places, so the
+    export writes their files alone: no board and no matrix, which count every
+    cell. It says in the log and the run summary which cells it exported, or that
+    it exported none, and where a file may differ from the one Publish writes
+    (`cell_notes`). It keeps no compiled library: the build compiled part of it.
+    """
+    if arguments.library is not None or arguments.built is not None:
+        print("::error::A build of part of the package keeps no library and runs no kept one.")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    if not plan.cells:
+        told = "No cell is marked, so the export ran on none and wrote no file."
+        print(told)
+        append(environ, "GITHUB_STEP_SUMMARY", f"### The export\n\n{told}\n")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return 0
+    if not has_export(arguments.root, EXPORT_CELLS_PROGRAM):
+        print(f"::error::The lakefile declares no {EXPORT_CELLS_PROGRAM}.")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    try:
+        inputs = prepare(arguments.root, arguments.inputs, Path(arguments.cache), environ)
+    except (InputError, pin.PinError) as error:
+        print(f"::error::{error}")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    print(inputs.describe())
+    command = export_cells_command(
+        arguments.root, arguments.out, arguments.image, inputs, arguments.plan
+    )
+    if runner(command, {}) != 0:
+        print(f"::error::{EXPORT_CELLS_PROGRAM} failed")
+        append(environ, "GITHUB_OUTPUT", "files=0\n")
+        return FAILED
+    report = report_files(arguments.out, cells_only=True)
+    lines = [
+        f"The export ran the {len(plan.cells)} cells the plan marks, and wrote no board or matrix:"
+    ]
+    lines += [f"- {cell}" for cell in buildplan.shown(plan.cells)]
+    notes = cell_notes(arguments.out) if report.passed else []
+    if notes:
+        lines += ["", "Where a file may read otherwise than the one Publish writes:"]
+        lines += [f"- {note}" for note in notes]
+    elif report.passed:
+        lines += ["", "No file reads a need as missing, or a scope as unknown, for want of a cell."]
+    text = "\n".join(lines)
+    print(text)
+    append(environ, "GITHUB_STEP_SUMMARY", f"### The export\n\n{text}\n")
+    append(environ, "GITHUB_OUTPUT", f"files={report.files if report.passed else 0}\n")
+    return 0 if report.passed else FAILED
 
 
 def command_upload(
@@ -1762,9 +2127,19 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
     image.set_defaults(handler=command_image)
     label = jobs.add_parser("image-label", help="print the label of the image main publishes")
     label.set_defaults(handler=command_image_label)
+    plan = jobs.add_parser("plan", help="plan the build of what a change can affect")
+    plan.add_argument("--out", type=Path, required=True, help="the folder to write the plan to")
+    plan.add_argument("--image", help="read the imports in this image, with no network")
+    plan.add_argument("--main", type=Path, help="main's checkout, with its audit program")
+    plan.add_argument("--staged", type=Path, help="the staged files, compared with main's")
+    plan.add_argument("--base", help="the commit the checkout's is compared with")
+    plan.add_argument("--checkout", type=Path, default=ROOT, help="the checkout, with --base")
+    plan.add_argument("--full", metavar="WHY", help="build the whole package, for this reason")
+    plan.set_defaults(handler=command_plan)
     build = jobs.add_parser("build", help="build the staged files, which only .lake is written to")
     build.add_argument("--staged", type=Path, required=True, help="the staged files")
     build.add_argument("--image", required=True, help="the build image")
+    build.add_argument("--plan", type=Path, help="the folder of the build's plan")
     build.set_defaults(handler=command_build)
     mutate = jobs.add_parser("mutants", help="change copies of each reviewed cell, and build each")
     mutate.add_argument("--main", type=Path, required=True, help="main's checkout, with its build")
@@ -1776,6 +2151,7 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
     recheck.add_argument("--main", type=Path, help="main's checkout, with its audit program")
     recheck.add_argument("--staged", type=Path, required=True, help="the built files")
     recheck.add_argument("--image", required=True, help="the build image")
+    recheck.add_argument("--plan", type=Path, help="the folder of the build's plan")
     recheck.set_defaults(handler=command_recheck)
     pending = jobs.add_parser("pending", help="mark the verdict pending before it is judged")
     pending.set_defaults(handler=command_pending)
@@ -1798,6 +2174,7 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         "--cache", default=os.environ.get("OWL_CACHE", ""), help="where to keep the mirror"
     )
     data.add_argument("--image", help="run the export in this image, with no network")
+    data.add_argument("--plan", type=Path, help="the folder of the build's plan")
     kept = data.add_mutually_exclusive_group()
     kept.add_argument(
         "--library", type=Path, help="keep the compiled library and export program in this file"

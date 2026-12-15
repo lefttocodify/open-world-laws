@@ -9,7 +9,9 @@ that rests on any other axiom is a finding: the axiom behind an unfinished proof
 `native_decide` adds to trust compiled code, or one that a file declares itself.
 
 The audit loads the compiled environment of every module under `OWL/` except its own (`OWL.Audit`),
-and checks every declaration that one of those modules defines. A declaration belongs to the module
+and checks every declaration that one of those modules defines. With `--modules FILE`, the modules
+are the ones a build of part of the package was to compile, and each compiled module must be one of
+them (`modulesToRead`). A declaration belongs to the module
 that defines it, whatever its name, so a declaration outside the `OWL` namespace, a private one and
 one that Lean generates are all checked.
 
@@ -20,8 +22,8 @@ mention each other, such as an inductive type and its constructors, are grouped 
 algorithm), so each gets the axioms of its whole group, and each group is walked once.
 
 The audit prints the axioms of every theorem with a doc comment, which every case has, then the
-totals. Its exit status is 1 when a module has no compiled file or a declaration rests on another
-axiom, and 0 otherwise.
+totals. Its exit status is 1 when a module has no compiled file, when a compiled module is not
+listed, or when a declaration rests on another axiom, and 0 otherwise.
 -/
 
 namespace OWL.Audit
@@ -102,19 +104,10 @@ def axiomsOf (env : Environment) (names : Array Name) : Array (Name × Array Nam
   let walked := Id.run ((names.forM (walk env)).run {}) |>.2
   names.map fun n => (n, walked.axioms.getD n #[])
 
-/-- Run the axiom audit from the package root, print what it finds and return the exit status. -/
-def runAxioms : IO UInt32 := do
-  let modules ← packageModules
-  if modules.isEmpty then
-    IO.eprintln s!"error: no module in {sourceFolder}/; run owl-audit from the package root"
-    return 1
-  let missing ← uncompiled modules
-  for m in missing do
-    IO.eprintln s!"error: {m.name} ({m.source}) has no compiled file, {m.compiled}: \
-      the build left it out"
-  unless missing.isEmpty do
-    IO.eprintln s!"{missing.size} of {modules.size} modules have no compiled file"
-    return 1
+/-- Run the axiom audit from the package root, over every module of the package or, with `list`,
+the modules it names, print what it finds and return the exit status. -/
+def runAxioms (list : Option System.FilePath := none) : IO UInt32 := do
+  let some modules ← modulesToRead list | return 1
   let checked := (modules.filter (!isAudit ·.name)).map (·.name)
   let env ← loadModules checked
   let names := env.header.moduleNames

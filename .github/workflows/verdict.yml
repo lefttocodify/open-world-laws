@@ -115,20 +115,32 @@ jobs:
           path: ${{ runner.temp }}/lint/lint-report.json
           if-no-files-found: ignore
           retention-days: 7
+      # Only once the lint passed: main's code plans the build of what the pull
+      # request can affect, from main's tree and the staged folder, compared
+      # byte for byte under OWL/, and from the imports main's audit program,
+      # built before the pull request was fetched, reads in the staged headers,
+      # read-only. The plan is kept in a folder the build never mounts.
+      - name: Plan the build from what the pull request changes, with main's program
+        run: >-
+          python3 tools/ci/jobs.py plan --main "$PWD" --staged "$RUNNER_TEMP/lean"
+          --out "$RUNNER_TEMP/plan" --image owl-build
       # The staged folder is read-only to the build, but for its .lake: the
       # sources, the lakefile and the audit's sources stay as they were staged.
-      - name: Build the package with warnings as errors, with no network
-        run: python3 tools/ci/jobs.py build --staged "$RUNNER_TEMP/lean" --image owl-build
+      - name: Build what the plan lists with warnings as errors, with no network
+        run: >-
+          python3 tools/ci/jobs.py build --staged "$RUNNER_TEMP/lean" --image owl-build
+          --plan "$RUNNER_TEMP/plan"
       # Compiling Lean can run code, so what the build wrote is read again as
       # data, from read-only folders: Core's and the topics' compiled files must
-      # be main's when the pull request leaves them alone, Lean's kernel replays
-      # every compiled module, and main's audit, built before the pull request was
+      # be main's when the pull request leaves them alone, the build must have
+      # compiled exactly the modules the plan lists, Lean's kernel replays every
+      # compiled module, and main's audit, built before the pull request was
       # fetched, walks every declaration's axioms and reads what each is compiled
       # from.
       - name: Check the compiled files again with Lean's kernel and main's audit, with no network
         run: >-
           python3 tools/ci/jobs.py recheck --main "$PWD" --staged "$RUNNER_TEMP/lean"
-          --image owl-build
+          --image owl-build --plan "$RUNNER_TEMP/plan"
 
   mutants:
     name: mutants
