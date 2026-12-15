@@ -1026,8 +1026,9 @@ def command_build(
         return FAILED
     if plan is not None:
         print(
-            f"Building Core, the topics and the plan's {len(plan.targets)} targets: "
-            f"{len(plan.modules)} modules in all."
+            f"Building Core, the topics and the plan's "
+            f"{check_base.counted(len(plan.targets), 'target', 'targets')}: "
+            f"{check_base.counted(len(plan.modules), 'module', 'modules')} in all."
         )
     targets = None if plan is None else plan.targets
     (arguments.staged / ".lake").mkdir(exist_ok=True)
@@ -1453,7 +1454,8 @@ def plan_failed(plan: buildplan.Plan, staged: Path) -> bool:
             "nothing reads them."
         )
         return True
-    print(f"The build compiled the {len(plan.modules)} modules its plan lists, and no other.")
+    modules = check_base.counted(len(plan.modules), "module", "modules")
+    print(f"The build compiled the {modules} its plan lists, and no other.")
     return False
 
 
@@ -1630,7 +1632,9 @@ def report_files(folder: Path, *, cells_only: bool = False) -> exported.Report:
     report = exported.check(folder, cells_only=cells_only)
     for problem in report.problems:
         print(f"::error::{problem}")
-    print(f"{report.files} data files checked, {len(report.problems)} problems")
+    files = check_base.counted(report.files, "data file", "data files")
+    problems = check_base.counted(len(report.problems), "problem", "problems")
+    print(f"{files} checked, {problems}")
     return report
 
 
@@ -1808,9 +1812,8 @@ def export_cells(
         append(environ, "GITHUB_OUTPUT", "files=0\n")
         return FAILED
     report = report_files(arguments.out, cells_only=True)
-    lines = [
-        f"The export ran the {len(plan.cells)} cells the plan marks, and wrote no board or matrix:"
-    ]
+    cells = check_base.counted(len(plan.cells), "cell", "cells")
+    lines = [f"The export ran the {cells} the plan marks, and wrote no board or matrix:"]
     lines += [f"- {cell}" for cell in buildplan.shown(plan.cells)]
     notes = cell_notes(arguments.out) if report.passed else []
     if notes:
