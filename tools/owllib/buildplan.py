@@ -47,6 +47,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
+from owllib.checks.base import counted
 from owllib.gitdata import REGULAR, Repository
 
 SOURCES = "OWL"
@@ -430,25 +431,34 @@ def describe(plan: Plan) -> str:
     """Say, in Markdown, whether the build is whole and why, or what it compiles."""
     if plan.whole:
         return "\n".join(["Full build, because of:", *(f"- {line}" for line in shown(plan.full))])
+    modules = counted(len(plan.modules), "module", "modules")
     if plan.affected:
+        affected = counted(len(plan.affected), "module", "modules")
+        changed = (
+            "the one that changed"
+            if len(plan.affected) == len(plan.changed) == 1
+            else f"{len(plan.changed)} of them changed"
+        )
+        targets = counted(len(plan.targets), "more target", "more targets")
         lines = [
-            f"Partial build: {len(plan.affected)} modules affected, {len(plan.changed)} of them "
-            f"changed. It compiles Core, the topics and {len(plan.targets)} more targets, "
-            f"{len(plan.modules)} modules in all."
+            f"Partial build: {affected} affected, {changed}. It compiles Core, the topics and "
+            f"{targets}, {modules} in all."
         ]
         lines += [f"- {line}" for line in shown(plan.affected)]
     elif plan.targets:
+        targets = counted(len(plan.targets), "module", "modules")
+        cells = "cell" if len(plan.cells) == 1 else "cells"
         lines = [
-            f"Partial build: no module affected. It compiles Core, the topics and the "
-            f"{len(plan.targets)} modules of the marked cells, {len(plan.modules)} modules in all."
+            f"Partial build: no module affected. It compiles Core, the topics and the {targets} "
+            f"of the marked {cells}, {modules} in all."
         ]
     else:
         lines = [
-            f"Partial build: no module affected. It compiles Core and the topics only, "
-            f"{len(plan.modules)} modules."
+            f"Partial build: no module affected. It compiles Core and the topics only, {modules}."
         ]
     if plan.cells:
-        lines.append(f"{len(plan.cells)} cells marked, built whole and exported:")
+        marked = counted(len(plan.cells), "cell", "cells")
+        lines.append(f"{marked} marked, built whole and exported:")
         lines += [f"- {line}" for line in shown(plan.cells)]
     else:
         lines.append("No cell is marked, so the export writes no file.")

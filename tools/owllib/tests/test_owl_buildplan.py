@@ -369,6 +369,32 @@ class Described(unittest.TestCase):
         self.assertIn("no module affected", text)
         self.assertIn("Core and the topics only, 4 modules", text)
 
+    def test_one_module_affected_is_the_one_that_changed(self) -> None:
+        plan = buildplan.make_plan([QUERY], package())
+        [first, *rest] = buildplan.describe(plan).splitlines()
+        self.assertEqual(
+            first,
+            "Partial build: 1 module affected, the one that changed. It compiles Core, the "
+            f"topics and 1 more target, {len(plan.modules)} modules in all.",
+        )
+        self.assertEqual(rest, [f"- {QUERY}", "No cell is marked, so the export writes no file."])
+
+    def test_one_cell_marked(self) -> None:
+        plan = buildplan.make_plan([f"{ZZ_AGE}/Cases.lean"], package())
+        lines = buildplan.describe(plan).splitlines()
+        self.assertIn("1 module affected, the one that changed", lines[0])
+        self.assertIn("the topics and 3 more targets", lines[0])
+        self.assertEqual(lines[2:], ["1 cell marked, built whole and exported:", f"- {ZZ_AGE}"])
+
+    def test_the_modules_of_one_marked_cell_or_of_several(self) -> None:
+        one = buildplan.describe(buildplan.make_plan([f"{ZZ_AGE}/cell.toml"], package()))
+        self.assertIn("the 3 modules of the marked cell, 7 modules in all.", one)
+        self.assertIn("1 cell marked", one)
+        paths = [f"{ZZ_AGE}/cell.toml", f"{ES_WAGE}/cell.toml"]
+        two = buildplan.describe(buildplan.make_plan(paths, package()))
+        self.assertIn("the 7 modules of the marked cells, 11 modules in all.", two)
+        self.assertIn("2 cells marked", two)
+
 
 if __name__ == "__main__":
     unittest.main()
