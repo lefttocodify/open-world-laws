@@ -16,13 +16,15 @@ The topic `tax.corporate-income-rate`.
   with a surcharge of 5.5 per cent of the tax is 15.825 per cent.
 - Silence: where no tax on the income of companies is charged at this tier, the answer is
   `noRule`. Where the law leaves the rate to the tiers below, it is `delegated` to `.below`.
-- Checklist: none. Rates for banks, for small companies and for other kinds of company are
-  exceptions in the cell's rule.
-- Left out of version 1: minimum taxes, including a minimum on the profit of large groups;
-  special regimes for sectors, zones or kinds of income; taxes on the income of companies at other
-  tiers, which those tiers' cells answer; taxes withheld on dividends; and a tax charged only when
-  profit is distributed, which a cell answers with its rate on the profit distributed, before the
-  tax, and notes.
+- Checklist: none. A rate the law sets for a kind of company, by what the company is or does, its
+  sector included, as for banks, for small companies or for the oil and gas sector, is an exception
+  in the cell's rule, like the rate of any other class the law treats differently.
+- Left out of version 1: minimum taxes, including a minimum on the profit of large groups; special
+  regimes for zones and for kinds of income, which turn on where the company works or on what its
+  income is, not on what the company is or does; taxes on the income of companies at other tiers,
+  which those tiers' cells answer; taxes withheld on dividends; and a tax charged only when profit
+  is distributed, which a cell answers with its rate on the profit distributed, before the tax, and
+  notes.
 -/
 
 namespace OWL.Topics.Tax.CorporateIncomeRate.V1
