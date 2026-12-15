@@ -56,4 +56,6 @@ abbrev topic : Topic :=
     standard := standardWorker
     Answer := Answer }
 
+-- A CI timing test adds this line, and its pull request is closed without merging.
+
 end OWL.Topics.Labor.MinimumWage.V1
