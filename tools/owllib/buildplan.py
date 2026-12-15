@@ -426,29 +426,40 @@ def shown(items: Sequence[str]) -> list[str]:
     return [*items[:SHOWN], *([f"and {more} more"] if more > 0 else [])]
 
 
+def counted(number: int, noun: str) -> str:
+    """Return a number with its noun, singular for one: "1 cell", "0 cells", "2 cells"."""
+    return f"{number} {noun}" if number == 1 else f"{number} {noun}s"
+
+
 def describe(plan: Plan) -> str:
     """Say, in Markdown, whether the build is whole and why, or what it compiles."""
     if plan.whole:
         return "\n".join(["Full build, because of:", *(f"- {line}" for line in shown(plan.full))])
+    modules = counted(len(plan.modules), "module")
     if plan.affected:
+        changed = (
+            "the one that changed"
+            if len(plan.affected) == len(plan.changed) == 1
+            else f"{len(plan.changed)} of them changed"
+        )
         lines = [
-            f"Partial build: {len(plan.affected)} modules affected, {len(plan.changed)} of them "
-            f"changed. It compiles Core, the topics and {len(plan.targets)} more targets, "
-            f"{len(plan.modules)} modules in all."
+            f"Partial build: {counted(len(plan.affected), 'module')} affected, {changed}. It "
+            f"compiles Core, the topics and {counted(len(plan.targets), 'more target')}, "
+            f"{modules} in all."
         ]
         lines += [f"- {line}" for line in shown(plan.affected)]
     elif plan.targets:
+        cells = "cell" if len(plan.cells) == 1 else "cells"
         lines = [
             f"Partial build: no module affected. It compiles Core, the topics and the "
-            f"{len(plan.targets)} modules of the marked cells, {len(plan.modules)} modules in all."
+            f"{counted(len(plan.targets), 'module')} of the marked {cells}, {modules} in all."
         ]
     else:
         lines = [
-            f"Partial build: no module affected. It compiles Core and the topics only, "
-            f"{len(plan.modules)} modules."
+            f"Partial build: no module affected. It compiles Core and the topics only, {modules}."
         ]
     if plan.cells:
-        lines.append(f"{len(plan.cells)} cells marked, built whole and exported:")
+        lines.append(f"{counted(len(plan.cells), 'cell')} marked, built whole and exported:")
         lines += [f"- {line}" for line in shown(plan.cells)]
     else:
         lines.append("No cell is marked, so the export writes no file.")

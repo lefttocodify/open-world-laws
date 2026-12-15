@@ -1897,6 +1897,19 @@ class PlannedBuild(Runner):
         )
         self.assertIn("the plan's 3 targets: 5 modules in all", printed)
 
+    def test_one_target_and_one_module_take_the_singular(self) -> None:
+        query = "OWL/Queries/ZZ/MinimumWage.lean"
+        plan = buildplan.Plan(
+            changed=(query,), affected=(query,), targets=(query,), modules=(query,)
+        )
+        buildplan.write_plan(plan, self.planned)
+        arguments = argparse.Namespace(staged=self.staged, image="owl-build", plan=self.planned)
+        status, printed = quietly(
+            jobs.command_build, arguments, self.environ(), runner=lambda command, extra: 0
+        )
+        self.assertEqual(status, 0, printed)
+        self.assertIn("the plan's 1 target: 1 module in all.", printed)
+
     def test_a_whole_plan_builds_the_whole_package(self) -> None:
         buildplan.write_plan(buildplan.whole("a push to main"), self.planned)
         commands: list[list[str]] = []
@@ -2021,9 +2034,12 @@ class PlannedData(Runner):
                 HEAD,
             ],
         )
-        self.assertIn("1 data files checked, 0 problems", printed)
+        self.assertIn("1 data file checked, 0 problems", printed)
         self.assertEqual(self.outputs(), ["files=1"])
         summary = (self.place / "summary").read_text(encoding="utf-8")
+        self.assertIn(
+            "The export ran the 1 cell the plan marks, and wrote no board or matrix:", summary
+        )
         self.assertIn(f"- {CELL}", summary)
         self.assertIn("No file reads a need as missing", summary)
 
