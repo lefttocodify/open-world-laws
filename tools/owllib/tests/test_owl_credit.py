@@ -29,6 +29,9 @@ AUTHOR = Account(9000000001, "aa-author")
 READER = Account(9000000002, "aa-reader")
 ASKER = Account(9000000004, "aa-asker")
 MAINTAINER = Account(9000000005, "aa-maintainer")
+CODEOWNERS = ".github/CODEOWNERS"
+# The code owners when the author is a maintainer: GitHub matches a login without regard to case.
+OWNERS = "# The maintainers.\n*   @AA-Author @aa-maintainer\n"
 PUBLISHER = "Office of Legislation"
 WAGE_ACT = SnapshotKey("AA", "wage-act/3", "2026-01-01", "en")
 LEAVE_ACT = SnapshotKey("AA", "leave-act/2", "2026-01-01", "en")
@@ -199,6 +202,23 @@ class History(unittest.TestCase):
         )
         return shas
 
+    def merge_read(self, number: int, model: str = "Model Two") -> dict[str, str]:
+        """Merge the cell, written with Model One, and then its dual-model reading by its
+        author with the given model; return the two merge commits by name."""
+        cell = self.merge(
+            number,
+            "cell",
+            cell_files(CELL),
+            "feat(AA:labor.minimum-wage): the rate\n\nAssisted-by: Example Agent (Model One)\n",
+        )
+        read = self.merge(
+            number + 1,
+            "review",
+            review_files("1", "dual-model"),
+            f"test(AA:labor.minimum-wage): a dual-model reading\n\nAssisted-by: Agent ({model})\n",
+        )
+        return {"cell": cell, "read": read}
+
     def start_ledger(self) -> str:
         """Create the ledger branch with no history and no file, and return its commit."""
         start = git(self.root, "commit-tree", EMPTY_TREE, "-m", "ledger: start").strip()
@@ -344,16 +364,108 @@ class TestEachKind(History):
         )
         self.assertNotEqual(shas["cell"], first["sources_commit"])
 
-    def test_a_dual_model_reading_gives_no_level(self) -> None:
-        self.merge(2, "cell", cell_files(CELL), "feat: the cell")
-        self.merge(3, "review", review_files("1", "dual-model"), "test: a dual-model reading")
+    def test_a_dual_model_reading_with_no_model_gives_no_level(self) -> None:
+        self.merge(2, "maintenance", {CODEOWNERS: "* @aa-author\n"}, "chore: the owners")
+        self.merge(3, "cell", cell_files(CELL), "feat: the cell")
+        self.merge(4, "review", review_files("1", "dual-model"), "test: a dual-model reading")
         self.start_ledger()
         credit.write(self.root, self.placed(), self.reading())
         record = self.files()[ledger.path_for(CELL)]
         self.assertEqual(
             [entry["role"] for entry in record["contributors"]], ["author", "second-model"]
         )
+        self.assertIs(record["contributors"][-1]["raises"], False)
         self.assertEqual((record["level"], record["revisions"][0]["level"]), ("L1", "L1"))
+
+    def test_a_maintainers_dual_model_reading_with_another_model_reaches_l2(self) -> None:
+        self.merge(2, "maintenance", {CODEOWNERS: OWNERS}, "chore: the owners")
+        self.merge_read(3)
+        self.start_ledger()
+        credit.write(self.root, self.placed(), self.reading())
+        record = self.files()[ledger.path_for(CELL)]
+        reading = record["contributors"][-1]
+        self.assertEqual(
+            (reading["role"], reading["model"], reading["raises"]),
+            ("second-model", "Model Two", True),
+        )
+        self.assertEqual((record["level"], record["revisions"][0]["level"]), ("L2", "L2"))
+
+    def test_only_an_account_codeowners_names_before_the_reading_raises_it(self) -> None:
+        cases = {
+            "not named": ("* @aa-maintainer\n", None),
+            "named after": (None, OWNERS),
+            "named in a comment": ("# @aa-author\n* @aa-maintainer\n", None),
+            "a same model": (OWNERS, None),
+        }
+        for name, (before, after) in cases.items():
+            with self.subTest(name):
+                # Each case starts from a main of its own.
+                self.tearDown()
+                self.setUp()
+                if before is not None:
+                    self.merge(2, "maintenance", {CODEOWNERS: before}, "chore: the owners")
+                model = "Model One" if name == "a same model" else "Model Two"
+                self.merge_read(3, model)
+                if after is not None:
+                    self.merge(9, "maintenance", {CODEOWNERS: after}, "chore: the owners")
+                self.start_ledger()
+                credit.write(self.root, self.placed(), self.reading())
+                record = self.files()[ledger.path_for(CELL)]
+                self.assertIs(record["contributors"][-1]["raises"], False)
+                self.assertEqual(record["level"], "L1")
+
+    def test_a_reading_recorded_before_the_rule_is_decided_once(self) -> None:
+        self.merge(2, "maintenance", {CODEOWNERS: OWNERS}, "chore: the owners")
+        shas = self.merge_read(3)
+        self.start_ledger()
+        credit.write(self.root, self.placed(), self.reading())
+        path = ledger.path_for(CELL)
+        old = self.files()[path]
+        # As a run before the rule recorded it: the reading says nothing, and raises nothing.
+        del old["contributors"][-1]["raises"]
+        old["revisions"][0]["level"] = old["level"] = "L1"
+        before = ledger.commit(self.root, {path: old}, "ledger: as recorded before")
+        dry = credit.write(self.root, self.placed(), self.reading(), dry_run=True)
+        assert dry is not None
+        line = f"{CELL}, revision 1, read in {shas['read'][:12]}: raises it to L2"
+        self.assertEqual(dry.readings, [line])
+        self.assertEqual((dry.base, dry.tip), (before, before))
+        self.assertIn(f"- Dual-model readings to decide: 1\n  - {line}\n", credit.summary(dry))
+        written = credit.write(self.root, self.placed(), self.reading())
+        assert written is not None
+        self.assertEqual(written.readings, [line])
+        self.assertEqual(written.result.recorded, [])
+        last = git(self.root, "log", "-1", "--format=%s", ledger.BRANCH).strip()
+        self.assertEqual(last, credit.DECIDED)
+        record = self.files()[path]
+        self.assertIs(record["contributors"][-1]["raises"], True)
+        self.assertEqual((record["level"], record["revisions"][0]["level"]), ("L2", "L2"))
+        again = credit.write(self.root, self.placed(), self.reading())
+        assert again is not None
+        self.assertEqual((again.readings, again.tip), ([], written.tip))
+
+    def test_a_reading_whose_merge_main_does_not_list_stays_undecided(self) -> None:
+        self.merge(2, "maintenance", {CODEOWNERS: OWNERS}, "chore: the owners")
+        shas = self.merge_read(3)
+        self.start_ledger()
+        credit.write(self.root, self.placed(), self.reading())
+        path = ledger.path_for(CELL)
+        old = self.files()[path]
+        del old["contributors"][-1]["raises"]
+        old["revisions"][0]["level"] = old["level"] = "L1"
+        before = ledger.commit(self.root, {path: old}, "ledger: as recorded before")
+        self.pulls = [pull for pull in self.pulls if pull["merge_commit_sha"] != shas["read"]]
+        written = credit.write(self.root, self.placed(), self.reading())
+        assert written is not None
+        self.assertEqual(
+            written.readings,
+            [
+                f"{CELL}, revision 1, read in {shas['read'][:12]}: its merge is not among "
+                "main's merges, so undecided"
+            ],
+        )
+        self.assertEqual(written.tip, before)
+        self.assertNotIn("raises", self.files()[path]["contributors"][-1])
 
     def test_a_cross_read_by_the_cells_author_gives_no_level(self) -> None:
         self.merge(2, "cell", cell_files(CELL), "feat: the cell")

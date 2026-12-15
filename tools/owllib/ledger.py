@@ -16,9 +16,11 @@ Each merge gives a new cell file from the old one:
   read it. Where the export read the cell at a later commit, because a later merge
   changed it before its revision was recorded, the revision names that commit;
 - a review keeps the revision and raises its level: to L2 when the reviewer did not
-  write the revision, and to L3 when that reviewer is a named expert. It records again
-  whether the revision settles some answer, since a need another cell fills can change
-  that;
+  write the revision, and to L3 when that reviewer is a named expert. A dual-model
+  reading raises it to L2 when its account was a maintainer and its model differs from
+  every writer's, which the entry records when the reading merges (`raises`); any other
+  raises nothing. A review records again whether the revision settles some answer, since
+  a need another cell fills can change that;
 - a check against a newer mirror commit moves only the freshness fields.
 
 A merged source guide or interaction record adds an entry to its jurisdiction's file,
@@ -32,7 +34,9 @@ maintainer's command (owllib.ledgerjob):
 - an entry of a jurisdiction's file, such as an importer.
 
 After each export, the firsts the board shows are recorded once (`new_firsts`), so that a
-later change to the board never takes one away.
+later change to the board never takes one away. A dual-model reading recorded before its
+entry said whether it raises its revision is decided once, by the same rule, before the
+merges of the next run (`readings_decided`).
 
 The repository's owner creates the branch, with no history, and protects it so that only
 the project's GitHub App can push to it (docs/opening.md). Until it exists, the writer has
@@ -43,9 +47,10 @@ from __future__ import annotations
 
 import copy
 import json
+import re
 import subprocess
 import tempfile
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -69,14 +74,24 @@ CHANGES = (NEW, "refresh", "amendment", "migration")
 REVIEWER = "reviewer"
 EXPERT = "expert"
 SECOND_MODEL = "second-model"
-"""The credit of a dual-model reading: a second model's blind cases, run from the author's
-account. It gives no level; the export marks the cell `dual-model` from it."""
+"""The credit of a dual-model reading: a second model's blind cases, run from the account of
+a writer of the cell. It raises its revision to L2 only where its entry says so (`RAISES`);
+the export marks the cell `dual-model` from it either way."""
+RAISES = "raises"
+"""The key of a dual-model reading's entry that says whether it raises its revision to L2:
+true when its account was a maintainer, named in .github/CODEOWNERS on main before it
+merged, and its model differs from every writer's (`other_model`). The trusted stage
+decides it when it records the reading. An entry without it raises nothing."""
 # The roles whose holder wrote a revision, and so cannot cross-read it.
 WRITERS = frozenset({"author", "refresher", "fixer"})
 ROLES = frozenset(
     {*WRITERS, REVIEWER, EXPERT, "importer", "transcriber", SECOND_MODEL},
 )
 REVIEWS = frozenset({REVIEWER, EXPERT, SECOND_MODEL})
+# The level each review gives the revision it raises.
+GIVES = {REVIEWER: L2, SECOND_MODEL: L2, EXPERT: L3}
+# A word of a model's name, as the rule for a dual-model reading compares names.
+WORD_RE = re.compile(r"[A-Za-z0-9]+")
 REASONS = ("invented-source", "hidden-gap", "other")
 OPEN, UPHELD, REJECTED = "open", "upheld", "rejected"
 FIRST_DONE, COMPLETES_COUNTRY, COMPLETES_TOPIC = (
@@ -119,12 +134,18 @@ class Account:
 
 @dataclass(frozen=True)
 class Credit:
-    """One entry of credit that a merge brings: who did what, with which tools."""
+    """One entry of credit that a merge brings: who did what, with which tools.
+
+    `maintainer` says, for a dual-model reading, whether its account was a maintainer when
+    it merged, as the trusted stage read it; with the models, it decides whether the
+    reading raises its revision.
+    """
 
     role: str
     account: Account
     agent: str | None = None
     model: str | None = None
+    maintainer: bool = False
 
 
 @dataclass(frozen=True)
@@ -271,23 +292,91 @@ def writers(record: Mapping[str, Any], revision: int) -> set[int]:
     }
 
 
-def level_of(record: Mapping[str, Any], revision: int) -> str:
-    """Return the level a revision reached: from the reviews of it that still stand.
+def model_words(model: str | None) -> tuple[str, ...]:
+    """Return the words of a model's name, as the rule for a dual-model reading compares them.
 
-    A cross-read counts only when its account did not write the revision; an expert's
-    review reaches L3. Since a level never goes down, this is the level that each
-    review in turn raised it to, unless one was withdrawn.
+    They are its runs of ASCII letters and digits, lowercased. A model with no word is not
+    recorded.
+    """
+    return tuple(word.lower() for word in WORD_RE.findall(model or ""))
+
+
+def may_be_same(one: Sequence[str], other: Sequence[str]) -> bool:
+    """Say whether two models' words may name one model.
+
+    They may when the words of one are a contiguous run of the other's, equal included, as
+    `claude opus 5 5` is of `claude code with claude opus 5 5`.
+    """
+    short, long = sorted((tuple(one), tuple(other)), key=len)
+    return any(long[at : at + len(short)] == short for at in range(len(long) - len(short) + 1))
+
+
+def writers_up_to(record: Mapping[str, Any], revision: int) -> list[Mapping[str, Any]]:
+    """Return the writers' entries of a cell up to a revision.
+
+    They are those of the revision, and those of each earlier revision that was not
+    withdrawn.
+    """
+    kept = {
+        entry["revision"]
+        for entry in record["revisions"]
+        if entry["revision"] == revision
+        or (entry["revision"] < revision and entry["withdrawn"] is None)
+    }
+    return [
+        entry
+        for entry in record["contributors"]
+        if entry["role"] in WRITERS and entry["revision"] in kept
+    ]
+
+
+def other_model(record: Mapping[str, Any], revision: int, model: str | None) -> bool:
+    """Say whether a dual-model reading's model differs from every writer's, as its rule reads it.
+
+    The writers are those of the cell up to the revision read (`writers_up_to`). It does
+    when the reading's model is recorded, the revision has a writer, every writer's model
+    is recorded, and none of them may be the reading's (`may_be_same`). Where a model is
+    not recorded, it does not: the rule fails closed.
+    """
+    words = model_words(model)
+    counted = writers_up_to(record, revision)
+    if not words or not any(entry["revision"] == revision for entry in counted):
+        return False
+    for entry in counted:
+        theirs = model_words(entry["model"])
+        if not theirs or may_be_same(words, theirs):
+            return False
+    return True
+
+
+def raising(record: Mapping[str, Any], revision: int) -> list[Mapping[str, Any]]:
+    """Return the reviews of a revision that stand and raise its level, in the order they came.
+
+    A cross-read raises it to L2 and an expert's review to L3, when its account did not
+    write the revision. A dual-model reading raises it to L2 when its entry says so
+    (`RAISES`), as the trusted stage decided when it recorded it.
     """
     wrote = writers(record, revision)
-    level = L1
+    found: list[Mapping[str, Any]] = []
     for entry in record["contributors"]:
         if entry["revision"] != revision or entry["withdrawn"] is not None:
             continue
-        if entry["account"]["account_id"] in wrote:
-            continue
-        reached = {REVIEWER: L2, EXPERT: L3}.get(entry["role"], L1)
-        level = max(level, reached, key=LEVELS.index)
-    return level
+        if entry["role"] == SECOND_MODEL:
+            if entry.get(RAISES) is True:
+                found.append(entry)
+        elif entry["role"] in (REVIEWER, EXPERT) and entry["account"]["account_id"] not in wrote:
+            found.append(entry)
+    return found
+
+
+def level_of(record: Mapping[str, Any], revision: int) -> str:
+    """Return the level a revision reached: from the reviews of it that stand and raise it.
+
+    Since a level never goes down, this is the level that each review in turn raised it
+    to, unless one was withdrawn.
+    """
+    reached = [GIVES[entry["role"]] for entry in raising(record, revision)]
+    return max(reached, key=LEVELS.index, default=L1)
 
 
 def current(record: Mapping[str, Any]) -> Mapping[str, Any]:
@@ -362,6 +451,24 @@ def _dispute_problems(record: Mapping[str, Any]) -> list[str]:
     return found
 
 
+def _reading_problems(record: Mapping[str, Any]) -> list[str]:
+    found: list[str] = []
+    for entry in record["contributors"]:
+        if RAISES not in entry:
+            continue
+        where = f"the {entry['role']} entry of {entry['commit']}"
+        if entry["role"] != SECOND_MODEL:
+            found.append(
+                f"{where} says whether it raises a level, which only a dual-model reading says"
+            )
+        elif entry[RAISES] and not other_model(record, entry["revision"], entry["model"]):
+            found.append(
+                f"{where} raises revision {entry['revision']}, but its model is not recorded, "
+                "or a writer's is not, or may be the same as a writer's"
+            )
+    return found
+
+
 def _first_problems(record: Mapping[str, Any]) -> list[str]:
     found: list[str] = []
     revisions = {entry["revision"]: entry for entry in record["revisions"]}
@@ -419,6 +526,7 @@ def problems(record: Mapping[str, Any]) -> list[str]:
         *found,
         *_source_problems(revisions),
         *_withdrawal_problems(record),
+        *_reading_problems(record),
         *_dispute_problems(record),
         *_first_problems(record),
     ]
@@ -641,9 +749,12 @@ def record(previous: Mapping[str, Any] | None, merge: Merge) -> Record:
     else:
         number = reviewed(before, merge)
         review_due = None if before is None else before["review_due"]
-    contributors += [
-        contributor(credit, number, merge.merged_at, merge.commit) for credit in merge.credits
-    ]
+    known = {"revisions": revisions, "contributors": contributors}
+    for credit in merge.credits:
+        entry = contributor(credit, number, merge.merged_at, merge.commit)
+        if credit.role == SECOND_MODEL:
+            entry[RAISES] = credit.maintainer and other_model(known, number, credit.model)
+        contributors.append(entry)
     return checked_record(
         relevelled(
             {
@@ -661,6 +772,38 @@ def record(previous: Mapping[str, Any] | None, merge: Merge) -> Record:
             }
         )
     )
+
+
+def undecided_readings(record: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    """Return the dual-model readings of a cell's file that do not say if they raise a level."""
+    return [
+        entry
+        for entry in record["contributors"]
+        if entry["role"] == SECOND_MODEL and RAISES not in entry
+    ]
+
+
+def readings_decided(
+    previous: Mapping[str, Any], maintainer: Callable[[Mapping[str, Any]], bool | None]
+) -> Record:
+    """Return a cell's file with each dual-model reading that said nothing of its level decided.
+
+    Each revision's level is worked out again. `maintainer` says whether the account of a
+    reading's entry was a maintainer when the reading merged, or None where that cannot be
+    read: such a reading stays undecided, and raises nothing. The rule is the one `record`
+    applies to a reading as it merges.
+
+    Raises:
+        LedgerError: the file or the result breaks a rule.
+    """
+    after = checked_record(copy.deepcopy(dict(previous)))
+    for entry in after["contributors"]:
+        if entry["role"] != SECOND_MODEL or RAISES in entry:
+            continue
+        was = maintainer(entry)
+        if was is not None:
+            entry[RAISES] = was and other_model(after, entry["revision"], entry["model"])
+    return checked_record(relevelled(after))
 
 
 def checked(previous: Mapping[str, Any], texts_commit: str, at: str) -> Record:

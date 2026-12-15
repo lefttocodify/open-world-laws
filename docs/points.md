@@ -9,7 +9,7 @@ Points go to the GitHub account that submitted the work. The ledger names it by 
 | Rule | Points | For | Paid when |
 | --- | --- | --- | --- |
 | `cell` | 10 | Writing a cell: to the author of its first revision | That revision, or a later one, is settled at L2 |
-| `cross_read` | 15 | The cross-read that takes a revision to L2: to its reviewer | That revision, or a later one, is settled at L2 |
+| `cross_read` | 15 | The first cross-read of a revision by someone who did not write it: to its reviewer | That revision, or a later one, is settled at L2, and not before the day of the cross-read |
 | `refresh` | 5 | A refresh: to its writer | Its revision, or a later one, is settled at L2 |
 | `amendment` | 5 | An amendment: to its writer | Its revision, or a later one, is settled at L2 |
 | `scan` | 5 | Extra, to a cell's author, where its first revision cites a text that exists only as scans, typed out (`official-transcribed`) | With the cell |
@@ -20,19 +20,19 @@ Points go to the GitHub account that submitted the work. The ledger names it by 
 | `interaction_record` | 5 | An interaction record: to its writer | It merges |
 | `importer` | 30 | A publisher's importer in the text mirror: once for each publisher of a jurisdiction, to its writer | The first revision that cites a text of that publisher, fetched after the importer merged, is settled at L2 |
 
-A revision is settled at L2 when a cross-read by someone who did not write it takes it to L2, or an expert's review takes it to L3, and some answer it gives, on some day, is settled: determined, not applicable, no rule or delegated. A cell with gaps for some days or some parts counts in full. A revision whose every answer is undetermined is not settled, and its work waits until a later revision is settled at L2.
+A revision is settled at L2 when a cross-read by someone who did not write it takes it to L2, a maintainer's dual-model reading takes it to L2, or an expert's review takes it to L3, and some answer it gives, on some day, is settled: determined, not applicable, no rule or delegated. A dual-model reading takes a revision to L2 only when it came from a maintainer's account, named in `.github/CODEOWNERS`, with a model other than that of every writer of the cell, each model recorded ([GOVERNANCE.md](../GOVERNANCE.md#cross-reads)). The day is that of the first review that took the revision to its level. A cell with gaps for some days or some parts counts in full. A revision whose every answer is undetermined is not settled, and its work waits until a later revision is settled at L2.
 
 ## When points are paid
 
 - Points are pending from the day the ledger records the work, and paid from the day the rule's condition is met. The board shows both, and only paid points set its order.
-- A refresh or an amendment of any kind, even one that changes only `NOTES.md`, starts a new revision at L1, so a cell at L2 goes back to L1 until the new revision is cross-read. Points already paid stay paid; the new revision's writer and its cross-reader wait for its own review. A maintainer does not merge an amendment that changes nothing of substance.
+- A refresh or an amendment of any kind, even one that changes only `NOTES.md`, starts a new revision at L1, so a cell at L2 goes back to L1 until the new revision is read again. Points already paid stay paid; the new revision's writer and its cross-reader wait for its own review. A reading takes to L2 only the revision it read. A maintainer does not merge an amendment that changes nothing of substance.
 - A dispute is pending while it is open. A maintainer records it once a steward or maintainer has checked that it is specific and cites text, and records the decision.
 - The points are computed again from the whole ledger each time, so a change to the formula applies to past work too.
 
 ## What earns nothing
 
 - Reading your own revision. A cross-read by the revision's author, refresher or fixer raises no level and earns nothing.
-- A dual-model reading, which never raises a level.
+- A dual-model reading, even one that takes its revision to L2. A cross-read of the same revision is still paid to its reviewer, from the day of the cross-read, when it is the first cross-read of the revision by someone who did not write it and no expert's review came before it.
 - An expert's review: experts earn named credit, not points. Where an expert's review comes first, no cross-read is paid for that revision.
 - A migration, and the credit of importers and transcribers on a cell.
 - A dispute rejected, or a dispute of a revision that its opener wrote.

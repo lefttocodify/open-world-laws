@@ -14,14 +14,13 @@ waits, and the next run decides it again.
 
 from __future__ import annotations
 
-import re
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from owllib import assignments, claimjob, claims, ids, ledger, points, world
+from owllib import assignments, claimjob, claims, ids, ledger, maintainers, points, world
 from owllib.assignments import (
     JOB_ACCOUNTS,
     Account,
@@ -41,8 +40,6 @@ from owllib.github import NOT_FOUND, GitHub, GitHubError
 from owllib.scaffold import CROSS_READ, REVIEWS, is_invented
 
 RECENT = timedelta(days=7)
-CODEOWNERS = ".github/CODEOWNERS"
-OWNER_RE = re.compile(r"@([A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38})")
 RECORD = "review.toml"
 CELL_PULLS = 'is:pr is:merged label:"kind: cell"'
 DISPUTE_TITLE = "Dispute:"
@@ -299,7 +296,9 @@ def revision_of(record: Record, came: Iterable[datetime]) -> Revision:
     """Return the revision a cell stands at, from the cell's file in the ledger.
 
     `came` holds when each cross-read of the cell on main came to main: one that came
-    after the revision merged reads it, before the ledger records it.
+    after the revision merged reads it, before the ledger records it. A dual-model
+    reading is no cross-read, even one that raised the revision to L2, so the revision
+    stays open to a cross-read.
     """
     stands = ledger.current(record)
     number = int(stands["revision"])
@@ -324,7 +323,7 @@ def revision_of(record: Record, came: Iterable[datetime]) -> Revision:
             and entry["withdrawn"] is None
         )
     )
-    read = points.raised(record, number) is not None or any(when >= merged for when in came)
+    read = points.outside_read(record, number) is not None or any(when >= merged for when in came)
     return Revision(number, writers, read, every)
 
 
@@ -368,19 +367,13 @@ def merged_cells(root: Path, files: Mapping[str, Record] | None = None) -> list[
     return cells
 
 
-def maintainers(root: Path) -> frozenset[str]:
+def maintainer_logins(root: Path) -> frozenset[str]:
     """Return the logins that .github/CODEOWNERS names, in lower case, without teams."""
     try:
-        text = (root / CODEOWNERS).read_text(encoding="utf-8")
+        text = (root / maintainers.CODEOWNERS).read_text(encoding="utf-8")
     except OSError:
         return frozenset()
-    found: set[str] = set()
-    for line in text.splitlines():
-        for owner in line.split("#", 1)[0].split()[1:]:
-            match = OWNER_RE.fullmatch(owner)
-            if match is not None:
-                found.add(match[1].lower())
-    return frozenset(found)
+    return maintainers.logins(text)
 
 
 def account_lookup(github: GitHub) -> Callable[[str], Account | None]:
@@ -547,7 +540,7 @@ def run(  # noqa: PLR0913  (each is one input of the job)
         gathered.requests,
         gathered.pulls,
         cells=merged_cells(root, files),
-        maintainers=maintainers(root),
+        maintainers=maintainer_logins(root),
         invited=invited,
         lookups=lookups,
         now=now,

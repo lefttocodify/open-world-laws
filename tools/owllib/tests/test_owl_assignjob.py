@@ -93,10 +93,21 @@ class Ledger:
         self.files: dict[str, dict[str, Any]] = {}
         self.commits = itertools.count(1)
 
-    def merge(self, cell: str, change: str | None, when: str, role: str, login: str) -> str:
+    def merge(  # noqa: PLR0913  (each is one field of the credit)
+        self,
+        cell: str,
+        change: str | None,
+        when: str,
+        role: str,
+        login: str,
+        *,
+        model: str | None = None,
+        maintainer: bool = False,
+    ) -> str:
         """Record a merge of a cell that credits one account, and return its commit."""
         commit = f"{next(self.commits):040x}"
-        credit = ledger.Credit(role, ledger.Account(IDS[login], login))
+        account = ledger.Account(IDS[login], login)
+        credit = ledger.Credit(role, account, None, model, maintainer)
         done = ledger.Merge(cell, change, commit, when, TEXTS, (credit,), settles=True)
         path = ledger.path_for(cell)
         self.files[path] = ledger.record(self.files.get(path), done)
@@ -377,6 +388,24 @@ class Ledgers(Job):
         number = self.request("dora")
         self.run_job(files=book.files)
         self.assertEqual(self.marker(number).cell, FR)  # type: ignore[union-attr]
+
+    def test_a_revision_a_dual_model_reading_raised_is_still_offered_for_a_cross_read(
+        self,
+    ) -> None:
+        book = Ledger()
+        for cell, when, author in ADDED:
+            book.merge(cell, ledger.NEW, when, "author", author, model="Model One")
+        # Its author's second model, recorded as a maintainer's reading that raises it.
+        book.merge(
+            JP, None, "2026-11-20T09:00:00Z", ledger.SECOND_MODEL, "ben", model="Model Two",
+            maintainer=True,
+        )  # fmt: skip
+        self.assertEqual(book.files[ledger.path_for(JP)]["level"], "L2")
+        writer = self.request("ben")
+        number = self.request("dora")
+        self.run_job(files=book.files)
+        self.assertEqual(self.marker(number).cell, JP)  # type: ignore[union-attr]
+        self.assertEqual(self.marker(writer).cell, FR)  # type: ignore[union-attr]
 
     def test_a_new_revision_is_read_again_by_any_account_that_did_not_write_it(self) -> None:
         book = Ledger().main()
@@ -722,8 +751,8 @@ class Main(Job):
             assignjob.merged_cells(shallow)
 
     def test_the_maintainers_are_the_code_owners(self) -> None:
-        self.assertEqual(assignjob.maintainers(self.root), frozenset({"keeper"}))
-        self.assertEqual(assignjob.maintainers(Path(self.folder.name)), frozenset())
+        self.assertEqual(assignjob.maintainer_logins(self.root), frozenset({"keeper"}))
+        self.assertEqual(assignjob.maintainer_logins(Path(self.folder.name)), frozenset())
 
     def test_a_cells_writers_come_from_the_ledger_or_else_from_main(self) -> None:
         github = self.fake.github()

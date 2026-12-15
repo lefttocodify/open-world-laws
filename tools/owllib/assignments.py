@@ -576,15 +576,19 @@ def assign_message(request: Request, assignment: Assignment, *, by_hand: bool) -
     if assignment.kind == DUAL_MODEL:
         what = (
             f"@{reader} reads {cell} with a second model, preferably of another family than "
-            "the author's, from the cell's author's account, in a session that has not seen "
-            "the cell's encoding, its cases or its notes: a dual-model reading"
+            "the author's, from the account of a writer of the cell, in a session that has "
+            "not seen the cell's encoding, its cases or its notes: a dual-model reading"
         )
         flag = " --dual-model"
-        fault = ""
+        note = (
+            " It takes the revision it reads to L2 only from a maintainer's account, with a "
+            "model other than that of every writer of the cell: name the model in each "
+            "commit's Assisted-by or Co-Authored-By line."
+        )
     else:
         what = f"@{reader} cross-reads {cell}"
         flag = ""
-        fault = (
+        note = (
             " If you find a fault in the cell, open a dispute with the dispute form rather "
             "than amending the cell: a cross-read counts only from an account that did not "
             "write the revision it reads."
@@ -605,7 +609,7 @@ def assign_message(request: Request, assignment: Assignment, *, by_hand: bool) -
         f"{day(assignment.assigned_at + LONGEST)} at the latest. It does not lapse while "
         "your pull request for the review is open, not a draft and none of its required "
         f"checks has failed, or while a dispute you opened on {cell} is open; once that "
-        f"ends, you have at least 7 more days.{fault} If you cannot finish, {leave}."
+        f"ends, you have at least 7 more days.{note} If you cannot finish, {leave}."
         f"\n\n{marker(assignment)}"
     )
 

@@ -9,13 +9,16 @@ formula give the same points.
 
 Each payment is pending until the day its rule's condition is met. A revision is
 "settled at L2" from the day of the first review that raised it to L2 or L3, among the
-reviews that stand and are not by its writers, when the ledger says that it settles
-some answer.
+reviews that stand and raise it (ledger.raising): a cross-read or an expert's review by an
+account that did not write it, or a maintainer's dual-model reading that the ledger says
+raises it, when the ledger says that it settles some answer.
 
 - cell: to the author of a cell's first revision, when that revision, or a later one,
   is settled at L2;
-- cross_read: to the reviewer whose cross-read took a revision to L2, on the same
-  terms; to no one, where an expert's review took it to L3 first;
+- cross_read: to the reviewer of the first cross-read of a revision that stands, by an
+  account that did not write it, on the same terms and not before the day of the
+  cross-read, even where a dual-model reading raised the revision first; to no one,
+  where an expert's review came before any such cross-read;
 - refresh and amendment: to the writer of a revision of that change, on the same terms;
 - scan: with the cell, to its author, when its first revision cites a text that exists
   only as scans, typed out (official-transcribed);
@@ -36,8 +39,8 @@ some answer.
 
 An entry that was withdrawn counts for nothing, and so does every cell, snapshot and
 file of a jurisdiction whose law is invented, such as Zedland's. An expert's review, a
-dual-model reading, a migration and the credits of importers and transcribers on a
-cell earn no points.
+dual-model reading, even one that raises its revision, a migration and the credits of
+importers and transcribers on a cell earn no points.
 """
 
 from __future__ import annotations
@@ -131,21 +134,34 @@ def _standing(entries: Iterable[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
     return [entry for entry in entries if entry["withdrawn"] is None]
 
 
+def _first(reviews: Sequence[Mapping[str, Any]]) -> Mapping[str, Any] | None:
+    return min(reviews, key=lambda entry: entry["date"]) if reviews else None
+
+
 def raised(record: Mapping[str, Any], revision: int) -> Mapping[str, Any] | None:
     """Return the review that raised a revision above L1, or None.
 
-    It is the first review that stands, of a reviewer or an expert, by an account that
-    did not write the revision: the one that raised its level, as level_of counts it.
+    It is the first of the reviews that stand and raise the revision, as level_of counts
+    them (ledger.raising): a cross-read or an expert's review by an account that did not
+    write it, or a dual-model reading that the ledger says raises it.
     """
-    wrote = ledger.writers(record, revision)
+    return _first(ledger.raising(record, revision))
+
+
+def outside_read(record: Mapping[str, Any], revision: int) -> Mapping[str, Any] | None:
+    """Return the first review of a revision by another account, or None.
+
+    It is the first review that stands, of a reviewer or an expert, by an account that
+    did not write the revision; a dual-model reading is none. The cross_read rule pays it
+    when it is a cross-read, and the review queue reads the revision as cross-read once
+    there is one.
+    """
     reviews = [
         entry
-        for entry in _standing(record["contributors"])
-        if entry["revision"] == revision
-        and entry["role"] in (ledger.REVIEWER, ledger.EXPERT)
-        and entry["account"]["account_id"] not in wrote
+        for entry in ledger.raising(record, revision)
+        if entry["role"] in (ledger.REVIEWER, ledger.EXPERT)
     ]
-    return min(reviews, key=lambda entry: entry["date"]) if reviews else None
+    return _first(reviews)
 
 
 def settled_on(record: Mapping[str, Any]) -> dict[int, str | None]:
@@ -231,11 +247,14 @@ def _revision_items(record: Mapping[str, Any], formula: Mapping[str, int]) -> li
     for revision in _standing(record["revisions"]):
         number = revision["revision"]
         day = paid_on(settled, number)
-        review = raised(record, number)
+        review = outside_read(record, number)
         if review is not None and review["role"] == ledger.REVIEWER:
             subject = f"cross-read {cell}, revision {number}"
-            who = account_of(review["account"])
-            found.append(Item(who, CROSS_READ, formula[CROSS_READ], day, subject, review["date"]))
+            who, read = account_of(review["account"]), review["date"]
+            # A dual-model reading may have settled the revision first: the cross-read is
+            # paid from its own day.
+            when = None if day is None else max(day, read)
+            found.append(Item(who, CROSS_READ, formula[CROSS_READ], when, subject, read))
         wrote = [
             entry
             for entry in standing

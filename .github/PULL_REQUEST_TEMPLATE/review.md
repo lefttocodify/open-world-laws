@@ -11,7 +11,7 @@
 
 ## Model
 
-<!-- The agent and the model used. -->
+<!-- The agent and the model used. For a dual-model reading, each commit's Assisted-by or Co-Authored-By line names the model: the trusted stage reads it there, and the reading takes the cell to L2 only from a maintainer's account, with a model other than that of every writer of the cell. -->
 
 ## Provisions found
 

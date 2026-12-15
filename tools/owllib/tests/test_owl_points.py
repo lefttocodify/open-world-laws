@@ -101,6 +101,19 @@ class History:
         """Record a review of the revision the cell stands at."""
         return self.merge(None, day, Credit(role, account), settles=settles)
 
+    def read(
+        self,
+        day: str = "2027-01-10",
+        account: Account = AUTHOR,
+        model: str = "model-b",
+        *,
+        maintainer: bool = True,
+    ) -> str:
+        """Record a dual-model reading of the revision the cell stands at: by default from a
+        maintainer's account, the author's, with a model other than every writer's."""
+        reading = Credit("second-model", account, "agent", model, maintainer)
+        return self.merge(None, day, reading)
+
     def withdraw(self, merged: str, day: str, reason: str = "invented-source") -> None:
         """Withdraw what a merge made, after its revert."""
         assert self.file is not None
@@ -227,11 +240,74 @@ class TestCells(unittest.TestCase):
         cell.review()
         self.assertEqual(board(cell), {"author": (10, 0)})
 
-    def test_a_dual_model_reading_earns_nothing_and_raises_nothing(self) -> None:
+    def test_a_dual_model_reading_not_from_a_maintainer_earns_nothing_and_raises_nothing(
+        self,
+    ) -> None:
         cell = History()
         cell.new()
         cell.review(account=READER, role="second-model")
+        cell.read("2027-01-21", maintainer=False)
         self.assertEqual(board(cell), {"author": (0, 10)})
+
+    def test_a_maintainers_dual_model_reading_settles_the_revision_and_earns_nothing(
+        self,
+    ) -> None:
+        cell = History()
+        cell.new("2027-01-06", cited("wage-act/3", ASKER))
+        cell.read("2027-01-10")
+        result = computed(cell)
+        self.assertEqual(board(cell), {"author": (10, 0), "asker": (3, 0)})
+        self.assertEqual(rules(result, "author"), {"cell": (10, 0)})
+        self.assertEqual(last_paid(result, "author"), "2027-01-10")
+
+    def test_a_dual_model_reading_with_a_writers_model_settles_nothing(self) -> None:
+        for model in ("model-a", "Claude Code with model A"):
+            with self.subTest(model=model):
+                cell = History()
+                cell.new()
+                cell.read(model=model)
+                self.assertEqual(board(cell), {"author": (0, 10)})
+
+    def test_a_cross_read_after_a_dual_model_reading_is_paid_from_its_own_day(self) -> None:
+        cell = History()
+        cell.new()
+        cell.read("2027-01-10")
+        cell.review("2027-01-20")
+        cell.review("2027-01-25", SECOND)
+        result = computed(cell)
+        self.assertEqual(board(cell), {"reader": (15, 0), "author": (10, 0)})
+        self.assertEqual(last_paid(result, "author"), "2027-01-10")
+        self.assertEqual(last_paid(result, "reader"), "2027-01-20")
+
+    def test_an_expert_before_any_cross_read_leaves_none_to_pay(self) -> None:
+        cell = History()
+        cell.new()
+        cell.read("2027-01-10")
+        cell.review("2027-01-15", EXPERT, "expert")
+        cell.review("2027-01-20")
+        result = computed(cell)
+        self.assertEqual(board(cell), {"author": (10, 0)})
+        self.assertEqual(last_paid(result, "author"), "2027-01-10")
+
+    def test_a_dual_model_reading_withdrawn_takes_back_what_it_paid(self) -> None:
+        cell = History()
+        cell.new()
+        reading = cell.read()
+        self.assertEqual(board(cell), {"author": (10, 0)})
+        cell.withdraw(reading, "2027-01-25", "other")
+        self.assertEqual(board(cell), {"author": (0, 10)})
+
+    def test_a_dual_model_reading_pays_only_for_the_revision_it_read(self) -> None:
+        cell = History()
+        cell.new()
+        cell.read("2027-01-10")
+        cell.merge("amendment", "2027-02-01", Credit("fixer", WRITER, "agent", "model-c"))
+        self.assertEqual(board(cell), {"author": (10, 0), "writer": (0, 5)})
+        # A refresh or an amendment that a maintainer's second model reads is paid from then.
+        cell.read("2027-02-05", WRITER, "model-d")
+        result = computed(cell)
+        self.assertEqual(rules(result, "writer"), {"amendment": (5, 0)})
+        self.assertEqual(last_paid(result, "writer"), "2027-02-05")
 
     def test_a_review_later_withdrawn_takes_back_what_it_paid(self) -> None:
         cell = History()

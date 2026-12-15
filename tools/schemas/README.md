@@ -140,7 +140,7 @@ A review of a merged cell is one folder under the cell's `reviews/`, named after
 | `schema` | `"review/1"` | The contract and its version. |
 | `cell` | cell id | The cell read: the one whose folder holds the review. |
 | `assignment` | integer | The number of the issue that assigned the reading, which is also the name of the review's folder. |
-| `kind` | `cross-read` or `dual-model` | A cross-read is a reading by an account that did not write the cell. A dual-model reading is the pilot's weaker check: a second model, run from the author's own account in a session that has not seen the cell's encoding, its cases or its notes. A model of another family than the author's is preferred where one is available, and is not required; `model` names it, so a reader sees when both readings are of one family, which is the weaker case. It never gives a level: the ledger records it as `second-model` credit, and the cell carries the `dual-model` mark. |
+| `kind` | `cross-read` or `dual-model` | A cross-read is a reading by an account that did not write the cell. A dual-model reading is a second model, run from the account of a writer of the cell in a session that has not seen the cell's encoding, its cases or its notes. A model of another family than the author's is preferred where one is available, and is not required; `model` names it, so a reader sees when both readings are of one family, which is the weaker case. The ledger records it as `second-model` credit, and the cell carries the `dual-model` mark. It raises the revision it reads to `L2` only from a maintainer's account, with a model other than that of every writer of the cell, as `raises` in `contributor` says; from any other account it gives no level. |
 | `model` | string | The model that did the reading. |
 | `commit` | git commit | The commit of `main` at which the cell was read. |
 | `provisions` | array of `provision` | The provisions the reader's own search found relevant, listed before the reader saw the cell's. |
@@ -597,7 +597,8 @@ A first the cell reached, as the board first showed it after an export. A first 
 
 - **A new cell** starts the file: revision 1, change `new`, level `L1`, with its author credited. The revision lists every snapshot it cites in `sources` and says in `settles` whether it settles some answer.
 - **A refresh, an amendment or a migration** adds a revision, numbered one more, which starts at `L1`, with its own `sources` and `settles`. An amendment that changed a determined answer records the reason in `correction`.
-- **A review** keeps the revision and credits the reviewer. A cross-read by an account that did not write the revision (as its author, refresher or fixer) raises it to `L2`; a named expert's review raises it to `L3`. A level never goes down, and a review by the revision's own writer raises nothing. The review records `settles` again, since a need that another cell fills can change it.
+- **A review** keeps the revision and credits the reviewer. A cross-read by an account that did not write the revision (as its author, refresher or fixer) raises it to `L2`; a named expert's review raises it to `L3`. A level never goes down, and a cross-read or an expert's review by the revision's own writer raises nothing. The review records `settles` again, since a need that another cell fills can change it.
+- **A dual-model reading** keeps the revision and credits the account as `second-model`, with `raises`, which the writer decides as it records the reading. It is true when the account was a maintainer, named in `.github/CODEOWNERS` in main's tree just before the reading merged, and the model it records differs from the model recorded for every writer of the cell up to the revision read: the writers of that revision, and of each earlier one that was not withdrawn. Two models differ when neither's words, read as runs of letters and digits without regard to case, are a run of the other's: `Claude Fable 5.2` differs from `Claude Opus 5.5`, and `Opus 5.5` may be `Claude Opus 5.5`. Where a model is not recorded, it is false. A true `raises` raises the revision read to `L2`, and only that revision: a refresh or an amendment starts a new one at `L1`. A reading recorded before the writer decided `raises` has none, and raises nothing; the ledger job decides it from the reading's merge before it records any later merge.
 - **A check** against a newer mirror commit moves `texts_commit` and `last_checked` only.
 - **A revert.** When a maintainer reverts a merge, for an invented source, a hidden gap or another reason, a maintainer's command withdraws every entry the merge made, in every file of the ledger: each gets `withdrawn`, with the day, the revert's commit and the reason. Nothing is deleted. Each revision's level is worked out again from the reviews that still stand, and the cell stands at its newest revision that was not withdrawn.
 - **A dispute** is recorded by a maintainer's command once a steward or maintainer checked it, `open`; the same command records its outcome when it is decided.
@@ -607,12 +608,12 @@ The writer reads `sources` and `settles` from trusted data after the merge. It n
 
 The trusted stage uses the snapshot's `requested_by_id` to identify the requester. The number stays with the account even when another person takes the login. For an older snapshot with a login alone, the writer takes the account from the export if present and otherwise looks up the login when it records the revision. A login that GitHub does not know leaves the snapshot with no requester, and the run's summary names it.
 
-The writer refuses a change that does not fit the history: a second `new`, a review of a cell the ledger does not hold, a review and a new revision in one merge, a review that brings sources, a merge older than the last check, a withdrawal of a merge that made nothing that stands, a dispute recorded twice or decided twice, and a first the cell already holds. Every file it writes is validated against the schema and against the rules between fields: `revision` and `level` are those of the revision the cell stands at; revisions are numbered from 1 in the order they were merged, and only the first is `new`; no credit names a revision that does not exist; each revision's level is the one the reviews of it that stand give; a writer's credit carries its revision's commit; the entries of one merge are withdrawn together, never before they were made; a revision lists each snapshot once, sorted by jurisdiction, provision, version and language, and never names its own commit in `sources_commit`; a dispute names a revision that exists and comes after its merge, and is open exactly while it is not decided; and a cell holds each first that stands once.
+The writer refuses a change that does not fit the history: a second `new`, a review of a cell the ledger does not hold, a review and a new revision in one merge, a review that brings sources, a merge older than the last check, a withdrawal of a merge that made nothing that stands, a dispute recorded twice or decided twice, and a first the cell already holds. Every file it writes is validated against the schema and against the rules between fields: `revision` and `level` are those of the revision the cell stands at; revisions are numbered from 1 in the order they were merged, and only the first is `new`; no credit names a revision that does not exist; each revision's level is the one the reviews of it that stand give; only a `second-model` entry has `raises`, and a true one names a revision with a writer and a model that differs from that of every writer the rule counts, as the file records them; a writer's credit carries its revision's commit; the entries of one merge are withdrawn together, never before they were made; a revision lists each snapshot once, sorted by jurisdiction, provision, version and language, and never names its own commit in `sources_commit`; a dispute names a revision that exists and comes after its merge, and is open exactly while it is not decided; and a cell holds each first that stands once.
 
 ### Left out of version 1
 
 - **Claims.** The claim workflow keeps claims in issues and their labels for now, and the export reads them from a file of their own, `claims/1` below. They come to the ledger in a later version.
-- **Flags and marks.** The export computes them from the cell, the topic, the credit and the disputes: `dual-model` comes from a `second-model` entry that stands, and `disputed` from an open dispute.
+- **Flags and marks.** The export computes them from the cell, the topic, the credit and the disputes: `dual-model` comes from a `second-model` entry that stands on the revision the cell stands at, and `disputed` from an open dispute.
 
 ## `ledger-jurisdiction/1`: the work done for a jurisdiction outside its cells
 
@@ -678,12 +679,12 @@ The claims granted on open cells, as one file, which the export copies into the 
 
 How many points each rule gives: a whole number, 0 or more. A rule's points are pending from the day the ledger records the work, and paid from the day its condition is met.
 
-Most rules are paid when a revision is **settled at L2**: when a review that stands, by a reviewer or an expert who did not write the revision, raised it to `L2` or `L3`, and the ledger records that the revision settles some answer (`settles`). The day is the day of that review. A revision whose every answer is undetermined is not settled, and the work on it waits until a later revision is.
+Most rules are paid when a revision is **settled at L2**: when a review that stands raised it to `L2` or `L3`, and the ledger records that the revision settles some answer (`settles`). A review raises it when it is a cross-read or an expert's review by an account that did not write the revision, or a dual-model reading whose entry has `raises` true. The day is the day of the first such review. A revision whose every answer is undetermined is not settled, and the work on it waits until a later revision is.
 
 | Field | Paid to | Paid when | What the ledger records for it |
 | --- | --- | --- | --- |
 | `cell` | The first `author` of revision 1 | Revision 1, or a later one, is settled at L2 | Revision 1 and its `author` entry, the reviews in `contributors`, and each revision's `settles` (`ledger/1`) |
-| `cross_read` | The `reviewer` whose review raised a revision to L2, unless an expert's review raised it first | The revision, or a later one, is settled at L2 | The `reviewer` entry, dated, and the revision's writers |
+| `cross_read` | The `reviewer` of the first cross-read that raised a revision to L2, unless an expert's review raised it first; a dual-model reading that raised it first does not take it | The revision, or a later one, is settled at L2, and not before the day of the cross-read | The `reviewer` entry, dated, and the revision's writers |
 | `refresh` | The first writer of a revision whose `change` is `refresh` | The revision, or a later one, is settled at L2 | The revision and its `refresher` entry |
 | `amendment` | The first writer of a revision whose `change` is `amendment` | The revision, or a later one, is settled at L2 | The revision and its `fixer` entry |
 | `scan` | The cell's author, with `cell` | With `cell` | A snapshot in revision 1's `sources` whose `tier` is `official-transcribed` |
@@ -694,7 +695,7 @@ Most rules are paid when a revision is **settled at L2**: when a review that sta
 | `interaction_record` | The account of each `interaction-record` work entry that stands | On its `merged_at` day | `work` in `ledger-jurisdiction/1` |
 | `importer` | Once for each publisher of a jurisdiction, the account of its first `importer` work entry that stands, by `merged_at` | The first revision that cites a snapshot of the jurisdiction from that `publisher`, with a `fetched_at` no earlier than the importer's `merged_at`, is settled at L2 | `work` entries of kind `importer`, entered by a maintainer's command, and the `publisher` and `fetched_at` of each snapshot in `sources` |
 
-Nothing pays for an entry that is `withdrawn`, which takes back what it paid, even once paid; for a cell, a snapshot or a work entry of an invented jurisdiction; for an `expert`'s review, a `second-model` reading, a `migration`, or the `importer` and `transcriber` credits on a cell; or for a review by a writer of the revision. The snapshot data cannot say which importer brought a snapshot in, so `importer` rests on the publisher's name and the fetch time, and a snapshot typed in by hand, with no `fetched_at`, pays no importer.
+Nothing pays for an entry that is `withdrawn`, which takes back what it paid, even once paid; for a cell, a snapshot or a work entry of an invented jurisdiction; for an `expert`'s review, a `second-model` reading, even one that raises its revision, a `migration`, or the `importer` and `transcriber` credits on a cell; or for a review by a writer of the revision. The snapshot data cannot say which importer brought a snapshot in, so `importer` rests on the publisher's name and the fetch time, and a snapshot typed in by hand, with no `fetched_at`, pays no importer.
 
 The points read only what the ledger records. What a person has not entered yet, such as a revert not yet withdrawn, a dispute not yet recorded or decided, a first not yet recorded or an importer not yet entered, is not in the points until it is: it appears under no rule, never as zero points.
 
@@ -780,9 +781,9 @@ The three examples describe one made-up world: Zedland, `ZZ`, and a city in it, 
 | topic id | Lowercase and dotted: a domain, a subject and an optional aspect, such as `labor.minimum-wage`. |
 | cell id | The jurisdiction id, a colon and the topic id, such as `ZZ:labor.minimum-wage`. |
 | language tag | BCP 47, such as `en` or `pt-BR`. |
-| level | `L1`, drafted: one reading. `L2`, cross-read: two independent readings. `L3`: reviewed by a named expert. |
+| level | `L1`, drafted: one reading. `L2`, read a second time: cross-read by an account that did not write the revision, or read by a second model from a maintainer's account, the model differing from that of every writer of the cell. `L3`: reviewed by a named expert. |
 | flag | `partial`, `stale`, `disputed`, `restricted-source`, `under-re-review` or `checklist-behind`. |
-| mark | `provisional`, which belongs to the topic, or `dual-model`: checked by a second model, not by a second person. |
+| mark | `provisional`, which belongs to the topic, or `dual-model`: a second model read the revision the cell stands at, from the account of a writer of the cell. Whether that reading raised the level, `rests_on` says. |
 | source tier | `official`; `official-transcribed`, official scans typed out and read again by a second person; or `secondary`, a recognised database that is not the publisher. |
 | value | A Lean value written as JSON, as the next sections describe. |
 
@@ -933,6 +934,7 @@ Where a merged cell stands, from the ledger. No file a contributor edits holds a
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `level` | level or null | The cell's trust level, or null while the ledger holds no entry for the cell. |
+| `rests_on` | `cross-read`, `dual-model`, `expert` or null | Optional; the export always writes it. What the level rests on, among the reviews that stand of the revision the cell stands at: at `L3`, `expert`; at `L2`, `cross-read` where a cross-read by an account that did not write the revision raised it, and otherwise `dual-model`, for a dual-model reading that raised it (`raises`). Null at `L1`, and while the ledger holds no entry for the cell. |
 | `done` | boolean | Whether the cell counts as done: at L2 or above, and not partial, disputed or under re-review. |
 | `flags` | array of flag | The flags that apply, in the order the flag list gives. |
 | `marks` | array of mark | The marks that apply. |
@@ -1164,6 +1166,7 @@ Each entry of a jurisdiction's `cells`. One cell: one topic in one jurisdiction,
 | `in_total` | boolean | Whether the cell is in the total: its scope is known and its jurisdiction is not invented. |
 | `done` | boolean | Whether the cell is done: at L2 or above, and not partial, disputed or under re-review. |
 | `since` | date or null | For a merged cell, the date it reached its level; null otherwise, and while the ledger holds no entry for the cell. |
+| `rests_on` | `cross-read`, `dual-model`, `expert` or null | Optional; the export always writes it. For a merged cell, what its level rests on, as `trust.rests_on` in its cell file says; null otherwise, at `L1`, and while the ledger holds no entry for the cell. |
 | `flags` | array of flag | A merged cell's flags; empty otherwise. |
 | `marks` | array of mark | A merged cell's marks; empty otherwise. |
 | `placeholder` | boolean | Whether the merged cell answers every question with a gap. |
@@ -1331,9 +1334,9 @@ Each entry of `reviews`. One review of the cell on main: a folder under its `rev
 | Field | Type | Meaning |
 | --- | --- | --- |
 | `number` | integer | The number the folder is named after: that of the issue that assigned the review, which its `review.toml` gives as `assignment`. |
-| `kind` | `cross-read` or `dual-model` | The kind of reading, as its `review.toml` gives it: a cross-read, by an account that did not write the cell, or a dual-model reading, by a second model run from the author's own account. |
+| `kind` | `cross-read` or `dual-model` | The kind of reading, as its `review.toml` gives it: a cross-read, by an account that did not write the cell, or a dual-model reading, by a second model run from the account of a writer of the cell. |
 
-A review is listed once it is on main, whether or not the ledger has recorded it. The level is still the ledger's alone, in `trust`, and a dual-model reading never gives one.
+A review is listed once it is on main, whether or not the ledger has recorded it. The level is still the ledger's alone, in `trust`, and what it rests on is `trust.rests_on`: a dual-model reading gives one only where its ledger entry says that it raises the revision.
 
 #### `source`
 
@@ -1379,6 +1382,7 @@ Each entry of `contributors`. One ledger entry for the cell: an account, a role 
 | `model` | string or null | The model used, as the account stated it, or null. |
 | `date` | date | When the work was merged. |
 | `withdrawn` | `withdrawal` or null | Null, or the withdrawal of the entry after a maintainer reverted the merge that made it. |
+| `raises` | boolean, or absent | Only on a `second-model` entry: whether the dual-model reading raises its revision to `L2`. True when its account was a maintainer, named in `.github/CODEOWNERS` in main's tree before the reading merged, and the model it records differs from the model of every writer of the cell up to that revision, each recorded. The trusted stage decides it when it records the reading. Absent on every other entry, and on a reading the trusted stage has not decided yet, which raises nothing. |
 
 #### `revision`
 
@@ -1479,7 +1483,7 @@ Where the design left a point open, version 1 settles it as follows. Each can ch
 - **Claims and disputes.** The board shows claims and dispute counts. Disputes come from the ledger, which records each that a steward or maintainer checked. Until the claim workflow records its grants, releases and expiries there too, claims come from a file of their own, `claims/1`.
 - **Before the ledger.** The export runs before the ledger branch exists, and a cell can merge before the trusted stage writes its entry. Such a cell is `merged` on the board, with null in every field the ledger gives and no revisions or contributors; it is not done and is in no level's count, but in `unrecorded`.
 - **Accounts.** An account is its numeric GitHub id, with the login beside it for display. The login is null once its owner has asked for it to be removed; the id keeps the credit.
-- **The dual-model check.** The second model's work is a ledger entry with the role `second-model`, so the site never shows it as a second reading.
+- **The dual-model check.** The second model's work is a ledger entry with the role `second-model`. It counts as a second reading only where the entry's `raises` is true, which the trusted stage decides from the account and the models; `trust.rests_on` and the board's `rests_on` then say `dual-model`, so the site can tell a level that rests on one from a level that rests on a cross-read.
 - **Values.** Every inductive type with fields, `Outcome` included, is written with a `case` key, so one rule covers them all. Core's `Cite` keeps its jurisdiction in a field named `source`; JSON names it `jurisdiction`, the name every contract uses for it.
 - **Money.** Values keep Core's form, the amount in minor units and a currency code. `currencies` says how to show it, from ISO 4217's minor units; the invented `ZZD` has two.
 - **Fixed text.** The notice and the licence terms are constants in the schemas, so no file can leave them out.

@@ -10,7 +10,7 @@ How decisions are made in Open World Laws: who can do what, how changes to the s
 | Reviewer | Cross-reads that count toward L2, when the tooling assigns them, from an account of any age | 2 merged cells that are not partial, on at least 2 different days, from an account at least 60 days old, or 2 cross-reads that stand |
 | Steward, for one jurisdiction | Maintains the approved publishers and the source guide for that jurisdiction, and triages its disputes | Sustained work in that jurisdiction, confirmed by maintainers |
 | Expert reviewer | Signs off cells already at L2, which takes them to L3, an optional level | Legal training in the jurisdiction, checked by maintainers, and a listing by name in [EXPERTS.md](EXPERTS.md) |
-| Maintainer | Core, topics, tools, CI, decisions on proposals, the monthly audit sample | Appointed by the project's owner. The maintainers are the accounts named in [.github/CODEOWNERS](.github/CODEOWNERS) |
+| Maintainer | Core, topics, tools, CI, decisions on proposals, the monthly audit sample, and dual-model readings of their own cells that count toward L2 ([Cross-reads](#cross-reads)) | Appointed by the project's owner. The maintainers are the accounts named in [.github/CODEOWNERS](.github/CODEOWNERS) |
 
 Stewards are not code owners, because GitHub gives that role only to accounts with write access. Their approval is checked against the list of stewards on `main`.
 
@@ -25,7 +25,14 @@ Any account may ask the review workflow for a merged cell to cross-read. It is a
 - it did not write the revision the cell stands at, as its author, refresher or fixer;
 - the cell has no open assignment, and no cross-read of that revision on `main`.
 
-A cross-read by an account that did not write the revision takes it to L2, while the cross-read stands. Two cross-reads that stand earn the Reviewer role. A dual-model reading, a second model's blind cases run from the account of a writer of the cell, never raises a level.
+A cross-read by an account that did not write the revision takes it to L2, while the cross-read stands. Two cross-reads that stand earn the Reviewer role.
+
+A dual-model reading is a second model's blind cases, run from the account of a writer of the cell, which a maintainer assigns by hand. It takes the revision it reads to L2, while it stands, when both hold:
+
+- the account was a maintainer's, named in [.github/CODEOWNERS](.github/CODEOWNERS) on `main` just before the reading merged;
+- the model the reading records differs from the model recorded for every writer of the cell up to that revision, as its author, refresher or fixer, leaving out the writers of a revision that was withdrawn. Where either model is not recorded, or one name may be the other's, as `Opus 5.5` may be `Claude Opus 5.5`, it does not.
+
+A dual-model reading from any other account raises no level. None earns points or counts toward the Reviewer role, and a revision that one took to L2 is still offered for a cross-read, which is paid as any other. The data says which kind of reading a cell's L2 rests on.
 
 An assignment lapses after 7 days with no activity from its reader, or 21 days in all. It does not lapse while it is held:
 

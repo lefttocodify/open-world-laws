@@ -14,8 +14,8 @@ What a merge brings depends on the kind the verdict labelled it with:
     amendment           a new revision, with its fixer's credit and the correction that its
                         description gives under "Correction", or none where it says None
     review              on the revision the cell stands at, the credit of a cross-read's
-                        reviewer, or of a dual-model reading's second model, which gives no
-                        level
+                        reviewer, or of a dual-model reading's second model, which says
+                        whether the reading raises the revision to L2
     source guide        an entry of its jurisdiction's file
     interaction record  an entry of its jurisdiction's file
 
@@ -28,7 +28,8 @@ is read as data, and nothing of it is run:
 
 - main's history, with git's plumbing only: the merge's changes, which must fit its kind as
   the scope check reads them, and at the merge commit the cell's or the jurisdiction's id, a
-  review's kind and the pinned mirror commit;
+  review's kind and the pinned mirror commit; and for a dual-model reading,
+  .github/CODEOWNERS as main held it before the merge, never the pull request's own files;
 - the files the export wrote for the commit the run reads, each checked against its contract
   before it is read: the snapshots each cell cites, whether it settles some answer, and the
   board;
@@ -54,6 +55,17 @@ A merge that is not recorded is tried again by every run:
 
 Before the merges, once the board was built from the ledger as the run finds it, the run
 records the firsts that the board shows and the ledger does not hold yet.
+
+A dual-model reading raises its revision to L2 when its account was a maintainer, named in
+.github/CODEOWNERS on main before the reading merged, and its model differs from every
+writer's (ledger.other_model). The account's login, as GitHub lists the account the credit
+names by its numeric id, must be one that the file names; a login that no longer matches, or
+none, fails closed. The run records the decision with the reading. After the firsts, and
+before the merges, it also decides each reading already in the ledger that does not say
+whether it raises its revision, by the same rule, with the file as main held it before that
+reading merged, and works each level out again: one commit for every file it changes. A
+reading whose merge is not among main's merges stays undecided, raising nothing, and the run
+says so.
 """
 
 from __future__ import annotations
@@ -67,7 +79,7 @@ from functools import cached_property
 from pathlib import Path
 from typing import Any
 
-from owllib import exported, ids, ledger, ledgerjob, pin
+from owllib import exported, ids, ledger, ledgerjob, maintainers, pin
 from owllib.checks import scope
 from owllib.gitdata import EMPTY_TREE, Change, Commit, Repository, Tree
 from owllib.ledger import Account, Cited, Credit, LedgerError, Merge, Record, Work
@@ -93,6 +105,7 @@ COMMIT_RE = re.compile(r"[0-9a-f]{40}")
 COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 NONE_RE = re.compile(r"None\b")
 AGENT_RE = re.compile(r"(?P<agent>[^()]+?)[ \t]*\((?P<model>[^()]+)\)")
+DECIDED = "ledger: say whether each dual-model reading raises its revision"
 
 
 class CreditError(Exception):
@@ -269,9 +282,9 @@ class Merging:
     agent: str | None
     model: str | None
 
-    def credit(self, role: str) -> Credit:
+    def credit(self, role: str, *, maintainer: bool = False) -> Credit:
         """Return the credit the merge brings to the account that opened it, in a role."""
-        return Credit(role, self.pull.account, self.agent, self.model)
+        return Credit(role, self.pull.account, self.agent, self.model, maintainer)
 
     @property
     def words(self) -> str:
@@ -530,8 +543,31 @@ def revision_merge(
     )
 
 
+def maintainer_logins(tree: Tree) -> frozenset[str]:
+    """Return the maintainers' logins, in lower case, as .github/CODEOWNERS gives them.
+
+    The file is read in a tree of main. Where the tree has no such file, or one that is not
+    text, it names no one.
+    """
+    raw = tree.read(maintainers.CODEOWNERS)
+    if raw is None:
+        return frozenset()
+    try:
+        return maintainers.logins(raw.decode("utf-8"))
+    except UnicodeDecodeError:
+        return frozenset()
+
+
+def is_maintainer(login: str | None, tree: Tree) -> bool:
+    """Say whether an account's login is a maintainer's, as main held .github/CODEOWNERS."""
+    return login is not None and login.lower() in maintainer_logins(tree)
+
+
 def review_merge(merging: Merging, cell: str, folder: str, reading: Reading) -> Merge | str:
     """Return the merge of a review, or why it records nothing.
+
+    For a dual-model reading, the credit says whether its account was a maintainer: named in
+    .github/CODEOWNERS as main held it before the merge.
 
     Raises:
         CreditError: what it needs cannot be read.
@@ -539,13 +575,17 @@ def review_merge(merging: Merging, cell: str, folder: str, reading: Reading) -> 
     found = exported_cell(merging, cell, reading)
     if isinstance(found, str):
         return found
+    role = review_role(merging, folder)
+    maintainer = role == ledger.SECOND_MODEL and is_maintainer(
+        merging.pull.account.login, merging.before
+    )
     return Merge(
         cell,
         None,
         merging.pull.commit,
         merging.pull.merged_at,
         texts_commit(merging.after),
-        (merging.credit(review_role(merging, folder)),),
+        (merging.credit(role, maintainer=maintainer),),
         settles=bool(found["trust"]["settles"]),
     )
 
@@ -694,6 +734,61 @@ def record(files: Mapping[str, Record], merges: Sequence[Placed], reading: Readi
 
 
 @dataclass(frozen=True)
+class Decided:
+    """What a run decided of the dual-model readings that did not say whether they raise a level."""
+
+    files: dict[str, Record] = field(default_factory=dict)
+    """Each ledger file it changed, by path, as the decisions leave it."""
+    lines: list[str] = field(default_factory=list)
+    """What it decided for each reading, and each it could not decide, and why."""
+
+
+def decide_readings(
+    files: Mapping[str, Record], merges: Sequence[Placed], repository: Repository
+) -> Decided:
+    """Decide each dual-model reading of the ledger that does not say whether it raises a level.
+
+    Its account was a maintainer when .github/CODEOWNERS, as main held it before the merge
+    that the entry names, names the login the entry records. A merge that is not among
+    `merges` leaves its reading undecided.
+
+    Raises:
+        LedgerError: a file breaks a rule, before or after.
+    """
+    bases = {merge.pull.commit: merge.base for merge in merges}
+    named: dict[str, frozenset[str]] = {}
+
+    def maintainer(entry: Mapping[str, Any]) -> bool | None:
+        base = bases.get(entry["commit"])
+        if base is None:
+            return None
+        if base not in named:
+            named[base] = maintainer_logins(repository.tree(base))
+        login = entry["account"]["login"]
+        return login is not None and login.lower() in named[base]
+
+    done = Decided()
+    for path, record in sorted(files.items()):
+        if not path.startswith(f"{ledger.FOLDER}/") or not ledger.undecided_readings(record):
+            continue
+        after = ledger.readings_decided(record, maintainer)
+        pairs = zip(record["contributors"], after["contributors"], strict=True)
+        for entry, now in pairs:
+            if entry["role"] != ledger.SECOND_MODEL or ledger.RAISES in entry:
+                continue
+            what = f"{record['cell']}, revision {entry['revision']}, read in {entry['commit'][:12]}"
+            if ledger.RAISES not in now:
+                done.lines.append(f"{what}: its merge is not among main's merges, so undecided")
+            else:
+                done.lines.append(
+                    f"{what}: {'raises it to L2' if now[ledger.RAISES] else 'raises nothing'}"
+                )
+        if after != record:
+            done.files[path] = after
+    return done
+
+
+@dataclass(frozen=True)
 class Written:
     """What a run wrote on the local ledger branch: where it started and ended, and why."""
 
@@ -702,14 +797,18 @@ class Written:
     firsts: str
     """What became of the firsts: the commit's message, or why none was recorded."""
     result: Result
+    readings: list[str] = field(default_factory=list)
+    """What it decided of the dual-model readings that did not say whether they raise a level."""
 
 
 def write(
     root: Path, merges: Sequence[Placed], reading: Reading, *, dry_run: bool = False
 ) -> Written | None:
-    """Record the firsts and then the merges on the local ledger branch, one commit each.
+    """Record the firsts, the readings' decisions and the merges, on the local ledger branch.
 
-    It returns None when the checkout has no ledger branch. A dry run commits nothing.
+    Each is one commit: the firsts the board shows, then each dual-model reading that does
+    not say whether it raises its revision decided, then each merge. It returns None when
+    the checkout has no ledger branch. A dry run commits nothing.
 
     Raises:
         LedgerError: a file of the branch breaks a rule, or git failed.
@@ -737,11 +836,16 @@ def write(
         files = {**files, **changed}
         if not dry_run:
             ledger.commit(root, changed, firsts)
+    decided = decide_readings(files, merges, reading.repository)
+    if decided.files:
+        files = {**files, **decided.files}
+        if not dry_run:
+            ledger.commit(root, decided.files, DECIDED)
     result = record(files, merges, reading)
     if not dry_run:
         for done in result.recorded:
             ledger.commit(root, {done.path: done.record}, done.message)
-    return Written(base, ledger.tip(root) or base, firsts, result)
+    return Written(base, ledger.tip(root) or base, firsts, result, decided.lines)
 
 
 def summary(written: Written) -> str:
@@ -754,6 +858,8 @@ def summary(written: Written) -> str:
         else f"The ledger branch stays at `{base}`.",
         "",
         f"- Firsts: {written.firsts}",
+        f"- Dual-model readings to decide: {len(written.readings)}",
+        *(f"  - {line}" for line in written.readings),
         f"- Recorded: {len(result.recorded)}",
         *(f"  - {done.message.removeprefix('ledger: ')}" for done in result.recorded),
         f"- Left out: {len(result.left)}",

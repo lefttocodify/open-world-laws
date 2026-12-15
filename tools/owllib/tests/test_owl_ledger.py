@@ -78,6 +78,16 @@ def cross_read() -> dict[str, Any]:
     return ledger.record(new_cell(), review(Credit("reviewer", READER)))
 
 
+# A model other than the author's `example-model-a`, and one that may be it.
+OTHER_MODEL = "Claude Code with example-model-b"
+SAME_MODEL = "Claude Code with Example Model A"
+
+
+def reading(model: str | None = OTHER_MODEL, *, maintainer: bool = True) -> Credit:
+    """Return the credit of a dual-model reading from the author's account."""
+    return Credit("second-model", AUTHOR, "Claude Code", model, maintainer)
+
+
 def refreshed() -> dict[str, Any]:
     """Return the ledger file of the cross-read cell after a refresh by its reviewer."""
     return ledger.record(
@@ -156,10 +166,15 @@ class TestRecord(unittest.TestCase):
         self.assertEqual(reviewed["level"], "L1")
         self.assertEqual(len(reviewed["contributors"]), 2)
 
-    def test_a_dual_model_reading_is_credited_and_gives_no_level(self) -> None:
+    def test_a_dual_model_reading_from_another_account_gives_no_level(self) -> None:
         read = ledger.record(new_cell(), review(Credit("second-model", AUTHOR)))
         self.assertEqual((read["revision"], read["level"]), (1, "L1"))
         self.assertEqual(read["contributors"][-1]["role"], "second-model")
+        self.assertIs(read["contributors"][-1]["raises"], False)
+        # Even with a model other than the author's: only a maintainer's reading raises.
+        other = ledger.record(new_cell(), review(reading(OTHER_MODEL, maintainer=False)))
+        self.assertEqual(other["level"], "L1")
+        self.assertIs(other["contributors"][-1]["raises"], False)
 
     def test_a_review_credits_no_writer(self) -> None:
         with self.assertRaisesRegex(ledger.LedgerError, "a review credits reviewers, experts"):
@@ -312,6 +327,210 @@ class TestRecord(unittest.TestCase):
             ledger.read("[]")
         with self.assertRaises(LedgerError):
             ledger.read("{")
+
+
+def revised(
+    record: dict[str, Any], change: str, writer: Credit, at: str, made: str
+) -> dict[str, Any]:
+    """Return a cell's ledger file after a refresh or an amendment by the given writer."""
+    return ledger.record(record, merge(change, writer, merged_at=at, commit=made))
+
+
+def undecided_reading() -> dict[str, Any]:
+    """Return the file of a cell read by a maintainer's second model, as the trusted stage
+    recorded it before it decided whether a dual-model reading raises its revision."""
+    old = ledger.record(new_cell(), review(reading()))
+    del old["contributors"][-1]["raises"]
+    old["revisions"][0]["level"] = old["level"] = "L1"
+    return old
+
+
+class TestDualModel(unittest.TestCase):
+    def test_a_model_is_compared_by_its_words(self) -> None:
+        words = ledger.model_words
+        self.assertEqual(
+            words("Claude Code with Claude Fable 5.2"),
+            ("claude", "code", "with", "claude", "fable", "5", "2"),
+        )
+        for unrecorded in (None, "", "  ", "—"):
+            with self.subTest(unrecorded=unrecorded):
+                self.assertEqual(words(unrecorded), ())
+        may_be = {
+            ("Claude Code with Claude Opus 5.5", "Claude Opus 5.5"): True,
+            ("claude-opus-5-5", "Claude Opus 5.5"): True,
+            ("Opus 5.5", "Claude Opus 5.5"): True,
+            ("Claude Opus 5", "Claude Opus 5.5"): True,
+            ("Claude Opus 5.5", "Claude Opus 5.5"): True,
+            ("Claude Code with Claude Fable 5.2", "Claude Opus 5.5"): False,
+            ("Claude Opus 5.6", "Claude Opus 5.5"): False,
+            ("Claude Opus 5.5 Codex", "Claude Opus 5.6"): False,
+        }
+        for (one, other), expected in may_be.items():
+            with self.subTest(one=one, other=other):
+                self.assertIs(ledger.may_be_same(words(one), words(other)), expected)
+                self.assertIs(ledger.may_be_same(words(other), words(one)), expected)
+
+    def test_a_maintainers_reading_with_another_model_reaches_l2(self) -> None:
+        read = ledger.record(new_cell(), review(reading()))
+        self.assertEqual((read["revision"], read["level"]), (1, "L2"))
+        self.assertEqual(read["revisions"][0]["level"], "L2")
+        entry = read["contributors"][-1]
+        self.assertEqual((entry["role"], entry["raises"]), ("second-model", True))
+        self.assertEqual(ledger.raising(read, 1), [entry])
+        self.assertEqual(ledger.read(ledger.dumps(read)), read)
+        # A cross-read after it keeps the level, and an expert's review still reaches L3.
+        crossed = ledger.record(read, review(Credit("reviewer", READER), commit="b" * 40))
+        self.assertEqual(crossed["level"], "L2")
+        self.assertEqual(len(ledger.raising(crossed, 1)), 2)
+        expert = ledger.record(
+            crossed,
+            review(Credit("expert", EXPERT), at="2027-02-01T00:00:00Z", commit="c" * 40),
+        )
+        self.assertEqual(expert["level"], "L3")
+
+    def test_a_model_that_may_be_the_writers_raises_nothing(self) -> None:
+        for model in ("example-model-a", "EXAMPLE_MODEL_A", SAME_MODEL, "model a"):
+            with self.subTest(model=model):
+                read = ledger.record(new_cell(), review(reading(model)))
+                self.assertEqual(read["level"], "L1")
+                self.assertIs(read["contributors"][-1]["raises"], False)
+
+    def test_a_model_not_recorded_raises_nothing(self) -> None:
+        for model in (None, "—"):
+            with self.subTest(reader=model):
+                read = ledger.record(new_cell(), review(reading(model)))
+                self.assertEqual(read["level"], "L1")
+                self.assertIs(read["contributors"][-1]["raises"], False)
+        unstated = ledger.record(None, merge("new", Credit("author", AUTHOR, "example-agent")))
+        read = ledger.record(unstated, review(reading()))
+        self.assertEqual(read["level"], "L1")
+        self.assertIs(read["contributors"][-1]["raises"], False)
+
+    def test_every_writer_of_the_cell_up_to_the_revision_counts(self) -> None:
+        fixed = revised(
+            new_cell(),
+            "amendment",
+            Credit("fixer", READER, None, "example-model-c"),
+            "2027-03-01T00:00:00Z",
+            REFRESH_COMMIT,
+        )
+        at = "2027-03-02T00:00:00Z"
+        for model, raises in (
+            ("example-model-c", False),  # the fixer's, who wrote revision 2
+            ("example-model-a", False),  # the author's, who wrote revision 1
+            ("example-model-b", True),
+        ):
+            with self.subTest(model=model):
+                read = ledger.record(fixed, review(reading(model), at=at, commit="b" * 40))
+                self.assertIs(read["contributors"][-1]["raises"], raises)
+                self.assertEqual(read["revision"], 2)
+                self.assertEqual(read["level"], "L2" if raises else "L1")
+                self.assertEqual(read["revisions"][0]["level"], "L1")
+
+    def test_the_writer_of_a_withdrawn_revision_does_not_count(self) -> None:
+        refresh = revised(
+            new_cell(),
+            "refresh",
+            Credit("refresher", READER, None, "example-model-b"),
+            "2027-03-01T00:00:00Z",
+            REFRESH_COMMIT,
+        )
+        reverted = ledger.withdrawn(refresh, REFRESH_COMMIT, REVERT, "2027-03-02", "other")
+        fixed = revised(
+            reverted,
+            "amendment",
+            Credit("fixer", AUTHOR, None, "example-model-c"),
+            "2027-03-03T00:00:00Z",
+            "d" * 40,
+        )
+        at = "2027-03-04T00:00:00Z"
+        for model, raises in (("example-model-b", True), ("example-model-a", False)):
+            with self.subTest(model=model):
+                read = ledger.record(fixed, review(reading(model), at=at, commit="b" * 40))
+                self.assertEqual(read["revision"], 3)
+                self.assertIs(read["contributors"][-1]["raises"], raises)
+                self.assertEqual(read["level"], "L2" if raises else "L1")
+
+    def test_withdrawing_the_reading_takes_the_level_back(self) -> None:
+        read = ledger.record(new_cell(), review(reading()))
+        record = ledger.withdrawn(read, REVIEW_COMMIT, REVERT, "2027-02-01", "other")
+        self.assertEqual((record["revision"], record["level"]), (1, "L1"))
+        self.assertEqual(ledger.raising(record, 1), [])
+        self.assertIs(record["contributors"][-1]["raises"], True)
+
+    def test_a_reading_raises_only_the_revision_it_read(self) -> None:
+        read = ledger.record(new_cell(), review(reading()))
+        amended = revised(
+            read,
+            "amendment",
+            Credit("fixer", AUTHOR, None, "example-model-a"),
+            "2027-03-01T00:00:00Z",
+            REFRESH_COMMIT,
+        )
+        self.assertEqual((amended["revision"], amended["level"]), (2, "L1"))
+        self.assertEqual([entry["level"] for entry in amended["revisions"]], ["L2", "L1"])
+        self.assertEqual(ledger.raising(amended, 2), [])
+
+    def test_a_file_whose_raises_the_file_does_not_bear_out_is_refused(self) -> None:
+        read = ledger.record(new_cell(), review(reading()))
+        self.assertEqual(ledger.problems(read), [])
+        broken = {
+            name: copy.deepcopy(read)
+            for name in ("on a writer", "on a cross-read", "same model", "unrecorded", "writer's")
+        }
+        broken["on a writer"]["contributors"][0]["raises"] = False
+        broken["on a cross-read"]["contributors"].append(
+            {
+                **copy.deepcopy(read["contributors"][-1]),
+                "role": "reviewer",
+                "account": {"account_id": READER.account_id, "login": READER.login},
+                "commit": "b" * 40,
+            }
+        )
+        broken["same model"]["contributors"][-1]["model"] = SAME_MODEL
+        broken["unrecorded"]["contributors"][-1]["model"] = None
+        broken["writer's"]["contributors"][0]["model"] = None
+        for name, record in broken.items():
+            with self.subTest(name):
+                self.assertTrue(ledger.problems(record))
+                with self.assertRaises(LedgerError):
+                    ledger.read(json.dumps(record))
+        # A reading that raises nothing needs no model: the rule fails closed.
+        closed = copy.deepcopy(broken["same model"])
+        closed["contributors"][-1]["raises"] = False
+        closed["revisions"][0]["level"] = closed["level"] = "L1"
+        self.assertEqual(ledger.problems(closed), [])
+
+    def test_a_reading_recorded_before_the_rule_is_decided_once(self) -> None:
+        old = undecided_reading()
+        self.assertEqual(ledger.problems(old), [])
+        self.assertEqual(ledger.undecided_readings(old), [old["contributors"][-1]])
+        asked: list[str] = []
+
+        def was(answer: bool | None) -> Callable[[Any], bool | None]:
+            def maintainer(entry: Any) -> bool | None:  # noqa: ANN401
+                asked.append(entry["commit"])
+                return answer
+
+            return maintainer
+
+        raised = ledger.readings_decided(old, was(True))
+        self.assertEqual((raised["level"], raised["revisions"][0]["level"]), ("L2", "L2"))
+        self.assertIs(raised["contributors"][-1]["raises"], True)
+        self.assertEqual(ledger.undecided_readings(raised), [])
+        not_raised = ledger.readings_decided(old, was(False))
+        self.assertEqual(not_raised["level"], "L1")
+        self.assertIs(not_raised["contributors"][-1]["raises"], False)
+        unknown = ledger.readings_decided(old, was(None))
+        self.assertEqual(unknown, old)
+        self.assertEqual(asked, [REVIEW_COMMIT] * 3)
+        # A reading decided already is left as it is, and nobody is asked again.
+        self.assertEqual(ledger.readings_decided(raised, was(False)), raised)
+        self.assertEqual(len(asked), 3)
+        # The same rule as a reading's merge: a model that may be the author's raises nothing.
+        same = copy.deepcopy(old)
+        same["contributors"][-1]["model"] = SAME_MODEL
+        self.assertIs(ledger.readings_decided(same, was(True))["contributors"][-1]["raises"], False)
 
 
 class TestWithdraw(unittest.TestCase):
