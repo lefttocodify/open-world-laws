@@ -9,7 +9,7 @@ How decisions are made in Open World Laws: who can do what, how changes to the s
 | Contributor | Claim cells, open pull requests, open disputes, and cross-read cells once the account is 60 days old ([Cross-reads](#cross-reads)) | Any GitHub account that signs off its commits |
 | Reviewer | Cross-reads that count toward L2, when the tooling assigns them, from an account of any age | 2 merged cells that are not partial, on at least 2 different days, from an account at least 60 days old, or 2 cross-reads that stand |
 | Steward, for one jurisdiction | Maintains the approved publishers and the source guide for that jurisdiction, and triages its disputes | Sustained work in that jurisdiction, confirmed by maintainers |
-| Expert reviewer | Signs off cells already at L2, which takes them to L3 | Legal training in the jurisdiction, checked by maintainers, and a listing by name in [EXPERTS.md](EXPERTS.md) |
+| Expert reviewer | Signs off cells already at L2, which takes them to L3, an optional level | Legal training in the jurisdiction, checked by maintainers, and a listing by name in [EXPERTS.md](EXPERTS.md) |
 | Maintainer | Core, topics, tools, CI, decisions on proposals, the monthly audit sample | Appointed by the project's owner. The maintainers are the accounts named in [.github/CODEOWNERS](.github/CODEOWNERS) |
 
 Stewards are not code owners, because GitHub gives that role only to accounts with write access. Their approval is checked against the list of stewards on `main`.
