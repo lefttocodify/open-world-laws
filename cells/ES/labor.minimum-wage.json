@@ -1,7 +1,7 @@
 {
   "schema": "ledger/1",
   "cell": "ES:labor.minimum-wage",
-  "level": "L1",
+  "level": "L2",
   "revision": 2,
   "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
   "last_checked": "2026-12-11T21:01:45Z",
@@ -105,7 +105,7 @@
       "commit": "211ed0585dad262789204cac340faebdfb8b1b73",
       "merged_at": "2026-12-11T18:41:44Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": null,
       "sources": [
         {
@@ -232,7 +232,8 @@
       "agent": null,
       "model": "Claude Fable 5.2",
       "date": "2026-12-11",
-      "withdrawn": null
+      "withdrawn": null,
+      "raises": true
     }
   ],
   "disputes": [],

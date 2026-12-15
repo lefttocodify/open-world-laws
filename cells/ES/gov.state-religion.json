@@ -1,7 +1,7 @@
 {
   "schema": "ledger/1",
   "cell": "ES:gov.state-religion",
-  "level": "L1",
+  "level": "L2",
   "revision": 1,
   "texts_commit": "1c07a1104f0f6c68cb075af5fd39de404f6845a6",
   "last_checked": "2026-12-11T08:53:49Z",
@@ -12,7 +12,7 @@
       "commit": "06b07574b39d3f3e4cda42f135cb371d41a470fc",
       "merged_at": "2026-12-11T08:35:59Z",
       "change": "new",
-      "level": "L1",
+      "level": "L2",
       "correction": null,
       "sources": [
         {
@@ -86,7 +86,8 @@
       "agent": null,
       "model": "Claude Fable 5.2",
       "date": "2026-12-11",
-      "withdrawn": null
+      "withdrawn": null,
+      "raises": true
     }
   ],
   "disputes": [],

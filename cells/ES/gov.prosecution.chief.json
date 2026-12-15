@@ -12,7 +12,7 @@
       "commit": "73de819fab7f86cbfdf3251440d97f4c44ffbec7",
       "merged_at": "2026-12-11T13:20:02Z",
       "change": "new",
-      "level": "L1",
+      "level": "L2",
       "correction": null,
       "sources": [
         {
@@ -239,7 +239,8 @@
       "agent": null,
       "model": "Claude Fable 5.2",
       "date": "2026-12-11",
-      "withdrawn": null
+      "withdrawn": null,
+      "raises": true
     },
     {
       "role": "fixer",

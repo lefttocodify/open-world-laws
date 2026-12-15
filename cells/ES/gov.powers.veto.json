@@ -1,7 +1,7 @@
 {
   "schema": "ledger/1",
   "cell": "ES:gov.powers.veto",
-  "level": "L1",
+  "level": "L2",
   "revision": 1,
   "texts_commit": "1c07a1104f0f6c68cb075af5fd39de404f6845a6",
   "last_checked": "2026-12-11T09:16:29Z",
@@ -12,7 +12,7 @@
       "commit": "853e98196e5b31f46f8169b472851faf5bd2375c",
       "merged_at": "2026-12-11T08:58:21Z",
       "change": "new",
-      "level": "L1",
+      "level": "L2",
       "correction": null,
       "sources": [
         {
@@ -66,7 +66,8 @@
       "agent": null,
       "model": "Claude Fable 5.2",
       "date": "2026-12-11",
-      "withdrawn": null
+      "withdrawn": null,
+      "raises": true
     }
   ],
   "disputes": [],
