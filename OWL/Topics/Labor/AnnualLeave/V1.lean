@@ -16,8 +16,8 @@ The topic `labor.annual-leave`.
 - Silence: where no written rule at this tier sets a minimum of paid annual leave, as where leave
   comes only from contracts or collective agreements, the answer is `noRule`. Where the law leaves
   the minimum to a body, such as a wage board, the answer is `delegated` to it.
-- Checklist: none. More leave for young workers or for longer service is an exception in the
-  cell's rule.
+- Checklist: none. More leave for young workers or for longer service, like the leave of any
+  other class the law treats differently, is an exception in the cell's rule.
 - Left out of version 1: public holidays, which most laws give on top of annual leave; leave that
   collective agreements add; pay during the leave, and whether unused leave carries over or is paid
   out; leave in a worker's first year, which laws count month by month; and a length the law gives

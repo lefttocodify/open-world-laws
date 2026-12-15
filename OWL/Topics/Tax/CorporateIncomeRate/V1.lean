@@ -7,9 +7,9 @@ The topic `tax.corporate-income-rate`.
 
 - Question: what is the standard corporate income tax rate?
 - Standard facts: none, `NoFacts`. The company is resident in the jurisdiction and is not a bank,
-  an insurer or in the oil and gas sector. It is larger than any threshold the law sets for small
-  or new companies by turnover, staff or age, and its profit for the year comes from trading, not
-  from investments.
+  an insurer, in the oil and gas sector or in any other class the law treats differently. It is
+  larger than any threshold the law sets for small or new companies by turnover, staff or age, and
+  its profit for the year comes from trading, not from investments.
 - Answer: `Answer.rates`, Core's `Schedule` of rates by the company's taxable profit for the year:
   one band from zero where the rate is flat, or several where it depends on the profit, marginal
   or not as the law says. A surcharge charged on the tax itself is part of the rate: 15 per cent

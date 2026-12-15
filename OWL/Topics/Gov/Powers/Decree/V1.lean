@@ -10,8 +10,8 @@ The topic `gov.powers.decree`.
 - Standard facts: none, `NoFacts`. A decree is a measure with the force of an act that the
   executive makes on its own authority, with no act of the legislature that empowers it, in
   ordinary times. Regulations made under an act, and delegated legislation under an enabling act,
-  are not decrees here. A cell gives what changes during a state of emergency as an exception on a
-  fact of its own.
+  are not decrees here. A cell gives what changes during a state of emergency, or for any other
+  class the law treats differently, as an exception on a fact of its own.
 - Answer: three outcomes. `make` is the procedure that makes a decree, in order, such as a
   decision of the government, or the head of state's decision on the government's proposal.
   `matters` says what a decree may deal with, as Core's `Among` of its `Matter`s: `only` the

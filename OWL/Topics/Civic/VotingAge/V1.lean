@@ -7,8 +7,9 @@ The topic `civic.voting-age`.
 
 - Question: what is the minimum age to vote in national elections?
 - Standard facts: none, `NoFacts`. The voter is a citizen who lives in the jurisdiction, is
-  unmarried, does not serve in the armed forces, and is in no group the law leaves out of the
-  vote; who is left out is the topic `civic.voting-exclusions`.
+  unmarried, does not serve in the armed forces, is in no other class the law treats differently,
+  and is in no group the law leaves out of the vote; who is left out is the topic
+  `civic.voting-exclusions`.
 - Answer: four outcomes, so that each can be settled on its own.
   - `headOfState`, `lowerChamber` and `upperChamber`: the minimum age to vote in a direct
     election of the head of state, of the lower chamber of a legislature with two or of the only
@@ -27,7 +28,8 @@ The topic `civic.voting-age`.
   the vote: `reckoned` is `onTheDay`, citing it.
 - Checklist: none.
 - Left out of version 1: a vote at a younger age for married people or members of the armed
-  forces, which cells encode as exceptions; a lower age that the law makes optional while it makes
+  forces, and the age of any other class the law treats differently, which cells encode as
+  exceptions; a lower age that the law makes optional while it makes
   voting a duty from a higher one, which the topic `civic.compulsory-voting` meets; national
   referendums, local and regional elections, and elections to a supranational parliament; and
   ages counted in another calendar, which an `Age` cannot hold, where a cell answers with a `gap`

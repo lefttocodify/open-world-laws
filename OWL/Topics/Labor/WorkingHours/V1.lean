@@ -7,8 +7,8 @@ The topic `labor.working-hours`.
 
 - Question: what are the standard weekly working hours, and from when is work overtime?
 - Standard facts: `standardWorker`, a worker aged 30 who works full time, five days a week from
-  Monday to Friday, by day. The worker is not a manager and works in no sector that the law treats
-  apart, such as transport or health care.
+  Monday to Friday, by day. The worker is not a manager, works in no sector that the law treats
+  apart, such as transport or health care, and is in no other class the law treats differently.
 - Answer: three outcomes, each a list of `TimeRate`s, such as 8 hours a day and 40 hours a week,
   since many laws set a limit per day and one per week together:
   - `normal`: the normal working time that the law sets.
@@ -20,8 +20,8 @@ The topic `labor.working-hours`.
   where a law says when overtime starts and sets no normal working time, or limits the hours only
   of young workers. Where the law leaves one of them to collective agreements or to a body, it is
   `delegated` to it.
-- Checklist: none. Other limits for young workers, or for work at night, are exceptions in the
-  cell's rule.
+- Checklist: none. Other limits for young workers, for work at night or for any other class the
+  law treats differently are exceptions in the cell's rule.
 - Left out of version 1: the period over which a limit is averaged, such as 48 hours a week on
   average over four months, where the cell gives the limit and notes the period; a worker's
   agreement to work beyond the maximum, which a cell encodes as an exception; how overtime is
