@@ -7,8 +7,8 @@ The topic `tax.vat-standard-rate`.
 
 - Question: what is the standard rate of the general consumption tax?
 - Standard facts: none, `NoFacts`. The sale is of goods or services to which no reduced rate, zero
-  rate or exemption applies, made in the main territory of the jurisdiction by a business that is
-  registered for the tax.
+  rate or exemption applies, is in no other class the law treats differently, and is made in the
+  main territory of the jurisdiction by a business that is registered for the tax.
 - Answer: `Answer.rate`, the standard rate as a `Ratio` of the price before the tax, such as 21 per
   cent. A general consumption tax is one charged on most sales of goods and services, whatever its
   name: a value added tax, a goods and services tax or a sales tax.

@@ -14,8 +14,9 @@ The topic `labor.minimum-wage`.
 - Silence: where no written rule at this tier sets a general minimum wage, as where pay floors
   come only from collective agreements, the answer is `noRule`. Where the law leaves the rate to a
   wage board or to another tier, the answer is `delegated` to it.
-- Checklist: none. A lower rate for apprentices, young workers or a sector is an exception in the
-  cell's rule, not a narrowing condition.
+- Checklist: none. A lower rate for apprentices, young workers or a sector, like the rate of any
+  other class the law treats differently, is an exception in the cell's rule, not a narrowing
+  condition.
 -/
 
 namespace OWL.Topics.Labor.MinimumWage.V1

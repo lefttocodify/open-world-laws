@@ -24,8 +24,8 @@ The topic `labor.parental-leave`.
   parent leave with no pay, that field is an empty list, citing it: the question asks about paid
   leave. Where the pay is a benefit whose amount another law sets, the part gives it as that law
   states it.
-- Checklist: none. Longer leave for more than one child, or for a premature birth, is an exception
-  in the cell's rule.
+- Checklist: none. Longer leave for more than one child or for a premature birth, like the leave of
+  any other class the law treats differently, is an exception in the cell's rule.
 - Left out of version 1: adoption and surrogacy; leave for a child's illness and for older
   children; unpaid leave; leave taken part time or spread out, and the time within which it must
   be taken; who pays, and how the pay is financed; the conditions of employment and contribution,

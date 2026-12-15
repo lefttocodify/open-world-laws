@@ -25,9 +25,9 @@ The topic `civic.citizenship.dual`.
   no list at all is `noRule`.
 - Checklist: none.
 - Left out of version 1: rules for nationals of the countries a law names, such as those of former
-  colonies or of a union of states, which cells encode as exceptions; loss for other reasons, such
-  as service in a foreign army; how long a person has to make a declaration or a choice; and
-  deprivation of citizenship as a penalty.
+  colonies or of a union of states, and for any other class the law treats differently, which cells
+  encode as exceptions; loss for other reasons, such as service in a foreign army; how long a
+  person has to make a declaration or a choice; and deprivation of citizenship as a penalty.
 -/
 
 namespace OWL.Topics.Civic.Citizenship.Dual.V1

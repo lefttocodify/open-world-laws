@@ -7,12 +7,13 @@ The topic `civic.age-of-majority`.
 
 - Question: at what age does a person come of age, with full capacity to act in law on their own?
 - Standard facts: none, `NoFacts`. The person asked about is unmarried, has not been declared of
-  age by a court or by a parent, is under no guardianship, and is a national of the jurisdiction
+  age by a court or by a parent, is under no guardianship, is a national of the jurisdiction
   domiciled in it, so that its own law of persons applies whether that law follows nationality or
-  domicile. Where the jurisdiction keeps a civil law of its own for a region or a group beside its
-  general one, the person is under the general one. A cell encodes a foreigner, and a person under
-  such a regional or special law, as exceptions on a local fact, and never leaves the standard
-  answer waiting on a fact for them.
+  domicile, and is in no other class the law treats differently. Where the jurisdiction keeps a
+  civil law of its own for a region or a group beside its general one, the person is under the
+  general one. A cell encodes a foreigner, a person under such a regional or special law, and any
+  other class the law treats differently, as exceptions on a local fact, and never leaves the
+  standard answer waiting on a fact for them.
 - Answer: `Answer.age`, an `Age`. Where a law gives full capacity in two stages, as one that lets
   a person of 16 make any contract but keeps other acts until 18, the answer is the age at which
   the last stage is reached.
@@ -26,9 +27,9 @@ The topic `civic.age-of-majority`.
 - Left out of version 1: ages that differ by sex, where a cell answers with a `fact` blocker for
   the person's sex, since the standard facts do not give it; ages counted in another calendar, such
   as lunar years, which an `Age` cannot hold, where a cell answers with a `gap` blocker; coming of
-  age early by marriage or by a court's or a parent's declaration, which cells encode as
-  exceptions; and the separate ages a law sets for single acts, such as making a will, marrying or
-  drinking.
+  age early by marriage or by a court's or a parent's declaration, and the age of any other class
+  the law treats differently, which cells encode as exceptions; and the separate ages a law sets
+  for single acts, such as making a will, marrying or drinking.
 -/
 
 namespace OWL.Topics.Civic.AgeOfMajority.V1

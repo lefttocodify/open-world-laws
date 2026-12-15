@@ -17,8 +17,9 @@ The topic `labor.pension-age`.
 - Silence: where no written rule at this tier sets up a statutory old-age pension, the answer is
   `noRule`. A law that sets one age for everyone answers the same age for men and women, citing
   the same text.
-- Checklist: none. Other ages for people in arduous work, for people with disabilities or for
-  mothers of several children are exceptions in the cell's rule.
+- Checklist: none. Other ages for people in arduous work, for people with disabilities, for mothers
+  of several children or for any other class the law treats differently are exceptions in the
+  cell's rule.
 - Left out of version 1: drawing the pension early with a reduction, or late with an increase;
   pensions of civil servants and other schemes of their own; pensions that are paid only on a test
   of means; the amount of the pension; and people whose legal sex is neither male nor female, whom
