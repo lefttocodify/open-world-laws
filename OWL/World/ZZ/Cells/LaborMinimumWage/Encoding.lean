@@ -101,4 +101,6 @@ def cell : Cell topic :=
     fromStandard := fun _ _ => { apprentice := false, sector := .general }
     versions := [in2026, from2027] }
 
+-- A CI timing test adds this line, and its pull request is closed without merging.
+
 end OWL.World.ZZ.Cells.LaborMinimumWage
