@@ -279,3 +279,5 @@ The `merge` and `upload` jobs run only once their variables are set in step 5, s
 - `uv run --python 3.12 --no-project python tools/ci/checks.py replay --range main..HEAD` checks each commit on its own, as the `commits` job does, each built as its plan says.
 - `uv run --python 3.12 --no-project python tools/ci/jobs.py plan --base "$(git merge-base main HEAD)" --out FOLDER` prints the plan of a build of your branch, as the check stage would make it, and writes it to `FOLDER`. It reads the imports with the audit program, which `lake build owl-audit` builds with Core and the topics.
 - The verdict's jobs read the event file that GitHub writes. Their tests show each of them with a made-up event, a made-up GitHub and a small repository.
+
+This line is a CI timing test, and its pull request is closed without merging.
