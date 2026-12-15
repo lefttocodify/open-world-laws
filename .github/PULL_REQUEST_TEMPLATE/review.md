@@ -32,5 +32,6 @@
 ## Checks
 
 - [ ] I confirmed, quote by quote, that each rule is supported by its citation
+- [ ] I listed every class the cell's provisions answer differently, and took up each that has no branch
 - [ ] This pull request changes only the cell's `reviews/` folder
 - [ ] Every commit carries the account owner's sign-off line

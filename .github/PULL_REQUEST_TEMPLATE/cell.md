@@ -19,6 +19,7 @@
 ## What could not be checked
 
 <!-- Anything the checks could not confirm, and every point left to a person. -->
+<!-- Every class under "Classes" in NOTES.md marked "not encoded", with the answer the text gives it; or "Every class has a branch." -->
 
 ## Checks
 

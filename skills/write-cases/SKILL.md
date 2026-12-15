@@ -13,12 +13,13 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
 
 1. Write `Cases.lean`: theorems about what the cell answers, each with a doc comment that says what it tests, and each proved `by decide` or `by decide +kernel` ([docs/cells.md](../../docs/cells.md#cases) shows the forms). Write at least 5:
    - the standard question, on a date of each version;
-   - each exception, with local facts that bring it into play, in each version, pinning each figure it gives;
+   - each exception, with local facts that bring it into play, in each version, pinning each figure it gives: one for each class under "Classes" in `NOTES.md` that has a branch, whether or not the topic names the class, and, where a version adds a class or ends one, a case on each side of that version's first day;
    - each boundary: the first day of each version, the cell's own first day, which is inside the cell, and the day before it, whose branch is `outside-coverage`;
    - a day after the last figure the texts date, such as the last year of a schedule;
    - where a version changes the words a citation quotes and not the answer, a case on each side of its first day that pins the citations, as `(cell.standard d).2 = .determined … [s3]`;
    - for every branch or exception that gives a determined answer, a case on a date of its version that names the branch, as `(cell.standard d).1 = "standard-rate"`, or pins an amount it gives;
-   - each overlap of exceptions that the notes leave open, pinned as Core's `conflict` gap ([Two exceptions for one person](../../docs/cells.md#two-exceptions-for-one-person)).
+   - each overlap of exceptions that the notes leave open, pinned as Core's `conflict` gap ([Two exceptions for one person](../../docs/cells.md#two-exceptions-for-one-person));
+   - each pair of classes that can apply to one person where a precedence entry, or conditions written to exclude one another, decide which branch answers: a case that pins the branch and its answer.
 
    Write each case so that a change to the encoding fails it. Once the cell is merged, the mutation check of each review of it makes up to 8 copies of the encoding, each with one change: an amount one unit up or down, a version's first day one day later, or an exception's condition negated. It asks whether a case notices each ([docs/ci.md](../../docs/ci.md#the-mutation-check)). So:
    - write each figure and date in the case as a literal, not through the encoding's own definitions: a case that takes its figure from the encoding still holds when that figure changes;
