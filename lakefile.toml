@@ -52,3 +52,13 @@ name = "owl-export"
 root = "OWL.Audit.Export.Main"
 needs = ["Core", "Topics", "World"]
 supportInterpreter = true
+
+# The data export of given cells, for a pull request's build job that built part
+# of the package (tools/owllib/buildplan.py). It writes the files of the cells a
+# list names and no board or matrix. Its needs are Core and the topics only, so
+# `lake exe` builds no jurisdiction: the job built the listed cells before.
+[[lean_exe]]
+name = "owl-export-cells"
+root = "OWL.Audit.Export.CellsMain"
+needs = ["Core", "Topics"]
+supportInterpreter = true

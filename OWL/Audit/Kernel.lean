@@ -12,7 +12,9 @@ module whose compiled file cannot be read.
 
 The modules are the compiled files under `.lake/build/lib/lean/OWL/`, not the sources: a compiled
 module the build wrote with no source beside it is replayed too. A source with no compiled file is a
-finding, as in the axiom audit.
+finding, as in the axiom audit. With `--modules FILE`, the modules a build of part of the package
+was to compile stand in for the sources: a listed module with no compiled file is a finding, and so
+is a compiled module the list does not name (`modulesToRead`).
 
 Each module is loaded and replayed as Lean's `leanchecker` does it, with one difference: the order.
 `leanchecker` in Lean 4.36 replays every module in a task of its own, all at once in one process,
@@ -52,23 +54,6 @@ module.
 namespace OWL.Audit
 
 open Lean System
-
-/-- Every compiled module in the build folder under `OWL/`, other than the audit's, sorted by name.
-A link to a folder is not followed. -/
-partial def compiledModules : IO (Array Name) := do
-  let rec walk (folder : FilePath) (above : Name) : IO (Array Name) := do
-    let mut found := #[]
-    for entry in ← folder.readDir do
-      let path := folder / entry.fileName
-      if (← path.symlinkMetadata).type == .dir then
-        found := found ++ (← walk path (above.str entry.fileName))
-      else if path.extension == some "olean" then
-        found := found.push (above.str (entry.fileName.dropSuffix ".olean").toString)
-    return found
-  let top := buildFolder / sourceFolder
-  unless ← top.isDir do return #[]
-  let found ← walk top (Name.mkSimple sourceFolder.toString)
-  return (found.filter (!isAudit ·)).qsort (fun a b => a.toString < b.toString)
 
 /-- Look up a module of every package on the search path, by a name made here, so that the cache
 `findOLean` keeps holds only names that live as long as the program. A package is a folder or a
@@ -238,20 +223,11 @@ def ending : UInt32 → String
 
 /-- Run the kernel replay from the package root in `parts` copies of this program at once, at most
 one for each module, which share the modules as they go, each replaying one after another; print
-what they find and return the exit status: 1 when the replay did not accept a module, and 2 when a
-part did not finish or no part took a module. -/
-def runKernel (parts : Nat) : IO UInt32 := do
-  let sources ← packageModules
-  if sources.isEmpty then
-    IO.eprintln s!"error: no module in {sourceFolder}/; run owl-audit from the package root"
-    return 1
-  let missing ← uncompiled (sources.filter (!isAudit ·.name))
-  for m in missing do
-    IO.eprintln s!"error: {m.name} ({m.source}) has no compiled file, {m.compiled}: \
-      the build left it out"
-  unless missing.isEmpty do
-    IO.eprintln s!"{missing.size} of {sources.size} modules have no compiled file"
-    return 1
+what they find and return the exit status: 1 when a module is missing or, with `list`, not listed,
+or when the replay did not accept a module, and 2 when a part did not finish or no part took a
+module. -/
+def runKernel (parts : Nat) (list : Option FilePath := none) : IO UInt32 := do
+  let some _ ← modulesToRead list (exceptAudit := true) | return 1
   let modules ← compiledModules
   let order := replayOrder modules
   let program ← IO.appPath

@@ -91,6 +91,29 @@ class Folders(unittest.TestCase):
             with self.subTest(expected):
                 self.assertIn(expected, problems)
 
+    def test_the_export_of_cells_writes_cells_alone_and_no_board(self) -> None:
+        self.write("cells/ZZ/labor.minimum-wage.json", example("cell.json"))
+        report = exported.check(self.folder, cells_only=True)
+        self.assertEqual((report.files, report.problems), (1, ()))
+        self.assertIn("board.json is missing", exported.check(self.folder).problems)
+
+    def test_the_export_of_cells_may_write_no_board_or_matrix(self) -> None:
+        for name, path in PLACES.items():
+            self.write(path, example(name))
+        problems = exported.check(self.folder, cells_only=True).problems
+        self.assertEqual(
+            sorted(problems),
+            [
+                "board.json: not a cell's file, the only kind the export of cells writes",
+                "matrix/labor.minimum-wage/1.json: not a cell's file, the only kind the export "
+                "of cells writes",
+            ],
+        )
+
+    def test_a_cell_that_breaks_its_contract_fails_the_export_of_cells(self) -> None:
+        self.write("cells/ZZ/labor.minimum-wage.json", {**example("cell.json"), "schema": "x"})
+        self.assertFalse(exported.check(self.folder, cells_only=True).passed)
+
 
 class BeforeTheLedger(unittest.TestCase):
     """What the export writes where the ledger or the mirror is silent, or a cell cites nothing."""

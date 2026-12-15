@@ -62,9 +62,12 @@ jobs:
     permissions:
       contents: read # check out the repository
     steps:
+      # Two commits deep: on a pull request, the plan compares the merge commit
+      # with its first parent, the base the pull request is checked against.
       - name: Check out the repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          fetch-depth: 2
           persist-credentials: false
       - name: Make the image that holds the pinned toolchain
         run: python3 tools/ci/jobs.py image --tag owl-build
@@ -84,19 +87,46 @@ jobs:
           path: ${{ runner.temp }}/lint/lint-report.json
           if-no-files-found: ignore
           retention-days: 7
+      # On a pull request, the build compiles what the change can affect
+      # (tools/owllib/buildplan.py): the plan reads the paths the merge commit
+      # changes from its first parent, and the imports the audit program the lint
+      # step built reads in the headers. A change to the build tooling builds the
+      # whole package, and so do a push to main and a run in the merge queue,
+      # whose commits need not be one merge commit over the base. The plan says
+      # which, in the log and the run summary.
+      - name: Plan the build from what the pull request changes, with no network
+        if: github.event_name == 'pull_request'
+        run: >-
+          python3 tools/ci/jobs.py plan --out "$RUNNER_TEMP/plan"
+          --checkout "$PWD" --base HEAD^1 --image owl-build
+      - name: Plan a build of the whole package, after a push to main
+        if: github.event_name == 'push'
+        run: python3 tools/ci/jobs.py plan --out "$RUNNER_TEMP/plan" --full "a push to main"
+      - name: Plan a build of the whole package, in the merge queue
+        if: github.event_name == 'merge_group'
+        run: >-
+          python3 tools/ci/jobs.py plan --out "$RUNNER_TEMP/plan"
+          --full "a run in the merge queue"
       # As in the verdict: the build can write only .lake, and what it wrote is
       # read again as data, by Lean's kernel and the two audits, read-only.
-      - name: Build the package with warnings as errors, with no network
-        run: python3 tools/ci/jobs.py build --staged "$PWD" --image owl-build
+      - name: Build what the plan lists with warnings as errors, with no network
+        run: >-
+          python3 tools/ci/jobs.py build --staged "$PWD" --image owl-build
+          --plan "$RUNNER_TEMP/plan"
       - name: Check the compiled files again with Lean's kernel and the audit, with no network
-        run: python3 tools/ci/jobs.py recheck --staged "$PWD" --image owl-build
+        run: >-
+          python3 tools/ci/jobs.py recheck --staged "$PWD" --image owl-build
+          --plan "$RUNNER_TEMP/plan"
       # As the publish stage does after each merge: the export runs the compiled
       # cells, and every file it wrote is checked against its contract, so that
-      # a cell the contracts cannot hold fails here and not on main.
+      # a cell the contracts cannot hold fails here and not on main. After a
+      # build of part of the package, it runs the cells the plan marks, and
+      # writes their files alone; the board and the matrix are left to Publish.
       - name: Run the export with no network, and check every file it wrote
         run: >-
           python3 tools/ci/jobs.py data --out "$RUNNER_TEMP/data"
           --inputs "$RUNNER_TEMP/inputs" --cache "$RUNNER_TEMP/owl-cache" --image owl-build
+          --plan "$RUNNER_TEMP/plan"
 
   commits:
     name: commits

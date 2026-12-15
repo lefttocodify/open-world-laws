@@ -6,6 +6,10 @@ folder holds only the package's own compiled files, which the kernel replay
 checks, and whether the compiled files of Core and the topics are byte for byte
 those of another build, `main`'s, for a pull request that does not change them.
 
+After a build of part of the package, it also tells whether the build compiled
+exactly the modules its plan lists (owllib.buildplan): a compiled file for each,
+and none for a module the plan does not list, the audit's aside (`plan_problems`).
+
 It never follows a link and never opens anything but a plain file. A link, a
 pipe or a device where a compiled file should be is reported, not read.
 """
@@ -14,6 +18,7 @@ from __future__ import annotations
 
 import hashlib
 import stat
+from collections.abc import Sequence
 from pathlib import Path
 
 # The folder of the package's sources and, under LIBRARY, of its compiled files.
@@ -122,4 +127,59 @@ def library_differences(main: Path, staged: Path) -> list[str]:
             problems.append(f"{path}: written by the pull request's build, not in main's")
         elif ours[name] != theirs[name]:
             problems.append(f"{path}: differs from main's build")
+    return problems
+
+
+# The audit's own modules: compiled for its program, and never replayed or listed.
+AUDIT_SOURCES = f"{SOURCES}/Audit/"
+COMPILED = ".olean"
+
+
+def compiled_file(source: str) -> Path:
+    """Return a module's compiled file under LIBRARY, from its source path."""
+    return LIBRARY / f"{source.removesuffix('.lean')}{COMPILED}"
+
+
+def compiled_sources(root: Path) -> list[str]:
+    """Return the source path of every module compiled under `root`, the audit's aside, sorted.
+
+    A module is compiled when LIBRARY holds its `.olean` file. Links to folders
+    are not followed.
+    """
+    found: list[str] = []
+    library = root / LIBRARY
+
+    def visit(path: Path) -> None:
+        mode = path.lstat().st_mode
+        if stat.S_ISDIR(mode):
+            for child in sorted(path.iterdir()):
+                visit(child)
+        elif path.name.endswith(COMPILED):
+            name = path.relative_to(library).as_posix()
+            found.append(f"{name.removesuffix(COMPILED)}.lean")
+
+    top = library / SOURCES
+    if top.is_dir() and not top.is_symlink():
+        visit(top)
+    return sorted(source for source in found if not source.startswith(AUDIT_SOURCES))
+
+
+def plan_problems(root: Path, modules: Sequence[str]) -> list[str]:
+    """Say where the modules compiled under `root` are not exactly those a plan lists.
+
+    Each listed module must have its compiled file, the audit's too; and every
+    compiled module outside the audit must be listed. Each problem names a path
+    under `root`.
+    """
+    listed = set(modules)
+    problems = [
+        f"{compiled_file(source)}: missing, so the build left out {source}, which its plan lists"
+        for source in sorted(listed)
+        if not (root / compiled_file(source)).is_file()
+    ]
+    problems += [
+        f"{compiled_file(source)}: compiled for {source}, which the build's plan does not list"
+        for source in compiled_sources(root)
+        if source not in listed
+    ]
     return problems

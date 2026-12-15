@@ -45,7 +45,11 @@ cell's among them (`Lean/Meta/Constructions/CtorIdx.lean`): `T.ctorIdx`, which g
 value's constructor, is compiled as `T.ctorIdx._impl`, an unsafe definition that reads the index
 from the tag the value carries in memory. The audit allows that pair, in every module, only when
 both declarations are exactly what Lean makes. Core and the topics need no other form, so there is
-no other allowance. Its exit status is 1 when a module has no compiled file or holds one of these
+no other allowance.
+
+With `--modules FILE`, the audit reads the modules a build of part of the package was to compile,
+and each compiled module must be one of them (`modulesToRead`). Its exit status is 1 when a module
+has no compiled file, when a compiled module is not listed, or when a module holds one of these
 forms, and 0 otherwise.
 -/
 
@@ -178,23 +182,13 @@ def codeProblems (env : Environment) (package : Std.HashSet Name) (i : ModuleIdx
   return found.foldl (init := #[]) fun kept line =>
     if kept.contains line then kept else kept.push line
 
-/-- Run the compiled-code audit from the package root, print what it finds and return the exit
-status. -/
-def runCode : IO UInt32 := do
-  let modules ← packageModules
-  if modules.isEmpty then
-    IO.eprintln s!"error: no module in {sourceFolder}/; run owl-audit from the package root"
-    return 1
-  let missing ← uncompiled modules
-  for m in missing do
-    IO.eprintln s!"error: {m.name} ({m.source}) has no compiled file, {m.compiled}: \
-      the build left it out"
-  unless missing.isEmpty do
-    IO.eprintln s!"{missing.size} of {modules.size} modules have no compiled file"
-    return 1
+/-- Run the compiled-code audit from the package root, over every module of the package or, with
+`list`, the modules it names, print what it finds and return the exit status. -/
+def runCode (list : Option System.FilePath := none) : IO UInt32 := do
+  let some modules ← modulesToRead list | return 1
   let checked := (modules.filter (!isAudit ·.name)).map (·.name)
   let env ← loadModules checked
-  let package : Std.HashSet Name := modules.foldl (·.insert ·.name) {}
+  let package : Std.HashSet Name := (← packageModules).foldl (·.insert ·.name) {}
   let names := env.header.moduleNames
   let mut bad := 0
   let mut declarations := 0

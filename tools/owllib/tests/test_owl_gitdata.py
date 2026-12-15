@@ -29,6 +29,18 @@ class Commits(unittest.TestCase):
     def tearDown(self) -> None:
         self.folder.cleanup()
 
+    def test_blobs_are_read_in_one_batch(self) -> None:
+        tree = self.repository.tree(self.head)
+        names = {path: tree.entries[path].blob for path in ("a.txt", "c.txt", "d.txt")}
+        found = self.repository.blobs([*names.values(), names["a.txt"]])
+        self.assertEqual(
+            {path: found[name] for path, name in names.items()},
+            {"a.txt": b"changed\n", "c.txt": b"c\n", "d.txt": b"new\n"},
+        )
+        self.assertEqual(self.repository.blobs([]), {})
+        with self.assertRaises(GitError):
+            self.repository.blobs([self.head])
+
     def test_changes(self) -> None:
         changes = {change.path: change for change in self.repository.changes(self.base, self.head)}
         self.assertEqual(

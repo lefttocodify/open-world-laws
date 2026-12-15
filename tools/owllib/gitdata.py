@@ -11,7 +11,7 @@ from __future__ import annotations
 import os
 import re
 import subprocess
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from functools import cached_property
 from pathlib import Path
@@ -21,6 +21,8 @@ EXECUTABLE = "100755"
 SYMLINK = "120000"
 SUBMODULE = "160000"
 EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
+# The fields of each header `git cat-file --batch` writes: the name, the type and the size.
+BATCH_FIELDS = 3
 """The id of a tree with no file, which git reads without storing it."""
 REVISION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._/@{}^~-]*")
 AUTHOR_RE = re.compile(r"author (?P<name>.*) <(?P<email>[^<>]*)> [0-9]+ [+-][0-9]{4}")
@@ -86,8 +88,8 @@ class Repository:
         """Read the repository whose work tree or git folder is `root`."""
         self.root = root
 
-    def git(self, *arguments: str) -> bytes:
-        """Run git in the repository and return what it prints.
+    def git(self, *arguments: str, given: bytes | None = None) -> bytes:
+        """Run git in the repository, with `given` on its input, and return what it prints.
 
         Raises:
             GitError: git failed.
@@ -95,6 +97,7 @@ class Repository:
         environment = {**clean_environment(), "GIT_TERMINAL_PROMPT": "0", "GIT_OPTIONAL_LOCKS": "0"}
         result = subprocess.run(
             ["git", "-C", str(self.root), "--no-pager", *arguments],
+            input=given,
             capture_output=True,
             check=False,
             env=environment,
@@ -142,6 +145,30 @@ class Repository:
             changes.append(Change(status[:1], decode(fields[index + 1]), old_mode, new_mode))
             index += 2
         return changes
+
+    def blobs(self, names: Iterable[str]) -> dict[str, bytes]:
+        """Return the bytes of each blob named, all read by one `git cat-file --batch`.
+
+        Raises:
+            GitError: git failed, or a name is not a blob's.
+        """
+        wanted = sorted(set(names))
+        if not wanted:
+            return {}
+        given = "".join(f"{name}\n" for name in wanted).encode("ascii")
+        output = self.git("cat-file", "--batch", given=given)
+        found: dict[str, bytes] = {}
+        position = 0
+        for name in wanted:
+            end = output.find(b"\n", position)
+            header = output[position:end].decode("ascii", "replace").split(" ")
+            if end < 0 or len(header) != BATCH_FIELDS or header[:2] != [name, "blob"]:
+                raise GitError(f"{name} is not a blob's name")
+            start = end + 1
+            size = int(header[2])
+            found[name] = output[start : start + size]
+            position = start + size + 1
+        return found
 
     def commits(self, base: str, head: str) -> list[Commit]:
         """Return the commits reachable from head and not from base, oldest first."""

@@ -5,6 +5,11 @@ the job that uploads them, which runs no Lean and trusts nothing it did not chec
 A folder passes only if every file in it is one the export writes, at the path the
 contract fixes, valid against its schema, and not a made-up file: the export never
 writes `fixture`, so a file that has it is an example that strayed in.
+
+The export of given cells, which a pull request's build job runs when it built part
+of the package, writes the files of those cells and nothing else: no board and no
+matrix. Its folder is checked with `cells_only`, which allows a cell's file only and
+does not ask for the board.
 """
 
 from __future__ import annotations
@@ -85,10 +90,11 @@ class ExportError(ValueError):
     """Files that are not all what the export writes."""
 
 
-def _read(folder: Path) -> tuple[dict[str, bytes], list[str]]:
+def _read(folder: Path, *, cells_only: bool = False) -> tuple[dict[str, bytes], list[str]]:
     """Read each plain file below a folder once, and check every file against its contract.
 
     Return the bytes of each file by its path, and the problems, in the order of the paths.
+    With `cells_only`, every file must be a cell's, and there is no board to ask for.
     """
     validators = {
         name: jsonschema.Validator(jsonschema.load(SCHEMAS / f"{name}.schema.json"))
@@ -104,15 +110,22 @@ def _read(folder: Path) -> tuple[dict[str, bytes], list[str]]:
         if item.is_dir():
             continue
         files[path] = item.read_bytes()
+        if cells_only and contract_of(path) != "cell":
+            problems.append(f"{path}: not a cell's file, the only kind the export of cells writes")
+            continue
         problems.extend(f"{path}: {line}" for line in file_problems(path, files[path], validators))
-    if files and BOARD_PATH not in files:
+    if files and BOARD_PATH not in files and not cells_only:
         problems.append(f"{BOARD_PATH} is missing")
     return files, problems
 
 
-def check(folder: Path) -> Report:
-    """Check every file below a folder that the export wrote."""
-    files, problems = _read(folder)
+def check(folder: Path, *, cells_only: bool = False) -> Report:
+    """Check every file below a folder that the export wrote.
+
+    With `cells_only`, the folder is what the export of given cells wrote: cells'
+    files alone, with no board.
+    """
+    files, problems = _read(folder, cells_only=cells_only)
     return Report(len(files), tuple(problems))
 
 

@@ -153,5 +153,56 @@ class LibraryFolder(unittest.TestCase):
         self.assertEqual(compiled.library_problems(empty), [".lake: missing"])
 
 
+class Planned(unittest.TestCase):
+    """A build of part of the package must compile exactly what its plan lists."""
+
+    def setUp(self) -> None:
+        self.folder = tempfile.TemporaryDirectory()
+        self.root = Path(self.folder.name)
+        self.listed = ["OWL/Core.lean", "OWL/World/ES/Cells/A/reviews/97/Cases.lean"]
+        for source in self.listed:
+            write(self.root / compiled.compiled_file(source), b"compiled")
+
+    def tearDown(self) -> None:
+        self.folder.cleanup()
+
+    def test_a_compiled_file_is_named_after_its_source(self) -> None:
+        self.assertEqual(
+            compiled.compiled_file("OWL/World/ES/Cells/A/reviews/97/Cases.lean"),
+            compiled.LIBRARY / "OWL/World/ES/Cells/A/reviews/97/Cases.olean",
+        )
+
+    def test_exactly_the_listed_modules_pass(self) -> None:
+        write(self.root / compiled.LIBRARY / "OWL/Core.ilean", b"Lake's index")
+        write(self.root / compiled.LIBRARY / "OWL/Core.olean.hash", b"Lake's hash")
+        self.assertEqual(compiled.plan_problems(self.root, self.listed), [])
+
+    def test_a_listed_module_with_no_compiled_file_is_named(self) -> None:
+        listed = [*self.listed, "OWL/World/ZZ/Cells/B/Encoding.lean"]
+        self.assertEqual(
+            compiled.plan_problems(self.root, listed),
+            [
+                f"{compiled.LIBRARY}/OWL/World/ZZ/Cells/B/Encoding.olean: missing, so the build "
+                "left out OWL/World/ZZ/Cells/B/Encoding.lean, which its plan lists"
+            ],
+        )
+
+    def test_a_compiled_module_the_plan_does_not_list_is_named(self) -> None:
+        write(self.root / compiled.LIBRARY / "OWL/World/ZZ/Cells/B/Local.olean", b"stray")
+        self.assertEqual(
+            compiled.plan_problems(self.root, self.listed),
+            [
+                f"{compiled.LIBRARY}/OWL/World/ZZ/Cells/B/Local.olean: compiled for "
+                "OWL/World/ZZ/Cells/B/Local.lean, which the build's plan does not list"
+            ],
+        )
+
+    def test_the_audits_compiled_modules_are_outside_the_rule(self) -> None:
+        write(self.root / compiled.LIBRARY / "OWL/Audit/Lint.olean", b"the audit's")
+        self.assertEqual(compiled.plan_problems(self.root, self.listed), [])
+        listed = [*self.listed, "OWL/Audit/Main.lean"]
+        self.assertEqual(len(compiled.plan_problems(self.root, listed)), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
