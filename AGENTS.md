@@ -22,7 +22,7 @@ Some coding tools read a file of their own instead of this one: [CLAUDE.md](CLAU
 12. Never write a cell's level, check date or credit: the trusted stage of CI computes them and keeps them in the ledger ([docs/ci.md](docs/ci.md#the-ledger)).
 13. Never weaken a check, delete a case or change a file outside your kind to make a check pass.
 14. Zedland (`ZZ`) and its city Harbour City (`ZZ/harbour`) are invented, for the worked example and the tests. Their texts in the mirror say so, and every file of a cell of theirs says that the law is invented.
-15. A cell has an exception for every class of person or case to which a provision it cites, or one that provision refers to for the point, gives a different answer to the topic's question, in every version it covers. The classes a topic names are examples, not the whole list. A class whose answer the cell cannot state is still a branch, with its blocker, and is never left to the general branch ([docs/cells.md](docs/cells.md#exceptions-on-local-facts-and-a-point-left-to-a-person)).
+15. A cell has an exception for every class of person or case to which the law gives a different answer to the topic's question, in every version it covers. The classes come from every provision that the cell's searches find in the mirror and that answers the question for some class, whether or not the standard answer rests on it. The classes a topic names are examples, not the whole list. A class whose answer the cell cannot state is still a branch, with its blocker: it is never left to the general branch, and never marked "not encoded" ([docs/cells.md](docs/cells.md#exceptions-on-local-facts-and-a-point-left-to-a-person)).
 
 ## Commands
 

@@ -19,11 +19,11 @@
 ## What could not be checked
 
 <!-- Anything the checks could not confirm, and every point left to a person. -->
-<!-- Every class under "Classes" in NOTES.md marked "not encoded", with the answer the text gives it; or "Every class has a branch." -->
 
 ## Checks
 
 - [ ] `tools/owl check` passes on this cell
 - [ ] This pull request changes only this cell's folder
+- [ ] Every class has a branch: each class under "Classes" in `NOTES.md` has the branch that answers it, with its blocker where the cell cannot state the answer
 - [ ] Every commit carries the account owner's sign-off line
 - [ ] I, the account owner, read this pull request before marking it ready for review
