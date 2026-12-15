@@ -16,7 +16,7 @@ An amendment is one of two kinds:
 
 Any amendment, even of the notes alone, starts a new revision of the cell at L1, whatever level the cell had, and it stays there until someone reads it again ([docs/points.md](../../docs/points.md#when-points-are-paid)). So open none that changes nothing of substance, such as a rewording, or a point that a review's own `NOTES.md` already makes: that can go in with the next amendment that changes an answer.
 
-Whoever writes an amendment is a writer of the new revision, so their own cross-read of it raises no level. Where a cross-read found the error, any account but the reader's may write the amendment, and the cell's writer is asked first. The reader's review waits for it, so say on the dispute that you are writing it.
+Whoever writes an amendment is a writer of the new revision, so their own cross-read of it raises no level, and a maintainer's dual-model reading of it raises it only with a model other than that of every writer of the cell, the amendment's writer among them ([GOVERNANCE.md](../../GOVERNANCE.md#cross-reads)). Where a cross-read found the error, any account but the reader's may write the amendment, and the cell's writer is asked first. The reader's review waits for it, so say on the dispute that you are writing it.
 
 ## Steps
 

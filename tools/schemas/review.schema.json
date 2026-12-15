@@ -31,7 +31,7 @@
       "minimum": 1
     },
     "kind": {
-      "description": "The kind of reading: cross-read, by an account that did not write the cell; or dual-model, the pilot's weaker check, by a second model run from the author's own account in a session that has not seen the cell's encoding, its cases or its notes, which never gives a level. A model of another family than the author's is preferred where one is available, and is not required.",
+      "description": "The kind of reading: cross-read, by an account that did not write the cell; or dual-model, by a second model run from the account of a writer of the cell in a session that has not seen the cell's encoding, its cases or its notes. A dual-model reading takes the revision it reads to L2 only from a maintainer's account, with a model other than every writer's; any other gives no level. A model of another family than the author's is preferred where one is available, and is not required.",
       "enum": ["cross-read", "dual-model"]
     },
     "model": {

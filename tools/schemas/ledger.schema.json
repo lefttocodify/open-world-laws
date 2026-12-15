@@ -233,6 +233,10 @@
               "$ref": "#/$defs/withdrawal"
             }
           ]
+        },
+        "raises": {
+          "description": "Only on a second-model entry: whether the dual-model reading raises its revision to L2. True when its account was a maintainer, named in .github/CODEOWNERS on main before the reading merged, and the model it records differs from the model of every writer of the cell up to that revision, each recorded. The trusted stage decides it when it records the reading. Absent on every other entry, and on a reading the trusted stage has not decided yet, which raises nothing.",
+          "type": "boolean"
         }
       }
     },
@@ -377,7 +381,7 @@
       }
     },
     "level": {
-      "description": "A trust level: L1 drafted, one reading; L2 cross-read, two independent readings; L3 reviewed by a named expert.",
+      "description": "A trust level: L1 drafted, one reading; L2 read a second time: cross-read by an account that did not write the revision, or read by a second model from a maintainer's account, the model differing from every writer's; L3 reviewed by a named expert.",
       "enum": ["L1", "L2", "L3"]
     },
     "source_tier": {

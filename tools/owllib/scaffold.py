@@ -284,8 +284,8 @@ def new_review(  # noqa: PLR0913  (each is one field of the review's record)
         assignment: the number of the issue that assigned the reading.
         model: the model that does the reading.
         commit: the commit of main at which the cell is read.
-        dual_model: whether the reading is a dual-model one, from the author's account,
-            rather than a cross-read.
+        dual_model: whether the reading is a dual-model one, from the account of a writer
+            of the cell, rather than a cross-read.
 
     Raises:
         ScaffoldError: the review cannot be made, with the reason.

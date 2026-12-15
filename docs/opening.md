@@ -88,7 +88,7 @@ The first task is to cross-read the merged Spanish cells. The review job reads t
 
 ### 10. List the merged cells that have no review yet
 
-Reviews open before every merged Spanish cell has had its second reading, and the reading goes on after. A cell's reviews are the folders under its `reviews/` folder on `main`. Each holds a `review.toml` whose `kind` is `cross-read` or `dual-model`, and a dual-model reading never gives a level. Run these commands in a clone of the repository, after `git fetch origin`.
+Reviews open before every merged Spanish cell has had its second reading, and the reading goes on after. A cell's reviews are the folders under its `reviews/` folder on `main`. Each holds a `review.toml` whose `kind` is `cross-read` or `dual-model`. A dual-model reading gives a level only from a maintainer's account, with a model other than that of every writer of the cell ([GOVERNANCE.md](../GOVERNANCE.md#cross-reads)), and it is no cross-read. Run these commands in a clone of the repository, after `git fetch origin`.
 
 - Check: the merged cells of real law that have no review on `main`:
 

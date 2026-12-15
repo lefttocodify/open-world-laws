@@ -94,7 +94,7 @@ Ask for one with the [review form](https://github.com/lefttocodify/open-world-la
 
 An assignment lapses after 7 days without activity, that is without a comment from you on the request or a change to your pull request for the review, and after 21 days in all. It does not lapse while your pull request for the review is open, not a draft and with no required check failed, or while a dispute that you opened on the cell is open. Once such a hold ends, at least 7 days are left. An assignment is done once its review is on `main`. Close the request to give it up, and say why.
 
-Two cross-reads that stand earn the Reviewer role. A dual-model reading raises no level: a maintainer assigns it by hand, as they can a cell of Zedland or Harbour City.
+Two cross-reads that stand earn the Reviewer role. A maintainer assigns a dual-model reading by hand, as they can a cell of Zedland or Harbour City. It takes the revision it reads to L2 only from a maintainer's account, with a model other than that of every writer of the cell ([GOVERNANCE.md](GOVERNANCE.md#cross-reads)); from any other account it raises no level. A cell at L2 on a dual-model reading is still offered for a cross-read.
 
 ## Issues
 

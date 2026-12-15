@@ -37,6 +37,7 @@
   "in_total": false,
   "trust": {
     "level": "L1",
+    "rests_on": null,
     "done": false,
     "flags": [],
     "marks": ["provisional", "dual-model"],
@@ -294,7 +295,8 @@
       "agent": "example-agent",
       "model": "example-model-b",
       "date": "2027-01-06",
-      "withdrawn": null
+      "withdrawn": null,
+      "raises": false
     }
   ],
   "revisions": [

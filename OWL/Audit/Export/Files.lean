@@ -260,6 +260,9 @@ structure Merged where
   sourceTier : Option String
   /-- The date it reached its level, if the ledger holds it. -/
   since : Option String
+  /-- What its level rests on, if the ledger holds it and it is above `L1`: `cross-read`,
+  `dual-model` or `expert`. -/
+  restsOn : Option String
 
 namespace Merged
 
@@ -294,7 +297,8 @@ def newest (m : Merged) : Option Json :=
 
 /-- Where the cell stands, as `trust` writes it. -/
 def trust (m : Merged) : Json :=
-  Json.mkObj [("level", optionText m.level), ("done", .bool m.done), ("flags", texts m.flags),
+  Json.mkObj [("level", optionText m.level), ("rests_on", optionText m.restsOn),
+    ("done", .bool m.done), ("flags", texts m.flags),
     ("marks", texts m.marks), ("placeholder", .bool m.placeholder), ("settles", .bool m.settles),
     ("revision", m.ledgerField "revision"), ("texts_commit", m.ledgerField "texts_commit"),
     ("last_checked", m.ledgerField "last_checked"), ("review_due", m.ledgerField "review_due"),
@@ -308,24 +312,44 @@ def fresh (m : Merged) (today : String) : Bool :=
 
 end Merged
 
+/-- The reviews of the revision a ledger file's cell stands at that stand and raise its level, as
+the ledger counts them: a cross-read or an expert's review by an account that did not write the
+revision, and a dual-model reading whose entry says that it raises the revision (`raises`), which
+the trusted stage decided when it recorded it. -/
+def raisingReviews (entry : Json) : Array Json :=
+  let number := field entry "revision"
+  let credits := (items entry "contributors").filter (field · "revision" == number)
+  let accountOf (c : Json) := field (field c "account") "account_id"
+  let writers := (credits.filter fun c =>
+    ["author", "refresher", "fixer"].contains (text c "role")).map accountOf
+  credits.filter fun c => field c "withdrawn" == .null &&
+    (if text c "role" == "second-model" then field c "raises" == .bool true
+     else ["reviewer", "expert"].contains (text c "role") && !writers.contains (accountOf c))
+
 /-- The date a merged cell reached its level: the day the revision it stands at merged for `L1`,
 and the day of the first review of that revision that raised it, for the levels above: a
-cross-read for `L2` and an expert's for `L3`, that stands and is not by one of the revision's
-writers. It is the day the revision merged when no such review is recorded. -/
+cross-read or a dual-model reading that raises it for `L2`, and an expert's review for `L3`,
+among `raisingReviews`. It is the day the revision merged when no such review is recorded. -/
 def sinceOf (entry : Json) (level : String) : Option String := do
   let number := field entry "revision"
   let revision ← (items entry "revisions").find? (field · "revision" == number)
   let merged := ((text revision "merged_at").splitOn "T").headD ""
   if level == "L1" then return merged
-  let role := if level == "L3" then "expert" else "reviewer"
-  let credits := (items entry "contributors").filter (field · "revision" == number)
-  let accountOf (c : Json) := field (field c "account") "account_id"
-  let writers := (credits.filter fun c =>
-    ["author", "refresher", "fixer"].contains (text c "role")).map accountOf
-  let reviews := credits.filter fun c =>
-    text c "role" == role && field c "withdrawn" == .null && !writers.contains (accountOf c)
+  let roles := if level == "L3" then ["expert"] else ["reviewer", "second-model"]
+  let reviews := (raisingReviews entry).filter (roles.contains <| text · "role")
   let dates := reviews.map (text · "date") |>.qsort (fun a b => decide (a < b))
   return dates[0]?.getD merged
+
+/-- What the level of a merged cell rests on, as `rests_on` writes it: at `L3`, an expert's review;
+at `L2`, a cross-read where one raised the revision, and otherwise a dual-model reading that
+raised it, among `raisingReviews`; nothing at `L1`. -/
+def restsOnOf (entry : Json) (level : String) : Option String :=
+  let roles := (raisingReviews entry).map (text · "role")
+  if level == "L3" then some "expert"
+  else if level != "L2" then none
+  else if roles.contains "reviewer" then some "cross-read"
+  else if roles.contains "second-model" then some "dual-model"
+  else none
 
 mutual
 
@@ -425,7 +449,8 @@ def mergedOf (ctx : Context) (topics : Array TopicDef) (run : CellRun) : IO Merg
     marks := #["provisional"] ++ (if dual then #["dual-model"] else #[]),
     done := (level == some "L2" || level == some "L3") && !isPartial && !disputed,
     humanPoints := (items run.run "human_points").size, sourceTier := lowest,
-    since := entry.bind fun e => level.bind (sinceOf e) }
+    since := entry.bind fun e => level.bind (sinceOf e),
+    restsOn := entry.bind fun e => level.bind (restsOnOf e) }
 
 /-- A cell's file, cell/1. -/
 def cellFile (ctx : Context) (m : Merged) (scopeKnown inTotal : Bool) : Except String Json := do
@@ -501,6 +526,7 @@ def json (s : Slot) : Json :=
   Json.mkObj [("cell", .str s.id), ("topic", .str s.topic), ("state", .str s.state),
     ("scope_known", .bool s.scopeKnown), ("in_total", .bool s.inTotal), ("done", .bool s.done),
     ("since", optionText (s.merged.bind (·.since))),
+    ("rests_on", optionText (s.merged.bind (·.restsOn))),
     ("flags", texts ((s.merged.map (·.flags)).getD #[])),
     ("marks", texts ((s.merged.map (·.marks)).getD #[])),
     ("placeholder", .bool (s.merged.any (·.placeholder))),

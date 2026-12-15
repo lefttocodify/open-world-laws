@@ -12,8 +12,9 @@ are also the `case` values the export writes for a period. The first writes the 
 made-up registry with `boardFile`, and prints the counts of merged and done cells, of the
 disputes the ledger records, and of the contributors a points file gives. The third reads made-up
 outcomes with `settlesOutcome`, the fourth reads the day a made-up cell reached its level with
-`sinceOf`, and the fifth prints the keys of the revisions a cell file copies from a made-up ledger
-file, which leave out `sources_commit`. The sixth writes the source record of section 1 of
+`sinceOf`, the fifth does so again where a dual-model reading raised it, with what its level rests
+on (`restsOnOf`), and the sixth prints the keys of the revisions a cell file copies from a made-up
+ledger file, which leave out `sources_commit`. The seventh writes the source record of section 1 of
 Zedland's Lighthouses Act, from the text mirror's own invented example, with `sourceRecord`, and
 prints whether it gives `first_published`: only a wording the mirror holds as its gazette first
 published it does. The next checks which entries give a requester's account. The last ones print
@@ -59,7 +60,7 @@ def merged (p : Place) (topic : String) (level : Option String) (done : Bool)
       topic := topicDef topic, run := .null, localShape := .null, cases := #[], cites := #[] }
   { run, place := p, toml := .null, entry, sources := #[], notes := .null, level,
     isPartial := false, placeholder := false, settles := true, disputed := false, flags := #[],
-    marks := #[], done, humanPoints := 0, sourceTier := none, since := none }
+    marks := #[], done, humanPoints := 0, sourceTier := none, since := none, restsOn := none }
 
 /-- A dispute as the ledger records it: its issue, its outcome, and the days it was checked and
 decided. -/
@@ -242,6 +243,45 @@ info: L1 since 2027-01-06, L2 since 2027-01-20
 -/
 #guard_msgs in
 #eval reachedOn
+
+/-- A dual-model reading of revision 1 by `account`, as the ledger records it: with `raises` as the
+trusted stage decided it, or without it, as before it decides. -/
+def reading (account : Nat) (date : String) (raises : Option Bool) (withdrawn : Bool := false) :
+    Json :=
+  Json.mkObj ([("role", .str "second-model"),
+    ("account", Json.mkObj [("account_id", natJson account)]), ("revision", natJson 1),
+    ("date", .str date),
+    ("withdrawn", if withdrawn then Json.mkObj [("reason", .str "other")] else .null)] ++
+    ((raises.map fun r => [("raises", Json.bool r)]).getD []))
+
+/-- Log the day a made-up cell reached its level, and what the level rests on, where its author's
+dual-model reading raised it to `L2`: the author's readings that do not say whether they raise it,
+that do not raise it, or that were withdrawn come first, and none counts; a cross-read by another
+account and an expert's review come after. -/
+def raisedByReading : CommandElabM Unit := do
+  let entry (more : Array Json) := Json.mkObj [("revision", natJson 1),
+    ("revisions", .arr #[Json.mkObj [("revision", natJson 1),
+      ("merged_at", .str "2027-01-06T10:31:05Z")]]),
+    ("contributors", .arr (#[credit "author" 1 "2027-01-06", reading 1 "2027-01-07" none,
+      reading 1 "2027-01-08" (some false), reading 1 "2027-01-09" (some true) true,
+      reading 1 "2027-01-10" (some true)] ++ more))]
+  let shown (name : String) (more : Array Json) (level : String) :=
+    s!"{name}: {level} since {(sinceOf (entry more) level).getD "never"}, resting on \
+      {(restsOnOf (entry more) level).getD "nothing"}"
+  let crossRead := credit "reviewer" 3 "2027-01-20"
+  logInfo ("\n".intercalate [shown "the reading alone" #[] "L2",
+    shown "then a cross-read" #[crossRead] "L2",
+    shown "then an expert" #[crossRead, credit "expert" 4 "2027-01-25"] "L3",
+    shown "at one reading" #[] "L1"])
+
+/--
+info: the reading alone: L2 since 2027-01-10, resting on dual-model
+then a cross-read: L2 since 2027-01-10, resting on cross-read
+then an expert: L3 since 2027-01-25, resting on expert
+at one reading: L1 since 2027-01-06, resting on nothing
+-/
+#guard_msgs in
+#eval raisedByReading
 
 /-- Log the keys of each revision a cell file lists, from a made-up ledger file whose second
 revision's sources the trusted stage read at a later commit: that commit stays in the ledger. -/
