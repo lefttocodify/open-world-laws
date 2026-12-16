@@ -60,3 +60,60 @@ Twelve cases were written from the text alone, before the encoding was read:
 - on 4 and 5 February 2007, each side of the second wording of article 1, the minimum is fourteen, and on 5 February 2007 the general age is fourteen.
 
 Before the commit that holds them, the cases were type-checked against a stand-in cell written from this reading alone, with the cell's `Local` module built and nothing else of the cell.
+
+## After the encoding was read
+
+All twelve cases hold, and they are in `Cases.lean` as they were written. The cell answers as the reader's cases expected: fourteen as the minimum, on articles 1.1 and 3; fourteen for every offence, on article 1.1; no presumption, on the cell's searches; from 13 January 2001, in one version.
+
+Two texts the cell's notes quote were not read before the cases, and change nothing in the reader's notes: the fifth final provision of the Organic Law 5/2000, which repeals by name the law of 1948 on the courts for minors, as modified by the Organic Law 4/1992, and articles 8.2, 9.3 and 65 of the Penal Code of 1973; and the transitional provision of the Organic Law 9/2000, which suspended the law for those of eighteen to twenty-one for two years. Both were read after, in their snapshots.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+The cell cites three provisions, each in its only wording or its first: articles 1 and 3 of the Organic Law 5/2000 and article 19 of the Penal Code. The reader listed all three, and four more that the cell does not cite: the second wording of article 1, article 5, and the seventh final provisions of the law and of the Penal Code. `review.toml` says why each does not change the answer. The cell's notes read all four.
+
+## Citations
+
+Each of the cell's three quotes was searched for, whole and with runs of white space taken as one space, in its snapshot at the pinned commit `73bd99dad123`. Each is there once, and each snapshot's status is `in-force`.
+
+- `ages`, article 1.1 of the Organic Law 5/2000, wording of 13 January 2001, with its number. It supports that responsibility is asked from fourteen, and for every act that the Penal Code or a special penal law makes an offence: `minimum` and `general`. The wording of 5 February 2007 keeps the paragraph word for word, as the cell's notes say, so the one version cites the first wording, as `docs/cells.md` allows.
+- `younger`, the first sentence of article 3. It supports that nobody under fourteen answers: `minimum`.
+- `penal`, article 19 of the Penal Code, whole. It supports that what the Organic Law 5/2000 asks of a minor is the criminal responsibility the topic asks about. It is in the branch's basis and in that of the whole answer.
+
+The day of the one version. The seventh final provision of the Organic Law 5/2000 gives a year after its publication, a day that has to be counted, so the cell takes the mirror's day, 13 January 2001, as `docs/cells.md` says, and its notes quote the clause. No figure in the answer is dated by an amending law: the mirror does not hold the norm published as `BOE-A-2006-21236`, which the snapshots' `gazette` names for the wordings of 5 February 2007, and those wordings keep the quoted words; the cell's notes say that its transitional provisions were not read.
+
+The cell's two searches for a presumption were made at the mirror's commit `9d06deb`, which held 33 norms. The reader ran them again at `73bd99dad123`, which holds 51:
+
+- `presun` in the Organic Law 5/2000 names only «presuntamente», «presunto» and «presuntos», of an alleged act or author, as the cell's notes say.
+- `presunción`, `se presume` and `presumirá` in every norm name provisions of seventeen norms. None presumes that a child is not responsible; the hits that speak of a minor are on where a child of unknown parents is taken to be born and on an orphan's pension. In the Penal Code they are articles 127 quater and 127 sexies, on confiscation.
+- `menores de catorce`, `mayores de catorce` and `responsables criminalmente` name articles 1 and 3 and the transitional provision of the Organic Law 5/2000, articles 19, 27 and 235 of the Penal Code, and articles of the Civil Code on other matters, as the cell's notes say.
+
+So `noRule` for the presumption still holds at the pin. The strings of `searches` in the encoding name the older commit and its count of norms; they say where the cell's own searches were made, and the answer is the same at the pin.
+
+## Classes
+
+For each provision the reader's searches found and each the cell cites, the classes of person or case it gives a different answer to the topic's question:
+
+- Article 3 of the Organic Law 5/2000, «menor de catorce años»: no responsibility. It is the minimum, in the general branch, `minors-law`.
+- Article 1.1, «mayores de catorce años y menores de dieciocho»: the standard answer, `minors-law`.
+- Article 19 of the Penal Code, «menores de dieciocho años», and article 69 with article 4 of the Organic Law 5/2000 as worded until 4 February 2007, «mayor de dieciocho años y menor de veintiuno»: which law applies, the Code or the law on minors. The topic leaves that out, and neither gives another age from which a person can be held responsible. The text gives these classes no different answer.
+- Article 9 rule 4.ª as first worded and article 10.1 from 5 February 2007, those of sixteen and seventeen; the fourth additional provision until 4 February 2007 and article 10.2 after, those who commit the offences they list: other measures, and for terrorism another court. The same ages. No different answer.
+- Article 5.2 with article 20 of the Penal Code, minors with a mental disorder and the like: an exemption that turns on the person's state, not on age. No different answer.
+
+No provision read gives a class of person another age, so no class is "not encoded". The cell's `Local` has no fact; its notes have no "Classes" section, having been merged before the rule that asks for one, and list the same provisions under "These are near the topic and change no part of the answer".
+
+## The mutation check
+
+`owl review --mutants`, the default run, found three places to change and made five changes, so every place was changed. All five were caught: the first day one day later, and each of the two ages one year up and one year down.
+
+The reader's cases were also run alone, without the cell's own, against a copy of the encoding with each change, and they notice all five: the three cases on 13 January 2001 for the first day, and the cases that pin each age for the ages.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated text, and each says `authentic: false`.
+- The norms published as `BOE-A-2006-21236`, which reworded the law from 5 February 2007, as `BOE-A-2000-23659`, which the snapshots name for the first wordings of article 9 and of the fourth additional provision, and as `BOE-A-2002-24044`, which the mirror names for the end of the Organic Law 9/2000's transitional provision: the mirror holds none of them, so their own transitional provisions were not read.
+- The law before 13 January 2001, which is before the cell: the Code of 1973 and the law of 1948 on the courts for minors are not in the mirror.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Fable 5.2, from the same account: two models of one family, and where they agree, the agreement of two models of one family is weaker evidence than that of two families.
