@@ -33,8 +33,9 @@ federal courts of first instance where they exist, and each state's cell for its
 whose judges may be elected by the voters, with `elect` and the electorate.
 
 Left out of version 1: probation and appointments for a trial period; promotion, transfer and
-discipline short of removal; lay judges, justices of the peace and specialised courts; and the
-qualifications a candidate needs, beyond who may put a name forward.
+discipline short of removal; lay judges, substitute and temporary judges, justices of the peace
+and specialised courts; and the qualifications a candidate needs, beyond who may put a name
+forward.
 -/
 
 namespace OWL.Topics.Gov.Judiciary.JudgeSelection.V1
