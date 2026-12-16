@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.prosecution.chief",
   "level": "L1",
-  "revision": 2,
-  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T20:15:49Z",
+  "revision": 3,
+  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
+  "last_checked": "2026-12-16T03:07:00Z",
   "review_due": null,
   "revisions": [
     {
@@ -212,6 +212,109 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "71968eb549d4b863cb2c318ad776b1ddc743bff2",
+      "merged_at": "2026-12-16T03:07:00Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "Yes, from 11 October 2007, for the two classes alone:\n\n- A holder who has held the office for less than two years. The tenure was four years, `.total 1`, ending with the Government. It is now four years, `.unlimited`, ending with the Government, because article 31.2 lifts the bar on renewal for that holder.\n- The holder in office on 11 October 2007. The tenure was four years, `.total 1`, ending with the Government. It is now no term, `.total 1`, ending with the Government. The ninth transitional provision keeps that holder until a cause of article 31.1, and the four years are not one.\n\nThe standard answer does not change on any day, and before 11 October 2007 nothing changes. Every case of the cell and of review 129 still holds.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-124",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-11",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-11",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-29",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-29",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-31",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-55",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/articulo-8",
+          "version": "1982-02-02",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-837/disposicion-transitoria-novena",
+          "version": "2007-10-11",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:45Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -253,6 +356,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "71968eb549d4b863cb2c318ad776b1ddc743bff2",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-16",
       "withdrawn": null
     }
   ],
