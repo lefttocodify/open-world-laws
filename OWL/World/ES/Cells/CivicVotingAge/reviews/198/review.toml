@@ -11,7 +11,6 @@ commit = "e021dc67938f0fd33898b711d4218d3cf1a2099a"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -98,3 +97,45 @@ jurisdiction = "ES"
 provision = "boe-a-1985-11672/disposicion-derogatoria"
 version = "1985-06-21"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Paragraphs 1 and 5 have the Deputies elected by universal suffrage and make every Spaniard in full use of their political rights an elector; it states no age, and the cell's notes quote both paragraphs and rest the age on article 12."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell's notes quote it, and the cell takes the day from the snapshots' version and cites no text for it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1977-7445/articulo-2"
+version = "1977-03-24"
+found_by = "reviewer"
+why = "Paragraph Uno of the Real Decreto-ley 20/1977, the earlier rules that the eighth transitional provision applies, gives the vote to Spaniards of age who are on the census and names no day by which the age must be reached; the cell was written when the mirror did not hold the decree, and its gap for the day of reckoning before 21 June 1985 still says that the mirror does not hold it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It repeals the Real Decreto-ley 20/1977 by name, which ends the earlier rules on 20 June 1985; the cell's notes quote it and keep it out of the branch, since it came into force after the first version's first day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+found_by = "author"
+why = "Paragraph 3 repeals whatever opposes the Constitution; the cell cites it so that the age of article 12 binds every general election before 21 June 1985, and the reader read it and rested the same age on article 12, the eighth transitional provision and the decree of 1977's vote for Spaniards of age."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-1"
+version = "1987-04-04"
+found_by = "author"
+why = "The wording in force on 15 March 1991, the first day of the cell's third version, which keeps letter a) word for word; the reader listed the wording of 21 June 1985 and read this one."
