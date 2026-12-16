@@ -14,7 +14,11 @@ superior, and for the Fiscal General the Statute sends to its articles 8 and fol
 which the Government and the regions' governments may only ask for an action that the Fiscal
 General resolves. From 11 October 2007 the term is four years, not renewable, and ends also when
 the Government that proposed the holder leaves office, and the Council of Ministers removes the
-holder for a cause the Statute states.
+holder for a cause the Statute states. From that day two holders are answered apart: one who has
+held the office for less than two years, for whom article 31.2 lifts the bar on renewing the
+mandate and puts no number in its place, so that the general limit answers only once they have
+held it two years, and the one who held the office on 11 October 2007, whom the ninth transitional
+provision keeps in office with no term, until a cause of article 31.1.
 -/
 
 namespace OWL.World.ES.Cells.GovProsecutionChief
@@ -114,6 +118,17 @@ def t9 : Cite :=
       a la entrada en vigor de la presente Ley no quedarán por ello excluidos de la posibilidad \
       de ser propuestos por el Gobierno conforme al artículo Veintinueve del Estatuto Orgánico \
       del Ministerio Fiscal." }
+
+/-- The ninth transitional provision, from 11 October 2007, its first paragraph: the holder on
+that day stays until a cause of article 31.1. -/
+def t9first : Cite :=
+  { source := "ES", provision := "boe-a-1982-837/disposicion-transitoria-novena"
+    version := "2007-10-11", language := "es"
+    quote := "Quien desempeñe las funciones de Fiscal General del Estado a la entrada en vigor de \
+      la presente Ley continuará en el ejercicio de su cargo hasta que se produzca su cese, que \
+      sólo tendrá lugar cuando concurra alguno de los supuestos previstos por los apartados a), \
+      b), c), d) y e) del artículo Treinta y Uno, apartado uno del Estatuto Orgánico del \
+      Ministerio Fiscal." }
 
 /-- Article 55, from 2 February 1982: orders and indications only from a superior, and the
 Fiscal General sent to articles 8 and following. -/
@@ -220,6 +235,66 @@ def since1982 : Rule Local Answer :=
               general := .determined [] [s55, s8, s8resolve, s11] }
             [a124, s29, s55, s8, s8resolve, s11] } }
 
+/-- From 11 October 2007, a holder who has held the office for less than two years: article 31.2
+lifts the bar on renewing the mandate and puts no number in its place, so nothing limits the
+mandates while the holder is in the class. Once they have held the office two years they are out
+of it, and the general branch's one mandate answers. The rest is any holder's. -/
+def underTwo : Exception Local Answer :=
+  { name := "under-two-years"
+    summary := "A Fiscal General del Estado who has held the office for less than two years, \
+      whose mandate may be renewed with no limit while that is so; once the holder has held the \
+      office two years, the general limit answers."
+    basis := [s31renew, a124, s29y2007, s29hearing, s31term, s31causes, s31council, s55, s8,
+      s8resolve, s11y2007]
+    applies := fun _ l => l.underTwoYears
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .determined (.only [.actor .cabinet]) [a124, s29y2007]
+              appoint := .determined [consult, king] [a124, s29y2007]
+              confirm := .determined [] [a124, s29y2007, s29hearing]
+              term := .determined
+                { term := some { count := 4, unit := .year }, limit := .unlimited
+                  endsWith := some .cabinet }
+                [s31term, s31causes, s31renew]
+              remove := .determined [.forCause [.decision .cabinet]] [s31causes, s31council] }
+          inCase := .determined [] [s55, s8, s8resolve, s11y2007]
+          general := .determined [] [s55, s8, s8resolve, s11y2007] }
+        [s31renew, a124, s29y2007, s29hearing, s31term, s31causes, s31council, s55, s8,
+          s8resolve, s11y2007] }
+
+/-- From 11 October 2007, the holder on that day: the ninth transitional provision keeps them in
+office until a cause of article 31.1, with no term of four years. -/
+def keptOnIn2007 : Exception Local Answer :=
+  { name := "kept-on-in-2007"
+    summary := "The Fiscal General del Estado who held the office on 11 October 2007, kept in \
+      office until a cause of article 31.1 of the Organic Statute."
+    basis := [t9first, t9, a124, s29y2007, s29hearing, s31causes, s31renew, s31council, s55, s8,
+      s8resolve, s11y2007]
+    applies := fun _ l => l.keptOn
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .determined (.only [.actor .cabinet]) [a124, s29y2007]
+              appoint := .determined [consult, king] [a124, s29y2007]
+              confirm := .determined [] [a124, s29y2007, s29hearing]
+              term := .determined
+                { term := none, limit := .total 1, endsWith := some .cabinet }
+                [t9first, s31causes, s31renew, t9]
+              remove := .determined [.forCause [.decision .cabinet]]
+                [t9first, s31causes, s31council] }
+          inCase := .determined [] [s55, s8, s8resolve, s11y2007]
+          general := .determined [] [s55, s8, s8resolve, s11y2007] }
+        [t9first, t9, a124, s29y2007, s29hearing, s31causes, s31renew, s31council, s55, s8,
+          s8resolve, s11y2007] }
+
+/-- Where the holder kept on in 2007 has held the office for less than two years, the ninth
+transitional provision answers: its first paragraph keeps that holder in office with no term of
+four years, until a cause of article 31.1, so there is no mandate of article 31 for article 31.2
+to let be renewed, and its second lets every earlier holder be proposed again under article 29. -/
+def keptOnFirst : Precedence :=
+  { prevails := "kept-on-in-2007", over := "under-two-years", basis := [t9first, t9] }
+
 /-- The Organic Statute, with a term of four years. -/
 def since2007 : Rule Local Answer :=
   { inForce := { start := { year := 2007, month := 10, day := 11 } }
@@ -242,14 +317,17 @@ def since2007 : Rule Local Answer :=
               inCase := .determined [] [s55, s8, s8resolve, s11y2007]
               general := .determined [] [s55, s8, s8resolve, s11y2007] }
             [a124, s29y2007, s29hearing, s31term, s31causes, s31renew, s31council, t9, s55, s8,
-              s8resolve, s11y2007] } }
+              s8resolve, s11y2007] }
+    exceptions := [underTwo, keptOnIn2007]
+    precedence := [keptOnFirst] }
 
-/-- Spain's chief-prosecutor cell. -/
+/-- Spain's chief-prosecutor cell. The standard question asks about no particular holder, so it
+is in neither class. -/
 def cell : Cell topic :=
   { jurisdiction := "ES"
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
-    fromStandard := fun _ _ => {}
+    fromStandard := fun _ _ => { underTwoYears := false, keptOn := false }
     versions := [since1978, since1982, since2007] }
 
 end OWL.World.ES.Cells.GovProsecutionChief

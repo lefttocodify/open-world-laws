@@ -116,6 +116,91 @@ theorem answers_are_finished_from_1982 :
     humanPoints (cell.standard day2026).2 = [] := by
   decide +kernel
 
+/-- On 10 October 2007 a holder who has held the office for less than two years is any holder:
+no text sets a term, so there is no mandate to renew. -/
+theorem under_two_years_is_any_holder_on_10_october_2007 :
+    (cell.fire { year := 2007, month := 10, day := 10 }
+      { underTwoYears := true, keptOn := false }).1 = "fiscal-general" ∧
+    (cell.fire { year := 2007, month := 10, day := 10 }
+      { underTwoYears := true, keptOn := false }).2.value?.map (·.appointment.term) =
+      some (.noRule searches [s29]) := by
+  decide +kernel
+
+/-- From 11 October 2007 article 31.2 lifts, for a holder who has held the office for less than
+two years, the bar on renewing the mandate, and puts no number in its place: the term is four
+years, ending also with the Government that proposed the holder, with no limit, and the removal
+is any holder's. -/
+theorem under_two_years_may_be_renewed_from_11_october_2007 :
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := true, keptOn := false }).1 = "under-two-years" ∧
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := true, keptOn := false }).2.value?.map
+        (·.appointment.term.value?) =
+      some (some
+        { term := some { count := 4, unit := .year }, limit := .unlimited
+          endsWith := some .cabinet }) ∧
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := true, keptOn := false }).2.value?.map
+        (·.appointment.remove.value?) =
+      some (some [.forCause [.decision .cabinet]]) := by
+  decide +kernel
+
+/-- In 2026 the mandate of a holder who has held the office for less than two years may still be
+renewed with no limit, and the Government still proposes, the council is heard and the King
+appoints. -/
+theorem under_two_years_may_be_renewed_in_2026 :
+    (cell.fire day2026 { underTwoYears := true, keptOn := false }).1 = "under-two-years" ∧
+    (cell.fire day2026 { underTwoYears := true, keptOn := false }).2.value?.map
+        (·.appointment.term.value?) =
+      some (some
+        { term := some { count := 4, unit := .year }, limit := .unlimited
+          endsWith := some .cabinet }) ∧
+    (cell.fire day2026 { underTwoYears := true, keptOn := false }).2.value?.map
+        (·.appointment.appoint.value?) =
+      some (some [.consultation .judicialCouncil, .decision .headOfState]) := by
+  decide +kernel
+
+/-- On 10 October 2007 the holder then in office is any holder, removed at will. -/
+theorem holder_in_office_is_any_holder_on_10_october_2007 :
+    (cell.fire { year := 2007, month := 10, day := 10 }
+      { underTwoYears := false, keptOn := true }).1 = "fiscal-general" ∧
+    (cell.fire { year := 2007, month := 10, day := 10 }
+      { underTwoYears := false, keptOn := true }).2.value?.map
+        (·.appointment.remove.value?) =
+      some (some
+        [ .atWill
+            [.initiative [.actor .cabinet], .consultation .judicialCouncil,
+              .decision .headOfState] ]) := by
+  decide +kernel
+
+/-- From 11 October 2007 the ninth transitional provision keeps the holder of that day in office
+with no term of four years, until a cause of article 31.1, one of which is the end of the
+Government that proposed them; the Council of Ministers finds the others. -/
+theorem holder_kept_on_in_2007_has_no_term_from_11_october_2007 :
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := false, keptOn := true }).1 = "kept-on-in-2007" ∧
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := false, keptOn := true }).2.value?.map
+        (·.appointment.term.value?) =
+      some (some { term := none, limit := .total 1, endsWith := some .cabinet }) ∧
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := false, keptOn := true }).2.value?.map
+        (·.appointment.remove.value?) =
+      some (some [.forCause [.decision .cabinet]]) := by
+  decide +kernel
+
+/-- A holder kept on in 2007 who has held the office for less than two years: the ninth
+transitional provision prevails, so the tenure is the one it gives, with no term, and not the four
+years that article 31.2 lets be renewed. -/
+theorem holder_kept_on_in_2007_prevails_over_under_two_years :
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := true, keptOn := true }).1 = "kept-on-in-2007" ∧
+    (cell.fire { year := 2007, month := 10, day := 11 }
+      { underTwoYears := true, keptOn := true }).2.value?.map
+        (·.appointment.term.value?) =
+      some (some { term := none, limit := .total 1, endsWith := some .cabinet }) := by
+  decide +kernel
+
 /-- The day before the Constitution came into force is outside the cell's coverage. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
