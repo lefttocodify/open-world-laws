@@ -35,7 +35,10 @@ body:
       value: >-
         The fields below are for maintainers, who assign a cell by hand: a dual-model reading,
         or a cell of Zedland or Harbour City to try the whole path on invented law. Leave them
-        empty. A request from any other account that fills them in is refused.
+        empty. A request from any other account that fills them in is refused. A dual-model
+        reading is assigned for the revision the cell stands at while that revision has none on
+        main, whatever readings its earlier revisions had, and a maintainer's own dual-model
+        readings do not count toward the 2 assignments.
   - type: input
     id: cell
     attributes:

@@ -21,7 +21,7 @@ A maintainer does not merge an amendment that changes nothing of substance. Any 
 Any account may ask the review workflow for a merged cell to cross-read. It is assigned one when:
 
 - the account is at least 60 days old, or holds the Reviewer role;
-- it holds fewer than 2 open assignments;
+- it holds fewer than 2 open assignments, not counting a maintainer's own dual-model readings;
 - it did not write the revision the cell stands at, as its author, refresher or fixer;
 - the cell has no open assignment, and no cross-read of that revision on `main`.
 
@@ -33,6 +33,8 @@ A dual-model reading is a second model's blind cases, run from the account of a 
 - the model the reading records differs from the model recorded for every writer of the cell up to that revision, as its author, refresher or fixer, leaving out the writers of a revision that was withdrawn. Where either model is not recorded, or one name may be the other's, as `Opus 5.5` may be `Claude Opus 5.5`, it does not.
 
 A dual-model reading from any other account raises no level. None earns points or counts toward the Reviewer role, and a revision that one took to L2 is still offered for a cross-read, which is paid as any other. The data says which kind of reading a cell's L2 rests on.
+
+A dual-model reading is assigned for the revision a cell stands at while that revision has none on `main`, whatever readings its earlier revisions had, so that an amended cell can be read again. A maintainer's own dual-model readings do not count toward the 2 open assignments, and one is assigned however many assignments the maintainer holds.
 
 An assignment lapses after 7 days with no activity from its reader, or 21 days in all. It does not lapse while it is held:
 

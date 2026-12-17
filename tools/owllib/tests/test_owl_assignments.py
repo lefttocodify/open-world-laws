@@ -483,17 +483,27 @@ class ByHand(unittest.TestCase):
         merged = cells({ZZ: {"3": "cross-read"}, JP: {"4": "dual-model"}})
         for cell, kind, reason in (
             (ZZ, "", "has a merged cross-read of the revision it stands at, in reviews/3"),
-            (JP, "dual-model", "has a merged review already"),
+            (
+                JP,
+                "dual-model",
+                "has a merged dual-model reading of the revision it stands at, in reviews/4",
+            ),
         ):
             [action] = plan([request(1, KEEPER, body=form(cell, "ben", kind))], merged=merged)
             with self.subTest(cell=cell):
                 self.assertIn(reason, action.comment)
+
+    def test_a_cross_read_does_not_stop_a_dual_model_reading(self) -> None:
+        merged = cells({ZZ: {"3": "cross-read"}})
+        [action] = plan([request(1, KEEPER, body=form(ZZ, "", "dual-model"))], merged=merged)
+        self.assertEqual(marked(action), Assignment(ZZ, "dual-model", KEEPER, NOW))
 
     def test_a_held_cell_or_reader(self) -> None:
         held = [assigned(1, ZZ, BEN, at=ago(1)), assigned(3, ES, BEN, at=ago(1))]
         for body, reason in (
             (form(ZZ, "ana"), "#1, an open assignment, holds ZZ:labor.minimum-wage"),
             (form(JP, "ben"), "@ben holds 2 open assignments, #1 and #3"),
+            (form(JP, "ben", "dual-model"), "@ben holds 2 open assignments, #1 and #3"),
         ):
             with self.subTest(reason=reason):
                 *_, action = plan([*held, request(4, KEEPER, body=body)])
@@ -506,6 +516,67 @@ class ByHand(unittest.TestCase):
     def test_a_maintainers_empty_request_is_like_anyones(self) -> None:
         [action] = plan([request(1, KEEPER)])
         self.assertEqual(marked(action).cell, JP)  # type: ignore[union-attr]
+
+
+class MaintainersOwnReadings(unittest.TestCase):
+    """A maintainer's own dual-model readings: one per revision, and outside the limit of 2."""
+
+    def amended(self, *, dual_read: bool) -> list[Cell]:
+        """Return the cells, with Japan's amended by the maintainer after two reviews."""
+        again = Revision(3, (KEEPER,), False, (BEN, KEEPER), dual_read)
+        return cells({JP: {"4": "dual-model", "7": "cross-read"}}, {JP: again})
+
+    def test_an_amended_cell_is_read_again(self) -> None:
+        body = form(JP, "", "dual-model")
+        merged = self.amended(dual_read=False)
+        [action] = plan([request(1, KEEPER, body=body)], merged=merged, ledger=True)
+        self.assertEqual(marked(action), Assignment(JP, "dual-model", KEEPER, NOW))
+
+    def test_once_for_each_revision(self) -> None:
+        body = form(JP, "", "dual-model")
+        merged = self.amended(dual_read=True)
+        [action] = plan([request(1, KEEPER, body=body)], merged=merged, ledger=True)
+        self.assertEqual(action.what, "refuse")
+        self.assertIn(
+            f"Refused: {JP} has a merged dual-model reading of the revision it stands at.",
+            action.comment,
+        )
+
+    def test_a_maintainer_holding_two_is_given_one(self) -> None:
+        held = [assigned(1, JP, KEEPER, at=ago(1)), assigned(3, FR, KEEPER, at=ago(1))]
+        *_, action = plan([*held, request(4, KEEPER, body=form(ZZ, "", "dual-model"))])
+        self.assertEqual(marked(action), Assignment(ZZ, "dual-model", KEEPER, NOW))
+        *_, refused = plan([*held, request(4, KEEPER, body=form(ES, ""))])
+        self.assertIn("@keeper holds 2 open assignments, #1 and #3", refused.comment)
+
+    def test_they_do_not_count_toward_the_limit(self) -> None:
+        held = [
+            assigned(1, ZZ, KEEPER, at=ago(1), kind="dual-model"),
+            assigned(3, FR, KEEPER, at=ago(1), kind="dual-model"),
+        ]
+        *_, first, second = plan([*held, request(4, KEEPER), request(5, KEEPER)])
+        self.assertEqual(marked(first), Assignment(JP, "cross-read", KEEPER, NOW))
+        self.assertEqual(marked(second), Assignment(ES, "cross-read", KEEPER, NOW))
+        *_, third = plan([*held, request(4, KEEPER), request(5, KEEPER), request(6, KEEPER)])
+        self.assertIn("@keeper holds 2 open assignments, #4 and #5", third.comment)
+
+    def test_another_readers_count(self) -> None:
+        held = [
+            assigned(1, ZZ, BEN, at=ago(1), kind="dual-model"),
+            assigned(3, ES, BEN, at=ago(1), kind="dual-model"),
+        ]
+        *_, action = plan([*held, request(4, BEN)])
+        self.assertIn("@ben holds 2 open assignments, #1 and #3", action.comment)
+        *_, action = plan([*held, request(4, KEEPER, body=form(JP, "ben", "dual-model"))])
+        self.assertIn("@ben holds 2 open assignments, #1 and #3", action.comment)
+
+    def test_only_a_maintainer_is_left_out(self) -> None:
+        held = [
+            assigned(1, ZZ, KEEPER, at=ago(1), kind="dual-model"),
+            assigned(3, FR, KEEPER, at=ago(1), kind="dual-model"),
+        ]
+        *_, action = plan([*held, request(4, KEEPER)], maintainers=("ben",))
+        self.assertIn("@keeper holds 2 open assignments, #1 and #3", action.comment)
 
 
 class Lease(unittest.TestCase):

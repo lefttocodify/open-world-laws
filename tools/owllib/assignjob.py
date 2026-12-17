@@ -37,7 +37,7 @@ from owllib.claimjob import apply, dated, labels_of, written
 from owllib.claims import PullRequest
 from owllib.gitdata import GitError, Repository
 from owllib.github import NOT_FOUND, GitHub, GitHubError
-from owllib.scaffold import CROSS_READ, REVIEWS, is_invented
+from owllib.scaffold import CROSS_READ, DUAL_MODEL, REVIEWS, is_invented
 
 RECENT = timedelta(days=7)
 RECORD = "review.toml"
@@ -232,13 +232,17 @@ def ledger_account(entry: Mapping[str, Any]) -> Account:
     return Account(str(account.get("login") or ""), int(account["account_id"]))
 
 
-def revision_of(record: Record, came: Iterable[datetime]) -> Revision:
+def revision_of(
+    record: Record, came: Iterable[datetime], dual_came: Iterable[datetime] = ()
+) -> Revision:
     """Return the revision a cell stands at, from the cell's file in the ledger.
 
     `came` holds when each cross-read of the cell on main came to main: one that came
     after the revision merged reads it, before the ledger records it. A dual-model
     reading is no cross-read, even one that raised the revision to L2, so the revision
-    stays open to a cross-read.
+    stays open to a cross-read. `dual_came` holds when each dual-model reading of the
+    cell on main came to main: the revision has one when one came after it merged, or
+    when the ledger records one of it that stands, whether or not it raised the level.
     """
     stands = ledger.current(record)
     number = int(stands["revision"])
@@ -264,7 +268,13 @@ def revision_of(record: Record, came: Iterable[datetime]) -> Revision:
         )
     )
     read = points.outside_read(record, number) is not None or any(when >= merged for when in came)
-    return Revision(number, writers, read, every)
+    dual = any(
+        int(entry["revision"]) == number
+        and entry["role"] == ledger.SECOND_MODEL
+        and entry["withdrawn"] is None
+        for entry in contributors
+    ) or any(when >= merged for when in dual_came)
+    return Revision(number, writers, read, every, dual)
 
 
 def merged_cells(root: Path, files: Mapping[str, Record] | None = None) -> list[Cell]:
@@ -297,12 +307,12 @@ def merged_cells(root: Path, files: Mapping[str, Record] | None = None) -> list[
         revision = None
         if found is not None:
             folder = path.parent.relative_to(root).as_posix()
-            records = (
-                f"{folder}/{REVIEWS}/{name}/{RECORD}"
-                for name, kind in reviews.items()
-                if kind == CROSS_READ
-            )
-            revision = revision_of(found, [came[record][1] for record in records if record in came])
+            came_at: dict[str, list[datetime]] = {CROSS_READ: [], DUAL_MODEL: []}
+            for name, kind in reviews.items():
+                record = f"{folder}/{REVIEWS}/{name}/{RECORD}"
+                if kind in came_at and record in came:
+                    came_at[kind].append(came[record][1])
+            revision = revision_of(found, came_at[CROSS_READ], came_at[DUAL_MODEL])
         cells.append(Cell(cell, made, commit, reviews, revision))
     return cells
 
