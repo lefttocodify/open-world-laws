@@ -6,8 +6,14 @@ import OWL.World.ES.Cells.GovJudiciaryJudgeSelection.Local
 Article 117 of the Constitution makes judges irremovable, and lets them be separated, suspended,
 transferred or retired only for a cause the law sets. Article 122 leaves their status, and the
 powers of the Consejo General del Poder Judicial over appointments and discipline, to the organic
-law of the judiciary. Until 2 July 1985 the earlier laws on the judiciary, which the text mirror
-does not hold, governed how a judge was chosen and served.
+law of the judiciary. Until 31 January 1980 the earlier laws on the judiciary, which the text
+mirror does not hold, governed how a judge was chosen and served.
+
+From 1 February 1980 the Organic Law 1/1980 has the Consejo appoint Jueces by Real Orden, with
+immediate effect, and keeps the earlier laws for the rest of the regime of appointments. So until
+2 July 1985 no other body confirms the appointment, and the other four parts stay a gap. Until the
+first Consejo was constituted, the earlier bodies kept their powers under the earlier laws: a day
+before that is an exception on a local fact, with every part a gap.
 
 From 3 July 1985 the Organic Law 6/1985 has a Juez enter the Carrera Judicial by an open
 competitive examination. The Consejo names its board until 23 December 2000, and the Comisión de
@@ -61,6 +67,48 @@ def c122council : Cite :=
       orgánica establecerá su estatuto y el régimen de incompatibilidades de sus miembros y sus \
       funciones, en particular en materia de nombramientos, ascensos, inspección y régimen \
       disciplinario." }
+
+/-- Organic Law 1/1980, article 43: the Consejo appoints Jueces by Real Orden. -/
+def council43 : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/articulo-43", version := "1980-02-01"
+    language := "es"
+    quote := "Los nombramientos de Jueces se efectuarán por el Consejo, de Real Orden." }
+
+/-- Organic Law 1/1980, article 44: the acts of the Consejo's organs take effect at once. -/
+def council44 : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/articulo-44", version := "1980-02-01"
+    language := "es"
+    quote := "Los actos de los distintos órganos que integran el Consejo General del Poder \
+      Judicial serán inmediatamente ejecutivos sin perjuicio del régimen de impugnación previsto \
+      en esta Ley." }
+
+/-- Organic Law 1/1980, second transitional provision: the earlier laws keep the regime of
+appointments, with the changes the provision lists. -/
+def regime1980 : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/disposicion-transitoria-segunda"
+    version := "1980-02-01", language := "es"
+    quote := "Sin perjuicio de su definitiva regulación en la Ley Orgánica del Poder Judicial, el \
+      régimen de nombramientos, provisión de cargos y destinos y promoción de categoría de los \
+      Jueces y Magistrados se regulará por las disposiciones contenidas en la vigente legislación \
+      orgánica con las modificaciones siguientes:" }
+
+/-- Organic Law 1/1980, sixth transitional provision: until the Consejo is constituted, the
+earlier bodies act under the earlier laws. -/
+def bodies1980 : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/disposicion-transitoria-sexta"
+    version := "1980-02-01", language := "es"
+    quote := "Hasta la fecha de constitución del Consejo General del Poder Judicial continuarán \
+      desempeñando sus funciones los actuales órganos, tanto de la Administración del Estado como \
+      de gobierno de los Tribunales, competentes en las materias a que se refiere la presente Ley, \
+      con arreglo a la legislación anterior." }
+
+/-- Organic Law 1/1980, seventh transitional provision: the Consejo's organs take up their powers
+on the day it is constituted. -/
+def takeover1980 : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/disposicion-transitoria-septima"
+    version := "1980-02-01", language := "es"
+    quote := "Los órganos del Consejo General asumirán desde dicha fecha las competencias \
+      establecidas en la presente Ley." }
 
 /-- Organic Law 6/1985, article 301.1, in the wording of 3 July 1985: entry as Juez by open
 examination. -/
@@ -292,11 +340,10 @@ def t36y2004 : Cite :=
 
 /-- The earlier laws on the judiciary, which the mirror does not hold. -/
 def earlier : Blocker :=
-  .gap "the Ley Provisional sobre Organización del Poder Judicial of 15 September 1870, the Ley \
-    Adicional a la Orgánica del Poder Judicial of 14 October 1882 and the Organic Law 1/1980 of \
-    10 January on the Consejo General del Poder Judicial, with the other laws and provisions that \
-    the repealing provision of the Organic Law 6/1985 names, so far as each was in force, which \
-    the text mirror does not hold"
+  .gap "the Ley Provisional sobre Organización del Poder Judicial of 15 September 1870 and the Ley \
+    Adicional a la Orgánica del Poder Judicial of 14 October 1882, with the other laws and \
+    provisions that the repealing provision of the Organic Law 6/1985 names other than the \
+    Organic Law 1/1980, so far as each was in force, which the text mirror does not hold"
 
 /-- The provision that set the schedule of retirement for age from 1 January 1989, which the
 mirror holds only from 1 March 1989. -/
@@ -336,13 +383,13 @@ def removal1994 : Outcome (List Removal) :=
   .determined [.forCause [fiscal, sala, .decision .judicialCouncil]]
     [c117causes, j379y1994, j388]
 
-/-- Before the Organic Law 6/1985. -/
+/-- Before the Organic Law 1/1980. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
-                 stop := some { year := 1985, month := 7, day := 2 } }
+                 stop := some { year := 1980, month := 1, day := 31 } }
     general :=
       { name := "juez"
-        summary := "A Juez, before the Organic Law 6/1985."
+        summary := "A Juez, before the Organic Law 1/1980."
         basis := [c117causes, c122, c122council]
         outcome := fun _ _ =>
           .determined
@@ -352,6 +399,41 @@ def since1978 : Rule Local Answer :=
               term := .undetermined [earlier]
               remove := .undetermined [earlier] }
             [c117causes, c122, c122council] } }
+
+/-- A day before the first Consejo was constituted: the earlier bodies act under the earlier
+laws. -/
+def beforeCouncil : Exception Local Answer :=
+  { name := "before-the-council"
+    summary := "A Juez, before the first Consejo General del Poder Judicial is constituted."
+    basis := [bodies1980, takeover1980, c117causes, c122, c122council]
+    applies := fun _ l => l.unconstituted
+    outcome := fun _ _ =>
+      .determined
+        { nominate := .undetermined [earlier]
+          appoint := .undetermined [earlier]
+          confirm := .undetermined [earlier]
+          term := .undetermined [earlier]
+          remove := .undetermined [earlier] }
+        [bodies1980, takeover1980, c117causes, c122, c122council] }
+
+/-- The Organic Law 1/1980: the Consejo appoints by Real Orden, with immediate effect, and the
+earlier laws keep the rest of the regime of appointments. -/
+def since1980 : Rule Local Answer :=
+  { inForce := { start := { year := 1980, month := 2, day := 1 },
+                 stop := some { year := 1985, month := 7, day := 2 } }
+    general :=
+      { name := "juez"
+        summary := "A Juez, under the Organic Law 1/1980, once the Consejo is constituted."
+        basis := [council43, council44, regime1980, takeover1980, c117causes, c122, c122council]
+        outcome := fun _ _ =>
+          .determined
+            { nominate := .undetermined [earlier]
+              appoint := .undetermined [earlier]
+              confirm := .determined [] [council43, council44]
+              term := .undetermined [earlier]
+              remove := .undetermined [earlier] }
+            [council43, council44, regime1980, takeover1980, c117causes, c122, c122council] }
+    exceptions := [beforeCouncil] }
 
 /-- The Organic Law 6/1985, with seventy as the age until the end of 1986. -/
 def since1985 : Rule Local Answer :=
@@ -563,8 +645,8 @@ def cell : Cell topic :=
   { jurisdiction := "ES"
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
-    fromStandard := fun _ _ => {}
-    versions := [since1978, since1985, since1987, since1988, since1989, sinceMarch1989, since1992,
-      since2000, since2004, since2005, since2015] }
+    fromStandard := fun _ _ => { unconstituted := false }
+    versions := [since1978, since1980, since1985, since1987, since1988, since1989, sinceMarch1989,
+      since1992, since2000, since2004, since2005, since2015] }
 
 end OWL.World.ES.Cells.GovJudiciaryJudgeSelection
