@@ -6,6 +6,12 @@ Zedland and its law are invented.
 
 - Constitution, article 33: the President is elected by the voters in a direct election. An Act of the Assembly sets how candidates are nominated.
 - Elections Act 2005, section 11, in force from 1 July 2005: a candidate for President is nominated by the signatures of 5,000 voters. The Electoral Commission checks the signatures and must accept a nomination that has enough valid ones.
+- This is near the topic and changes no part of the answer: Constitution, article 39, under which no election of the President may be held during a state of emergency. It says when an election is not held, and not how the President is chosen.
+
+## Classes
+
+- No provision read gives a class a different answer: Constitution, articles 30 to 33 and 39, and Elections Act 2005, section 11.
+- The topic's module names no class.
 
 ## Choices
 
@@ -17,7 +23,8 @@ Zedland and its law are invented.
 
 ## Searches
 
-The constitution and the Elections Act 2005 at `laws.zz.example`, for "President", "candidate", "nominated" and "signatures". No act before 2005 set how candidates were nominated.
+1. The constitution and the Elections Act 2005 at `laws.zz.example`, for "President", "candidate", "nominated" and "signatures". No act before 2005 set how candidates were nominated.
+2. Text mirror, ZZ at 73bd99d, every text, for the classes: elected President, President is elected, candidate for President, election of the President. It found: Constitution, articles 30 to 33 and 39; Elections Act 2005, section 11. No class.
 
 ## Left to a person
 

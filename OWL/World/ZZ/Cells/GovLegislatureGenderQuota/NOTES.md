@@ -7,6 +7,12 @@ Zedland and its law are invented.
 - Constitution, article 24: the Assembly should reflect a balanced representation of women and men.
 - Representation Act 2000, section 6, inserted from 1 July 2022: among every five consecutive candidates on a list, at least two must be women and at least two men. This section does not apply to a list of fewer than five candidates.
 
+## Classes
+
+- Until 30 June 2022 no provision read gives a class a different answer: Constitution, article 24, and Representation Act 2000, sections 3 to 5.
+- From 1 July 2022, Representation Act 2000, section 6, "This section does not apply to a list of fewer than five candidates.": no quota: `short-list`.
+- The topic's module names no class.
+
 ## Choices
 
 - Article 24 states an aim. It sets no share or number and binds no list, so it is not a quota. Before 1 July 2022 no text sets one, and the answer is "no rule", resting on the searches and keeping article 24 as evidence.
@@ -18,7 +24,8 @@ Zedland and its law are invented.
 
 ## Searches
 
-The constitution and every act in force at `laws.zz.example`, for "women", "men", "sex", "gender", "quota", "balanced", "reserved seats" and "lists".
+1. The constitution and every act in force at `laws.zz.example`, for "women", "men", "sex", "gender", "quota", "balanced", "reserved seats" and "lists".
+2. Text mirror, ZZ at 73bd99d, every text, for the classes: women, list of. It found: Constitution, article 24; Representation Act 2000, section 6. Section 6 of the Representation Act gives the class `short-list`. Article 24 of the constitution states an aim.
 
 ## Left to a person
 

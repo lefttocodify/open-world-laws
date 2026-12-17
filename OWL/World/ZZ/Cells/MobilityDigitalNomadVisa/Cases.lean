@@ -36,6 +36,10 @@ def threeMonths : Local :=
 def lowIncome : Local :=
   { monthsRemote := 12, meetsIncome := false, minimumWage := wage2026 }
 
+/-- An applicant with only 3 months of remote work, whose income is below the minimum too. -/
+def neither : Local :=
+  { monthsRemote := 3, meetsIncome := false, minimumWage := wage2026 }
+
 /-- An applicant with exactly 6 months of remote work. -/
 def sixMonths : Local :=
   { monthsRemote := 6, meetsIncome := true, minimumWage := wage2026 }
@@ -82,6 +86,20 @@ theorem income_too_low_is_refused :
     (cell.fire august2026 lowIncome).1 = "income-too-low" ∧
     ((cell.fire august2026 lowIncome).2.map (·.granted)).value? =
       some (.determined false [r9income]) := by
+  decide +kernel
+
+/-- The two classes exclude one another: an applicant with 3 months of remote work and too low an
+income may not apply, so the income is never weighed. -/
+theorem three_months_and_too_low_an_income :
+    cell.fire august2026 neither = cell.fire august2026 threeMonths := by
+  decide +kernel
+
+/-- Before the permit neither class had an answer of its own: there was nothing to apply for. -/
+theorem classes_begin_with_the_permit :
+    (cell.fire { year := 2026, month := 6, day := 30 } threeMonths).1 = "no-remote-permit" ∧
+    (cell.fire { year := 2026, month := 6, day := 30 } lowIncome).1 = "no-remote-permit" ∧
+    (cell.fire { year := 2026, month := 7, day := 1 } threeMonths).1 = "short-remote-work" ∧
+    (cell.fire { year := 2026, month := 7, day := 1 } lowIncome).1 = "income-too-low" := by
   decide +kernel
 
 /-- Six months is enough: section 9 says "at least". -/

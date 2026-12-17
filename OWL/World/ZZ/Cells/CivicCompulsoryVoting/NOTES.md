@@ -8,6 +8,13 @@ Zedland and its law are invented.
 - Section 5: a voter who does not vote without a reasonable excuse is liable to a fine of 50.00.
 - Section 6: a voter who has reached the age of 70 need not vote.
 
+## Classes
+
+- From 1 July 2005, Elections Act 2005, section 5, "A voter who does not vote without a reasonable excuse is liable to a fine of 50.00.": a voter who gives an excuse must vote like any other, and whether the fine is due turns on whether the excuse is "reasonable", a `human` blocker: `excuse`.
+- From 1 July 2005, Elections Act 2005, section 6, "A voter who has reached the age of 70 need not vote.": no duty, which the answer itself holds as `endsAt`: `no-excuse`.
+- The classes the topic names:
+  - a voter who gives an excuse: `excuse`.
+
 ## Choices
 
 - `duty` is `compulsory`, citing section 4. The duty covers the Assembly, which the standard question asks about, and the President alike.
@@ -18,7 +25,8 @@ Zedland and its law are invented.
 
 ## Searches
 
-Zedland's acts in force at `laws.zz.example`, for "vote", "fine", "excuse" and "penalty": no other text sets a penalty for not voting, a harder one for a repeated failure, or a group excused from the duty.
+1. Zedland's acts in force at `laws.zz.example`, for "vote", "fine", "excuse" and "penalty": no other text sets a penalty for not voting, a harder one for a repeated failure, or a group excused from the duty.
+2. Text mirror, ZZ at 73bd99d, every text, for the classes: must vote, need not vote, may not vote, excuse. It found: Elections Act 2005, sections 3 to 6; Referendums Act 2012, section 4. Section 5 of the Elections Act gives the class `excuse`, and section 6 the voters of 70, whom the answer holds. Section 3 says who may not vote, and one who may not is no voter; section 4 of the Referendums Act is on a vote of the Assembly.
 
 ## Left to a person
 

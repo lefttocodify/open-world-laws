@@ -9,6 +9,11 @@ Zedland and its law are invented.
 - Section 3: no referendum may be held under section 2 on an Act about taxes or the budget.
 - Section 4: if 10,000 voters sign a proposal for an Act, the Assembly must vote on it within 6 months, and the proposal is passed if more than half of the votes cast are for it.
 
+## Classes
+
+- No provision read gives a class a different answer: Constitution, articles 91 and 92, and Referendums Act 2012, sections 2 to 4. The amendments that must go to the voters, and the Acts on which no referendum may be held, are in the answer itself.
+- The topic's module names no class.
+
 ## Choices
 
 - The rule has two dated versions: the constitution alone from 1 January 2001, and the Referendums Act with it from 1 September 2012.
@@ -20,9 +25,10 @@ Zedland and its law are invented.
 
 ## Searches
 
-- Zedland's constitution and acts in force at `laws.zz.example`, for "referendum", "initiative", "petition", "signatures" and "proposal": before 2012 no text lets voters force a vote, and since then only the Referendums Act does.
-- The Referendums Act 2012 and the acts in force, for a time to gather the signatures of a proposal under section 4: none is set.
-- Text mirror, ZZ at 1c07a11, every text: day, calendar, working day, business day, clear day, computation, reckon, interpretation, holiday, Saturday, Sunday, counted. No text says whether a period counted in days is in calendar days or in working days, or how such a period is counted. Section 3 of the Working Time Act 2011 says what a working day is, for the leave it gives.
+1. Zedland's constitution and acts in force at `laws.zz.example`, for "referendum", "initiative", "petition", "signatures" and "proposal": before 2012 no text lets voters force a vote, and since then only the Referendums Act does.
+2. The Referendums Act 2012 and the acts in force, for a time to gather the signatures of a proposal under section 4: none is set.
+3. Text mirror, ZZ at 1c07a11, every text: day, calendar, working day, business day, clear day, computation, reckon, interpretation, holiday, Saturday, Sunday, counted. No text says whether a period counted in days is in calendar days or in working days, or how such a period is counted. Section 3 of the Working Time Act 2011 says what a working day is, for the leave it gives.
+4. Text mirror, ZZ at 73bd99d, every text, for the classes: referendum, petition, sign a proposal. It found: Constitution, article 92; Referendums Act 2012, sections 2 to 4. No class.
 
 ## Left to a person
 

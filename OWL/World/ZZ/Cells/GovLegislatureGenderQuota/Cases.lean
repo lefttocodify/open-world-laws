@@ -46,6 +46,13 @@ theorem a_short_list_is_exempt :
     (cell.fire day2026 { short := true }).2.value?.map (·.candidates.value?) = some (some []) := by
   decide +kernel
 
+/-- Short lists are a class of their own only from 1 July 2022, with the quota itself. The day
+before, no list had one to meet. -/
+theorem short_lists_stand_apart_from_july_2022 :
+    (cell.fire { year := 2022, month := 6, day := 30 } { short := true }).1 = "no-quota" ∧
+    (cell.fire { year := 2022, month := 7, day := 1 } { short := true }).1 = "short-list" := by
+  decide +kernel
+
 /-- Before 1 July 2022 no text set a quota: the answer is "no rule", keeping article 24 as
 evidence, and the branch cites no text and rests on the searches. -/
 theorem no_quota_before_july_2022 :

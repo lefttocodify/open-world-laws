@@ -62,6 +62,16 @@ theorem apprentice_rate_is_one_human_point :
     isPartial (cell.fire june2026 { apprentice := true, sector := .general }).2 = false := by
   decide +kernel
 
+/-- The amendment of 2027 changed the rate alone: an apprentice and an agricultural worker keep
+their own answers. -/
+theorem classes_keep_their_answers_in_2027 :
+    cell.fire { year := 2027, month := 1, day := 1 } { apprentice := true, sector := .general } =
+      cell.fire june2026 { apprentice := true, sector := .general } ∧
+    cell.fire { year := 2027, month := 1, day := 1 }
+      { apprentice := false, sector := .agriculture } =
+      cell.fire june2026 { apprentice := false, sector := .agriculture } := by
+  decide +kernel
+
 /-- An agricultural worker's rate is delegated to the Agricultural Wages Board. -/
 theorem agricultural_worker_is_left_to_the_board :
     (cell.fire june2026 { apprentice := false, sector := .agriculture }).2 =

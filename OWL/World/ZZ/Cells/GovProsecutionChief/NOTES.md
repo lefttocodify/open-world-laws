@@ -9,6 +9,11 @@ Zedland and its law are invented.
 - Constitution, article 62: the President may dismiss the Prosecutor General for serious misconduct, on the Government's proposal.
 - Constitution, article 63: the Minister of Justice may give the Prosecutor General general instructions on prosecution policy, in writing; no one may instruct the Prosecutor General in a particular case.
 
+## Classes
+
+- No provision read gives a class a different answer: Constitution, articles 52 and 60 to 63.
+- The topic's module names no class.
+
 ## Choices
 
 - The Government is the `cabinet`, the only mover of a nomination. The President appoints after consulting the Judicial Council, so the steps are a consultation and then the President's decision; the Council's opinion does not bind.
@@ -19,7 +24,8 @@ Zedland and its law are invented.
 
 ## Searches
 
-The constitution at `laws.zz.example`, for "prosecut", "Prosecutor General" and "instruct". No other text bears on the office.
+1. The constitution at `laws.zz.example`, for "prosecut", "Prosecutor General" and "instruct". No other text bears on the office.
+2. Text mirror, ZZ at 73bd99d, every text, for the classes: Prosecutor General. It found: Constitution, articles 60 to 63. No class.
 
 ## Left to a person
 

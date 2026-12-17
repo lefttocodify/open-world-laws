@@ -42,6 +42,20 @@ theorem city_rate_from_the_first_day :
     (cell.standard { year := 2026, month := 7, day := 1 }).1 = "city-rate" := by
   decide
 
+/-- The bylaw's classes begin with the bylaw: the day before, an apprentice and a share fisher had
+the answer of any worker. -/
+theorem classes_begin_with_the_bylaw :
+    (cell.fire { year := 2026, month := 6, day := 30 }
+      { apprentice := true, shareFisher := false, national := nationalRate }).1 = "no-city-rate" ∧
+    (cell.fire { year := 2026, month := 6, day := 30 }
+      { apprentice := false, shareFisher := true, national := nationalRate }).1 = "no-city-rate" ∧
+    (cell.fire { year := 2026, month := 7, day := 1 }
+      { apprentice := true, shareFisher := false, national := nationalRate }).1 = "apprentice" ∧
+    (cell.fire { year := 2026, month := 7, day := 1 }
+      { apprentice := false, shareFisher := true, national := nationalRate }).1 =
+        "share-fisher" := by
+  decide +kernel
+
 /-- A share fisher's pay rests on custom: an outside blocker, a finished answer. -/
 theorem share_fisher_is_paid_by_custom :
     blockersOf (cell.fire august2026

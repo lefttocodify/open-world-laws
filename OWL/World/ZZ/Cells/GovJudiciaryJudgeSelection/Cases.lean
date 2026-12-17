@@ -31,9 +31,44 @@ theorem no_confirmation_and_retirement_at_68 :
 
 /-- A judge of a court of appeal is proposed by the Judicial Council, with no examination. -/
 theorem appeal_judges_on_proposal :
-    (cell.fire day2026 { appeal := true }).1 = "appeal-judge" ∧
-    (cell.fire day2026 { appeal := true }).2.value?.map (·.nominate.value?) =
+    (cell.fire day2026 { post := .appeal }).1 = "appeal-judge" ∧
+    (cell.fire day2026 { post := .appeal }).2.value?.map (·.nominate.value?) =
       some (some (.only [.actor .judicialCouncil])) := by
+  decide +kernel
+
+/-- Five judges of the Supreme Court are elected by the Assembly, by at least three fifths of all
+members, from candidates that the Judicial Council proposes. -/
+theorem five_elected_by_the_assembly :
+    (cell.fire day2026 { post := .elected }).1 = "supreme-court-elected" ∧
+    (cell.fire day2026 { post := .elected }).2.value?.map (·.nominate.value?) =
+      some (some (.only [.actor .judicialCouncil])) ∧
+    (cell.fire day2026 { post := .elected }).2.value?.map (·.appoint.value?) =
+      some (some [.vote .legislature
+        [{ share := { num := 3, den := 5 }, base := .allMembers, bound := .atLeast }]]) := by
+  decide +kernel
+
+/-- The other four are appointed by the President on the Judicial Council's proposal, with no
+examination and no vote. -/
+theorem four_appointed_by_the_president :
+    (cell.fire day2026 { post := .appointed }).1 = "supreme-court-appointed" ∧
+    (cell.fire day2026 { post := .appointed }).2.value?.map (·.appoint.value?) =
+      some (some [.decision .headOfState]) := by
+  decide +kernel
+
+/-- However they are chosen, the judges of the Supreme Court serve one term of twelve years, which
+ends at 68 if that comes first. -/
+theorem one_term_of_twelve_years :
+    (cell.fire day2026 { post := .elected }).2.value?.map (·.term.value?) =
+      some (some
+        { term := some { count := 12, unit := .year }, retirement := some { years := 68 }
+          limit := .total 1 }) ∧
+    (cell.fire day2026 { post := .appointed }).2.value?.map (·.term.value?) =
+      (cell.fire day2026 { post := .elected }).2.value?.map (·.term.value?) := by
+  decide +kernel
+
+/-- The standard judge sits in a district court, so the general branch answers for them. -/
+theorem standard_judge_sits_in_a_district_court :
+    cell.standard day2026 = cell.fire day2026 { post := .district } := by
   decide +kernel
 
 /-- Removal for cause by four sixths of all the Supreme Court's judges is the same removal as by
