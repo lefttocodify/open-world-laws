@@ -14,7 +14,7 @@ The tables:
 - **Names**: the few names from Lean's own library that a cell may use, beside its own and Core's.
 - **Classes** a cell's `Local` types may derive.
 - **Library rules**: the commands, modifiers, attributes and tactics Core, topics and queries may
-  use, which keep their syntax and their build safe.
+  use, and the terms they may not, which keep their syntax and their build safe.
 - **Literal forms**: the structures a cell writes out field by field, such as a citation or a date,
   with the fields each needs and those that must be literals. The report reads cells through this
   table, so a new Core structure that the report should see is one line here.
@@ -127,6 +127,15 @@ def libraryCommands : List SyntaxNodeKind :=
 syntax. -/
 def libraryAttributes : List Name :=
   [`simp, `reducible, `irreducible, `inline, `instance, `match_pattern]
+
+/-- The terms Core, topics and queries may not use, with the reason. Their terms, unlike a cell's,
+are not limited to a list: any other term is theirs to use. -/
+def notForLibrary : List (SyntaxNodeKind × String) :=
+  [(``Lean.Parser.Term.sorry, "`sorry` leaves a proof or a value out"),
+   (``Lean.includeStr, "`include_str` reads a file while the package builds"),
+   (``Lean.byElab, "`by_elab` runs compiled code while the package builds"),
+   (``Lean.Parser.Term.set_option, "`set_option … in` changes how Lean reads and builds the term: \
+     with `doc.verso`, a doc comment in it runs code")]
 
 /-- The tactics Core, topics and queries may use: proof steps that the kernel checks, none of which
 runs compiled code. -/

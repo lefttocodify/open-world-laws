@@ -4,10 +4,11 @@ import OWL.Core
 /-!
 # Tests of what the lint reads
 
-Each test lints the text of a cell's `Encoding.lean`, written out below, with the syntax and names
-this module imports, and logs what the lint finds that bears on the test: the figures the report
-gives each determined answer, which the number check looks for in the answer's quotes, the
-definitions whose delegated answer's target it rejects, or the unit of each duration.
+Each test lints the text of a cell's `Encoding.lean`, or of a file of Core or a query, written out
+below, with the syntax and names this module imports, and logs what the lint finds that bears on the
+test: the figures the report gives each determined answer, which the number check looks for in the
+answer's quotes, the definitions whose delegated answer's target it rejects, the unit of each
+duration, or the terms it refuses in Core, the topics and the queries.
 `#guard_msgs` compares it with what is written above the test, so the build fails when the lint
 reads otherwise.
 
@@ -597,6 +598,112 @@ def daily : Outcome Rate :=
   .determined { amount := { minor := 9000, currency := "ZZD" }, per := .day } [s1]
 
 end OWL.World.ZZ.Cells.Test
+"#
+
+/-- Log the problems of the given rules that the lint finds in the text of a file of Core, a topic
+or a query, a line each: the line, the rule, and the message up to its first colon. -/
+def libraryProblems (rules : List String) (role : Role) (path : String) (text : String) :
+    CommandElabM Unit := do
+  let env ← getEnv
+  let libs : Libraries := { grammar := env, names := env, words := {}, libraryWords := {} }
+  let result ← lintText libs path text role `OWL {} (fun _ => none) [] []
+  let found := result.problems.filter (rules.contains ·.rule)
+  logInfo <| if found.isEmpty then "nothing is refused" else
+    "\n".intercalate (found.toList.map fun p =>
+      s!"{p.place.line}: [{p.rule}] {(p.message.splitOn ":")[0]!}")
+
+-- Core and the topics may not leave a value out with `sorry`, read a file with `include_str`, run
+-- code with `by_elab` or set an option with `set_option … in`, in a definition or in a proof. Every
+-- other term is theirs to use, such as the `match` and `let` a cell may not write.
+/--
+info: 9: [term] `include_str` reads a file while the package builds
+12: [term] `by_elab` runs compiled code while the package builds
+15: [term] `by_elab` runs compiled code while the package builds
+18: [term] `set_option … in` changes how Lean reads and builds the term
+21: [term] `sorry` leaves a proof or a value out
+-/
+#guard_msgs in
+#eval libraryProblems ["term"] .library "OWL/Core/Test.lean" r#"
+import OWL.Core.Date
+
+/-! A file of Core. -/
+
+namespace OWL
+
+/-- The text of a file beside this one. -/
+def text : String := include_str "Test.lean"
+
+/-- A number that elaborator code makes. -/
+def made : Nat := by_elab pure (Lean.mkNatLit 1)
+
+/-- A proof that elaborator code makes. -/
+theorem madeTrue : True := by exact by_elab pure (Lean.mkConst `True.intro)
+
+/-- A number read with an option of its own. -/
+def optioned : Nat := set_option maxRecDepth 100 in 1
+
+/-- A value left out. -/
+def missing : Nat := sorry
+
+/-- Terms a cell may not write, which Core may. -/
+def kept (n : Nat) : Nat := match n with
+  | 0 => 1
+  | k + 1 => let m := k; m * 2
+
+end OWL
+"#
+
+-- A query is held to the same rules.
+/--
+info: 9: [term] `include_str` reads a file while the package builds
+12: [term] `by_elab` runs compiled code while the package builds
+15: [term] `set_option … in` changes how Lean reads and builds the term
+-/
+#guard_msgs in
+#eval libraryProblems ["term"] .query "OWL/Queries/ZZ/Test.lean" r#"
+import OWL.Core.Date
+
+/-! A query. -/
+
+namespace OWL.Queries.ZZ.Test
+
+/-- The text of a file beside this one. -/
+def text : String := include_str "Test.lean"
+
+/-- A number that elaborator code makes. -/
+def made : Nat := by_elab pure (Lean.mkNatLit 1)
+
+/-- A number read with an option of its own. -/
+def optioned : Nat := set_option maxRecDepth 100 in 1
+
+end OWL.Queries.ZZ.Test
+"#
+
+-- An option set by the command, alone or before `in`, or by the tactic is refused as a command or
+-- a tactic: with `doc.verso`, each would have Lean run the code in a doc comment while it builds.
+/--
+info: 5: [command] `set_option` (set_option) is not allowed in Core or a topic
+9: [command] `set_option` (set_option) … in is not allowed
+15: [tactic] `set_option` (set_option) is not among the tactics Core, topics and queries use
+-/
+#guard_msgs in
+#eval libraryProblems ["command", "tactic"] .library "OWL/Core/Test.lean" r#"
+import OWL.Core.Date
+
+/-! A file of Core. -/
+set_option doc.verso true
+
+namespace OWL
+
+set_option doc.verso true in
+/-- A doc comment. -/
+def plain : Nat := 1
+
+/-- A proof with an option set by a tactic. -/
+theorem proved : True := by
+  set_option doc.verso true in exact True.intro
+
+end OWL
 "#
 
 end OWL.Audit.Lint.Tests
