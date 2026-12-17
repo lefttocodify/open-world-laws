@@ -324,6 +324,14 @@ class Replay(unittest.TestCase):
 
 
 CELL = "OWL/World/ZZ/Cells/LaborMinimumWage"
+NOTES = """# Zedland's minimum wage: reading notes
+
+## Classes
+
+- An apprentice: `apprentice`.
+- A worker in agriculture: `agriculture`.
+"""
+"""Notes whose section "Classes" names both exceptions of the lint report's cell."""
 
 
 class PlannedReplay(unittest.TestCase):
@@ -504,7 +512,7 @@ class Pull(unittest.TestCase):
         return status, output.getvalue()
 
     def test_a_cell_is_checked_as_a_cell(self) -> None:
-        status, output = self.check({"OWL/World/ZZ/Cells/LaborMinimumWage/cell.toml": self.cell})
+        status, output = self.check({f"{CELL}/cell.toml": self.cell, f"{CELL}/NOTES.md": NOTES})
         self.assertEqual(status, 0, output)
         self.assertIn("Kind: cell", output)
         self.assertIn("fits a cell pull request", output)

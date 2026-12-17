@@ -1,0 +1,12 @@
+about = "Adds to the choices in the notes of Zedland's minimum-wage cell that a class is not encoded. Hard rule 15 gives every class a branch, so the notes may not leave one out in words, wherever they say it."
+check = "classes"
+message = "\"not encoded\": no class is left out of a cell"
+
+[[change]]
+file = "NOTES.md"
+at = "replace"
+old = '''
+- The rule has two dated versions, one for 2026 and one from 2027.'''
+text = '''
+- A seasonal worker is not encoded.
+- The rule has two dated versions, one for 2026 and one from 2027.'''

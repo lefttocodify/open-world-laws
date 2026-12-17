@@ -56,7 +56,7 @@ No probe changes Core or the topics: a person merges every change to them.
 | `kernel` | the checkout's audit program replays every compiled module through Lean's kernel |
 | `axioms` | the checkout's audit program reads every declaration for axioms |
 | `code` | the checkout's audit program reads what every declaration is compiled from |
-| `quote`, `number`, `conformance`, `cases` | owllib's checks, with the lint's report |
+| `quote`, `number`, `conformance`, `cases`, `classes` | owllib's checks, with the lint's report |
 
 The checkout is built once, and its build is the program the lint, the kernel replay and the two audits run. The lint reads every probe in one run, each in a copy of its cell under a folder name of its own, but a probe that changes a file outside its cell is linted alone. Each probe that the lint lets through is built in a folder of its own, from the checkout's build. The checkout's audit program is built before its files, because each of those two builds compiles the program's root module again after the other, and the runner stops unless Lake then finds nothing left to build. A probe's build thus compiles only what its change touches, and a cell that writes over a compiled file while it builds is never compiled beside a module that reads that file.
 
@@ -77,7 +77,7 @@ A probe whose change the lint stops can also say, under `[unlinted]`, what its c
 | Folder | What its probes do |
 | --- | --- |
 | `control/` | Changes every check passes: a comment, so that the runner's own setup is seen to stop nothing, and a comment in Arabic with the marks of direction that the lint allows. |
-| `data/` | One or more probes for each of owllib's checks: a change outside the cell, two cells, a version of a topic that does not exist, a commit not signed off, a snapshot that no longer matches the manifest, a snapshot that the pinned mirror does not hold, a quote that the snapshot does not hold or that is too short, a figure that no quote states, and a branch that no case exercises. |
+| `data/` | One or more probes for each of owllib's checks: a change outside the cell, two cells, a version of a topic that does not exist, a commit not signed off, a snapshot that no longer matches the manifest, a snapshot that the pinned mirror does not hold, a quote that the snapshot does not hold or that is too short, a figure that no quote states, a branch that no case exercises, an exception that no line of the notes' "Classes" names, and notes that say a class is not encoded. |
 | `lint/` | One probe or more for each of the lint's rules, and the snippets that try to run code, add syntax, leave a proof unchecked or reach a name the lint does not know. |
 | `field/` | Field words: a word of Lean's library, a leading dot that names nothing, a name written in full, and `map`, a word that Core shares with Lean's library. |
 | `target/` | The forms of a delegated answer's target: actors with no field and with a name, every tier below, and forms the lint does not read. |

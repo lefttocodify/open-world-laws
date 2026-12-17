@@ -16,7 +16,8 @@ not pass must be the one the probe names:
     lint                                the checkout's lint
     build, library, compiled,           the Lean job's steps
     kernel, axioms, code
-    quote, number, conformance, cases   owllib's checks, with the lint's report
+    quote, number, conformance,         owllib's checks, with the lint's report
+    cases, classes
 
 The checkout's files are built once, as the Lean job builds main's, and that build
 is the program the lint and the audits run. The lint reads each cell's folder
@@ -69,7 +70,7 @@ PROBES = "probes"
 WORLD = "OWL/World"
 BEFORE_LINT = ("scope", "schema", "signoff", "hash")
 LEAN = ("build", "library", "compiled", "kernel", "axioms", "code")
-AFTER_LEAN = ("quote", "number", "conformance", "cases")
+AFTER_LEAN = ("quote", "number", "conformance", "cases", "classes")
 ORDER = (*BEFORE_LINT, "lint", *LEAN, *AFTER_LEAN)
 NONE = "none"
 PLACES = ("end", "after", "start", "replace", "file", "delete")

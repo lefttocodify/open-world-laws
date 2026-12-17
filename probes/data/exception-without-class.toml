@@ -1,0 +1,33 @@
+about = "Adds to Zedland's minimum-wage cell, in its 2026 version, an exception for a young worker that never applies and that no line of the notes' \"Classes\" names. Its answer is undetermined, so no case need exercise it, and every check before `classes` passes."
+check = "classes"
+message = "`young`, an exception of the version from 2026-01-01, is named by no line"
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '''
+/-- Where both exceptions apply, section 7 says section 4 gives way. -/'''
+text = '''
+/-- A young worker, whom no line of the notes' "Classes" names. -/
+def young : Exception Local Answer :=
+  { name := "young"
+    summary := "The worker is young."
+    basis := [s4]
+    applies := fun _ _ => false
+    outcome := fun _ _ => .undetermined [.human s4 "reasonable" "The Act sets no rate."] }
+
+/-- Where both exceptions apply, section 7 says section 4 gives way. -/'''
+
+[[change]]
+file = "Encoding.lean"
+at = "replace"
+old = '''
+    exceptions := [apprentice, agriculture]
+    precedence := [agricultureFirst] }
+
+/-- The rule from 2027, as amended: 13.00 an hour. -/'''
+text = '''
+    exceptions := [apprentice, agriculture, young]
+    precedence := [agricultureFirst] }
+
+/-- The rule from 2027, as amended: 13.00 an hour. -/'''
