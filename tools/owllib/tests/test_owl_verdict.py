@@ -30,6 +30,14 @@ CELL_TOML = (owl_testing.TOOLS / "schemas" / "examples" / "cell-toml.toml").read
     encoding="utf-8"
 )
 SIGNED = f"\n\nSigned-off-by: {owl_testing.AUTHOR} <{owl_testing.AUTHOR_EMAIL}>"
+NOTES_MD = """# Zedland's minimum wage: reading notes
+
+## Classes
+
+- An apprentice: `apprentice`.
+- A worker in agriculture: `agriculture`.
+"""
+"""Notes whose section "Classes" names both exceptions of the lint report's cell."""
 REGISTRY = 'schema = "jurisdiction/1"\nid = "ZZ"\n'
 # A tool a pull request may bring, which says so if anything ever runs it.
 TRAP = """import pathlib, sys
@@ -64,6 +72,7 @@ def outcomes(*statuses: str) -> list[Outcome]:
         "number",
         "conformance",
         "cases",
+        "classes",
     )
     return [Outcome(name, status) for name, status in zip(names, statuses, strict=False)]
 
@@ -120,7 +129,7 @@ class Repository(unittest.TestCase):
 
 class HonestPullRequests(Repository):
     def test_a_cell_that_passes_every_check_merges_on_its_own(self) -> None:
-        request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
+        request = self.pull({f"{CELL}/cell.toml": CELL_TOML, f"{CELL}/NOTES.md": NOTES_MD})
         found = self.checks(request)
         self.assertEqual({item.status for item in found}, {PASSED}, found)
         decided = verdict.judge(request, found, "success", merged=5)
@@ -138,12 +147,14 @@ class HonestPullRequests(Repository):
             self.root, request, mirror_folder=owl_testing.FIXTURE, pinned=owl_testing.FIXTURE_PIN
         )
         missing = (f"there is no lint report at {verdict.MISSING_REPORT}",)
-        for name in ("lint", "quote", "number", "conformance", "cases"):
+        for name in ("lint", "quote", "number", "conformance", "cases", "classes"):
             item = next(item for item in found if item.name == name)
             self.assertEqual(item.status, FAILED)
             self.assertEqual(item.problems, missing)
         decided = verdict.judge(request, found, "success", merged=5)
-        self.assertEqual(decided.description(), "Failed: lint, quote, number, conformance, cases")
+        self.assertEqual(
+            decided.description(), "Failed: lint, quote, number, conformance, cases, classes"
+        )
 
     def test_what_the_lint_rejected_fails_the_verdict(self) -> None:
         request = self.pull({f"{CELL}/cell.toml": CELL_TOML})
@@ -194,7 +205,13 @@ class HostilePullRequests(Repository):
         )
 
     def test_a_cell_that_changes_the_build_tooling_still_fails_scope(self) -> None:
-        request = self.pull({f"{CELL}/cell.toml": CELL_TOML, "lakefile.toml": 'name = "X"\n'})
+        request = self.pull(
+            {
+                f"{CELL}/cell.toml": CELL_TOML,
+                f"{CELL}/NOTES.md": NOTES_MD,
+                "lakefile.toml": 'name = "X"\n',
+            }
+        )
         found = verdict.examine(
             self.root,
             request,

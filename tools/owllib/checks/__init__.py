@@ -15,6 +15,7 @@ from collections.abc import Sequence
 
 from owllib.checks import (
     cases,
+    classes,
     conformance,
     hashes,
     lint,
@@ -68,6 +69,12 @@ CHECKS: dict[str, Spec] = {
             "cases",
             "each cell has enough cases, and they exercise every branch with a determined answer",
             cases.check,
+        ),
+        Spec(
+            "classes",
+            "each class a cell's NOTES.md lists names the branch that answers it, in every "
+            "version, and every exception is listed",
+            classes.check,
         ),
         Spec(
             "review",

@@ -28,7 +28,7 @@ Whoever writes an amendment is a writer of the new revision, so their own cross-
    - for a correction, change `Encoding.lean`, and `Local.lean` and `cell.toml` where the fix needs it, then the cell's own cases: change each case that pins the old answer, and add one that pins the new, as [write-cases](../write-cases/SKILL.md) says;
    - for notes only, change `NOTES.md` alone, under the section where the point belongs.
 
-   In both, `NOTES.md` says what changed and why, in the section where the point belongs.
+   In both, `NOTES.md` says what changed and why, in the section where the point belongs. A cell merged before hard rule 15 may have no "Classes", or mark a class "not encoded": the classes check then fails the amendment until every class has its branch, as [encode-cell](../encode-cell/SKILL.md) step 1 says.
 
 4. Run every review's cases against the change, which the build does, since a merged review's cases build with the cell. A case of a review that the change makes false moves out of that review's `Cases.lean`, with its doc comment, into a `[[superseded]]` table at the end of its `review.toml`: its name as `case`, its statement as the review's `Cases.lean` wrote it, on one line, as `statement`, the `reason`, and `pull_request = 0` until the pull request is open ([`superseded`](../../tools/schemas/README.md#superseded)). Change nothing else in a review.
 
