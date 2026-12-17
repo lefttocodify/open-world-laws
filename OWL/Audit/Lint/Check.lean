@@ -19,8 +19,9 @@ A cell's files and `Interactions.lean` are held to the strict rules:
 - proofs that are `by decide` or `by decide +kernel`, and nothing else.
 
 Core, topics and queries are held to the rules that keep their syntax and their build safe: the
-commands, modifiers and attributes of the library tables, and tactics from `libraryTactics`. None
-of those adds syntax or runs code while the package builds.
+commands, modifiers and attributes of the library tables, tactics from `libraryTactics`, and no
+term of `notForLibrary`. None of those adds syntax, reads a file or runs code while the package
+builds.
 -/
 
 namespace OWL.Audit.Lint
@@ -631,8 +632,7 @@ partial def checkLibraryParts (tactics : NameSet) (stx : Syntax) : CheckM Unit :
         flag stx "tactic" "`native` runs compiled code while the package builds"
     if k == ``Lean.Parser.Command.declaration || k == ``Lean.Parser.Command.in then
       flag stx "command" "a declaration or `in` inside another command is not allowed"
-    if k == ``Lean.Parser.Term.sorry then
-      flag stx "term" "`sorry` leaves a proof or a value out"
+    if let some why := notForLibrary.lookup k then flag stx "term" why
     for a in args do checkLibraryParts tactics a
   | _ => pure ()
 

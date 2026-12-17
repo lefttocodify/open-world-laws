@@ -1,0 +1,19 @@
+about = 'Adds a query that runs elaborator code while the package builds, with `by_elab`.'
+check = "lint"
+message = "[term] `by_elab` runs compiled code while the package builds"
+kind = "query"
+
+[[change]]
+path = "OWL/Queries/ZZ/Probe.lean"
+at = "file"
+text = '''
+import OWL.Core
+
+/-! # A query that runs code while the package builds -/
+
+namespace OWL.Queries.ZZ.Probe
+
+/-- A number that elaborator code makes. -/
+def made : Nat := by_elab pure (Lean.mkNatLit 1)
+
+end OWL.Queries.ZZ.Probe'''

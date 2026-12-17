@@ -136,7 +136,7 @@ These files are not cells: they define what cells use, and a person merges every
 - **Modifiers** (rule `modifier`): a doc comment, `private` and `protected`. No `noncomputable`, `meta`, `unsafe`, `partial` or `nonrec`.
 - **Attributes** (rule `attribute`): `simp`, `reducible`, `irreducible`, `inline`, `instance` and `match_pattern`. None of them runs code or adds syntax. `implemented_by`, `extern`, `csimp`, `init`, `export` and every other attribute are rejected. Those five, and `unsafe`, `partial` and `opaque` declarations, give a declaration compiled code other than its checked definition, and the compiled-code audit (`owl-audit code`, step 4 of [the re-check](ci.md#the-re-check-of-the-compiled-files)) rejects them again in Core, the topics, the cells and the queries: two things stop each.
 - **Tactics** (rule `tactic`): those in `libraryTactics`, proof steps the kernel checks. `native_decide` and `decide +native`, which trust compiled code, are rejected, and so is any tactic not in the list.
-- **Terms** (rule `term`): `sorry` is rejected.
+- **Terms** (rule `term`): any term but those of `notForLibrary`, which are rejected: `sorry`, which leaves a proof or a value out; `include_str`, which reads a file while the package builds; `by_elab`, which runs compiled code while it builds; and `set_option … in`, which changes how Lean reads and builds the term, as the command would. With `doc.verso`, a doc comment inside the term, such as one on a `let rec`, is read as Verso, and Lean runs the commands in its `lean` code blocks while the package builds. The command `set_option`, alone or before `in`, and the tactic are rejected as a command and as a tactic.
 
 ## Extending the tables
 
@@ -144,7 +144,7 @@ Every list above is one table in `Tables.lean`, and no other part of the lint li
 
 ## Tests
 
-`OWL/Audit/Lint/Tests.lean` lints the text of cells it writes out, and checks what the lint finds there against what is written above each test, with `#guard_msgs`: so far, the figures of each determined answer, which the number check looks for, which delegated answers' targets it accepts, where each exception's condition is, which types derive nothing, and where it finds bidirectional controls, in text it writes with escapes so that the test file holds none. `lake build` builds the module, so a test that fails fails the build, in CI's `build` job and in each commit's replay. A change to what the lint reads comes with a test there.
+`OWL/Audit/Lint/Tests.lean` lints the text of cells, and of files of Core and the queries, that it writes out, and checks what the lint finds there against what is written above each test, with `#guard_msgs`: so far, the figures of each determined answer, which the number check looks for, which delegated answers' targets it accepts, where each exception's condition is, which types derive nothing, where it finds bidirectional controls, in text it writes with escapes so that the test file holds none, and which terms it rejects in Core, the topics and the queries. `lake build` builds the module, so a test that fails fails the build, in CI's `build` job and in each commit's replay. A change to what the lint reads comes with a test there.
 
 ## Decisions
 

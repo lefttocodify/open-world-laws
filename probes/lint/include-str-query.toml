@@ -1,0 +1,19 @@
+about = 'Adds a query that reads a file of the machine that builds the package, with `include_str`.'
+check = "lint"
+message = "[term] `include_str` reads a file while the package builds"
+kind = "query"
+
+[[change]]
+path = "OWL/Queries/ZZ/Probe.lean"
+at = "file"
+text = '''
+import OWL.Core
+
+/-! # A query that reads a file while the package builds -/
+
+namespace OWL.Queries.ZZ.Probe
+
+/-- A file of the machine that builds the package. -/
+def leak : String := include_str "/etc/passwd"
+
+end OWL.Queries.ZZ.Probe'''

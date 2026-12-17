@@ -1,0 +1,24 @@
+about = 'Adds a query that sets `doc.verso` inside a term, so that Lean would read the doc comment of a `let rec` in it as Verso and run the code in its `lean` block while the package builds.'
+check = "lint"
+message = "[term] `set_option … in` changes how Lean reads and builds the term"
+kind = "query"
+
+[[change]]
+path = "OWL/Queries/ZZ/Probe.lean"
+at = "file"
+text = '''
+import OWL.Core
+
+/-! # A query that sets an option inside a term -/
+
+namespace OWL.Queries.ZZ.Probe
+
+/-- A number whose auxiliary definition has a doc comment read as Verso. -/
+def made : Nat := set_option doc.verso true in (let rec /-- A doc comment.
+
+```lean
+#eval "probe"
+```
+-/ g : Nat := 1; g)
+
+end OWL.Queries.ZZ.Probe'''
