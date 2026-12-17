@@ -19,3 +19,9 @@ name = "Ministerio de Justicia, Gaceta Oficial de la República de Cuba"
 tier = "official"
 domains = ["www.gacetaoficial.gob.cu"]
 licence = "cu-ley-154-2022-art-9"
+
+[[publishers]]
+name = "elTOQUE, Legalis"
+tier = "secondary"
+domains = ["legaliscuba.org", "api-gaceta.eltoque.com"]
+licence = "cu-ley-154-2022-art-9"
