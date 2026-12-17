@@ -256,11 +256,29 @@ class Status(Commands):
         self.assertEqual(status, 0)
         lines = output.splitlines()
         self.assertEqual(lines[0], "Claims of @ana:")
-        self.assertIn("granted on 2026-12-08, lapses on 2026-12-29 at the latest", lines[1])
+        self.assertIn(
+            "granted on 2026-12-08, lapses on 2026-12-29 at the latest, or after 7 days without "
+            "activity, but not while your pull request for it is ready with no required check "
+            "failed",
+            lines[1],
+        )
         self.assertIn("ZZ:gov.head-of-state.term-limit: waiting for the claim workflow", lines[2])
         self.assertEqual(lines[3], "Open pull requests of @ana:")
         self.assertIn("#9 Pull request 9: checks failing since 2026-12-09", lines[4])
         self.assertEqual(len(lines), 5)
+
+    def test_what_is_said_of_a_pull_requests_checks(self) -> None:
+        passed = owl_github.check_run("lint", "SUCCESS", "2026-12-09T12:00:00Z")
+        running = owl_github.running("build", "2026-12-09T12:00:00Z")
+        for checks, draft, said in (
+            ([], False, "#9 Pull request 9: no checks yet"),
+            ([passed], False, "#9 Pull request 9: checks passing"),
+            ([passed, running], True, "#9 Pull request 9: draft, checks running"),
+        ):
+            with self.subTest(said=said):
+                self.fake.pulls = [owl_github.pull(9, checks=checks, draft=draft)]
+                _, output = self.owl("status")
+                self.assertEqual(output.splitlines()[-1].strip(), said)
 
     def test_nothing_open(self) -> None:
         _, output = self.owl("status")

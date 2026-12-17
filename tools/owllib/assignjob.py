@@ -14,13 +14,13 @@ waits, and the next run decides it again.
 
 from __future__ import annotations
 
-from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass, replace
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
-from owllib import assignments, claimjob, claims, ids, ledger, maintainers, points, world
+from owllib import assignments, claims, ids, ledger, maintainers, points, world
 from owllib.assignments import (
     JOB_ACCOUNTS,
     Account,
@@ -29,12 +29,12 @@ from owllib.assignments import (
     Dispute,
     Lookups,
     MergedCell,
-    Pull,
     Request,
     Revision,
     Standing,
 )
-from owllib.claimjob import apply, labels_of, written
+from owllib.claimjob import apply, dated, labels_of, written
+from owllib.claims import PullRequest
 from owllib.gitdata import GitError, Repository
 from owllib.github import NOT_FOUND, GitHub, GitHubError
 from owllib.scaffold import CROSS_READ, REVIEWS, is_invented
@@ -107,72 +107,12 @@ def dispute_from(data: Mapping[str, Any]) -> Dispute | None:
     return Dispute(int(data["number"]), cell, author, claims.parse_time(str(closed)))
 
 
-def required_failure(rollup: Iterable[Mapping[str, Any]]) -> tuple[bool, datetime | None]:
-    """Say whether a required check failed on a pull request's head, and when the last did."""
-    failed = [
-        check
-        for check in map(claimjob.check_from, rollup)
-        if check.name in assignments.REQUIRED_CHECKS and check.failed
-    ]
-    times = [check.completed_at for check in failed if check.completed_at is not None]
-    return bool(failed), max(times, default=None)
-
-
-def drafted_at(github: GitHub, number: int) -> datetime | None:
-    """Return when a pull request last went back to draft, as its timeline says, or None."""
-    times = [
-        claims.parse_time(str(event["created_at"]))
-        for event in github.timeline(number)
-        if event.get("event") == "convert_to_draft" and event.get("created_at")
-    ]
-    return max(times, default=None)
-
-
-def review_pulls(
-    github: GitHub, items: Iterable[Mapping[str, Any]], holders: Mapping[str, Sequence[str]]
-) -> list[Pull]:
-    """Read open pull requests, as `gh pr list` gives them, with what dates or holds a review.
-
-    A pull request bears on an assignment when its author holds the assignment and it
-    changes a file in the review's folder: `holders` maps each holder's login, in lower
-    case, to those folders, each ending in a slash. For such a pull request alone, the
-    date of its head commit is read, and for a draft, when it last went back to draft:
-    one call each, since `gh pr list` gives neither (owllib.github).
-    """
-    pulls: list[Pull] = []
-    for item in items:
-        author = item.get("author") or {}
-        login = str(author.get("login") or "")
-        files = tuple(str(entry["path"]) for entry in item.get("files") or [])
-        failed, failed_at = required_failure(item.get("statusCheckRollup") or [])
-        pull = Pull(
-            number=int(item["number"]),
-            author=login,
-            created_at=claims.parse_time(str(item["createdAt"])),
-            files=files,
-            draft=item.get("isDraft") is True,
-            failed=failed,
-            failed_at=failed_at,
-        )
-        folders = tuple(holders.get(login.lower(), ()))
-        if folders and any(path.startswith(folders) for path in files):
-            head = str(item.get("headRefOid") or "")
-            date = github.commit_date(head) if head else None
-            pull = replace(
-                pull,
-                head_date=claims.parse_time(date) if date else None,
-                drafted_at=drafted_at(github, pull.number) if pull.draft else None,
-            )
-        pulls.append(pull)
-    return pulls
-
-
 @dataclass(frozen=True)
 class Gathered:
     """What the review job reads from GitHub: the requests, and what bears on assignments."""
 
     requests: list[Request]
-    pulls: list[Pull]
+    pulls: list[PullRequest]
     disputes: list[Dispute]
 
 
@@ -209,7 +149,7 @@ def gather(github: GitHub, now: datetime, trusted: Iterable[int] = JOB_ACCOUNTS)
         return Gathered(requests, [], [])
     closed = github.issues("closed", [assignments.DISPUTE], since=claims.stamp(oldest))
     disputes = [found for found in map(dispute_from, [*opened, *closed]) if found is not None]
-    return Gathered(requests, review_pulls(github, github.open_pulls(), holders), disputes)
+    return Gathered(requests, dated(github, github.open_pulls(), holders), disputes)
 
 
 def added_files(repository: Repository, pattern: str) -> dict[str, tuple[str, datetime]]:

@@ -30,6 +30,7 @@ from owllib import (
     buildplan,
     claims,
     compiled,
+    exported,
     ledger,
     ledgerjob,
     ledgerpush,
@@ -1031,13 +1032,14 @@ class Data(Runner):
         self.commands: list[tuple[Sequence[str], Mapping[str, str]]] = []
         self.inputs = jobs.ExportInputs(self.place / "inputs" / "texts", REPOSITORY, HEAD)
         self.prepared: list[Path] = []
+        self.sync_status = 0
 
     def runner(self, command: Sequence[str], extra: Mapping[str, str]) -> int:
-        """Stand in for a command: the export writes the examples, the upload nothing."""
+        """Stand in for a command: the export writes the examples, the sync gives its status."""
         self.commands.append((list(command), dict(extra)))
         if any(part.endswith(jobs.EXPORT_PROGRAM) for part in command):
             write_examples(self.out)
-        return 0
+        return self.sync_status if command[0] == "aws" else 0
 
     def prepare(
         self, root: Path, into: Path, cache: Path, environ: Mapping[str, str]
@@ -1267,19 +1269,40 @@ class Data(Runner):
 
     def test_with_the_settings_the_files_go_to_the_bucket(self) -> None:
         write_examples(self.out)
-        status, _ = self.upload(
+        status, printed = self.upload(
             CLOUDFLARE_ACCOUNT_ID=ACCOUNT,
             R2_ACCESS_KEY_ID="key",
             R2_SECRET_ACCESS_KEY=SECRET,
             OWL_DATA_BUCKET="owl-data",
         )
         self.assertEqual(status, 0)
+        files = exported.check(self.out).files
+        self.assertGreater(files, 1)
+        self.assertEqual(
+            printed.splitlines()[-1], f"{files} data files synced to the bucket owl-data"
+        )
         command, extra = self.commands[0]
         self.assertEqual(list(command[:3]), ["aws", "s3", "sync"])
         self.assertIn("s3://owl-data/", command)
         self.assertIn(f"https://{ACCOUNT}.r2.cloudflarestorage.com", command)
         self.assertEqual(extra["AWS_SECRET_ACCESS_KEY"], SECRET)
         self.assertNotIn(SECRET, " ".join(command))
+
+    def test_a_sync_that_fails_says_so(self) -> None:
+        write_examples(self.out)
+        self.sync_status = 2
+        status, printed = self.upload(
+            CLOUDFLARE_ACCOUNT_ID=ACCOUNT,
+            R2_ACCESS_KEY_ID="key",
+            R2_SECRET_ACCESS_KEY=SECRET,
+            OWL_DATA_BUCKET="owl-data",
+        )
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(
+            printed.splitlines()[-1],
+            "::error::the sync to the bucket owl-data failed, with exit status 2",
+        )
+        self.assertNotIn("synced", printed)
 
     def test_a_malformed_setting_fails(self) -> None:
         write_examples(self.out)

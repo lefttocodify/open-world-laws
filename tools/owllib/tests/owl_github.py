@@ -117,6 +117,15 @@ class FakeGitHub:
         """Return the calls that changed something."""
         return [call for call in self.calls if call.method in ("POST", "PATCH", "DELETE")]
 
+    def timelines_read(self) -> list[str]:
+        """Return the path of each timeline that was read, wherever the call gives it."""
+        return [
+            argument
+            for call in self.calls
+            for argument in call.arguments
+            if argument.endswith("/timeline")
+        ]
+
     def __call__(self, arguments: Sequence[str], stdin: str | None) -> Result:
         """Answer one run of `gh`."""
         self.calls.append(Call(tuple(arguments), stdin))
@@ -268,12 +277,13 @@ def pull(  # noqa: PLR0913  (each is one field of the pull request)
     created: str = NOW,
     checks: Sequence[Mapping[str, Any]] = (),
     bot: bool = False,
+    draft: bool = False,
 ) -> dict[str, Any]:
     """Return an open pull request in the shape `gh pr list` gives, with the fields it asks."""
     return {
         "number": number,
         "title": f"Pull request {number}",
-        "isDraft": False,
+        "isDraft": draft,
         "author": {"login": author, "is_bot": bot},
         "createdAt": created,
         "files": [{"path": path} for path in files],
@@ -290,4 +300,26 @@ def check_run(name: str, conclusion: str, completed: str) -> dict[str, Any]:
         "status": "COMPLETED",
         "conclusion": conclusion,
         "completedAt": completed,
+    }
+
+
+def running(name: str, started: str) -> dict[str, Any]:
+    """Return a check run that has not completed, in the shape `gh pr list` gives."""
+    return {
+        "__typename": "CheckRun",
+        "name": name,
+        "status": "IN_PROGRESS",
+        "conclusion": "",
+        "startedAt": started,
+        "completedAt": "0001-01-01T00:00:00Z",
+    }
+
+
+def status(context: str, state: str, started: str) -> dict[str, Any]:
+    """Return a commit status in the shape `gh pr list` gives."""
+    return {
+        "__typename": "StatusContext",
+        "context": context,
+        "state": state,
+        "startedAt": started,
     }

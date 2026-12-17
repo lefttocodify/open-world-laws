@@ -19,6 +19,14 @@
 
 <!-- Each case of a merged review that this change makes false, moved whole from that review's Cases.lean to superseded in its review.toml, with the reason and this pull request's number; or "None". Nothing else in a review changes. -->
 
+## Outcomes that are not determined
+
+<!-- Every branch whose outcome is undetermined, not applicable, no rule or delegated, and why. -->
+
+## What could not be checked
+
+<!-- What NOTES.md leaves to a person after the change, and why each flag of the checks is right. -->
+
 ## Model
 
 <!-- The agent and the model used. -->

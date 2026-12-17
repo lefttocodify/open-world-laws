@@ -16,6 +16,10 @@
 
 <!-- Every branch whose outcome is undetermined, not applicable, no rule or delegated, and why. -->
 
+## Choices
+
+<!-- Each decision the encoding makes, from NOTES.md under "Choices": the first day it covers, its versions, each gap, a type that fits two ways and each reading of the text, with the options and the one chosen. -->
+
 ## What could not be checked
 
 <!-- Anything the checks could not confirm, and every point left to a person. -->

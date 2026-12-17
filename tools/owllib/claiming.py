@@ -178,7 +178,10 @@ def status(github: GitHub, now: datetime, write: Write = print) -> int:
                 if grant
                 else ""
             )
-            write(f"  #{issue.number} {cell}: {granted}{last}, or after 7 days without activity")
+            write(
+                f"  #{issue.number} {cell}: {granted}{last}, or after 7 days without activity, "
+                "but not while your pull request for it is ready with no required check failed"
+            )
         else:
             write(f"  #{issue.number} {cell}: waiting for the claim workflow")
     pulls = github.open_pulls(author=login)
