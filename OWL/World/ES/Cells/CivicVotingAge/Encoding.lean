@@ -7,12 +7,14 @@ The head of state is the King, whose Crown is hereditary, so no election chooses
 The Congress and four senators in each province are elected by direct suffrage. From 29 December
 1978 the Constitution rules the age for the vote: its eighth transitional provision applies the
 earlier electoral rules with that point excepted, article 12 is the only age the Constitution sets,
-eighteen, and its repealing provision removes any earlier rule that says otherwise. By which day a
-voter had to reach it was a matter for those earlier rules, the Real Decreto-ley 20/1977, which the
-text mirror does not hold. From 21 June 1985 the Organic Law on the General Electoral Regime gives
-the vote to Spaniards who are of age, and lets a voter whom the register holds as a minor vote if
-they have turned eighteen on the date of the vote. From 15 March 1991 the lists of voters hold only
-those who are of age on the date of the vote.
+eighteen, and its repealing provision removes any earlier rule that says otherwise. Those earlier
+rules, the Real Decreto-ley 20/1977, give the vote to the Spaniards of age who are in the census,
+and name no day by which the age must be reached. Who is in the census is a matter for the rules on
+its revision that the decree keeps, which the text mirror does not hold, so the day is a gap. From
+21 June 1985 the Organic Law on the General Electoral Regime gives the vote to Spaniards who are of
+age, and lets a voter whom the register holds as a minor vote if they have turned eighteen on the
+date of the vote. From 15 March 1991 the lists of voters hold only those who are of age on the date
+of the vote.
 -/
 
 namespace OWL.World.ES.Cells.CivicVotingAge
@@ -65,6 +67,21 @@ def t8 : Cite :=
       como lo dispuesto en la misma respecto a la edad para el voto y lo establecido en el \
       artículo 69,3." }
 
+/-- Real Decreto-ley 20/1977, article 2.Uno, as first published: the vote of the Spaniards of age
+who are in the census. -/
+def d2 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-2", version := "1977-03-24"
+    language := "es"
+    quote := "Serán electores todos los españoles mayores de edad incluidos en el Censo y que se \
+      hallen en pleno uso de sus derechos civiles y políticos." }
+
+/-- Real Decreto-ley 20/1977, fourth transitional provision, as first published: the revision of
+the census goes on under the rules that governed it. -/
+def dt4 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/disposicion-transitoria-cuarta"
+    version := "1977-03-24", language := "es"
+    quote := "La revisión del Censo proseguirá de acuerdo con las normas que ahora la rigen" }
+
 /-- Constitution, repealing provision, paragraph 3: whatever opposes the Constitution is
 repealed. -/
 def repeal : Cite :=
@@ -112,20 +129,23 @@ def l85y1991 : Cite :=
       anterior contendrán exclusivamente los ciudadanos mayores de edad en la fecha de la \
       votación." }
 
-/-- The earlier electoral rules, which the mirror does not hold. -/
-def decree1977 : Blocker :=
-  .gap "the Real Decreto-ley 20/1977 of 18 March on electoral rules, the rules in force before \
-    the Constitution, which the Organic Law on the General Electoral Regime repealed and the text \
-    mirror does not hold: by which day a voter had to reach the age"
+/-- The rules on the revision of the census that the decree of 1977 keeps, which the mirror does
+not hold. -/
+def census : Blocker :=
+  .gap "the rules on the revision of the census of voters to which the fourth transitional \
+    provision of the Real Decreto-ley 20/1977 of 18 March sends («las normas que ahora la \
+    rigen»), so far as they were in force from 29 December 1978 to 20 June 1985, which the text \
+    mirror does not hold: by which day a voter had to reach the age, since the decree names none"
 
-/-- The Constitution, with the earlier electoral rules. -/
+/-- The Constitution, with the earlier electoral rules: the age is the Constitution's, and the day
+by which it is reached waits for the rules on the census that the decree of 1977 keeps. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
                  stop := some { year := 1985, month := 6, day := 20 } }
     general :=
       { name := "general-election"
         summary := "A Spaniard, in a general election to the Cortes Generales."
-        basis := [a1, a56, a57, t8, a12, repeal, a69]
+        basis := [a1, a56, a57, t8, a12, repeal, a69, d2, dt4]
         outcome := fun _ _ =>
           .determined
             { headOfState :=
@@ -133,8 +153,8 @@ def since1978 : Rule Local Answer :=
                   [a1, a56, a57]
               lowerChamber := .determined { years := 18 } [t8, a12, repeal]
               upperChamber := .determined { years := 18 } [t8, a12, repeal, a69]
-              reckoned := .undetermined [decree1977] }
-            [a1, a56, a57, t8, a12, repeal, a69] } }
+              reckoned := .undetermined [census] }
+            [a1, a56, a57, t8, a12, repeal, a69, d2, dt4] } }
 
 /-- The Organic Law on the General Electoral Regime, in its first wording. -/
 def since1985 : Rule Local Answer :=

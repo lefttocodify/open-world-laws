@@ -76,12 +76,29 @@ theorem eighteen_from_the_constitution :
       some (.determined { years := 18 } [t8, a12, repeal, a69]) := by
   decide +kernel
 
-/-- Until the electoral law, by which day the age had to be reached is a gap: the earlier rules
-are not in the mirror. It is the answer's only blocker. -/
+/-- Until the electoral law, by which day the age had to be reached is a gap: the decree of 1977
+names no day and sends the census to rules that are not in the mirror. It is the answer's only
+blocker. -/
 theorem reckoning_open_before_the_electoral_law :
     ((cell.standard { year := 1985, month := 6, day := 20 }).2.map (·.reckoned)).value? =
-      some (.undetermined [decree1977]) ∧
-    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [decree1977] := by
+      some (.undetermined [census]) ∧
+    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [census] := by
+  decide +kernel
+
+/-- The whole answer on the Constitution's first day: no election of the head of state, eighteen
+for both chambers on the Constitution's provisions, and the day of reckoning a gap for the rules on
+the census. The answer cites article 2 of the decree of 1977, which gives the vote to the
+Spaniards of age who are in the census, and its fourth transitional provision, which keeps the
+rules on the census. -/
+theorem whole_answer_under_the_decree :
+    (cell.standard { year := 1978, month := 12, day := 29 }).2 =
+      .determined
+        { headOfState :=
+            .notApplicable "The head of state is the King, a hereditary monarch." [a1, a56, a57]
+          lowerChamber := .determined { years := 18 } [t8, a12, repeal]
+          upperChamber := .determined { years := 18 } [t8, a12, repeal, a69]
+          reckoned := .undetermined [census] }
+        [a1, a56, a57, t8, a12, repeal, a69, d2, dt4] := by
   decide +kernel
 
 /-- The day before the Constitution came into force is a gap. -/
