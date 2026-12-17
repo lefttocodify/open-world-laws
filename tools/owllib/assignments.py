@@ -17,7 +17,8 @@ decides everything that waits:
   earliest, and the 21 days end no sooner than 7 days after it. An assignment closed
   before its review is on main is released, and its cell can be assigned again.
 - every pending request, oldest first, is assigned a cell or refused. An account
-  holds at most 2 open assignments at a time.
+  holds at most 2 open assignments at a time, leaving out a maintainer's own
+  dual-model readings.
 
 The cell is the merged cell of real law whose cell.toml came to main first, among
 those that have no cross-read of the revision they stand at and no open assignment,
@@ -26,7 +27,11 @@ are invented, so the job never picks their cells; a maintainer can assign one by
 hand, as a dual-model reading is assigned, to try the whole path on invented law. A
 maintainer is an account named in .github/CODEOWNERS, as GOVERNANCE.md says, and
 assigns by hand by filling in the form's Cell, Reader and Kind. Only a maintainer's
-request may fill them in.
+request may fill them in. A dual-model reading is assigned for the revision a cell
+stands at while that revision has no dual-model reading on main, whatever its earlier
+revisions had, so that a maintainer can read an amended cell again. One that a
+maintainer reads is not counted among the maintainer's open assignments, and does not
+wait for one of them to end.
 
 Who the workflow assigns a cross-read is GOVERNANCE.md's to say. While the repository
 variable OWL_INVITED lists no account, the rule set before the project opened holds,
@@ -43,10 +48,11 @@ rule cannot be read yet:
   no cross-read counts toward the role.
 
 The ledger also says which revision a cell stands at, who wrote that revision, and
-whether a cross-read of it stands; a cross-read that came to main after the revision
-merged counts too, before the ledger records it. Until a ledger branch exists, a
-cell's writer is the author of the pull request that added its cell.toml on main,
-and any merged cross-read of the cell counts. Once one exists, the workflow picks
+whether a cross-read of it stands, and a dual-model reading; one that came to main
+after the revision merged counts too, before the ledger records it. Until a ledger
+branch exists, a cell's writer is the author of the pull request that added its
+cell.toml on main, and any merged cross-read, or dual-model reading, of the cell
+counts. Once one exists, the workflow picks
 only cells that the ledger holds, since the ledger credits no review of another. A
 ledger branch that holds no cell yet, as it starts, is read as none.
 
@@ -174,6 +180,8 @@ class Revision:
     """Whether a cross-read of it stands, or came to main after it merged."""
     cell_writers: tuple[Account, ...] = ()
     """The accounts that wrote any revision of the cell that stands."""
+    dual_read: bool = False
+    """Whether a dual-model reading of it stands, or came to main after it merged."""
 
 
 @dataclass(frozen=True)
@@ -194,6 +202,11 @@ class Cell:
     def cross_read(self) -> str | None:
         """Return the folder of a merged cross-read of the cell, or None."""
         return next((name for name, kind in self.reviews.items() if kind == CROSS_READ), None)
+
+    @property
+    def dual_model(self) -> str | None:
+        """Return the folder of a merged dual-model reading of the cell, or None."""
+        return next((name for name, kind in self.reviews.items() if kind == DUAL_MODEL), None)
 
 
 @dataclass(frozen=True)
@@ -265,10 +278,20 @@ class Held:
     cells: dict[str, int] = field(default_factory=dict)
     readers: dict[str, list[int]] = field(default_factory=dict)
 
-    def hold(self, assignment: Assignment, number: int) -> None:
-        """Record that an assignment holds a cell, for a reader."""
+    def hold(self, assignment: Assignment, number: int, *, counted: bool = True) -> None:
+        """Record that an assignment holds a cell, and, where it is `counted`, a reader."""
         self.cells[assignment.cell] = number
-        self.readers.setdefault(assignment.reader.login.lower(), []).append(number)
+        if counted:
+            self.readers.setdefault(assignment.reader.login.lower(), []).append(number)
+
+
+def is_counted(assignment: Assignment, maintainers: frozenset[str]) -> bool:
+    """Say whether an assignment counts toward its reader's open assignments.
+
+    Every one does but a dual-model reading that a maintainer reads: `maintainers` holds
+    their logins in lower case.
+    """
+    return not (assignment.kind == DUAL_MODEL and assignment.reader.login.lower() in maintainers)
 
 
 def marker(assignment: Assignment) -> str:
@@ -538,9 +561,11 @@ def assign_message(request: Request, assignment: Assignment, *, by_hand: bool) -
     )
 
 
-def assign(request: Request, assignment: Assignment, held: Held, *, by_hand: bool) -> Action:
+def assign(
+    request: Request, assignment: Assignment, held: Held, *, by_hand: bool, counted: bool = True
+) -> Action:
     """Return the action that makes an assignment, and record what it holds."""
-    held.hold(assignment, request.number)
+    held.hold(assignment, request.number, counted=counted)
     return Action(
         request.number,
         "assign",
@@ -592,6 +617,15 @@ def is_read(cell: Cell) -> bool:
     return cell.revision.read if cell.revision is not None else cell.cross_read is not None
 
 
+def is_dual_read(cell: Cell) -> bool:
+    """Say whether the revision a cell stands at has a dual-model reading.
+
+    The ledger says, with the dual-model readings that came to main after the revision
+    merged; where it does not hold the cell, any merged dual-model reading counts.
+    """
+    return cell.revision.dual_read if cell.revision is not None else cell.dual_model is not None
+
+
 def wrote(writers: Iterable[Account], reader: Account) -> bool:
     """Say whether a reader is one of some writers."""
     return any(writer.same(reader) for writer in writers)
@@ -605,8 +639,14 @@ def by_hand(  # noqa: PLR0911, PLR0913  (one return per reason to refuse; one in
     cells: Mapping[str, Cell],
     lookups: Lookups,
     now: datetime,
+    maintainers: frozenset[str] = frozenset(),
 ) -> Action:
-    """Assign the cell a maintainer named, or say why not."""
+    """Assign the cell a maintainer named, or say why not.
+
+    A dual-model reading that a maintainer reads does not wait for the reader to hold
+    fewer than 2 open assignments, and is not counted among them; `maintainers` holds
+    their logins in lower case.
+    """
     cell = cells.get(hand.cell)
     if cell is None:
         return refusal(request, f"{hand.cell} is not on main, and only a merged cell is reviewed")
@@ -620,7 +660,9 @@ def by_hand(  # noqa: PLR0911, PLR0913  (one return per reason to refuse; one in
     holder = held.cells.get(cell.id)
     if holder is not None:
         return refusal(request, f"#{holder}, an open assignment, holds {cell.id}")
-    problem = holding(held, reader)
+    assignment = Assignment(cell.id, hand.kind, reader, now)
+    counts = is_counted(assignment, maintainers)
+    problem = holding(held, reader) if counts else None
     if problem is not None:
         return refusal(request, problem)
     if hand.kind == CROSS_READ:
@@ -637,8 +679,12 @@ def by_hand(  # noqa: PLR0911, PLR0913  (one return per reason to refuse; one in
                 "by an account that did not write it",
             )
     else:
-        if cell.reviews:
-            return refusal(request, f"{cell.id} has a merged review already")
+        if is_dual_read(cell):
+            where = "" if cell.revision is not None else f", in {REVIEWS}/{cell.dual_model}"
+            return refusal(
+                request,
+                f"{cell.id} has a merged dual-model reading of the revision it stands at{where}",
+            )
         writers = cell_writers_of(cell, lookups)
         if writers is not None and not wrote(writers, reader):
             names = ", ".join(f"@{writer.login}" for writer in writers) or "no account"
@@ -647,7 +693,7 @@ def by_hand(  # noqa: PLR0911, PLR0913  (one return per reason to refuse; one in
                 "a dual-model reading is made from the account of a writer of the cell, and "
                 f"{cell.id} was written by {names}",
             )
-    return assign(request, Assignment(cell.id, hand.kind, reader, now), held, by_hand=True)
+    return assign(request, assignment, held, by_hand=True, counted=counts)
 
 
 def next_cell(
@@ -746,7 +792,17 @@ def decide_pending(  # noqa: PLR0913  (each is one input of the decision)
                     )
                 )
                 continue
-            actions.append(by_hand(request, hand, held=held, cells=cells, lookups=lookups, now=now))
+            actions.append(
+                by_hand(
+                    request,
+                    hand,
+                    held=held,
+                    cells=cells,
+                    lookups=lookups,
+                    now=now,
+                    maintainers=maintainers,
+                )
+            )
         else:
             actions.append(
                 by_workflow(
@@ -783,6 +839,7 @@ def plan(  # noqa: PLR0913  (each is one input of the decision)
     ledger branch was read, and `trusted` holds the numeric id of the job's account.
     """
     accounts = frozenset(trusted)
+    keepers = frozenset(login.lower() for login in maintainers)
     merged = {cell.id: cell for cell in cells}
     actions: list[Action] = []
     held = Held()
@@ -805,7 +862,7 @@ def plan(  # noqa: PLR0913  (each is one input of the decision)
                 continue
             action = lease_action(request, assignment, merged, pulls, now, disputes=disputes)
             if action is None:
-                held.hold(assignment, request.number)
+                held.hold(assignment, request.number, counted=is_counted(assignment, keepers))
             else:
                 actions.append(action)
         else:
@@ -823,7 +880,7 @@ def plan(  # noqa: PLR0913  (each is one input of the decision)
             pending,
             held=held,
             cells=merged,
-            maintainers=frozenset(login.lower() for login in maintainers),
+            maintainers=keepers,
             invited=frozenset(invited),
             lookups=lookups,
             now=now,

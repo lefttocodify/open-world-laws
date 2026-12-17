@@ -12,7 +12,9 @@ from collections.abc import Callable
 
 from owllib import assignments, claims
 from owllib.assignjob import is_request_data, request_from
+from owllib.assignments import Request
 from owllib.github import GitHub
+from owllib.scaffold import DUAL_MODEL
 
 Write = Callable[[str], None]
 FAILED = 1
@@ -32,11 +34,24 @@ def request_body() -> str:
     return f"### Before you ask\n\n{ticked}\n\n{empty}".rstrip("\n") + "\n"
 
 
+def own_dual_model(request: Request, login: str) -> bool:
+    """Say whether a request asks for a dual-model reading by its own author.
+
+    Only a maintainer's request may fill in the form's fields, so an assigned request
+    that names that kind and no other reader is a maintainer's own dual-model reading,
+    which the review workflow does not count among the account's open assignments.
+    """
+    hand, problem = assignments.hand_fields(request)
+    if hand is None or problem is not None:
+        return False
+    return hand.kind == DUAL_MODEL and hand.reader.lower() == login.lower()
+
+
 def review_next(github: GitHub, write: Write = print) -> int:
     """Ask for a cell to review, unless a request of the account's waits or it holds 2.
 
-    An account holds at most 2 open assignments at a time, and asks again only once its
-    request is decided.
+    An account holds at most 2 open assignments at a time, leaving out a maintainer's
+    own dual-model readings, and asks again only once its request is decided.
     """
     login = github.login()
     mine = [
@@ -52,7 +67,11 @@ def review_next(github: GitHub, write: Write = print) -> int:
             "ask again once the review workflow has decided it"
         )
         return FAILED
-    held = sorted(request.number for request in mine if request.outcome == assignments.ASSIGNED)
+    held = sorted(
+        request.number
+        for request in mine
+        if request.outcome == assignments.ASSIGNED and not own_dual_model(request, login)
+    )
     if len(held) >= assignments.HELD_AT_ONCE:
         listed = " and ".join(f"#{number}" for number in held)
         write(

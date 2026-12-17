@@ -252,6 +252,24 @@ class Assigning(Job):
         )
         self.assertIn("Assigned by @keeper: @ben cross-reads", self.last(number))
 
+    def test_a_maintainer_reads_a_cell_with_a_cross_read_with_a_second_model(self) -> None:
+        commit_at(self.root, record_of(ZZ, 7), "2026-12-01T09:00:00Z")
+        number = self.request("keeper", form(ZZ, "", "dual-model"))
+        self.run_job()
+        keeper = Account("keeper", 1)
+        self.assertEqual(self.marker(number), Assignment(ZZ, "dual-model", keeper, NOW))
+
+    def test_a_maintainer_holding_two_is_given_a_dual_model_reading(self) -> None:
+        held = [self.assigned(JP, "keeper", YESTERDAY), self.assigned(FR, "keeper", YESTERDAY)]
+        own = self.request("keeper", form(ZZ, "", "dual-model"))
+        other = self.request("keeper")
+        self.run_job()
+        keeper = Account("keeper", 1)
+        self.assertEqual(self.marker(own), Assignment(ZZ, "dual-model", keeper, NOW))
+        self.assertIn(
+            f"@keeper holds 2 open assignments, #{held[0]} and #{held[1]}", self.last(other)
+        )
+
     def test_a_dry_run_writes_nothing_and_prints_what_a_run_writes(self) -> None:
         number = self.request("ana")
         self.run_job(dry_run=True)
@@ -273,14 +291,15 @@ class Assigning(Job):
         self.assertEqual(dry, [f"would {self.output[0]}", *self.output[1:]])
 
     def test_a_dry_run_says_why_it_would_refuse(self) -> None:
-        commit_at(self.root, record_of(ZZ, 7), "2026-12-01T09:00:00Z")
+        commit_at(self.root, record_of(ZZ, 7, "dual-model"), "2026-12-01T09:00:00Z")
         number = self.request("keeper", body=form(ZZ, "", "dual-model"))
         self.run_job(dry_run=True)
         self.assertEqual(
             self.output,
             [
                 f"would refuse: issue #{number}",
-                f"  comment: Refused: {ZZ} has a merged review already.",
+                f"  comment: Refused: {ZZ} has a merged dual-model reading of the revision it "
+                "stands at, in reviews/7.",
                 f'  labels: adds "{assignments.REFUSED}"',
                 "  closes it, as not planned",
                 "1 actions",
@@ -432,6 +451,64 @@ class Ledgers(Job):
         number = self.request("dora")
         self.run_job(files=book.files)
         self.assertEqual(self.marker(number).cell, JP)  # type: ignore[union-attr]
+
+    def read_and_amended(self) -> Ledger:
+        """Return the ledger, with Zedland's cell read twice by hand, then amended.
+
+        Its maintainer wrote it, @ben cross-read it, and the maintainer read it with a
+        second model; then the maintainer amended it, and the new revision is at L1.
+        """
+        book = Ledger()
+        for cell, when, author in ADDED:
+            book.merge(cell, ledger.NEW, when, "author", author, model="Model One")
+        commit_at(self.root, record_of(ZZ, 5), "2026-11-16T09:00:00Z")
+        book.merge(ZZ, None, "2026-11-16T09:00:00Z", ledger.REVIEWER, "ben")
+        commit_at(self.root, record_of(ZZ, 7, "dual-model"), "2026-11-20T09:00:00Z")
+        book.merge(
+            ZZ, None, "2026-11-20T09:00:00Z", ledger.SECOND_MODEL, "keeper", model="Model Two",
+            maintainer=True,
+        )  # fmt: skip
+        self.assertEqual(book.files[ledger.path_for(ZZ)]["level"], "L2")
+        book.merge(ZZ, "amendment", "2026-12-01T09:00:00Z", "fixer", "keeper", model="Model One")
+        self.assertEqual(book.files[ledger.path_for(ZZ)]["level"], "L1")
+        return book
+
+    def test_a_maintainer_reads_an_amended_cell_again_with_a_second_model(self) -> None:
+        book = self.read_and_amended()
+        number = self.request("keeper", form(ZZ, "", "dual-model"))
+        self.run_job(files=book.files)
+        keeper = Account("keeper", 1)
+        self.assertEqual(self.marker(number), Assignment(ZZ, "dual-model", keeper, NOW))
+
+    def test_a_dual_model_reading_on_main_reads_the_revision_before_the_ledger_has_it(
+        self,
+    ) -> None:
+        book = self.read_and_amended()
+        commit_at(self.root, record_of(ZZ, 8, "dual-model"), "2026-12-05T09:00:00Z")
+        number = self.request("keeper", form(ZZ, "", "dual-model"))
+        self.run_job(files=book.files)
+        self.assertIn(
+            f"Refused: {ZZ} has a merged dual-model reading of the revision it stands at.",
+            self.last(number),
+        )
+
+    def test_the_ledger_or_main_says_whether_the_revision_has_a_dual_model_reading(
+        self,
+    ) -> None:
+        book = self.read_and_amended()
+        before, after = (claims.parse_time(f"2026-{day}T09:00:00Z") for day in ("11-20", "12-05"))
+        self.assertFalse(assignjob.revision_of(book.files[ledger.path_for(ZZ)], [], []).dual_read)
+        self.assertFalse(
+            assignjob.revision_of(book.files[ledger.path_for(ZZ)], [after], [before]).dual_read
+        )
+        self.assertTrue(
+            assignjob.revision_of(book.files[ledger.path_for(ZZ)], [], [after]).dual_read
+        )
+        book.merge(
+            ZZ, None, "2026-12-05T09:00:00Z", ledger.SECOND_MODEL, "keeper", model="Model Two",
+            maintainer=True,
+        )  # fmt: skip
+        self.assertTrue(assignjob.revision_of(book.files[ledger.path_for(ZZ)], [], []).dual_read)
 
     def test_a_cell_the_ledger_does_not_hold_is_not_assigned(self) -> None:
         book = Ledger()
