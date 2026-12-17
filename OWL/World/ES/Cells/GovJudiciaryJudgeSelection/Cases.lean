@@ -13,21 +13,59 @@ open OWL OWL.Topics.Gov.Judiciary.JudgeSelection.V1
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
-/-- Until the Organic Law 6/1985, every part rests on the earlier laws, which the mirror does not
-hold: on the Constitution's first day and on 2 July 1985. -/
-theorem the_earlier_laws_are_a_gap_until_2_july_1985 :
+/-- Until the Organic Law 1/1980, every part rests on the earlier laws, which the mirror does not
+hold: on the Constitution's first day and on 31 January 1980. -/
+theorem the_earlier_laws_are_a_gap_until_31_january_1980 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "juez" ∧
     (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.appoint) =
       some (.undetermined [earlier]) ∧
+    (cell.standard { year := 1980, month := 1, day := 31 }).1 = "juez" ∧
+    (cell.standard { year := 1980, month := 1, day := 31 }).2.value?.map (·.nominate) =
+      some (.undetermined [earlier]) ∧
+    (cell.standard { year := 1980, month := 1, day := 31 }).2.value?.map (·.confirm) =
+      some (.undetermined [earlier]) ∧
+    (cell.standard { year := 1980, month := 1, day := 31 }).2.value?.map (·.term) =
+      some (.undetermined [earlier]) ∧
+    (cell.standard { year := 1980, month := 1, day := 31 }).2.value?.map (·.remove) =
+      some (.undetermined [earlier]) ∧
+    isPartial (cell.standard { year := 1980, month := 1, day := 31 }).2 = true := by
+  decide +kernel
+
+/-- From 1 February 1980 the Consejo appoints Jueces by Real Orden, and its acts take effect at
+once: no other body confirms. The other four parts rest on the earlier laws, which the Organic Law
+1/1980 keeps for the regime of appointments: on its first day and on 2 July 1985. -/
+theorem nobody_confirms_from_1_february_1980 :
+    (cell.standard { year := 1980, month := 2, day := 1 }).1 = "juez" ∧
+    (cell.standard { year := 1980, month := 2, day := 1 }).2.value?.map (·.confirm.value?) =
+      some (some []) ∧
+    (cell.standard { year := 1980, month := 2, day := 1 }).2.value?.map (·.appoint) =
+      some (.undetermined [earlier]) ∧
+    (cell.standard { year := 1985, month := 7, day := 2 }).1 = "juez" ∧
+    (cell.standard { year := 1985, month := 7, day := 2 }).2.value?.map (·.confirm.value?) =
+      some (some []) ∧
     (cell.standard { year := 1985, month := 7, day := 2 }).2.value?.map (·.nominate) =
       some (.undetermined [earlier]) ∧
-    (cell.standard { year := 1985, month := 7, day := 2 }).2.value?.map (·.confirm) =
+    (cell.standard { year := 1985, month := 7, day := 2 }).2.value?.map (·.appoint) =
       some (.undetermined [earlier]) ∧
     (cell.standard { year := 1985, month := 7, day := 2 }).2.value?.map (·.term) =
       some (.undetermined [earlier]) ∧
     (cell.standard { year := 1985, month := 7, day := 2 }).2.value?.map (·.remove) =
       some (.undetermined [earlier]) ∧
     isPartial (cell.standard { year := 1985, month := 7, day := 2 }).2 = true := by
+  decide +kernel
+
+/-- On a day before the first Consejo was constituted, the earlier bodies act under the earlier
+laws, and every part is a gap, from 1 February 1980 to 2 July 1985. The fact changes nothing on 31
+January 1980 or on 3 July 1985. -/
+theorem before_the_council_every_part_is_a_gap :
+    (cell.fire { year := 1980, month := 2, day := 1 } { unconstituted := true }).1 =
+      "before-the-council" ∧
+    (cell.fire { year := 1980, month := 2, day := 1 } { unconstituted := true }).2.value?.map
+      (·.confirm) = some (.undetermined [earlier]) ∧
+    (cell.fire { year := 1985, month := 7, day := 2 } { unconstituted := true }).1 =
+      "before-the-council" ∧
+    (cell.fire { year := 1980, month := 1, day := 31 } { unconstituted := true }).1 = "juez" ∧
+    (cell.fire { year := 1985, month := 7, day := 3 } { unconstituted := true }).1 = "juez" := by
   decide +kernel
 
 /-- From 3 July 1985 a candidate applies to sit the open examination, whose board the Consejo
