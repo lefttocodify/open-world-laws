@@ -71,12 +71,15 @@ from datetime import datetime, timedelta
 from owllib import ids
 from owllib.claims import (
     COMPLETED,
-    LEASE,
     LONGEST,
     NO_RESPONSE,
     NOT_PLANNED,
     Action,
+    Hold,
+    Lease,
+    PullRequest,
     day,
+    lapse,
     parse_time,
     stamp,
 )
@@ -107,8 +110,6 @@ EARNED_REVIEWS = 2
 JOB_ACCOUNTS = frozenset({41898282})
 """The numeric id of the account that the review job writes as: github-actions[bot],
 since the claim workflow calls GitHub with the token that GitHub makes for the run."""
-REQUIRED_CHECKS = ("lint", "test", "build", "commits", "check", "image", "verdict")
-"""The checks and the status that branch protection on main requires (docs/ci.md)."""
 
 MARKER_RE = re.compile(r"<!-- owl-review: (\{[^\n]*?\}) -->")
 LOGIN_RE = re.compile(r"[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}")
@@ -193,25 +194,6 @@ class Cell:
     def cross_read(self) -> str | None:
         """Return the folder of a merged cross-read of the cell, or None."""
         return next((name for name, kind in self.reviews.items() if kind == CROSS_READ), None)
-
-
-@dataclass(frozen=True)
-class Pull:
-    """An open pull request, with what the review decisions read of it."""
-
-    number: int
-    author: str
-    created_at: datetime
-    files: tuple[str, ...] = ()
-    head_date: datetime | None = None
-    """When its head commit was made, where it dates an assignment."""
-    draft: bool = False
-    failed: bool = False
-    """Whether a required check failed on its head."""
-    failed_at: datetime | None = None
-    """When the last such check failed, where the check says."""
-    drafted_at: datetime | None = None
-    """When it last went back to draft, where that dates an assignment."""
 
 
 @dataclass(frozen=True)
@@ -373,79 +355,50 @@ def is_done(assignment: Assignment, number: int, cells: Mapping[str, Cell]) -> b
     return cell is not None and str(number) in cell.reviews
 
 
-def on_review(pull: Pull, assignment: Assignment, number: int) -> bool:
-    """Say whether a pull request is the reader's, on the folder of the review it is assigned."""
-    folder = f"{review_folder(assignment, number)}/"
-    return pull.author.lower() == assignment.reader.login.lower() and any(
-        path.startswith(folder) for path in pull.files
+def lease_of(request: Request, assignment: Assignment) -> Lease:
+    """Return what an assignment holds: the review's folder, for the reader."""
+    reader = assignment.reader
+    return Lease(
+        holder=reader.login,
+        folder=f"{review_folder(assignment, request.number)}/",
+        made_at=assignment.assigned_at,
+        comments=tuple(c.created_at for c in request.comments if c.author.same(reader)),
+        made="it was made",
+        what="an assignment",
     )
 
 
-def last_activity(
-    request: Request, assignment: Assignment, pulls: Sequence[Pull], now: datetime
-) -> datetime:
-    """Return the reader's latest activity: on the request, or on a pull request for the review."""
-    times = [assignment.assigned_at]
-    times.extend(c.created_at for c in request.comments if c.author.same(assignment.reader))
-    for pull in pulls:
-        if on_review(pull, assignment, request.number):
-            times.append(pull.created_at)
-            if pull.head_date is not None:
-                times.append(min(pull.head_date, now))
-    return max(times)
+def dispute_holds(assignment: Assignment, disputes: Iterable[Dispute]) -> list[Hold]:
+    """Return how the disputes that the reader opened on the cell hold an assignment, or did.
 
-
-def hold(
-    request: Request,
-    assignment: Assignment,
-    pulls: Sequence[Pull],
-    disputes: Sequence[Dispute],
-) -> tuple[bool, tuple[datetime, str] | None]:
-    """Say whether something holds an assignment now, and which hold ended last.
-
-    A dispute that the reader opened on the cell holds it while it is open. So does a
-    pull request of the reader's on the review's folder that is not a draft and none
-    of whose required checks failed: a check still running, or not yet run, ends no
-    hold. The hold that ended last, after the assignment was made, comes back with
-    its time and what ended it.
+    Each holds it while it is open.
     """
-    ended: list[tuple[datetime, str]] = []
-    for dispute in disputes:
-        if dispute.cell != assignment.cell or not dispute.author.same(assignment.reader):
-            continue
-        if dispute.closed_at is None:
-            return True, None
-        ended.append(
-            (
-                dispute.closed_at,
-                f"dispute #{dispute.number}, which its reader opened on {assignment.cell}, closed",
-            )
+    return [
+        Hold()
+        if dispute.closed_at is None
+        else Hold(
+            dispute.closed_at,
+            f"dispute #{dispute.number}, which its reader opened on {assignment.cell}, closed",
         )
-    for pull in pulls:
-        if not on_review(pull, assignment, request.number):
-            continue
-        if not (pull.draft or pull.failed):
-            return True, None
-        if pull.failed and pull.failed_at is not None:
-            ended.append(
-                (pull.failed_at, f"a required check of pull request #{pull.number} failed")
-            )
-        if pull.draft and pull.drafted_at is not None:
-            ended.append((pull.drafted_at, f"pull request #{pull.number} went back to draft"))
-    later = [item for item in ended if item[0] > assignment.assigned_at]
-    return False, (max(later, key=lambda item: item[0]) if later else None)
+        for dispute in disputes
+        if dispute.cell == assignment.cell and dispute.author.same(assignment.reader)
+    ]
 
 
 def lease_action(  # noqa: PLR0913  (each is one input of the decision)
     request: Request,
     assignment: Assignment,
     cells: Mapping[str, Cell],
-    pulls: Sequence[Pull],
+    pulls: Sequence[PullRequest],
     now: datetime,
     *,
     disputes: Sequence[Dispute] = (),
 ) -> Action | None:
-    """Decide whether an assignment is done or has lapsed; None when it stands."""
+    """Decide whether an assignment is done or has lapsed; None when it stands.
+
+    When it lapses, and how the reader's pull request holds it, is the rule of a claim
+    (owllib.claims.lapse). A dispute that the reader opened on the cell holds it too.
+    """
     if is_done(assignment, request.number, cells):
         return Action(
             request.number,
@@ -453,38 +406,9 @@ def lease_action(  # noqa: PLR0913  (each is one input of the decision)
             f"The review of {assignment.cell} is on main, so this assignment is done.",
             close=COMPLETED,
         )
-    held, ended = hold(request, assignment, pulls, disputes)
-    if held:
-        return None
-    made = day(assignment.assigned_at)
-    latest = last_activity(request, assignment, pulls, now)
-    idle = f"there has been no activity on it or on a pull request since {day(latest)}"
-    if ended is not None:
-        since, what = min(ended[0], now), ended[1]
-        if since + LEASE > assignment.assigned_at + LONGEST:
-            return (
-                None
-                if now - since < LEASE
-                else expired(
-                    request,
-                    assignment,
-                    f"it was made on {made}, more than 21 days ago, and 7 days have passed "
-                    f"since {what} on {day(since)}",
-                )
-            )
-        if since >= latest:
-            latest = since
-            idle = (
-                f"{what} on {day(since)}, and there has been no activity on it or on a pull "
-                "request since"
-            )
-    if now - assignment.assigned_at >= LONGEST:
-        return expired(
-            request,
-            assignment,
-            f"it was made on {made}, and 21 days is the longest an assignment can be held",
-        )
-    return None if now - latest < LEASE else expired(request, assignment, idle)
+    lease = lease_of(request, assignment)
+    reason = lapse(lease, pulls, now, dispute_holds(assignment, disputes))
+    return None if reason is None else expired(request, assignment, reason)
 
 
 def expired(request: Request, assignment: Assignment, reason: str) -> Action:
@@ -840,7 +764,7 @@ def decide_pending(  # noqa: PLR0913  (each is one input of the decision)
 
 def plan(  # noqa: PLR0913  (each is one input of the decision)
     requests: Sequence[Request],
-    pulls: Sequence[Pull],
+    pulls: Sequence[PullRequest],
     *,
     cells: Sequence[Cell],
     maintainers: Iterable[str],

@@ -676,14 +676,17 @@ class ReadyPullRequest(Job):
 
     def test_a_timeline_is_read_only_for_a_readers_draft_on_the_review(self) -> None:
         number = self.assigned(at=YESTERDAY)
-        self.pull(number)
+        mine = self.pull(number)
         self.fake.pulls += [
-            owl_github.pull(41, author="ben", files=[f"{ids.cell_folder(JP)}/x"])
-            | {"isDraft": True},
+            owl_github.pull(41, author="ben", files=[f"{ids.cell_folder(JP)}/x"], draft=True)
         ]
         self.run_job()
-        read = [call.arguments[3] for call in self.fake.calls if "/timeline" in call.arguments[3]]
-        self.assertEqual(read, [])
+        self.assertEqual(self.fake.timelines_read(), [])
+        mine["isDraft"] = True
+        self.run_job()
+        self.assertEqual(
+            self.fake.timelines_read(), [f"repos/{owl_github.REPOSITORY}/issues/40/timeline"]
+        )
 
 
 class Hostile(Job):

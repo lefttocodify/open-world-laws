@@ -26,6 +26,9 @@ BOTS = ("github-actions[bot]",)
 RECENT = timedelta(days=7)
 FAILED_CONCLUSIONS = frozenset({"FAILURE", "TIMED_OUT", "STARTUP_FAILURE"})
 FAILED_STATES = frozenset({"FAILURE", "ERROR"})
+WAITING_STATES = frozenset({"PENDING", "EXPECTED"})
+"""The states of a commit status that says nothing yet."""
+COMPLETED = "COMPLETED"
 
 
 def is_bot(login: str, flagged: object = False) -> bool:
@@ -72,20 +75,48 @@ def issue_from(data: Mapping[str, Any], comments: Iterable[Mapping[str, Any]] = 
     )
 
 
-def check_from(data: Mapping[str, Any]) -> Check:
-    """Read one entry of a pull request's check rollup, as `gh pr list` gives it."""
+def is_running(data: Mapping[str, Any]) -> bool:
+    """Say whether an entry of a check rollup, as `gh pr list` gives it, has no result yet."""
     if data.get("__typename") == "StatusContext":
-        started = data.get("startedAt")
-        return Check(
-            str(data.get("context") or ""),
-            data.get("state") in FAILED_STATES,
-            claims.parse_time(str(started)) if started else None,
-        )
-    completed = data.get("completedAt")
+        return data.get("state") in WAITING_STATES
+    return str(data.get("status") or COMPLETED) != COMPLETED
+
+
+def newest(rollup: Iterable[Mapping[str, Any]]) -> list[Mapping[str, Any]]:
+    """Return the newest run of each check in a check rollup, as `gh pr list` gives it.
+
+    A workflow that runs again on the same head, as the verdict does when a description
+    is edited, adds its runs beside the earlier ones, and a failure that a newer run
+    replaced is no failure. A check run and a commit status with one name are two
+    checks, and so are the jobs of two workflows. A run that still goes is newer than
+    any that has completed.
+    """
+    found: dict[tuple[str, ...], Mapping[str, Any]] = {}
+    ages: dict[tuple[str, ...], tuple[bool, str]] = {}
+    for entry in rollup:
+        fields = ("__typename", "workflowName", "name", "context")
+        key = tuple(str(entry.get(field) or "") for field in fields)
+        age = (is_running(entry), str(entry.get("startedAt") or ""))
+        if key not in found or age >= ages[key]:
+            found[key], ages[key] = entry, age
+    return list(found.values())
+
+
+def check_from(data: Mapping[str, Any]) -> Check:
+    """Read one entry of a pull request's check rollup, as `gh pr list` gives it.
+
+    A check that still runs has no time of completion, whatever date the rollup gives.
+    """
+    if data.get("__typename") == "StatusContext":
+        name, failed = data.get("context"), data.get("state") in FAILED_STATES
+        completed = data.get("startedAt")
+    else:
+        name, failed = data.get("name"), data.get("conclusion") in FAILED_CONCLUSIONS
+        completed = data.get("completedAt")
     return Check(
-        str(data.get("name") or ""),
-        data.get("conclusion") in FAILED_CONCLUSIONS,
-        claims.parse_time(str(completed)) if completed else None,
+        str(name or ""),
+        failed,
+        claims.parse_time(str(completed)) if completed and not is_running(data) else None,
     )
 
 
@@ -100,28 +131,44 @@ def pull_from(data: Mapping[str, Any]) -> PullRequest:
         created_at=claims.parse_time(str(data["createdAt"])),
         head_date=None,
         files=tuple(str(item["path"]) for item in data.get("files") or []),
-        checks=tuple(check_from(item) for item in data.get("statusCheckRollup") or []),
+        checks=tuple(check_from(item) for item in newest(data.get("statusCheckRollup") or [])),
+        draft=data.get("isDraft") is True,
     )
+
+
+def drafted_at(github: GitHub, number: int) -> datetime | None:
+    """Return when a pull request last went back to draft, as its timeline says, or None."""
+    times = [
+        claims.parse_time(str(event["created_at"]))
+        for event in github.timeline(number)
+        if event.get("event") == "convert_to_draft" and event.get("created_at")
+    ]
+    return max(times, default=None)
 
 
 def dated(
     github: GitHub, items: Iterable[Mapping[str, Any]], holders: Mapping[str, Sequence[str]]
 ) -> list[PullRequest]:
-    """Read open pull requests, with the date of the head commit where it dates activity.
+    """Read open pull requests, as `gh pr list` gives them, with what dates or holds a lease.
 
-    A pull request is activity on a lease when its author holds the lease and it changes
-    a file in the lease's folder: `holders` maps each holder's login, in lower case, to
-    those folders, each ending in a slash. The head commit of such a pull request is read
-    alone, one call each, since `gh pr list` cannot ask for commits (owllib.github).
+    A pull request bears on a claim or an assignment when its author holds it and it
+    changes a file in its folder: `holders` maps each holder's login, in lower case, to
+    those folders, each ending in a slash. For such a pull request alone, the date of its
+    head commit is read, and for a draft, when it last went back to draft: one call each,
+    since `gh pr list` gives neither (owllib.github).
     """
     pulls: list[PullRequest] = []
     for item in items:
         pull = pull_from(item)
         folders = tuple(holders.get(pull.author.lower(), ()))
-        head = str(item.get("headRefOid") or "")
-        if head and folders and any(path.startswith(folders) for path in pull.files):
-            date = github.commit_date(head)
-            pull = replace(pull, head_date=claims.parse_time(date) if date else None)
+        if folders and any(path.startswith(folders) for path in pull.files):
+            head = str(item.get("headRefOid") or "")
+            date = github.commit_date(head) if head else None
+            pull = replace(
+                pull,
+                head_date=claims.parse_time(date) if date else None,
+                drafted_at=drafted_at(github, pull.number) if pull.draft else None,
+            )
         pulls.append(pull)
     return pulls
 
@@ -154,7 +201,8 @@ def gather(
     """Read the open claims, the claims closed lately while granted, and the open pulls.
 
     Comments are read only for granted claims, where the grant and the claimant's
-    activity are, and a head commit only for a claimant's pull request on the cell.
+    activity are, and a head commit, or when a draft went back to draft, only for a
+    claimant's pull request on the cell.
     """
     found = [item for item in github.issues("open") if is_claim_data(item)]
     found += github.issues("closed", [claims.GRANTED], since=claims.stamp(now - RECENT))

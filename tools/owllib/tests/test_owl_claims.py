@@ -83,6 +83,28 @@ def granted(  # noqa: PLR0913  (each is one field of the claim)
     )
 
 
+def pull(
+    *checks: Check,
+    author: str = "ana",
+    path: str = f"{FOLDER}/cell.toml",
+    head: datetime | None = None,
+    draft: bool = False,
+    drafted_at: datetime | None = None,
+) -> PullRequest:
+    """Return pull request 5, opened 30 days ago on the cell unless told otherwise."""
+    return PullRequest(
+        5,
+        author,
+        False,
+        ago(30),
+        head,
+        (path,),
+        checks,
+        draft=draft,
+        drafted_at=drafted_at,
+    )
+
+
 class Decisions(unittest.TestCase):
     def setUp(self) -> None:
         self.folder = tempfile.TemporaryDirectory()
@@ -134,6 +156,12 @@ class Pending(Decisions):
         self.assertEqual(action.add, (claims.GRANTED,))
         self.assertIn(claims.marker(Grant(CELL, NOW)), action.comment)
         self.assertIn("on 2026-12-31 at the latest", action.comment)
+        self.assertIn(
+            "It does not lapse while your pull request for the cell is open, not a draft and "
+            "none of its required checks has failed; once that ends, you have at least 7 more "
+            "days",
+            action.comment,
+        )
         self.assertIn(
             "is%3Aissue%20in%3Atitle%20%22Claim%3A%20ZZ%3Alabor.minimum-wage%22", action.comment
         )
@@ -360,20 +388,17 @@ class Leases(Decisions):
         comment = Comment("ben", False, ago(1), "Is this still going?")
         self.assertEqual(self.only([granted(1, days=8, comments=[comment])]).what, "expire")
 
-    def test_a_pull_request_on_the_cell_is_activity(self) -> None:
-        pull = PullRequest(5, "ana", False, ago(9), ago(1), (f"{FOLDER}/cell.toml",), ())
-        self.assertEqual(self.plan([granted(1, days=8)], [pull]), [])
-        elsewhere = PullRequest(5, "ana", False, ago(9), ago(1), ("OWL/World/ZZ/x.toml",), ())
+    def test_the_commits_of_the_claimants_draft_on_the_cell_are_activity(self) -> None:
+        self.assertEqual(self.plan([granted(1, days=8)], [pull(head=ago(1), draft=True)]), [])
+        elsewhere = pull(head=ago(1), draft=True, path="OWL/World/ZZ/x.toml")
         self.assertEqual(self.only([granted(1, days=8)], [elsewhere]).what, "expire")
-        theirs = PullRequest(5, "ben", False, ago(9), ago(1), (f"{FOLDER}/cell.toml",), ())
+        theirs = pull(head=ago(1), draft=True, author="ben")
         self.assertEqual(self.only([granted(1, days=8)], [theirs]).what, "expire")
 
     def test_a_commit_dated_in_the_future_counts_as_now(self) -> None:
-        pull = PullRequest(
-            5, "ana", False, ago(30), NOW + timedelta(days=365), (f"{FOLDER}/a",), ()
-        )
-        self.assertEqual(self.plan([granted(1, days=8)], [pull]), [])
-        self.assertEqual(self.only([granted(1, days=21)], [pull]).what, "expire")
+        draft = pull(head=NOW + timedelta(days=365), draft=True)
+        self.assertEqual(self.plan([granted(1, days=8)], [draft]), [])
+        self.assertEqual(self.only([granted(1, days=21)], [draft]).what, "expire")
 
     def test_21_days_is_the_longest(self) -> None:
         comment = Comment("ana", False, ago(1), "Still on it.")
@@ -403,6 +428,93 @@ class Leases(Decisions):
     def test_issues_that_are_not_claims_are_passed_over(self) -> None:
         issue = Issue(1, "Dispute: ZZ:labor.minimum-wage", "", "ana", NOW, True, frozenset())
         self.assertEqual(self.plan([issue]), [])
+
+
+class ReadyPullRequest(Decisions):
+    """The claimant's pull request, ready and with no required check failed, holds the claim."""
+
+    def expired(self, days: float, held_by: PullRequest) -> str:
+        """Return what the comment says that lets a claim lapse, granted some days ago."""
+        actions = self.plan([granted(1, days=days)], [held_by])
+        [action] = [action for action in actions if action.number == 1]
+        self.assertEqual(action.what, "expire")
+        return action.comment
+
+    def test_it_holds_the_claim_past_21_days_with_no_limit_of_its_own(self) -> None:
+        passed = [Check(name, False, ago(29)) for name in claims.REQUIRED_CHECKS]
+        for days in (8, 21, 60, 400):
+            with self.subTest(days=days):
+                self.assertEqual(self.plan([granted(1, days=days)], [pull(*passed)]), [])
+
+    def test_a_check_still_running_or_not_yet_run_ends_no_hold(self) -> None:
+        verdict = Check("verdict", False, ago(29))
+        for checks in ((), (verdict,), (verdict, Check("build", False, None))):
+            with self.subTest(checks=checks):
+                self.assertEqual(self.plan([granted(1, days=60)], [pull(*checks)]), [])
+
+    def test_a_failed_required_check_leaves_7_days(self) -> None:
+        for name in claims.REQUIRED_CHECKS:
+            with self.subTest(name=name):
+                recent = pull(Check(name, True, ago(6)))
+                self.assertEqual(self.plan([granted(1, days=60)], [recent]), [])
+                self.assertIn(
+                    "it was granted on 2026-10-11, more than 21 days ago, and 7 days have passed "
+                    "since a required check of pull request #5 failed on 2026-12-03",
+                    self.expired(60, pull(Check(name, True, ago(7)))),
+                )
+
+    def test_a_check_that_is_not_required_ends_no_hold(self) -> None:
+        self.assertEqual(
+            self.plan([granted(1, days=60)], [pull(Check("probes", True, ago(6)))]), []
+        )
+
+    def test_back_to_draft_leaves_7_days(self) -> None:
+        recent = pull(draft=True, drafted_at=ago(6))
+        self.assertEqual(self.plan([granted(1, days=60)], [recent]), [])
+        self.assertIn(
+            "since pull request #5 went back to draft on 2026-12-03",
+            self.expired(60, pull(draft=True, drafted_at=ago(7))),
+        )
+
+    def test_the_later_end_counts(self) -> None:
+        failed = Check("lint", True, ago(5))
+        older = pull(failed, draft=True, drafted_at=ago(8))
+        self.assertEqual(self.plan([granted(1, days=60)], [older]), [])
+        self.assertIn(
+            "went back to draft on 2026-12-02",
+            self.expired(60, pull(Check("lint", True, ago(9)), draft=True, drafted_at=ago(8))),
+        )
+
+    def test_a_draft_that_was_never_ready_holds_nothing(self) -> None:
+        self.assertIn(
+            "it was granted on 2026-10-11, and 21 days is the longest a claim can be held",
+            self.expired(60, pull(draft=True)),
+        )
+
+    def test_within_21_days_the_7_days_count_from_the_end(self) -> None:
+        recent = pull(draft=True, drafted_at=ago(6))
+        self.assertEqual(self.plan([granted(1, days=12)], [recent]), [])
+        self.assertIn(
+            "pull request #5 went back to draft on 2026-12-02, and there has been no activity on "
+            "it or on a pull request since",
+            self.expired(12, pull(draft=True, drafted_at=ago(8))),
+        )
+
+    def test_a_hold_that_ended_early_leaves_21_days_as_they_were(self) -> None:
+        self.assertIn(
+            "21 days is the longest a claim can be held",
+            self.expired(21, pull(draft=True, drafted_at=ago(14))),
+        )
+
+    def test_only_the_claimants_pull_request_on_the_cell_holds_it(self) -> None:
+        for other in (pull(author="ben"), pull(path="OWL/World/ZZ/Cells/LaborOvertime/a")):
+            with self.subTest(other=other):
+                self.assertIn("21 days is the longest", self.expired(60, other))
+
+    def test_a_merged_cell_closes_its_claim_all_the_same(self) -> None:
+        issue = granted(1, "ZZ/harbour:gov.head-of-state.term-limit", days=60)
+        ready = pull(path="OWL/World/ZZ/Harbour/Cells/GovHeadOfStateTermLimit/cell.toml")
+        self.assertEqual(self.only([issue], [ready]).what, "done")
 
 
 class Failing(Decisions):

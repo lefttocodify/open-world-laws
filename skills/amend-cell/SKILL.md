@@ -57,12 +57,12 @@ Whoever writes an amendment is a writer of the new revision, so their own cross-
    owl submit --kind amendment
    ```
 
-   It fills in the template `.github/PULL_REQUEST_TEMPLATE/amendment.md`, whose first line is `# Amendment`, with the cell id, the model and the superseded cases. Write the rest with `gh pr edit <number> --repo lefttocodify/open-world-laws --body-file <file>`:
+   It fills in the template `.github/PULL_REQUEST_TEMPLATE/amendment.md`, whose first line is `# Amendment`, with the cell id, the model, the superseded cases, each branch whose outcome is not determined, as it stands after the change, and what could not be checked, from the cell's "Left to a person" and each flag. Write the rest with `gh pr edit <number> --repo lefttocodify/open-world-laws --body-file <file>`:
    - "Found by": the review, dispute or audit, as a link, and for a review whether its cases held; for a gap filled, the request for the text and the pull request that moved the pin;
    - "The error": what the cell said, or left out, and what the text says;
    - "The fix": each change, and which files are unchanged, as "`Encoding.lean`, `Cases.lean`, `Local.lean` and `cell.toml` are unchanged." for notes only;
    - "Correction": for a correction, each answer that changes, on which days, and why; for notes only, "None. No answer changes, on any day.";
-   - two sections the template does not have, after "Superseded cases": "Outcomes that are not determined", each as it stands after the change, and "What could not be checked", from the cell's "Left to a person", with why each flag is right.
+   - "Outcomes that are not determined" and "What could not be checked": add why each outcome is not determined and why each flag is right.
 
    Write the pull request's number in each `pull_request` that step 4 left at `0`, commit with a sign-off, and push again. Never mark the pull request ready for review: that is the owner's confirmation that they have read it. Watch its checks as [write-cases](../write-cases/SKILL.md) step 7 says.
 

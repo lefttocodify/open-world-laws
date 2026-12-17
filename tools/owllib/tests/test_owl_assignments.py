@@ -25,12 +25,11 @@ from owllib.assignments import (
     Dispute,
     Lookups,
     MergedCell,
-    Pull,
     Request,
     Revision,
     Standing,
 )
-from owllib.claims import Action
+from owllib.claims import Action, Check, PullRequest
 
 NOW = claims.parse_time("2026-12-10T12:00:00Z")
 JOB = Account("github-actions[bot]", 41898282)
@@ -155,7 +154,7 @@ def plan(  # noqa: PLR0913  (each is one input of the decision)
     merged: Iterable[Cell] | None = None,
     invited: Iterable[int] = (),
     found: Lookups | None = None,
-    pulls: Iterable[Pull] = (),
+    pulls: Iterable[PullRequest] = (),
     disputes: Iterable[Dispute] = (),
     ledger: bool = False,
     maintainers: Iterable[str] = ("Keeper",),
@@ -189,17 +188,17 @@ def pull(  # noqa: PLR0913  (each is one field of the pull request)
     draft: bool = False,
     failed_at: datetime | None = None,
     drafted_at: datetime | None = None,
-) -> Pull:
+) -> PullRequest:
     """Return pull request 5, on the review of assignment 1 unless told otherwise."""
-    return Pull(
+    return PullRequest(
         5,
         author,
+        False,
         created or ago(9),
-        tuple(files),
         head,
+        tuple(files),
+        () if failed_at is None else (Check("build", True, failed_at),),
         draft=draft,
-        failed=failed_at is not None,
-        failed_at=failed_at,
         drafted_at=drafted_at,
     )
 
