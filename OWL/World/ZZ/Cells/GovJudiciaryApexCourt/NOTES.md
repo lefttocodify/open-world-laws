@@ -9,6 +9,11 @@ Zedland and its law are invented.
 - Constitution, article 52: a judge of the Supreme Court serves a single term of twelve years, and leaves office earlier on reaching the age at which judges of the ordinary courts retire.
 - Constitution, article 53: a judge may be removed only for serious misconduct or permanent incapacity, by a decision of the Supreme Court adopted by at least two thirds of all its judges.
 
+## Classes
+
+- No provision read gives a class a different answer: Constitution, articles 50 to 53, and Courts Act 2000, section 12. The judges whom the Assembly elects and those whom the President appoints are the two routes of the answer itself.
+- The topic's module names no class.
+
 ## Choices
 
 - Zedland has no constitutional court apart from the Supreme Court, and article 55 gives the Supreme Court the review of laws, so it is the apex court on either reading of the topic.
@@ -18,7 +23,8 @@ Zedland and its law are invented.
 
 ## Searches
 
-The constitution at `laws.zz.example`, for "Supreme Court", "judge", "term", "retire" and "remove". No other text bears on the Supreme Court's bench.
+1. The constitution at `laws.zz.example`, for "Supreme Court", "judge", "term", "retire" and "remove". No other text bears on the Supreme Court's bench.
+2. Text mirror, ZZ at 73bd99d, every text, for the classes: judge of the Supreme Court, the Supreme Court has, A judge. It found: Constitution, articles 51 to 53, 58 and 61. No class. Article 58 is on the offices a judge may not hold, and article 61 gives the Prosecutor General the same term.
 
 ## Left to a person
 

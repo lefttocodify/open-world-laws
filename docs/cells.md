@@ -464,10 +464,13 @@ def leftToCities : Rule Local Answer :=
   { inForce := { start := { year := 2026, month := 1, day := 1 } }
     general :=
       { name := "left-to-cities"
-        summary := "Any person, domiciled in whichever city."
+        summary := "Any person domiciled in a city, whichever it is."
         basis := [s4cities]
-        outcome := fun _ _ => .delegated .below [s4cities] } }
+        outcome := fun _ _ => .delegated .below [s4cities] }
+    exceptions := [noCity] }
 ```
+
+The section leaves the age to each city for the persons domiciled in it, and to no one for a person domiciled in no city, so that person is the exception `no-city`, which answers `noRule` with the searches.
 
 The target is written where it is used: `.below` for every tier below, `.tier "ZZ/harbour"` for one of them, or `.body` with an actor for a body of the jurisdiction, such as `.body .legislature`, or `.body (.other "Agricultural Wages Board")` for a body that Core's list of actors does not name.
 
