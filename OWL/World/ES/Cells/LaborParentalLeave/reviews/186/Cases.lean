@@ -106,27 +106,39 @@ def r186twentyish : List (List Part) :=
 
 /-- One child, with none of the other local facts. -/
 def r186one : Local :=
-  { children := 1, disability := false, hospital := false, aboveCeiling := false }
+  { children := 1, disability := false, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- Twins. -/
 def r186twins : Local :=
-  { children := 2, disability := false, hospital := false, aboveCeiling := false }
+  { children := 2, disability := false, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- Triplets. -/
 def r186triplets : Local :=
-  { children := 3, disability := false, hospital := false, aboveCeiling := false }
+  { children := 3, disability := false, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- One child with a disability. -/
 def r186disabled : Local :=
-  { children := 1, disability := true, hospital := false, aboveCeiling := false }
+  { children := 1, disability := true, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- One child who stays in hospital after the birth for more than seven days. -/
 def r186ward : Local :=
-  { children := 1, disability := false, hospital := true, aboveCeiling := false }
+  { children := 1, disability := false, hospital := true, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- One child, and a parent whose pay exceeds the maximum contribution base. -/
 def r186above : Local :=
-  { children := 1, disability := false, hospital := false, aboveCeiling := true }
+  { children := 1, disability := false, hospital := false, aboveCeiling := true
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- The day before the Workers' Statute of 2015: 12 November 2015. -/
 def r186before : Date := { year := 2015, month := 11, day := 12 }
