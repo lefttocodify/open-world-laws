@@ -12,7 +12,9 @@ continuous activity, and a relationship with it over the last three months. The 
 applicants' resources are left to the competent bodies' instructions, and the visa is issued under
 a regulation of the European Union; the mirror holds neither. The authorisation is granted by
 silence when it is not decided in time. From 10 May 2023 article 62.7 has a person refused whom
-the competent body judges a threat.
+the competent body judges a threat. Article 61.2 says that the section does not apply to citizens
+of the European Union, nor to the foreigners with rights of free movement that each of its two
+wordings describes.
 -/
 
 namespace OWL.World.ES.Cells.MobilityDigitalNomadVisa
@@ -30,6 +32,25 @@ def teleworkers2023 : Cite :=
   { source := "ES", provision := "boe-a-2013-10074/articulo-61", version := "2023-05-10"
     language := "es"
     quote := "f) Teletrabajadores de carácter internacional." }
+
+/-- Article 61.2, until 9 May 2023: the section does not apply to citizens of the Union, nor to
+the foreigners to whom the law of the Union applies as beneficiaries of free movement. -/
+def movement2022 : Cite :=
+  { source := "ES", provision := "boe-a-2013-10074/articulo-61", version := "2022-12-23"
+    language := "es"
+    quote := "Lo dispuesto en esta sección no será de aplicación a los ciudadanos de la Unión \
+      Europea y a aquellos extranjeros a los que les sea de aplicación el derecho de la Unión \
+      Europea por ser beneficiarios de los derechos de libre circulación y residencia." }
+
+/-- Article 61.2, from 10 May 2023: the section does not apply to citizens of the Union, nor to
+the foreigners with equivalent rights of free movement under agreements with third countries. -/
+def movement2023 : Cite :=
+  { source := "ES", provision := "boe-a-2013-10074/articulo-61", version := "2023-05-10"
+    language := "es"
+    quote := "Lo dispuesto en esta sección no será de aplicación a los ciudadanos de la Unión \
+      Europea y a aquellos extranjeros que disfruten de derechos de libre circulación \
+      equivalentes a los de los ciudadanos de la Unión con base en acuerdos entre la Unión \
+      Europea y los Estados miembros, por una parte, y terceros países, por otra." }
 
 /-- Article 74 bis.2: who may apply. -/
 def qualified : Cite :=
@@ -292,14 +313,80 @@ def judgment : Blocker :=
     national security, which the body competent to decide judges on a report of the police, the \
     Centro Nacional de Inteligencia or the Departamento de Seguridad Nacional."
 
-/-- An applicant with fewer than three years of experience and no degree, vocational training or
-business school may not apply. -/
-def noRoute : Exception Local Answer :=
+/-- 2022: a citizen of the European Union, to whom the section does not apply. -/
+def citizen2022 : Exception Local Answer :=
+  { name := "union-citizen"
+    summary := "A citizen of the European Union."
+    basis := [movement2022]
+    applies := fun _ l => l.citizen
+    outcome := fun _ _ =>
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a citizen of the European Union." [movement2022] }
+
+/-- 2022: a foreigner to whom the law of the Union applies as a beneficiary of the rights of free
+movement and residence, to whom the section does not apply. -/
+def beneficiary2022 : Exception Local Answer :=
+  { name := "free-movement"
+    summary := "Not a citizen of the Union; a foreigner to whom the law of the Union applies as a \
+      beneficiary of the rights of free movement and residence."
+    basis := [movement2022]
+    applies := fun _ l => !l.citizen && l.beneficiary
+    outcome := fun _ _ =>
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a foreigner to whom the law of the European \
+        Union applies as a beneficiary of the rights of free movement and residence."
+        [movement2022] }
+
+/-- 2023: a citizen of the European Union, to whom the section does not apply. -/
+def citizen2023 : Exception Local Answer :=
+  { name := "union-citizen"
+    summary := "A citizen of the European Union."
+    basis := [movement2023]
+    applies := fun _ l => l.citizen
+    outcome := fun _ _ =>
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a citizen of the European Union." [movement2023] }
+
+/-- 2023: a foreigner with rights of free movement equivalent to those of the citizens of the
+Union, under agreements with third countries, to whom the section does not apply. -/
+def agreement2023 : Exception Local Answer :=
+  { name := "equivalent-rights"
+    summary := "Not a citizen of the Union; a foreigner with rights of free movement equivalent to \
+      those of the citizens of the Union, under agreements between the Union and its Member States \
+      and third countries."
+    basis := [movement2023]
+    applies := fun _ l => !l.citizen && l.agreement
+    outcome := fun _ _ =>
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a foreigner who enjoys rights of free movement \
+        equivalent to those of the citizens of the Union under agreements between the Union and \
+        its Member States and third countries." [movement2023] }
+
+/-- 2022: an applicant with fewer than three years of experience and no degree, vocational training
+or business school may not apply. -/
+def noRoute2022 : Exception Local Answer :=
   { name := "no-route"
     summary := "Fewer than three years of experience, and no degree, vocational training or \
       business school."
     basis := [qualified]
-    applies := fun _ l => l.yearsExperience < 3 && !l.hasDegree && !l.training
+    applies := fun _ l =>
+      !l.citizen && !l.beneficiary && l.yearsExperience < 3 && !l.hasDegree && !l.training
+    outcome := fun _ _ =>
+      .determined
+        { mayApply := .determined false [qualified]
+          income := .undetermined [instructions]
+          granted := .notApplicable "The applicant may not apply." [qualified] }
+        [qualified] }
+
+/-- 2023: an applicant with fewer than three years of experience and no degree, vocational training
+or business school may not apply. -/
+def noRoute2023 : Exception Local Answer :=
+  { name := "no-route"
+    summary := "Fewer than three years of experience, and no degree, vocational training or \
+      business school."
+    basis := [qualified]
+    applies := fun _ l =>
+      !l.citizen && !l.agreement && l.yearsExperience < 3 && !l.hasDegree && !l.training
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined false [qualified]
@@ -317,7 +404,8 @@ def standing2022 : Exception Local Answer :=
       [qualified, general2022, adult2022, resources2022, irregular2022, record2022, refusable2022,
         insured2022, besides, activity, employment, business, abroad, issued, supplied, regular,
         silence2022]
-    applies := fun _ l => l.yearsExperience < 3 && (l.hasDegree || l.training)
+    applies := fun _ l =>
+      !l.citizen && !l.beneficiary && l.yearsExperience < 3 && (l.hasDegree || l.training)
     outcome := fun _ l =>
       .determined
         { mayApply := .undetermined [standing]
@@ -340,7 +428,8 @@ def standing2023 : Exception Local Answer :=
       [qualified, general2023, adult2023, resources2023, irregular2023, record2023, refusable2023,
         insured2023, besides, activity, employment, business, refusal2023, abroad, issued, supplied,
         regular, silence2023]
-    applies := fun _ l => l.yearsExperience < 3 && (l.hasDegree || l.training)
+    applies := fun _ l =>
+      !l.citizen && !l.agreement && l.yearsExperience < 3 && (l.hasDegree || l.training)
     outcome := fun _ l =>
       .determined
         { mayApply := .undetermined [standing]
@@ -365,7 +454,8 @@ def minor2022 : Exception Local Answer :=
   { name := "under-age"
     summary := "Three years of experience or more, and under 18."
     basis := [qualified, general2022, adult2022]
-    applies := fun _ l => 3 ≤ l.yearsExperience && l.age < 18
+    applies := fun _ l =>
+      !l.citizen && !l.beneficiary && 3 ≤ l.yearsExperience && l.age < 18
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -378,7 +468,8 @@ def minor2023 : Exception Local Answer :=
   { name := "under-age"
     summary := "Three years of experience or more, and under 18."
     basis := [qualified, general2023, adult2023]
-    applies := fun _ l => 3 ≤ l.yearsExperience && l.age < 18
+    applies := fun _ l =>
+      !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && l.age < 18
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -391,7 +482,8 @@ def income2022 : Exception Local Answer :=
   { name := "income-too-low"
     summary := "Three years of experience or more, 18 or over, and an income below the minimum."
     basis := [qualified, general2022, resources2022]
-    applies := fun _ l => 3 ≤ l.yearsExperience && 18 ≤ l.age && !l.meetsIncome
+    applies := fun _ l =>
+      !l.citizen && !l.beneficiary && 3 ≤ l.yearsExperience && 18 ≤ l.age && !l.meetsIncome
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -404,7 +496,8 @@ def income2023 : Exception Local Answer :=
   { name := "income-too-low"
     summary := "Three years of experience or more, 18 or over, and an income below the minimum."
     basis := [qualified, general2023, resources2023]
-    applies := fun _ l => 3 ≤ l.yearsExperience && 18 ≤ l.age && !l.meetsIncome
+    applies := fun _ l =>
+      !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && !l.meetsIncome
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -421,7 +514,9 @@ def unmet2022 : Exception Local Answer :=
     basis :=
       [qualified, general2022, irregular2022, record2022, refusable2022, insured2022, besides,
         activity]
-    applies := fun _ l => 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && l.unmet
+    applies := fun _ l =>
+      !l.citizen && !l.beneficiary && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
+        l.unmet
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -441,7 +536,8 @@ def unmet2023 : Exception Local Answer :=
     basis :=
       [qualified, general2023, irregular2023, record2023, refusable2023, insured2023, besides,
         activity]
-    applies := fun _ l => 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && l.unmet
+    applies := fun _ l =>
+      !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && l.unmet
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -459,7 +555,8 @@ def short2022 : Exception Local Answer :=
     summary := "The requirements above met, and fewer than three months of remote work."
     basis := [qualified, besides, employment, business]
     applies := fun _ l =>
-      3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && !l.unmet && l.monthsRemote < 3
+      !l.citizen && !l.beneficiary && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
+        !l.unmet && l.monthsRemote < 3
     outcome := fun _ l =>
       .determined
         { mayApply := .determined true [qualified]
@@ -476,7 +573,8 @@ def short2023 : Exception Local Answer :=
     summary := "The requirements above met, and fewer than three months of remote work."
     basis := [qualified, besides, employment, business]
     applies := fun _ l =>
-      3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && !l.unmet && l.monthsRemote < 3
+      !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
+        !l.unmet && l.monthsRemote < 3
     outcome := fun _ l =>
       .determined
         { mayApply := .determined true [qualified]
@@ -495,8 +593,8 @@ def danger2023 : Exception Local Answer :=
     summary := "The requirements met, and a report that the person may be a threat."
     basis := [refusal2023]
     applies := fun _ l =>
-      3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && !l.unmet && 3 ≤ l.monthsRemote &&
-        l.threat
+      !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
+        !l.unmet && 3 ≤ l.monthsRemote && l.threat
     outcome := fun _ l =>
       .determined
         { mayApply := .determined true [qualified]
@@ -512,8 +610,8 @@ def authorisation2022 : Exception Local Answer :=
     summary := "The requirements met, in Spain regularly: the authorisation."
     basis := [qualified, regular, besides, general2022, silence2022]
     applies := fun _ l =>
-      3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && !l.unmet && 3 ≤ l.monthsRemote &&
-        l.inSpain
+      !l.citizen && !l.beneficiary && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
+        !l.unmet && 3 ≤ l.monthsRemote && l.inSpain
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -528,8 +626,8 @@ def authorisation2023 : Exception Local Answer :=
       authorisation."
     basis := [qualified, regular, besides, general2023, silence2023]
     applies := fun _ l =>
-      3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome && !l.unmet && 3 ≤ l.monthsRemote &&
-        !l.threat && l.inSpain
+      !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
+        !l.unmet && 3 ≤ l.monthsRemote && !l.threat && l.inSpain
     outcome := fun _ _ =>
       .determined
         { mayApply := .determined true [qualified]
@@ -552,8 +650,8 @@ def from2022 : Rule Local Answer :=
               income := .undetermined [instructions]
               granted := .undetermined [visa] }
             [teleworkers2022, qualified, abroad] }
-    exceptions := [noRoute, standing2022, minor2022, income2022, unmet2022, short2022,
-      authorisation2022] }
+    exceptions := [citizen2022, beneficiary2022, noRoute2022, standing2022, minor2022, income2022,
+      unmet2022, short2022, authorisation2022] }
 
 /-- From 10 May 2023. -/
 def from2023 : Rule Local Answer :=
@@ -569,8 +667,8 @@ def from2023 : Rule Local Answer :=
               income := .undetermined [instructions]
               granted := .undetermined [visa] }
             [teleworkers2023, qualified, abroad] }
-    exceptions := [noRoute, standing2023, minor2023, income2023, unmet2023, short2023, danger2023,
-      authorisation2023] }
+    exceptions := [citizen2023, agreement2023, noRoute2023, standing2023, minor2023, income2023,
+      unmet2023, short2023, danger2023, authorisation2023] }
 
 /-- Spain's remote-work-visa cell. The standard applicant is taken to be abroad, with the
 requirements the topic's facts do not give met, and no report of a threat. -/
@@ -581,7 +679,8 @@ def cell : Cell topic :=
     fromStandard := fun f _ =>
       { age := f.age, monthsRemote := f.monthsRemote, yearsExperience := f.yearsExperience
         hasDegree := f.hasDegree, meetsIncome := f.meetsIncome, training := false
-        inSpain := false, unmet := false, threat := false }
+        inSpain := false, unmet := false, threat := false, citizen := false, beneficiary := false
+        agreement := false }
     versions := [from2022, from2023] }
 
 end OWL.World.ES.Cells.MobilityDigitalNomadVisa
