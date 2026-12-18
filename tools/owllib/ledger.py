@@ -20,7 +20,9 @@ Each merge gives a new cell file from the old one:
   reading raises it to L2 when its account was a maintainer and its model differs from
   every writer's, which the entry records when the reading merges (`raises`); any other
   raises nothing. A review records again whether the revision settles some answer, since
-  a need another cell fills can change that;
+  a need another cell fills can change that. Its entry names the review's folder under
+  the cell's reviews/ (`review`), so that a reader of the export can tell which review
+  each entry credits;
 - a check against a newer mirror commit moves only the freshness fields.
 
 A merged source guide or interaction record adds an entry to its jurisdiction's file,
@@ -36,7 +38,8 @@ maintainer's command (owllib.ledgerjob):
 After each export, the firsts the board shows are recorded once (`new_firsts`), so that a
 later change to the board never takes one away. A dual-model reading recorded before its
 entry said whether it raises its revision is decided once, by the same rule, before the
-merges of the next run (`readings_decided`).
+merges of the next run (`readings_decided`), and a review recorded before its entry named its
+folder is given the folder once, from main's history (`reviews_numbered`).
 
 The repository's owner creates the branch, with no history, and protects it so that only
 the project's GitHub App can push to it (docs/opening.md). Until it exists, the writer has
@@ -82,6 +85,14 @@ RAISES = "raises"
 true when its account was a maintainer, named in .github/CODEOWNERS on main before it
 merged, and its model differs from every writer's (`other_model`). The trusted stage
 decides it when it records the reading. An entry without it raises nothing."""
+REVIEW = "review"
+"""The key of a review's entry that names the review's folder under the cell's reviews/: the
+number of the issue that assigned the review. The trusted stage records it with the review,
+and gives it once to an entry recorded before the key, where main's history gives the folder
+for certain (`reviews_numbered`). Only the entry of a cross-read, an expert's review or a
+dual-model reading has it. Two entries of a cell name one folder only where a review merged
+again after a maintainer reverted its first merge: the same account's, in the same role, and
+at most one of them standing."""
 # The roles whose holder wrote a revision, and so cannot cross-read it.
 WRITERS = frozenset({"author", "refresher", "fixer"})
 ROLES = frozenset(
@@ -138,7 +149,8 @@ class Credit:
 
     `maintainer` says, for a dual-model reading, whether its account was a maintainer when
     it merged, as the trusted stage read it; with the models, it decides whether the
-    reading raises its revision.
+    reading raises its revision. `review` is, for a review, the number of its folder under
+    the cell's reviews/.
     """
 
     role: str
@@ -146,6 +158,7 @@ class Credit:
     agent: str | None = None
     model: str | None = None
     maintainer: bool = False
+    review: int | None = None
 
 
 @dataclass(frozen=True)
@@ -469,6 +482,31 @@ def _reading_problems(record: Mapping[str, Any]) -> list[str]:
     return found
 
 
+def _review_problems(record: Mapping[str, Any]) -> list[str]:
+    found: list[str] = []
+    named: dict[int, list[Mapping[str, Any]]] = {}
+    for entry in record["contributors"]:
+        if REVIEW not in entry:
+            continue
+        where = f"the {entry['role']} entry of {entry['commit']}"
+        number = entry[REVIEW]
+        if entry["role"] not in REVIEWS:
+            found.append(f"{where} names a review's folder, which only a review's entry names")
+        elif isinstance(number, bool) or not isinstance(number, int) or number < 1:
+            found.append(f"{where} names the folder {number!r}, which is not a number above zero")
+        else:
+            named.setdefault(number, []).append(entry)
+    for number, entries in sorted(named.items()):
+        readers = {(entry["role"], entry["account"]["account_id"]) for entry in entries}
+        standing = [entry for entry in entries if entry["withdrawn"] is None]
+        if len(readers) > 1 or len(standing) > 1:
+            found.append(
+                f"{len(entries)} entries name reviews/{number}: only a review merged again after "
+                "a revert is named twice, by one account in one role, with at most one standing"
+            )
+    return found
+
+
 def _first_problems(record: Mapping[str, Any]) -> list[str]:
     found: list[str] = []
     revisions = {entry["revision"]: entry for entry in record["revisions"]}
@@ -527,6 +565,7 @@ def problems(record: Mapping[str, Any]) -> list[str]:
         *_source_problems(revisions),
         *_withdrawal_problems(record),
         *_reading_problems(record),
+        *_review_problems(record),
         *_dispute_problems(record),
         *_first_problems(record),
     ]
@@ -754,6 +793,8 @@ def record(previous: Mapping[str, Any] | None, merge: Merge) -> Record:
         entry = contributor(credit, number, merge.merged_at, merge.commit)
         if credit.role == SECOND_MODEL:
             entry[RAISES] = credit.maintainer and other_model(known, number, credit.model)
+        if credit.review is not None:
+            entry[REVIEW] = credit.review
         contributors.append(entry)
     return checked_record(
         relevelled(
@@ -804,6 +845,32 @@ def readings_decided(
         if was is not None:
             entry[RAISES] = was and other_model(after, entry["revision"], entry["model"])
     return checked_record(relevelled(after))
+
+
+def unnumbered_reviews(record: Mapping[str, Any]) -> list[Mapping[str, Any]]:
+    """Return the reviews' entries of a cell's file that do not name the review's folder."""
+    return [
+        entry
+        for entry in record["contributors"]
+        if entry["role"] in REVIEWS and REVIEW not in entry
+    ]
+
+
+def reviews_numbered(previous: Mapping[str, Any], numbers: Mapping[str, int]) -> Record:
+    """Return a cell's file with each review's entry that did not name its folder given one.
+
+    `numbers` holds, by the commit of a review's merge, the number of the folder under the
+    cell's reviews/ that the merge added, for each merge whose folder could be read for
+    certain. Any other entry is left as it is, and no level changes.
+
+    Raises:
+        LedgerError: the file or the result breaks a rule.
+    """
+    after = checked_record(copy.deepcopy(dict(previous)))
+    for entry in after["contributors"]:
+        if entry["role"] in REVIEWS and REVIEW not in entry and entry["commit"] in numbers:
+            entry[REVIEW] = numbers[entry["commit"]]
+    return checked_record(after)
 
 
 def checked(previous: Mapping[str, Any], texts_commit: str, at: str) -> Record:

@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from owllib import credit, ledger
 from owllib.credit import CreditError, Export, Placed, Pull, Reading
 from owllib.gitdata import EMPTY_TREE, Commit, Repository
-from owllib.ledger import Account
+from owllib.ledger import Account, Credit, Merge
 from owllib.mirror import SnapshotKey
 from owllib.tests.owl_testing import commit, git, init
 
@@ -477,6 +477,139 @@ class TestEachKind(History):
             [entry["role"] for entry in record["contributors"]], ["author", "reviewer"]
         )
         self.assertEqual(record["level"], "L1")
+
+
+class TestReviewFolders(History):
+    """The folder under the cell's reviews/ that each review's entry names, by its number."""
+
+    def test_each_review_names_the_folder_its_merge_added(self) -> None:
+        self.merge_all()
+        self.start_ledger()
+        written = credit.write(self.root, self.placed(), self.reading())
+        assert written is not None
+        record = self.files()[ledger.path_for(CELL)]
+        self.assertEqual(
+            [(entry["role"], entry.get("review")) for entry in record["contributors"]],
+            [("author", None), ("second-model", 1), ("reviewer", 2), ("fixer", None)],
+        )
+        self.assertEqual(written.reviews, [])
+
+    def test_a_review_whose_folder_is_not_named_by_a_number_is_not_recorded(self) -> None:
+        self.merge(2, "cell", cell_files(CELL), "feat: the cell")
+        self.merge(3, "review", review_files("012", "cross-read"), "test: a cross-read", READER)
+        self.start_ledger()
+        written = credit.write(self.root, self.placed(), self.reading())
+        assert written is not None
+        self.assertEqual([done.pull.number for done in written.result.recorded], [2])
+        self.assertEqual(
+            written.result.failed, [f"#3: {REVIEWS}/012 is not named by a number above zero"]
+        )
+
+    def unnamed(self) -> tuple[str, str]:
+        """Merge the cell and a cross-read of it in reviews/4, record both, and take the folder
+        off the cross-read's entry, as a run before the key recorded it; return the cross-read's
+        merge and the ledger's commit."""
+        self.merge(2, "cell", cell_files(CELL), "feat: the cell")
+        read = self.merge(3, "review", review_files("4", "cross-read"), "test: a read", READER)
+        self.start_ledger()
+        credit.write(self.root, self.placed(), self.reading())
+        path = ledger.path_for(CELL)
+        old = self.files()[path]
+        del old["contributors"][-1]["review"]
+        before = ledger.commit(self.root, {path: old}, "ledger: as recorded before")
+        assert before is not None
+        return read, before
+
+    def test_a_review_recorded_without_its_folder_is_given_it_once(self) -> None:
+        read, before = self.unnamed()
+        dry = credit.write(self.root, self.placed(), self.reading(), dry_run=True)
+        assert dry is not None
+        line = f"{CELL}, the reviewer entry of {read[:12]}: reviews/4"
+        self.assertEqual(dry.reviews, [line])
+        self.assertEqual((dry.base, dry.tip), (before, before))
+        self.assertIn(f"- Reviews whose folder to name: 1\n  - {line}\n", credit.summary(dry))
+        written = credit.write(self.root, self.placed(), self.reading())
+        assert written is not None
+        self.assertEqual((written.reviews, written.result.recorded), ([line], []))
+        log = git(self.root, "log", "--format=%s", f"{before}..{ledger.BRANCH}")
+        self.assertEqual(log.splitlines(), [credit.NUMBERED])
+        self.assertEqual(self.files()[ledger.path_for(CELL)]["contributors"][-1]["review"], 4)
+        again = credit.write(self.root, self.placed(), self.reading())
+        assert again is not None
+        self.assertEqual((again.reviews, again.tip), ([], written.tip))
+
+    def test_a_review_whose_merge_main_does_not_list_names_none(self) -> None:
+        read, before = self.unnamed()
+        self.pulls = [pull for pull in self.pulls if pull["merge_commit_sha"] != read]
+        written = credit.write(self.root, self.placed(), self.reading())
+        assert written is not None
+        self.assertEqual(
+            written.reviews,
+            [
+                f"{CELL}, the reviewer entry of {read[:12]}: its merge is not among main's "
+                "merges, so it names none"
+            ],
+        )
+        self.assertEqual(written.tip, before)
+        self.assertNotIn("review", self.files()[ledger.path_for(CELL)]["contributors"][-1])
+
+    def test_only_a_merge_that_changed_one_folder_named_by_a_number_gives_it(self) -> None:
+        self.merge(2, "cell", cell_files(CELL), "feat: the cell")
+        two = {**review_files("5", "cross-read"), **review_files("6", "dual-model")}
+        merges = {
+            "one": self.merge(3, "review", review_files("4", "cross-read"), "test: read", READER),
+            "two": self.merge(4, "maintenance", two, "chore: two folders"),
+            "padded": self.merge(5, "maintenance", review_files("012", "cross-read"), "chore: 012"),
+            "outside": self.merge(6, "maintenance", {f"{FOLDER}/NOTES.md": "# Notes\n\n"}, "chore"),
+        }
+        repository = Repository(self.root)
+        bases = {merge.pull.commit: merge.base for merge in self.placed()}
+        found = {
+            name: credit.numbered_review({"commit": sha}, FOLDER, bases, repository)
+            for name, sha in merges.items()
+        }
+        self.assertEqual(
+            found,
+            {
+                "one": 4,
+                "two": f"the merge changes 2 folders under {REVIEWS}/: 5, 6",
+                "padded": f"{REVIEWS}/012 is not named by a number above zero",
+                "outside": f"the merge changes no folder under {REVIEWS}/",
+            },
+        )
+        elsewhere = credit.numbered_review(
+            {"commit": merges["one"]}, OTHER_FOLDER, bases, repository
+        )
+        self.assertEqual(elsewhere, f"the merge changes no folder under {OTHER_FOLDER}/reviews/")
+        unknown = credit.numbered_review({"commit": "e" * 40}, FOLDER, bases, repository)
+        self.assertEqual(unknown, "its merge is not among main's merges")
+
+    def test_a_file_whose_folders_would_break_a_rule_is_left_as_it_is(self) -> None:
+        self.unnamed()
+        # A maintenance merge touched the cross-read's folder, and a made-up entry names it as
+        # another account's review: both would name reviews/4.
+        touched = self.merge(
+            4, "maintenance", {f"{REVIEWS}/4/NOTES.md": "# Notes, moved\n"}, "chore: notes"
+        )
+        path = ledger.path_for(CELL)
+        credited = (Credit("reviewer", MAINTAINER),)
+        made_up = Merge(CELL, None, touched, "2027-01-04T10:00:00Z", TEXTS, credited, settles=True)
+        before = ledger.commit(
+            self.root, {path: ledger.record(self.files()[path], made_up)}, "ledger: made up"
+        )
+        written = credit.write(self.root, self.placed(), self.reading())
+        assert written is not None
+        [line] = written.reviews
+        self.assertTrue(
+            line.startswith(
+                f"{CELL}: the folders its reviews' merges changed would break a rule, so none is "
+                "named: "
+            ),
+            line,
+        )
+        self.assertIn("2 entries name reviews/4", line)
+        self.assertEqual(written.tip, before)
+        self.assertEqual(len(ledger.unnumbered_reviews(self.files()[path])), 2)
 
 
 class TestRunsAgain(History):
