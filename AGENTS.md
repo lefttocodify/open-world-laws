@@ -150,8 +150,8 @@ Each kind of pull request has a template in [.github/PULL_REQUEST_TEMPLATE/](.gi
 | Source guide | `source-guide.md` | A jurisdiction's `SOURCES.md`, and the publishers in its `jurisdiction.toml` |
 | Cell | `cell.md` | One new cell's folder |
 | Review | `review.md` | One new folder in a merged cell's `reviews/` |
-| Refresh | `refresh.md` | One merged cell's folder; in its `reviews/`, only a case that no longer holds, moved to `superseded` |
-| Amendment | `amendment.md` | One merged cell's folder; in its `reviews/`, only a case that no longer holds, moved to `superseded` |
+| Refresh | `refresh.md` | One merged cell's folder; in its `reviews/`, only a case that no longer holds, moved to `superseded`, and a field added to `Local`, added to each literal of `Local` |
+| Amendment | `amendment.md` | One merged cell's folder; in its `reviews/`, only a case that no longer holds, moved to `superseded`, and a field added to `Local`, added to each literal of `Local` |
 | Interaction record | `interaction.md` | A jurisdiction's `Interactions.lean` |
 | Jurisdiction entry | `jurisdiction.md` | One new `jurisdiction.toml`, below a jurisdiction that is registered |
 | Finding | `finding.md` | Files in `OWL/Queries/` |

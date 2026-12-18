@@ -222,6 +222,36 @@ class Submit(unittest.TestCase):
             output,
         )
 
+    def test_an_amendment_lists_the_new_fields_a_review_takes(self) -> None:
+        read = self.base
+        cell = owl_cells.ROOT / owl_cells.FOLDER
+        local = (cell / "Local.lean").read_text(encoding="utf-8")
+        worked = (test_owl_review.WORKED / "Cases.lean").read_text(encoding="utf-8")
+        merged = test_owl_review.review_files(test_owl_review.record(read))
+        self.base = owl_testing.commit(
+            self.repo,
+            {**owl_cells.CELL, **merged, test_owl_review.LOCAL: local},
+            "the merged cell",
+        )
+        owl_testing.commit(
+            self.repo,
+            {
+                **test_owl_review.review_files(
+                    test_owl_review.record(read), cases=test_owl_review.in_literals(worked)
+                ),
+                test_owl_review.LOCAL: test_owl_review.with_field(local),
+                owl_cells.ENCODING: "-- the encoding, amended\n",
+            },
+            f"fix(ZZ:labor.minimum-wage): answer for night workers\n\n{TRAILERS}",
+        )
+        status, output = self.submit(kind="amendment", dry_run=True)
+        self.assertEqual(status, 0, output)
+        self.assertIn(
+            "## Superseded cases\n\n- `night`, a new field of `Local`, in the literals of review "
+            "1, with the value that `fromStandard` gives it\n",
+            output,
+        )
+
     def test_a_cell_gives_its_choices(self) -> None:
         self.commit_cell()
         self.grant()
