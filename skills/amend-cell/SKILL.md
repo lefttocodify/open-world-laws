@@ -7,7 +7,7 @@ description: Fix a merged cell that a dispute, a review or an audit found wrong,
 
 ## When to use it
 
-A merged cell is wrong, or its notes leave out a point a reader needs, and a review, a dispute or an audit found it; or a part of the cell is a gap for a text that the mirror now holds at the commit `texts-pin.toml` pins on `main`, and can be filled. An amendment changes the cell's folder and nothing else; in the cell's `reviews/`, it may only move a case that the change makes false to `superseded`. A change because the law itself changed is a refresh: [refresh-cell](../refresh-cell/SKILL.md).
+A merged cell is wrong, or its notes leave out a point a reader needs, and a review, a dispute or an audit found it; or a part of the cell is a gap for a text that the mirror now holds at the commit `texts-pin.toml` pins on `main`, and can be filled. An amendment changes the cell's folder and nothing else; in the cell's `reviews/`, it may only move a case that the change makes false to `superseded`, and add a field that it adds to the cell's `Local` to the reviews' literals of `Local`. A change because the law itself changed is a refresh: [refresh-cell](../refresh-cell/SKILL.md).
 
 An amendment is one of two kinds:
 
@@ -25,12 +25,12 @@ Whoever writes an amendment is a writer of the new revision, so their own cross-
 2. Find in the text which reading it supports, as [find-sources](../find-sources/SKILL.md) says, and decide what changes, with the readings in [docs/cells.md](../../docs/cells.md). Where the text leaves the point open, the fix is a `human` blocker that names it, not the reading the finding prefers. Where it supports the cell as it stands, say so on the dispute, with the words, and open no amendment.
 
 3. Make the change in the cell's folder:
-   - for a correction, change `Encoding.lean`, and `Local.lean` and `cell.toml` where the fix needs it, then the cell's own cases: change each case that pins the old answer, and add one that pins the new, as [write-cases](../write-cases/SKILL.md) says;
+   - for a correction, change `Encoding.lean`, and `Local.lean` and `cell.toml` where the fix needs it, then the cell's own cases: change each case that pins the old answer, and add one that pins the new, as [write-cases](../write-cases/SKILL.md) says. Where a new class can be a new value of a fact the cell already has, an enumerated one, prefer that: it touches no review;
    - for notes only, change `NOTES.md` alone, under the section where the point belongs.
 
    In both, `NOTES.md` says what changed and why, in the section where the point belongs. A cell merged before hard rule 15 may have no "Classes", or mark a class "not encoded": the classes check then fails the amendment until every class has its branch, as [encode-cell](../encode-cell/SKILL.md) step 1 says.
 
-4. Run every review's cases against the change, which the build does, since a merged review's cases build with the cell. A case of a review that the change makes false moves out of that review's `Cases.lean`, with its doc comment, into a `[[superseded]]` table at the end of its `review.toml`: its name as `case`, its statement as the review's `Cases.lean` wrote it, on one line, as `statement`, the `reason`, and `pull_request = 0` until the pull request is open ([`superseded`](../../tools/schemas/README.md#superseded)). Change nothing else in a review.
+4. Where the amendment adds a field to the cell's `Local`, it adds that field to each literal of `Local` in every merged review's `Cases.lean`, with the value the standard question has for it, the one the cell's `fromStandard` gives, and changes nothing else in the review: no statement, no doc comment, no other definition, no other file. The cases then say what they said, of the same person, and the build proves that they still hold. It renames, retypes and removes no field that a review's literal writes. Where a new class can be a new value of a fact the cell already has, an enumerated one, prefer that: it touches no review. Then run every review's cases against the change, which the build does, since a merged review's cases build with the cell. A case of a review that the change makes false moves out of that review's `Cases.lean`, with its doc comment, into a `[[superseded]]` table at the end of its `review.toml`: its name as `case`, its statement as the review's `Cases.lean` wrote it, with or without the new fields, on one line, as `statement`, the `reason`, and `pull_request = 0` until the pull request is open ([`superseded`](../../tools/schemas/README.md#superseded)). Change nothing else in a review.
 
 5. Run the checks, commit the folder alone, signed off, with a trailer that names the model, and check the commits:
 
@@ -68,4 +68,4 @@ Whoever writes an amendment is a writer of the new revision, so their own cross-
 
 ## Done when
 
-The branch changes only the cell's folder, and in its `reviews/` only cases moved to `superseded`; the lint, the build, the axioms check, pre-commit and `owl check --kind amendment` pass; and the draft pull request gives the error, the fix, the correction or "None", the outcomes that are not determined and what could not be checked, or, while the project is being set up, the amendment is committed on its branch.
+The branch changes only the cell's folder, and in its `reviews/` only cases moved to `superseded` and the fields it adds to `Local`, in each literal of `Local` with the value that `fromStandard` gives them; the lint, the build, the axioms check, pre-commit and `owl check --kind amendment` pass; and the draft pull request gives the error, the fix, the correction or "None", the outcomes that are not determined and what could not be checked, or, while the project is being set up, the amendment is committed on its branch.

@@ -364,7 +364,10 @@ def review_parts(
 
 
 def superseded_parts(context: check_base.Context) -> dict[str, str]:
-    """Return the section of a refresh or an amendment that lists the cases it supersedes."""
+    """Return the section of a refresh or an amendment that lists what it changes in reviews.
+
+    It lists the cases it supersedes, and the new fields of Local it gives a review's literals.
+    """
     if context.kind not in ("refresh", "amendment"):
         return {}
     lines: list[str] = []
@@ -377,6 +380,16 @@ def superseded_parts(context: check_base.Context) -> dict[str, str]:
         lines.extend(
             f"- `{table['case']}`, of review {review.name}: {table['reason']}"
             for table in check_review.tables(after, check_review.SUPERSEDED)[kept:]
+        )
+        path = f"{review.folder}/{check_review.CASES}"
+        found = check_review.tokens(check_review.text_at(context.head_tree, path))
+        fields = check_review.new_fields(review.cell, context)
+        given = {found[start].text for start, _ in check_review.assignments(found, fields)}
+        lines.extend(
+            f"- `{field}`, a new field of `Local`, in the literals of review {review.name}, with "
+            "the value that `fromStandard` gives it"
+            for field in fields
+            if field in given
         )
     return {"Superseded cases": "\n".join(lines) or "None."}
 

@@ -17,7 +17,7 @@
 
 ## Superseded cases
 
-<!-- Each case of a merged review that this change makes false, moved whole from that review's Cases.lean to superseded in its review.toml, with the reason and this pull request's number; or "None". Nothing else in a review changes. -->
+<!-- Each case of a merged review that this change makes false, moved whole from that review's Cases.lean to superseded in its review.toml, with the reason and this pull request's number; and each field that this change adds to Local, which it adds to each literal of Local in every merged review's Cases.lean, with the value the cell's fromStandard gives; or "None". Nothing else in a review changes. Where a new class can be a new value of a fact the cell already has, an enumerated one, prefer that: it touches no review. -->
 
 ## Outcomes that are not determined
 

@@ -21,6 +21,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import checks, jsonschema
+from owllib.checks import review as reviewing
 from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome
 from owllib.gitdata import Repository
 from owllib.tests import owl_cells, owl_testing
@@ -56,6 +57,16 @@ theorem new_rate_from_july_2026 :
 UNSEEN = (
     f"{REVIEW}: a person confirms what no check reads yet: that the account did not write "
     "the revision it reads"
+)
+ALLOWED = (
+    "a change to a merged review only moves the cases that no longer hold from its Cases.lean "
+    "to superseded, and adds each field that it adds to the cell's Local to the review's "
+    "literals of Local, with the value that fromStandard gives it"
+)
+SUPERSEDING = (
+    f"{REVIEW}: this pull request changes a merged review: a person confirms that each case it "
+    "moves to superseded no longer holds because the pull request changes the cell, and that "
+    "superseded names this pull request"
 )
 MAIN: dict[str, str | bytes | None] = {
     **owl_cells.BASE,
@@ -586,15 +597,7 @@ class Superseding(Harness):
             with self.subTest(kind=kind):
                 result = self.moved(kind=kind)
                 self.assertEqual(result.status, FLAGGED, result.problems)
-                self.assertEqual(
-                    result.flags,
-                    (
-                        f"{REVIEW}: this pull request changes a merged review: a person "
-                        "confirms that each case it moves to superseded no longer holds because "
-                        "the pull request changes the cell, and that superseded names this pull "
-                        "request",
-                    ),
-                )
+                self.assertEqual(result.flags, (SUPERSEDING,))
 
     def test_superseded_absent_or_empty_on_main_reads_alike(self) -> None:
         flags = self.moved().flags
@@ -642,15 +645,11 @@ class Superseding(Harness):
         reworded = cases.replace("gets 12.50 an hour. -/", "gets 12.50. -/", 1)
         self.assert_problem(
             self.moved(cases=reworded),
-            "Cases.lean changes more than the cases that leave it: a change to a merged review "
-            "only moves the cases that no longer hold from its Cases.lean to superseded, and "
-            "rewords none",
+            f"Cases.lean changes more than the cases that leave it: {ALLOWED}, and rewords none",
         )
         added = f"{cases}\n\n{WITHDRAWN_CASE.replace(WITHDRAWN, 'new_case')}\n"
         self.assert_problem(
-            self.moved(cases=added),
-            "Cases.lean adds the case new_case: a change to a merged review only moves the "
-            "cases that no longer hold from its Cases.lean to superseded",
+            self.moved(cases=added), f"Cases.lean adds the case new_case: {ALLOWED}"
         )
 
     def test_nothing_else_in_the_review_changes(self) -> None:
@@ -659,16 +658,8 @@ class Superseding(Harness):
             data["model"] = "Another model"
 
         result = self.moved(changed, more={f"{REVIEW}/NOTES.md": "# Notes, rewritten\n"})
-        self.assert_problem(
-            result,
-            "review.toml changes model: a change to a merged review only moves the cases that "
-            "no longer hold from its Cases.lean to superseded",
-        )
-        self.assert_problem(
-            result,
-            "NOTES.md changes: a change to a merged review only moves the cases that no longer "
-            "hold from its Cases.lean to superseded",
-        )
+        self.assert_problem(result, f"review.toml changes model: {ALLOWED}")
+        self.assert_problem(result, f"NOTES.md changes: {ALLOWED}")
 
     def test_superseded_lists_only_cases_that_leave(self) -> None:
         result = self.moved(supersede(), cases=self.worked, lint=CASES)
@@ -721,6 +712,237 @@ class Superseding(Harness):
             citation["version"] = "2030-01-01"
         result = self.run_check({"README.md": "elsewhere\n"}, data, everything=True)
         self.assertEqual(result.status, PASSED, result.problems + result.flags)
+
+
+LOCAL = f"{FOLDER}/Local.lean"
+ENCODING = f"{FOLDER}/Encoding.lean"
+STANDARD = "fromStandard := fun _ _ => { apprentice := false, sector := .general }"
+LITERAL_RE = re.compile(r"(sector := \.\w+)( })")
+"""A literal of the cell's Local in the worked review, up to its closing brace."""
+MOVED = "lower_apprentice_rate_needs_judgment"
+"""A case of the worked review whose statement writes literals of Local."""
+
+
+def with_field(local: str, field: str = "night") -> str:
+    """Return the cell's Local.lean with a field of Bool added to its structure Local."""
+    last = "  sector : Sector\n"
+    if local.count(last) != 1:
+        raise ValueError("the cell's Local.lean has changed")
+    added = f"  /-- Whether the worker works at night. -/\n  {field} : Bool\n"
+    return local.replace(last, f"{last}{added}")
+
+
+def in_literals(text: str, given: str = "night := false", between: str = ", ") -> str:
+    """Return a text with a field given in each literal of the cell's Local."""
+    if not LITERAL_RE.search(text):
+        raise ValueError("no literal of Local")
+    return LITERAL_RE.sub(lambda found: f"{found[1]}{between}{given}{found[2]}", text)
+
+
+class NewFields(Harness):
+    """The worked review on main, and an amendment that adds a field to the cell's Local."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        cell = owl_cells.ROOT / FOLDER
+        self.local = (cell / "Local.lean").read_text(encoding="utf-8")
+        self.encoding = (cell / "Encoding.lean").read_text(encoding="utf-8")
+        if self.encoding.count(STANDARD) != 1:
+            raise ValueError("the cell's fromStandard has changed")
+        self.worked = (WORKED / "Cases.lean").read_text(encoding="utf-8")
+        self.move_main(
+            {LOCAL: self.local, ENCODING: self.encoding, **review_files(record(self.read_at))}
+        )
+
+    def standard(self, given: str = "night := false") -> str:
+        """Return the cell's Encoding.lean, whose fromStandard gives the new field."""
+        return self.encoding.replace(STANDARD, STANDARD.replace(" }", f", {given} }}"))
+
+    def amended(
+        self,
+        cases: str,
+        *,
+        text: str | None = None,
+        local: str | None = None,
+        encoding: str | None = None,
+        kind: str | None = "amendment",
+    ) -> Outcome:
+        """Run the check on an amendment that adds `night` to Local, with the review's `cases`."""
+        files = {
+            **review_files(record(self.read_at) if text is None else text, cases=cases),
+            LOCAL: with_field(self.local) if local is None else local,
+            ENCODING: self.standard() if encoding is None else encoding,
+        }
+        lint = tuple(case for case in CASES if f"theorem {case[0]} :" in cases)
+        return self.run_check(files, with_review(lint), kind=kind)
+
+    def test_a_new_field_of_local_goes_into_each_literal(self) -> None:
+        cases = in_literals(self.worked)
+        self.assertEqual(cases.count("night := false"), 8)
+        for kind in ("amendment", "refresh", None):
+            with self.subTest(kind=kind):
+                result = self.amended(cases, kind=kind)
+                self.assertEqual(result.status, PASSED, result.problems + result.flags)
+
+    def test_a_literal_may_take_more_lines(self) -> None:
+        for between in (",\n        ", "\n        "):
+            with self.subTest(between=between):
+                result = self.amended(in_literals(self.worked, between=between))
+                self.assertEqual(result.status, PASSED, result.problems + result.flags)
+
+    def test_the_new_field_takes_the_value_of_the_standard_question(self) -> None:
+        cases = in_literals(self.worked).replace("night := false", "night := true", 1)
+        self.assert_problem(
+            self.amended(cases),
+            "Cases.lean gives the new field night the value true, and fromStandard gives it "
+            "false: a literal of Local in a merged review takes a new field with the value the "
+            "standard question has for it",
+        )
+
+    def test_nothing_else_changes_with_the_new_field(self) -> None:
+        reworded = in_literals(self.worked).replace("gets 12.50 an hour. -/", "gets 12.50. -/", 1)
+        restated = in_literals(self.worked).replace("apprentice := true", "apprentice := false", 1)
+        for cases in (reworded, restated):
+            with self.subTest(cases=cases):
+                self.assert_problem(
+                    self.amended(cases),
+                    "Cases.lean changes more than the cases that leave it and the fields that "
+                    f"Local gains (night): {ALLOWED}, and rewords none",
+                )
+
+    def test_a_field_that_local_does_not_gain(self) -> None:
+        self.assert_problem(
+            self.amended(in_literals(self.worked), local=self.local),
+            f"Cases.lean changes more than the cases that leave it: {ALLOWED}, and rewords none",
+        )
+
+    def test_a_field_renamed_is_refused(self) -> None:
+        local = self.local.replace("  sector : Sector", "  trade : Sector")
+        cases = self.worked.replace("sector := .", "trade := .")
+        self.assert_problem(
+            self.amended(cases, local=local),
+            "Cases.lean changes more than the cases that leave it and the fields that Local gains "
+            f"(trade): {ALLOWED}, and rewords none",
+        )
+
+    def test_a_new_field_whose_name_the_review_gives_already(self) -> None:
+        cases = in_literals(self.worked, "currency := false")
+        self.assert_problem(
+            self.amended(cases, local=with_field(self.local, "currency")),
+            "Cases.lean gives a field currency before this change, and this pull request adds a "
+            "field currency to Local: give the new field a name that Cases.lean does not give",
+        )
+
+    def test_a_value_that_fromstandard_takes_from_the_facts_is_flagged(self) -> None:
+        encoding = self.encoding.replace(
+            STANDARD,
+            "fromStandard := fun facts _ => { apprentice := false, sector := .general, "
+            "night := facts.night }",
+        )
+        result = self.amended(in_literals(self.worked), encoding=encoding)
+        self.assertEqual(result.status, FLAGGED, result.problems)
+        self.assertEqual(
+            result.flags,
+            (
+                f"{REVIEW}: a person confirms that Cases.lean gives the new field night the value "
+                "the standard question has for it: fromStandard gives it no value that the check "
+                "can compare",
+            ),
+        )
+
+    def test_a_case_moved_out_is_superseded_with_or_without_the_new_field(self) -> None:
+        cases = without(in_literals(self.worked), MOVED)
+        written = {case.name: case.statement for case in reviewing.written_cases(self.worked)}
+        for statement in (written[MOVED], in_literals(written[MOVED])):
+            with self.subTest(statement=statement):
+                text = record(self.read_at, supersede(MOVED, statement))
+                result = self.amended(cases, text=text)
+                self.assertEqual(result.status, FLAGGED, result.problems)
+                self.assertEqual(result.flags, (SUPERSEDING,))
+        text = record(self.read_at, supersede(MOVED, in_literals(written[MOVED], "night := true")))
+        self.assert_problem(
+            self.amended(cases, text=text),
+            f"superseded, for the case {MOVED}, gives the new field night the value true, and "
+            "fromStandard gives it false: a literal of Local in a merged review takes a new field "
+            "with the value the standard question has for it",
+        )
+
+    def test_a_maintenance_pull_request_is_read_by_a_person(self) -> None:
+        cases = in_literals(self.worked, "night := true")
+        result = self.amended(cases, kind="maintenance")
+        self.assertEqual(result.status, PASSED, result.problems + result.flags)
+
+
+class Reading(unittest.TestCase):
+    """How the check reads Lean as text, for the fields an amendment adds to Local."""
+
+    def test_the_fields_of_local(self) -> None:
+        text = (
+            "/-- A sector. -/\ninductive Sector where\n  | general\n  deriving Repr\n\n"
+            "/-- What the rule turns on, as name : type. -/\n"
+            "structure Local where\n"
+            "  /-- Whether the worker is an apprentice: so : not a field. -/\n"
+            "  apprentice : Bool\n"
+            "  -- two : fields on one line\n"
+            "  night day : Bool\n\n"
+            "  sector : Sector\n"
+            "  deriving DecidableEq, Repr\n\n"
+            "/-- Another. -/\nstructure Other where\n  other : Bool\n"
+        )
+        self.assertEqual(reviewing.local_fields(text), ["apprentice", "night", "day", "sector"])
+        self.assertEqual(reviewing.local_fields("structure Local where\n  deriving Repr\n"), [])
+        self.assertEqual(reviewing.local_fields("-- no structure\n"), [])
+
+    def test_a_field_comes_out_with_one_comma(self) -> None:
+        pairs = {
+            "{ a := 1, night := false }": "{ a := 1 }",
+            "{ night := false, a := 1 }": "{ a := 1 }",
+            "{ a := 1, night := false, b := 2 }": "{ a := 1, b := 2 }",
+            "{ a := 1, night := false, day := true }": "{ a := 1 }",
+            "{ night := false }": "{}",
+            "{ a := 1\n  night := false\n  b := 2 }": "{ a := 1\n  b := 2 }",
+            "{ a := 1, night := false\n  b := 2 }": "{ a := 1\n  b := 2 }",
+            '{ a := "x, }", night := false }': '{ a := "x, }" }',
+            "{ a := 1, night := false -- by day\n}": "{ a := 1 -- by day\n}",
+            "f {a := 1,night := false} {b := 2}": "f { a := 1 } { b := 2 }",
+        }
+        for new, old in pairs.items():
+            with self.subTest(new=new):
+                self.assertIsNotNone(reviewing.but_fields(new, old, {"night", "day"}))
+        self.assertEqual(
+            reviewing.but_fields("{ a := 1, night := (f x, y) }", "{ a := 1 }", {"night"}),
+            [("night", ("(", "f", "x", ",", "y", ")"))],
+        )
+
+    def test_a_field_is_refused_with_anything_else(self) -> None:
+        pairs = {
+            "{ a := 2, night := false }": "{ a := 1 }",
+            "{ a := 1, other := false }": "{ a := 1 }",
+            "{ a := 1, night := false }": "{ a := 1, }",
+            '{ a := "x  y", night := false }': '{ a := "x y" }',
+            "{ a := 1, night := false } -- one\n": "{ a := 1 } -- two\n",
+            "night := false": "",
+        }
+        for new, old in pairs.items():
+            with self.subTest(new=new):
+                self.assertIsNone(reviewing.but_fields(new, old, {"night"}))
+
+    def test_the_values_fromstandard_gives(self) -> None:
+        read = reviewing.standard_values
+        self.assertEqual(
+            read(f"  {STANDARD}\n    versions := [in2026] }}\n"),
+            {"apprentice": ("false",), "sector": (".general",)},
+        )
+        self.assertEqual(
+            read(
+                "fromStandard := fun f _ =>\n  { age := f.age, night := false, "
+                "at := { years := 18 } }\nversions := [one] }"
+            ),
+            {"night": ("false",), "at": ("{", "years", ":=", "18", "}")},
+        )
+        self.assertEqual(read("fromStandard := fun _ given => { ordinary := given.1 }"), {})
+        self.assertEqual(read("fromStandard := standardLocal"), {})
+        self.assertEqual(read("-- fromStandard := fun _ _ => { night := true }\n"), {})
 
 
 if __name__ == "__main__":
