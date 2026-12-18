@@ -72,6 +72,20 @@ FIXTURE_PIN = Pin(
     pinned_at="2026-12-10T13:19:31Z",
 )
 SNAPSHOTS = snapshot_files(FIXTURE)
+# Registry entries, by path, that list the publishers of the fixture's texts, as a world
+# needs where every check runs: the publisher check reads each text against them.
+FIXTURE_REGISTRY = {
+    "OWL/World/ZZ/jurisdiction.toml": (
+        'schema = "jurisdiction/1"\nid = "ZZ"\n\n[[publishers]]\n'
+        'name = "Zedland Office of Legislation"\ntier = "official"\n'
+        'domains = ["laws.zz.example"]\nlicence = "cc-by-4.0"\n'
+    ),
+    "OWL/World/ZZ/Harbour/jurisdiction.toml": (
+        'schema = "jurisdiction/1"\nid = "ZZ/harbour"\n\n[[publishers]]\n'
+        'name = "Harbour City Council"\ntier = "official"\n'
+        'domains = ["council.harbour.zz.example"]\nlicence = "cc-by-4.0"\n'
+    ),
+}
 # The snapshot whose text was taken down, and the day.
 TAKEN_DOWN = "ZZ/archives-act/4@2024-07-01.en.md"
 TAKEN_DOWN_ON = "2026-12-10"
