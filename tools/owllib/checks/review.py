@@ -53,17 +53,17 @@ value the standard question has for it, the one the cell's fromStandard gives, s
 the cases say what they said, of the same person, and the build proves that they still
 hold. It changes nothing else in the review.
 
-For a pull request of any kind but maintenance, which a person reviews anyway, the
-check confirms that: NOTES.md is as it was; review.toml is as it was but for the cases
-added to `superseded`; Cases.lean is as it was but for whole cases removed and the new
-fields of Local; and each case removed is in `superseded` with its name and its
-statement as Cases.lean wrote it, with or without the new fields. It reads the removed
-cases as text, in the one form the lint lets a case take, a theorem proved by `decide`:
-the name after `theorem`, and the statement between the colon after it and the `:=`
-before `by decide`, on one line as `owl review --score` writes it. A pull request that
-moves a case is flagged for a person, who confirms that each case it supersedes no
-longer holds because the pull request changes the cell, and that `superseded` names
-this pull request.
+For a pull request of any kind but maintenance, which a person reviews anyway, the check
+confirms that: NOTES.md is as it was; review.toml is as it was but for the cases added
+to `superseded`; Cases.lean is as it was but for whole cases removed and the new fields
+of Local; and each case removed is in `superseded` with its name and its statement as
+Cases.lean wrote it, with or without the new fields. It reads the removed cases as text,
+in the forms the lint lets a case take, a theorem proved by `and_intros <;> rfl`,
+`decide` or `decide +kernel`: the name after `theorem`, and the statement between the
+colon after it and the `:=` before `by` and its proof, on one line as
+`owl review --score` writes it. A pull request that moves a case is flagged for a
+person, who confirms that each case it supersedes no longer holds because the pull
+request changes the cell, and that `superseded` names this pull request.
 
 It reads the new fields as text too, outside comments and strings: they are those that
 `structure Local` in the cell's Local.lean declares and did not declare on main. It
@@ -112,11 +112,14 @@ CASE_RE = re.compile(
     r"^(?:/--(?:(?!-/).)*-/[^\S\n]*\n)?"
     r"theorem[^\S\n]+(?P<name>[^\s:]+)[^\S\n]*:"
     r"(?P<statement>.*?)"
-    r":=\s*by\s+decide(?:[^\S\n]+\+kernel)?[^\S\n]*(?:--[^\n]*)?$",
+    r":=\s*(?P<proof>by\s+(?:and_intros[^\S\n]*<;>[^\S\n]*rfl|decide(?:[^\S\n]+\+kernel)?))"
+    r"[^\S\n]*(?:--[^\n]*)?$",
     re.MULTILINE | re.DOTALL,
 )
-"""A case as Cases.lean writes it, with its doc comment and any comment after its proof: the
-only form the lint allows."""
+"""A case as Cases.lean writes it, with its doc comment and any comment after its proof, in
+any of the forms the lint allows: `by and_intros <;> rfl`, `by decide` and
+`by decide +kernel`, each on one line, as the lint reads them. `proof` is the proof, from
+`by` to the end of its tactic."""
 LOCAL_RE = re.compile(
     r"^structure[ \t]+Local[ \t]+where[^\n]*\n(?P<body>(?:[ \t]*\n|[ \t]+[^\n]*(?:\n|$))*)",
     re.MULTILINE,
@@ -347,12 +350,17 @@ def case_problems(record: Record, review: Review, cell: lintreport.Cell) -> list
 
 @dataclass(frozen=True)
 class Written:
-    """A case as a Cases.lean writes it: its name, its statement on one line, and its span."""
+    """A case as a Cases.lean writes it: its name, its statement on one line, and its spans.
+
+    The case's span holds its doc comment; its proof's runs from `by` to the end of its tactic.
+    """
 
     name: str
     statement: str
     start: int
     end: int
+    proof_start: int
+    proof_end: int
 
 
 def one_line(text: str) -> str:
@@ -363,7 +371,14 @@ def one_line(text: str) -> str:
 def written_cases(text: str) -> list[Written]:
     """Return each case a Cases.lean writes, in order, read as text."""
     return [
-        Written(match["name"], one_line(match["statement"]), match.start(), match.end())
+        Written(
+            match["name"],
+            one_line(match["statement"]),
+            match.start(),
+            match.end(),
+            match.start("proof"),
+            match.end("proof"),
+        )
         for match in CASE_RE.finditer(text)
     ]
 

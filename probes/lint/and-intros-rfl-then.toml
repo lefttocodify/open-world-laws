@@ -1,0 +1,8 @@
+about = 'Joins `native_decide` to `and_intros <;> rfl` with another `<;>`.'
+check = "lint"
+message = '[tactic] `and_intros` (tactic_<;>_) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t17 : 1 = 1 := by and_intros <;> rfl <;> native_decide'

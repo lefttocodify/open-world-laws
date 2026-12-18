@@ -28,6 +28,10 @@ files of its reviews are not its own), and with --all for every cell:
 - nothing in NOTES.md says that something is "not encoded", that the cell "does not
   encode" it, that it is "not asked" about, or that the cell "asks no fact" on it.
 
+On a maintenance pull request the check leaves out a merged cell whose only own file that
+changes is Cases.lean, as where its proofs alone change: it reads NOTES.md against the
+branches of Encoding.lean, and neither changes.
+
 What the check cannot catch: a class that no line lists; a line that says the text gives
 a class no different answer when it does; and a branch named for a class it does not
 answer. A person reads those, as the second reader does with searches of their own.
@@ -42,8 +46,9 @@ import re
 from collections.abc import Iterator, Sequence
 from dataclasses import dataclass, field
 
-from owllib import lintreport
+from owllib import ids, lintreport
 from owllib.checks.base import Context, Outcome, counted, outcome
+from owllib.checks.review import CASES, MAINTENANCE
 from owllib.checks.scope import REVIEWS, cell_of
 
 NAME = "classes"
@@ -431,13 +436,22 @@ def cell_problems(folder: str, notes: str, cell: lintreport.Cell) -> tuple[list[
 
 
 def folders(context: Context) -> list[str]:
-    """Return the cell folders whose own files the change touches, or every one with --all."""
+    """Return the cell folders whose own files the change touches, or every one with --all.
+
+    On a maintenance pull request, a merged cell's Cases.lean does not count as one of them.
+    """
     tree = context.head_tree
     paths = tree.entries if context.everything else [change.path for change in context.changes]
     found = {
         place[0]
         for path in paths
-        if (place := cell_of(path)) is not None and place[1].split("/")[0] != REVIEWS
+        if (place := cell_of(path)) is not None
+        and place[1].split("/")[0] != REVIEWS
+        and not (
+            context.kind == MAINTENANCE
+            and place[1] == CASES
+            and context.base_tree.exists(f"{place[0]}/{ids.CELL_FILE}")
+        )
     }
     return sorted(folder for folder in found if tree.has_folder(folder))
 

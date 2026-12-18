@@ -108,7 +108,7 @@ def VersionAt.json (v : VersionAt) : Json :=
 
 /-- A case. -/
 def CaseAt.json (c : CaseAt) : Json :=
-  Json.mkObj [("theorem", c.name), ("doc", optText c.doc), ("proof", c.proof),
+  Json.mkObj [("theorem", c.name), ("doc", optText c.doc), ("proof", optText c.proof),
     ("origin", c.origin), ("review", optText c.review), ("strings", texts c.strings),
     ("evaluates", c.evaluates), ("dates", texts c.dates), ("amounts", indexes c.amounts),
     ("at", c.place.json)]
