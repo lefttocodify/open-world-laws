@@ -1,0 +1,8 @@
+about = 'Closes each part that `and_intros` makes with `decide` instead of `rfl`.'
+check = "lint"
+message = '[tactic] `and_intros` (tactic_<;>_) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t16 : 1 = 1 := by and_intros <;> decide'

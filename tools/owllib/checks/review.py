@@ -45,24 +45,42 @@ with the cell as it is now: neither its provisions with the cell's citations nor
 commit with the cell's history. A new review supersedes nothing. A refresh or an
 amendment that makes one of its cases false moves that case, whole, out of its
 Cases.lean and into `superseded` in its review.toml, with the case's name, its statement
-as it stood, the reason, and the pull request; and it changes nothing else in the
-review. For a pull request of any kind but maintenance, which a person reviews anyway,
-the check confirms that: NOTES.md is as it was; review.toml is as it was but for the
-cases added to `superseded`; Cases.lean is as it was but for whole cases removed; and
-each case removed is in `superseded` with its name and its statement as Cases.lean wrote
-it. It reads the removed cases as text, in the one form the lint lets a case take, a
-theorem proved by `decide`: the name after `theorem`, and the statement between the
-colon after it and the `:=` before `by decide`, on one line as `owl review --score`
-writes it. Such a pull request is flagged for a person, who confirms that each case it
-supersedes no longer holds because the pull request changes the cell, and that
-`superseded` names this pull request.
+as it stood, the reason, and the pull request. One that adds a field to the cell's
+Local adds that field to each literal of Local in the review's Cases.lean, with the
+value the standard question has for it, the one the cell's fromStandard gives, so that
+the cases say what they said, of the same person, and the build proves that they still
+hold. It changes nothing else in the review.
+
+For a pull request of any kind but maintenance, which a person reviews anyway, the check
+confirms that: NOTES.md is as it was; review.toml is as it was but for the cases added
+to `superseded`; Cases.lean is as it was but for whole cases removed and the new fields
+of Local; and each case removed is in `superseded` with its name and its statement as
+Cases.lean wrote it, with or without the new fields. It reads the removed cases as text,
+in the forms the lint lets a case take, a theorem proved by `and_intros <;> rfl`,
+`decide` or `decide +kernel`: the name after `theorem`, and the statement between the
+colon after it and the `:=` before `by` and its proof, on one line as
+`owl review --score` writes it. A pull request that moves a case is flagged for a
+person, who confirms that each case it supersedes no longer holds because the pull
+request changes the cell, and that `superseded` names this pull request.
+
+It reads the new fields as text too, outside comments and strings: they are those that
+`structure Local` in the cell's Local.lean declares and did not declare on main. It
+takes out of the new Cases.lean each `field := value` of a new field that a structure
+instance gives, with one comma beside it, and compares what is left with the old file,
+whitespace aside. It compares each value taken out with the one that fromStandard's
+literal in the cell's Encoding.lean gives the field, where fromStandard is written
+`fun … => { … }` and the value names none of the function's facts; another value is
+flagged for a person. A Cases.lean that wrote a field of a new field's name before is
+refused, since the check could not tell where the field was added. A field renamed or
+removed fails the build, or changes a literal in a way the check refuses; a field
+retyped so that the review still builds is left to the build and to a person.
 """
 
 from __future__ import annotations
 
 import re
 import tomllib
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 
 from owllib import ids, jsonschema, lintreport
@@ -78,6 +96,7 @@ CASES = "Cases.lean"
 NOTES = "NOTES.md"
 FILES = (RECORD, CASES, NOTES)
 ENCODING = "Encoding.lean"
+LOCAL = "Local.lean"
 MINIMUM = 8
 """The fewest blind cases a review holds: those that hold, in Cases.lean, with the
 mismatches that left it."""
@@ -91,14 +110,36 @@ CASE_RE = re.compile(
     r"^(?:/--(?:(?!-/).)*-/[^\S\n]*\n)?"
     r"theorem[^\S\n]+(?P<name>[^\s:]+)[^\S\n]*:"
     r"(?P<statement>.*?)"
-    r":=\s*by\s+decide(?:[^\S\n]+\+kernel)?[^\S\n]*(?:--[^\n]*)?$",
+    r":=\s*(?P<proof>by\s+(?:and_intros[^\S\n]*<;>[^\S\n]*rfl|decide(?:[^\S\n]+\+kernel)?))"
+    r"[^\S\n]*(?:--[^\n]*)?$",
     re.MULTILINE | re.DOTALL,
 )
-"""A case as Cases.lean writes it, with its doc comment and any comment after its proof: the
-only form the lint allows."""
-ONLY_SUPERSEDING = (
+"""A case as Cases.lean writes it, with its doc comment and any comment after its proof, in
+any of the forms the lint allows: `by and_intros <;> rfl`, `by decide` and
+`by decide +kernel`, each on one line, as the lint reads them. `proof` is the proof, from
+`by` to the end of its tactic."""
+LOCAL_RE = re.compile(
+    r"^structure[ \t]+Local[ \t]+where[^\n]*\n(?P<body>(?:[ \t]*\n|[ \t]+[^\n]*(?:\n|$))*)",
+    re.MULTILINE,
+)
+"""A cell's `structure Local`, its comments blanked out, with the lines under it that are blank
+or indented: its fields, and what it derives."""
+FIELD_RE = re.compile(r"^[ \t]+(?P<names>[^\s:]+(?:[ \t]+[^\s:]+)*)[ \t]*:(?!=)", re.MULTILINE)
+"""A line of a structure that declares one field or more: their names, then a colon."""
+CODE_RE = re.compile(r":=|[(){}\[\],:]|[^\s(){}\[\],:]+")
+"""A token of Lean code, outside comments and strings: `:=`, a bracket, a comma, a colon or a
+word."""
+WORD_RE = re.compile(r"\S+")
+OPENING = frozenset("({[")
+CLOSING = frozenset(")}]")
+MARKS = frozenset({*OPENING, *CLOSING, ",", ":", ":="})
+CODE = "code"
+COMMENT = "comment"
+STRING = "string"
+ALLOWED = (
     "a change to a merged review only moves the cases that no longer hold from its Cases.lean "
-    "to superseded"
+    "to superseded, and adds each field that it adds to the cell's Local to the review's "
+    "literals of Local, with the value that fromStandard gives it"
 )
 SUPERSEDING = (
     "this pull request changes a merged review: a person confirms that each case it moves to "
@@ -303,12 +344,17 @@ def case_problems(record: Record, review: Review, cell: lintreport.Cell) -> list
 
 @dataclass(frozen=True)
 class Written:
-    """A case as a Cases.lean writes it: its name, its statement on one line, and its span."""
+    """A case as a Cases.lean writes it: its name, its statement on one line, and its spans.
+
+    The case's span holds its doc comment; its proof's runs from `by` to the end of its tactic.
+    """
 
     name: str
     statement: str
     start: int
     end: int
+    proof_start: int
+    proof_end: int
 
 
 def one_line(text: str) -> str:
@@ -319,7 +365,14 @@ def one_line(text: str) -> str:
 def written_cases(text: str) -> list[Written]:
     """Return each case a Cases.lean writes, in order, read as text."""
     return [
-        Written(match["name"], one_line(match["statement"]), match.start(), match.end())
+        Written(
+            match["name"],
+            one_line(match["statement"]),
+            match.start(),
+            match.end(),
+            match.start("proof"),
+            match.end("proof"),
+        )
         for match in CASE_RE.finditer(text)
     ]
 
@@ -335,45 +388,363 @@ def lines_of(text: str) -> list[str]:
     return lines
 
 
+@dataclass(frozen=True)
+class Token:
+    """A token of Lean source: its text, its kind, and whether it begins its line."""
+
+    text: str
+    kind: str
+    first: bool
+
+    def is_code(self, *texts: str) -> bool:
+        """Say whether the token is code, and one of these texts."""
+        return self.kind == CODE and self.text in texts
+
+
+Given = tuple[str, str, tuple[str, ...]]
+"""A new field of Local that a review is given: where, the field, and its value's tokens."""
+
+
+def comment_end(text: str, start: int) -> int:
+    """Return where the comment that begins at `start` ends.
+
+    A comment of `--` ends at the end of its line, and one of `/-` after the `-/` that closes
+    it, since such comments nest.
+    """
+    if text.startswith("--", start):
+        end = text.find("\n", start)
+        return len(text) if end < 0 else end
+    depth, index = 1, start + 2
+    while index < len(text) and depth:
+        step = text[index : index + 2]
+        depth += (step == "/-") - (step == "-/")
+        index += 2 if step in ("/-", "-/") else 1
+    return index
+
+
+def string_end(text: str, start: int) -> int:
+    """Return where the string literal that begins at `start` ends, after its closing quote."""
+    index = start + 1
+    while index < len(text) and text[index] != '"':
+        index += 2 if text[index] == "\\" else 1
+    return min(index + 1, len(text))
+
+
+def segments(text: str) -> list[tuple[str, str]]:
+    """Split Lean source into its code, its comments and its string literals, in order."""
+    parts: list[tuple[str, str]] = []
+    start = index = 0
+    while index < len(text):
+        if text.startswith(("--", "/-"), index):
+            kind, end = COMMENT, comment_end(text, index)
+        elif text[index] == '"':
+            kind, end = STRING, string_end(text, index)
+        else:
+            index += 1
+            continue
+        if start < index:
+            parts.append((CODE, text[start:index]))
+        parts.append((kind, text[index:end]))
+        start = index = end
+    if start < len(text):
+        parts.append((CODE, text[start:]))
+    return parts
+
+
+def tokens(text: str) -> list[Token]:
+    """Return the tokens of Lean source, each with its kind.
+
+    Code is split at brackets, commas and colons, a string literal is one token, and a
+    comment is split into its words.
+    """
+    found: list[Token] = []
+    offset = last = 0
+    for kind, part in segments(text):
+        if kind == STRING:
+            pieces = [(0, part)]
+        else:
+            pattern = CODE_RE if kind == CODE else WORD_RE
+            pieces = [(match.start(), match.group()) for match in pattern.finditer(part)]
+        for at, piece in pieces:
+            start = offset + at
+            found.append(Token(piece, kind, not found or "\n" in text[last:start]))
+            last = start + len(piece)
+        offset += len(part)
+    return found
+
+
+def texts(found: Sequence[Token]) -> tuple[str, ...]:
+    """Return the texts of tokens, leaving out comments."""
+    return tuple(token.text for token in found if token.kind != COMMENT)
+
+
+def uncommented(text: str) -> str:
+    """Return Lean source with each comment blanked out, and its line breaks kept."""
+    return "".join(
+        re.sub(r"[^\n]", " ", part) if kind == COMMENT else part for kind, part in segments(text)
+    )
+
+
+def local_fields(text: str) -> list[str]:
+    """Return the names of the fields that a Local.lean's `structure Local` declares, in order."""
+    found = LOCAL_RE.search(uncommented(text))
+    if found is None:
+        return []
+    return [name for line in FIELD_RE.finditer(found["body"]) for name in line["names"].split()]
+
+
+def assigns(found: Sequence[Token], index: int) -> bool:
+    """Say whether the token at `index` is a word of code that `:=` follows."""
+    return (
+        found[index].kind == CODE
+        and found[index].text not in MARKS
+        and index + 1 < len(found)
+        and found[index + 1].is_code(":=")
+    )
+
+
+def value_end(found: Sequence[Token], start: int) -> int:
+    """Return where the value of a field that begins at `start` ends.
+
+    It ends before the comma or the bracket that closes around it, or before the next field
+    on a line of its own, and before any comment after it.
+    """
+    depth, index = 0, start
+    while index < len(found):
+        token = found[index]
+        if token.kind == CODE:
+            if depth == 0 and (token.text == "," or token.text in CLOSING):
+                break
+            if depth == 0 and index > start and token.first and assigns(found, index):
+                break
+            depth += (token.text in OPENING) - (token.text in CLOSING)
+        index += 1
+    while index > start and found[index - 1].kind == COMMENT:
+        index -= 1
+    return index
+
+
+def assignments(
+    found: Sequence[Token], names: Collection[str] | None = None
+) -> list[tuple[int, int]]:
+    """Return where each field that a structure instance gives begins, and where its value ends.
+
+    A field is a word that `:=` follows, inside braces, after `{` or a comma or first on its
+    line. With `names`, only the fields of those names count, and the values of the others
+    are read through, so a field given inside one of them is found too.
+    """
+    spans: list[tuple[int, int]] = []
+    braces = index = 0
+    after = ""
+    while index < len(found):
+        token = found[index]
+        if token.kind != CODE:
+            index += 1
+            continue
+        if (
+            braces > 0
+            and (token.first or after in ("{", ","))
+            and assigns(found, index)
+            and (names is None or token.text in names)
+        ):
+            end = value_end(found, index + 2)
+            spans.append((index, end))
+            index, after = end, ""
+            continue
+        braces += (token.text == "{") - (token.text == "}")
+        after = token.text
+        index += 1
+    return spans
+
+
+def without_fields(
+    found: Sequence[Token], names: Collection[str]
+) -> tuple[list[Token], list[tuple[str, tuple[str, ...]]]]:
+    """Take out each field of these names that a structure instance gives.
+
+    Each goes with its value and one comma beside it: the one after it, or else the one
+    before it. Return the tokens left, and each field taken out with its value.
+    """
+    dropped: set[int] = set()
+    taken: list[tuple[str, tuple[str, ...]]] = []
+    for start, end in assignments(found, names):
+        taken.append((found[start].text, texts(found[start + 2 : end])))
+        dropped.update(range(start, end))
+        if end < len(found) and found[end].is_code(","):
+            dropped.add(end)
+            continue
+        before = next(
+            (at for at in range(start - 1, -1, -1) if at not in dropped and found[at].kind == CODE),
+            None,
+        )
+        if before is not None and found[before].is_code(","):
+            dropped.add(before)
+    return [token for at, token in enumerate(found) if at not in dropped], taken
+
+
+def but_fields(
+    new: str, old: str, names: Collection[str]
+) -> list[tuple[str, tuple[str, ...]]] | None:
+    """Return the fields of these names that `new` gives, where it is `old` with them added.
+
+    Each comes with its value. Whitespace aside, `new` is `old` with those fields added, or
+    None is returned.
+    """
+    left, taken = without_fields(tokens(new), names)
+    kept = [(token.kind, token.text) for token in left]
+    return taken if kept == [(token.kind, token.text) for token in tokens(old)] else None
+
+
+def closing(found: Sequence[Token], start: int) -> int:
+    """Return where the bracket that opens at `start` closes, or the last token's place."""
+    depth = 0
+    for index in range(start, len(found)):
+        if found[index].kind == CODE:
+            depth += (found[index].text in OPENING) - (found[index].text in CLOSING)
+            if depth == 0:
+                return index
+    return len(found) - 1
+
+
+def standard_values(text: str) -> dict[str, tuple[str, ...]]:
+    """Return the value that an Encoding.lean's fromStandard gives each field of Local.
+
+    Only where fromStandard is written `fromStandard := fun … => { … }`, and for a value that
+    names none of the function's facts.
+    """
+    found = [token for token in tokens(text) if token.kind != COMMENT]
+    for index, token in enumerate(found):
+        if not token.is_code("fromStandard") or texts(found[index + 1 : index + 3]) != (
+            ":=",
+            "fun",
+        ):
+            continue
+        arrow = next((at for at in range(index + 3, len(found)) if found[at].is_code("=>")), None)
+        if arrow is None or arrow + 1 >= len(found) or not found[arrow + 1].is_code("{"):
+            return {}
+        facts = {
+            fact.text
+            for fact in found[index + 3 : arrow]
+            if fact.kind == CODE and fact.text not in MARKS
+        } - {"_"}
+        literal = found[arrow + 1 : closing(found, arrow + 1) + 1]
+        values: dict[str, tuple[str, ...]] = {}
+        for start, end in assignments(literal):
+            value = texts(literal[start + 2 : end])
+            if not any(
+                part == fact or part.startswith(f"{fact}.") for part in value for fact in facts
+            ):
+                values[literal[start].text] = value
+        return values
+    return {}
+
+
+def text_at(tree: Tree, path: str) -> str:
+    """Return a file of a tree as text; nothing where the tree does not hold it."""
+    return (tree.read(path) or b"").decode("utf-8", "replace")
+
+
+def new_fields(cell: str, context: Context) -> list[str]:
+    """Return the fields that the change adds to the cell's `structure Local`, in its order."""
+    path = f"{cell}/{LOCAL}"
+    before = set(local_fields(text_at(context.base_tree, path)))
+    return [name for name in local_fields(text_at(context.head_tree, path)) if name not in before]
+
+
+def value_problems(
+    given: Sequence[Given], fields: Sequence[str], review: Review, context: Context
+) -> tuple[list[str], list[str]]:
+    """Check that each new field of Local is given the value that fromStandard gives it.
+
+    A field whose value there the check cannot compare is flagged for a person.
+    """
+    standard = standard_values(text_at(context.head_tree, f"{review.cell}/{ENCODING}"))
+    problems: list[str] = []
+    flags: list[str] = []
+    for name in fields:
+        values = [(place, value) for place, field, value in given if field == name]
+        if values and name not in standard:
+            flags.append(
+                f"a person confirms that {CASES} gives the new field {name} the value the standard "
+                "question has for it: fromStandard gives it no value that the check can compare"
+            )
+            continue
+        for place, value in dict.fromkeys(values):
+            if value != standard[name]:
+                problems.append(
+                    f"{place} gives the new field {name} the value {' '.join(value)}, and "
+                    f"fromStandard gives it {' '.join(standard[name])}: a literal of Local in a "
+                    "merged review takes a new field with the value the standard question has for "
+                    "it"
+                )
+    return problems, flags
+
+
 def moved_cases(
     review: Review, added: Sequence[Mapping[str, object]], context: Context
-) -> list[str]:
-    """Check that Cases.lean lost whole cases only, and that the tables added list each."""
+) -> tuple[list[str], list[str]]:
+    """Check that Cases.lean lost whole cases and gained the new fields of Local, and no more.
+
+    Each case that left is in the tables added to superseded. Return problems and flags.
+    """
     path = f"{review.folder}/{CASES}"
-    old = (context.base_tree.read(path) or b"").decode("utf-8", "replace")
-    new = (context.head_tree.read(path) or b"").decode("utf-8", "replace")
+    old = text_at(context.base_tree, path)
+    new = text_at(context.head_tree, path)
     was, now = written_cases(old), written_cases(new)
     names = {case.name for case in now}
     gone = [case for case in was if case.name not in names]
     problems = [
-        f"{CASES} adds the case {name}: {ONLY_SUPERSEDING}"
+        f"{CASES} adds the case {name}: {ALLOWED}"
         for name in sorted(names - {case.name for case in was})
     ]
     expected = old
     for case in reversed(gone):
         expected = expected[: case.start] + expected[case.end :]
+    fields = new_fields(review.cell, context)
+    given: list[Given] = []
     if not problems and lines_of(expected) != lines_of(new):
-        problems.append(
-            f"{CASES} changes more than the cases that leave it: {ONLY_SUPERSEDING}, and rewords "
-            "none"
+        found = tokens(old)
+        clashes = sorted({found[start].text for start, _ in assignments(found, fields)})
+        problems.extend(
+            f"{CASES} gives a field {name} before this change, and this pull request adds a field "
+            f"{name} to Local: give the new field a name that {CASES} does not give"
+            for name in clashes
         )
+        inserted = but_fields(new, expected, fields) if fields and not clashes else None
+        if inserted is not None:
+            given.extend((CASES, field, value) for field, value in inserted)
+        elif not clashes:
+            gains = f" and the fields that Local gains ({', '.join(fields)})" if fields else ""
+            problems.append(
+                f"{CASES} changes more than the cases that leave it{gains}: {ALLOWED}, and "
+                "rewords none"
+            )
     listed = {str(table["case"]): table for table in added}
     for case in gone:
         table = listed.get(case.name)
         if table is None:
             problems.append(f"the case {case.name} leaves {CASES}, and superseded does not list it")
-        elif one_line(str(table["statement"])) != case.statement:
+            continue
+        statement = one_line(str(table["statement"]))
+        if statement == case.statement:
+            continue
+        inserted = but_fields(statement, case.statement, fields) if fields else None
+        if inserted is None:
             problems.append(
                 f"superseded gives the case {case.name} another statement than {CASES} wrote: "
                 f"{case.statement}"
             )
+        else:
+            place = f"superseded, for the case {case.name},"
+            given.extend((place, field, value) for field, value in inserted)
     left = {case.name for case in gone}
     problems.extend(
         f"superseded lists the case {name}, which does not leave {CASES} in this change"
         for name in listed
         if name not in left
     )
-    return problems
+    more, flags = value_problems(given, fields, review, context) if given else ([], [])
+    return problems + more, [*flags, *([SUPERSEDING] if added or not given else [])]
 
 
 def read_record(tree: Tree, review: Review) -> Record:
@@ -388,31 +759,36 @@ def read_record(tree: Tree, review: Review) -> Record:
 def superseded_problems(
     review: Review, record: Record, context: Context
 ) -> tuple[list[str], list[str]]:
-    """Check that a change to a merged review only moves cases that no longer hold to superseded."""
+    """Check that a change to a merged review only moves cases and adds the new fields of Local.
+
+    It moves the cases that no longer hold to superseded, and adds each field that it adds to
+    the cell's Local to the review's literals of Local. Return problems and flags.
+    """
     before = read_record(context.base_tree, review)
     problems: list[str] = []
     notes = f"{review.folder}/{NOTES}"
     if context.base_tree.read(notes) != context.head_tree.read(notes):
-        problems.append(f"{NOTES} changes: {ONLY_SUPERSEDING}")
+        problems.append(f"{NOTES} changes: {ALLOWED}")
     others = sorted(
         key
         for key in set(before) | set(record)
         if key != SUPERSEDED and before.get(key) != record.get(key)
     )
     if others:
-        problems.append(f"{RECORD} changes {', '.join(others)}: {ONLY_SUPERSEDING}")
+        problems.append(f"{RECORD} changes {', '.join(others)}: {ALLOWED}")
     kept, now = tables(before, SUPERSEDED), tables(record, SUPERSEDED)
     if now[: len(kept)] != kept:
-        problems.append(f"{RECORD} changes the cases superseded before: {ONLY_SUPERSEDING}")
+        problems.append(f"{RECORD} changes the cases superseded before: {ALLOWED}")
     added = now[len(kept) :]
-    problems.extend(moved_cases(review, added, context))
+    more, moved = moved_cases(review, added, context)
+    problems.extend(more)
     flags = [
         f"superseded names no pull request for the case {table['case']}: write this pull "
         "request's number in it once the pull request is open"
         for table in added
         if table["pull_request"] == 0
     ]
-    return problems, [*flags, SUPERSEDING]
+    return problems, [*flags, *moved]
 
 
 def cell_files(entries: Mapping[str, Entry], cell: str) -> dict[str, str]:

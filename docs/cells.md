@@ -592,7 +592,7 @@ def committeeVote : Step :=
 
 ## Cases
 
-A case is a theorem in `Cases.lean`, about what the cell answers, proved `by decide` or `by decide +kernel`. Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
+A case is a theorem in `Cases.lean`, about what the cell answers, proved `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation or a disjunction, `by decide` or `by decide +kernel` ([lint.md](lint.md) says why). The cells quoted here were written before `and_intros <;> rfl`, and prove their cases by `decide`. Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
 
 ```lean
 /-- A day in June 2026. -/
@@ -627,7 +627,7 @@ theorem apprentice_needs_a_person :
 - `cell.answer d f` is the outcome for the topic's facts `f`, and `.value?` is `some` answer when it is determined. It is `none` for every other outcome, so a case that says `none` does not say which: compare the outcome itself, as `cell.standard { year := 2026, month := 3, day := 1 } = ("no-city-leave", .noRule searches [])` does in Harbour City's parental leave.
 - Outside the dates the cell covers, the branch is `outside-coverage`, an undetermined answer with a gap.
 - `blockersOf`, `isPartial` and `humanPoints` say what stands in an outcome's way ([core.md](core.md)).
-- A case that compares a whole outcome, with its citations, as `(cell.standard d).2 = .determined … [s3, s3fr]`, may need `decide +kernel`: the plain `decide` can run out of recursion on long strings ([core.md](core.md#decisions-made-in-core-v0)).
+- A case that compares a whole outcome, with its citations, as `(cell.standard d).2 = .determined … [s3, s3fr]`, is proved by `and_intros <;> rfl` like any other. Under `decide` it needs `decide +kernel`, since the plain `decide` can run out of recursion on long strings ([core.md](core.md#decisions-made-in-core-v0)).
 - `Cases.lean` may declare `def` and `abbrev` as well as `theorem`, such as the date `june2026` above.
 
 The cases check wants at least 5 cases of the author's, and a case for every branch or exception that gives a determined answer: one that evaluates the cell on a date of that branch's version and names the branch, as the first-day case above does, or pins an amount the branch gives, as the standard-worker case does ([ci.md](ci.md#the-checks-that-read-the-lints-report)). Write one for the standard question, each exception and each boundary, such as the first day of each version and the day before the cell's first day. [write-cases](../skills/write-cases/SKILL.md) says which cases a cell needs beyond those, so that a change to the encoding fails one.
@@ -674,7 +674,7 @@ The review check wants at least 8 blind cases, counting those in `Cases.lean` an
 
 The reader also lists, under "Classes" in the review's `NOTES.md`, every class of person or case to which a provision gives a different answer to the topic's question, from the provisions the reader's own searches find as well as those the cell cites, with the branch that answers it, or "not encoded" where the cell has none. A class with no branch is a finding, even where the cell's notes name it, and the reader takes it up as [cross-read-cell](../skills/cross-read-cell/SKILL.md) says.
 
-Once a review is merged, its cases are built with the cell. A refresh or an amendment that makes one of them false takes it out of the review's `Cases.lean`, with its doc comment, and adds a `[[superseded]]` table for it at the end of the review's `review.toml` ([`superseded`](../tools/schemas/README.md#superseded)): its name, its statement as it stood, on one line as `owl review <cell id> --assignment <n> --score` writes it, the reason, and the pull request's number. It changes nothing else in the review and rewords no case. Such a pull request is flagged for a person, and the ledger puts the cell back at `L1` until a reviewer reads the difference. A review has no `superseded` until a later change to the cell moves one of its cases out, and only an amendment or a refresh may add it. [amend-cell](../skills/amend-cell/SKILL.md) gives the steps of an amendment.
+Once a review is merged, its cases are built with the cell. A refresh or an amendment that makes one of them false takes it out of the review's `Cases.lean`, with its doc comment, and adds a `[[superseded]]` table for it at the end of the review's `review.toml` ([`superseded`](../tools/schemas/README.md#superseded)): its name, its statement as it stood, on one line as `owl review <cell id> --assignment <n> --score` writes it, the reason, and the pull request's number. Where a refresh or an amendment adds a field to the cell's `Local`, it adds that field to each literal of `Local` in every merged review's `Cases.lean`, with the value the standard question has for it, the one the cell's `fromStandard` gives, and changes nothing else in the review: no statement, no doc comment, no other definition, no other file. The cases then say what they said, of the same person, and the build proves that they still hold. It renames, retypes and removes no field that a review's literal writes. Where a new class can be a new value of a fact the cell already has, an enumerated one, prefer that: it touches no review. Beyond the cases it moves and the fields it adds, a refresh or an amendment changes nothing in a review and rewords no case. A pull request that moves a case is flagged for a person, and the ledger puts the cell back at `L1` until a reviewer reads the difference. A review has no `superseded` until a later change to the cell moves one of its cases out, and only an amendment or a refresh may add it. [amend-cell](../skills/amend-cell/SKILL.md) gives the steps of an amendment.
 
 ## What the checks reject most often
 
@@ -693,7 +693,7 @@ Each line below is a mistake, what reports it, and what to write instead. The ru
 | An arm `\| _ => …` | `[wildcard]` "an arm answers for every case it does not name" | One arm for each constructor |
 | A period or a delegated target through a definition, such as `per := hourly` | `[literal]` | The constructor where it is used: `per := .hour`, `.delegated .below […]` |
 | A quote built from pieces, such as `"…" ++ "…"` | `[term]` and `[literal]` "`quote` of a cite is written as a string literal" | One string literal. A long one continues on the next line after a `\`, as in Harbour City's parental leave |
-| A proof such as `rfl` or `simp` | `[tactic]` | `by decide` or `by decide +kernel` |
+| A proof such as `by rfl`, `:= rfl` or `simp` | `[tactic]` or `[proof]` | `by and_intros <;> rfl`, or `by decide` or `by decide +kernel` for a case it cannot prove |
 | `cell.toml` that says another first day, topic, version or needs than `def cell` | `[toml]` | The same in both |
 | `import` of another cell | `[import]` "a cell imports `OWL.Core`, the topics, and its own files" | A need |
 | A name the cell can already see, such as `topic` | `[shadow]` | Another name |
@@ -712,7 +712,7 @@ Each line below is a mistake, what reports it, and what to write instead. The ru
 | `.noRule [] …` | parameter `made` | The searches |
 | Versions with a gap or an overlap, or a first version that does not start on the cell's first day | field `timeline` of `OWL.Cell` | Each version starting the day after the one before stops |
 
-A case that does not hold fails with "Tactic `decide` proved that the proposition … is false". Read the encoding and the text again before you change the case: either can be wrong.
+A case that does not hold fails: under `and_intros <;> rfl` with "Tactic `rfl` failed: The left-hand side … is not definitionally equal to the right-hand side", which shows the two sides of the part that does not hold, and under `decide` with "Tactic `decide` proved that the proposition … is false". Read the encoding and the text again before you change the case: either can be wrong.
 
 ### `owl check`
 

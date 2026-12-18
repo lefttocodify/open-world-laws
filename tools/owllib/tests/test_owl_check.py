@@ -140,6 +140,7 @@ class CommandLine(unittest.TestCase):
         self.assertEqual(status, cli.FAILED)
         rejected = owl_testing.LINT_REJECTED_CELL
         self.assertIn(f"{rejected}/Cases.lean:12:1: [command] a cell's file holds only", output)
+        self.assertIn(f"{rejected}/Cases.lean:21:3: [tactic] `rfl` (tacticRfl) is not", output)
         self.assertIn(f"{rejected}/Encoding.lean:31:34: [literal] `unit` of a duration", output)
         self.assertIn(f"{rejected}/cell.toml: [toml] cell.toml says", output)
 

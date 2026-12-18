@@ -38,12 +38,21 @@ class Reading(unittest.TestCase):
         rejected = lintreport.load(owl_testing.LINT_REJECTED)
         self.assertFalse(rejected.passed)
         self.assertEqual(
-            [problem.rule for problem in rejected.problems], ["command", "literal", "toml"]
+            [problem.rule for problem in rejected.problems],
+            ["command", "tactic", "literal", "toml"],
         )
         self.assertEqual(
-            rejected.problems[2].shown().split(": ")[0],
+            rejected.problems[3].shown().split(": ")[0],
             f"{owl_testing.LINT_REJECTED_CELL}/cell.toml",
         )
+
+    def test_a_case_gives_its_proof_or_none_for_a_proof_the_lint_refuses(self) -> None:
+        cell = lintreport.load(owl_testing.LINT_PASSED).cell(CELL)
+        assert cell is not None
+        self.assertEqual({case.proof for case in cell.cases}, {"decide", "decide +kernel"})
+        rejected = lintreport.load(owl_testing.LINT_REJECTED).cell(owl_testing.LINT_REJECTED_CELL)
+        assert rejected is not None
+        self.assertEqual([case.proof for case in rejected.cases], ["and_intros <;> rfl", None])
 
     def test_a_cell_is_read_with_its_indexes(self) -> None:
         cell = lintreport.load(owl_testing.LINT_PASSED).cell(CELL)
@@ -103,6 +112,12 @@ class Reading(unittest.TestCase):
         broken["cells"][0]["citations"][0]["source"] = "ZZ"
         with self.assertRaisesRegex(LintReportError, "breaks lint-report/1"):
             lintreport.parse(broken)
+        for proof in ("rfl", "and_intros <;> decide", "native_decide", ""):
+            with self.subTest(proof=proof):
+                unnamed = example()
+                unnamed["cells"][0]["cases"][0]["proof"] = proof
+                with self.assertRaisesRegex(LintReportError, "breaks lint-report/1"):
+                    lintreport.parse(unnamed)
         failing = example()
         failing["passed"] = False
         with self.assertRaisesRegex(LintReportError, "breaks lint-report/1"):

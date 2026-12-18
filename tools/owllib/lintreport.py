@@ -200,7 +200,7 @@ class Case:
 
     theorem: str
     doc: str | None
-    proof: str
+    proof: str | None
     origin: str
     review: str | None
     strings: tuple[str, ...]

@@ -37,6 +37,10 @@ YOUNG = (
     "gives this class no different answer."
 )
 READ_ONE = "{} class lines in 1 cell read against the branches of each version"
+READ_NONE = "0 class lines in 0 cells read against the branches of each version"
+CASES = f"{FOLDER}/Cases.lean"
+CONVERTED = {CASES: "-- proved by and_intros <;> rfl\n"}
+"""A change to the cases alone, as a change of proof form is."""
 
 
 def notes(*lines: str, choices: str = "- The rule has two versions.") -> str:
@@ -229,9 +233,40 @@ class Classes(owl_cells.ReportTest):
     def test_a_change_to_a_review_alone_reads_no_cell(self) -> None:
         result = self.run_check(files={f"{FOLDER}/reviews/1/NOTES.md": "# A review\n"})
         self.assertEqual(result.status, PASSED, result.problems)
-        self.assertEqual(
-            result.notes, ("0 class lines in 0 cells read against the branches of each version",)
-        )
+        self.assertEqual(result.notes, (READ_NONE,))
+
+    def merge_with_no_classes(self, *left_out: str) -> None:
+        """Put the cell on main with notes that have no "Classes", without the files named."""
+        files = {**owl_cells.CELL, NOTES: "# Notes\n", CASES: "-- proved by decide\n"}
+        kept = {path: text for path, text in files.items() if path not in left_out}
+        self.base = owl_testing.commit(self.repo, kept, "a cell merged before the rule")
+
+    def test_maintenance_of_a_merged_cells_cases_alone_reads_no_cell(self) -> None:
+        self.merge_with_no_classes()
+        result = self.run_check(files=CONVERTED, kind="maintenance")
+        self.assertEqual(result.status, PASSED, result.problems)
+        self.assertEqual(result.notes, (READ_NONE,))
+
+    def test_any_other_change_to_a_cell_reads_it(self) -> None:
+        def assert_read(result: Outcome) -> None:
+            self.assertEqual(result.status, FAILED)
+            self.assertEqual(len(result.problems), 1, result.problems)
+            self.assertIn('there is no section "## Classes"', result.problems[0])
+
+        self.merge_with_no_classes()
+        for kind in ("amendment", "refresh", None):
+            with self.subTest(kind=kind):
+                assert_read(self.run_check(files=CONVERTED, kind=kind))
+        for name in ("NOTES.md", "Encoding.lean", "Local.lean", "cell.toml"):
+            with self.subTest(also=name):
+                files = {**CONVERTED, f"{FOLDER}/{name}": "# Changed too\n"}
+                assert_read(self.run_check(files=files, kind="maintenance"))
+        with self.subTest("every cell"):
+            assert_read(self.run_check(files=CONVERTED, kind="maintenance", everything=True))
+        with self.subTest("a cell that is not on main"):
+            owl_testing.git(self.repo, "checkout", "--quiet", "--detach", f"{self.base}~1")
+            self.merge_with_no_classes(f"{FOLDER}/cell.toml")
+            assert_read(self.run_check(files=CONVERTED, kind="maintenance"))
 
     def test_all_reads_every_cell(self) -> None:
         self.base = owl_testing.commit(

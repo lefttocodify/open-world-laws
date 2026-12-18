@@ -1,6 +1,6 @@
 about = 'Puts `native_decide` on a later line of a proof.'
 check = "lint"
-message = '[tactic] a proof is `by decide` or `by decide +kernel`, and nothing else'
+message = '[tactic] a proof is `by and_intros <;> rfl`, `by decide` or `by decide +kernel`, and nothing else'
 
 [[change]]
 file = "Cases.lean"

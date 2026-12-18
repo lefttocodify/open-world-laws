@@ -16,7 +16,7 @@ A cell's files and `Interactions.lean` are held to the strict rules:
   topic's or in `leanNames`;
 - structures written out field by field, with the literal fields of `forms` written as literals;
 - match arms that each name a constructor, so no wildcard answers for cases the cell never names;
-- proofs that are `by decide` or `by decide +kernel`, and nothing else.
+- proofs that are `by and_intros <;> rfl`, `by decide` or `by decide +kernel`, and nothing else.
 
 Core, topics and queries are held to the rules that keep their syntax and their build safe: the
 commands, modifiers and attributes of the library tables, tactics from `libraryTactics`, and no
@@ -85,6 +85,42 @@ def parts (stx : Syntax) : Array Syntax :=
 /-- A term without the parentheses around it: `((.year))` is `.year`. -/
 partial def unparen (stx : Syntax) : Syntax :=
   if stx.getKind == ``Lean.Parser.Term.paren then unparen (child stx 1) else stx
+
+/-! ## Proofs -/
+
+/-- The proofs a case may take, as the lint's messages name them. -/
+def proofForms : String := "`by and_intros <;> rfl`, `by decide` or `by decide +kernel`"
+
+/-- The steps of a proof `by …`, when they are one sequence of tactics, as a line or an indented
+block writes them. -/
+def proofSteps (stx : Syntax) : Option (Array Syntax) := do
+  let seq := child stx 1
+  guard (seq.getKind == ``Lean.Parser.Tactic.tacticSeq &&
+    (child seq 0).getKind == ``Lean.Parser.Tactic.tacticSeq1Indented)
+  return parts (child (child seq 0) 0) |>.filter (fun s => !s.isAtom && s.getKind != `null)
+
+/-- The form of a proof, as the report names it: `and_intros <;> rfl`, `decide` or
+`decide +kernel`, each a single step written as it is, with nothing before it, inside it or after
+it. None for any other proof, which the lint refuses. -/
+def proofForm? (stx : Syntax) : Option String := do
+  guard (stx.getKind == ``Lean.Parser.Term.byTactic)
+  let steps ← proofSteps stx
+  guard (steps.size == 1)
+  let step := steps[0]!
+  if step.getKind == ``Lean.Parser.Tactic.«tactic_<;>_» then
+    guard ((child step 0).getKind == ``Lean.Parser.Tactic.tacticAnd_intros &&
+      (child step 2).getKind == ``Lean.Parser.Tactic.tacticRfl)
+    return "and_intros <;> rfl"
+  guard (step.getKind == ``Lean.Parser.Tactic.decide)
+  match (parts (child (child step 1) 0)).toList with
+  | [] => return "decide"
+  | [item] =>
+    let positive := child item 0
+    guard (item.getKind == ``Lean.Parser.Tactic.configItem &&
+      positive.getKind == ``Lean.Parser.Tactic.posConfigItem &&
+      (child positive 1).getId == `kernel)
+    return "decide +kernel"
+  | _ => none
 
 /-! ## Constructors written out -/
 
@@ -371,28 +407,21 @@ partial def checkFun (stx : Syntax) : CheckM Unit := do
   checkTerm (child body 3)
   modify fun s => { s with scope := { s.scope with bound := saved } }
 
-/-- Check a proof: `by decide` or `by decide +kernel`, and nothing else. -/
+/-- Check a proof: `by and_intros <;> rfl`, `by decide` or `by decide +kernel`, and nothing else.
+`proofForm?` says which proofs pass; this says why any other does not. -/
 partial def checkProof (stx : Syntax) : CheckM Unit := do
-  let wrong := "a proof is `by decide` or `by decide +kernel`, and nothing else"
-  let seq := child stx 1
-  let steps := parts (child (child seq 0) 0) |>.filter (fun s => !s.isAtom && s.getKind != `null)
-  unless seq.getKind == ``Lean.Parser.Tactic.tacticSeq &&
-      (child seq 0).getKind == ``Lean.Parser.Tactic.tacticSeq1Indented && steps.size == 1 do
+  if (proofForm? stx).isSome then return
+  let wrong := s!"a proof is {proofForms}, and nothing else"
+  let some steps := proofSteps stx | flag stx "tactic" wrong
+  unless steps.size == 1 do
     flag stx "tactic" wrong
     return
   let step := steps[0]!
   unless step.getKind == ``Lean.Parser.Tactic.decide do
     flag step "tactic" s!"{described step} is not allowed: {wrong}"
     return
-  let items := parts (child (child step 1) 0)
-  match items.toList with
-  | [] => pure ()
-  | [item] =>
-    let positive := child item 0
-    unless item.getKind == ``Lean.Parser.Tactic.configItem &&
-        positive.getKind == ``Lean.Parser.Tactic.posConfigItem &&
-        (child positive 1).getId == `kernel do
-      flag item "tactic" s!"`decide` takes no option but `+kernel`: {wrong}"
+  match (parts (child (child step 1) 0)).toList with
+  | [item] => flag item "tactic" s!"`decide` takes no option but `+kernel`: {wrong}"
   | _ => flag step "tactic" s!"`decide` takes no option but `+kernel`: {wrong}"
 
 end
@@ -569,7 +598,7 @@ def checkDeclaration (cmd : Syntax) : CheckM Unit := do
       if value.getKind == ``Lean.Parser.Command.declValSimple &&
           proof.getKind == ``Lean.Parser.Term.byTactic then
         checkValue value
-      else flag value "proof" "a case is proved by `by decide` or `by decide +kernel`"
+      else flag value "proof" s!"a case is proved by {proofForms}"
     else
       checkSignature (child decl 2) "a definition"
       checkValue (child decl 3)
