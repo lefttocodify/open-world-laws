@@ -103,7 +103,8 @@
     python3 tools/ci/jobs.py verdict --cache FOLDER --lint-report FILE
         Repeat the checks of owl check on the pull request in the event, with
         main's code and rules and the report that main's lint wrote in the Lean
-        job, take the Lean job's result from LEAN_RESULT and, on a review, the
+        job, at the pull request's own pin when it moves the pin (check_pull),
+        take the Lean job's result from LEAN_RESULT and, on a review, the
         mutation job's result and word from MUTANTS_RESULT and MUTANTS_WORD, give
         the pull request the label of the kind it declares, and set the commit
         status "verdict" on its head. The Lean job's result is not judged when
@@ -453,11 +454,28 @@ def check_pull(
 ) -> verdict.Examined:
     """Fetch the pinned mirror, then run every check of owl check on the pull request.
 
+    When the pull request moves the pin, the checks read the mirror at its pin. Its
+    texts-pin.toml is read from git as data, and only a pin of the repository of
+    main's pin is fetched, from there, with no credential, with the old pin's commit
+    and the mirror's main branch, which the hash check reads to check the move. A
+    pin of another repository is fetched from nowhere, and the hash check fails it.
+
     It also finds the build tooling the pull request changes, which leaves the Lean
     job's result unjudged.
     """
     print(environment.fetch_mirror(root, cache).detail)
-    return verdict.examine(root, request, cache=cache, lint_report=lint_report)
+    move = verdict.pin_move(root, request)
+    pinned = None
+    try:
+        repo = pin.read(root).repo
+    except pin.PinError:
+        repo = None
+    if move is not None and move.old.repo == repo:
+        step = environment.fetch_move(move, cache)
+        print(step.detail)
+        if step.ok:
+            pinned = move.new
+    return verdict.examine(root, request, cache=cache, pinned=pinned, lint_report=lint_report)
 
 
 def run_link(environ: Mapping[str, str]) -> str:

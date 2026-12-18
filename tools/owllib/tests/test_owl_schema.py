@@ -164,9 +164,11 @@ class Registry(SchemaTest):
         self.assertEqual(result.notes, ("1 declaration checked",))
 
     def test_nothing_to_check(self) -> None:
-        result = self.check({"README.md": "x\n"})
-        self.assertTrue(result.passed)
-        self.assertEqual(result.notes, ("no cell.toml or jurisdiction.toml to check",))
+        for files in ({"README.md": "x\n"}, {"docs/examples/cell.toml": "not a cell\n"}):
+            with self.subTest(files=list(files)):
+                result = self.check(files)
+                self.assertTrue(result.passed, result.problems)
+                self.assertEqual(result.notes, ("no cell.toml or jurisdiction.toml to check",))
 
 
 if __name__ == "__main__":

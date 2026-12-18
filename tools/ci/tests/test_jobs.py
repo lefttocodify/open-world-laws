@@ -10,6 +10,7 @@ import argparse
 import contextlib
 import io
 import json
+import os
 import shutil
 import sys
 import tarfile
@@ -34,14 +35,17 @@ from owllib import (
     ledger,
     ledgerjob,
     ledgerpush,
+    mirror,
     mutants,
+    pin,
+    verdict,
 )
 from owllib.checks.base import FAILED, PASSED, Outcome
 from owllib.gitdata import Repository
 from owllib.github import GitHub, GitHubError
 from owllib.lintreport import Place
 from owllib.mirror import SnapshotKey
-from owllib.tests import owl_testing
+from owllib.tests import owl_testing, owl_texts
 from owllib.tests.owl_github import BOT, REPOSITORY, FakeGitHub
 from owllib.verdict import Examined, NewReview, Request, VerdictError
 
@@ -1318,6 +1322,113 @@ class Data(Runner):
 
 
 LEDGER_FILE = "cells/ZZ/labor.minimum-wage.json"
+
+
+class VerdictPinMove(unittest.TestCase):
+    """The verdict on a pull request that moves the pin: main's code, the request's pin as data.
+
+    Main pins the first commit of a mirror's history, and the pull request pins another.
+    The checks themselves are left out: the test sees which pin they would read.
+    """
+
+    mirrors: tempfile.TemporaryDirectory[str]
+    remote: owl_texts.MirrorRepository
+    pins: dict[str, pin.Pin]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.mirrors = tempfile.TemporaryDirectory()
+        made = owl_texts.history(Path(cls.mirrors.name))
+        cls.remote, cls.pins = made.remote, made.pins
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.mirrors.cleanup()
+
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.cache = Path(folder.name) / "cache"
+        self.main = owl_testing.init(Path(folder.name) / "main")
+        self.base = owl_testing.commit(
+            self.main, {"texts-pin.toml": owl_texts.pin_text(self.pins["old"])}, "main"
+        )
+
+    def judge(self, files: Mapping[str, str]) -> tuple[pin.Pin | None, str]:
+        """Commit a pull request on main, fetch it as the verdict does, and see the pin it reads."""
+        head = owl_testing.commit(self.main, files, "the pull request")
+        owl_testing.git(self.main, "checkout", "--quiet", "--detach", self.base)
+        request = Request(12, head, "chore: move the pin\n", "zz-author", draft=False)
+        report = self.cache.parent / "lint-report.json"
+        output = io.StringIO()
+        with (
+            mock.patch.dict(os.environ, {"OWL_TEXTS_URL": self.remote.url}),
+            mock.patch.object(verdict, "examine", return_value=Examined(())) as examine,
+            contextlib.redirect_stdout(output),
+        ):
+            jobs.check_pull(self.main, request, self.cache, report)
+        examine.assert_called_once_with(
+            self.main, request, cache=self.cache, pinned=mock.ANY, lint_report=report
+        )
+        return examine.call_args.kwargs["pinned"], output.getvalue()
+
+    def moved(self, pinned: pin.Pin) -> tuple[pin.Pin | None, str]:
+        return self.judge({"texts-pin.toml": owl_texts.pin_text(pinned)})
+
+    def cached(self, name: str) -> bool:
+        return mirror.has_commit(
+            mirror.cache_repository(self.cache, owl_texts.REPO), self.pins[name].commit
+        )
+
+    def test_a_move_along_main_is_read_at_the_pull_requests_pin(self) -> None:
+        pinned, output = self.moved(self.pins["grown"])
+        self.assertEqual(pinned, self.pins["grown"])
+        old, new = self.pins["old"].commit[:12], self.pins["grown"].commit[:12]
+        self.assertIn(f"the pin moves from {old} to {new} of {owl_texts.REPO}: both", output)
+
+    def test_a_commit_off_mains_history_is_neither_fetched_nor_read(self) -> None:
+        pinned, output = self.moved(self.pins["fork"])
+        self.assertIsNone(pinned)
+        self.assertFalse(self.cached("fork"))
+        self.assertIn("is not on the main branch of", output)
+
+    def test_a_pin_of_another_repository_is_neither_fetched_nor_read(self) -> None:
+        other = pin.Pin("someone/open-world-texts", *list(vars(self.pins["grown"]).values())[1:])
+        pinned, output = self.moved(other)
+        self.assertIsNone(pinned)
+        self.assertFalse(self.cache.joinpath("texts", "someone--open-world-texts.git").exists())
+        self.assertIn("the pin names the repository someone/open-world-texts", output)
+
+    def test_a_change_that_leaves_the_pin_reads_mains(self) -> None:
+        pinned, output = self.judge({"README.md": "A change.\n"})
+        self.assertIsNone(pinned)
+        self.assertNotIn("the pin moves", output)
+        self.assertFalse(mirror.history_repository(self.cache, owl_texts.REPO).exists())
+
+    def test_a_pin_file_that_cannot_be_read_moves_nothing_here(self) -> None:
+        pinned, _ = self.judge({"texts-pin.toml": "commit = 1\n"})
+        self.assertIsNone(pinned)
+        self.assertFalse(mirror.history_repository(self.cache, owl_texts.REPO).exists())
+
+    def test_nothing_is_fetched_for_a_move_off_mains_own_repository(self) -> None:
+        other = pin.Pin("someone/open-world-texts", *list(vars(self.pins["old"]).values())[1:])
+        for mains in ("not a pin\n", owl_texts.pin_text(other)):
+            with self.subTest(mains=mains):
+                head = owl_testing.commit(
+                    self.main, {"texts-pin.toml": owl_texts.pin_text(self.pins["grown"])}, "move"
+                )
+                owl_testing.git(self.main, "checkout", "--quiet", "--detach", self.base)
+                (self.main / "texts-pin.toml").write_text(mains, encoding="utf-8")
+                request = Request(12, head, "chore: move the pin\n", "zz-author", draft=False)
+                with (
+                    mock.patch.dict(os.environ, {"OWL_TEXTS_URL": self.remote.url}),
+                    mock.patch.object(verdict, "examine", return_value=Examined(())) as examine,
+                    contextlib.redirect_stdout(io.StringIO()),
+                ):
+                    jobs.check_pull(self.main, request, self.cache, None)
+                self.assertIsNone(examine.call_args.kwargs["pinned"])
+                self.assertFalse(mirror.history_repository(self.cache, owl_texts.REPO).exists())
+                owl_testing.git(self.main, "checkout", "--quiet", "--", "texts-pin.toml")
 
 
 class Inputs(unittest.TestCase):

@@ -74,6 +74,14 @@ part gives that of each file of entries, and each snapshot entry gives that of i
 file and of its text. A reader that starts from the pin gets exactly the bytes the
 pin names, or an error, whatever it reads them from: the cache that `owl setup`
 fills, or a folder that holds a copy of the mirror.
+
+takedowns.json, texts-takedowns/1, lists every takedown, oldest first. It is not in
+the chain of hashes: the commit that holds it names it. The reader gives it, and
+every entry of each kind, for owllib.pinmove, which checks that a move of the pin
+keeps what the mirror held. That also reads the mirror's main branch, fetched with
+its whole history into a repository of its own in the cache: a pinned commit is
+fetched one commit deep, and git reads such a commit as one with no parents. Every
+fetch runs git with no credential helper, since the mirror is public.
 """
 
 from __future__ import annotations
@@ -86,7 +94,7 @@ import os
 import re
 import subprocess
 import unicodedata
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -97,6 +105,22 @@ from owllib.pin import SHA256_RE, TIME_RE, Pin
 
 MANIFEST = "manifest.json"
 MANIFEST_SCHEMA = "texts-manifest/1"
+TAKEDOWNS = "takedowns.json"
+TAKEDOWNS_SCHEMA = "texts-takedowns/1"
+MAIN = "refs/heads/main"
+"""The mirror's main branch, which every pin must name a commit of."""
+HISTORY = "texts-history"
+"""The folder of the cache that holds each mirror's main branch with its whole history."""
+NO_CREDENTIAL = ("-c", "credential.helper=")
+"""Git's options that leave out every credential helper: the mirror is public."""
+NO_UPKEEP = ("-c", "maintenance.auto=false", "-c", "gc.auto=0")
+"""Git's options that start no upkeep in the background after a fetch.
+
+The upkeep would go on writing into a repository after the command returned,
+while the caller reads it, moves it or deletes it.
+"""
+BATCH_RE = re.compile(r"(?P<blob>[0-9a-f]+) blob (?P<size>[0-9]+)")
+"""The line that `git cat-file --batch` writes before each blob it gives."""
 
 
 @dataclass(frozen=True)
@@ -379,6 +403,10 @@ class Source(Protocol):
         """Return a file's bytes, or None when there is no such file."""
         ...
 
+    def read_ahead(self, paths: Iterable[str]) -> None:
+        """Read many files at once, where that is quicker, for `read` to give."""
+        ...
+
     def describe(self) -> str:
         """Say where the files come from, for messages."""
         ...
@@ -400,20 +428,40 @@ class FolderSource:
             return None
         return target.read_bytes()
 
+    def read_ahead(self, paths: Iterable[str]) -> None:
+        """Do nothing: a file of a folder is read as quickly alone."""
+
     def describe(self) -> str:
         """Say where the files come from."""
         return f"the folder {self.root}"
 
 
+def git_command(git_dir: Path | None, *arguments: str) -> list[str]:
+    """Return a git command on a bare repository when one is named.
+
+    It runs with no credential and leaves no upkeep running when it returns.
+    """
+    return [
+        "git",
+        *NO_CREDENTIAL,
+        *NO_UPKEEP,
+        *([f"--git-dir={git_dir}"] if git_dir is not None else []),
+        *arguments,
+    ]
+
+
 def git(git_dir: Path | None, *arguments: str) -> bytes:
     """Run git, on a bare repository when one is named, and return its output.
+
+    It runs with no credential helper and never prompts for one.
 
     Raises:
         MirrorError: git failed.
     """
-    command = ["git", *([f"--git-dir={git_dir}"] if git_dir is not None else []), *arguments]
     environment = {**clean_environment(), "GIT_TERMINAL_PROMPT": "0"}
-    result = subprocess.run(command, capture_output=True, check=False, env=environment)
+    result = subprocess.run(
+        git_command(git_dir, *arguments), capture_output=True, check=False, env=environment
+    )
     if result.returncode != 0:
         message = result.stderr.decode("utf-8", "replace").strip()
         raise MirrorError(f"git {arguments[0]} failed: {message}")
@@ -428,6 +476,7 @@ class GitSource:
         self.git_dir = git_dir
         self.commit = commit
         self._blobs: dict[str, str] | None = None
+        self._ahead: dict[str, bytes] = {}
 
     def _index(self) -> dict[str, str]:
         """Map each regular file of the commit's tree to its blob."""
@@ -449,7 +498,42 @@ class GitSource:
         blob = self._index().get(check_path(path))
         if blob is None:
             return None
+        if blob in self._ahead:
+            return self._ahead.pop(blob)
         return git(self.git_dir, "cat-file", "blob", blob)
+
+    def read_ahead(self, paths: Iterable[str]) -> None:
+        """Read many files of the commit with one `git cat-file --batch`, for `read` to give.
+
+        A path that the commit does not hold as a regular file is passed over.
+
+        Raises:
+            MirrorError: git failed, or gave other than the blobs asked for.
+        """
+        index = self._index()
+        wanted = sorted({index[name] for name in map(check_path, paths) if name in index})
+        if not wanted:
+            return
+        environment = {**clean_environment(), "GIT_TERMINAL_PROMPT": "0"}
+        result = subprocess.run(
+            git_command(self.git_dir, "cat-file", "--batch"),
+            input="".join(f"{blob}\n" for blob in wanted).encode("ascii"),
+            capture_output=True,
+            check=False,
+            env=environment,
+        )
+        if result.returncode != 0:
+            message = result.stderr.decode("utf-8", "replace").strip()
+            raise MirrorError(f"git cat-file failed: {message}")
+        output, position = result.stdout, 0
+        for blob in wanted:
+            end = output.find(b"\n", position)
+            header = BATCH_RE.fullmatch(output[position:end].decode("ascii", "replace"))
+            if end < 0 or header is None or header["blob"] != blob:
+                raise MirrorError(f"git cat-file did not give the blob {blob}")
+            start, size = end + 1, int(header["size"])
+            self._ahead[blob] = output[start : start + size]
+            position = start + size + 1
 
     def describe(self) -> str:
         """Say where the files come from."""
@@ -511,6 +595,57 @@ def fetch(git_dir: Path, url: str, commit: str) -> GitSource:
     if not has_commit(git_dir, commit):
         raise MirrorError(f"{url} did not give commit {commit}")
     return GitSource(git_dir, commit)
+
+
+def history_repository(cache: Path, repo: str) -> Path:
+    """Return the bare repository in the cache that holds a mirror's main branch, whole.
+
+    It is kept apart from the pinned commits, which are fetched one commit deep: git
+    reads a commit fetched that way as one with no parents, so no ancestor of it could
+    be found there.
+    """
+    return cache / HISTORY / f"{repo.replace('/', '--')}.git"
+
+
+def fetch_main(git_dir: Path, url: str) -> str:
+    """Fetch the mirror's main branch with its whole history into `git_dir`; return its commit.
+
+    Raises:
+        MirrorError: it could not be fetched.
+    """
+    if not (git_dir / "HEAD").is_file():
+        git_dir.mkdir(parents=True, exist_ok=True)
+        git(None, "init", "--bare", "--quiet", str(git_dir))
+    git(git_dir, "fetch", "--quiet", "--no-tags", url, f"+{MAIN}:{MAIN}")
+    return git(git_dir, "rev-parse", "--verify", f"{MAIN}^{{commit}}").decode("ascii").strip()
+
+
+def is_ancestor(git_dir: Path, older: str, newer: str) -> bool:
+    """Say whether `older` is `newer` or an ancestor of it, in a repository that holds both.
+
+    Raises:
+        MirrorError: git cannot tell, as when a commit is missing.
+    """
+    environment = {**clean_environment(), "GIT_TERMINAL_PROMPT": "0"}
+    command = git_command(git_dir, "merge-base", "--is-ancestor", older, newer)
+    result = subprocess.run(command, capture_output=True, check=False, env=environment)
+    if result.returncode not in (0, 1):
+        message = result.stderr.decode("utf-8", "replace").strip()
+        raise MirrorError(f"git merge-base failed: {message}")
+    return result.returncode == 0
+
+
+def on_main(git_dir: Path, commit: str) -> bool:
+    """Say whether a commit is on the main branch that fetch_main fetched into `git_dir`.
+
+    A commit that only a fork holds, or that a rewrite of main left behind, is not.
+
+    Raises:
+        MirrorError: the main branch was not fetched into `git_dir`.
+    """
+    if not has_commit(git_dir, MAIN):
+        raise MirrorError(f"the mirror's main branch was not fetched into {git_dir}")
+    return has_commit(git_dir, commit) and is_ancestor(git_dir, commit, MAIN)
 
 
 def open_pinned(
@@ -879,6 +1014,17 @@ class Part:
 
 
 @dataclass(frozen=True)
+class Listed:
+    """An entry of any kind, as the manifest lists it: in whose part, in which file, its value."""
+
+    jurisdiction: str
+    """The jurisdiction whose part lists the file of entries."""
+    file: str
+    value: Mapping[str, object]
+    """Every field of the entry, as the JSON object of its line gives it."""
+
+
+@dataclass(frozen=True)
 class SnapshotEntry:
     """One snapshot file, as its manifest entry gives it."""
 
@@ -1130,6 +1276,36 @@ def parse_manifest(data: bytes) -> Manifest:
     return Manifest(tuple(licences), tuple(parts))
 
 
+@dataclass(frozen=True)
+class Takedown:
+    """A snapshot file whose text was taken down, as takedowns.json records it."""
+
+    path: str
+    date: str
+    reason: str
+
+
+def parse_takedowns(data: bytes) -> tuple[Takedown, ...]:
+    """Read takedowns.json, texts-takedowns/1: every takedown, oldest first.
+
+    Raises:
+        MirrorError: it is not such a document.
+    """
+    value = _object(data, TAKEDOWNS)
+    if value.get("schema") != TAKEDOWNS_SCHEMA or set(value) != {"schema", "takedowns"}:
+        raise MirrorError(f"{TAKEDOWNS} is not a {TAKEDOWNS_SCHEMA} document")
+    found: list[Takedown] = []
+    for item in _items(value, "takedowns", TAKEDOWNS):
+        where = f"{TAKEDOWNS}: a takedown"
+        _typed(item, {"path": _TEXT, "date": _TEXT, "reason": _TEXT}, where)
+        path, date = _text(item, "path"), _text(item, "date")
+        parse_snapshot_path(path)
+        if not is_date(date):
+            raise MirrorError(f"{where}: '{date}' is not a real date")
+        found.append(Takedown(path, date, _text(item, "reason")))
+    return tuple(found)
+
+
 def parse_part(data: bytes, where: str) -> Part:
     """Read a jurisdiction's part, manifest/<folder>.json, of a version the reader reads.
 
@@ -1354,6 +1530,20 @@ def parse_cut_entry(value: dict[str, object], where: str, *, version: int = 1) -
         cut_at=_text(value, "cut_at"),
         left_out=tuple(items),
     )
+
+
+def _check_entry(kind: str, value: dict[str, object], where: str, part: Part, path: str) -> None:
+    """Check a line of a file of entries against the version of its kind that its part names."""
+    if kind == "snapshots":
+        parse_snapshot_entry(value, where, version=part.snapshot_version)
+    elif kind == "norms":
+        parse_norm_entry(value, where, version=part.norm_version)
+    elif kind == "captures":
+        parse_capture_entry(value, where)
+    elif kind == "cuts":
+        parse_cut_entry(value, where, version=part.cut_version)
+    else:
+        _check_note_entry(value, where, part, path)
 
 
 def record_of(entries: Iterable[CutEntry], current: NormEntry | None) -> CutEntry | None:
@@ -1816,6 +2006,7 @@ class Mirror:
             if part is None:
                 raise MirrorError(f"{ref.path} could not be read")
             files = (*part.snapshot_files, *part.norm_files, *part.capture_files, *part.cut_files)
+            self._read_ahead((*files, *part.note_files))
             for item in files:
                 data = self._checked(item.path, item.file_sha256)
                 if data.count(b"\n") != item.entries:
@@ -1828,3 +2019,45 @@ class Mirror:
                     _check_note_entry(value, where, part, item.path)
                     count += 1
         return count
+
+    def parts(self) -> Iterator[Part]:
+        """Yield the part of every jurisdiction that manifest.json lists, in its order.
+
+        Raises:
+            MirrorError: a part is missing, malformed or does not match its hash.
+        """
+        for ref in self.manifest().jurisdictions:
+            part = self.part(ref.jurisdiction)
+            if part is None:
+                raise MirrorError(f"{ref.path} could not be read")
+            yield part
+
+    def _read_ahead(self, listed: Iterable[EntryFile]) -> None:
+        """Have the source read the files of entries it has not given yet, all at once."""
+        self.source.read_ahead([item.path for item in listed if item.path not in self._files])
+
+    def every_entry(self, kind: str) -> Iterator[Listed]:
+        """Yield every entry of one kind: snapshots, norms, captures, cuts or notes.
+
+        Each is read as the lookups of its kind read it, so one that would stop them is
+        an error here too.
+
+        Raises:
+            MirrorError: a file of entries is missing, malformed or does not match its hash.
+        """
+        parts = list(self.parts())
+        self._read_ahead(listed for part in parts for listed in part.files(kind))
+        for part in parts:
+            for listed in part.files(kind):
+                for value, where in self._file_lines(listed):
+                    _check_entry(kind, value, where, part, listed.path)
+                    yield Listed(part.jurisdiction, listed.path, value)
+
+    def takedowns(self) -> tuple[Takedown, ...]:
+        """Return the takedowns that takedowns.json records, oldest first; none without it.
+
+        Raises:
+            MirrorError: the file is not a texts-takedowns/1 document.
+        """
+        data = self.source.read(TAKEDOWNS)
+        return () if data is None else parse_takedowns(data)
