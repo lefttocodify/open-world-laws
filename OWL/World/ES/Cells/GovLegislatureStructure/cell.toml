@@ -1,6 +1,7 @@
-# Spain's structure of the legislature cell. The Constitution of 1978, articles 66, 68, 69
-# and 141 and its eighth transitional provision; and the Organic Law 5/1985 on the
-# general electoral regime, articles 161, 162 and 165.
+# Spain's structure of the legislature cell. The Constitution of 1978, articles 66, 68, 69,
+# 78 and 141 and its eighth transitional provision; the Organic Law 5/1985 on the general
+# electoral regime, articles 161, 162 and 165; the Congress's Standing Orders, article 22;
+# and the Senate's Standing Orders, articles 1, 18, 45 and 46.
 schema = "cell-toml/1"
 id = "ES:gov.legislature.structure"
 topic = "gov.legislature.structure"
