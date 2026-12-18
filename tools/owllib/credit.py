@@ -66,6 +66,15 @@ whether it raises its revision, by the same rule, with the file as main held it 
 reading merged, and works each level out again: one commit for every file it changes. A
 reading whose merge is not among main's merges stays undecided, raising nothing, and the run
 says so.
+
+A review's credit names the review's folder under the cell's reviews/, by its number, which is
+that of the issue that assigned it (ledger.REVIEW). After the readings, and before the merges,
+the run gives that number to each review's entry already in the ledger that does not name it,
+from the folder under the cell's reviews/ that the entry's merge changed: one commit for every
+file it changes. Where the merge is not among main's merges, or changed no such folder or more
+than one, or one not named by a number above zero, the entry stays without it, nothing is
+guessed, and the run says which entry and why; so does a file whose numbers would break the
+ledger's rules, which stays as it is. A second run changes nothing.
 """
 
 from __future__ import annotations
@@ -106,6 +115,8 @@ COMMENT_RE = re.compile(r"<!--.*?-->", re.DOTALL)
 NONE_RE = re.compile(r"None\b")
 AGENT_RE = re.compile(r"(?P<agent>[^()]+?)[ \t]*\((?P<model>[^()]+)\)")
 DECIDED = "ledger: say whether each dual-model reading raises its revision"
+NUMBERED = "ledger: name the folder of each review recorded without it"
+NUMBER_RE = re.compile(r"[1-9][0-9]*")
 
 
 class CreditError(Exception):
@@ -282,9 +293,9 @@ class Merging:
     agent: str | None
     model: str | None
 
-    def credit(self, role: str, *, maintainer: bool = False) -> Credit:
+    def credit(self, role: str, *, maintainer: bool = False, review: int | None = None) -> Credit:
         """Return the credit the merge brings to the account that opened it, in a role."""
-        return Credit(role, self.pull.account, self.agent, self.model, maintainer)
+        return Credit(role, self.pull.account, self.agent, self.model, maintainer, review)
 
     @property
     def words(self) -> str:
@@ -487,18 +498,55 @@ def cell_folder(merging: Merging) -> str:
     return folders.pop()
 
 
-def review_role(merging: Merging, folder: str) -> str:
+def review_folders(changes: Iterable[Change], folder: str) -> set[str]:
+    """Return the names of the folders under a cell's reviews/ whose files some changes touch."""
+    names: set[str] = set()
+    for change in changes:
+        place = scope.cell_of(change.path)
+        inner = place[1].split("/") if place is not None and place[0] == folder else []
+        if len(inner) >= scope.REVIEW_DEPTH and inner[0] == scope.REVIEWS:
+            names.add(inner[1])
+    return names
+
+
+def review_number(names: Iterable[str], folder: str) -> int | str:
+    """Return the number of the one folder a merge changed under a cell's reviews/, or why not.
+
+    `names` are the names of the folders it changed there. There must be one, named by a
+    number above zero.
+    """
+    listed = sorted(names)
+    where = f"{folder}/{scope.REVIEWS}/"
+    if not listed:
+        return f"the merge changes no folder under {where}"
+    if len(listed) > 1:
+        return f"the merge changes {len(listed)} folders under {where}: {', '.join(listed)}"
+    if NUMBER_RE.fullmatch(listed[0]) is None:
+        return f"{where}{listed[0]} is not named by a number above zero"
+    return int(listed[0])
+
+
+def review_folder(merging: Merging, folder: str) -> tuple[str, int]:
+    """Return the folder that a review's merge adds under the cell's reviews/, and its number.
+
+    Raises:
+        CreditError: the merge changes no such folder or more than one, or the folder is not
+            named by a number above zero.
+    """
+    names = review_folders(merging.changes, folder)
+    number = review_number(names, folder)
+    if isinstance(number, str):
+        raise CreditError(number)
+    return f"{folder}/{scope.REVIEWS}/{names.pop()}", number
+
+
+def review_role(merging: Merging, review: str) -> str:
     """Return the role of a review's reader: from its kind, as its review.toml gives it.
 
     Raises:
         CreditError: the record cannot be read, or gives a kind that is not a reading.
     """
-    names = {
-        place[1].split("/")[1]
-        for change in merging.changes
-        if (place := scope.cell_of(change.path))
-    }
-    path = f"{folder}/{scope.REVIEWS}/{names.pop()}/{REVIEW_FILE}"
+    path = f"{review}/{REVIEW_FILE}"
     kind = toml_at(merging.after, path).get("kind")
     role = REVIEW_ROLES.get(kind) if isinstance(kind, str) else None
     if role is None:
@@ -575,7 +623,8 @@ def review_merge(merging: Merging, cell: str, folder: str, reading: Reading) -> 
     found = exported_cell(merging, cell, reading)
     if isinstance(found, str):
         return found
-    role = review_role(merging, folder)
+    review, number = review_folder(merging, folder)
+    role = review_role(merging, review)
     maintainer = role == ledger.SECOND_MODEL and is_maintainer(
         merging.pull.account.login, merging.before
     )
@@ -585,7 +634,7 @@ def review_merge(merging: Merging, cell: str, folder: str, reading: Reading) -> 
         merging.pull.commit,
         merging.pull.merged_at,
         texts_commit(merging.after),
-        (merging.credit(role, maintainer=maintainer),),
+        (merging.credit(role, maintainer=maintainer, review=number),),
         settles=bool(found["trust"]["settles"]),
     )
 
@@ -735,12 +784,16 @@ def record(files: Mapping[str, Record], merges: Sequence[Placed], reading: Readi
 
 @dataclass(frozen=True)
 class Decided:
-    """What a run decided of the dual-model readings that did not say whether they raise a level."""
+    """What a run decided of the entries that the ledger recorded before a rule.
+
+    They are the dual-model readings that did not say whether they raise a level, or the
+    reviews that did not name their folder.
+    """
 
     files: dict[str, Record] = field(default_factory=dict)
     """Each ledger file it changed, by path, as the decisions leave it."""
     lines: list[str] = field(default_factory=list)
-    """What it decided for each reading, and each it could not decide, and why."""
+    """What it decided for each entry, and each it could not decide, and why."""
 
 
 def decide_readings(
@@ -788,6 +841,65 @@ def decide_readings(
     return done
 
 
+def numbered_review(
+    entry: Mapping[str, Any], folder: str, bases: Mapping[str, str], repository: Repository
+) -> int | str:
+    """Return the number of the folder that a review's merge added, or why it is not certain.
+
+    The merge is the one whose commit the entry names. It must be one of main's merges, whose
+    base `bases` holds, and change exactly one folder under the cell's reviews/, named by a
+    number above zero.
+    """
+    base = bases.get(entry["commit"])
+    if base is None:
+        return "its merge is not among main's merges"
+    return review_number(review_folders(repository.changes(base, entry["commit"]), folder), folder)
+
+
+def number_reviews(
+    files: Mapping[str, Record], merges: Sequence[Placed], repository: Repository
+) -> Decided:
+    """Name the folder of each review's entry in the ledger that does not name it.
+
+    The folder is the one under the cell's reviews/ that the entry's merge changed, as main's
+    history gives it (`numbered_review`). An entry whose folder cannot be read for certain is
+    left as it is, and so is every entry of a file that the numbers would make break a rule.
+    Nothing is guessed: each line says what an entry was given, or why it was given nothing.
+
+    Raises:
+        GitError: git could not read main's history.
+    """
+    bases = {merge.pull.commit: merge.base for merge in merges}
+    done = Decided()
+    for path, record in sorted(files.items()):
+        unnamed = ledger.unnumbered_reviews(record) if path.startswith(f"{ledger.FOLDER}/") else []
+        if not unnamed:
+            continue
+        folder = ids.cell_folder(record["cell"])
+        numbers: dict[str, int] = {}
+        lines: list[str] = []
+        for entry in unnamed:
+            what = f"{record['cell']}, the {entry['role']} entry of {entry['commit'][:12]}"
+            found = numbered_review(entry, folder, bases, repository)
+            if isinstance(found, str):
+                lines.append(f"{what}: {found}, so it names none")
+            else:
+                numbers[entry["commit"]] = found
+                lines.append(f"{what}: {scope.REVIEWS}/{found}")
+        try:
+            after = ledger.reviews_numbered(record, numbers)
+        except LedgerError as error:
+            done.lines.append(
+                f"{record['cell']}: the folders its reviews' merges changed would break a rule, "
+                f"so none is named: {error}"
+            )
+            continue
+        done.lines.extend(lines)
+        if after != record:
+            done.files[path] = after
+    return done
+
+
 @dataclass(frozen=True)
 class Written:
     """What a run wrote on the local ledger branch: where it started and ended, and why."""
@@ -799,16 +911,19 @@ class Written:
     result: Result
     readings: list[str] = field(default_factory=list)
     """What it decided of the dual-model readings that did not say whether they raise a level."""
+    reviews: list[str] = field(default_factory=list)
+    """What it named of the folders of the reviews whose entries did not name them."""
 
 
 def write(
     root: Path, merges: Sequence[Placed], reading: Reading, *, dry_run: bool = False
 ) -> Written | None:
-    """Record the firsts, the readings' decisions and the merges, on the local ledger branch.
+    """Record the firsts, the decisions on earlier entries and the merges on the ledger branch.
 
     Each is one commit: the firsts the board shows, then each dual-model reading that does
-    not say whether it raises its revision decided, then each merge. It returns None when
-    the checkout has no ledger branch. A dry run commits nothing.
+    not say whether it raises its revision decided, then the folder of each review whose
+    entry does not name it, then each merge. It returns None when the checkout has no ledger
+    branch. A dry run commits nothing.
 
     Raises:
         LedgerError: a file of the branch breaks a rule, or git failed.
@@ -841,11 +956,17 @@ def write(
         files = {**files, **decided.files}
         if not dry_run:
             ledger.commit(root, decided.files, DECIDED)
+    numbered = number_reviews(files, merges, reading.repository)
+    if numbered.files:
+        files = {**files, **numbered.files}
+        if not dry_run:
+            ledger.commit(root, numbered.files, NUMBERED)
     result = record(files, merges, reading)
     if not dry_run:
         for done in result.recorded:
             ledger.commit(root, {done.path: done.record}, done.message)
-    return Written(base, ledger.tip(root) or base, firsts, result, decided.lines)
+    tip = ledger.tip(root) or base
+    return Written(base, tip, firsts, result, decided.lines, numbered.lines)
 
 
 def summary(written: Written) -> str:
@@ -860,6 +981,8 @@ def summary(written: Written) -> str:
         f"- Firsts: {written.firsts}",
         f"- Dual-model readings to decide: {len(written.readings)}",
         *(f"  - {line}" for line in written.readings),
+        f"- Reviews whose folder to name: {len(written.reviews)}",
+        *(f"  - {line}" for line in written.reviews),
         f"- Recorded: {len(result.recorded)}",
         *(f"  - {done.message.removeprefix('ledger: ')}" for done in result.recorded),
         f"- Left out: {len(result.left)}",

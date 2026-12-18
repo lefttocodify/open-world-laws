@@ -33,7 +33,7 @@ OPTIONAL = {
     "#/$defs/board_cell": {"rests_on"},
     "#/$defs/trust": {"settles", "rests_on"},
     "#/$defs/source": {"first_published", "requested_by"},
-    "#/$defs/contributor": {"raises"},
+    "#/$defs/contributor": {"raises", "review"},
 }
 
 # Keywords whose values are schemas that declare data. The conditional keywords (if, then,
