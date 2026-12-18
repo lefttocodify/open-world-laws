@@ -11,7 +11,9 @@ has its module in OWL/Topics/; and the cell does not need itself.
 
 A jurisdiction.toml sits in the folder its id maps to; each relation names another
 registered jurisdiction; and each publisher's licence is one the pinned mirror
-accepts. The quotes that relations rest on are the quote check's to read.
+accepts. So a change that moves the pin has every jurisdiction.toml checked, at the
+new pin, with the declarations it touches. The quotes that relations rest on are the
+quote check's to read.
 """
 
 from __future__ import annotations
@@ -31,20 +33,30 @@ CONTRACTS = {
     ids.REGISTRY_FILE: "tools/schemas/jurisdiction.schema.json",
 }
 WORLD_PREFIX = f"{ids.WORLD}/"
+REGISTRY_SUFFIX = f"/{ids.REGISTRY_FILE}"
 
 Document = Mapping[str, object]
 
 
 def targets(context: Context) -> list[str]:
-    """Return the declarations to check: those the change touches, or all with --all."""
+    """Return the declarations to check: those the change touches, or all with --all.
+
+    A change that moves the pin adds every jurisdiction.toml, whose licences the mirror
+    must accept at the new pin.
+    """
+    tree = context.head_tree
     if context.everything:
-        paths = context.head_tree.files(ids.WORLD)
+        paths = tree.files(ids.WORLD)
     else:
         paths = [change.path for change in context.changes if change.status != "D"]
+        if context.moves_pin:
+            paths += [path for path in tree.files(ids.WORLD) if path.endswith(REGISTRY_SUFFIX)]
     return sorted(
-        path
-        for path in paths
-        if path.startswith(WORLD_PREFIX) and path.rpartition("/")[2] in CONTRACTS
+        {
+            path
+            for path in paths
+            if path.startswith(WORLD_PREFIX) and path.rpartition("/")[2] in CONTRACTS
+        }
     )
 
 

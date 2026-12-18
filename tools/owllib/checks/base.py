@@ -120,6 +120,16 @@ class Context:
         return self.repository.changes(self.base, self.head)
 
     @cached_property
+    def moves_pin(self) -> bool:
+        """Say whether the change touches texts-pin.toml, and so moves the text mirror's pin.
+
+        Then the quote, review and schema checks read every citation, review and
+        registry entry at the new pin, not only those the change touches: a quote
+        that the change leaves alone can fail there.
+        """
+        return any(change.path == pin.PIN_FILE for change in self.changes)
+
+    @cached_property
     def base_tree(self) -> Tree:
         """The files as they were before the change."""
         return self.repository.tree(self.base)

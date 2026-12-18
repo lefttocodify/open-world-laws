@@ -5,6 +5,10 @@ and its cases, take it from the lint's report (owllib.lintreport), so that one
 program alone reads Lean syntax. They check each cell folder whose files the change
 adds, modifies or deletes, as long as the folder still holds a file, and each
 Interactions.lean the change adds or modifies; with --all, every one in the tree.
+A check that reads the mirror asks for every one when the change moves the pin, and
+then for every one the report describes too: the lint read the change on top of its
+base as that is now, with the cells merged since the change left it, and the new pin
+will be theirs.
 """
 
 from __future__ import annotations
@@ -21,24 +25,30 @@ NO_RULE = frozenset({"no-rule", "searched"})
 a checklist found absent by searching."""
 
 
-def folders(context: Context) -> list[str]:
-    """Return the folders of the cells to check, sorted."""
+def folders(context: Context, *, every: bool = False) -> list[str]:
+    """Return the folders of the cells to check, sorted: every one with --all or `every`."""
     tree = context.head_tree
-    paths = tree.entries if context.everything else [change.path for change in context.changes]
+    whole = context.everything or every
+    paths = tree.entries if whole else [change.path for change in context.changes]
     found = {place[0] for path in paths if (place := cell_of(path)) is not None}
     return sorted(folder for folder in found if tree.has_folder(folder))
 
 
-def read(context: Context) -> tuple[list[lintreport.Cell], list[str]]:
+def read(context: Context, *, every: bool = False) -> tuple[list[lintreport.Cell], list[str]]:
     """Return what the lint read in each cell to check, and a problem for each it left out.
+
+    With `every`, each cell of the tree is checked, as with --all, and each one that
+    the report alone describes.
 
     Raises:
         lintreport.LintReportError: there is no valid report, and none could be made.
     """
-    wanted = folders(context)
-    if not wanted:
+    wanted = folders(context, every=every)
+    if not wanted and not every:
         return [], []
     report = context.lint()
+    if every:
+        wanted = sorted({*wanted, *(cell.folder for cell in report.cells)})
     found: list[lintreport.Cell] = []
     problems: list[str] = []
     for folder in wanted:
@@ -56,19 +66,25 @@ def is_interactions(path: str) -> bool:
 
 
 def interactions(
-    context: Context,
+    context: Context, *, every: bool = False
 ) -> tuple[list[lintreport.InteractionsFile], list[str]]:
     """Return what the lint read in each Interactions.lean to check, and what it left out.
+
+    With `every`, each one of the tree is checked, as with --all, and each one that the
+    report alone describes.
 
     Raises:
         lintreport.LintReportError: there is no valid report, and none could be made.
     """
     tree = context.head_tree
-    paths = tree.entries if context.everything else [change.path for change in context.changes]
+    whole = context.everything or every
+    paths = tree.entries if whole else [change.path for change in context.changes]
     wanted = sorted({path for path in paths if is_interactions(path) and tree.exists(path)})
-    if not wanted:
+    if not wanted and not every:
         return [], []
     report = {item.file: item for item in context.lint().interactions}
+    if every:
+        wanted = sorted({*wanted, *report})
     found = [report[path] for path in wanted if path in report]
     problems = [
         f"{path}: the lint's report says nothing about this file"

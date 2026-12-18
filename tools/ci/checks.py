@@ -13,17 +13,23 @@
         BASE (the merge base of BASE and HEAD), as owllib.buildplan plans it with
         the imports the commit's own audit program reads; a commit whose program
         cannot read them, or that changes the build tooling, is built whole. The
-        plan of each commit is printed and added to the run summary. With --image
-        the Lean steps run in that container image, with no network; without it,
-        `lake exe owl-audit lint`, `lake build --wfail`, `lake exe owl-audit
-        kernel`, `lake exe owl-audit axioms` and `lake exe owl-audit code` run on
-        this machine.
+        plan of each commit is printed and added to the run summary. A commit
+        whose change from there moves the text mirror's pin also runs the checks
+        that read the mirror, schema, hash, quote and review, at the pin it names,
+        over every registry entry, cell and review, with the report its Lean lint
+        wrote; the mirror is fetched into a cache of the replay's own, and the
+        kind is the one the event's description declares. With --image the Lean
+        steps run in that container image, with no network; without it, `lake exe
+        owl-audit lint`, `lake build --wfail`, `lake exe owl-audit kernel`, `lake
+        exe owl-audit axioms` and `lake exe owl-audit code` run on this machine.
 
     python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER] [--lint-report FILE]
         Run owl check on the pull request of the event, as the check stage does: for
         the kind its description declares, from where it left its base to its head,
         against the pinned mirror, which it fetches into the cache first, or reads
-        from a checkout of it with --mirror. What the lint found comes from the
+        from a checkout of it with --mirror. When the pull request moves the pin,
+        it also fetches the old pin's commit and the mirror's main branch, which
+        the hash check reads to check the move. What the lint found comes from the
         report the build job wrote, with --lint-report; without it, the lint runs
         here. It reads the pull request from the event file GitHub writes,
         GITHUB_EVENT_PATH.
@@ -46,7 +52,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from owllib import buildplan, cli, compiled, environment, verdict
+from owllib import buildplan, cli, compiled, environment, pin, verdict
 from owllib import checks as owl_checks
 from owllib.checks.base import Context
 from owllib.gitdata import GitError, Repository, clean_environment
@@ -65,6 +71,11 @@ IMPORTS_SOURCE = "OWL/Audit/Imports.lean"
 IMPORTS = ("lake", "exe", AUDIT_PROGRAM, "imports")
 # Where the container sees the folder of a commit's plan.
 PLAN_MOUNT = "/plan"
+LINT_REPORT = "lint-report.json"
+CACHE = "owl-cache"
+"""The folder of the replay's own that holds the text mirror, beside each commit's tree."""
+MIRROR_CHECKS = ("schema", "hash", "quote", "review")
+"""The checks that read the text mirror, which a commit that moves the pin runs at its pin."""
 
 Runner = Callable[[Sequence[str], Path], int]
 
@@ -270,15 +281,53 @@ def build_and_read(
     return []
 
 
-def check_tree(
-    root: Path, image: str | None, runner: Runner = run, base: str | None = None
+def moves_pin(root: Path, base: str | None) -> bool:
+    """Say whether the commit checked out in `root` moves the pin, from `base`."""
+    if base is None:
+        return False
+    repository = Repository(root)
+    changes = repository.changes(base, repository.resolve("HEAD"))
+    return any(change.path == pin.PIN_FILE for change in changes)
+
+
+def mirror_checks(
+    root: Path, base: str, report: Path, cache: Path, kind: str | None = None
+) -> list[str]:
+    """Run the checks that read the mirror on the commit in `root`, at the pin it names.
+
+    The commit's change from `base` moves the pin, so the checks read every registry
+    entry, cell and review there, and the hash check reads the move. The pinned
+    commits and the mirror's main branch are fetched into `cache` first. Return what
+    failed.
+    """
+    repository = Repository(root)
+    head = repository.resolve("HEAD")
+    print(environment.fetch_mirror(root, cache).detail)
+    if step := environment.fetch_for_move(repository, base, head, cache):
+        print(step.detail)
+    context = Context(root, repository, base, head, kind=kind, cache=cache, lint_report=report)
+    if cli.report(owl_checks.run(context, MIRROR_CHECKS)) != 0:
+        return ["checks at the pin"]
+    return []
+
+
+def check_tree(  # noqa: PLR0913  (each is one input of the replay of a commit)
+    root: Path,
+    image: str | None,
+    runner: Runner = run,
+    base: str | None = None,
+    *,
+    cache: Path | None = None,
+    kind: str | None = None,
 ) -> list[str]:
     """Run the lint, the unit tests, the Lean lint, the build and its re-check in one checkout.
 
     The Lean lint reads the Lean files before anything builds them, and the build
     runs only once it passed, as the commit's plan says (plan_commit, from `base`).
-    After a build that passed, the build is read as data (build_and_read). Return
-    what failed.
+    After a build that passed, the build is read as data (build_and_read). Given a
+    cache, a commit that moves the pin from `base` has its Lean lint write a report,
+    and the checks that read the mirror run at its pin with it (mirror_checks).
+    Return what failed.
     """
     failed: list[str] = []
     if runner(LINT, root) != 0:
@@ -287,14 +336,22 @@ def check_tree(
     if not has_lake_package(root):
         print("::notice::No Lake package at this commit, so there is nothing to build.")
         return failed
-    if has_lint(root) and runner(build_command(root, image, LEAN_LINT), root) != 0:
-        return [*failed, "Lean lint"]
+    moved = cache is not None and has_lint(root) and moves_pin(root, base)
     with tempfile.TemporaryDirectory(prefix="plan-") as temporary:
         folder = Path(temporary)
+        if has_lint(root):
+            written = f"{PLAN_MOUNT if image else folder}/{LINT_REPORT}"
+            lint = (*LEAN_LINT, "--report", written) if moved else LEAN_LINT
+            mounts = (f"{folder}:{PLAN_MOUNT}",) if moved else ()
+            if runner(build_command(root, image, lint, mounts), root) != 0:
+                return [*failed, "Lean lint"]
         plan = plan_commit(root, base, image, runner, folder)
         if plan is None:
             return [*failed, "build plan"]
-        return [*failed, *build_and_read(root, image, runner, plan, folder)]
+        failed.extend(build_and_read(root, image, runner, plan, folder))
+        if moved and base is not None and cache is not None:
+            failed.extend(mirror_checks(root, base, folder / LINT_REPORT, cache, kind))
+        return failed
 
 
 def range_base(root: Path, revisions: str) -> str | None:
@@ -312,8 +369,18 @@ def range_base(root: Path, revisions: str) -> str | None:
         return None
 
 
-def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) -> int:
-    """Check every commit of a range on its own and return the number that failed."""
+def replay(
+    root: Path,
+    revisions: str,
+    image: str | None,
+    runner: Runner = run,
+    kind: str | None = None,
+) -> int:
+    """Check every commit of a range on its own and return the number that failed.
+
+    The commits share a cache for the text mirror, which a commit that moves the pin
+    fetches, and are checked as the kind given.
+    """
     commits = git(root, "rev-list", "--reverse", revisions).split()
     if not commits:
         print(f"::notice::No commits in {revisions}; nothing to replay.")
@@ -334,7 +401,8 @@ def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) 
             try:
                 print(f"::group::{commit[:12]} {subject}")
                 add_to_summary(f"#### {commit[:12]} {subject}\n")
-                failed = check_tree(tree, image, runner, base)
+                cache = Path(temporary) / CACHE
+                failed = check_tree(tree, image, runner, base, cache=cache, kind=kind)
                 print("::endgroup::")
             finally:
                 git(root, "worktree", "remove", "--force", str(tree))
@@ -344,6 +412,19 @@ def replay(root: Path, revisions: str, image: str | None, runner: Runner = run) 
             else:
                 print(f"{commit[:12]} {subject}: passed")
     return failures
+
+
+def event_kind(environ: Mapping[str, str]) -> str | None:
+    """Return the kind that the description of the event's pull request declares, if any.
+
+    None where GITHUB_EVENT_PATH names no event that holds a pull request.
+    """
+    try:
+        event = json.loads(Path(environ["GITHUB_EVENT_PATH"]).read_text(encoding="utf-8"))
+        body = event["pull_request"].get("body") or ""
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return None
+    return verdict.declared_kind(str(body))[0]
 
 
 def check_pull(
@@ -367,6 +448,8 @@ def check_pull(
     kind, declared = verdict.declared_kind(str(body))
     if mirror is None:
         print(environment.fetch_mirror(root, cache).detail)
+        if step := environment.fetch_for_move(repository, base, head, cache):
+            print(step.detail)
     print(f"Kind: {kind}" + ("" if declared else ", since the description declares none"))
     context = Context(
         root,
@@ -404,7 +487,8 @@ def main(argv: list[str] | None = None) -> int:
         return check_pull(
             root, os.environ, arguments.cache, arguments.mirror, arguments.lint_report
         )
-    return 1 if replay(root, arguments.revisions, arguments.image) else 0
+    kind = event_kind(os.environ)
+    return 1 if replay(root, arguments.revisions, arguments.image, kind=kind) else 0
 
 
 if __name__ == "__main__":
