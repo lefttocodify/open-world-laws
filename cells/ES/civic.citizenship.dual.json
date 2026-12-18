@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:civic.citizenship.dual",
   "level": "L1",
-  "revision": 1,
-  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T22:05:17Z",
+  "revision": 2,
+  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
+  "last_checked": "2026-12-18T02:21:37Z",
   "review_due": null,
   "revisions": [
     {
@@ -139,6 +139,159 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "62790c60afede2307587912d6906a110fdb8d008",
+      "merged_at": "2026-12-18T02:21:37Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "The standard question's answer does not change in any version. From 1 October 2015 its general branch is `wording-2015`, which gives the same three parts as `wording-2003` and cites article 23 as worded that day. A case holds the two to mean the same.\n\nThese answers change, each from the general branch, because the cell now encodes the class:\n\n| Days | Class (fact) | Before | After |\n| --- | --- | --- | --- |\n| Every version | Spain at war (`war`) | the general answer | `acquiring` `keeps`, `at-war` |\n| Every version | a citizen under eighteen, not emancipated (`minor`) | the general answer | `keeps`, `under-eighteen` until 18 August 1982, then `not-emancipated` |\n| Every version | a citizen living in Spain (`home`) | the general answer | `keeps`, `under-three-years-abroad` until 6 January 1991, then `living-in-spain` |\n| Every version | a country with a treaty (`treaty`) | the general answer | undetermined on the treaty (`gap`) where the Code would take the nationality or ask the renunciation; `keeps` from 1982 to 1991 |\n| Every version | a country with a particular link (`linked`) | the general answer | `acquiring` undetermined, `human` |\n| Every version | a Spaniard not of origin with a listed, treaty or linked country (`derived`) | the listed country's answer, for a listed one | the general rule for the loss, or the agreements' or treaty's `gap`; `not-of-origin` |\n| 1978 to 1982 | an emancipated citizen under eighteen (`emancipated`); one without three years abroad (`recent`); a man in active military service (`conscript`) | undetermined, two `fact` blockers | `keeps` |\n| 1978 to 1982 | a child to whom a naturalisation extends (`extended`) | `naturalising` `true` | undetermined, `human` |\n| 1982 to 1991 | one without three years abroad (`recent`) | undetermined, `fact` and `human` | `keeps` |\n| 1982 to 1991 | one who emigrated (`emigrant`) | undetermined, `fact` and `human` | `losesUnless` |\n| 1991 onwards | a foreign national under fourteen (`young`) | `naturalising` `true` | `false` |\n| 1991 to 2003 | one who uses only the foreign nationality (`exclusive`) | `fromBirth` `true` | `false`; `true` while Spain is at war |\n| 1 October 2015 onwards | a Sephardic person originating from Spain (`sephardic`) | `naturalising` `true` | `false` |\n\nFor a listed country alone each version answers as before, and from 1 October 2015 its branch cites article 23 as worded that day.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-19",
+          "version": "1978-11-17",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-20",
+          "version": "1982-08-19",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-22",
+          "version": "1975-05-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-22",
+          "version": "1982-08-19",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-23",
+          "version": "1975-05-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-23",
+          "version": "1982-08-19",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-23",
+          "version": "1991-01-07",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-23",
+          "version": "2003-01-09",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-23",
+          "version": "2015-10-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-24",
+          "version": "1991-01-07",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1889-4763/articulo-24",
+          "version": "2003-01-09",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:07Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-11",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-96",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/disposicion-derogatoria",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -153,6 +306,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "62790c60afede2307587912d6906a110fdb8d008",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-18",
       "withdrawn": null
     }
   ],
