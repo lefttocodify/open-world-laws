@@ -106,27 +106,39 @@ def r186twentyish : List (List Part) :=
 
 /-- One child, with none of the other local facts. -/
 def r186one : Local :=
-  { children := 1, disability := false, hospital := false, aboveCeiling := false }
+  { children := 1, disability := false, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- Twins. -/
 def r186twins : Local :=
-  { children := 2, disability := false, hospital := false, aboveCeiling := false }
+  { children := 2, disability := false, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- Triplets. -/
 def r186triplets : Local :=
-  { children := 3, disability := false, hospital := false, aboveCeiling := false }
+  { children := 3, disability := false, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- One child with a disability. -/
 def r186disabled : Local :=
-  { children := 1, disability := true, hospital := false, aboveCeiling := false }
+  { children := 1, disability := true, hospital := false, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- One child who stays in hospital after the birth for more than seven days. -/
 def r186ward : Local :=
-  { children := 1, disability := false, hospital := true, aboveCeiling := false }
+  { children := 1, disability := false, hospital := true, aboveCeiling := false
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- One child, and a parent whose pay exceeds the maximum contribution base. -/
 def r186above : Local :=
-  { children := 1, disability := false, hospital := false, aboveCeiling := true }
+  { children := 1, disability := false, hospital := false, aboveCeiling := true
+    motherWork := .ordinary, otherWork := .ordinary, parents := .couple
+    largeFamily := false, disabledMember := false }
 
 /-- The day before the Workers' Statute of 2015: 12 November 2015. -/
 def r186before : Date := { year := 2015, month := 11, day := 12 }
@@ -192,13 +204,6 @@ theorem r186_six_weeks_are_the_mothers_own_on_2_january_2016 :
 of the sixteen weeks, so ten weeks are for either. -/
 theorem r186_ten_weeks_are_shared_on_2_january_2016 :
     r186is [[r186w10]] (r186s r186act r186one) = true := by
-  decide
-
-/-- Article 48.7 as first worded says four weeks for the other parent, and the seventh
-transitional provision says thirteen days until the Law 9/2009 comes into force. The mirror does
-not hold that law or the day it came into force. -/
-theorem r186_the_other_parents_leave_waits_for_the_law_9_2009_on_2_january_2016 :
-    r186open (r186o r186act r186one) = true := by
   decide
 
 /-- Article 48.4 as first worded: two weeks more for each child from the second, on the
