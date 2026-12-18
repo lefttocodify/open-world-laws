@@ -25,102 +25,162 @@ def later : Date := { year := 2026, month := 6, day := 1 }
 /-- The standard applicant, in Spain regularly. -/
 def resident : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := true, unmet := false, threat := false }
+    training := false, inSpain := true, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- Three years of experience exactly, with no degree, vocational training or business school. -/
 def experienced : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 3, hasDegree := false, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- Two years of experience, with no degree, vocational training or business school. -/
 def novice : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 2, hasDegree := false, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- Two years of experience and a university degree. -/
 def graduate : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 2, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- Two years of experience and vocational training or a business school, with no degree. -/
 def trained : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 2, hasDegree := false, meetsIncome := true
-    training := true, inSpain := false, unmet := false, threat := false }
+    training := true, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- A graduate of two years' experience, two months of remote work and a report of a threat. -/
 def doubtful : Local :=
   { age := 35, monthsRemote := 2, yearsExperience := 2, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := true }
+    training := false, inSpain := false, unmet := false, threat := true
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- A graduate of two years' experience, in Spain regularly, with a report of a threat. -/
 def doubtfulResident : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 2, hasDegree := true, meetsIncome := true
-    training := false, inSpain := true, unmet := false, threat := true }
+    training := false, inSpain := true, unmet := false, threat := true
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- A graduate of two years' experience, aged 17. -/
 def young : Local :=
   { age := 17, monthsRemote := 12, yearsExperience := 2, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- A graduate of two years' experience, aged 18. -/
 def graduateEighteen : Local :=
   { age := 18, monthsRemote := 12, yearsExperience := 2, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- A graduate of two years' experience, with three months of remote work. -/
 def graduateQuarter : Local :=
   { age := 35, monthsRemote := 3, yearsExperience := 2, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, aged 17. -/
 def minor : Local :=
   { age := 17, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, aged 18. -/
 def adult : Local :=
   { age := 18, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, with an income below the minimum. -/
 def poor : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := false
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, failing a requirement the topic's facts do not give. -/
 def failing : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := true, threat := false }
+    training := false, inSpain := false, unmet := true, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, with two months of remote work. -/
 def recent : Local :=
   { age := 35, monthsRemote := 2, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, with two months of remote work, in Spain regularly. -/
 def recentResident : Local :=
   { age := 35, monthsRemote := 2, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := true, unmet := false, threat := false }
+    training := false, inSpain := true, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, with two months of remote work and a report of a threat. -/
 def recentFlagged : Local :=
   { age := 35, monthsRemote := 2, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := true }
+    training := false, inSpain := false, unmet := false, threat := true
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, with three months of remote work. -/
 def quarter : Local :=
   { age := 35, monthsRemote := 3, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := false }
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, with a report of a threat. -/
 def flagged : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := false, unmet := false, threat := true }
+    training := false, inSpain := false, unmet := false, threat := true
+    citizen := false, beneficiary := false, agreement := false }
 
 /-- The standard applicant, in Spain regularly, with a report of a threat. -/
 def flaggedResident : Local :=
   { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
-    training := false, inSpain := true, unmet := false, threat := true }
+    training := false, inSpain := true, unmet := false, threat := true
+    citizen := false, beneficiary := false, agreement := false }
+
+/-- The standard applicant, a citizen of the European Union. -/
+def european : Local :=
+  { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := true, beneficiary := false, agreement := false }
+
+/-- A citizen of the Union aged 17, with two years of experience and no degree, in Spain, failing
+a requirement and with a report of a threat: every other exception's facts. -/
+def europeanMinor : Local :=
+  { age := 17, monthsRemote := 2, yearsExperience := 2, hasDegree := false, meetsIncome := false
+    training := false, inSpain := true, unmet := true, threat := true
+    citizen := true, beneficiary := true, agreement := true }
+
+/-- The standard applicant, in Spain regularly, a citizen of the Union. -/
+def europeanResident : Local :=
+  { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
+    training := false, inSpain := true, unmet := false, threat := false
+    citizen := true, beneficiary := false, agreement := false }
+
+/-- The standard applicant, to whom the law of the Union applies as a beneficiary of the rights of
+free movement and residence, in the words of article 61.2 until 9 May 2023, and no more. -/
+def beneficiaryApplicant : Local :=
+  { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := true, agreement := false }
+
+/-- The standard applicant, with rights of free movement equivalent to those of the citizens of the
+Union under agreements, in the words of article 61.2 from 10 May 2023, and no more. -/
+def agreementApplicant : Local :=
+  { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
+    training := false, inSpain := false, unmet := false, threat := false
+    citizen := false, beneficiary := false, agreement := true }
+
+/-- The standard applicant, in Spain regularly, whom the words of both wordings of article 61.2
+describe. -/
+def bothWordings : Local :=
+  { age := 35, monthsRemote := 12, yearsExperience := 5, hasDegree := true, meetsIncome := true
+    training := false, inSpain := true, unmet := false, threat := false
+    citizen := false, beneficiary := true, agreement := true }
 
 /-- The day before the cell's first day is outside its coverage. -/
 theorem day_before_coverage :
@@ -289,6 +349,60 @@ theorem income_waits_for_the_instructions :
 grant. -/
 theorem graduates_human_points :
     humanPoints (cell.fire later graduate).2 = [standing, standing] := by
+  decide +kernel
+
+/-- The section does not apply to a citizen of the Union, in both versions, whatever the other
+facts. -/
+theorem union_citizens_are_outside_the_section :
+    (cell.fire opening european).1 = "union-citizen" ∧
+    (cell.fire opening european).2 =
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a citizen of the European Union." [movement2022] ∧
+    (cell.fire later european).1 = "union-citizen" ∧
+    (cell.fire later european).2 =
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a citizen of the European Union." [movement2023] ∧
+    (cell.fire eve europeanResident).1 = "union-citizen" ∧
+    (cell.fire reform europeanResident).1 = "union-citizen" ∧
+    (cell.fire eve europeanMinor).1 = "union-citizen" ∧
+    (cell.fire reform europeanMinor).1 = "union-citizen" := by
+  decide +kernel
+
+/-- Until 9 May 2023 the section does not apply to a foreigner to whom the law of the Union applies
+as a beneficiary of free movement; the wording of 10 May 2023 no longer names that class, so from
+that day such an applicant is answered as any other. -/
+theorem free_movement_until_9_may_2023 :
+    (cell.fire opening beneficiaryApplicant).1 = "free-movement" ∧
+    (cell.fire eve beneficiaryApplicant).1 = "free-movement" ∧
+    (cell.fire eve beneficiaryApplicant).2 =
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a foreigner to whom the law of the European \
+        Union applies as a beneficiary of the rights of free movement and residence."
+        [movement2022] ∧
+    (cell.fire reform beneficiaryApplicant).1 = "visa" ∧
+    (cell.fire later beneficiaryApplicant).1 = "visa" := by
+  decide +kernel
+
+/-- From 10 May 2023 the section does not apply to a foreigner with equivalent rights of free
+movement under agreements; until 9 May 2023 those words were not the law's, so such an applicant
+was answered as any other. -/
+theorem equivalent_rights_from_10_may_2023 :
+    (cell.fire opening agreementApplicant).1 = "visa" ∧
+    (cell.fire eve agreementApplicant).1 = "visa" ∧
+    (cell.fire reform agreementApplicant).1 = "equivalent-rights" ∧
+    (cell.fire reform agreementApplicant).2 =
+      .notApplicable "Article 61.2: the section that sets up the visa and the authorisation for \
+        international telework does not apply to a foreigner who enjoys rights of free movement \
+        equivalent to those of the citizens of the Union under agreements between the Union and \
+        its Member States and third countries." [movement2023] ∧
+    (cell.fire later agreementApplicant).1 = "equivalent-rights" := by
+  decide +kernel
+
+/-- An applicant whom both wordings describe is outside the section on each side of 10 May 2023,
+under the branch of each wording, and not answered as one in Spain regularly. -/
+theorem both_wordings_on_each_side_of_10_may_2023 :
+    (cell.fire eve bothWordings).1 = "free-movement" ∧
+    (cell.fire reform bothWordings).1 = "equivalent-rights" := by
   decide +kernel
 
 end OWL.World.ES.Cells.MobilityDigitalNomadVisa
