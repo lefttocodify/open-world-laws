@@ -11,8 +11,8 @@ be removed while in office. From 25 October 1979 the Organic Law of the Constitu
 a second term in a row and has the Court in plenary decide a removal for a cause it states.
 
 Who puts candidates before each chamber, and how the council settles its proposal, come from
-other texts, in turn: the chambers' Standing Orders, the Organic Law 1/1980 on the council, which
-the text mirror does not hold, and the Organic Law of the Judiciary from 3 July 1985. From 26 May
+other texts, in turn: the chambers' Standing Orders, the Organic Law 1/1980 on the council from 1
+February 1980, and the Organic Law of the Judiciary from 3 July 1985. From 26 May
 2007 the Senate elects among the candidates of the regional assemblies, and from 23 November 2007
 its Comisión de Nombramientos puts the names before the plenary. From 30 June 2013 the council's
 three fifths have no stated base, which a person must settle.
@@ -171,6 +171,27 @@ def o90y2007 : Cite :=
     quote := "Salvo en los casos para los que esta Ley establece otros requisitos, las decisiones \
       se adoptarán por la mayoría de los miembros del Pleno, Sala o Sección que participen en la \
       deliberación." }
+
+/-- Organic Law 1/1980 on the Consejo General del Poder Judicial, article 2, Dos, as first
+published: the council decides the proposal of members of the Constitutional Court. -/
+def g2court : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/articulo-2", version := "1980-02-01"
+    language := "es"
+    quote := "Dos. Propuesta para nombramiento de miembros del Tribunal Constitucional, cuando así \
+      proceda." }
+
+/-- Article 31, as first published: what the council's plenary decides. -/
+def g31 : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/articulo-31", version := "1980-02-01"
+    language := "es"
+    quote := "Será de la competencia del Pleno del Consejo General del Poder Judicial:" }
+
+/-- Article 31, Segundo, as first published: the plenary proposes members of the Constitutional
+Court. -/
+def g31court : Cite :=
+  { source := "ES", provision := "boe-a-1980-720/articulo-31", version := "1980-02-01"
+    language := "es"
+    quote := "Segundo. La propuesta de nombramiento de miembros del Tribunal Constitucional." }
 
 /-- Congress's Standing Orders, article 204.2, in the wording of 24 February 1982: each
 parliamentary group may propose up to four candidates. -/
@@ -364,12 +385,6 @@ def senate1982 : Blocker :=
   .gap "the Senate's Standing Orders of 26 May 1982 and their amendments, which its Standing \
     Orders of 1994 repealed, and the rules the Senate followed before them, which the text \
     mirror does not hold"
-
-/-- The law on the council before the Organic Law of the Judiciary, which the mirror does not
-hold. -/
-def council1980 : Blocker :=
-  .gap "the Organic Law 1/1980 of 10 January on the Consejo General del Poder Judicial, so far as \
-    it was in force, which the text mirror does not hold"
 
 /-- Article 599.1.1.ª, in the wording of 30 June 2013, asks for three fifths and does not say of
 whom. -/
@@ -706,12 +721,13 @@ def councilAlone1979 : Route :=
         term := term1979
         remove := removal1979 } }
 
-/-- The council's two, from the date of the Organic Law 1/1980, which the mirror does not hold. -/
-def councilGap1980 : Route :=
+/-- The council's two, from the Organic Law 1/1980 on the council: its plenary proposes them, and
+no text gives that proposal a majority of its own, so the council is the mover. -/
+def councilPlenary1980 : Route :=
   { seats := .determined (.exactly 2) [c159]
     appointment :=
-      { nominate := .undetermined [council1980]
-        appoint := .undetermined [council1980]
+      { nominate := .determined (.only [.actor .judicialCouncil]) [c159, g2court, g31, g31court]
+        appoint := .determined [king] [c159]
         confirm := .determined [] [c159]
         term := term1979
         remove := removal1979 } }
@@ -817,7 +833,7 @@ def since1978 : Rule Local Answer :=
 /-- The Organic Law of the Constitutional Court, before any law on the council. -/
 def since1979 : Rule Local Answer :=
   { inForce := { start := { year := 1979, month := 10, day := 25 },
-                 stop := some { year := 1980, month := 1, day := 9 } }
+                 stop := some { year := 1980, month := 1, day := 31 } }
     general :=
       { name := "tribunal-constitucional"
         summary := "The twelve members, from the Organic Law of the Constitutional Court."
@@ -828,19 +844,21 @@ def since1979 : Rule Local Answer :=
                 councilAlone1979] [c159] }
             [c159, c159term, o16y1979, o22, o23causes, o23vote, o14, o90y1979] } }
 
-/-- From the date of the Organic Law 1/1980 on the council, which the mirror does not hold. -/
+/-- The Organic Law 1/1980 on the council, which the mirror dates 1 February 1980. -/
 def since1980 : Rule Local Answer :=
-  { inForce := { start := { year := 1980, month := 1, day := 10 },
+  { inForce := { start := { year := 1980, month := 2, day := 1 },
                  stop := some { year := 1982, month := 2, day := 23 } }
     general :=
       { name := "tribunal-constitucional"
         summary := "The twelve members, with the council's law of 1980."
-        basis := [c159, c159term, o16y1979, o22, o23causes, o23vote, o14, o90y1979]
+        basis := [c159, c159term, o16y1979, o22, o23causes, o23vote, o14, o90y1979, g2court, g31,
+          g31court]
         outcome := fun _ _ =>
           .determined
-            { routes := .determined [congressGap1979, senateGap1979, government1979, councilGap1980]
-                [c159] }
-            [c159, c159term, o16y1979, o22, o23causes, o23vote, o14, o90y1979] } }
+            { routes := .determined [congressGap1979, senateGap1979, government1979,
+                councilPlenary1980] [c159] }
+            [c159, c159term, o16y1979, o22, o23causes, o23vote, o14, o90y1979, g2court, g31,
+              g31court] } }
 
 /-- The Congress's Standing Orders of 1982. -/
 def since1982 : Rule Local Answer :=
@@ -850,13 +868,13 @@ def since1982 : Rule Local Answer :=
       { name := "tribunal-constitucional"
         summary := "The twelve members, with the Congress's Standing Orders."
         basis := [c159, c159term, o16y1979, o22, o23causes, o23vote, o14, o90y1979, d204y1982,
-          d204votey1982]
+          d204votey1982, g2court, g31, g31court]
         outcome := fun _ _ =>
           .determined
             { routes := .determined [congressGroups1982, senateGap1979, government1979,
-                councilGap1980] [c159] }
+                councilPlenary1980] [c159] }
             [c159, c159term, o16y1979, o22, o23causes, o23vote, o14, o90y1979, d204y1982,
-              d204votey1982] } }
+              d204votey1982, g2court, g31, g31court] } }
 
 /-- The Organic Law of the Judiciary, in the wording of 3 July 1985. -/
 def since1985 : Rule Local Answer :=

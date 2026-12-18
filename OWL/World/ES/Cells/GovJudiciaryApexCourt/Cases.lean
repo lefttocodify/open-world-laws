@@ -93,35 +93,65 @@ theorem who_moves_and_who_names_under_the_constitution_alone :
   decide +kernel
 
 /-- From 25 October 1979 the Organic Law of the Constitutional Court bars a second term in a row,
-and the council is still the mover until the date of its law of 1980. -/
+and the council is still the mover under the Constitution alone until its law of 1980 comes into
+force on 1 February 1980. -/
 theorem the_organic_law_bars_a_second_term_in_a_row_from_25_october_1979 :
     (cell.standard { year := 1979, month := 10, day := 25 }).1 = "tribunal-constitucional" ∧
     routesOn { year := 1979, month := 10, day := 25 } =
       some (some [congressGap1979, senateGap1979, government1979, councilAlone1979]) ∧
     routesOn { year := 1980, month := 1, day := 9 } =
       some (some [congressGap1979, senateGap1979, government1979, councilAlone1979]) ∧
+    routesOn { year := 1980, month := 1, day := 31 } =
+      some (some [congressGap1979, senateGap1979, government1979, councilAlone1979]) ∧
     termsOn { year := 1979, month := 10, day := 25 } = nineYears := by
   decide +kernel
 
-/-- From 10 January 1980, the date of the Organic Law 1/1980 on the council, who puts names
-before the council and how it settles its proposal are a gap, until 2 July 1985. -/
-theorem the_council_law_of_1980_is_a_gap_from_10_january_1980 :
-    (cell.standard { year := 1980, month := 1, day := 10 }).1 = "tribunal-constitucional" ∧
-    routesOn { year := 1980, month := 1, day := 10 } =
-      some (some [congressGap1979, senateGap1979, government1979, councilGap1980]) ∧
+/-- From 1 February 1980 the Organic Law 1/1980 gives the proposal to the council's plenary, with
+no majority of its own, so the council is the mover and the King names its two, until 2 July
+1985. -/
+theorem the_council_proposes_by_its_plenary_from_1_february_1980 :
+    (cell.standard { year := 1980, month := 2, day := 1 }).1 = "tribunal-constitucional" ∧
+    routesOn { year := 1980, month := 2, day := 1 } =
+      some (some [congressGap1979, senateGap1979, government1979, councilPlenary1980]) ∧
     routesOn { year := 1982, month := 2, day := 23 } =
-      some (some [congressGap1979, senateGap1979, government1979, councilGap1980]) ∧
-    councilGap1980.appointment.nominate = .undetermined [council1980] ∧
-    councilGap1980.appointment.appoint = .undetermined [council1980] := by
+      some (some [congressGap1979, senateGap1979, government1979, councilPlenary1980]) ∧
+    councilPlenary1980.appointment.nominate =
+      .determined (.only [.actor .judicialCouncil]) [c159, g2court, g31, g31court] ∧
+    councilPlenary1980.appointment.appoint = .determined [king] [c159] ∧
+    councilPlenary1980.appointment.confirm.value? = some [] ∧
+    termsOn { year := 1980, month := 2, day := 1 } = nineYears := by
+  decide +kernel
+
+/-- On each side of the days the Organic Law 1/1980 starts and ends to apply: on 31 January and 1
+February 1980 the council is the mover and the King names its two, first under the Constitution
+alone and then under the law; on 2 July 1985 still under the law, and on 3 July 1985 the council
+votes by three fifths of its members. -/
+theorem the_council_on_each_side_of_its_law_of_1980 :
+    routesOn { year := 1980, month := 1, day := 31 } =
+      some (some [congressGap1979, senateGap1979, government1979, councilAlone1979]) ∧
+    routesOn { year := 1980, month := 2, day := 1 } =
+      some (some [congressGap1979, senateGap1979, government1979, councilPlenary1980]) ∧
+    councilAlone1979.appointment.nominate.value? = some (.only [.actor .judicialCouncil]) ∧
+    councilPlenary1980.appointment.nominate.value? = some (.only [.actor .judicialCouncil]) ∧
+    councilAlone1979.appointment.appoint.value? = some [.decision .headOfState] ∧
+    councilPlenary1980.appointment.appoint.value? = some [.decision .headOfState] ∧
+    routesOn { year := 1985, month := 7, day := 2 } =
+      some (some [congressGroups1982, senateGap1979, government1979, councilPlenary1980]) ∧
+    routesOn { year := 1985, month := 7, day := 3 } =
+      some (some [congressGroups1982, senateGap1979, government1979, councilVote1985]) ∧
+    councilVote1985.appointment.appoint.value? =
+      some [.vote .judicialCouncil [{ share := { num := 3, den := 5 }, base := .allMembers,
+                                      bound := .atLeast }],
+            .decision .headOfState] := by
   decide +kernel
 
 /-- From 24 February 1982 the Congress's parliamentary groups put the candidates forward. -/
 theorem the_congress_groups_put_candidates_forward_from_24_february_1982 :
     (cell.standard { year := 1982, month := 2, day := 24 }).1 = "tribunal-constitucional" ∧
     routesOn { year := 1982, month := 2, day := 24 } =
-      some (some [congressGroups1982, senateGap1979, government1979, councilGap1980]) ∧
+      some (some [congressGroups1982, senateGap1979, government1979, councilPlenary1980]) ∧
     routesOn { year := 1985, month := 7, day := 2 } =
-      some (some [congressGroups1982, senateGap1979, government1979, councilGap1980]) ∧
+      some (some [congressGroups1982, senateGap1979, government1979, councilPlenary1980]) ∧
     congressGroups1982.appointment.nominate = .determined (.only [.actor .parties]) [d204y1982] ∧
     congressGroups1982.appointment.appoint =
       .determined [congressVote, king] [c159, d204votey1982] := by
@@ -279,6 +309,7 @@ theorem four_four_two_and_two_seats_in_every_version :
     [seatsOn { year := 1978, month := 12, day := 29 },
      seatsOn { year := 1979, month := 10, day := 25 },
      seatsOn { year := 1980, month := 1, day := 10 },
+     seatsOn { year := 1980, month := 2, day := 1 },
      seatsOn { year := 1982, month := 2, day := 24 },
      seatsOn { year := 1985, month := 7, day := 3 },
      seatsOn { year := 1994, month := 5, day := 10 },
@@ -292,7 +323,7 @@ theorem four_four_two_and_two_seats_in_every_version :
      seatsOn { year := 2024, month := 8, day := 22 },
      seatsOn day2026] =
       [seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats,
-       seats, seats] := by
+       seats, seats, seats] := by
   decide +kernel
 
 /-- Nine years, no second term in a row, and removal by the Court in plenary, from 25 October
