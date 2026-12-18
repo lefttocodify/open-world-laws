@@ -4,7 +4,8 @@ import OWL.World.ES.Cells.GovJudiciaryApexCourt.Encoding
 # Spain's apex court: cases
 
 Each case is a theorem that the kernel checks. The routes come in the order of article 159.1:
-the Congress, the Senate, the Government and the council.
+the Congress, the Senate, the Government and the council, and the classes in the order of the
+cell's exceptions.
 -/
 
 namespace OWL.World.ES.Cells.GovJudiciaryApexCourt
@@ -239,7 +240,7 @@ theorem the_comision_de_nombramientos_from_23_november_2007 :
     (cell.standard { year := 2007, month := 11, day := 23 }).1 = "tribunal-constitucional" ∧
     routesOn { year := 2007, month := 11, day := 23 } =
       some (some [congressGroups2007, senateCommittee2007, government2007, councilVote2007]) ∧
-    routesOn { year := 2013, month := 6, day := 29 } =
+    routesOn { year := 2010, month := 11, day := 4 } =
       some (some [congressGroups2007, senateCommittee2007, government2007, councilVote2007]) ∧
     senateCommittee2007.appointment.nominate.value? =
       some (.only [.actor .regions, .actor (.other "Comisión de Nombramientos")]) ∧
@@ -254,9 +255,9 @@ theorem the_comision_de_nombramientos_from_23_november_2007 :
 its route's appointment is left to a person, and nothing else is. -/
 theorem the_base_of_the_council_three_fifths_is_left_to_a_person_from_30_june_2013 :
     routesOn { year := 2013, month := 6, day := 30 } =
-      some (some [congressGroups2013, senateCommittee2013, government2013, councilBase2013]) ∧
-    routesOn { year := 2024, month := 8, day := 5 } =
-      some (some [congressGroups2013, senateCommittee2013, government2013, councilBase2013]) ∧
+      some (some [congressGroups2010, senateCommittee2010, government2010, councilBase2013]) ∧
+    routesOn { year := 2021, month := 3, day := 30 } =
+      some (some [congressGroups2010, senateCommittee2010, government2010, councilBase2013]) ∧
     councilBase2013.appointment.nominate = .noRule searches [j599y2013] ∧
     councilBase2013.appointment.appoint = .undetermined [base2013] ∧
     humanPoints (cell.standard { year := 2013, month := 6, day := 30 }).2 = [base2013] ∧
@@ -267,9 +268,9 @@ theorem the_base_of_the_council_three_fifths_is_left_to_a_person_from_30_june_20
 a gap on those days. -/
 theorem the_days_the_mirror_marks_article_599_as_not_held_are_a_gap :
     routesOn { year := 2024, month := 8, day := 6 } =
-      some (some [congressGroups2013, senateCommittee2013, government2013, councilGap2024]) ∧
+      some (some [congressGroups2010, senateCommittee2010, government2010, councilGap2024]) ∧
     routesOn { year := 2024, month := 8, day := 21 } =
-      some (some [congressGroups2013, senateCommittee2013, government2013, councilGap2024]) ∧
+      some (some [congressGroups2010, senateCommittee2010, government2010, councilGap2024]) ∧
     councilGap2024.appointment.nominate = .undetermined [marker599] ∧
     councilGap2024.appointment.appoint = .undetermined [marker599] ∧
     humanPoints (cell.standard { year := 2024, month := 8, day := 6 }).2 = [] := by
@@ -318,12 +319,15 @@ theorem four_four_two_and_two_seats_in_every_version :
      seatsOn { year := 2004, month := 12, day := 30 },
      seatsOn { year := 2007, month := 5, day := 26 },
      seatsOn { year := 2007, month := 11, day := 23 },
+     seatsOn { year := 2010, month := 11, day := 5 },
      seatsOn { year := 2013, month := 6, day := 30 },
+     seatsOn { year := 2021, month := 3, day := 31 },
+     seatsOn { year := 2022, month := 7, day := 29 },
      seatsOn { year := 2024, month := 8, day := 6 },
      seatsOn { year := 2024, month := 8, day := 22 },
      seatsOn day2026] =
       [seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats,
-       seats, seats, seats] := by
+       seats, seats, seats, seats, seats, seats] := by
   decide +kernel
 
 /-- Nine years, no second term in a row, and removal by the Court in plenary, from 25 October
@@ -336,6 +340,262 @@ theorem nine_years_and_removal_by_the_court_in_plenary :
       [some (some [plenary, plenary, plenary, plenary]),
        some (some [plenary, plenary, plenary, plenary]),
        some (some [plenary, plenary, plenary, plenary])] := by
+  decide +kernel
+
+/-- From 5 November 2010 the routes cite article 16 in its wording of that day, with the council's
+route still under article 127, until 29 June 2013. -/
+theorem article_16_in_its_wording_of_5_november_2010 :
+    (cell.standard { year := 2010, month := 11, day := 5 }).1 = "tribunal-constitucional" ∧
+    routesOn { year := 2010, month := 11, day := 5 } =
+      some (some [congressGroups2010, senateCommittee2010, government2010, councilVote2010]) ∧
+    (cell.standard { year := 2013, month := 6, day := 29 }).1 = "tribunal-constitucional" ∧
+    termsOn { year := 2013, month := 6, day := 29 } = nineYears := by
+  decide +kernel
+
+/-- From 31 March 2021 the council's route cites article 599 in its wording of 18 January 2019, and
+from 29 July 2022 in its wording of that day; the base of the three fifths is still left to a
+person. -/
+theorem article_599_in_its_wordings_of_2019_and_2022 :
+    (cell.standard { year := 2021, month := 3, day := 31 }).1 = "tribunal-constitucional" ∧
+    routesOn { year := 2021, month := 3, day := 31 } =
+      some (some [congressGroups2010, senateCommittee2010, government2010, councilBase2019]) ∧
+    (cell.standard { year := 2022, month := 7, day := 28 }).1 = "tribunal-constitucional" ∧
+    (cell.standard { year := 2022, month := 7, day := 29 }).1 = "tribunal-constitucional" ∧
+    routesOn { year := 2022, month := 7, day := 29 } =
+      some (some [congressGroups2010, senateCommittee2010, government2010, councilBase2022]) ∧
+    (cell.standard { year := 2024, month := 8, day := 5 }).1 = "tribunal-constitucional" ∧
+    termsOn { year := 2024, month := 8, day := 5 } = nineYears := by
+  decide +kernel
+
+/-- The standard member: a seat of the renewal by thirds, not in the class of three years or less,
+with the council in its term. -/
+def standardMember : Local := { seat := .renewal, brief := false, lapsed := false }
+
+/-- A member who has held the office for three years or less. -/
+def briefMember : Local := { seat := .renewal, brief := true, lapsed := false }
+
+/-- A member of the first bench whom neither lot picks. -/
+def foundingMember : Local := { seat := .founding, brief := false, lapsed := false }
+
+/-- A member of the first bench whom the first lot picks. -/
+def firstLotMember : Local := { seat := .firstLot, brief := false, lapsed := false }
+
+/-- A member of the first bench whom the second lot picks. -/
+def secondLotMember : Local := { seat := .secondLot, brief := false, lapsed := false }
+
+/-- A member of the first bench designated after the others. -/
+def laterMember : Local := { seat := .foundingLater, brief := false, lapsed := false }
+
+/-- A member who fills a vacancy before the end of a term. -/
+def vacancyMember : Local := { seat := .vacancy, brief := false, lapsed := false }
+
+/-- A member designated in a renewal by thirds that came late. -/
+def delayedMember : Local := { seat := .delayed, brief := false, lapsed := false }
+
+/-- The standard member, while the council is in office past its term. -/
+def outgoingCouncil : Local := { seat := .renewal, brief := false, lapsed := true }
+
+/-- The classes, in the order of the cell's exceptions, after the standard member. -/
+def members : List Local :=
+  [standardMember, briefMember, foundingMember, firstLotMember, secondLotMember, laterMember,
+   vacancyMember, delayedMember, outgoingCouncil]
+
+/-- The tenure each route gives on a day, for a class. -/
+def tenures : Date → Local → Option (Option (List (Option Tenure))) :=
+  fun d l => (cell.fire d l).2.value?.map
+    (fun a => a.routes.value?.map (fun rs => rs.map (fun r => r.appointment.term.value?)))
+
+/-- Whether each route's steps are determined on a day, for a class. -/
+def settled : Date → Local → Option (Option (List Bool)) :=
+  fun d l => (cell.fire d l).2.value?.map
+    (fun a => a.routes.value?.map (fun rs => rs.map (fun r => r.appointment.appoint.isDetermined)))
+
+/-- Whether each route's confirmation is determined on a day, for a class. -/
+def confirms : Date → Local → Option (Option (List Bool)) :=
+  fun d l => (cell.fire d l).2.value?.map
+    (fun a => a.routes.value?.map (fun rs => rs.map (fun r => r.appointment.confirm.isDetermined)))
+
+/-- The same tenure on every route. -/
+def every : Option Tenure → Option (Option (List (Option Tenure))) :=
+  fun t => some (some [t, t, t, t])
+
+/-- Under the Constitution alone the first lot serves three years and the second six, and the
+term of one designated after the others is left to a person; one who has held the office three
+years or less, and the first bench whom neither lot picks, have the general branch, since nothing
+yet bars a second term in a row or sets the first proposals' three months. -/
+theorem the_lots_of_the_first_bench_under_the_constitution_alone :
+    ([{ year := 1978, month := 12, day := 29 }, { year := 1979, month := 10, day := 24 }] :
+        List Date).all
+      (fun d => members.map (fun l => (cell.fire d l).1) ==
+        ["tribunal-constitucional", "tribunal-constitucional", "tribunal-constitucional",
+         "first-lot", "second-lot", "first-bench-designated-later", "tribunal-constitucional",
+         "tribunal-constitucional", "tribunal-constitucional"]) = true ∧
+    tenures { year := 1978, month := 12, day := 29 } firstLotMember =
+      every (some { term := some { count := 3, unit := .year }, limit := .unlimited }) ∧
+    tenures { year := 1978, month := 12, day := 29 } secondLotMember =
+      every (some { term := some { count := 6, unit := .year }, limit := .unlimited }) ∧
+    tenures { year := 1978, month := 12, day := 29 } laterMember = every none ∧
+    settled { year := 1978, month := 12, day := 29 } firstLotMember =
+      some (some [true, true, true, true]) := by
+  decide +kernel
+
+/-- From 25 October 1979 the first bench's steps are left to a person, since their three months
+run from a day the law fixes and stop for the chambers between sessions. The first lot serves three
+years with no limit, the second six with no second term in a row, and those whom neither lot picks
+nine. -/
+theorem the_first_bench_from_25_october_1979 :
+    (cell.fire { year := 1979, month := 10, day := 25 } foundingMember).1 = "first-bench" ∧
+    tenures { year := 1979, month := 10, day := 25 } foundingMember =
+      every (some { term := some { count := 9, unit := .year }, limit := .consecutive 1 }) ∧
+    settled { year := 1979, month := 10, day := 25 } foundingMember =
+      some (some [false, false, false, false]) ∧
+    (cell.fire { year := 1979, month := 10, day := 25 } firstLotMember).1 = "first-lot" ∧
+    tenures { year := 1979, month := 10, day := 25 } firstLotMember =
+      every (some { term := some { count := 3, unit := .year }, limit := .unlimited }) ∧
+    settled { year := 1979, month := 10, day := 25 } firstLotMember =
+      some (some [false, false, false, false]) ∧
+    (cell.fire { year := 1979, month := 10, day := 25 } secondLotMember).1 = "second-lot" ∧
+    tenures { year := 1979, month := 10, day := 25 } secondLotMember =
+      every (some { term := some { count := 6, unit := .year }, limit := .consecutive 1 }) ∧
+    (cell.fire { year := 1979, month := 10, day := 25 } laterMember).1 =
+      "first-bench-designated-later" ∧
+    tenures { year := 1979, month := 10, day := 25 } laterMember = every none := by
+  decide +kernel
+
+/-- One who has held the office for three years or less may be proposed again straight after:
+nine years with no limit, from 25 October 1979, in each wording of article 16; on 24 October 1979
+the general branch gives the same, since nothing yet bars a second term. -/
+theorem three_years_or_less_lifts_the_limit :
+    (cell.fire { year := 1979, month := 10, day := 24 } briefMember).1 =
+      "tribunal-constitucional" ∧
+    tenures { year := 1979, month := 10, day := 24 } briefMember =
+      every (some { term := some { count := 9, unit := .year }, limit := .unlimited }) ∧
+    ([{ year := 1979, month := 10, day := 25 }, { year := 2007, month := 5, day := 26 },
+      { year := 2010, month := 11, day := 5 }, { year := 2024, month := 8, day := 22 }] :
+        List Date).all
+      (fun d => (cell.fire d briefMember).1 == "three-years-or-less" &&
+        tenures d briefMember ==
+          every (some { term := some { count := 9, unit := .year }, limit := .unlimited })) =
+      true ∧
+    settled { year := 1979, month := 10, day := 25 } briefMember =
+      some (some [true, true, true, true]) := by
+  decide +kernel
+
+/-- Where two classes meet: the first bench whom neither lot picks, or the second lot, in the class
+of three years or less, have no limit; the first lot has none anyway. -/
+theorem the_first_bench_in_the_class_of_three_years_or_less :
+    (cell.fire { year := 1985, month := 7, day := 3 }
+      { seat := .founding, brief := true, lapsed := false }).1 = "first-bench" ∧
+    tenures { year := 1985, month := 7, day := 3 }
+        { seat := .founding, brief := true, lapsed := false } =
+      every (some { term := some { count := 9, unit := .year }, limit := .unlimited }) ∧
+    (cell.fire { year := 1985, month := 7, day := 3 }
+      { seat := .secondLot, brief := true, lapsed := false }).1 = "second-lot" ∧
+    tenures { year := 1985, month := 7, day := 3 }
+        { seat := .secondLot, brief := true, lapsed := false } =
+      every (some { term := some { count := 6, unit := .year }, limit := .unlimited }) ∧
+    tenures { year := 1985, month := 7, day := 3 }
+        { seat := .firstLot, brief := true, lapsed := false } =
+      every (some { term := some { count := 3, unit := .year }, limit := .unlimited }) := by
+  decide +kernel
+
+/-- From 25 October 1979 to 4 November 2010 every class has its branch, on the first day of each
+version. -/
+theorem every_class_has_its_branch_from_25_october_1979_to_4_november_2010 :
+    ([{ year := 1979, month := 10, day := 25 }, { year := 1980, month := 2, day := 1 },
+      { year := 1982, month := 2, day := 24 }, { year := 1985, month := 7, day := 3 },
+      { year := 1994, month := 5, day := 10 }, { year := 2000, month := 6, day := 16 },
+      { year := 2002, month := 5, day := 7 }, { year := 2004, month := 12, day := 30 },
+      { year := 2007, month := 5, day := 26 }, { year := 2007, month := 11, day := 23 },
+      { year := 2010, month := 11, day := 4 }] : List Date).all
+      (fun d => members.map (fun l => (cell.fire d l).1) ==
+        ["tribunal-constitucional", "three-years-or-less", "first-bench", "first-lot",
+         "second-lot", "first-bench-designated-later", "tribunal-constitucional",
+         "tribunal-constitucional", "tribunal-constitucional"]) = true := by
+  decide +kernel
+
+/-- From 5 November 2010 one who fills an early vacancy and one designated in a late renewal have
+their branches too, on the first day of each version and in 2026, save from 31 March 2021 to 28
+July 2022, when the council in office past its term has its own. -/
+theorem every_class_has_its_branch_from_5_november_2010 :
+    ([{ year := 2010, month := 11, day := 5 }, { year := 2013, month := 6, day := 30 },
+      { year := 2021, month := 3, day := 30 }, { year := 2022, month := 7, day := 29 },
+      { year := 2024, month := 8, day := 6 }, { year := 2024, month := 8, day := 22 },
+      { year := 2025, month := 7, day := 31 }, day2026] : List Date).all
+      (fun d => members.map (fun l => (cell.fire d l).1) ==
+        ["tribunal-constitucional", "three-years-or-less", "first-bench", "first-lot",
+         "second-lot", "first-bench-designated-later", "vacancy", "late-renewal",
+         "tribunal-constitucional"]) = true ∧
+    ([{ year := 2021, month := 3, day := 31 }, { year := 2022, month := 7, day := 28 }] :
+        List Date).all
+      (fun d => members.map (fun l => (cell.fire d l).1) ==
+        ["tribunal-constitucional", "three-years-or-less", "first-bench", "first-lot",
+         "second-lot", "first-bench-designated-later", "vacancy", "late-renewal",
+         "council-in-office"]) = true := by
+  decide +kernel
+
+/-- One who fills an early vacancy serves the rest of the term, and one designated in a late renewal
+nine years less the delay, from 5 November 2010: their terms are left to a person, and every other
+part of the routes is the standard member's. On 4 November 2010 they have the general branch. -/
+theorem a_vacancy_and_a_late_renewal_from_5_november_2010 :
+    tenures { year := 2010, month := 11, day := 4 } vacancyMember = nineYears ∧
+    tenures { year := 2010, month := 11, day := 4 } delayedMember = nineYears ∧
+    (cell.fire { year := 2010, month := 11, day := 5 } vacancyMember).1 = "vacancy" ∧
+    tenures { year := 2010, month := 11, day := 5 } vacancyMember = every none ∧
+    settled { year := 2010, month := 11, day := 5 } vacancyMember =
+      some (some [true, true, true, true]) ∧
+    (cell.fire { year := 2010, month := 11, day := 5 } delayedMember).1 = "late-renewal" ∧
+    tenures { year := 2010, month := 11, day := 5 } delayedMember = every none ∧
+    (cell.fire day2026 vacancyMember).1 = "vacancy" ∧
+    tenures day2026 vacancyMember = every none ∧
+    tenures day2026 delayedMember = every none := by
+  decide +kernel
+
+/-- From 31 March 2021 to 28 July 2022 a council in office past its term may not propose its two:
+the council's route has no steps to take or confirmation to give, and the other routes are the
+standard member's. On 30 March 2021 and from 29 July 2022 the council in office proposes as any
+council does. -/
+theorem the_council_in_office_past_its_term_from_31_march_2021_to_28_july_2022 :
+    (cell.fire { year := 2021, month := 3, day := 30 } outgoingCouncil).1 =
+      "tribunal-constitucional" ∧
+    confirms { year := 2021, month := 3, day := 30 } outgoingCouncil =
+      some (some [true, true, true, true]) ∧
+    (cell.fire { year := 2021, month := 3, day := 31 } outgoingCouncil).1 = "council-in-office" ∧
+    confirms { year := 2021, month := 3, day := 31 } outgoingCouncil =
+      some (some [true, true, true, false]) ∧
+    tenures { year := 2021, month := 3, day := 31 } outgoingCouncil = nineYears ∧
+    confirms { year := 2022, month := 7, day := 28 } outgoingCouncil =
+      some (some [true, true, true, false]) ∧
+    (cell.fire { year := 2022, month := 7, day := 29 } outgoingCouncil).1 =
+      "tribunal-constitucional" ∧
+    confirms { year := 2022, month := 7, day := 29 } outgoingCouncil =
+      some (some [true, true, true, true]) := by
+  decide +kernel
+
+/-- Where the council in office past its term meets another class, from 31 March 2021 to 28 July
+2022: the other class's branch answers, with the council's route as the council in office gives
+it. -/
+theorem the_council_in_office_with_another_class :
+    (cell.fire { year := 2021, month := 3, day := 31 }
+      { seat := .vacancy, brief := false, lapsed := true }).1 = "vacancy" ∧
+    confirms { year := 2021, month := 3, day := 31 }
+        { seat := .vacancy, brief := false, lapsed := true } =
+      some (some [true, true, true, false]) ∧
+    tenures { year := 2021, month := 3, day := 31 }
+        { seat := .vacancy, brief := false, lapsed := true } = every none ∧
+    (cell.fire { year := 2021, month := 3, day := 31 }
+      { seat := .renewal, brief := true, lapsed := true }).1 = "three-years-or-less" ∧
+    confirms { year := 2021, month := 3, day := 31 }
+        { seat := .renewal, brief := true, lapsed := true } =
+      some (some [true, true, true, false]) ∧
+    tenures { year := 2021, month := 3, day := 31 }
+        { seat := .renewal, brief := true, lapsed := true } =
+      every (some { term := some { count := 9, unit := .year }, limit := .unlimited }) ∧
+    (cell.fire { year := 2021, month := 3, day := 31 }
+      { seat := .founding, brief := false, lapsed := true }).1 = "first-bench" ∧
+    confirms { year := 2021, month := 3, day := 31 }
+        { seat := .founding, brief := false, lapsed := true } =
+      some (some [true, true, true, false]) := by
   decide +kernel
 
 /-- The day before the Constitution came into force is outside the cell's coverage. -/
