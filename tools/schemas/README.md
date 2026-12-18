@@ -1351,7 +1351,7 @@ Each entry of `sources`. One snapshot the cell cites, as the text mirror holds i
 | `norm` | string or null | The act or other instrument the provision belongs to, under its publisher's identifier; null where the publisher gives none. |
 | `title` | string or null | The provision's title, as the publisher gives it; null where the provision has none. |
 | `publisher` | string | The publisher's name. |
-| `url` | URL | The official page the text was taken from. |
+| `url` | URL | The page the text was taken from: the official publisher's, or a secondary publisher's where the official file could not be had. |
 | `retrieved` | date | When the page was fetched. |
 | `tier` | source tier | How the text was obtained. |
 | `licence` | string | The publisher's terms, as an id from the list of accepted licences. |

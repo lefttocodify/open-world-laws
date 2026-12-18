@@ -1376,7 +1376,7 @@
           "minLength": 1
         },
         "url": {
-          "description": "The official page the text was taken from.",
+          "description": "The page the text was taken from: the official publisher's, or a secondary publisher's where the official file could not be had.",
           "type": "string",
           "format": "uri",
           "pattern": "^https?://"

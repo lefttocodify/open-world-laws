@@ -86,7 +86,7 @@ import os
 import re
 import subprocess
 import unicodedata
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Iterator, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
@@ -1577,6 +1577,21 @@ class Mirror:
             for entry in entries
             if entry.jurisdiction == jurisdiction and entry.provision == provision
         ]
+
+    def all_snapshot_entries(self, jurisdiction: str) -> Iterator[SnapshotEntry]:
+        """Yield every snapshot entry of a jurisdiction, file by file, as its part lists them.
+
+        Raises:
+            MirrorError: a file of its entries is missing, malformed or does not match.
+        """
+        part = self.part(jurisdiction)
+        if part is None:
+            return
+        for listed in part.snapshot_files:
+            for value, where in self._file_lines(listed):
+                entry = parse_snapshot_entry(value, where, version=part.snapshot_version)
+                if entry.jurisdiction == jurisdiction:
+                    yield entry
 
     def snapshot_entry(self, path: str) -> SnapshotEntry | None:
         """Return the manifest entry of a snapshot file, or None when it is not listed.

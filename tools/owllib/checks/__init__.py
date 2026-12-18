@@ -20,6 +20,7 @@ from owllib.checks import (
     hashes,
     lint,
     number,
+    publisher,
     quote,
     review,
     schema,
@@ -44,6 +45,11 @@ CHECKS: dict[str, Spec] = {
             "hash",
             "each snapshot named is in the pinned mirror and matches its manifest entry",
             hashes.check,
+        ),
+        Spec(
+            "publisher",
+            "each text at the pin is on a domain of its publisher, at a tier that fits it",
+            publisher.check,
         ),
         Spec(
             "lint",

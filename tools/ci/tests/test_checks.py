@@ -479,7 +479,7 @@ class Pull(unittest.TestCase):
                     schemas / "jurisdiction.schema.json"
                 ).read_bytes(),
                 "OWL/Topics/Labor/MinimumWage/V1.lean": "-- a topic\n",
-                "OWL/World/ZZ/jurisdiction.toml": 'schema = "jurisdiction/1"\nid = "ZZ"\n',
+                **owl_testing.FIXTURE_REGISTRY,
                 "texts-pin.toml": (
                     'schema = "texts-pin/1"\nrepo = "lefttocodify/open-world-texts"\n'
                     f'commit = "{owl_testing.FIXTURE_COMMIT}"\n'
