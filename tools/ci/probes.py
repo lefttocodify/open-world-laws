@@ -62,7 +62,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import jobs
 from owllib import checks as owl_checks
-from owllib import compiled, environment, mirror, pin
+from owllib import compiled, environment, memory, mirror, pin
 from owllib.checks.base import FAILED, FLAGGED, PASSED, Context, Outcome, counted, outcome
 from owllib.gitdata import Repository, clean_environment
 
@@ -614,7 +614,7 @@ class Runner:
         if status != 0:
             problem = " ".join(error_lines(output))
             raise ProbeError(f"the checkout's audit program does not build: {problem}")
-        status, output = self.run(jobs.build_command(self.main, self.image), self.main)
+        status, output = self.build(self.main)
         if status != 0:
             raise ProbeError(f"the checkout does not build: {' '.join(error_lines(output))}")
         settled = ["lake", "build", "--no-build"]
@@ -624,6 +624,30 @@ class Runner:
             raise ProbeError(f"the checkout's build leaves modules to build again: {problem}")
         self.say(f"The checkout's audit program and build: {time.monotonic() - started:.0f} s")
         self.built = True
+
+    def alone(self) -> tuple[str, ...]:
+        """Return the modules over the checkout's memory budget (owllib.memory).
+
+        They build and are replayed one at a time, before the rest, as in the build job.
+        """
+        try:
+            return memory.load(self.root).alone()
+        except memory.BudgetError as error:
+            raise ProbeError(str(error)) from error
+
+    def build(self, folder: Path) -> tuple[int, str]:
+        """Build a folder as the build job does; return how it ended and what it printed.
+
+        The modules over the memory budget build first, one at a time
+        (jobs.build_commands), and a pass that fails ends the build.
+        """
+        status, printed = 0, ""
+        for command in jobs.build_commands(folder, self.image, alone=self.alone()):
+            status, output = self.run(command, folder)
+            printed += output
+            if status != 0:
+                break
+        return status, printed
 
     def lint(self, tree: Path, out: Path) -> list[dict[str, Any]]:
         """Run the checkout's lint over a tree, write its report in `out`, return its problems."""
@@ -670,7 +694,7 @@ class Runner:
         Return the outcomes, up to the first that does not pass, and what the build printed.
         """
         shutil.copytree(self.main / ".lake", folder / ".lake", symlinks=True)
-        status, printed = self.run(jobs.build_command(folder, self.image), folder)
+        status, printed = self.build(folder)
         outcomes = [outcome("build", error_lines(printed) if status else [])]
         if status:
             return outcomes, printed
@@ -684,11 +708,17 @@ class Runner:
         outcomes.append(outcome("compiled", differences))
         if differences:
             return outcomes, printed
+        alone = self.alone()
         if self.image is None:
-            commands = [[str(self.main / PROGRAM), name] for name in ("kernel", "axioms", "code")]
+            program = str(self.main / PROGRAM)
+            commands = [
+                [program, "kernel", *jobs.kernel_options(alone)],
+                [program, "axioms"],
+                [program, "code"],
+            ]
         else:
             commands = [
-                jobs.kernel_command(self.main, folder, self.image),
+                jobs.kernel_command(self.main, folder, self.image, alone=alone),
                 jobs.axioms_command(self.main, folder, self.image),
                 jobs.code_command(self.main, folder, self.image),
             ]

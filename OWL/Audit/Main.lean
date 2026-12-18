@@ -26,8 +26,9 @@ with status 1 when it finds a problem, and 2 when it could not run.
   and the report the other checks read is written. `docs/lint.md` explains it.
 - `kernel`: Lean's kernel accepts every declaration of the compiled package again, each module
   against its imports, as Lean's `leanchecker` checks them, but one module after another in each of
-  a few processes, each of which takes the next module when it has replayed one. `OWL.Audit.Kernel`
-  says why.
+  a few processes, `--parts N` of them, each of which takes the next module when it has replayed
+  one. The modules that `--alone PATH` names, once for each, are replayed first, one at a time.
+  `OWL.Audit.Kernel` says why.
 - `axioms`: every declaration rests only on `propext`, `Classical.choice` and `Quot.sound`. It reads
   the compiled files, so the package is built first.
 - `code`: every declaration is compiled from the definition the kernel checked, and from nothing
@@ -53,15 +54,40 @@ namespace OWL.Audit
 
 /-- Say how the kernel replay is run, and fail. -/
 def kernelUsage : IO UInt32 := do
-  IO.eprintln "usage: owl-audit kernel [--parts N] [--modules FILE]"
+  IO.eprintln "usage: owl-audit kernel [--parts N] [--modules FILE] [--alone PATH]..."
   return 2
 
-/-- Run the kernel replay in a number of parts, written as a numeral above 0, or say how it is
-run. -/
-def kernelIn (parts : String) (list : Option System.FilePath) : IO UInt32 :=
-  match parts.toNat? with
-  | some count@(_ + 1) => runKernel count list
-  | _ => kernelUsage
+/-- The options of the kernel replay. -/
+structure KernelOptions where
+  /-- The parts it runs in, where given. -/
+  parts : Option Nat := none
+  /-- The list of the modules that a build of part of the package was to compile, where given. -/
+  list : Option System.FilePath := none
+  /-- The source paths of the modules it replays first, one at a time. -/
+  alone : Array System.FilePath := #[]
+
+/-- Read the kernel replay's options after `options`: `--parts N`, with `N` a numeral above 0, and
+`--modules FILE`, each at most once, and `--alone PATH` as often as wanted, in any order. `none`
+when the arguments are anything else. -/
+def kernelOptions (options : KernelOptions) : List String → Option KernelOptions
+  | [] => some options
+  | "--parts" :: n :: rest =>
+    match options.parts, n.toNat? with
+    | none, some count@(_ + 1) => kernelOptions { options with parts := some count } rest
+    | _, _ => none
+  | "--modules" :: file :: rest =>
+    if options.list.isSome then none else kernelOptions { options with list := some file } rest
+  | "--alone" :: path :: rest =>
+    kernelOptions { options with alone := options.alone.push path } rest
+  | _ => none
+
+/-- Run the kernel replay with its options, or say how it is run. -/
+def kernel : List String → IO UInt32
+  | ["--claims", folder] => replayPart folder
+  | arguments =>
+    match kernelOptions {} arguments with
+    | some options => runKernel (options.parts.getD kernelParts) options.list options.alone
+    | none => kernelUsage
 
 /-- Run an audit over every module of the package or, with `--modules FILE`, the modules the file
 names, or say how it is run. -/
@@ -80,14 +106,7 @@ def commands : List (String × (List String → IO UInt32)) :=
    ("code", auditWith "code" (runCode ·)),
    ("score", Score.runScore),
    ("imports", Imports.runCommand),
-   ("kernel", fun
-      | [] => runKernel kernelParts
-      | ["--parts", n] => kernelIn n none
-      | ["--modules", file] => runKernel kernelParts (some file)
-      | ["--parts", n, "--modules", file] | ["--modules", file, "--parts", n] =>
-        kernelIn n (some file)
-      | ["--claims", folder] => replayPart folder
-      | _ => kernelUsage)]
+   ("kernel", kernel)]
 
 end OWL.Audit
 

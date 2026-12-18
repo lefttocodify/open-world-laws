@@ -13,7 +13,11 @@
         BASE (the merge base of BASE and HEAD), as owllib.buildplan plans it with
         the imports the commit's own audit program reads; a commit whose program
         cannot read them, or that changes the build tooling, is built whole. The
-        plan of each commit is printed and added to the run summary. With --image
+        plan of each commit is printed and added to the run summary. The modules
+        over the commit's own memory budget, tools/ci/memory.toml, build first,
+        each in a Lake run of its own, and the rest after them. The build prints
+        the peak memory of each module it compiled, and fails where one breaks the
+        budget (owllib.memory). With --image
         the Lean steps run in that container image, with no network; without it,
         `lake exe owl-audit lint`, `lake build --wfail`, `lake exe owl-audit
         kernel`, `lake exe owl-audit axioms` and `lake exe owl-audit code` run on
@@ -46,7 +50,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from owllib import buildplan, cli, compiled, environment, verdict
+from owllib import buildplan, cli, compiled, environment, memory, verdict
 from owllib import checks as owl_checks
 from owllib.checks.base import Context
 from owllib.gitdata import GitError, Repository, clean_environment
@@ -65,6 +69,8 @@ IMPORTS_SOURCE = "OWL/Audit/Imports.lean"
 IMPORTS = ("lake", "exe", AUDIT_PROGRAM, "imports")
 # Where the container sees the folder of a commit's plan.
 PLAN_MOUNT = "/plan"
+# What reads the memory of a build's Lean processes while it runs.
+SAMPLER: Callable[[], memory.Sampler] = memory.Sampler
 
 Runner = Callable[[Sequence[str], Path], int]
 
@@ -148,7 +154,8 @@ def build_command(
     """Return the command that runs a Lake command, by default the build, in `root`.
 
     With an image, the command runs in a container with no network, as the current
-    user, with the folder mounted at /work, and `mounts` besides.
+    user, with the folder mounted at /work, and `mounts` besides, and Lake runs at
+    most memory.PROCESSES Lean processes at once (`LEAN_NUM_THREADS`, owllib.memory).
     """
     if image is None:
         return tuple(command)
@@ -163,12 +170,29 @@ def build_command(
         "none",
         "--user",
         f"{os.getuid()}:{os.getgid()}",
+        "--env",
+        f"LEAN_NUM_THREADS={memory.PROCESSES}",
         *volumes,
         "--workdir",
         "/work",
         image,
         *command,
     )
+
+
+def build_commands(
+    root: Path, image: str | None, targets: Sequence[str], alone: Sequence[str]
+) -> list[tuple[str, ...]]:
+    """Return the commands of a build, in order, with warnings as errors.
+
+    First each module of `alone`, those over the memory budget, in a Lake run of its
+    own, with what it imports, so that no two of them build at once; then the rest:
+    the whole package without `targets`, or those targets.
+    """
+    return [
+        *(build_command(root, image, (*LAKE_BUILD, module)) for module in alone),
+        build_command(root, image, (*LAKE_BUILD, *targets)),
+    ]
 
 
 def add_to_summary(text: str) -> None:
@@ -219,26 +243,80 @@ def plan_commit(
 
 
 def audit_steps(
-    root: Path, image: str | None, plan: buildplan.Plan, folder: Path
+    root: Path, image: str | None, plan: buildplan.Plan, folder: Path, alone: Sequence[str] = ()
 ) -> list[tuple[str, tuple[str, ...]]]:
     """Return the readers of a build, each with the name its failure goes by.
 
     After a build of part of the package, each takes the plan's list of modules,
-    from the plan's folder, read-only.
+    from the plan's folder, read-only. The kernel replay runs in memory.PROCESSES
+    parts, after the modules `alone`, those over the memory budget, one at a time.
     """
     listed: tuple[str, ...] = ()
     mounts: tuple[str, ...] = ()
     if not plan.whole:
         listed = ("--modules", f"{PLAN_MOUNT if image else folder}/{buildplan.MODULES_FILE}")
         mounts = (f"{folder}:{PLAN_MOUNT}:ro",)
+    replay = (
+        *KERNEL_CHECK,
+        *("--parts", str(memory.PROCESSES)),
+        *(part for module in alone for part in ("--alone", module)),
+    )
     return [
         (name, build_command(root, image, (*command, *listed), mounts))
         for name, command in (
-            ("kernel check", KERNEL_CHECK),
+            ("kernel check", replay),
             ("axiom audit", AXIOM_AUDIT),
             ("compiled-code audit", CODE_AUDIT),
         )
     ]
+
+
+def has_budget(root: Path) -> bool:
+    """Return whether the checkout holds a memory budget, tools/ci/memory.toml."""
+    return (root / memory.FILE).is_file()
+
+
+def build_in_passes(
+    root: Path, image: str | None, runner: Runner, plan: buildplan.Plan
+) -> tuple[list[str], tuple[str, ...]]:
+    """Build a checkout as its plan says, the modules over its memory budget first.
+
+    The budget is the checkout's own tools/ci/memory.toml; a checkout without one
+    builds with none, and says so. It prints the peak memory of each module the
+    build compiled, and each module whose peak breaks the budget, a listed module
+    within it too, since the list is the commit's own (owllib.memory).
+    Return what failed, the build or the budget, and the modules over the budget
+    that the build compiled, which the kernel replays one at a time.
+    """
+    budget = None
+    if not has_budget(root):
+        print(f"::notice::No {memory.FILE} at this commit, so no module is held to a budget.")
+    else:
+        try:
+            budget = memory.load(root)
+        except memory.BudgetError as error:
+            print(f"::error::{error}")
+            return ["memory budget"], ()
+    alone = () if budget is None else budget.alone(None if plan.whole else plan.modules)
+    if alone:
+        print(f"First the modules over the memory budget, one at a time: {', '.join(alone)}.")
+    targets = () if plan.whole else ("Core", "Topics", *plan.targets)
+    status = 0
+    with SAMPLER() as measured:
+        for command in build_commands(root, image, targets, alone):
+            status = runner(command, root)
+            if status != 0:
+                break
+    for line in memory.lines(measured.peaks, available=measured.available):
+        print(line)
+    problems: list[str] = []
+    if budget is not None:
+        problems = memory.judge(measured.peaks, budget)
+        problems += memory.within(measured.peaks, budget, own=True)
+    for problem in problems:
+        print(f"::error::{problem}")
+    failed = (["build"] if status != 0 else []) + (["memory budget"] if problems else [])
+    return failed, alone
 
 
 def build_and_read(
@@ -246,15 +324,16 @@ def build_and_read(
 ) -> list[str]:
     """Build a checkout as its plan says, then read the build as data; return what failed.
 
+    The build runs in passes, and its memory is held to the budget (build_in_passes).
     Where the package declares the audit program, the library folder must hold
     only the package's compiled files, and after a build of part of the package,
     exactly those of the modules the plan lists. Then Lean's kernel replays them,
     the axiom audit and the compiled-code audit run, each once the one before
     passed.
     """
-    targets = () if plan.whole else ("Core", "Topics", *plan.targets)
-    if runner(build_command(root, image, (*LAKE_BUILD, *targets)), root) != 0:
-        return ["build"]
+    failed, alone = build_in_passes(root, image, runner, plan)
+    if failed:
+        return failed
     if not has_audit(root):
         return []
     problems = compiled.library_problems(root)
@@ -264,7 +343,7 @@ def build_and_read(
         for problem in problems:
             print(f"::error::{problem}")
         return ["library folder"]
-    for name, command in audit_steps(root, image, plan, folder):
+    for name, command in audit_steps(root, image, plan, folder, alone):
         if runner(command, root) != 0:
             return [name]
     return []

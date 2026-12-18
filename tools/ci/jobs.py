@@ -65,7 +65,13 @@
         Build the folder with warnings as errors, in the image with no network.
         The folder is read-only to the build but for .lake, so its sources and
         tooling stay as they were staged. With --plan, a plan of part of the
-        package, it builds Core, the topics and the plan's targets.
+        package, it builds Core, the topics and the plan's targets. The modules
+        over the memory budget of this checkout's tools/ci/memory.toml build first,
+        each in a Lake run of its own, and the rest two Lean processes at a time. It
+        prints the peak memory of each module it compiled, and fails where one
+        breaks the budget (owllib.memory). Where FOLDER is not this checkout, as in
+        the verdict, the list is main's and the files are a pull request's, so a
+        listed module within the budget only warns.
 
     python3 tools/ci/jobs.py mutants --main FOLDER --staged FOLDER --work FOLDER --image IMAGE
         The mutation check, on a review pull request. For each cell whose reviews
@@ -86,8 +92,9 @@
         With --plan, a plan of part of the package, each module the plan lists
         must have its compiled file and no other module but the audit's may have
         one. Then Lean's kernel replays every compiled module but the audit's, one
-        module after another in a few processes at once (owl-audit kernel), the
-        axiom audit walks every declaration and the compiled-code audit reads
+        module after another in two processes at once (owl-audit kernel), after the
+        modules over the memory budget, one at a time; the axiom audit walks every
+        declaration and the compiled-code audit reads
         what each is compiled from; after a plan of part of the package, each
         reads the plan's list, read-only, and checks it again. A step that fails
         says how its program ended: the exit status, the signal that killed it,
@@ -129,7 +136,10 @@
         from the checkout. With --library, once every file passed, it writes the
         compiled library and the export program that the build left in .lake to
         FILE, a tar file. With --built, it writes those that such a file holds
-        into the checkout first, and runs the export program with no build. With
+        into the checkout first, and runs the export program with no build.
+        Without --built or --plan, it first builds the whole package as the build
+        job does, and prints the peak memory of each module, without judging it.
+        With
         --plan, a plan of part of the package, it runs the export of the cells
         the plan marks, owl-export-cells, which writes their files and no board
         or matrix, checks those, and says in the log and the run summary which
@@ -236,6 +246,7 @@ from owllib import (
     ledgerjob,
     ledgerpush,
     lintreport,
+    memory,
     mirror,
     mutants,
     pin,
@@ -811,7 +822,9 @@ def export_command(
     """Return the command that runs the export into `out`: in the image with no network.
 
     In the image, the checkout is the working folder, and the mirror, the ledger and the
-    points are read-only. Where `built`, the export program in .lake runs with no build.
+    points are read-only. Where `built`, the export program in .lake runs with no build;
+    otherwise Lake builds what it lacks, memory.PROCESSES Lean processes at a time in
+    the image, as in_image runs them.
     """
     named = ["--repo", inputs.repo, "--commit", inputs.commit]
     program = ["lake", "env", f"{LIBRARY_PARTS[1]}"] if built else ["lake", "exe", EXPORT_PROGRAM]
@@ -847,6 +860,8 @@ def export_command(
         "none",
         "--user",
         f"{os.getuid()}:{os.getgid()}",
+        "--env",
+        f"LEAN_NUM_THREADS={memory.PROCESSES}",
         *volumes,
         "--workdir",
         "/work",
@@ -895,13 +910,18 @@ def changes_library(main: Path, staged: Path) -> bool:
 
 
 def in_image(image: str | None, mounts: Sequence[str], command: Sequence[str]) -> list[str]:
-    """Return a command run in the image with no network, as this user, with `mounts`."""
+    """Return a command run in the image with no network, as this user, with `mounts`.
+
+    In the image, Lake runs at most memory.PROCESSES Lean processes at once
+    (`LEAN_NUM_THREADS`, owllib.memory).
+    """
     if image is None:
         return list(command)
     volumes = [part for mount in mounts for part in ("--volume", mount)]
     user = f"{os.getuid()}:{os.getgid()}"
     return [
         *("docker", "run", "--rm", "--network", "none", "--user", user),
+        *("--env", f"LEAN_NUM_THREADS={memory.PROCESSES}"),
         *volumes,
         *("--workdir", "/work", image, *command),
     ]
@@ -937,16 +957,70 @@ def library_build_command(staged: Path, image: str | None) -> list[str]:
     return in_image(image, build_mounts(staged), ["lake", "build", "Core", "Topics"])
 
 
-def build_command(
-    staged: Path, image: str | None, targets: Sequence[str] | None = None
-) -> list[str]:
-    """Return the command that builds the staged files, with warnings as errors.
+def build_commands(
+    staged: Path,
+    image: str | None,
+    targets: Sequence[str] | None = None,
+    alone: Sequence[str] = (),
+) -> list[list[str]]:
+    """Return the commands that build the staged files, with warnings as errors, in order.
 
-    Without `targets`, it builds the whole package; with them, Core, the topics
-    and those source paths, as a plan gives them (owllib.buildplan).
+    First each module of `alone`, those over the memory budget, in a Lake run of its
+    own, with what it imports, so that no two of them build at once; then the rest,
+    memory.PROCESSES Lean processes at a time in the image (owllib.memory). Without
+    `targets`, the rest is the whole package; with them, Core, the topics and those
+    source paths, as a plan gives them (owllib.buildplan).
     """
+    mounts = build_mounts(staged)
     parts = [] if targets is None else ["Core", "Topics", *targets]
-    return in_image(image, build_mounts(staged), ["lake", "build", "--wfail", *parts])
+    return [
+        *(in_image(image, mounts, ["lake", "build", "--wfail", module]) for module in alone),
+        in_image(image, mounts, ["lake", "build", "--wfail", *parts]),
+    ]
+
+
+def build_in_passes(
+    commands: Sequence[Sequence[str]],
+    run_one: Callable[[Sequence[str]], int],
+    measure: Callable[[], memory.Sampler] = memory.Sampler,
+) -> tuple[int, memory.Sampler]:
+    """Run a build's commands in order, while the memory of its Lean processes is read.
+
+    Return the status of the last command that ran, which stops the build when it is
+    not 0, and what was read. Print each module's peak (memory.lines).
+    """
+    status = 0
+    with measure() as measured:
+        for command in commands:
+            status = run_one(command)
+            if status != 0:
+                break
+    for line in memory.lines(measured.peaks, available=measured.available):
+        print(line)
+    return status, measured
+
+
+def memory_failed(measured: memory.Sampler, budget: memory.Budget, *, own: bool) -> bool:
+    """Print each module whose peak breaks the budget; say whether the build fails for it.
+
+    A module that took too much fails (memory.judge). A listed module within the budget
+    (memory.within) fails where the list is the change's own, and only warns where the
+    list is main's and the files are a pull request's: only the pull request can take the
+    module off the list.
+    """
+    problems = memory.judge(measured.peaks, budget)
+    leaving = memory.within(measured.peaks, budget, own=own)
+    for problem in problems + (leaving if own else []):
+        print(f"::error::{annotation(problem)}")
+    for warning in [] if own else leaving:
+        print(f"::warning::{annotation(warning)}")
+    return bool(problems or (own and leaving))
+
+
+def alone_line(alone: Sequence[str]) -> str:
+    """Say which modules a build compiles one at a time, first."""
+    modules = check_base.counted(len(alone), "module", "modules")
+    return f"First the {modules} over the memory budget, one at a time: {', '.join(alone)}."
 
 
 def lint_once(runner: Runner, command: Sequence[str]) -> int | None:
@@ -1012,16 +1086,27 @@ def partial(plan: buildplan.Plan | None) -> buildplan.Plan | None:
 
 
 def command_build(
-    arguments: argparse.Namespace, environ: Mapping[str, str], runner: Runner = run
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    runner: Runner = run,
+    budget: memory.Budget | None = None,
+    measure: Callable[[], memory.Sampler] = memory.Sampler,
 ) -> int:
     """Build the staged files with warnings as errors, where the build can write only `.lake`.
 
-    With --plan, a build of part of the package builds what the plan lists.
+    With --plan, a build of part of the package builds what the plan lists. The
+    modules over the memory budget of this checkout, `budget` when given, build
+    first, one at a time (build_commands). It prints the peak memory of each module
+    it compiled, and fails where one breaks the budget, even when the build passed
+    (owllib.memory). Where the staged files are not this checkout's, as in the
+    verdict, the budget is main's and the files are a pull request's, so a listed
+    module that took no more than the budget only warns (memory_failed).
     """
     del environ
     try:
         plan = partial(planned(arguments))
-    except buildplan.PlanError as error:
+        budget = memory.load(ROOT) if budget is None else budget
+    except (buildplan.PlanError, memory.BudgetError) as error:
         print(f"::error::{annotation(str(error))}")
         return FAILED
     if plan is not None:
@@ -1031,9 +1116,15 @@ def command_build(
             f"{check_base.counted(len(plan.modules), 'module', 'modules')} in all."
         )
     targets = None if plan is None else plan.targets
+    alone = budget.alone(None if plan is None else plan.modules)
+    if alone:
+        print(alone_line(alone))
     (arguments.staged / ".lake").mkdir(exist_ok=True)
-    status = runner(build_command(arguments.staged, arguments.image, targets), {})
-    return 0 if status == 0 else FAILED
+    commands = build_commands(arguments.staged, arguments.image, targets, alone)
+    status, measured = build_in_passes(commands, lambda command: runner(command, {}), measure)
+    own = arguments.staged.resolve() == ROOT
+    over = memory_failed(measured, budget, own=own)
+    return 0 if status == 0 and not over else FAILED
 
 
 def main_imports_command(main: Path, staged: Path, out: Path, image: str | None) -> list[str]:
@@ -1232,36 +1323,57 @@ def plan_options(plan: Path | None, image: str | None) -> tuple[tuple[str, ...],
 
 
 def kernel_command(
-    main: Path | None, staged: Path, image: str, plan: Path | None = None
+    main: Path | None,
+    staged: Path,
+    image: str,
+    plan: Path | None = None,
+    alone: Sequence[str] = (),
 ) -> list[str]:
     """Return the command that replays the staged compiled files through Lean's kernel.
 
     The audit program's `kernel` command replays every declaration of each compiled
     module under OWL/ but the audit's, against the modules it imports, as Lean's
-    `leanchecker` does, but one module after another in each of a few processes:
-    `leanchecker` replays every module at once, in one process, and Lean 4.36's
-    lookup of compiled files then reads memory that another module's replay has
-    freed, so it dies of a segmentation fault on some runs. With `main`, it is
-    main's program; without it, the checkout's own. Both folders are read-only.
-    With `plan`, the folder of a plan of part of the package, it reads the
-    modules the plan lists, read-only too (`plan_options`).
+    `leanchecker` does, but one module after another in each of a few processes,
+    memory.PROCESSES here: `leanchecker` replays every module at once, in one
+    process, and Lean 4.36's lookup of compiled files then reads memory that another
+    module's replay has freed, so it dies of a segmentation fault on some runs. The
+    modules `alone`, those over the memory budget, are replayed first, one at a time.
+    With `main`, it is main's program; without it, the checkout's own. Both folders
+    are read-only. With `plan`, the folder of a plan of part of the package, it reads
+    the modules the plan lists, read-only too (`plan_options`).
     """
-    return audit_command(main, staged, image, "kernel", plan)
+    return audit_command(main, staged, image, "kernel", plan, options=kernel_options(alone))
 
 
-def audit_command(
-    main: Path | None, staged: Path, image: str, audit: str, plan: Path | None = None
+def kernel_options(alone: Sequence[str] = ()) -> list[str]:
+    """Return the options of the kernel replay: its parts, and the modules it replays alone."""
+    return [
+        *("--parts", str(memory.PROCESSES)),
+        *(part for module in alone for part in ("--alone", module)),
+    ]
+
+
+def audit_command(  # noqa: PLR0913  (each is one input of the command)
+    main: Path | None,
+    staged: Path,
+    image: str,
+    audit: str,
+    plan: Path | None = None,
+    *,
+    options: Sequence[str] = (),
 ) -> list[str]:
     """Return the command that runs one of the audits over the staged build, read-only.
 
     With `main`, it is main's program, built before any file of the pull request
     was present, in a folder the build never saw; without it, the checkout's own.
-    With `plan`, it reads the modules the plan lists (`plan_options`).
+    With `plan`, it reads the modules the plan lists (`plan_options`). `options`
+    come last.
     """
     mounts, listed = plan_options(plan, image)
     if main is None:
-        return in_image(image, (f"{staged}:/work:ro", *mounts), [OWN_AUDIT, audit, *listed])
-    command = [MAIN_AUDIT, audit, *listed]
+        command = [OWN_AUDIT, audit, *listed, *options]
+        return in_image(image, (f"{staged}:/work:ro", *mounts), command)
+    command = [MAIN_AUDIT, audit, *listed, *options]
     return in_image(image, (f"{main}:/main:ro", f"{staged}:/work:ro", *mounts), command)
 
 
@@ -1403,13 +1515,15 @@ class BuildReader:
     other status but 0. `passed` is said with the seconds it took.
     """
 
-    command: Callable[[Path | None, Path, str, Path | None], list[str]]
+    command: Callable[[Path | None, Path, str, Path | None, Sequence[str]], list[str]]
     failed: str
     stopped: str
     passed: str
 
 
-# The programs that read the build, in the order they run.
+# The programs that read the build, in the order they run. Each is given the main
+# checkout, the staged folder, the image, the plan's folder and the modules over the
+# memory budget, which only the kernel replay reads.
 BUILD_READERS = (
     BuildReader(
         kernel_command,
@@ -1421,7 +1535,7 @@ BUILD_READERS = (
         "Lean's kernel replayed every compiled declaration in {:.0f} s.",
     ),
     BuildReader(
-        axioms_command,
+        lambda main, staged, image, plan, alone: axioms_command(main, staged, image, plan),
         "The axiom audit failed: a declaration rests on another axiom, a"
         " module has no compiled file, or a compiled module is not one the plan"
         " lists.",
@@ -1429,7 +1543,7 @@ BUILD_READERS = (
         "The axiom audit read the compiled package in {:.0f} s.",
     ),
     BuildReader(
-        code_command,
+        lambda main, staged, image, plan, alone: code_command(main, staged, image, plan),
         "The compiled-code audit failed: a declaration is compiled from something"
         " other than the definition the kernel checked, a module has no compiled"
         " file, or a compiled module is not one the plan lists.",
@@ -1460,22 +1574,28 @@ def plan_failed(plan: buildplan.Plan, staged: Path) -> bool:
 
 
 def command_recheck(
-    arguments: argparse.Namespace, environ: Mapping[str, str], reporter: Reporter = run_reporting
+    arguments: argparse.Namespace,
+    environ: Mapping[str, str],
+    reporter: Reporter = run_reporting,
+    budget: memory.Budget | None = None,
 ) -> int:
     """Check what the build wrote, as data, with programs it could not reach.
 
     First the library folder (library_failed), and after a build of part of the
     package, whether it compiled exactly what its plan lists (plan_failed). Then
-    Lean's kernel replays every compiled module but the audit's, the axiom audit
-    walks every declaration, and the compiled-code audit reads what each
-    declaration is compiled from: BUILD_READERS, each run only once the one before
-    it passed, and each given the plan's list, which it checks again itself.
+    Lean's kernel replays every compiled module but the audit's, the modules over
+    the memory budget of this checkout, `budget` when given, first and one at a
+    time, the axiom audit walks every declaration, and the compiled-code audit reads
+    what each declaration is compiled from: BUILD_READERS, each run only once the
+    one before it passed, and each given the plan's list, which it checks again
+    itself.
     """
     del environ
     main, staged, image = arguments.main, arguments.staged, arguments.image
     try:
         plan = partial(planned(arguments))
-    except buildplan.PlanError as error:
+        budget = memory.load(ROOT) if budget is None else budget
+    except (buildplan.PlanError, memory.BudgetError) as error:
         print(f"::error::{annotation(str(error))}")
         return FAILED
     if library_failed(main, staged):
@@ -1483,8 +1603,9 @@ def command_recheck(
     if plan is not None and plan_failed(plan, staged):
         return FAILED
     folder = None if plan is None else arguments.plan
+    alone = budget.alone(None if plan is None else plan.modules)
     for reader in BUILD_READERS:
-        ended = reporter(reader.command(main, staged, image, folder))
+        ended = reporter(reader.command(main, staged, image, folder, alone))
         if ended.status != 0:
             say_failure(reader.failed if ended.status == 1 else reader.stopped, ended)
             return FAILED
@@ -1725,17 +1846,52 @@ def data_refused(arguments: argparse.Namespace, environ: Mapping[str, str]) -> i
     return None
 
 
-def command_data(
+def build_for_export(
+    root: Path,
+    image: str | None,
+    runner: Runner,
+    budget: memory.Budget | None,
+    measure: Callable[[], memory.Sampler],
+) -> bool:
+    """Build the whole package for the export, as the build job does; say whether it built.
+
+    The modules over the memory budget build first, one at a time (build_commands),
+    and the peak memory of each module is printed. Nothing is judged against the
+    budget here: the export runs after the merge, and the build job judged it before.
+    """
+    try:
+        budget = memory.load(ROOT) if budget is None else budget
+    except memory.BudgetError as error:
+        print(f"::error::{annotation(str(error))}")
+        return False
+    alone = budget.alone()
+    if alone:
+        print(alone_line(alone))
+    (root / ".lake").mkdir(exist_ok=True)
+    commands = build_commands(root, image, None, alone)
+    status, _ = build_in_passes(commands, lambda command: runner(command, {}), measure)
+    if status != 0:
+        print("::error::The package does not build, so the export does not run.")
+    return status == 0
+
+
+def command_data(  # noqa: PLR0913  (each is one input of the job)
     arguments: argparse.Namespace,
     environ: Mapping[str, str],
     runner: Runner = run,
     prepare: Preparer = prepare_inputs,
+    *,
+    budget: memory.Budget | None = None,
+    measure: Callable[[], memory.Sampler] = memory.Sampler,
 ) -> int:
     """Run the export where main declares it, and check the files it wrote.
 
     The step output `files` says how many files passed, for the upload job: 0 when
     there is no export yet, or when a file failed. After a build of part of the
-    package, it runs the export of the cells the plan marks (`export_cells`).
+    package, it runs the export of the cells the plan marks (`export_cells`). With
+    neither a plan nor --built, it builds the whole package first, as the build
+    job does (`build_for_export`), with the memory budget of this checkout, `budget`
+    when given.
     """
     if (refused := data_refused(arguments, environ)) is not None:
         return refused
@@ -1757,9 +1913,13 @@ def command_data(
         return FAILED
     print(inputs.describe())
     built = arguments.built is not None
+    unbuilt = not built and getattr(arguments, "plan", None) is None
     command = export_command(arguments.root, arguments.out, arguments.image, inputs, built=built)
-    if runner(command, {}) != 0:
+    if unbuilt and not build_for_export(arguments.root, arguments.image, runner, budget, measure):
+        status = FAILED
+    elif (status := runner(command, {})) != 0:
         print(f"::error::{EXPORT_PROGRAM} failed")
+    if status != 0:
         append(environ, "GITHUB_OUTPUT", "files=0\n")
         return FAILED
     report = report_files(arguments.out)
