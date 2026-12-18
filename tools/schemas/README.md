@@ -399,7 +399,7 @@ The unit a duration is counted in: a constructor of Core's `Period`, written out
 | --- | --- | --- |
 | `theorem` | string | The theorem's name, in the cell's namespace. |
 | `doc` | string or null | Its doc comment. |
-| `proof` | string | `decide` or `decide +kernel`, the only proofs a case may use. |
+| `proof` | string or null | `and_intros <;> rfl`, `decide` or `decide +kernel`, the only proofs a case may use, as the lint names them. Null for any other proof, which the lint refuses with a problem: the report never names one form for another. |
 | `origin` | string | `author`, in the cell's `Cases.lean`, or `review`, in a folder under `reviews/`. |
 | `review` | string or null | For a review's case, the folder under `reviews/` it is in. |
 | `strings` | array of string | The string literals in its statement, among them the name of any branch it says fired. |
@@ -429,7 +429,7 @@ The unit a duration is counted in: a constructor of Core's `Period`, written out
 | `in_force` | `lint_period` | When it holds. |
 | `at` | `place` | Where it is written. |
 
-`examples/lint-report.json` is the lint's report on Zedland's minimum-wage cell, and `examples/lint-report-rejected.json` a report on an annual-leave cell that breaks three rules, with a duration in working days of a six-day week, one whose unit the lint could not read, and one in days as the text counts them. Both are made up.
+`examples/lint-report.json` is the lint's report on Zedland's minimum-wage cell, and `examples/lint-report-rejected.json` a report on an annual-leave cell that breaks four rules, with a duration in working days of a six-day week, one whose unit the lint could not read, and one in days as the text counts them, and two cases, one proved by `and_intros <;> rfl` and one by a proof the lint refuses, whose `proof` is null. Both are made up.
 
 ## `numbers/1`: a language's number words
 

@@ -1,6 +1,6 @@
 {
   "schema": "lint-report/1",
-  "fixture": "Made up. ZZ (Zedland) is an invented jurisdiction, and this annual-leave cell breaks three of the lint's rules on purpose.",
+  "fixture": "Made up. ZZ (Zedland) is an invented jurisdiction, and this annual-leave cell breaks four of the lint's rules on purpose.",
   "passed": false,
   "problems": [
     {
@@ -9,6 +9,13 @@
       "column": 1,
       "rule": "command",
       "message": "a cell's file holds only its namespace, `open`, definitions and theorems; `#eval` is not allowed"
+    },
+    {
+      "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Cases.lean",
+      "line": 21,
+      "column": 3,
+      "rule": "tactic",
+      "message": "`rfl` (tacticRfl) is not allowed: a proof is `by and_intros <;> rfl`, `by decide` or `by decide +kernel`, and nothing else"
     },
     {
       "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Encoding.lean",
@@ -121,7 +128,40 @@
       "precedence": [],
       "outcomes": [],
       "versions": [],
-      "cases": []
+      "cases": [
+        {
+          "theorem": "six_day_week_gets_twenty_four_days",
+          "doc": "A worker of a six-day week gets twenty-four working days, and the case pins the amount.",
+          "proof": "and_intros <;> rfl",
+          "origin": "author",
+          "review": null,
+          "strings": [],
+          "evaluates": true,
+          "dates": ["2026-03-02"],
+          "amounts": [0],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Cases.lean",
+            "line": 16,
+            "column": 9
+          }
+        },
+        {
+          "theorem": "first_day_gets_twenty_four_days",
+          "doc": "The first day of coverage already gives twenty-four working days, proved by a form the lint refuses.",
+          "proof": null,
+          "origin": "author",
+          "review": null,
+          "strings": [],
+          "evaluates": true,
+          "dates": ["2026-02-01"],
+          "amounts": [0],
+          "at": {
+            "file": "OWL/World/ZZ/Cells/LaborAnnualLeave/Cases.lean",
+            "line": 19,
+            "column": 9
+          }
+        }
+      ]
     }
   ],
   "interactions": []

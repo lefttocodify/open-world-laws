@@ -80,7 +80,7 @@ A cell's folder is its jurisdiction's folder, then `Cells/`, then the topic id i
 | `cell.toml` | The cell's id, its topic and the topic's version, its first day and its needs, under the contract `cell-toml/1` |
 | `Local.lean` | `structure Local`: the facts the jurisdiction's rule turns on, beyond the standard question |
 | `Encoding.lean` | The citations, the rule in dated versions, each a general branch and named exceptions, and `def cell : Cell topic` |
-| `Cases.lean` | The cases: theorems the kernel checks, each proved by `decide` or `decide +kernel` |
+| `Cases.lean` | The cases: theorems the kernel checks, each proved by `and_intros <;> rfl`, or by `decide` or `decide +kernel` where that cannot prove it |
 | `NOTES.md` | What the text says, every class it answers differently and the branch for each, the choices made, the searches made, and what is left to a person |
 
 The topic's own module is its guide. It is in `OWL/Topics/`, a folder for each part of the topic id in upper camel case, then the version: `labor.minimum-wage` version 1 is `OWL/Topics/Labor/MinimumWage/V1.lean`. Its opening comment gives the question, the standard facts, the answer, what silence means, the checklist where there is one, and what version 1 leaves out. Read it in full before you encode. The classes of person or case it names, such as those cells encode as exceptions, are examples: the cell takes its classes from the text, as the [hard rules](#hard-rules) say.
@@ -100,7 +100,7 @@ The topic's own module is its guide. It is in `OWL/Topics/`, a folder for each p
 - names of one word, which shadow nothing; Lean's own names only from `Bool`, `true`, `false`, `Nat`, `Int`, `String`, `List`, `Option`, `some` and `none`;
 - the word after a dot, as in `cell.answer` or `.hour`, is one that Core, a topic or the cell's own types declare, or a numeral, as in `.1`;
 - citations, dates, amounts and the other forms in the lint's table written out as literals, and periods and the target of a delegated answer written where they are used;
-- proofs by `decide` or `decide +kernel` only.
+- proofs by `and_intros <;> rfl`, or by `decide` or `decide +kernel` for a case it cannot prove, such as a negation; nothing else.
 
 ### Outcomes and blockers
 

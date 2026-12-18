@@ -293,8 +293,9 @@ def lines(peaks: Mapping[str, int], *, available: bool = True) -> list[str]:
 
 CAUSE = (
     "The cost is Lean's kernel comparing the long texts, such as quotes, in the values that "
-    "the module's cases compare. A module over the budget waits for a maintainer, while cases "
-    f"move to a form of proof that costs less: {DOCS}."
+    "the module's cases compare. A module over the budget waits for a maintainer, unless "
+    "its cases can move from `decide` to `and_intros <;> rfl`, which compares almost none of "
+    f"those texts: {DOCS}."
 )
 """What a module over the budget is told: why it costs, and what happens next."""
 

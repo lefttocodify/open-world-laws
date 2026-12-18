@@ -640,6 +640,17 @@ class Superseding(Harness):
         result = self.moved(cases=without(commented, LATER))
         self.assertEqual(result.status, FLAGGED, result.problems)
 
+    def test_a_case_in_each_form_the_lint_allows_is_read(self) -> None:
+        start = self.worked.index(f"theorem {LATER} :")
+        end = self.worked.index("  decide\n", start) + len("  decide")
+        for proof in ("and_intros <;> rfl", "decide +kernel"):
+            with self.subTest(proof=proof):
+                cases = f"{self.worked[: end - len('decide')]}{proof}{self.worked[end:]}"
+                self.move_main(review_files(record(self.read_at), cases=cases))
+                result = self.moved(cases=without(cases, LATER))
+                self.assertEqual(result.status, FLAGGED, result.problems)
+                self.assertEqual(result.flags, (SUPERSEDING,))
+
     def test_no_case_is_reworded_or_added(self) -> None:
         cases = without(self.worked, LATER)
         reworded = cases.replace("gets 12.50 an hour. -/", "gets 12.50. -/", 1)

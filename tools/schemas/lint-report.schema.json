@@ -819,8 +819,15 @@
           ]
         },
         "proof": {
-          "description": "Its proof: decide or decide +kernel, the only two a case may use.",
-          "enum": ["decide", "decide +kernel"]
+          "description": "Its proof: and_intros <;> rfl, decide or decide +kernel, the only three a case may use; null for any other proof, which the lint refuses with a problem.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": ["and_intros <;> rfl", "decide", "decide +kernel"]
+            }
+          ]
         },
         "origin": {
           "description": "author, in the cell's Cases.lean, or review, in a folder under reviews/.",

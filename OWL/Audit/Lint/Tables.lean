@@ -71,8 +71,9 @@ def termKinds : List SyntaxNodeKind :=
 def cellTokens : List String :=
   ["import", "namespace", "end", "open", "def", "abbrev", "theorem", "structure", "inductive",
    "where", "deriving", ":=", ":", ",", "(", ")", "[", "]", "{", "}", "|", "=>", "_", "·", ".",
-   "fun", "λ", "by", "decide", "+", "→", "->", "=", "==", "!=", "≠", "∧", "∨", "&&", "||", "!",
-   "¬", "<", "≤", "<=", ">", "≥", ">=", "-", "*", "if", "then", "else", "/--", "-/", "/-!"]
+   "fun", "λ", "by", "and_intros", "<;>", "rfl", "decide", "+", "→", "->", "=", "==", "!=", "≠",
+   "∧", "∨", "&&", "||", "!", "¬", "<", "≤", "<=", ">", "≥", ">=", "-", "*", "if", "then", "else",
+   "/--", "-/", "/-!"]
 
 /-- The syntax kinds whose tokens are literal text, not syntax: their insides are not checked
 against `cellTokens`. -/

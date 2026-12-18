@@ -1,0 +1,13 @@
+about = "Proves a case by `and_intros <;> rfl`, the form a case takes, splitting its conjunction and closing each part by `rfl`. Every check passes."
+check = "none"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- On the first day of coverage the statutory-rate branch fires, and gives 12.50 an hour. -/
+theorem statutory_rate_from_the_first_day :
+    (cell.standard { year := 2026, month := 1, day := 1 }).1 = "statutory-rate" ∧
+    (cell.answer { year := 2026, month := 1, day := 1 } standardWorker).value? =
+      some { rate := { amount := { minor := 1250, currency := "ZZD" }, per := .hour } } := by
+  and_intros <;> rfl'''

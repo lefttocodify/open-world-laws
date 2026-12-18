@@ -1,6 +1,6 @@
 about = 'Proves a case from the excluded middle, with no axiom of its own.'
 check = "lint"
-message = '[proof] a case is proved by `by decide` or `by decide +kernel`'
+message = '[proof] a case is proved by `by and_intros <;> rfl`, `by decide` or `by decide +kernel`'
 
 [[change]]
 file = "Cases.lean"

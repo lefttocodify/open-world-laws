@@ -1,0 +1,8 @@
+about = 'Proves a case with the tactic `rfl` alone, without the `and_intros <;>` the form puts before it.'
+check = "lint"
+message = '[tactic] `rfl` (tacticRfl) is not allowed'
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = 'theorem t15 : 1 = 1 := by rfl'

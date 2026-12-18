@@ -1,0 +1,14 @@
+about = "A case in the form `and_intros <;> rfl` that states a rate the cell does not give: the lint reads only its form, and Lean's build refuses the proof, naming the part that does not hold."
+check = "build"
+message = "Tactic `rfl` failed: The left-hand side"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- On the first day of coverage the standard worker gets 13.00 an hour, which the cell does not say. -/
+theorem standard_worker_gets_more_from_the_first_day :
+    (cell.standard { year := 2026, month := 1, day := 1 }).1 = "statutory-rate" ∧
+    (cell.answer { year := 2026, month := 1, day := 1 } standardWorker).value? =
+      some { rate := { amount := { minor := 1300, currency := "ZZD" }, per := .hour } } := by
+  and_intros <;> rfl'''
