@@ -164,8 +164,9 @@ structure CaseAt where
   name : String
   /-- Its doc comment. -/
   doc : Option String
-  /-- `decide` or `decide +kernel`. -/
-  proof : String
+  /-- Its form, `and_intros <;> rfl`, `decide` or `decide +kernel` (`proofForm?`); none for any
+  other proof, which the lint refuses. -/
+  proof : Option String
   /-- `author` or `review`. -/
   origin : String
   /-- The folder under `reviews/`, for a review's case. -/
@@ -704,14 +705,6 @@ partial def appliesCell (d : Definition) (cell : Name) (stx : Syntax) : Bool :=
   | .node _ kind args => kind != ``Lean.Parser.Term.structInstLVal && args.any (appliesCell d cell)
   | _ => false
 
-/-- The proof a case is given: `decide` or `decide +kernel`. -/
-partial def proofOf (value : Syntax) : String :=
-  let rec names : Syntax → Bool
-    | .ident _ _ id _ => id == `kernel
-    | .node _ _ args => args.any names
-    | _ => false
-  if names value then "decide +kernel" else "decide"
-
 /-- The part of a case's statement that states the answer: the side of `lhs = rhs` that does not
 apply the cell, when exactly one side does, and otherwise the whole statement. -/
 def statedAnswer (d : Definition) (cell : Name) (statement : Syntax) : Syntax :=
@@ -728,7 +721,7 @@ def caseOf (d : Definition) (cell : Name) (review : Option String) : FactM Unit 
   let dates ← datesIn d d.type
   let (amounts, _) ← amountsIn d (statedAnswer d cell d.type)
   let c : CaseAt :=
-    { name := d.name.getString!, doc := d.doc, proof := proofOf d.value
+    { name := d.name.getString!, doc := d.doc, proof := proofForm? d.value
       origin := if review.isSome then "review" else "author", review
       strings := stringsOf d.type, evaluates := appliesCell d cell d.type
       dates, amounts, place := d.place }

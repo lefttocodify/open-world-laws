@@ -94,7 +94,8 @@ A cell's `Local.lean`, `Encoding.lean` and `Cases.lean`, the `Cases.lean` of its
 
 **Arms** (rule `wildcard`). A definition by cases names one constructor in each arm, as `| .apprentice => …`. An arm `| _ => …`, or one whose pattern is a variable, answers for every kind it does not name, including kinds a later version of the topic adds, so it is rejected everywhere in a cell, not only in a checklist.
 
-**Proofs** (rules `proof` and `tactic`). A case is proved by `by decide` or `by decide +kernel`, and nothing else.
+**Proofs** (rules `proof` and `tactic`). A case is proved by `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation or a disjunction, by `by decide` or `by decide +kernel`, and nothing else; each is one step, on the line of `by` or below it.
+All three prove the same statement, checked by the kernel, with no new axiom. `rfl` comes first because the kernel checks it by meeting the same constants on both sides, while under `decide` it compares long texts in about the square of their length, again in each case: Spain's dual citizenship took 122 s and 8.3 GB under `decide +kernel`, and 0.6 s and 0.44 GB under `and_intros <;> rfl`.
 
 **Literals** (rules `literal`, `basis`, `header`). The forms in the table `forms` are written out field by field, their text and number fields as literals and their periods written out, so the report can read them without running anything:
 

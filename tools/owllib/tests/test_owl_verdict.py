@@ -167,7 +167,7 @@ class HonestPullRequests(Repository):
         )
         lint = next(item for item in found if item.name == "lint")
         self.assertEqual(lint.status, FAILED)
-        self.assertEqual(len(lint.problems), 3)
+        self.assertEqual(len(lint.problems), 4)
 
 
 class HostilePullRequests(Repository):

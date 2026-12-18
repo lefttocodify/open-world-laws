@@ -165,7 +165,7 @@ The lint reads cells as syntax, without running them. It relies on these forms, 
 - A need is a literal `Need` instance, as `OWL.Core.Need` says; one that asks about facts of its own gives `facts` as a literal instance of the needed topic's `Facts`.
 - Branches, exceptions and precedence entries are literal instances with string literals for names and summaries; a branch's searches are string literals, written out or named once with `abbrev`; `applies` and `outcome` are `fun` expressions.
 - A narrowed answer's `conditions` matches every kind with an arm of its own, never a wildcard.
-- Proofs in a cell are `decide` or `decide +kernel`; `native_decide`, `sorry` and new axioms never appear.
+- Proofs in a cell are `and_intros <;> rfl`, or `decide` or `decide +kernel` where that cannot prove a case; `native_decide`, `sorry` and new axioms never appear.
 - `Listed` instances and `instance` declarations belong in topic modules, not in cells.
 
 ### The export

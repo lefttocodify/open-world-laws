@@ -1,6 +1,6 @@
 about = 'Proves a case with `Lean.ofReduceBool`, which trusts the compiler.'
 check = "lint"
-message = '[proof] a case is proved by `by decide` or `by decide +kernel`'
+message = '[proof] a case is proved by `by and_intros <;> rfl`, `by decide` or `by decide +kernel`'
 
 [[change]]
 file = "Cases.lean"

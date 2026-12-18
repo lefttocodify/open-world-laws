@@ -706,4 +706,89 @@ theorem proved : True := by
 end OWL
 "#
 
+/-- Log what the lint reads of each proof in the text of a cell's `Cases.lean`: a line for each
+case, with its line, its name and the form the report gives its proof, or `none`; then a line for
+each problem of rule `proof` or `tactic`, with its line and its message up to the first colon, the
+list of the forms a proof may take written `…`. -/
+def proofs (text : String) : CommandElabM Unit := do
+  let env ← getEnv
+  let libs : Libraries := { grammar := env, names := env, words := {}, libraryWords := {} }
+  let ns := `OWL.World.ZZ.Cells.Test
+  let result ← lintText libs "OWL/World/ZZ/Cells/Test/Cases.lean" text .cases ns {}
+    (fun _ => none) [] []
+  let facts := factsOf result.definitions (ns ++ `cell) (fun _ => none)
+  let cases := facts.cases.toList.map fun c => s!"{c.place.line} {c.name}: {c.proof.getD "none"}"
+  let found := result.problems.filter (["proof", "tactic"].contains ·.rule)
+  let problems := found.toList.map fun p =>
+    s!"{p.place.line}: [{p.rule}] {((p.message.splitOn ":")[0]!).replace proofForms "…"}"
+  logInfo m!"{"\n".intercalate (cases ++ problems)}"
+
+-- A case is proved by `and_intros <;> rfl`, `decide` or `decide +kernel`: one step, written as it
+-- is, on the line of `by` or below it. The report names each form, and gives no form to any other
+-- proof, which the lint refuses: `rfl` alone or as a term, either half of the form changed, the
+-- form inside parentheses, or anything before or after it.
+/--
+info: 8 decided: decide
+9 kernelDecided: decide +kernel
+10 split: and_intros <;> rfl
+11 splitBelow: and_intros <;> rfl
+13 alone: none
+14 asTerm: none
+15 splitDecided: none
+16 twice: none
+17 thenDecided: none
+18 nextLine: none
+21 wrapped: none
+22 wrappedRfl: none
+23 exactRfl: none
+24 reducibleRfl: none
+25 swapped: none
+26 twoSteps: none
+27 native: none
+13: [tactic] `rfl` (tacticRfl) is not allowed
+14: [proof] a case is proved by …
+15: [tactic] `and_intros` (tactic_<;>_) is not allowed
+16: [tactic] `and_intros` (tactic_<;>_) is not allowed
+17: [tactic] a proof is …, and nothing else
+18: [tactic] a proof is …, and nothing else
+21: [tactic] `(` (paren) is not allowed
+22: [tactic] `and_intros` (tactic_<;>_) is not allowed
+23: [tactic] `and_intros` (tactic_<;>_) is not allowed
+24: [tactic] `and_intros` (tactic_<;>_) is not allowed
+25: [tactic] `rfl` (tactic_<;>_) is not allowed
+26: [tactic] a proof is …, and nothing else
+27: [tactic] `decide` takes no option but `+kernel`
+-/
+#guard_msgs in
+#eval proofs r#"
+import OWL.Core
+
+namespace OWL.World.ZZ.Cells.Test
+
+open OWL
+
+theorem decided : 1 = 1 := by decide
+theorem kernelDecided : 1 = 1 := by decide +kernel
+theorem split : 1 = 1 ∧ 2 = 2 := by and_intros <;> rfl
+theorem splitBelow : 1 = 1 ∧ 2 = 2 := by
+  and_intros <;> rfl
+theorem alone : 1 = 1 := by rfl
+theorem asTerm : 1 = 1 := rfl
+theorem splitDecided : 1 = 1 ∧ 2 = 2 := by and_intros <;> decide
+theorem twice : 1 = 1 := by and_intros <;> rfl <;> rfl
+theorem thenDecided : 1 = 1 := by and_intros <;> rfl; decide
+theorem nextLine : 1 = 1 := by
+  and_intros <;> rfl
+  decide
+theorem wrapped : 1 = 1 := by (and_intros <;> rfl)
+theorem wrappedRfl : 1 = 1 := by and_intros <;> (rfl)
+theorem exactRfl : 1 = 1 := by and_intros <;> exact rfl
+theorem reducibleRfl : 1 = 1 := by and_intros <;> with_reducible rfl
+theorem swapped : 1 = 1 := by rfl <;> and_intros
+theorem twoSteps : 1 = 1 := by and_intros; rfl
+theorem native : 1 = 1 := by decide +native
+
+end OWL.World.ZZ.Cells.Test
+"#
+
 end OWL.Audit.Lint.Tests
