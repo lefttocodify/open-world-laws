@@ -25,16 +25,24 @@ def r168eight : TimeRate :=
   { amount := { count := 8, unit := .hour }, per := .day }
 
 /-- A worker aged 30 who is no night worker. -/
-def r168adult : Local := { age := 30, nightWorker := false }
+def r168adult : Local :=
+  { age := 30, nightWorker := false, relation := .common, sector := .usual, measure := .regular
+    emergency := false }
 
 /-- A worker aged 17 who is no night worker. -/
-def r168minor : Local := { age := 17, nightWorker := false }
+def r168minor : Local :=
+  { age := 17, nightWorker := false, relation := .common, sector := .usual, measure := .regular
+    emergency := false }
 
 /-- A worker aged 16 who is no night worker. -/
-def r168young : Local := { age := 16, nightWorker := false }
+def r168young : Local :=
+  { age := 16, nightWorker := false, relation := .common, sector := .usual, measure := .regular
+    emergency := false }
 
 /-- A night worker aged 30. -/
-def r168night : Local := { age := 30, nightWorker := true }
+def r168night : Local :=
+  { age := 30, nightWorker := true, relation := .common, sector := .usual, measure := .regular
+    emergency := false }
 
 /-- Whether a statement holds for the answer that a worker gets on a day. -/
 def r168on : Date → Local → (Answer → Bool) → Bool := fun d l p =>
