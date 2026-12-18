@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:mobility.digital-nomad-visa",
   "level": "L1",
-  "revision": 1,
-  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T20:57:02Z",
+  "revision": 2,
+  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
+  "last_checked": "2026-12-18T01:01:10Z",
   "review_due": null,
   "revisions": [
     {
@@ -14,6 +14,159 @@
       "change": "new",
       "level": "L1",
       "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-61",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-61",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-62",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-62",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-bis",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-quater",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-quinquies",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-ter",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-75",
+          "version": "2018-09-04",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-76",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-76",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/disposicion-adicional-vigesima",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/disposicion-adicional-vigesima",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/disposicion-final-decimotercera",
+          "version": "2018-09-04",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "d33360dc87bb9869ce3c77e771396a4b7eb4cd55",
+      "merged_at": "2026-12-18T01:01:10Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "For a citizen of the European Union, and for a foreigner with the rights of free movement that article 61.2 names in the version's wording, the cell gave the answer of its general branch or of one of its other exceptions, as for any applicant: for one with the standard facts, `mayApply` true and the grant undetermined. It now answers `notApplicable`, citing article 61.2. Reason: article 61.2 says that the section which sets up the visa and the authorisation does not apply to them, and the cell had not encoded it. The standard applicant's answer does not change in either version, nor does the answer for any applicant whom article 61.2 does not name.",
       "sources": [
         {
           "jurisdiction": "ES",
@@ -173,6 +326,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "d33360dc87bb9869ce3c77e771396a4b7eb4cd55",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-18",
       "withdrawn": null
     }
   ],
