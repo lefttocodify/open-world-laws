@@ -9,7 +9,8 @@ first heading names it, and may change only these paths:
     review              one new folder in a merged cell's reviews/
     refresh, amendment  one merged cell's folder; in its reviews/, only the
                         Cases.lean and review.toml of a merged review, to move a
-                        case that no longer holds to superseded
+                        case that no longer holds to superseded and to add a new
+                        field of Local to its literals of Local
     interaction record  a jurisdiction's Interactions.lean
     jurisdiction entry  one new jurisdiction.toml, below a jurisdiction that exists
     finding, query      files in OWL/Queries/
@@ -47,7 +48,8 @@ TOP_LEVEL_DEPTH = 3
 REVIEW_DEPTH = 3
 SUPERSEDING_FILES = ("Cases.lean", "review.toml")
 """The files of a merged review that a refresh or an amendment changes, to move a case that
-no longer holds out of its Cases.lean and into superseded in its review.toml."""
+no longer holds out of its Cases.lean and into superseded in its review.toml, and to add a new
+field of Local to the literals of Local in its Cases.lean."""
 
 Rules = Callable[[Sequence[Change], Tree, Tree], list[str]]
 
@@ -130,7 +132,8 @@ def one_cell(changes: Sequence[Change], base: Tree, head: Tree, *, merged: bool)
         f"{change.path}: a cell's reviews/ changes only in a review pull request"
         if not merged
         else f"{change.path}: a refresh or an amendment changes a merged review only to move "
-        "a case that no longer holds to superseded, in its Cases.lean and review.toml"
+        "a case that no longer holds to superseded and to add a new field of Local to its "
+        "literals of Local, in its Cases.lean and review.toml"
         for change in changes
         if (place := cell_of(change.path)) is not None
         and place[1].split("/")[0] == REVIEWS
@@ -168,7 +171,7 @@ def new_cell(changes: Sequence[Change], base: Tree, head: Tree) -> list[str]:
 
 
 def merged_cell(changes: Sequence[Change], base: Tree, head: Tree) -> list[str]:
-    """A refresh or an amendment: one merged cell's folder, and in its reviews/ superseded cases."""
+    """A refresh or an amendment: one merged cell's folder, and two files of its merged reviews."""
     return one_cell(changes, base, head, merged=True)
 
 

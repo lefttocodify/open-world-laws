@@ -65,7 +65,7 @@
       }
     },
     "superseded": {
-      "description": "Each case of the review that a later refresh or amendment made false, which that pull request moved out of the review's Cases.lean, the only change it may make to a merged review. Absent until then: an absent key and an empty list both mean that no case was superseded.",
+      "description": "Each case of the review that a later refresh or amendment made false, which that pull request moved out of the review's Cases.lean. Absent until then: an absent key and an empty list both mean that no case was superseded.",
       "type": "array",
       "items": {
         "$ref": "#/$defs/superseded"
