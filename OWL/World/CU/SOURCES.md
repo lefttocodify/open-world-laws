@@ -46,7 +46,7 @@ The archived Gazette site displays a DESOFT rights notice in its footer. Reuse o
 
 The pinned mirror accepts the licence id `cu-ley-154-2022-art-9` for this reuse basis. It covers the official wording alone, and `jurisdiction.toml` records the Gazette as the publisher under it. [Pinned licences](https://github.com/lefttocodify/open-world-texts/blob/97b4b9c0d5c628c3b7db94ae97278391ad63ac92/tools/licences.toml)
 
-`jurisdiction.toml` records Legalis under the same id. For a text from Legalis, the id covers the official wording in the issue’s PDF and nothing that elTOQUE adds: not the text its pages show, nor its summaries, labels, status or glossary. The elTOQUE pages checked show a copyright notice, «© elTOQUE es un proyecto de Mas Voces Foundation», and no licence for elTOQUE’s own content. [Archived launch article](https://web.archive.org/web/20250317233819/https://eltoque.com/es/legalis-nueva-plataforma-para-entender-las-leyes-cubanas)
+`jurisdiction.toml` records Legalis under the same id. The id covers the official wording, in Legalis’s copy as in the Gazette’s. It does not cover what elTOQUE adds: its summaries, labels, status and glossary, and the rest of the content of its pages. The text that Legalis’s pages show for a norm is left out for its quality, as [Publishers](#publishers) says, and not for its rights. The elTOQUE pages checked show a copyright notice, «© elTOQUE es un proyecto de Mas Voces Foundation», and no licence for elTOQUE’s own content. [Archived launch article](https://web.archive.org/web/20250317233819/https://eltoque.com/es/legalis-nueva-plataforma-para-entender-las-leyes-cubanas)
 
 ## Instruments the cells rely on
 
