@@ -34,6 +34,7 @@ from owllib import (
     ledger,
     ledgerjob,
     ledgerpush,
+    memory,
     mutants,
 )
 from owllib.checks.base import FAILED, PASSED, Outcome
@@ -54,6 +55,15 @@ EXAMPLES = owl_testing.TOOLS / "schemas" / "examples"
 ACCOUNT = "0123456789abcdef0123456789abcdef"
 # A made-up storage secret, built so that it is plainly not a real one.
 SECRET = "-".join(("made", "up", "secret"))
+# A budget that lists no module, and one that lists a module of cases.
+NO_BUDGET = memory.Budget(5120, 10)
+HEAVY = "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean"
+HEAVY_BUDGET = memory.Budget(5120, 10, (memory.Listed(HEAVY, 9000),))
+
+
+def unmeasured() -> memory.Sampler:
+    """Return a sampler on a machine with no /proc, which reads nothing."""
+    return memory.Sampler(Path(tempfile.gettempdir()) / "no-proc-here")
 
 
 def pull_event(**changes: Any) -> dict[str, Any]:  # noqa: ANN401
@@ -752,31 +762,141 @@ class Image(Runner):
 
 
 class Build(Runner):
-    def test_the_build_can_write_only_lake(self) -> None:
+    def build(
+        self,
+        budget: memory.Budget = NO_BUDGET,
+        peaks: Mapping[str, int] | None = None,
+        status: int = 0,
+        *,
+        own: bool = True,
+    ) -> tuple[int, str, list[list[str]]]:
+        """Run the build job on a staged folder; return its status, what it printed, its commands.
+
+        Its Lean processes take `peaks`, read from a stand-in for /proc. With `own`, the
+        staged folder is the checkout the job runs from, as in ci.yml's build and the
+        image; without, it holds a pull request's files on main's, as in the verdict.
+        """
         staged = self.place / "lean"
-        staged.mkdir()
+        staged.mkdir(exist_ok=True)
+        checkout = staged.resolve() if own else self.place / "main"
         commands: list[list[str]] = []
 
         def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
             del extra
             commands.append(list(command))
-            return 0
+            return status
 
+        proc = owl_testing.fake_proc(Path(tempfile.mkdtemp(dir=self.place)) / "proc", peaks or {})
         arguments = argparse.Namespace(staged=staged, image="owl-build")
-        status, _ = quietly(jobs.command_build, arguments, self.environ(), runner=runner)
+        with mock.patch.object(jobs, "ROOT", checkout):
+            ended, printed = quietly(
+                jobs.command_build,
+                arguments,
+                self.environ(),
+                runner=runner,
+                budget=budget,
+                measure=lambda: memory.Sampler(proc),
+            )
+        return ended, printed, commands
+
+    def test_the_build_can_write_only_lake(self) -> None:
+        status, _, commands = self.build()
         self.assertEqual(status, 0)
         [command] = commands
+        staged = self.place / "lean"
         self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
         self.assertEqual(volumes(command), [f"{staged}:/work:ro", f"{staged}/.lake:/work/.lake"])
         self.assertEqual(command[-3:], ["lake", "build", "--wfail"])
         self.assertTrue((staged / ".lake").is_dir())
 
-    def test_a_failed_build_fails(self) -> None:
-        arguments = argparse.Namespace(staged=self.place, image="owl-build")
-        status, _ = quietly(
-            jobs.command_build, arguments, self.environ(), runner=lambda command, extra: 1
+    def test_lake_runs_two_lean_processes_at_once_in_the_image(self) -> None:
+        _, _, [command] = self.build()
+        user = command.index("--user")
+        self.assertEqual(command[user + 2 : user + 4], ["--env", "LEAN_NUM_THREADS=2"])
+
+    def test_each_module_over_the_budget_builds_first_in_a_run_of_its_own(self) -> None:
+        other = "OWL/World/ZZ/Cells/LaborAnnualLeave/Cases.lean"
+        budget = memory.Budget(5120, 10, (memory.Listed(other, 6000), memory.Listed(HEAVY, 9000)))
+        status, printed, commands = self.build(budget)
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(
+            [command[command.index("owl-build") + 1 :] for command in commands],
+            [
+                ["lake", "build", "--wfail", other],
+                ["lake", "build", "--wfail", HEAVY],
+                ["lake", "build", "--wfail"],
+            ],
         )
+        self.assertIn(
+            f"First the 2 modules over the memory budget, one at a time: {other}", printed
+        )
+
+    def test_the_build_prints_the_peak_of_each_module(self) -> None:
+        status, printed, _ = self.build(peaks={HEAVY: 4000, CELL_FOLDER + "/Encoding.lean": 600})
+        self.assertEqual(status, 0, printed)
+        self.assertIn(
+            "The peak memory of each of the 2 modules the build compiled:\n"
+            f"  3.91 GiB  {HEAVY}\n"
+            f"  0.59 GiB  {CELL_FOLDER}/Encoding.lean\n",
+            printed,
+        )
+
+    def test_a_module_over_the_budget_fails_a_build_that_passed(self) -> None:
+        status, printed, _ = self.build(peaks={HEAVY: 6144})
         self.assertEqual(status, jobs.FAILED)
+        self.assertIn(
+            f"::error::{HEAVY} took 6.00 GiB at its peak, more than the budget of 5.00 GiB",
+            printed,
+        )
+
+    def test_a_listed_module_that_grew_fails_and_one_within_the_budget_must_leave(self) -> None:
+        status, printed, _ = self.build(HEAVY_BUDGET, peaks={HEAVY: 9901})
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("a module over the budget may not grow", printed)
+        status, printed, _ = self.build(HEAVY_BUDGET, peaks={HEAVY: 5000})
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn(f"::error::{HEAVY} took 4.88 GiB at its peak, within the budget", printed)
+        self.assertIn("take it off the list in tools/ci/memory.toml", printed)
+        status, printed, _ = self.build(HEAVY_BUDGET, peaks={HEAVY: 9900})
+        self.assertEqual(status, 0, printed)
+
+    def test_in_the_verdict_a_listed_module_within_the_budget_only_warns(self) -> None:
+        # A conversion takes its module off the list in its own change, which main's
+        # list, the one the verdict reads, does not hold yet.
+        status, printed, _ = self.build(HEAVY_BUDGET, peaks={HEAVY: 900}, own=False)
+        self.assertEqual(status, 0, printed)
+        self.assertIn(f"::warning::{HEAVY}, which main's tools/ci/memory.toml lists, took", printed)
+        self.assertIn("the pull request must take it off the list in its own change", printed)
+        self.assertNotIn("::error::", printed)
+
+    def test_in_the_verdict_a_module_that_takes_too_much_still_fails(self) -> None:
+        status, printed, _ = self.build(peaks={HEAVY: 6144}, own=False)
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn(f"::error::{HEAVY} took 6.00 GiB at its peak, more than the budget", printed)
+        status, printed, _ = self.build(HEAVY_BUDGET, peaks={HEAVY: 9901}, own=False)
+        self.assertEqual(status, jobs.FAILED)
+        self.assertIn("a module over the budget may not grow", printed)
+
+    def test_a_failed_build_fails_and_still_says_what_it_measured(self) -> None:
+        status, printed, commands = self.build(HEAVY_BUDGET, peaks={HEAVY: 15000}, status=137)
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(len(commands), 1)
+        self.assertIn(f" 14.65 GiB  {HEAVY}", printed)
+        self.assertIn("a module over the budget may not grow", printed)
+
+    def test_a_budget_that_cannot_be_read_builds_nothing(self) -> None:
+        commands: list[Sequence[str]] = []
+
+        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
+            commands.append(command)
+            return 0
+
+        arguments = argparse.Namespace(staged=self.place, image="owl-build")
+        with mock.patch.object(jobs, "ROOT", self.place):
+            status, printed = quietly(jobs.command_build, arguments, self.environ(), runner=runner)
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(commands, [])
+        self.assertIn("::error::tools/ci/memory.toml cannot be read", printed)
 
 
 class Recheck(Runner):
@@ -806,11 +926,17 @@ class Recheck(Runner):
             return self.ending
         return jobs.Ended(0, 2.0, "")
 
-    def recheck(self, *, main: bool = True) -> tuple[int, str]:
+    def recheck(self, *, main: bool = True, budget: memory.Budget = NO_BUDGET) -> tuple[int, str]:
         arguments = argparse.Namespace(
             main=self.main if main else None, staged=self.staged, image="owl-build"
         )
-        return quietly(jobs.command_recheck, arguments, self.environ(), reporter=self.reporter)
+        return quietly(
+            jobs.command_recheck,
+            arguments,
+            self.environ(),
+            reporter=self.reporter,
+            budget=budget,
+        )
 
     def test_mains_kernel_replay_then_its_audits_read_the_build_read_only(self) -> None:
         status, printed = self.recheck()
@@ -818,10 +944,26 @@ class Recheck(Runner):
         self.assertIn("compiled files are main's, byte for byte", printed)
         self.assertIn("Lean's kernel replayed every compiled declaration in 2 s.", printed)
         self.assertIn("The compiled-code audit read the compiled package in 2 s.", printed)
-        for command, word in zip(self.commands, ("kernel", "axioms", "code"), strict=True):
+        expected = (
+            [jobs.MAIN_AUDIT, "kernel", "--parts", "2"],
+            [jobs.MAIN_AUDIT, "axioms"],
+            [jobs.MAIN_AUDIT, "code"],
+        )
+        for command, program in zip(self.commands, expected, strict=True):
             self.assertEqual(command[:5], ["docker", "run", "--rm", "--network", "none"])
             self.assertEqual(volumes(command), [f"{self.main}:/main:ro", f"{self.staged}:/work:ro"])
-            self.assertEqual(command[command.index("owl-build") + 1 :], [jobs.MAIN_AUDIT, word])
+            self.assertEqual(command[command.index("owl-build") + 1 :], program)
+
+    def test_the_kernel_replays_the_modules_over_the_budget_first_alone(self) -> None:
+        status, printed = self.recheck(budget=HEAVY_BUDGET)
+        self.assertEqual(status, 0, printed)
+        kernel = self.commands[0]
+        self.assertEqual(
+            kernel[kernel.index("owl-build") + 1 :],
+            [jobs.MAIN_AUDIT, "kernel", "--parts", "2", "--alone", HEAVY],
+        )
+        for command in self.commands[1:]:
+            self.assertNotIn("--alone", command)
 
     def test_a_compiled_core_that_is_not_mains_fails_before_anything_runs(self) -> None:
         library = self.staged / compiled.LIBRARY
@@ -863,7 +1005,8 @@ class Recheck(Runner):
         self.assertEqual(status, 0)
         for command, word in zip(self.commands, ("kernel", "axioms", "code"), strict=True):
             self.assertEqual(volumes(command), [f"{self.staged}:/work:ro"])
-            self.assertEqual(command[-2:], [jobs.OWN_AUDIT, word])
+            start = command.index("owl-build") + 1
+            self.assertEqual(command[start : start + 2], [jobs.OWN_AUDIT, word])
 
     def test_a_declaration_the_kernel_rejects_fails_before_the_audit(self) -> None:
         self.failing = "kernel"
@@ -1050,7 +1193,11 @@ class Data(Runner):
         return self.inputs
 
     def data(
-        self, cache: str = "cache", library: Path | None = None, built: Path | None = None
+        self,
+        cache: str = "cache",
+        library: Path | None = None,
+        built: Path | None = None,
+        budget: memory.Budget = NO_BUDGET,
     ) -> tuple[int, str]:
         """Run the data job in the image."""
         arguments = argparse.Namespace(
@@ -1068,6 +1215,16 @@ class Data(Runner):
             self.environ(),
             runner=self.runner,
             prepare=self.prepare,
+            budget=budget,
+            measure=unmeasured,
+        )
+
+    def export(self) -> list[str]:
+        """Return the command that ran the export."""
+        return next(
+            list(command)
+            for command, _ in self.commands
+            if any(part.endswith(jobs.EXPORT_PROGRAM) for part in command)
         )
 
     def upload(self, **extra: str) -> tuple[int, str]:
@@ -1088,7 +1245,7 @@ class Data(Runner):
         status, printed = self.data()
         self.assertEqual(status, 0, printed)
         self.assertEqual(self.prepared, [self.place / "inputs", self.place / "cache"])
-        command = self.commands[0][0]
+        command = self.export()
         self.assertEqual(command[:2], ["docker", "run"])
         self.assertIn("--network", command)
         self.assertEqual(command[command.index("--network") + 1], "none")
@@ -1111,7 +1268,7 @@ class Data(Runner):
         )
         status, printed = self.data()
         self.assertEqual(status, 0, printed)
-        command = self.commands[0][0]
+        command = self.export()
         self.assertIn(f"{ledger}:/ledger:ro", command)
         self.assertIn(f"{scores.parent}:/points:ro", command)
         self.assertEqual(
@@ -1126,6 +1283,45 @@ class Data(Runner):
             ],
         )
         self.assertIn(f"the ledger at {'cd' * 20}, with the points computed from it", printed)
+
+    def test_the_whole_package_builds_before_the_export_the_listed_modules_first(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        status, printed = self.data(budget=HEAVY_BUDGET)
+        self.assertEqual(status, 0, printed)
+        builds = [command for command, _ in self.commands if "build" in command]
+        self.assertEqual(
+            [command[command.index("owl-build") + 1 :] for command in builds],
+            [["lake", "build", "--wfail", HEAVY], ["lake", "build", "--wfail"]],
+        )
+        self.assertEqual(self.commands[2][0], self.export())
+        self.assertTrue((self.root / ".lake").is_dir())
+        self.assertIn("this machine has no /proc", printed)
+        export = self.export()
+        self.assertEqual(export[export.index("--env") + 1], "LEAN_NUM_THREADS=2")
+
+    def test_a_package_that_does_not_build_runs_no_export(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        self.sync_status = 0
+
+        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
+            self.commands.append((list(command), dict(extra)))
+            return 1 if "build" in command else 0
+
+        self.runner = runner  # type: ignore[method-assign]
+        status, printed = self.data()
+        self.assertEqual(status, jobs.FAILED)
+        self.assertEqual(len(self.commands), 1)
+        self.assertIn("::error::The package does not build, so the export does not run.", printed)
+        self.assertEqual(self.outputs(), ["files=0"])
+
+    def test_a_kept_build_is_not_built_again(self) -> None:
+        (self.root / "lakefile.toml").write_text('[[lean_exe]]\nname = "owl-export"\n')
+        library = self.place / "library.tar"
+        with tarfile.open(library, "w"):
+            pass
+        status, printed = self.data(built=library)
+        self.assertEqual(status, 0, printed)
+        self.assertFalse(any("build" in command for command, _ in self.commands))
 
     def test_without_the_image_the_export_reads_the_points_where_they_are(self) -> None:
         ledger = self.place / "inputs" / "ledger"
@@ -1895,11 +2091,18 @@ class PlannedBuild(Runner):
         self.commands.append(list(command))
         return jobs.Ended(0, 2.0, "")
 
-    def recheck(self, plan: Path | None) -> tuple[int, str]:
+    def recheck(self, plan: Path | None, budget: memory.Budget = NO_BUDGET) -> tuple[int, str]:
         arguments = argparse.Namespace(main=None, staged=self.staged, image="owl-build", plan=plan)
-        return quietly(jobs.command_recheck, arguments, self.environ(), reporter=self.reporter)
+        return quietly(
+            jobs.command_recheck,
+            arguments,
+            self.environ(),
+            reporter=self.reporter,
+            budget=budget,
+        )
 
-    def test_the_build_is_given_core_the_topics_and_the_targets(self) -> None:
+    def build(self, budget: memory.Budget = NO_BUDGET) -> tuple[int, str, list[list[str]]]:
+        """Run the build job with the plan; return its status, what it printed, its commands."""
         commands: list[list[str]] = []
 
         def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
@@ -1908,7 +2111,18 @@ class PlannedBuild(Runner):
             return 0
 
         arguments = argparse.Namespace(staged=self.staged, image="owl-build", plan=self.planned)
-        status, printed = quietly(jobs.command_build, arguments, self.environ(), runner=runner)
+        status, printed = quietly(
+            jobs.command_build,
+            arguments,
+            self.environ(),
+            runner=runner,
+            budget=budget,
+            measure=unmeasured,
+        )
+        return status, printed, commands
+
+    def test_the_build_is_given_core_the_topics_and_the_targets(self) -> None:
+        status, printed, commands = self.build()
         self.assertEqual(status, 0, printed)
         [command] = commands
         self.assertEqual(
@@ -1926,25 +2140,36 @@ class PlannedBuild(Runner):
             changed=(query,), affected=(query,), targets=(query,), modules=(query,)
         )
         buildplan.write_plan(plan, self.planned)
-        arguments = argparse.Namespace(staged=self.staged, image="owl-build", plan=self.planned)
-        status, printed = quietly(
-            jobs.command_build, arguments, self.environ(), runner=lambda command, extra: 0
-        )
+        status, printed, _ = self.build()
         self.assertEqual(status, 0, printed)
         self.assertIn("the plan's 1 target: 1 module in all.", printed)
 
     def test_a_whole_plan_builds_the_whole_package(self) -> None:
         buildplan.write_plan(buildplan.whole("a push to main"), self.planned)
-        commands: list[list[str]] = []
-
-        def runner(command: Sequence[str], extra: Mapping[str, str]) -> int:
-            del extra
-            commands.append(list(command))
-            return 0
-
-        arguments = argparse.Namespace(staged=self.staged, image="owl-build", plan=self.planned)
-        quietly(jobs.command_build, arguments, self.environ(), runner=runner)
+        _, _, commands = self.build()
         self.assertEqual(commands[0][-3:], ["lake", "build", "--wfail"])
+
+    def test_a_whole_plan_builds_every_listed_module_alone_first(self) -> None:
+        buildplan.write_plan(buildplan.whole("a push to main"), self.planned)
+        _, _, commands = self.build(HEAVY_BUDGET)
+        self.assertEqual(
+            [command[-4:] for command in commands],
+            [["lake", "build", "--wfail", HEAVY], ["owl-build", "lake", "build", "--wfail"]],
+        )
+
+    def test_a_partial_plan_builds_alone_only_the_listed_modules_it_compiles(self) -> None:
+        elsewhere = "OWL/World/ES/Cells/TaxCorporateIncomeRate/Cases.lean"
+        listed = (memory.Listed(f"{CELL}/Cases.lean", 9000), memory.Listed(elsewhere, 11000))
+        status, printed, commands = self.build(memory.Budget(5120, 10, listed))
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(len(commands), 2)
+        self.assertEqual(commands[0][-4:], ["lake", "build", "--wfail", f"{CELL}/Cases.lean"])
+        self.assertNotIn(elsewhere, [part for command in commands for part in command])
+        self.assertIn(
+            f"the plan's 3 targets: 5 modules in all.\nFirst the 1 module over the memory "
+            f"budget, one at a time: {CELL}/Cases.lean.",
+            printed,
+        )
 
     def test_each_reader_is_given_the_plans_list_read_only(self) -> None:
         status, printed = self.recheck(self.planned)
@@ -1954,10 +2179,18 @@ class PlannedBuild(Runner):
             self.assertEqual(
                 volumes(command), [f"{self.staged}:/work:ro", f"{self.planned}:/plan:ro"]
             )
+            parts = ["--parts", "2"] if word == "kernel" else []
             self.assertEqual(
                 command[command.index("owl-build") + 1 :],
-                [jobs.OWN_AUDIT, word, "--modules", "/plan/modules.txt"],
+                [jobs.OWN_AUDIT, word, "--modules", "/plan/modules.txt", *parts],
             )
+
+    def test_the_kernel_replays_alone_the_listed_modules_the_plan_compiled(self) -> None:
+        elsewhere = "OWL/World/ES/Cells/TaxCorporateIncomeRate/Cases.lean"
+        listed = (memory.Listed(f"{CELL}/Cases.lean", 9000), memory.Listed(elsewhere, 11000))
+        status, printed = self.recheck(self.planned, memory.Budget(5120, 10, listed))
+        self.assertEqual(status, 0, printed)
+        self.assertEqual(self.commands[0][-4:], ["--parts", "2", "--alone", f"{CELL}/Cases.lean"])
 
     def test_a_listed_module_with_no_compiled_file_fails_before_anything_reads(self) -> None:
         (self.staged / compiled.compiled_file(f"{CELL}/Cases.lean")).unlink()

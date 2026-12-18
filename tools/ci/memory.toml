@@ -1,0 +1,28 @@
+# The memory one module's build may take, and the modules on main over it. This file is
+# the one place that holds the numbers; tools/owllib/memory.py reads it, and
+# docs/ci.md#the-memory-a-module-may-take explains it. Every amount is in MiB, as Linux
+# reports the peak resident memory (VmHWM) of the Lean process that builds the module on
+# CI's runner.
+
+# The peak one module may take: 6 GiB, so that two build at once on a runner of 16 GB
+# and leave it room for the rest.
+budget = 6144
+# How far past its listed peak a listed module may go, in percent, for the difference
+# between two runs.
+margin = 10
+
+# The modules on main over the budget, each with its peak, the highest of six whole
+# builds on CI's runner on 2026-12-18, in the runs of pull request 288. Each builds, and
+# is replayed, one at a time, in a pass of its own. The list only shrinks: a module that
+# takes no more than the budget leaves it.
+[[over]]
+module = "OWL/World/ES/Cells/TaxCorporateIncomeRate/Cases.lean"
+peak = 11418
+
+[[over]]
+module = "OWL/World/ES/Cells/CivicCitizenshipDual/Cases.lean"
+peak = 8090
+
+[[over]]
+module = "OWL/World/ES/Cells/GovJudiciaryApexCourt/Cases.lean"
+peak = 6267

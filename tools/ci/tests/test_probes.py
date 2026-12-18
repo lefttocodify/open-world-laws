@@ -197,9 +197,15 @@ class MainBuild(unittest.TestCase):
         "- OWL.Audit.Main\n"
     )
 
-    def build(self, run: probes.Capture) -> None:
+    HEAVY = "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean"
+    BUDGET = f'budget = 5120\nmargin = 10\n\n[[over]]\nmodule = "{HEAVY}"\npeak = 9000\n'
+
+    def build(self, run: probes.Capture, budget: str | None = BUDGET) -> None:
         with tempfile.TemporaryDirectory() as folder:
             (Path(folder) / "work" / "base").mkdir(parents=True)
+            if budget is not None:
+                (Path(folder) / "tools" / "ci").mkdir(parents=True)
+                (Path(folder) / "tools" / "ci" / "memory.toml").write_text(budget)
             runner = probes.Runner(
                 Path(folder),
                 Path(folder) / "work",
@@ -225,10 +231,29 @@ class MainBuild(unittest.TestCase):
             ran,
             [
                 ["lake", "build", "owl-audit"],
+                ["lake", "build", "--wfail", self.HEAVY],
                 ["lake", "build", "--wfail"],
                 ["lake", "build", "--no-build"],
             ],
         )
+
+    def test_a_module_over_the_budget_that_does_not_build_stops_the_rest(self) -> None:
+        ran: list[list[str]] = []
+
+        def run(command: Sequence[str], folder: Path | None) -> tuple[int, str]:
+            del folder
+            ran.append(list(command))
+            return (1, "error: killed\n") if self.HEAVY in command else (0, "")
+
+        with self.assertRaises(probes.ProbeError) as raised:
+            self.build(run)
+        self.assertIn("the checkout does not build: error: killed", str(raised.exception))
+        self.assertEqual(ran[-1], ["lake", "build", "--wfail", self.HEAVY])
+
+    def test_a_budget_that_cannot_be_read_stops_the_run(self) -> None:
+        with self.assertRaises(probes.ProbeError) as raised:
+            self.build(lambda command, folder: (0, ""), budget=None)
+        self.assertIn("tools/ci/memory.toml cannot be read", str(raised.exception))
 
     def test_a_module_left_to_build_again_stops_the_run(self) -> None:
         def run(command: Sequence[str], folder: Path | None) -> tuple[int, str]:

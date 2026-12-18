@@ -16,9 +16,15 @@ from unittest import mock
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import checks
-from owllib import compiled
+from owllib import compiled, memory
+from owllib.tests import owl_testing
 
 AUDIT_LAKEFILE = 'name = "X"\n\n[[lean_exe]]\nname = "owl-audit"\nroot = "OWL.Audit.Main"\n'
+# The kernel replay as the replay of commits runs it, in its parts.
+REPLAY = (*checks.KERNEL_CHECK, "--parts", str(memory.PROCESSES))
+# A module of cases over the budget, and a budget that lists it.
+HEAVY = "OWL/World/ZZ/Cells/A/Cases.lean"
+BUDGET = f'budget = 5120\nmargin = 10\n\n[[over]]\nmodule = "{HEAVY}"\npeak = 9000\n'
 
 
 class Recorder:
@@ -145,7 +151,7 @@ class CheckTree(unittest.TestCase):
             [
                 checks.LINT,
                 checks.LAKE_BUILD,
-                checks.KERNEL_CHECK,
+                REPLAY,
                 checks.AXIOM_AUDIT,
                 checks.CODE_AUDIT,
             ],
@@ -190,7 +196,7 @@ class CheckTree(unittest.TestCase):
                 checks.LINT,
                 checks.LEAN_LINT,
                 checks.LAKE_BUILD,
-                checks.KERNEL_CHECK,
+                REPLAY,
                 checks.AXIOM_AUDIT,
                 checks.CODE_AUDIT,
             ],
@@ -226,7 +232,7 @@ class CheckTree(unittest.TestCase):
             [
                 checks.LINT,
                 checks.LAKE_BUILD,
-                checks.KERNEL_CHECK,
+                REPLAY,
                 checks.AXIOM_AUDIT,
                 checks.CODE_AUDIT,
             ],
@@ -260,6 +266,94 @@ class CheckTree(unittest.TestCase):
         command = checks.build_command(Path("/repo"), "owl-build", checks.KERNEL_CHECK)
         self.assertEqual(command[:5], ("docker", "run", "--rm", "--network", "none"))
         self.assertEqual(command[-5:], ("owl-build", "lake", "exe", "owl-audit", "kernel"))
+
+    def test_a_build_in_an_image_runs_two_lean_processes_at_once(self) -> None:
+        command = checks.build_command(Path("/repo"), "owl-build")
+        user = command.index("--user")
+        self.assertEqual(command[user + 2 : user + 4], ("--env", "LEAN_NUM_THREADS=2"))
+        self.assertEqual(command[-4:], ("owl-build", "lake", "build", "--wfail"))
+
+    def test_each_module_over_the_commits_budget_builds_first_and_replays_alone(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / memory.FILE, BUDGET)
+            runner = Recorder()
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, [])
+        self.assertEqual(
+            runner.commands,
+            [
+                checks.LINT,
+                (*checks.LAKE_BUILD, HEAVY),
+                checks.LAKE_BUILD,
+                (*REPLAY, "--alone", HEAVY),
+                checks.AXIOM_AUDIT,
+                checks.CODE_AUDIT,
+            ],
+        )
+
+    def test_a_module_over_the_budget_fails_the_commit_before_the_audit(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / memory.FILE, BUDGET)
+            proc = owl_testing.fake_proc(root / "proc", {"OWL/World/ZZ/Cells/B/Cases.lean": 6000})
+            runner = Recorder()
+            output = io.StringIO()
+            with (
+                mock.patch.object(checks, "SAMPLER", lambda: memory.Sampler(proc)),
+                contextlib.redirect_stdout(output),
+            ):
+                failed = checks.check_tree(root, None, runner)
+        self.assertEqual(failed, ["memory budget"])
+        self.assertEqual(runner.commands[-1], checks.LAKE_BUILD)
+        self.assertIn("  5.86 GiB  OWL/World/ZZ/Cells/B/Cases.lean", output.getvalue())
+        self.assertIn(
+            "::error::OWL/World/ZZ/Cells/B/Cases.lean took 5.86 GiB at its peak, more than the "
+            "budget of 5.00 GiB",
+            output.getvalue(),
+        )
+
+    def test_a_listed_module_within_the_budget_fails_the_commit_that_keeps_it(self) -> None:
+        # The replay reads each commit's own list, so the commit itself must take it off.
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / memory.FILE, BUDGET)
+            proc = owl_testing.fake_proc(root / "proc", {HEAVY: 900})
+            output = io.StringIO()
+            with (
+                mock.patch.object(checks, "SAMPLER", lambda: memory.Sampler(proc)),
+                contextlib.redirect_stdout(output),
+            ):
+                failed = checks.check_tree(root, None, Recorder())
+        self.assertEqual(failed, ["memory budget"])
+        self.assertIn(
+            f"::error::{HEAVY} took 0.88 GiB at its peak, within the budget of 5.00 GiB: take it "
+            "off the list in tools/ci/memory.toml",
+            output.getvalue(),
+        )
+
+    def test_a_budget_that_cannot_be_read_fails_the_commit_unbuilt(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            write(root / memory.FILE, "budget = 0\nmargin = 10\n")
+            runner = Recorder()
+            failed = quietly(checks.check_tree, root, None, runner)
+        self.assertEqual(failed, ["memory budget"])
+        self.assertEqual(runner.commands, [checks.LINT])
+
+    def test_a_commit_without_a_budget_builds_with_none_and_says_so(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", AUDIT_LAKEFILE)
+            output = io.StringIO()
+            with contextlib.redirect_stdout(output):
+                failed = checks.check_tree(root, None, Recorder())
+        self.assertEqual(failed, [])
+        self.assertIn("::notice::No tools/ci/memory.toml at this commit", output.getvalue())
 
     def test_no_audit_where_the_package_does_not_declare_it(self) -> None:
         with tempfile.TemporaryDirectory() as folder:
@@ -415,7 +509,7 @@ class PlannedReplay(unittest.TestCase):
                     f"{CELL}/Cases.lean",
                     f"{CELL}/Encoding.lean",
                 ),
-                (*checks.KERNEL_CHECK, "--modules", listed),
+                (*REPLAY, "--modules", listed),
                 (*checks.AXIOM_AUDIT, "--modules", listed),
                 (*checks.CODE_AUDIT, "--modules", listed),
             ],
@@ -434,7 +528,7 @@ class PlannedReplay(unittest.TestCase):
         self.assertEqual(self.check(), [])
         self.assertEqual(
             self.commands[2:],
-            [checks.LAKE_BUILD, checks.KERNEL_CHECK, checks.AXIOM_AUDIT, checks.CODE_AUDIT],
+            [checks.LAKE_BUILD, REPLAY, checks.AXIOM_AUDIT, checks.CODE_AUDIT],
         )
         self.assertIn("lakefile.toml: Lake's configuration", self.summary.read_text())
 
