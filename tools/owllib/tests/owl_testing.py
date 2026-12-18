@@ -267,3 +267,23 @@ class Sentinel:
             for path in sorted(folder.rglob("*"))
             if path.is_file()
         }
+
+
+def fake_proc(folder: Path, peaks: Mapping[str, int], *, root: str = "/work") -> Path:
+    """Write a stand-in for Linux's /proc in `folder`, and return it.
+
+    It holds this process's own status, so that a sampler finds /proc there, and, for
+    each module in `peaks`, from its source path, a Lean process that compiles it as
+    Lake runs it, in a package at `root`, at that peak, in MiB.
+    """
+    (folder / "self").mkdir(parents=True)
+    (folder / "self" / "status").write_text("Name:\tpython3\nVmHWM:\t  10240 kB\n")
+    for number, (module, peak) in enumerate(sorted(peaks.items()), start=100):
+        process = folder / str(number)
+        process.mkdir()
+        compiled = f"{root}/.lake/build/lib/lean/{module.removesuffix('.lean')}.olean"
+        arguments = ["lean", f"{root}/{module}", "-o", compiled, "-i", "x.ilean", "--json"]
+        (process / "comm").write_text("lean\n")
+        (process / "cmdline").write_bytes(b"\0".join(part.encode() for part in arguments) + b"\0")
+        (process / "status").write_text(f"Name:\tlean\nVmHWM:\t{peak * 1024:>9} kB\n")
+    return folder

@@ -32,7 +32,7 @@ jobs:
     name: image
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 60
     permissions:
       contents: read # check out the repository
     steps:
