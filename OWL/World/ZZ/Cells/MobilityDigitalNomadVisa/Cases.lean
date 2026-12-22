@@ -48,7 +48,7 @@ def sixMonths : Local :=
 theorem no_permit_before_july_2026 :
     cell.standard { year := 2026, month := 6, day := 30 } =
       ("no-remote-permit", .notApplicable "Zedland has no remote work permit." [r2]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- With the minimum wage at 12.50 an hour, the minimum income is 4,000.00 a month, citing
 section 9 and then the Wage Act. -/
@@ -57,7 +57,7 @@ theorem income_of_4000_a_month :
       some
         (.determined { amount := { minor := 400000, currency := "ZZD" }, per := .month }
           [r9income, nationalRate]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On its own, with no minimum wage given, the cell shows the minimum wage as the missing fact,
 and the Minister's judgment as the point left to a person. -/
@@ -69,7 +69,7 @@ theorem missing_wage_and_the_ministers_judgment :
       [.human r9grant "considers the applicant's experience sufficient"
         "The Minister judges whether the applicant's experience is sufficient for the work; the \
           Act sets no test of it."] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An applicant with 3 months of remote work may not apply, so the grant does not arise. -/
 theorem three_months_is_too_short :
@@ -78,7 +78,7 @@ theorem three_months_is_too_short :
       some (.determined false [r9apply]) ∧
     ((cell.fire august2026 threeMonths).2.map (·.granted)).value? =
       some (.notApplicable "The applicant may not apply." [r9apply]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An applicant who may apply, but whose income is below the minimum, does not get the permit,
 whatever the Minister thinks of their experience. -/
@@ -86,13 +86,13 @@ theorem income_too_low_is_refused :
     (cell.fire august2026 lowIncome).1 = "income-too-low" ∧
     ((cell.fire august2026 lowIncome).2.map (·.granted)).value? =
       some (.determined false [r9income]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The two classes exclude one another: an applicant with 3 months of remote work and too low an
 income may not apply, so the income is never weighed. -/
 theorem three_months_and_too_low_an_income :
     cell.fire august2026 neither = cell.fire august2026 threeMonths := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Before the permit neither class had an answer of its own: there was nothing to apply for. -/
 theorem classes_begin_with_the_permit :
@@ -100,16 +100,16 @@ theorem classes_begin_with_the_permit :
     (cell.fire { year := 2026, month := 6, day := 30 } lowIncome).1 = "no-remote-permit" ∧
     (cell.fire { year := 2026, month := 7, day := 1 } threeMonths).1 = "short-remote-work" ∧
     (cell.fire { year := 2026, month := 7, day := 1 } lowIncome).1 = "income-too-low" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Six months is enough: section 9 says "at least". -/
 theorem six_months_is_enough :
     (cell.fire august2026 sixMonths).1 = "remote-worker" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Residence Act came into force is a gap. -/
 theorem day_before_the_act_is_a_gap :
     (cell.standard { year := 2018, month := 6, day := 30 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.MobilityDigitalNomadVisa

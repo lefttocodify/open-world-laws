@@ -17,7 +17,7 @@ def november2026 : Date := { year := 2026, month := 11, day := 1 }
 theorem no_city_leave_before_the_bylaw :
     cell.standard { year := 2026, month := 3, day := 1 } =
       ("no-city-leave", .noRule searches []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From the bylaw, the other parent gets 2 weeks on full pay, with no cap. -/
 theorem two_weeks_for_the_other_parent :
@@ -28,13 +28,13 @@ theorem two_weeks_for_the_other_parent :
           [{ lasts := { count := 2, unit := .week }
              pay := .share { num := 100, den := 100 } none }]
           [b1]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The bylaw gives the mother nothing of her own; Zedland's Act answers for her. -/
 theorem nothing_of_the_city_for_the_mother :
     ((cell.standard november2026).2.map (·.mother)).value? = some (.noRule searches [b1]) ∧
     ((cell.standard november2026).2.map (·.shared)).value? = some (.noRule searches [b1]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Two weeks on full pay mean the same as fourteen days at the whole of the pay. -/
 theorem full_pay_compares_by_value :
@@ -43,16 +43,16 @@ theorem full_pay_compares_by_value :
         Part)
       { lasts := { count := 14, unit := .day }, pay := .share { num := 1, den := 1 } none } =
       true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Nothing in the city's answer is left open or to a person. -/
 theorem nothing_left_open :
     blockersOf (cell.standard november2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Before Harbour City was a city of Zedland, the cell covers nothing. -/
 theorem day_before_the_city_is_a_gap :
     (cell.standard { year := 2025, month := 12, day := 31 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Harbour.Cells.LaborParentalLeave

@@ -222,12 +222,12 @@ theorem twenty_five_per_cent_in_2026 :
     (cell.standard { year := 2026, month := 12, day := 11 }).1 = "tipo-general" ∧
     (cell.standard { year := 2026, month := 12, day := 11 }).2 =
       .determined rate25 [a29y2024] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A tax period that begins before 1 January 2015 is outside the cell. -/
 theorem outside_before_2015 :
     (cell.standard { year := 2014, month := 12, day := 31 }).1 = "outside-coverage" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- 28 per cent for the tax periods that begin in 2015, and 25 per cent from 1 January 2016. -/
 theorem twenty_eight_per_cent_in_2015 :
@@ -236,7 +236,7 @@ theorem twenty_eight_per_cent_in_2015 :
       .determined rate28 [f12, dt34, dt34i] ∧
     (cell.standard { year := 2015, month := 12, day := 31 }).2.value? = some rate28 ∧
     (cell.standard { year := 2016, month := 1, day := 1 }).2.value? = some rate25 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The general rate of 25 per cent in each version from 2016. Each version cites article 29.1
 in its wording on the version's first day; the version from 1 January 2023 runs to 31 December
@@ -255,7 +255,7 @@ theorem twenty_five_per_cent_from_2016 :
     (cell.standard { year := 2027, month := 1, day := 1 }).2.value? = some rate25 ∧
     (cell.standard { year := 2028, month := 1, day := 1 }).2.value? = some rate25 ∧
     (cell.standard { year := 2029, month := 1, day := 1 }).2.value? = some rate25 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A credit institution pays 30 per cent in every version; for the periods that begin from 22
 to 31 December 2024 the cell cites article 29.6 in the wording of 1 January 2023, as for the rest
@@ -272,7 +272,7 @@ theorem credit_institutions_pay_thirty :
     (cell.fire { year := 2027, month := 1, day := 1 } coBank).2.value? = some rate30 ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coBank).2.value? = some rate30 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coBank).2.value? = some rate30 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A hydrocarbon company pays 33 per cent for a period that begins in 2015, and 30 per cent
 after. -/
@@ -288,7 +288,7 @@ theorem hydrocarbons_pay_thirty_three_then_thirty :
     (cell.fire { year := 2027, month := 1, day := 1 } coOil).2.value? = some rate30 ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coOil).2.value? = some rate30 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coOil).2.value? = some rate30 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A new company pays 15 per cent in every version. -/
 theorem new_companies_pay_fifteen :
@@ -302,7 +302,7 @@ theorem new_companies_pay_fifteen :
     (cell.fire { year := 2027, month := 1, day := 1 } coNew).2.value? = some rate15 ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coNew).2.value? = some rate15 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coNew).2.value? = some rate15 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Whether a new credit institution or hydrocarbon company pays 15 per cent or the rate of its
 kind is left to a person, in each wording. -/
@@ -316,7 +316,7 @@ theorem new_bank_or_oil_company_is_left_to_a_person :
       .undetermined [newSectorY2023] ∧
     (cell.fire { year := 2025, month := 1, day := 1 } coNewBank).2 =
       .undetermined [newSectorY2024] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2015, a company of article 101 pays the scale of letter j): 25 per cent of the first
 300,000 euros and 28 per cent of the rest, under 1 million euros or above. -/
@@ -325,7 +325,7 @@ theorem letter_j_scale_in_2015 :
     (cell.fire { year := 2015, month := 1, day := 1 } coMedium).2.value? = some bands2015 ∧
     (cell.fire { year := 2015, month := 12, day := 31 } coMicro).2.value? = some bands2015 ∧
     (cell.fire { year := 2016, month := 1, day := 1 } coMedium).1 = "tipo-general" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Letter j) yields to the rates of article 29 other than the general one: a credit
 institution, a hydrocarbon company and a new company of article 101 keep the rates of their
@@ -337,7 +337,7 @@ theorem letter_j_yields_in_2015 :
       "credit-institution" ∧
     (cell.fire { year := 2015, month := 6, day := 1 } coMediumOil).1 = "hydrocarbons" ∧
     (cell.fire { year := 2015, month := 6, day := 1 } coMicroNew).1 = "new-company" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2015, a company of letter k) and of no other exception pays 25 per cent; letter k) does
 nothing from 2016. -/
@@ -345,7 +345,7 @@ theorem letter_k_in_2015 :
     (cell.fire { year := 2015, month := 6, day := 1 } coK).1 = "letter-k" ∧
     (cell.fire { year := 2015, month := 6, day := 1 } coK).2.value? = some rate25 ∧
     (cell.fire { year := 2016, month := 1, day := 1 } coK).1 = "tipo-general" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2015, letter k) meets letter j), credit institutions and hydrocarbon companies with no
 word on which prevails, and each meeting is left to a person. -/
@@ -360,7 +360,7 @@ theorem letter_k_overlaps_are_left_to_a_person :
     (cell.fire { year := 2015, month := 6, day := 1 } coKOil).1 = "letter-k-and-hydrocarbons" ∧
     (cell.fire { year := 2015, month := 6, day := 1 } coKMediumOil).2 =
       .undetermined [kHydro, kScale] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2015, a new company of letter k) is left to a person, with every other point its sector
 and turnover add. -/
@@ -373,7 +373,7 @@ theorem new_company_under_letter_k :
       .undetermined [kNew, newSectorY2015, kCredit] ∧
     (cell.fire { year := 2015, month := 6, day := 1 } coKMediumNewOil).2 =
       .undetermined [kNew, newSectorY2015, kHydro, kScale] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- 23 per cent under 1 million euros for the periods that begin from 1 January 2023 to 31
 December 2024, and the general rate the day before. -/
@@ -385,7 +385,7 @@ theorem twenty_three_per_cent_under_one_million :
     (cell.fire { year := 2024, month := 12, day := 21 } coMicro).2.value? = some rate23 ∧
     (cell.fire { year := 2024, month := 12, day := 31 } coMicro).2.value? = some rate23 ∧
     (cell.fire { year := 2023, month := 6, day := 1 } coMedium).1 = "tipo-general" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2023, a credit institution, a hydrocarbon company and a new company under 1 million
 euros keep the rates of their kinds, and a new credit institution is left to a person. -/
@@ -398,7 +398,7 @@ theorem under_one_million_yields_in_2023 :
     (cell.fire { year := 2023, month := 6, day := 1 } coMicroNew).1 = "new-company" ∧
     (cell.fire { year := 2023, month := 6, day := 1 } coMicroNewBank).1 =
       "new-in-article-29-6" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- For the periods that begin from 22 to 31 December 2024 the wording of 1 January 2023 still
 holds, since paragraph Tres of the eighth final provision of the Law 7/2024 gives the wording of
@@ -413,7 +413,7 @@ theorem under_one_million_to_31_december_2024 :
     (cell.fire { year := 2024, month := 12, day := 31 } coMicroBank).1 = "credit-institution" ∧
     (cell.fire { year := 2024, month := 12, day := 31 } coMicroNew).1 = "new-company" ∧
     from2023.general.basis = [a29y2023] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2025, a company under 1 million euros pays the scale of 21 and 22 per cent, and one of
 article 101 above it pays 24 per cent. -/
@@ -422,7 +422,7 @@ theorem scale_and_article_101_in_2025 :
     (cell.fire { year := 2025, month := 1, day := 1 } coMicro).2.value? = some bands2025 ∧
     (cell.fire { year := 2025, month := 12, day := 31 } coMedium).1 = "reduced-size" ∧
     (cell.fire { year := 2025, month := 12, day := 31 } coMedium).2.value? = some rate24 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2026, a company under 1 million euros pays the scale of 19 and 21 per cent, and one of
 article 101 above it pays 23 per cent. -/
@@ -431,7 +431,7 @@ theorem scale_and_article_101_in_2026 :
     (cell.fire { year := 2026, month := 1, day := 1 } coMicro).2.value? = some bands2026 ∧
     (cell.fire { year := 2026, month := 12, day := 31 } coMedium).1 = "reduced-size" ∧
     (cell.fire { year := 2026, month := 12, day := 31 } coMedium).2.value? = some rate23 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2027, a company under 1 million euros pays the scale of 17 and 20 per cent; one of
 article 101 above it pays 22 per cent in 2027, 21 per cent in 2028 and 20 per cent from 2029. -/
@@ -445,7 +445,7 @@ theorem scale_and_article_101_from_2027 :
     (cell.fire { year := 2028, month := 1, day := 1 } coMedium).2.value? = some rate21 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coMedium).2.value? = some rate20 ∧
     (cell.fire { year := 2040, month := 1, day := 1 } coMedium).2.value? = some rate20 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2025, the scale and the rate of article 101 yield to the rates of a credit institution,
 a hydrocarbon company and a new company. -/
@@ -455,7 +455,7 @@ theorem small_company_rates_yield_from_2025 :
     (cell.fire { year := 2027, month := 6, day := 1 } coMicroNew).1 = "new-company" ∧
     (cell.fire { year := 2029, month := 6, day := 1 } coMicroNewBank).1 =
       "new-in-article-29-6" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An entity that article 9.1 exempts entirely. -/
 def coExempt : Local :=
@@ -924,7 +924,7 @@ theorem exempt_entities_are_outside_the_tax :
     (cell.fire { year := 2027, month := 1, day := 1 } coExempt).1 = "exempt" ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coExempt).1 = "exempt" ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coExempt).1 = "exempt" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A tax group that holds a credit institution pays 30 per cent in every version, whatever its
 representative entity's age, size or, in 2015, letter k). -/
@@ -940,7 +940,7 @@ theorem a_group_with_a_credit_institution_pays_thirty :
     (cell.fire { year := 2027, month := 1, day := 1 } coGroup).2.value? = some rate30 ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coGroup).2.value? = some rate30 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coGroup).2.value? = some rate30 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A new company set up in 2013 or 2014 waits in every version for the text its rate rests on,
 and for the law of its kind where the mirror holds neither; its size and letter k) do not reach
@@ -959,7 +959,7 @@ theorem companies_set_up_in_2013_or_2014_wait_for_a_text :
       .undetermined [earlyGap, coopGap] ∧
     (cell.fire { year := 2026, month := 6, day := 1 } coEarlySocimi).2 =
       .undetermined [earlyGap, socimiGap] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A cooperative of no kind that article 29.2 names and a SOCIMI wait in every version for the
 laws that the first and third final provisions send them to. -/
@@ -983,7 +983,7 @@ theorem other_cooperatives_and_socimi_wait_for_their_laws :
     (cell.fire { year := 2029, month := 1, day := 1 } coSocimi).1 = "socimi" ∧
     (cell.fire { year := 2027, month := 1, day := 1 } coSocimi).2 =
       .undetermined [socimiGap] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A company that only stores the hydrocarbons of others pays 25 per cent: in 2015, when the
 general rate is 28 per cent, under letters j) and k) too; from 2023, under 1 million euros too,
@@ -1004,7 +1004,7 @@ theorem storage_of_others_hydrocarbons_pays_twenty_five :
     (cell.fire { year := 2027, month := 1, day := 1 } coStore).2.value? = some rate25 ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coStore).2.value? = some rate25 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coStore).2.value? = some rate25 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A new company that only stores the hydrocarbons of others is left to a person in every
 version, and from 2025 so is one under the thresholds. -/
@@ -1024,7 +1024,7 @@ theorem storage_points_left_to_a_person :
       .undetermined [storageSmall] ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coStoreMedium).2 =
       .undetermined [storageSmall] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A protected cooperative pays 20 per cent to 31 December 2024: in 2015 under letter j) too,
 from 2016 whatever letter k) says, and from 2023 under 1 million euros too. -/
@@ -1039,7 +1039,7 @@ theorem protected_cooperatives_pay_twenty_to_2024 :
     (cell.fire { year := 2023, month := 1, day := 1 } coCoopMicro).2 =
       .determined rate20 [a29coopY2023] ∧
     (cell.fire { year := 2024, month := 12, day := 31 } coCoop).2.value? = some rate20 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- To 31 December 2024, a new protected cooperative is left to a person, and so, in 2015, is one
 of letter k). -/
@@ -1053,7 +1053,7 @@ theorem protected_cooperative_points_to_2024 :
       .undetermined [newKindY2015] ∧
     (cell.fire { year := 2024, month := 12, day := 31 } coCoopNew).2 =
       .undetermined [newKindY2023] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2025 a protected cooperative pays the rates of article 29.1 less three points: 12 per
 cent when new, and from 2027 14 and 17 per cent under 1 million euros, and from 2029 17 per cent
@@ -1079,7 +1079,7 @@ theorem protected_cooperatives_from_2025 :
       .undetermined [coopTransition] ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coCoopMedium).2 =
       .determined rate17 [a29coopY2024, a29reducedY2024] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- To 31 December 2024 a credit cooperative pays 25 per cent: in 2015 by letter i) 3.º, from
 2016 as the general rate, which from 2023 is 23 per cent under 1 million euros. In 2015 its
@@ -1104,7 +1104,7 @@ theorem credit_cooperatives_to_2024 :
       .determined rate25 [a29creditY2023, a29y2023] ∧
     (cell.fire { year := 2024, month := 12, day := 31 } coCredCoopNew).2 =
       .undetermined [newKindY2023] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An entity of the Law 49/2002 pays 10 per cent in every version, new and under 1 million euros
 too; in 2015 its meeting with letter k) is left to a person. -/
@@ -1125,7 +1125,7 @@ theorem law_49_2002_entities_pay_ten :
     (cell.fire { year := 2027, month := 1, day := 1 } coCharity).2.value? = some rate10 ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coCharity).2.value? = some rate10 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coCharity).2.value? = some rate10 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A pension fund pays 0 per cent in every version, under 1 million euros too; in 2015 its
 meeting with letter k) is left to a person. -/
@@ -1143,7 +1143,7 @@ theorem pension_funds_pay_nothing :
     (cell.fire { year := 2027, month := 1, day := 1 } coPension).2.value? = some rate0 ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coPension).2.value? = some rate0 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coPension).2.value? = some rate0 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2015 a company of a kind that letter i) lists pays 25 per cent, and from 2016 the general
 rate; its meetings with letters j) and k) and with a new company are left to a person, and the
@@ -1161,7 +1161,7 @@ theorem letter_i_in_2015 :
     (cell.fire { year := 2015, month := 6, day := 1 } coINewK).2 = .undetermined [iNew, kNew] ∧
     (cell.fire { year := 2016, month := 1, day := 1 } coINew).1 = "new-company" ∧
     (cell.fire { year := 2015, month := 6, day := 1 } coIBank).1 = "credit-institution" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2025 a credit cooperative pays the rates of article 29.1 for the year: 15 per cent when
 new and 25 per cent above the thresholds; under them, the rates that the forty-fourth transitional
@@ -1198,7 +1198,7 @@ theorem credit_cooperatives_from_2025 :
     (cell.fire { year := 2029, month := 1, day := 1 } coCredCoopMicro).2.value? =
       some bands2027 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coCredCoopNew).2.value? = some rate15 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A credit cooperative that is fiscally protected too is left to a person in every version,
 with every point that its age, size and, in 2015, letter k) add. -/
@@ -1240,7 +1240,7 @@ theorem protected_credit_cooperatives_are_left_to_a_person :
       .undetermined [bothY2024] ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coBoth).2 =
       .undetermined [bothY2024, coopCap] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An investment company or fund of article 29.4 pays 1 per cent in every version, citing the
 words of each letter in the wording on the version's first day, and from 2016 to 2024 the
@@ -1266,7 +1266,7 @@ theorem investment_funds_pay_one :
     (cell.fire { year := 2028, month := 1, day := 1 } coFund).2.value? = some rate1 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coFund).1 = "one-per-cent" ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coFund).2.value? = some rate1 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A political party waits in every version for the law on whose terms article 9.4 exempts it
 in part, new or set up in 2014 too. -/
@@ -1286,7 +1286,7 @@ theorem political_parties_wait_for_their_law :
       "set-up-in-2013-or-2014" ∧
     (cell.fire { year := 2026, month := 6, day := 1 } coPartyEarly).2 =
       .undetermined [earlyGap, partyGap] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A shipping company in the tonnage regime pays the general rate of the first paragraph of
 article 29.1 in every case: 28 per cent in 2015, new, of article 101 or of letter k) too; 25 per
@@ -1324,7 +1324,7 @@ theorem tonnage_regime_pays_the_general_rate :
     (cell.fire { year := 2029, month := 1, day := 1 } coShip).2.value? = some rate25 ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coShipMicro).2 =
       .undetermined [shipScale] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A community that owns common woodland pays 25 per cent in 2015 by letter i) 9.º; the general
 rate from 2016, which is 23 per cent under 1 million euros from 2023 to 2024; and from 2025 25
@@ -1363,7 +1363,7 @@ theorem common_woodland_pays_the_general_rate :
     (cell.fire { year := 2029, month := 1, day := 1 } coWoodNew).1 = "common-woodland" ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coWoodNew).2 =
       .undetermined [woodNew] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An entity in the regime of income attribution is outside the tax in every version, citing
 the wording of article 6.2 in force on the version's first day, and so it is having taken up the
@@ -1391,7 +1391,7 @@ theorem income_attribution_is_outside_the_tax :
       "income-attribution" ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coAttributed).1 =
       "income-attribution" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An economic interest grouping or a temporary joint venture pays no tax on the part of its
 taxable base attributable to members resident in Spain, in every version, set up in 2014 too. -/
@@ -1408,7 +1408,7 @@ theorem groupings_pay_no_tax_on_their_members_part :
     (cell.fire { year := 2027, month := 1, day := 1 } coGrouping).1 = "grouping" ∧
     (cell.fire { year := 2028, month := 1, day := 1 } coGrouping).1 = "grouping" ∧
     (cell.fire { year := 2029, month := 1, day := 1 } coGroupingEarly).1 = "grouping" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An entity to which a provision that the repealing provision keeps in force, or a treaty,
 gives a rate of its own waits in every version for those texts, and for the text of 2004 too if
@@ -1427,7 +1427,7 @@ theorem other_laws_wait_for_their_texts :
       .undetermined [earlyGap, keptGap] ∧
     (cell.fire { year := 2027, month := 6, day := 1 } coJobsKept).2 =
       .undetermined [jobsGap, keptGap] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A company that had taken up the reduced rate for jobs of the text of 2004 waits in every
 version for that text, and for the law of its kind where the mirror holds neither; its size and
@@ -1451,7 +1451,7 @@ theorem reduced_rate_for_jobs_waits_for_a_text :
       .undetermined [jobsGap, partyGap] ∧
     (cell.fire { year := 2025, month := 6, day := 1 } coGroupJobs).1 = "credit-group" ∧
     (cell.fire { year := 2025, month := 6, day := 1 } coGroupJobs).2.value? = some rate30 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An especially protected cooperative waits in every version for the law that gives it a bonus on
 the tax, with every point that a protected cooperative of its age, size and, in 2015, letter k)
@@ -1491,6 +1491,6 @@ theorem especially_protected_cooperatives_wait_for_their_law :
       .undetermined [bonusGap, coopCap] ∧
     (cell.fire { year := 2020, month := 6, day := 1 } coSpecialEarly).2 =
       .undetermined [earlyGap, bonusGap] := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.TaxCorporateIncomeRate

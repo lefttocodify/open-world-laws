@@ -19,7 +19,7 @@ theorem normal_week_of_38_hours :
       some
         (.determined [{ amount := { count := 38, unit := .hour }, per := .week }]
           [s5normal]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Work beyond 38 hours in a week is overtime. -/
 theorem overtime_beyond_38_hours :
@@ -27,7 +27,7 @@ theorem overtime_beyond_38_hours :
       some
         (.determined [{ amount := { count := 38, unit := .hour }, per := .week }]
           [s5overtime]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No worker may work more than 10 hours a day or 48 a week, overtime included. -/
 theorem at_most_10_a_day_and_48_a_week :
@@ -37,7 +37,7 @@ theorem at_most_10_a_day_and_48_a_week :
           [{ amount := { count := 10, unit := .hour }, per := .day },
             { amount := { count := 48, unit := .hour }, per := .week }]
           [s6]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The limits are a set: the weekly one first means the same. -/
 theorem limits_in_any_order :
@@ -53,17 +53,17 @@ theorem limits_in_any_order :
                 { amount := { count := 10, unit := .hour }, per := .day }]
               [s6] }
         [s5normal, s5overtime, s6]) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A limit per day is never read as one per week: 10 hours a day is not 70 hours a week. -/
 theorem a_day_is_not_a_seventh_of_a_week :
     Same.same ({ amount := { count := 10, unit := .hour }, per := .day } : TimeRate)
       { amount := { count := 70, unit := .hour }, per := .week } = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Working Time Act came into force is a gap. -/
 theorem day_before_the_act_is_a_gap :
     (cell.standard { year := 2011, month := 3, day := 31 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.LaborWorkingHours

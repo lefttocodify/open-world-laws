@@ -23,7 +23,7 @@ theorem the_earlier_rules_are_a_gap_until_20_june_1985 :
       (·.upperChamber)).value? = some (.undetermined [decree1977]) ∧
     ((cell.standard { year := 1985, month := 6, day := 20 }).2.map
       (·.lowerChamber)).value? = some (.undetermined [decree1977]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The King is the head of state and the Crown is hereditary, so the voters elect no head of
 state, in every version. -/
@@ -34,7 +34,7 @@ theorem no_one_stands_for_head_of_state :
     [some (.notApplicable "The head of state is the King, a hereditary monarch." [a56, a57]),
       some (.notApplicable "The head of state is the King, a hereditary monarch." [a56, a57]),
       some (.notApplicable "The head of state is the King, a hereditary monarch." [a56, a57])] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On the electoral law's first day a group of voters puts a candidate for the Congreso forward
 with the signatures of 1 per cent of the constituency's registered voters, with no deposit, and
@@ -53,7 +53,7 @@ theorem the_congreso_by_1_per_cent_from_21_june_1985 :
             (.noRule depositSearches [l169y1985])
             (.determined [.formal .electionBody] [l169board, l47, l47refuse, l8]))
           [c68, l44, l44c, l169y1985]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Senado the same way, its candidatures individual, on 29 January 2011, the last day of
 article 169.3's first wording. -/
@@ -71,7 +71,7 @@ theorem the_senado_by_1_per_cent_until_29_january_2011 :
             (.noRule depositSearches [l169y1985])
             (.determined [.formal .electionBody] [l169board, l47, l47refuse, l8]))
           [c69, l44, l44c, l169y1985, l171]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 30 January 2011 article 169.3 writes the same share as "1 %", and the cell cites each
 provision in its wording of that day. -/
@@ -89,7 +89,7 @@ theorem the_congreso_by_1_per_cent_from_30_january_2011 :
             (.noRule depositSearches [l169y2011])
             (.determined [.formal .electionBody] [l169boardy2011, l47, l47refuse, l8]))
           [c68, l44y2011, l44cy2011, l169y2011]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On a day in 2026 a person stands for the Senado without a party in the same way, and nothing
 stands in the way of the answer. -/
@@ -108,17 +108,17 @@ theorem the_senado_by_1_per_cent_in_2026 :
             (.determined [.formal .electionBody] [l169boardy2011, l47, l47refuse, l8]))
           [c69, l44y2011, l44cy2011, l169y2011, l171y2010]) ∧
     blockersOf (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A board bound to proclaim a candidature that meets the requirements is not one free to refuse
 a candidate on its own judgment. -/
 theorem the_board_checks_and_does_not_judge :
     Same.same (Vetting.formal .electionBody) (Vetting.judgment .electionBody) = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell's coverage. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.CivicCandidacyIndependent

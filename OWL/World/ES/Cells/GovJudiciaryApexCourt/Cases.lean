@@ -70,7 +70,7 @@ theorem the_constitution_alone_until_24_october_1979 :
       .determined { term := some { count := 9, unit := .year }, limit := .unlimited }
         [c159term] ∧
     government1978.appointment.remove = .delegated (.body .legislature) [c159fixed, c165] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Under the Constitution alone each chamber votes by three fifths of its members, and who puts
 candidates before it is a gap; the Government and the council each propose their two, and the
@@ -91,7 +91,7 @@ theorem who_moves_and_who_names_under_the_constitution_alone :
     councilAlone1978.appointment.nominate.value? = some (.only [.actor .judicialCouncil]) ∧
     councilAlone1978.appointment.appoint.value? = some [.decision .headOfState] ∧
     councilAlone1978.appointment.confirm.value? = some [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 25 October 1979 the Organic Law of the Constitutional Court bars a second term in a row,
 and the council is still the mover under the Constitution alone until its law of 1980 comes into
@@ -105,7 +105,7 @@ theorem the_organic_law_bars_a_second_term_in_a_row_from_25_october_1979 :
     routesOn { year := 1980, month := 1, day := 31 } =
       some (some [congressGap1979, senateGap1979, government1979, councilAlone1979]) ∧
     termsOn { year := 1979, month := 10, day := 25 } = nineYears := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 1 February 1980 the Organic Law 1/1980 gives the proposal to the council's plenary, with
 no majority of its own, so the council is the mover and the King names its two, until 2 July
@@ -121,7 +121,7 @@ theorem the_council_proposes_by_its_plenary_from_1_february_1980 :
     councilPlenary1980.appointment.appoint = .determined [king] [c159] ∧
     councilPlenary1980.appointment.confirm.value? = some [] ∧
     termsOn { year := 1980, month := 2, day := 1 } = nineYears := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On each side of the days the Organic Law 1/1980 starts and ends to apply: on 31 January and 1
 February 1980 the council is the mover and the King names its two, first under the Constitution
@@ -144,7 +144,7 @@ theorem the_council_on_each_side_of_its_law_of_1980 :
       some [.vote .judicialCouncil [{ share := { num := 3, den := 5 }, base := .allMembers,
                                       bound := .atLeast }],
             .decision .headOfState] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 24 February 1982 the Congress's parliamentary groups put the candidates forward. -/
 theorem the_congress_groups_put_candidates_forward_from_24_february_1982 :
@@ -156,7 +156,7 @@ theorem the_congress_groups_put_candidates_forward_from_24_february_1982 :
     congressGroups1982.appointment.nominate = .determined (.only [.actor .parties]) [d204y1982] ∧
     congressGroups1982.appointment.appoint =
       .determined [congressVote, king] [c159, d204votey1982] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 3 July 1985 the council's plenary proposes by three fifths of its members, and no text
 says who puts names before it. -/
@@ -171,7 +171,7 @@ theorem the_council_votes_by_three_fifths_of_its_members_from_3_july_1985 :
       some [.vote .judicialCouncil [{ share := { num := 3, den := 5 }, base := .allMembers,
                                       bound := .atLeast }],
             .decision .headOfState] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 10 May 1994 each parliamentary group of the Senate, or ten Senators, put candidates
 forward. -/
@@ -185,7 +185,7 @@ theorem the_senate_groups_or_ten_senators_from_10_may_1994 :
       some (.only [.actor .parties, .members .upperChamber (.number 10)]) ∧
     senateGroups1994.appointment.appoint =
       .determined [senateVote, king] [c159, s184votey1994] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 16 June 2000 the Senate's parliamentary groups alone put candidates forward, and the
 council's route cites article 127 in the wording of 9 December 1994. -/
@@ -197,7 +197,7 @@ theorem the_senate_groups_alone_from_16_june_2000 :
       some (some [congressGroups1982, senateGroups2000, government1979, councilVote2000]) ∧
     senateGroups2000.appointment.nominate = .determined (.only [.actor .parties]) [s184y2000] ∧
     councilVote2000.appointment.appoint = .determined [councilVote, king] [c159, j127y1994] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 127 in its wording of 7 May 2002, from its first day, which writes the share in
 figures. -/
@@ -208,7 +208,7 @@ theorem article_127_in_its_wording_of_7_may_2002 :
     routesOn { year := 2004, month := 12, day := 29 } =
       some (some [congressGroups1982, senateGroups2002, government1979, councilVote2002]) ∧
     councilVote2002.appointment.appoint = .determined [councilVote, king] [c159, j127y2002] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 127 in its wording of 30 December 2004, from its first day, which counts the three
 fifths on all the council's members. -/
@@ -220,7 +220,7 @@ theorem article_127_in_its_wording_of_30_december_2004 :
       some (some [congressGroups1982, senateGroups2002, government1979, councilVote2004]) ∧
     councilVote2004.appointment.appoint =
       .determined [councilVote, king] [c159, j127y2004, j127courty2004, j127basey2004] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 26 May 2007 the Senate elects among the candidates of the regional assemblies. -/
 theorem the_senate_elects_among_the_assemblies_candidates_from_26_may_2007 :
@@ -232,7 +232,7 @@ theorem the_senate_elects_among_the_assemblies_candidates_from_26_may_2007 :
     senateAssemblies2007.appointment.nominate =
       .determined (.only [.actor .regions]) [o16senatey2007] ∧
     termsOn { year := 2007, month := 5, day := 26 } = nineYears := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 23 November 2007 the Comisión de Nombramientos puts as many candidates as seats before
 the Senate, and may add others where the assemblies presented too few. -/
@@ -249,7 +249,7 @@ theorem the_comision_de_nombramientos_from_23_november_2007 :
             .vote .upperChamber [{ share := { num := 3, den := 5 }, base := .allMembers,
                                    bound := .atLeast }],
             .decision .headOfState] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 30 June 2013 article 599 asks the council for three fifths and does not say of whom, so
 its route's appointment is left to a person, and nothing else is. -/
@@ -262,7 +262,7 @@ theorem the_base_of_the_council_three_fifths_is_left_to_a_person_from_30_june_20
     councilBase2013.appointment.appoint = .undetermined [base2013] ∧
     humanPoints (cell.standard { year := 2013, month := 6, day := 30 }).2 = [base2013] ∧
     termsOn { year := 2013, month := 6, day := 30 } = nineYears := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 6 to 21 August 2024 the mirror holds no wording of article 599, so the council's route is
 a gap on those days. -/
@@ -274,7 +274,7 @@ theorem the_days_the_mirror_marks_article_599_as_not_held_are_a_gap :
     councilGap2024.appointment.nominate = .undetermined [marker599] ∧
     councilGap2024.appointment.appoint = .undetermined [marker599] ∧
     humanPoints (cell.standard { year := 2024, month := 8, day := 6 }).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 22 August 2024 the wordings of that day apply, and the base is again left to a person. -/
 theorem the_wordings_of_22_august_2024 :
@@ -289,7 +289,7 @@ theorem the_wordings_of_22_august_2024 :
       .determined (.only [.actor .regions, .actor (.other "Comisión de Nombramientos")])
         [o16senatey2024, s184electiony2007, s184assemblyy2007, s184committeey2007] ∧
     termsOn { year := 2024, month := 8, day := 22 } = nineYears := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 31 July 2025 the Congress's route cites its Standing Orders in the wording of that day,
 and the standard question in 2026 has the same routes. -/
@@ -302,7 +302,7 @@ theorem the_congress_wording_of_31_july_2025 :
     congressGroups2025.appointment.nominate = .determined (.only [.actor .parties]) [d204y2025] ∧
     congressGroups2025.appointment.appoint =
       .determined [congressVote, king] [c159, d204votey2025] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Four seats for each chamber, and two for the Government and two for the council, in every
 version. -/
@@ -328,7 +328,7 @@ theorem four_four_two_and_two_seats_in_every_version :
      seatsOn day2026] =
       [seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats, seats,
        seats, seats, seats, seats, seats, seats] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Nine years, no second term in a row, and removal by the Court in plenary, from 25 October
 1979 to 2026. -/
@@ -340,7 +340,7 @@ theorem nine_years_and_removal_by_the_court_in_plenary :
       [some (some [plenary, plenary, plenary, plenary]),
        some (some [plenary, plenary, plenary, plenary]),
        some (some [plenary, plenary, plenary, plenary])] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 5 November 2010 the routes cite article 16 in its wording of that day, with the council's
 route still under article 127, until 29 June 2013. -/
@@ -350,7 +350,7 @@ theorem article_16_in_its_wording_of_5_november_2010 :
       some (some [congressGroups2010, senateCommittee2010, government2010, councilVote2010]) ∧
     (cell.standard { year := 2013, month := 6, day := 29 }).1 = "tribunal-constitucional" ∧
     termsOn { year := 2013, month := 6, day := 29 } = nineYears := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 31 March 2021 the council's route cites article 599 in its wording of 18 January 2019, and
 from 29 July 2022 in its wording of that day; the base of the three fifths is still left to a
@@ -365,7 +365,7 @@ theorem article_599_in_its_wordings_of_2019_and_2022 :
       some (some [congressGroups2010, senateCommittee2010, government2010, councilBase2022]) ∧
     (cell.standard { year := 2024, month := 8, day := 5 }).1 = "tribunal-constitucional" ∧
     termsOn { year := 2024, month := 8, day := 5 } = nineYears := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The standard member: a seat of the renewal by thirds, not in the class of three years or less,
 with the council in its term. -/
@@ -437,7 +437,7 @@ theorem the_lots_of_the_first_bench_under_the_constitution_alone :
     tenures { year := 1978, month := 12, day := 29 } laterMember = every none ∧
     settled { year := 1978, month := 12, day := 29 } firstLotMember =
       some (some [true, true, true, true]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 25 October 1979 the first bench's steps are left to a person, since their three months
 run from a day the law fixes and stop for the chambers between sessions. The first lot serves three
@@ -460,7 +460,7 @@ theorem the_first_bench_from_25_october_1979 :
     (cell.fire { year := 1979, month := 10, day := 25 } laterMember).1 =
       "first-bench-designated-later" ∧
     tenures { year := 1979, month := 10, day := 25 } laterMember = every none := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- One who has held the office for three years or less may be proposed again straight after:
 nine years with no limit, from 25 October 1979, in each wording of article 16; on 24 October 1979
@@ -479,7 +479,7 @@ theorem three_years_or_less_lifts_the_limit :
       true ∧
     settled { year := 1979, month := 10, day := 25 } briefMember =
       some (some [true, true, true, true]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Where two classes meet: the first bench whom neither lot picks, or the second lot, in the class
 of three years or less, have no limit; the first lot has none anyway. -/
@@ -497,7 +497,7 @@ theorem the_first_bench_in_the_class_of_three_years_or_less :
     tenures { year := 1985, month := 7, day := 3 }
         { seat := .firstLot, brief := true, lapsed := false } =
       every (some { term := some { count := 3, unit := .year }, limit := .unlimited }) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 25 October 1979 to 4 November 2010 every class has its branch, on the first day of each
 version. -/
@@ -512,7 +512,7 @@ theorem every_class_has_its_branch_from_25_october_1979_to_4_november_2010 :
         ["tribunal-constitucional", "three-years-or-less", "first-bench", "first-lot",
          "second-lot", "first-bench-designated-later", "tribunal-constitucional",
          "tribunal-constitucional", "tribunal-constitucional"]) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 5 November 2010 one who fills an early vacancy and one designated in a late renewal have
 their branches too, on the first day of each version and in 2026, save from 31 March 2021 to 28
@@ -532,7 +532,7 @@ theorem every_class_has_its_branch_from_5_november_2010 :
         ["tribunal-constitucional", "three-years-or-less", "first-bench", "first-lot",
          "second-lot", "first-bench-designated-later", "vacancy", "late-renewal",
          "council-in-office"]) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- One who fills an early vacancy serves the rest of the term, and one designated in a late renewal
 nine years less the delay, from 5 November 2010: their terms are left to a person, and every other
@@ -549,7 +549,7 @@ theorem a_vacancy_and_a_late_renewal_from_5_november_2010 :
     (cell.fire day2026 vacancyMember).1 = "vacancy" ∧
     tenures day2026 vacancyMember = every none ∧
     tenures day2026 delayedMember = every none := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 31 March 2021 to 28 July 2022 a council in office past its term may not propose its two:
 the council's route has no steps to take or confirmation to give, and the other routes are the
@@ -570,7 +570,7 @@ theorem the_council_in_office_past_its_term_from_31_march_2021_to_28_july_2022 :
       "tribunal-constitucional" ∧
     confirms { year := 2022, month := 7, day := 29 } outgoingCouncil =
       some (some [true, true, true, true]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Where the council in office past its term meets another class, from 31 March 2021 to 28 July
 2022: the other class's branch answers, with the council's route as the council in office gives
@@ -596,11 +596,11 @@ theorem the_council_in_office_with_another_class :
     confirms { year := 2021, month := 3, day := 31 }
         { seat := .founding, brief := false, lapsed := true } =
       some (some [true, true, true, false]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell's coverage. -/
 theorem day_before_coverage_is_outside :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovJudiciaryApexCourt

@@ -36,7 +36,7 @@ theorem no_way_before_2012 :
     ((cell.standard day2010).2.map (·.initiative)).value? = some (.noRule searches []) ∧
     ((cell.standard day2010).2.map (·.referendum)).value? = some (.noRule searches []) ∧
     ((cell.standard day2010).2.map (·.agenda)).value? = some (.noRule searches []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An amendment to Part 1 has gone to the voters since 2001. -/
 theorem part_one_goes_to_the_voters :
@@ -44,14 +44,14 @@ theorem part_one_goes_to_the_voters :
       some (.determined [.constitution (.part "Part 1")] [c92]) ∧
     ((cell.standard day2026).2.map (·.mandatory)).value? =
       some (.determined [.constitution (.part "Part 1")] [c92]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Since 2012, voters can force a referendum on an Act. -/
 theorem referendum_since_2012 :
     (cell.standard { year := 2012, month := 9, day := 1 }).1 = "referendums-act" ∧
     ((cell.standard day2026).2.map (·.referendum)).value? =
       some (.determined referendum2012 [r2petition, r2repeal, r3]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The subjects excluded are a set: budget and taxes, in either order. -/
 theorem excluded_in_any_order :
@@ -64,7 +64,7 @@ theorem excluded_in_any_order :
               [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]]
             [r2repeal]
         excluded := .determined [.budget, .tax] [r3] } = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A proposal to the Assembly needs 10,000 signatures; no text gives a time to gather them,
 and the Assembly must vote on it within 6 months. -/
@@ -82,17 +82,17 @@ theorem proposal_to_the_assembly :
                 [r4proposal, r4passed]
             excluded := .determined [] [r4proposal] }
           [r4proposal, r4passed]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Voters still cannot put a proposal of their own to a vote of the voters. -/
 theorem no_initiative :
     ((cell.standard day2026).2.map (·.initiative)).value? =
       some (.noRule searches [r2petition, r4proposal]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the constitution came into force is a gap. -/
 theorem day_before_the_constitution_is_a_gap :
     (cell.standard { year := 2000, month := 12, day := 31 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.CivicDirectDemocracy

@@ -24,7 +24,7 @@ theorem the_voters_elect_the_deputies_from_29_december_1978 :
       some (some [{ seats := .undetermined [decree], selection := .direct }]) ∧
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.lower.value?) =
       some (some [{ seats := .undetermined [decree], selection := .direct }]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 21 June 1985 the voters elect 350 Deputies. -/
 theorem three_hundred_and_fifty_deputies_from_21_june_1985 :
@@ -34,7 +34,7 @@ theorem three_hundred_and_fifty_deputies_from_21_june_1985 :
     (cell.standard day2026).2.value?.map (·.lower.value?) =
       some (some
         [{ seats := .determined (.exactly 350) [c68seats, l162], selection := .direct }]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The voters elect the Senators of the provinces, the islands, Ceuta and Melilla, and the
 Autonomous Communities designate the others; how many each way fills turns on the provinces, the
@@ -60,7 +60,7 @@ theorem the_senate_before_21_june_1985 :
         [{ seats := .undetermined [decree, provinces], selection := .direct },
           { seats := .undetermined [statutes, inhabitants]
             selection := .indirect .regions }]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Communities' Senators are elected by a body of the Community, not appointed by it: an
 appointment would be a different answer. -/
@@ -77,6 +77,6 @@ theorem designated_by_an_assembly_not_appointed :
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovLegislatureSelection

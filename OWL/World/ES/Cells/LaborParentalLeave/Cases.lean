@@ -150,7 +150,7 @@ def december2026 : Date := { year := 2026, month := 12, day := 11 }
 /-- The day before the Statute's first day in the mirror is outside the cell's coverage. -/
 theorem day_before_coverage :
     (cell.standard { year := 2015, month := 11, day := 12 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- On the Statute's first day, every field waits for the Act of 1994, and the other parent's
 also for the day the Ley 9/2009 came into force. -/
@@ -162,7 +162,7 @@ theorem first_day_waits_for_the_act_of_1994 :
       [act1994, law2009] ∧
     ((cell.standard { year := 2015, month := 11, day := 13 }).2.bind (·.shared)).stops =
       [act1994] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2 January 2016: the mother's six weeks, ten to share, and the other parent's leave
 waits for the day the Ley 9/2009 came into force. The day before is still the first version. -/
@@ -175,7 +175,7 @@ theorem from_2016_six_weeks_and_ten_to_share :
       some [weeks10] ∧
     ((cell.standard { year := 2016, month := 1, day := 2 }).2.bind (·.otherParent)).stops =
       [law2009] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2 January 2016: twins and triplets add two weeks a child to the leave to share, and so
 does a disability; more children and a stay in hospital wait for a number the cell is not given;
@@ -205,7 +205,7 @@ theorem exceptions_from_2016 :
     ((cell.fire day2017 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire day2017 aboveMaximum).2.bind (·.otherParent)).stops = [law2009, ceiling] ∧
     ((cell.fire day2017 aboveMaximum).2.bind (·.shared)).stops = [ceiling] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 5 July 2018 the other parent has five weeks of paternity leave. -/
 theorem from_july_2018_five_weeks :
@@ -217,7 +217,7 @@ theorem from_july_2018_five_weeks :
       some [weeks6] ∧
     ((cell.standard { year := 2018, month := 7, day := 5 }).2.bind (·.shared)).value? =
       some [weeks10] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 5 July 2018: twins and triplets also add two days a child to the paternity leave. -/
 theorem exceptions_from_july_2018 :
@@ -245,7 +245,7 @@ theorem exceptions_from_july_2018 :
     ((cell.fire day2018 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire day2018 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     ((cell.fire day2018 aboveMaximum).2.bind (·.shared)).stops = [ceiling] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 8 March 2019 the General Social Security Act no longer has the paternity benefit, while
 article 48.7 still gives the leave: the other parent's answer waits for the decree-law of 2019.
@@ -259,7 +259,7 @@ theorem march_2019_waits_for_the_decree_law :
       some [weeks6] ∧
     ((cell.standard { year := 2019, month := 3, day := 8 }).2.bind (·.shared)).value? =
       some [weeks10] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In March 2019 the exceptions keep the mother's leave and the leave to share as before. -/
 theorem exceptions_in_march_2019 :
@@ -288,7 +288,7 @@ theorem exceptions_in_march_2019 :
     ((cell.fire march2019 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire march2019 aboveMaximum).2.bind (·.otherParent)).stops = [decree2019, ceiling] ∧
     ((cell.fire march2019 aboveMaximum).2.bind (·.shared)).stops = [ceiling] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 1 April 2019: the mother's twelve weeks, the other parent's eight, and the four weeks
 she may cede. -/
@@ -301,7 +301,7 @@ theorem from_april_2019_eight_weeks :
       some [weeks8] ∧
     ((cell.standard { year := 2019, month := 4, day := 1 }).2.bind (·.shared)).value? =
       some [weeks4] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In June 2019, for twins: the mother's leave and the week of article 48.6, less the four
 weeks she may cede, and the other parent's left to a person, since no text says whether that
@@ -312,7 +312,7 @@ theorem twins_in_2019_left_to_a_person :
     ((cell.fire june2019 twinBirth).2.bind (·.shared)).value? = some [weeks4] ∧
     ((cell.fire june2019 twinBirth).2.bind (·.otherParent)).stops = [totalEight] ∧
     humanPoints (cell.fire june2019 twinBirth).2 = [totalEight] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The other exceptions from 1 April 2019. -/
 theorem exceptions_from_april_2019 :
@@ -336,7 +336,7 @@ theorem exceptions_from_april_2019 :
     ((cell.fire june2019 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire june2019 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     ((cell.fire june2019 aboveMaximum).2.bind (·.shared)).stops = [ceiling] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 1 January 2020: the mother's fourteen weeks, the other parent's twelve, and the two
 weeks she may cede. -/
@@ -349,7 +349,7 @@ theorem from_2020_twelve_weeks :
       some [weeks12] ∧
     ((cell.standard { year := 2020, month := 1, day := 1 }).2.bind (·.shared)).value? =
       some [weeks2] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The exceptions in 2020, with the other parent's week of article 48.6 left to a person. -/
 theorem exceptions_in_2020 :
@@ -377,7 +377,7 @@ theorem exceptions_in_2020 :
     ((cell.fire day2020 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire day2020 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     ((cell.fire day2020 aboveMaximum).2.bind (·.shared)).stops = [ceiling] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 1 January 2021: sixteen weeks for each parent, and no leave to share. -/
 theorem from_2021_sixteen_weeks_each :
@@ -389,7 +389,7 @@ theorem from_2021_sixteen_weeks_each :
       some [weeks16] ∧
     (cell.standard { year := 2021, month := 1, day := 1 }).2.bind (·.shared) =
       .noRule searches [individual2019] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 1 January 2021: a week more for each parent for twins and for a disability, two for
 triplets. -/
@@ -418,7 +418,7 @@ theorem exceptions_from_2021 :
     ((cell.fire day2022 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire day2022 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     (cell.fire day2022 aboveMaximum).2.bind (·.shared) = .noRule searches [individual2019] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On 30 June 2023 article 48.6 takes new words, and the answer is the same. -/
 theorem new_words_of_june_2023_same_answer :
@@ -428,7 +428,7 @@ theorem new_words_of_june_2023_same_answer :
       (cell.standard { year := 2023, month := 6, day := 29 }).2 = true ∧
     Same.same (cell.fire { year := 2023, month := 6, day := 30 } twinBirth).2
       (cell.fire { year := 2023, month := 6, day := 29 } twinBirth).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The exceptions from 30 June 2023. -/
 theorem exceptions_from_june_2023 :
@@ -456,7 +456,7 @@ theorem exceptions_from_june_2023 :
     ((cell.fire day2024 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire day2024 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     (cell.fire day2024 aboveMaximum).2.bind (·.shared) = .noRule searches [individual2023] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 31 July 2025: nineteen weeks for each parent. -/
 theorem from_july_2025_nineteen_weeks_each :
@@ -468,7 +468,7 @@ theorem from_july_2025_nineteen_weeks_each :
       some [weeks19] ∧
     (cell.standard { year := 2025, month := 7, day := 31 }).2.bind (·.shared) =
       .noRule searches [individual2025] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The exceptions from 31 July 2025. -/
 theorem exceptions_from_july_2025 :
@@ -496,7 +496,7 @@ theorem exceptions_from_july_2025 :
     ((cell.fire day2026 aboveMaximum).2.bind (·.mother)).stops = [ceiling] ∧
     ((cell.fire day2026 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     (cell.fire day2026 aboveMaximum).2.bind (·.shared) = .noRule searches [individual2025] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 26 November 2026: twenty weeks for each parent. -/
 theorem from_november_2026_twenty_weeks_each :
@@ -508,7 +508,7 @@ theorem from_november_2026_twenty_weeks_each :
       some [weeks20] ∧
     (cell.standard { year := 2026, month := 11, day := 26 }).2.bind (·.shared) =
       .noRule searches [individual2026] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The exceptions from 26 November 2026. -/
 theorem exceptions_from_november_2026 :
@@ -540,7 +540,7 @@ theorem exceptions_from_november_2026 :
     ((cell.fire december2026 aboveMaximum).2.bind (·.otherParent)).stops = [ceiling] ∧
     (cell.fire december2026 aboveMaximum).2.bind (·.shared) =
       .noRule searches [individual2026] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Twins with a disability, or in hospital, fire two exceptions, and no text says which
 prevails: the text adds the extensions, which the cell cannot compute, so the answer is Core's
@@ -550,7 +550,7 @@ theorem two_extensions_together_are_a_conflict :
     (cell.fire december2026 twinsInHospital).1 = "conflict" ∧
     (cell.fire june2019 twinsWithDisability).1 = "conflict" ∧
     (cell.fire day2017 twinsInHospital).1 = "conflict" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The standard question today: twenty weeks for each parent, at full pay. -/
 theorem standard_question_in_december_2026 :
@@ -558,6 +558,6 @@ theorem standard_question_in_december_2026 :
     ((cell.standard december2026).2.bind (·.mother)).value? = some [weeks20] ∧
     ((cell.standard december2026).2.bind (·.otherParent)).value? = some [weeks20] ∧
     (cell.standard december2026).2.bind (·.shared) = .noRule searches [individual2026] := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.LaborParentalLeave

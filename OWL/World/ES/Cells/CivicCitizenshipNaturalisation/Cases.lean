@@ -241,14 +241,14 @@ def descentLapsed : Local :=
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem day_before_coverage :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- The standard applicant on the first day needs ten years, under article 20 as worded in 1975.
 -/
 theorem ten_years_on_the_first_day :
     (cell.standard opening).1 = "residence" ∧
     (cell.standard opening).2 = .determined { residence := tenYears } [ten1975] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Ten years in every wording, each version from the mirror's day. -/
 theorem ten_years_in_every_wording :
@@ -262,7 +262,7 @@ theorem ten_years_in_every_wording :
     (cell.standard day2021).2 = .determined { residence := tenYears } [ten2021] ∧
     (cell.standard later).1 = "residence" ∧
     (cell.standard later).2 = .determined { residence := tenYears } [ten2021] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 1978 to 1982: two years for one in a case of article 18 who did not opt, born in Spain or
 born abroad to a parent originally Spanish, for one adopted as a minor by Spaniards and for a
@@ -280,7 +280,7 @@ theorem shorter_periods_from_1978 :
       ("ibero-american", .determined { residence := twoYears } [two1975]) ∧
     cell.fire opening meritOnly =
       ("services", .determined { residence := fiveYears } [five1975]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 1978 to 1982 the other classes have no period of their own: ten years. -/
 theorem ten_years_for_the_other_classes_from_1978 :
@@ -302,7 +302,7 @@ theorem ten_years_for_the_other_classes_from_1978 :
       ("residence", .determined { residence := tenYears } [ten1975]) ∧
     cell.fire opening asylumOnly = ("residence", .determined { residence := tenYears } [ten1975])
     := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 19 August 1982: one year for one born in Spain, one born abroad to a parent originally
 Spanish, one who did not opt in time and one who married a Spaniard, even if the marriage ended by
@@ -326,7 +326,7 @@ theorem classes_from_19_august_1982 :
       ("listed-country", .determined { residence := twoYears } [two1982]) ∧
     cell.fire day1982 sephardicOnly =
       ("sephardic", .determined { residence := twoYears } [two1982]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 19 August 1982 to 6 January 1991 the other classes have no period of their own: ten
 years. -/
@@ -341,7 +341,7 @@ theorem ten_years_for_the_other_classes_from_1982 :
       ("residence", .determined { residence := tenYears } [ten1982]) ∧
     cell.fire day1982 asylumOnly = ("residence", .determined { residence := tenYears } [ten1982])
     := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 19 August 1982 to 6 January 1991, whether one whose marriage to a Spaniard was declared
 null is in the class of article 22 for one who married a Spaniard is left to a person, even for
@@ -355,7 +355,7 @@ theorem a_null_marriage_is_left_to_a_person :
       ("residence", .determined { residence := tenYears } [ten1991]) ∧
     cell.fire day1991 annulledIbero =
       ("ibero-american", .determined { residence := twoYears } [shorter1991]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 7 January 1991: one year for one born in Spain, one who did not opt in time, a ward, a
 spouse not separated, a widow or widower and one born abroad to a parent originally Spanish; two
@@ -383,7 +383,7 @@ theorem classes_from_7_january_1991 :
       ("refugee", .determined { residence := fiveYears } [shorter1991]) ∧
     cell.fire eve2003 asylumOnly =
       ("refugee", .determined { residence := fiveYears } [shorter1991]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 7 January 1991 to 8 January 2003 the other classes have no period of their own: ten
 years, for one separated or divorced from a Spaniard too. -/
@@ -396,7 +396,7 @@ theorem ten_years_for_the_other_classes_from_1991 :
       ("residence", .determined { residence := tenYears } [ten1991]) ∧
     cell.fire day1991 curatorshipOnly =
       ("residence", .determined { residence := tenYears } [ten1991]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 9 January 2003: the same, with one year also for one born abroad to a grandparent
 originally Spanish, and five years for a refugee alone. -/
@@ -423,7 +423,7 @@ theorem classes_from_9_january_2003 :
       ("sephardic", .determined { residence := twoYears } [shorter2003]) ∧
     cell.fire day2003 refugeeOnly =
       ("refugee", .determined { residence := fiveYears } [shorter2003]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 9 January 2003 to 2 September 2021 the other classes have no period of their own: ten
 years, for one granted asylum without refugee status and one under a full «curatela» too. -/
@@ -438,7 +438,7 @@ theorem ten_years_for_the_other_classes_from_2003 :
     cell.fire day2003 meritOnly = ("residence", .determined { residence := tenYears } [ten2003]) ∧
     cell.fire day2003 adoptedOnly = ("residence", .determined { residence := tenYears } [ten2003])
     := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 3 September 2021: the same, with one year also for one under the «curatela con facultades
 de representación plena» of a Spanish citizen or institution. -/
@@ -467,7 +467,7 @@ theorem classes_from_3_september_2021 :
       ("sephardic", .determined { residence := twoYears } [shorter2021]) ∧
     cell.fire later refugeeOnly =
       ("refugee", .determined { residence := fiveYears } [shorter2021]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 3 September 2021 the other classes have no period of their own: ten years. -/
 theorem ten_years_for_the_other_classes_from_2021 :
@@ -477,7 +477,7 @@ theorem ten_years_for_the_other_classes_from_2021 :
     cell.fire later meritOnly = ("residence", .determined { residence := tenYears } [ten2021]) ∧
     cell.fire later adoptedOnly = ("residence", .determined { residence := tenYears } [ten2021])
     := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On each side of a wording's first day: «señalados servicios», adoption and birth abroad lose or
 change their period on 19 August 1982; a ward gains one and one separated or divorced loses one on
@@ -499,7 +499,7 @@ theorem periods_change_with_the_wordings_of_1982_and_1991 :
       ("spouse", .determined { residence := oneYear } [one1982, married1982]) ∧
     cell.fire day1991 separatedOnly =
       ("residence", .determined { residence := tenYears } [ten1991]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On each side of a wording's first day: asylum without refugee status gains five years on 7
 January 1991 and loses them on 9 January 2003; a grandchild gains one year on 9 January 2003; one
@@ -519,7 +519,7 @@ theorem periods_change_with_the_wordings_of_1991_2003_and_2021 :
       ("residence", .determined { residence := tenYears } [ten2003]) ∧
     cell.fire day2021 curatorshipOnly =
       ("ward", .determined { residence := oneYear } [one2021, tutela2021]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An applicant in two classes needs only the shorter period: an Ibero-American spouse two years
 before 19 August 1982 and one after it, one born in Spain who is also Ibero-American two years in
@@ -536,7 +536,7 @@ theorem two_classes_at_once :
       ("born-in-spain", .determined { residence := oneYear } [one2021, born2021]) ∧
     cell.fire later iberoRefugee =
       ("ibero-american", .determined { residence := twoYears } [shorter2021]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- More applicants in two classes: an Ibero-American who rendered «señalados servicios» needs two
 years in 1978, an Ibero-American ward one year from 1991, and an Ibero-American separated from a
@@ -556,6 +556,6 @@ theorem more_classes_at_once :
       ("born-abroad", .determined { residence := oneYear } [one1982, abroad1982]) ∧
     cell.fire day1991 descentLapsed =
       ("did-not-opt", .determined { residence := oneYear } [one1991, opt1991]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.CivicCitizenshipNaturalisation

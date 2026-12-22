@@ -26,7 +26,7 @@ theorem a_gap_until_20_june_1985 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "lista" ∧
     (cell.standard { year := 1978, month := 12, day := 29 }).2 = .undetermined [decree1977] ∧
     (cell.standard { year := 1985, month := 6, day := 20 }).2 = .undetermined [decree1977] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From the electoral law until 23 March 2007 no text read sets a quota or reserves seats: the
 whole answer is "no rule", and the branch cites no text and rests on the searches. -/
@@ -35,7 +35,7 @@ theorem no_rule_from_21_june_1985_to_23_march_2007 :
     (cell.standard { year := 1985, month := 6, day := 21 }).2 = .noRule searches [] ∧
     (cell.standard { year := 2007, month := 3, day := 23 }).2 = .noRule searches [] ∧
     since1985.general.basis = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 24 March 2007 a list needs at least 40 per cent of each sex, and two of each in each
 block of five places from the top. -/
@@ -45,7 +45,7 @@ theorem forty_per_cent_and_two_in_each_five_from_24_march_2007 :
       some (some forty) ∧
     (cell.standard { year := 2024, month := 8, day := 21 }).2.value?.map (·.candidates.value?) =
       some (some forty) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Forty per cent is two fifths and the quotas compare as a set, but two in each block of five
 is not two in every run of five. -/
@@ -60,7 +60,7 @@ theorem two_fifths_in_any_order_and_blocks_not_runs :
           .determined [.share { num := 2, den := 5 } .eachSex, .placement 2 5 .everyRun .eachSex]
             [b07block]
         reserved := a.reserved }) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 24 March 2007 to 21 August 2024 a list for fewer than five seats turns on how many
 places it has. -/
@@ -71,7 +71,7 @@ theorem a_list_for_fewer_than_five_seats_turns_on_its_places :
       some (.undetermined [places]) ∧
     (cell.fire day2015 { short := true }).2.value?.map (·.reserved) =
       some (.noRule searches []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 22 August 2024 women and men alternate on every list, a list for fewer than five seats
 too. -/
@@ -82,7 +82,7 @@ theorem alternate_from_22_august_2024 :
     (cell.fire day2026 { short := true }).1 = "lista" ∧
     (cell.fire day2026 { short := true }).2.value?.map (·.candidates.value?) =
       some (some [.placement 1 2 .everyRun .eachSex]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Alternation is one of each sex in every run of two places, not in each block of two counted
 from the top. -/
@@ -90,23 +90,23 @@ theorem alternation_is_every_run_of_two :
     (cell.standard day2026).2.value?.map (fun a => Same.same a
       { candidates := .determined [.placement 1 2 .eachBlock .eachSex] [b24]
         reserved := a.reserved }) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text read reserves seats for women: that part is "no rule", resting on the searches. -/
 theorem no_seats_reserved :
     (cell.standard day2015).2.value?.map (·.reserved) = some (.noRule searches []) ∧
     (cell.standard day2026).2.value?.map (·.reserved) = some (.noRule searches []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 24 March 2007 the standard answer is finished: nothing in it is left open or to a
 person. -/
 theorem answer_is_finished :
     isPartial (cell.standard day2015).2 = false ∧ humanPoints (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovLegislatureGenderQuota

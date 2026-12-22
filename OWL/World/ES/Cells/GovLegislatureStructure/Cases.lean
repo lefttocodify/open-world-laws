@@ -55,7 +55,7 @@ theorem two_chambers_of_four_years_from_29_december_1978 :
     (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map
       (·.upper.value?.map (·.term.value?)) =
       some (some (some { term := some { count := 4, unit := .year } })) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Until the electoral law, the number of Deputies is in the rules in force before the
 Constitution, which the text mirror does not hold. -/
@@ -65,7 +65,7 @@ theorem the_deputies_are_a_gap_until_20_june_1985 :
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.lower.seats) =
       some (.undetermined [decree]) ∧
     isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 21 June 1985 the Congress has 350 Deputies. -/
 theorem three_hundred_and_fifty_deputies_from_21_june_1985 :
@@ -73,7 +73,7 @@ theorem three_hundred_and_fifty_deputies_from_21_june_1985 :
     (cell.standard { year := 1985, month := 6, day := 21 }).2.value?.map
       (·.lower.seats.value?) = some (some (.exactly 350)) ∧
     (cell.standard day2026).2.value?.map (·.lower.seats.value?) = some (some (.exactly 350)) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Senate's size turns on which provinces and Communities there are and on the Communities'
 populations, by the census of article 165.4 from 21 June 1985; before then the rules in force
@@ -86,7 +86,7 @@ theorem the_senators_turn_on_the_provinces_and_the_communities :
       (·.upper.value?.map (·.seats)) = some (some (.undetermined [provinces, statutes, census])) ∧
     (cell.standard day2026).2.value?.map (·.upper.value?.map (·.seats)) =
       some (some (.undetermined [provinces, statutes, census])) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Four years are the same term as 48 months, for each chamber, and no person's judgment is
 needed anywhere in the answer. -/
@@ -97,7 +97,7 @@ theorem forty_eight_months_and_nothing_for_a_person :
       (some (.determined { term := some { count := 48, unit := .month } } [c69term]))) =
       some true ∧
     humanPoints (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The standard question has one answer on each side of the first days that the classes add to
 the cell's versions: 16 June 1981, 24 February 1982, 10 May 1994 and 13 May 2008. -/
@@ -114,7 +114,7 @@ theorem the_standard_answer_is_the_same_on_each_side_of_each_new_version :
     (cell.standard { year := 2008, month := 5, day := 13 }).1 = "cortes-generales" ∧
     (cell.standard { year := 2008, month := 5, day := 13 }).2 =
       (cell.standard { year := 2008, month := 5, day := 12 }).2 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Until 15 June 1981 the chambers that approved the Constitution hold the functions of the
 Congress and the Senate: their seats rest on the rules they were made up under, which the cell has
@@ -136,7 +136,7 @@ theorem the_chambers_that_approved_the_constitution_until_15_june_1981 :
     (cell.fire { year := 1981, month := 6, day := 16 } constituentFacts).1 = "cortes-generales" ∧
     (cell.fire { year := 1981, month := 6, day := 16 } constituentFacts).2 =
       (cell.standard { year := 1981, month := 6, day := 16 }).2 := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Until 15 June 1981 the class of the chambers that approved the Constitution takes in the other
 two, whose exceptions apply then only to the chambers of the Constitution: a member of their
@@ -157,7 +157,7 @@ theorem the_chambers_that_approved_the_constitution_with_the_other_classes :
       "permanent-deputation" ∧
     (cell.fire { year := 1981, month := 6, day := 16 } constituentDesignated).1 =
       "designated-senator" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 29 December 1978 to 15 June 1981, under the Constitution: a Senator that an Autonomous
 Community designates serves for the period of the designation, which the Statutes of Autonomy set
@@ -190,7 +190,7 @@ theorem every_class_has_its_branch_from_29_december_1978_to_15_june_1981 :
       "permanent-deputation" ∧
     (cell.fire { year := 1981, month := 6, day := 15 } designatedFacts).1 =
       "designated-senator" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 16 June 1981 to 23 February 1982, once the chambers that approved the Constitution can no
 longer sit: the same classes, with the same answers. -/
@@ -220,7 +220,7 @@ theorem every_class_has_its_branch_from_16_june_1981_to_23_february_1982 :
       "permanent-deputation" ∧
     (cell.fire { year := 1982, month := 2, day := 23 } designatedFacts).1 =
       "designated-senator" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 24 February 1982, when the Congress's Standing Orders keep the members of its Diputación
 Permanente in office until the new chamber, to 20 June 1985: the same answers. -/
@@ -250,7 +250,7 @@ theorem every_class_has_its_branch_from_24_february_1982_to_20_june_1985 :
       "permanent-deputation" ∧
     (cell.fire { year := 1985, month := 6, day := 20 } designatedFacts).1 =
       "designated-senator" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 21 June 1985 to 9 May 1994, under the electoral law: the classes keep the 350 Deputies and
 the Senate's seats of the general answer. -/
@@ -280,7 +280,7 @@ theorem every_class_has_its_branch_from_21_june_1985_to_9_may_1994 :
       "permanent-deputation" ∧
     (cell.fire { year := 1994, month := 5, day := 9 } designatedFacts).1 =
       "designated-senator" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 10 May 1994 to 12 May 2008, under the Senate's Standing Orders of 1994, which speak of the
 Senators designated for a period that is not the Senate's: the same answers. -/
@@ -310,7 +310,7 @@ theorem every_class_has_its_branch_from_10_may_1994_to_12_may_2008 :
       "permanent-deputation" ∧
     (cell.fire { year := 2008, month := 5, day := 12 } designatedFacts).1 =
       "designated-senator" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 13 May 2008, under the wording of 2008 of the Senate's Standing Orders, which keeps the
 substitutes of its Diputación Permanente in office with its members: the same answers. -/
@@ -340,7 +340,7 @@ theorem every_class_has_its_branch_from_13_may_2008 :
       "permanent-deputation" ∧
     (cell.fire { year := 2026, month := 6, day := 1 } designatedFacts).1 =
       "designated-senator" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A member of a Diputación Permanente leaves how long they serve to a person in each chamber, a
 point that the standard answer does not have; a designated Senator's term is a gap. -/
@@ -352,11 +352,11 @@ theorem a_person_reads_the_holdover_and_the_statutes_the_designation :
     (cell.fire { year := 2026, month := 6, day := 1 } designatedFacts).1 = "designated-senator" ∧
     humanPoints (cell.fire { year := 2026, month := 6, day := 1 } designatedFacts).2 = [] ∧
     isPartial (cell.fire { year := 2026, month := 6, day := 1 } designatedFacts).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovLegislatureStructure

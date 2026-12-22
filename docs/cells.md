@@ -1,6 +1,6 @@
 # Writing a cell
 
-This page shows how a cell is written, by example, and gives the readings that the pilot of Spain's cells settled, which no check can decide. The excerpts come from the cells of Zedland (`ZZ`) and its city Harbour City (`ZZ/harbour`), whose law is invented for the worked example, and of Spain (`ES`); the path above each excerpt says which file it is from, and `-- …` marks lines left out. The excerpts, and what is said here of Spain's cells, are as of commit `87b0c11`, of 11 December 2026: an amendment or a refresh, such as one that fills a gap, may have changed a cell since. A cell follows the readings below, and where it cannot, its notes say why under "Choices". [lint.md](lint.md) says what Lean a cell may use, [ci.md](ci.md) what each check decides, and [core.md](core.md) what Core's types mean. [AGENTS.md](../AGENTS.md) gives the order of the work, and the skills in [skills/](../skills/) give each step.
+This page shows how a cell is written, by example, and gives the readings that the pilot of Spain's cells settled, which no check can decide. The excerpts come from the cells of Zedland (`ZZ`) and its city Harbour City (`ZZ/harbour`), whose law is invented for the worked example, and of Spain (`ES`); the path above each excerpt says which file it is from, and `-- …` marks lines left out. The excerpts, and what is said here of Spain's cells, are as of commit `87b0c11`, of 11 December 2026: an amendment or a refresh, such as one that fills a gap, may have changed a cell since. The proofs of the cells' cases are shown in the form they took since, `and_intros <;> rfl`. A cell follows the readings below, and where it cannot, its notes say why under "Choices". [lint.md](lint.md) says what Lean a cell may use, [ci.md](ci.md) what each check decides, and [core.md](core.md) what Core's types mean. [AGENTS.md](../AGENTS.md) gives the order of the work, and the skills in [skills/](../skills/) give each step.
 
 ## Before you write
 
@@ -299,7 +299,7 @@ theorem short_domestic_is_a_conflict :
     isPartial
       (cell.fire june2026 { byDays := false, shortContract := true, hourlyDomestic := true }).2 =
       true := by
-  decide +kernel
+  and_intros <;> rfl
 ```
 
 Where two clauses each yield to the other, take the reading under which both apply to someone, and say so under "Choices" and "Left to a person". Two sentences that would otherwise cover the same days are read as two periods in a row where reading them together would leave the first with no effect, as Spain's judge-selection cell reads transitional provision 36. Where neither reading leaves a provision with no effect, the overlap is undetermined, with a `human` blocker that names it.
@@ -453,7 +453,7 @@ Each part says which kind of answer it is, with its own citations or searches, a
 theorem nothing_of_the_city_for_the_mother :
     ((cell.standard november2026).2.map (·.mother)).value? = some (.noRule searches [b1]) ∧
     ((cell.standard november2026).2.map (·.shared)).value? = some (.noRule searches [b1]) := by
-  decide +kernel
+  and_intros <;> rfl
 ```
 
 ### A delegated answer, and an interaction record
@@ -592,7 +592,7 @@ def committeeVote : Step :=
 
 ## Cases
 
-A case is a theorem in `Cases.lean`, about what the cell answers, proved `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation or a disjunction, `by decide` or `by decide +kernel` ([lint.md](lint.md) says why). The cells quoted here were written before `and_intros <;> rfl`, and prove their cases by `decide`. Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
+A case is a theorem in `Cases.lean`, about what the cell answers, proved `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation or a disjunction, `by decide` or `by decide +kernel` ([lint.md](lint.md) says why). Reviews merged before `and_intros <;> rfl` keep their proofs by `decide`, as the one quoted [below](#a-review) does. Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
 
 ```lean
 /-- A day in June 2026. -/
@@ -602,24 +602,24 @@ def june2026 : Date := { year := 2026, month := 6, day := 1 }
 theorem standard_worker_gets_statutory_rate :
     (cell.answer june2026 standardWorker).value? =
       some { rate := { amount := { minor := 1250, currency := "ZZD" }, per := .hour } } := by
-  decide
+  and_intros <;> rfl
 -- …
 /-- The first day of coverage already has the statutory rate. -/
 theorem first_day_of_coverage_gets_statutory_rate :
     (cell.standard { year := 2026, month := 1, day := 1 }).1 = "statutory-rate" := by
-  decide
+  and_intros <;> rfl
 
 /-- The day before coverage is a gap, never a guess. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 2025, month := 12, day := 31 }).1 = "outside-coverage" ∧
     isPartial (cell.answer { year := 2025, month := 12, day := 31 } standardWorker) = true := by
-  decide +kernel
+  and_intros <;> rfl
 -- …
 /-- The case names the branch it expects to fire, and the apprentice rate is left to a person. -/
 theorem apprentice_needs_a_person :
     (cell.fire june2026 { apprentice := true, sector := .general }).1 = "apprentice" ∧
     (cell.fire june2026 { apprentice := true, sector := .general }).2.isDetermined = false := by
-  decide
+  and_intros <;> rfl
 ```
 
 - `cell.standard d` answers the topic's standard question on the date `d`. Its `.1` is the name of the branch that fired, and its `.2` the outcome.

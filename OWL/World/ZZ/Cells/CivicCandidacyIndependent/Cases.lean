@@ -23,7 +23,7 @@ theorem assembly_by_200_voters :
             (.determined { minor := 100000, currency := "ZZD" } [s10deposit])
             (.determined [] [s10]))
           [s10, s10deposit]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A candidate for President needs 5,000 signatures, which the Electoral Commission checks and
 must accept if enough are valid. The Act sets no deposit, which rests on the searches. -/
@@ -35,22 +35,22 @@ theorem president_by_5000_voters :
             (.noRule depositSearches [s11])
             (.determined [.formal .electionBody] [s11check]))
           [c33, s11, s11check]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- There is no upper chamber to stand for. -/
 theorem no_upper_chamber :
     ((cell.standard day2026).2.map (·.upperChamber)).value? =
       some (.notApplicable "The Assembly has a single chamber." [c20]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A commission bound to accept a valid nomination is not one free to refuse a candidate. -/
 theorem formal_check_is_not_judgment :
     Same.same (Vetting.formal .electionBody) (Vetting.judgment .electionBody) = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Elections Act came into force is a gap. -/
 theorem day_before_the_act_is_a_gap :
     (cell.standard { year := 2005, month := 6, day := 30 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.CivicCandidacyIndependent
