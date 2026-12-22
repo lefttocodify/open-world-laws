@@ -18,7 +18,8 @@ from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-from owllib import mirror, pin
+from owllib import mirror, pin, pinmove
+from owllib.gitdata import Repository
 
 TOOLCHAIN_FILE = "lean-toolchain"
 TOOLCHAIN_RE = re.compile(r"leanprover/lean4:v(?P<version>[0-9]+\.[0-9]+\.[0-9]+)")
@@ -187,6 +188,49 @@ def fetch_mirror(root: Path, cache: Path, url: str | None = None) -> Step:
         detail=f"{pinned.repo} at {pinned.commit[:12]}, every manifest file matches the pin "
         f"({entries} entries), in {mirror.cache_repository(cache, pinned.repo)}",
     )
+
+
+def fetch_move(move: pinmove.Move, cache: Path, url: str | None = None) -> Step:
+    """Fetch what the check of a move of the pin reads into the cache.
+
+    First the mirror's main branch with its whole history, then both pins' commits,
+    each checked against its pin's manifest hash. All come from the old pin's
+    repository, from `url` or OWL_TEXTS_URL where given, with no credential. A pin of
+    another repository has nothing fetched for it, and the new pin's commit is
+    fetched only once main's history is seen to hold it, after the old one, so one
+    that only a fork holds never is. Then the step fails, and the hash check says why.
+    """
+    if problems := pinmove.pin_problems(move):
+        return Step("pin move", ok=False, detail=f"{problems[0]}; nothing is fetched for it")
+    address = url or os.environ.get("OWL_TEXTS_URL") or move.old.url
+    history = mirror.history_repository(cache, move.old.repo)
+    try:
+        main = mirror.fetch_main(history, address)
+        if problems := pinmove.history_problems(move, history):
+            return Step("pin move", ok=False, detail=f"{problems[0]}; it is not fetched")
+        for pinned in (move.old, move.new):
+            mirror.open_pinned(pinned, cache=cache, url=address, fetch_missing=True).manifest()
+    except mirror.MirrorError as error:
+        return Step("pin move", ok=False, detail=str(error))
+    return Step(
+        "pin move",
+        ok=True,
+        detail=f"the pin moves {move.shown}: both commits and main's history, at "
+        f"{main[:12]}, fetched into {cache}",
+    )
+
+
+def fetch_for_move(repository: Repository, base: str, head: str, cache: Path) -> Step | None:
+    """Fetch what the check of a move of the pin reads, when the change moves it.
+
+    None when the change from `base` to `head` leaves texts-pin.toml as it was, and
+    when a texts-pin.toml cannot be read, which the hash check reports.
+    """
+    try:
+        move = pinmove.read_move(repository.tree(base), repository.tree(head))
+    except pin.PinError:
+        return None
+    return None if move is None else fetch_move(move, cache)
 
 
 def build(root: Path, runner: Runner = run) -> Step:

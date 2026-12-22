@@ -42,7 +42,9 @@ review merges without one.
 
 A review on main is a reading of the cell as it was. Its record is not compared again
 with the cell as it is now: neither its provisions with the cell's citations nor its
-commit with the cell's history. A new review supersedes nothing. A refresh or an
+commit with the cell's history. Only a change that moves the pin reads it again: each
+provision of every review on main must still be a snapshot in the mirror, and not a
+marker, at the new pin. A new review supersedes nothing. A refresh or an
 amendment that makes one of its cases false moves that case, whole, out of its
 Cases.lean and into `superseded` in its review.toml, with the case's name, its statement
 as it stood, the reason, and the pull request; and it changes nothing else in the
@@ -129,10 +131,14 @@ class Review:
         return f"{self.cell}/{REVIEWS}/{self.name}"
 
 
-def reviews(context: Context) -> list[Review]:
-    """Return the reviews to check: those whose files the change touches, or all."""
+def reviews(context: Context, *, every: bool = False) -> list[Review]:
+    """Return the reviews to check: those whose files the change touches, or all.
+
+    Every one with --all or `every`.
+    """
     tree = context.head_tree
-    paths = tree.entries if context.everything else [change.path for change in context.changes]
+    whole = context.everything or every
+    paths = tree.entries if whole else [change.path for change in context.changes]
     found: set[Review] = set()
     for path in paths:
         place = cell_of(path)
@@ -557,10 +563,46 @@ def review_problems(
     return problems, flags
 
 
+def moved_problems(context: Context, validator: jsonschema.Validator) -> tuple[int, list[str]]:
+    """Read the provisions of every review on main at the new pin, for a change that moves it.
+
+    A review that the change touches is also checked whole, by review_problems.
+    Return how many records were read, and the problems.
+
+    Raises:
+        MirrorError: the pinned mirror cannot be read.
+        PinError: the pin cannot be read.
+    """
+    count = 0
+    problems: list[str] = []
+    for review in reviews(context, every=True):
+        path = f"{review.folder}/{RECORD}"
+        data = context.head_tree.read(path)
+        if data is None or not context.base_tree.exists(path):
+            continue
+        try:
+            record: Record = tomllib.loads(data.decode("utf-8"))
+        except (UnicodeDecodeError, tomllib.TOMLDecodeError):
+            problems.append(f"{review.folder}: {RECORD} is not a valid TOML file in UTF-8")
+            continue
+        if errors := validator.errors(dict(record)):
+            problems.extend(f"{review.folder}: {RECORD}: {error}" for error in errors)
+            continue
+        count += 1
+        problems.extend(
+            f"{review.folder}: {problem}" for problem in provision_problems(record, context)
+        )
+    return count, problems
+
+
 def check(context: Context) -> Outcome:
-    """Check the reviews a change touches, or all of them."""
+    """Check the reviews a change touches, or all of them.
+
+    A change that moves the pin also has the provisions of every review on main read at
+    the new pin.
+    """
     found = reviews(context)
-    if not found:
+    if not found and not context.moves_pin:
         return outcome(NAME, [], ["no review to check"])
     validator = jsonschema.Validator(jsonschema.load(context.root / CONTRACT))
     new = added(context)
@@ -570,5 +612,11 @@ def check(context: Context) -> Outcome:
         more, flagged = review_problems(review, context, validator, review in new)
         problems.extend(f"{review.folder}: {problem}" for problem in more)
         flags.extend(f"{review.folder}: {flag}" for flag in flagged)
-    notes: Sequence[str] = [f"{counted(len(found), 'review', 'reviews')} checked"]
+    notes: list[str] = [f"{counted(len(found), 'review', 'reviews')} checked"]
+    if context.moves_pin:
+        read, more = moved_problems(context, validator)
+        problems.extend(problem for problem in more if problem not in problems)
+        notes.append(
+            f"the provisions of {counted(read, 'review', 'reviews')} on main read at the new pin"
+        )
     return outcome(NAME, problems, notes, flags)

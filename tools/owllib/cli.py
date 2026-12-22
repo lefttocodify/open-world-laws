@@ -169,7 +169,11 @@ def report(outcomes: Sequence[check_base.Outcome]) -> int:
 
 
 def command_check(arguments: argparse.Namespace) -> int:
-    """Run the checks that need no Lean on the commits of a branch, or one of them."""
+    """Run the checks that need no Lean on the commits of a branch, or one of them.
+
+    When the commits move the pin, it first fetches both pinned commits and the
+    mirror's main branch into the cache, for the hash check to read.
+    """
     if arguments.targets and arguments.name != "hash":
         print("owl check: only the hash check takes paths, of snapshots in the mirror")
         return FAILED
@@ -200,6 +204,10 @@ def command_check(arguments: argparse.Namespace) -> int:
     print(f"owl check: the commits from {base[:12]} to {head[:12]}")
     if uncommitted:
         print("note: changes that are not committed are not checked")
+    if arguments.mirror is None:
+        cache = arguments.cache or mirror.cache_home()
+        if step := environment.fetch_for_move(repository, base, head, cache):
+            print(f"note: {step.detail}" if step.ok else f"owl check: {step.detail}")
     return report(checks.run(context, [arguments.name] if arguments.name else []))
 
 

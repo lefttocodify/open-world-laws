@@ -77,7 +77,6 @@ class Paths(unittest.TestCase):
             "lean-toolchain",
             "Dockerfile",
             ".dockerignore",
-            "texts-pin.toml",
             "tools/currencies.toml",
             "tools/points.toml",
             ".github/workflows/ci.yml",
@@ -98,7 +97,12 @@ class Paths(unittest.TestCase):
                 self.assertEqual((plan.targets, plan.modules, plan.cells), ((), (), ()))
 
     def test_an_unknown_path_asks_for_a_whole_build(self) -> None:
-        for path in (".gitattributes", "tools/lint/commit_msg.py", "OWL/World/ZZ/notes.txt"):
+        for path in (
+            ".gitattributes",
+            "tools/lint/commit_msg.py",
+            "OWL/World/ZZ/notes.txt",
+            "site/index.html",
+        ):
             with self.subTest(path=path):
                 plan = buildplan.make_plan([path], package())
                 self.assertEqual(plan.full, (f"{path}: {buildplan.UNKNOWN}",))
@@ -116,6 +120,16 @@ class Paths(unittest.TestCase):
         self.assertFalse(plan.whole)
         self.assertEqual((plan.changed, plan.affected, plan.targets, plan.cells), ((), (), (), ()))
         self.assertEqual(list(plan.modules), ALWAYS)
+
+    def test_a_move_of_the_pin_builds_core_and_the_topics_and_marks_no_cell(self) -> None:
+        self.assertEqual(buildplan.classify("texts-pin.toml"), (buildplan.PIN, buildplan.PIN_WHY))
+        self.assertEqual(buildplan.full_reasons(["texts-pin.toml"]), ())
+        plan = buildplan.make_plan(["texts-pin.toml"], package())
+        self.assertFalse(plan.whole)
+        self.assertEqual((plan.changed, plan.affected, plan.targets, plan.cells), ((), (), (), ()))
+        self.assertEqual(list(plan.modules), ALWAYS)
+        with_cell = buildplan.make_plan(["texts-pin.toml", f"{ZZ_AGE}/Encoding.lean"], package())
+        self.assertEqual(with_cell.cells, (ZZ_AGE,))
 
     def test_the_whole_build_needs_no_imports_and_a_partial_one_does(self) -> None:
         self.assertTrue(buildplan.make_plan(["lean-toolchain"], None).whole)

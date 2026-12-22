@@ -223,6 +223,7 @@ class Review(Harness):
         self.move_main(review_files(record(self.read_at)))
         result = self.run_check({"README.md": "a change elsewhere\n"}, everything=True)
         self.assertEqual(result.status, PASSED, result.problems + result.flags)
+        self.assertEqual(result.notes, ("1 review checked",))
 
     def test_a_change_with_no_review(self) -> None:
         result = self.run_check({"README.md": "a change elsewhere\n"})

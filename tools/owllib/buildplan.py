@@ -10,6 +10,11 @@ reads them from the headers, and the table of paths below.
   the build whole, as before: Lake's configuration, the toolchain, the image, the
   workflows, the tooling the jobs run, the audit program, and the files the
   export reads for every cell.
+- texts-pin.toml, the pin of the text mirror, builds Core and the topics and
+  marks no cell. No compiled file depends on it: the export reads the mirror only
+  when it runs. What a move of the pin can change, the checks read instead: the
+  check stage and the verdict read every quote, review and registry entry at the
+  new pin, and the hash check reads the move itself (owllib.pinmove).
 - A Lean file under OWL/ is a module. A module is changed when its bytes differ
   between the base and the head, or when only one of them holds it. The affected
   modules are the changed ones and every module of the head that imports one,
@@ -20,9 +25,9 @@ reads them from the headers, and the table of paths below.
   review's review.toml), or when the jurisdiction.toml of its place changed. A
   marked cell is built whole, Local, Encoding, Cases and every review's Cases, and
   the export writes its file.
-- Every other path the table knows builds nothing: the documents, the site, the
-  brand, the templates, the skills, the probes, and the files of a place or a
-  review that the export does not read for a cell's file.
+- Every other path the table knows builds nothing: the documents, the brand, the
+  templates, the skills, the probes, and the files of a place or a review that
+  the export does not read for a cell's file.
 
 The build compiles Core and the topics, always, and the targets: the affected
 modules the head holds and the modules of every marked cell. The modules it must
@@ -71,7 +76,6 @@ FULL_FILES: Mapping[str, str] = {
     "lean-toolchain": "the Lean toolchain",
     "Dockerfile": "the build image",
     ".dockerignore": "the build image",
-    "texts-pin.toml": "the pin of the text mirror, which the export reads for every cell",
     "tools/currencies.toml": "the currencies, which the export reads for every cell",
     "tools/points.toml": "the formula of the points, which the whole export reads",
 }
@@ -84,6 +88,8 @@ FULL_FOLDERS: Mapping[str, str] = {
     "tools/schemas/": "the contracts the export's files are checked against",
 }
 UNKNOWN = "a path the plan does not know"
+PIN_FILE = "texts-pin.toml"
+PIN_WHY = "the pin of the text mirror, which the checks read every quote at"
 # Files and folders whose change builds nothing, and the suffix of documents,
 # which build nothing either, unless a rule above takes them first.
 NO_BUILD_FILES = frozenset(
@@ -101,7 +107,6 @@ NO_BUILD_FOLDERS = (
     "docs/",
     "skills/",
     "brand/",
-    "site/",
     "templates/",
     "probes/",
     ".github/ISSUE_TEMPLATE/",
@@ -123,6 +128,7 @@ FULL = "full"
 MODULE = "module"
 CELL = "cell"
 PLACE = "place"
+PIN = "pin"
 NOTHING = "nothing"
 
 
@@ -157,11 +163,13 @@ def classify(path: str) -> tuple[str, str]:
     """Say what a changed path asks of the build: its kind, with why or the folder it marks.
 
     FULL with why; MODULE; CELL with the cell's folder; PLACE with the place's
-    folder; or NOTHING.
+    folder; PIN with why, which builds no more than NOTHING does; or NOTHING.
     """
     folders = (why for folder, why in FULL_FOLDERS.items() if path.startswith(folder))
     if (why := FULL_FILES.get(path) or next(folders, None)) is not None:
         return FULL, why
+    if path == PIN_FILE:
+        return PIN, PIN_WHY
     if path.startswith(f"{SOURCES}/") and path.endswith(".lean"):
         return MODULE, ""
     for kind, pattern, group in ((CELL, CELL_DATA_RE, "cell"), (PLACE, PLACE_DATA_RE, "place")):
