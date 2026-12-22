@@ -18,7 +18,13 @@ pull request is data:
 - on a review pull request, the mutation check runs in a job of the same kind,
   which changes copies of each reviewed cell and runs its cases against each
   (owllib.mutants). Its result reaches the verdict as one word, which can make the
-  pull request wait for a person and never makes it fail.
+  pull request wait for a person and never makes it fail;
+- a change of texts-pin.toml moves the text mirror's pin. The file is read from the
+  commits as data (`pin_move`), and its commit is a full hexadecimal id and nothing
+  else. Both pinned commits and the mirror's main branch are fetched from the
+  repository of main's pin, with no credential, and main's code reads the mirror at
+  the pull request's pin: the hash check reads the move, and the quote, review and
+  schema checks read every citation, review and registry entry there.
 
 The verdict repeats the mechanical checks of owl check with main's code, and says
 whether the pull request passed and whether it may merge with no person, in words
@@ -46,11 +52,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from owllib import assignments, checks, ids, mutants
+from owllib import assignments, checks, ids, mutants, pinmove
 from owllib.checks import base as check_base
 from owllib.checks.scope import KINDS, REVIEW_DEPTH, SAFE_PATH_RE, cell_of, kind_from_body
 from owllib.gitdata import REGULAR, GitError, Repository
-from owllib.pin import Pin
+from owllib.pin import Pin, PinError
 from owllib.scaffold import CROSS_READ, DUAL_MODEL
 
 SHA_RE = re.compile(r"[0-9a-f]{40}")
@@ -470,6 +476,25 @@ def run_checks(  # noqa: PLR0913  (each is one input the checks read)
         lint_report=lint_report or MISSING_REPORT,
     )
     return checks.run(context)
+
+
+def pin_move(root: Path, request: Request) -> pinmove.Move | None:
+    """Return the move of the pin the pull request makes, from where it left main; None if none.
+
+    Both texts-pin.toml files are read from git as data, and so is the pin they name.
+    A file that cannot be read moves nothing here: the hash check reports it.
+
+    Raises:
+        VerdictError: the head was not fetched.
+        GitError: git cannot read the commits.
+    """
+    repository = Repository(root)
+    head = head_of(repository, request)
+    base = repository.merge_base(repository.resolve("HEAD"), head)
+    try:
+        return pinmove.read_move(repository.tree(base), repository.tree(head))
+    except PinError:
+        return None
 
 
 def is_tooling(path: str) -> bool:

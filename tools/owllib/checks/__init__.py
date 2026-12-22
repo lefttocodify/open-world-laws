@@ -42,7 +42,8 @@ CHECKS: dict[str, Spec] = {
         Spec("signoff", "every commit carries its author's sign-off", signoff.check),
         Spec(
             "hash",
-            "each snapshot named is in the pinned mirror and matches its manifest entry",
+            "the mirror matches its pin, a move of the pin keeps what it held, and each "
+            "snapshot named matches its manifest entry",
             hashes.check,
         ),
         Spec(

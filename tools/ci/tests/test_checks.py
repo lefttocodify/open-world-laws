@@ -11,13 +11,16 @@ import tempfile
 import unittest
 from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import ClassVar
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import checks
-from owllib import compiled, memory
-from owllib.tests import owl_testing
+from owllib import checks as owl_checks
+from owllib import compiled, memory, pin
+from owllib.checks.base import Context, Outcome
+from owllib.tests import owl_cells, owl_testing, owl_texts
 
 AUDIT_LAKEFILE = 'name = "X"\n\n[[lean_exe]]\nname = "owl-audit"\nroot = "OWL.Audit.Main"\n'
 # The kernel replay as the replay of commits runs it, in its parts.
@@ -632,3 +635,277 @@ class Pull(unittest.TestCase):
             )
         self.assertEqual(status, 1)
         self.assertIn("names no pull request", output.getvalue())
+
+
+class PinMove(unittest.TestCase):
+    """A commit that moves the pin: the checks that read the mirror run at its pin.
+
+    The project holds Zedland, the example cell and a review of it, and pins the first
+    commit of a mirror's history; a commit moves the pin along it. The mirror is
+    fetched from that history, as OWL_TEXTS_URL names it. The tools stand in for Lean.
+    """
+
+    mirrors: ClassVar[tempfile.TemporaryDirectory[str]]
+    remote: ClassVar[owl_texts.MirrorRepository]
+    pins: ClassVar[dict[str, pin.Pin]]
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.mirrors = tempfile.TemporaryDirectory()
+        made = owl_texts.history(Path(cls.mirrors.name))
+        cls.remote, cls.pins = made.remote, made.pins
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.mirrors.cleanup()
+
+    def setUp(self) -> None:
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.place = Path(folder.name)
+        self.cache = self.place / "cache"
+        self.root = owl_testing.init(self.place / "laws")
+        schemas = owl_testing.TOOLS / "schemas"
+        files: dict[str, str | bytes | None] = {
+            f"tools/schemas/{path.name}": path.read_bytes() for path in schemas.glob("*.json")
+        }
+        record = (schemas / "examples" / "review.toml").read_text(encoding="utf-8")
+        files |= {
+            "lakefile.toml": AUDIT_LAKEFILE,
+            checks.LINT_SOURCE: "-- the lint\n",
+            checks.IMPORTS_SOURCE: "-- the imports\n",
+            "OWL/Core.lean": "-- Core\n",
+            **owl_cells.BASE,
+            **owl_cells.CELL,
+            f"{owl_cells.FOLDER}/reviews/41/review.toml": record,
+            "texts-pin.toml": owl_texts.pin_text(self.pins["old"]),
+        }
+        self.base = owl_testing.commit(self.root, files, "chore: start")
+        self.commands: list[tuple[str, ...]] = []
+        self.report = owl_cells.report()
+        self.environment = mock.patch.dict(os.environ, {"OWL_TEXTS_URL": self.remote.url})
+        self.environment.start()
+        self.addCleanup(self.environment.stop)
+
+    def commit_change(self, files: dict[str, str | bytes | None]) -> str:
+        return owl_testing.commit(self.root, files, "chore: a change")
+
+    def move(self, name: str) -> str:
+        pinned = owl_texts.pin_text(self.pins[name])
+        return owl_testing.commit(self.root, {"texts-pin.toml": pinned}, "chore: move the pin")
+
+    def runner(self, command: Sequence[str], cwd: Path) -> int:
+        """Stand in for the tools: the lint writes `report`, the build compiles."""
+        self.commands.append(tuple(command))
+        if tuple(command[:4]) == checks.LEAN_LINT and "--report" in command:
+            report = Path(command[command.index("--report") + 1])
+            report.write_text(json.dumps(self.report), encoding="utf-8")
+        elif tuple(command[:4]) == checks.IMPORTS:
+            out = Path(command[command.index("--out") + 1])
+            imports: dict[str, list[str]] = {
+                "OWL/Core.lean": [],
+                checks.LINT_SOURCE: [],
+                checks.IMPORTS_SOURCE: [],
+            }
+            out.write_text(json.dumps({"schema": "imports/1", "files": imports}))
+        elif tuple(command[:3]) == checks.LAKE_BUILD:
+            write(cwd / compiled.compiled_file("OWL/Core.lean"), "compiled")
+        return 0
+
+    def check(self, cache: Path | None) -> tuple[list[str], str]:
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            failed = checks.check_tree(
+                self.root, None, self.runner, self.base, cache=cache, kind="maintenance"
+            )
+        return failed, output.getvalue()
+
+    def lint_commands(self) -> list[tuple[str, ...]]:
+        return [command for command in self.commands if command[:4] == checks.LEAN_LINT]
+
+    def test_a_commit_that_moves_the_pin_is_checked_at_its_pin(self) -> None:
+        self.move("grown")
+        self.assertTrue(checks.moves_pin(self.root, self.base))
+        kinds: list[str | None] = []
+        run = owl_checks.run
+
+        def spy(context: Context, names: Sequence[str]) -> list[Outcome]:
+            kinds.append(context.kind)
+            return run(context, names)
+
+        with mock.patch.object(owl_checks, "run", spy):
+            failed, output = self.check(self.cache)
+        self.assertEqual(failed, [], output)
+        self.assertEqual(kinds, ["maintenance"])
+        [lint] = self.lint_commands()
+        self.assertEqual(lint[4], "--report")
+        self.assertTrue(lint[5].endswith(f"/{checks.LINT_REPORT}"), lint)
+        old, new = self.pins["old"].commit[:12], self.pins["grown"].commit[:12]
+        self.assertIn(f"the pin moves from {old} to {new}", output)
+        self.assertIn("6 in cells and 1 in interaction records checked, every one", output)
+        self.assertIn("the provisions of 1 review on main read at the new pin", output)
+        self.assertIn("Partial build: no module affected", output)
+
+    def test_a_commit_that_moves_the_pin_builds_and_replays_no_listed_module(self) -> None:
+        heavy = f"{owl_cells.FOLDER}/Encoding.lean"
+        self.base = self.commit_change({memory.FILE: BUDGET.replace(HEAVY, heavy)})
+        self.assertTrue((self.root / heavy).is_file())
+        self.move("grown")
+        proc = owl_testing.fake_proc(self.place / "proc", {"OWL/Core.lean": 900})
+        with mock.patch.object(checks, "SAMPLER", lambda: memory.Sampler(proc)):
+            failed, output = self.check(self.cache)
+        self.assertEqual(failed, [], output)
+        builds = [command for command in self.commands if command[:3] == checks.LAKE_BUILD]
+        self.assertEqual(builds, [(*checks.LAKE_BUILD, "Core", "Topics")])
+        [replay] = [command for command in self.commands if command[:4] == checks.KERNEL_CHECK]
+        self.assertNotIn("--alone", replay)
+        self.assertNotIn(heavy, [part for command in self.commands for part in command])
+        self.assertIn("0.88 GiB  OWL/Core.lean", output)
+        self.assertNotIn("::error::", output)
+        self.assertNotIn("::warning::", output)
+
+    def test_in_an_image_the_lint_writes_its_report_to_a_mounted_folder(self) -> None:
+        lints: list[tuple[str, ...]] = []
+
+        def runner(command: Sequence[str], cwd: Path) -> int:
+            if command[0] == "docker" and "lint" in command:
+                lints.append(tuple(command))
+                return 1
+            return self.runner(command, cwd)
+
+        for moved in (False, True):
+            if moved:
+                self.move("grown")
+            with self.subTest(moved=moved), contextlib.redirect_stdout(io.StringIO()):
+                failed = checks.check_tree(
+                    self.root, "owl-build", runner, self.base, cache=self.cache, kind="maintenance"
+                )
+                self.assertEqual(failed, ["Lean lint"])
+        before, after = lints
+        written = f"{checks.PLAN_MOUNT}/{checks.LINT_REPORT}"
+        self.assertNotIn(written, before)
+        self.assertFalse(any(part.endswith(f":{checks.PLAN_MOUNT}") for part in before))
+        self.assertEqual(after[after.index("--report") + 1], written)
+        self.assertTrue(any(part.endswith(f":{checks.PLAN_MOUNT}") for part in after))
+
+    def test_a_move_that_drops_a_cited_snapshot_fails_the_commit(self) -> None:
+        self.move("missing")
+        failed, output = self.check(self.cache)
+        self.assertEqual(failed, ["checks at the pin"])
+        self.assertIn(f"{owl_texts.SECTION_7}: the old pin lists it in manifest/ZZ/", output)
+
+    def test_a_takedown_fails_the_commit_until_it_amends_the_cells_that_cite_the_text(
+        self,
+    ) -> None:
+        self.move("taken down")
+        failed, output = self.check(self.cache)
+        self.assertEqual(failed, ["checks at the pin"])
+        self.assertIn(f"cites {owl_texts.WAGE}, whose text was taken down", output)
+        for citation in owl_cells.cell_of(self.report)["citations"]:
+            cited = (citation["provision"], citation["version"], citation["language"])
+            if cited == ("wage-act/3", "2026-01-01", "en"):
+                citation.update(version="2027-01-01", quote="The minimum wage is 13.00 per hour.")
+        failed, output = self.check(self.cache)
+        self.assertEqual(failed, [], output)
+
+    def test_a_pin_file_that_cannot_be_read_fails_the_commit(self) -> None:
+        self.commit_change({"texts-pin.toml": "commit = 1\n"})
+        failed, output = self.check(self.cache)
+        self.assertEqual(failed, ["checks at the pin"])
+        self.assertNotIn("the pin moves", output)
+        self.assertIn("texts-pin.toml must have exactly the keys", output)
+
+    def test_a_commit_that_leaves_the_pin_reads_no_mirror(self) -> None:
+        owl_testing.commit(self.root, {"README.md": "A change.\n"}, "docs: a change")
+        self.assertFalse(checks.moves_pin(self.root, self.base))
+        failed, output = self.check(self.cache)
+        self.assertEqual(failed, [], output)
+        self.assertEqual(self.lint_commands(), [checks.LEAN_LINT])
+        self.assertFalse(self.cache.exists())
+
+    def test_without_a_cache_or_a_base_no_mirror_is_read(self) -> None:
+        self.move("missing")
+        self.assertFalse(checks.moves_pin(self.root, None))
+        failed, output = self.check(None)
+        self.assertEqual(failed, [], output)
+        self.assertEqual(self.lint_commands(), [checks.LEAN_LINT])
+
+    def test_the_replay_shares_one_cache_and_gives_the_kind(self) -> None:
+        self.move("grown")
+        self.move("taken down")
+        seen: list[tuple[Path | None, str | None]] = []
+
+        def check_tree(*_: object, cache: Path | None = None, kind: str | None = None) -> list[str]:
+            seen.append((cache, kind))
+            return []
+
+        with mock.patch.object(checks, "check_tree", check_tree):
+            failures = quietly(checks.replay, self.root, f"{self.base}..HEAD", None, kind="cell")
+        self.assertEqual(failures, 0)
+        self.assertEqual(len(seen), 2)
+        self.assertEqual(seen[0], seen[1])
+        cache, kind = seen[0]
+        self.assertEqual(kind, "cell")
+        assert cache is not None
+        self.assertEqual(cache.name, checks.CACHE)
+
+    def event(self, body: object) -> dict[str, str]:
+        path = self.place / "event.json"
+        pull = {"body": body, "base": {"sha": self.base}, "head": {"sha": "HEAD"}}
+        path.write_text(json.dumps({"pull_request": pull}), encoding="utf-8")
+        return {"GITHUB_EVENT_PATH": str(path)}
+
+    def test_the_kind_the_events_description_declares(self) -> None:
+        self.assertEqual(checks.event_kind(self.event("# Cell\n")), "cell")
+        self.assertEqual(checks.event_kind(self.event(None)), "maintenance")
+        self.assertIsNone(checks.event_kind({}))
+        (self.place / "event.json").write_text('{"issue": {}}', encoding="utf-8")
+        self.assertIsNone(checks.event_kind({"GITHUB_EVENT_PATH": str(self.place / "event.json")}))
+
+    def test_the_replay_takes_the_kind_from_the_event(self) -> None:
+        root = Path(checks.git(Path.cwd(), "rev-parse", "--show-toplevel").strip())
+        for failures, status in ((0, 0), (2, 1)):
+            with (
+                self.subTest(failures=failures),
+                mock.patch.dict(os.environ, self.event("# Review\n")),
+                mock.patch.object(checks, "replay", return_value=failures) as replay,
+            ):
+                self.assertEqual(checks.main(["replay", "--range", "a..b", "--image", "x"]), status)
+            replay.assert_called_once_with(root, "a..b", "x", kind="review")
+
+    def pull(self, head: str) -> str:
+        """Run the check stage on a pull request from the base to `head`; return what it printed."""
+        path = self.place / "event.json"
+        pull = {"body": "A change.", "base": {"sha": self.base}, "head": {"sha": head}}
+        path.write_text(json.dumps({"pull_request": pull}), encoding="utf-8")
+        report = self.place / "lint-report.json"
+        report.write_text(json.dumps(owl_cells.report()), encoding="utf-8")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            checks.check_pull(self.root, {"GITHUB_EVENT_PATH": str(path)}, self.cache, None, report)
+        return output.getvalue()
+
+    def test_the_check_stage_fetches_no_move_for_a_change_that_leaves_the_pin(self) -> None:
+        printed = self.pull(self.commit_change({"README.md": "A change.\n"}))
+        self.assertIn(f"{self.pins['old'].commit[:12]}, every manifest file matches", printed)
+        self.assertNotIn("the pin moves", printed)
+        self.assertFalse((self.cache / "texts-history").exists())
+
+    def test_the_check_stage_fetches_the_move_before_the_checks(self) -> None:
+        head = self.move("grown")
+        path = self.place / "event.json"
+        pull = {"body": "Moves the pin.", "base": {"sha": self.base}, "head": {"sha": head}}
+        path.write_text(json.dumps({"pull_request": pull}), encoding="utf-8")
+        report = self.place / "lint-report.json"
+        report.write_text(json.dumps(owl_cells.report()), encoding="utf-8")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            checks.check_pull(self.root, {"GITHUB_EVENT_PATH": str(path)}, self.cache, None, report)
+        old, new = self.pins["old"].commit[:12], self.pins["grown"].commit[:12]
+        printed = output.getvalue()
+        self.assertIn(f"the pin moves from {old} to {new} of {owl_texts.REPO}: both", printed)
+        self.assertIn("which only grew between them", printed)
+        self.assertIn("every one, since the change moves the pin", printed)
+        for name in checks.MIRROR_CHECKS:
+            with self.subTest(check=name):
+                self.assertIn(f"{'passed':<9}  {name}\n", printed)

@@ -5,8 +5,10 @@ of the law that states it; a cell cites the provisions its answers rest on; and 
 jurisdiction's Interactions.lean cites the provision behind each record. Each
 citation names a snapshot of the text mirror and quotes it. The check reads the
 registry entries the change adds or modifies, and the cells and Interactions.lean
-files it touches, or all of them with --all, against the pinned mirror. It takes the
-quotes in Lean files from the lint's report, never from the files themselves.
+files it touches, or all of them with --all, against the pinned mirror. A change that
+moves the pin has all of them read at the new pin, since a quote that the change
+leaves alone can fail there: the mirror no longer holds a text it took down. It takes
+the quotes in Lean files from the lint's report, never from the files themselves.
 
 A quote is looked for in the matching form of the mirror's contract, owllib.mirror's
 `occurs`: both sides in NFC, every run of white space one space, nothing else
@@ -338,7 +340,7 @@ def registry_citations(entry: Mapping[str, object]) -> list[Mapping[str, object]
 def check(context: Context) -> Outcome:
     """Check the quotes of the registry entries, cells and interaction records a change touches.
 
-    With --all, of every one in the tree.
+    With --all, or when the change moves the pin, of every one in the tree.
     """
     problems: list[str] = []
     flags: list[str] = []
@@ -351,7 +353,7 @@ def check(context: Context) -> Outcome:
             problems.extend(
                 f"{path}: {problem}" for problem in citation_problems(citation, context)
             )
-    found, missing = cells.read(context)
+    found, missing = cells.read(context, every=context.moves_pin)
     problems.extend(missing)
     in_cells = 0
     first_published: list[str] = []
@@ -365,7 +367,7 @@ def check(context: Context) -> Outcome:
         problems.extend(more)
         flags.extend(raised)
         first_published.extend(first_published_notes(cell, context))
-    files, missing = cells.interactions(context)
+    files, missing = cells.interactions(context, every=context.moves_pin)
     problems.extend(missing)
     in_records = 0
     for item in files:
@@ -379,7 +381,8 @@ def check(context: Context) -> Outcome:
         flags.extend(raised)
     notes = [
         f"{counted(registry, 'quote', 'quotes')} in the registry, {in_cells} in cells and "
-        f"{in_records} in interaction records checked",
+        f"{in_records} in interaction records checked"
+        + (", every one, since the change moves the pin" if context.moves_pin else ""),
         *first_published,
     ]
     return outcome(NAME, problems, notes, flags)

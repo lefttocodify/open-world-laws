@@ -60,6 +60,23 @@ class Isolation(unittest.TestCase):
         self.assertTrue(mirror.has_commit(cache, made))
         self.assert_sentinel_unchanged()
 
+    def test_the_mirror_reads_mains_history_and_files_in_its_own_cache(self) -> None:
+        remote = owl_testing.init(self.scratch / "remote")
+        first = owl_testing.commit(remote, {"manifest.json": "{}"}, "test: add a manifest")
+        second = owl_testing.commit(remote, {"notes.txt": "text"}, "test: add a file")
+        history = mirror.history_repository(self.scratch / "cache", "example/texts")
+        elsewhere = self.scratch / "objects"
+        elsewhere.mkdir()
+        with mock.patch.dict(os.environ, {"GIT_OBJECT_DIRECTORY": str(elsewhere)}):
+            self.assertEqual(mirror.fetch_main(history, remote.as_uri()), second)
+            self.assertTrue(mirror.on_main(history, first))
+            self.assertFalse(mirror.is_ancestor(history, second, first))
+            source = mirror.GitSource(history, second)
+            source.read_ahead(["manifest.json", "notes.txt"])
+            self.assertEqual(source.read("notes.txt"), b"text")
+        self.assertEqual(list(elsewhere.iterdir()), [])
+        self.assert_sentinel_unchanged()
+
 
 if __name__ == "__main__":
     unittest.main()
