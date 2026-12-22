@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.legislature.structure",
   "level": "L1",
-  "revision": 2,
-  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T20:47:47Z",
+  "revision": 3,
+  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
+  "last_checked": "2026-12-18T03:06:35Z",
   "review_due": null,
   "revisions": [
     {
@@ -192,6 +192,179 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "5bade797ff45e48d9a8c5865c72e86745260d213",
+      "merged_at": "2026-12-18T03:06:35Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "This is a correction: determined answers change for the classes. The standard question's answer does not change on any day.\n\nEvery member and case got the standard answer, since the cell had no fact for them. Now:\n\n| Days | Member or case, by fact | After |\n| --- | --- | --- |\n| from 29 December 1978 | a Senator that a Community designates (`designated`) | `designated-senator`: the upper chamber's term undetermined, the `gap` `designation`; the rest the general answer's |\n| from 29 December 1978 | a member or substitute of a Diputación Permanente (`deputation`) | `permanent-deputation`: each chamber's term undetermined, the `human` blocker `holdover`; the seats the general answer's |\n| from 29 December 1978 | a designated Senator on the Senate's Diputación Permanente (both) | `designated-senator`: the upper chamber's term `designation` and `holdover`, the lower chamber's `holdover` |\n| 29 December 1978 to 15 June 1981 | the chambers that approved the Constitution (`constituent`) | `constituent-chambers`: both chambers' seats the `gap` `earlier`; both terms the `human` blocker `mandate`, with `holdover` too where `deputation` |",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-141",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-66",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-68",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-69",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-78",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/disposicion-transitoria-octava",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-5196/articulo-22",
+          "version": "1982-02-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-11672/acientosesentaycinco",
+          "version": "1985-06-21",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:01Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-11672/acientosesentaydos",
+          "version": "1985-06-21",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:01Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-11672/acientosesentayuno",
+          "version": "1985-06-21",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:01Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-1",
+          "version": "1994-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-18",
+          "version": "1994-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-18",
+          "version": "2008-05-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-45",
+          "version": "1994-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-46",
+          "version": "1994-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-46",
+          "version": "2008-05-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -233,6 +406,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "5bade797ff45e48d9a8c5865c72e86745260d213",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-18",
       "withdrawn": null
     }
   ],
