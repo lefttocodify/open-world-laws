@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.judiciary.apex-court",
   "level": "L1",
-  "revision": 1,
-  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T19:12:53Z",
+  "revision": 2,
+  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
+  "last_checked": "2026-12-18T02:53:18Z",
   "review_due": null,
   "revisions": [
     {
@@ -279,6 +279,369 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "2568836a31efbdde7ab13ce40faf73cce3b31578",
+      "merged_at": "2026-12-18T02:53:18Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "This is a correction: determined answers change.\n\n- The standard question, from 10 January 1980 to 2 July 1985: as at the top of this description. On every other day the standard answer does not change, and the new versions cite the wordings in force on their first days.\n- Every other member got the standard answer, since the cell had no fact for them: nine years, from 25 October 1979 with no second term in a row, and the version's steps. Now:\n\n| Days | Member, by fact | After |\n| --- | --- | --- |\n| 29 December 1978 to 24 October 1979 | first lot (`firstLot`) | `first-lot`: three years, no limit |\n| from 25 October 1979 | the same | `first-lot`: three years, no limit; every route's `appoint` a `human` blocker |\n| 29 December 1978 to 24 October 1979 | second lot (`secondLot`) | `second-lot`: six years, no limit |\n| from 25 October 1979 | the same | `second-lot`: six years, no second term in a row (no limit with `brief`); every route's `appoint` a `human` blocker |\n| from 29 December 1978 | designated after the rest of the first bench (`foundingLater`) | `first-bench-designated-later`: the `term` a `human` blocker; from 25 October 1979 `appoint` too |\n| from 25 October 1979 | first bench whom neither lot picks (`founding`) | `first-bench`: nine years, no second term in a row (no limit with `brief`); every route's `appoint` a `human` blocker |\n| from 25 October 1979 | three years or less in office (`brief`) | `three-years-or-less`: nine years, no limit |\n| from 5 November 2010 | fills an early vacancy (`vacancy`) | `vacancy`: the `term` a `human` blocker |\n| from 5 November 2010 | designated in a late renewal (`delayed`) | `late-renewal`: the `term` a `human` blocker |\n| 31 March 2021 to 28 July 2022 | council in office past its term (`lapsed`) | `council-in-office`: the council's `nominate`, `appoint` and `confirm` `notApplicable` |\n\nIn every class the parts not listed are the version's. On the council's route, the first bench's `appoint` also keeps the blocker on the base of the three fifths from 30 June 2013, and the gap from 6 to 21 August 2024.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-159",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-165",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/disposicion-transitoria-novena",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-14",
+          "version": "1979-10-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-16",
+          "version": "1979-10-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-16",
+          "version": "2007-05-26",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-16",
+          "version": "2010-11-05",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-16",
+          "version": "2024-08-22",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-22",
+          "version": "1979-10-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-23",
+          "version": "1979-10-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-90",
+          "version": "1979-10-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/articulo-90",
+          "version": "2007-05-26",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/disposicion-transitoria-primera",
+          "version": "1979-10-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1979-23709/disposicion-transitoria-tercera",
+          "version": "1979-10-25",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:19Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1980-720/articulo-2",
+          "version": "1980-02-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T16:49:39Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1980-720/articulo-31",
+          "version": "1980-02-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T16:49:39Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-5196/articulo-204",
+          "version": "1982-02-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-5196/articulo-204",
+          "version": "2025-07-31",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:49Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/acientoveintisiete",
+          "version": "1985-07-03",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/acientoveintisiete",
+          "version": "1994-12-09",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/acientoveintisiete",
+          "version": "2002-05-07",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/acientoveintisiete",
+          "version": "2004-12-30",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aq",
+          "version": "2021-03-31",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aquinientosnoventaynueve",
+          "version": "2013-06-30",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aquinientosnoventaynueve",
+          "version": "2019-01-18",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aquinientosnoventaynueve",
+          "version": "2022-07-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aquinientosnoventaynueve",
+          "version": "2024-08-22",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aseiscientostreinta",
+          "version": "2013-06-30",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aseiscientostreinta",
+          "version": "2019-01-18",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aseiscientostreinta",
+          "version": "2024-08-06",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-184",
+          "version": "1994-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-184",
+          "version": "2000-06-16",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-184",
+          "version": "2001-06-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-184",
+          "version": "2007-11-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1994-10830/articulo-186",
+          "version": "2000-06-16",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T09:23:44Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -293,6 +656,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "2568836a31efbdde7ab13ce40faf73cce3b31578",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-18",
       "withdrawn": null
     }
   ],
