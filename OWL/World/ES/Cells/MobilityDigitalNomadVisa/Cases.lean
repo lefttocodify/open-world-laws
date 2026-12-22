@@ -185,7 +185,7 @@ def bothWordings : Local :=
 /-- The day before the cell's first day is outside its coverage. -/
 theorem day_before_coverage :
     (cell.standard { year := 2022, month := 12, day := 22 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- The standard question on the first day: the applicant, taken to be abroad, may apply; the
 minimum income waits for the instructions, and the grant of the visa for the law it is issued
@@ -198,7 +198,7 @@ theorem standard_applicant_on_the_first_day :
           income := .undetermined [instructions]
           granted := .undetermined [visa] }
         [teleworkers2022, qualified, abroad] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The first version runs to 9 May 2023, and the version of 10 May 2023 cites the new wording of
 article 61.1 from that day. -/
@@ -216,7 +216,7 @@ theorem new_wording_from_10_may_2023 :
           income := .undetermined [instructions]
           granted := .undetermined [visa] }
         [teleworkers2023, qualified, abroad] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An applicant in Spain regularly applies for the authorisation, which the Act grants on the
 requirements of article 74 ter and by silence under article 76.1, in both versions. -/
@@ -225,7 +225,7 @@ theorem authorisation_for_an_applicant_in_spain :
     (cell.fire opening resident).2.bind (·.granted) = .determined true [besides, silence2022] ∧
     (cell.fire later resident).1 = "authorisation" ∧
     (cell.fire later resident).2.bind (·.granted) = .determined true [besides, silence2023] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Three years of professional experience is enough to apply without a degree; two, with no
 degree, vocational training or business school, is not, and the grant does not arise. -/
@@ -238,7 +238,7 @@ theorem three_years_of_experience :
       .notApplicable "The applicant may not apply." [qualified] ∧
     (cell.fire later novice).1 = "no-route" ∧
     (cell.fire later novice).2.bind (·.mayApply) = .determined false [qualified] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- With fewer than three years, a degree, vocational training or a business school lets the
 applicant apply only if it is of recognised standing, which is left to a person; the grant waits
@@ -251,7 +251,7 @@ theorem graduates_wait_for_recognised_standing :
     (cell.fire opening trained).2.bind (·.mayApply) = .undetermined [standing] ∧
     (cell.fire later graduate).1 = "recognised-standing" ∧
     (cell.fire later trained).2.bind (·.granted) = .undetermined [standing, visa] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- For a graduate, the grant lists every point that stands in its way once the standing is
 settled; where a requirement fails, only the standing does. -/
@@ -263,7 +263,7 @@ theorem graduates_list_every_point :
       .undetermined [standing, relationship, visa] ∧
     (cell.fire opening doubtfulResident).2.bind (·.granted) = .undetermined [standing] ∧
     (cell.fire later young).2.bind (·.granted) = .undetermined [standing] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- For a graduate, the age of 18 and three months of remote work are the same boundaries as for
 an applicant with three years of experience: at 17 the grant waits for the standing alone, at 18
@@ -275,7 +275,7 @@ theorem graduates_at_eighteen_and_three_months :
     (cell.fire later graduateEighteen).2.bind (·.granted) = .undetermined [standing, visa] ∧
     (cell.fire opening graduateQuarter).2.bind (·.granted) = .undetermined [standing, visa] ∧
     (cell.fire later graduateQuarter).2.bind (·.granted) = .undetermined [standing, visa] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Under 18 an applicant who may apply does not get the permit; at 18 the requirement is met. -/
 theorem eighteen_is_old_enough :
@@ -286,7 +286,7 @@ theorem eighteen_is_old_enough :
     (cell.fire later minor).2.bind (·.granted) = .determined false [general2023, adult2023] ∧
     (cell.fire opening adult).1 = "visa" ∧
     (cell.fire later adult).1 = "visa" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An income below the minimum fails the sufficient resources of article 62.3 f). -/
 theorem income_below_the_minimum :
@@ -296,7 +296,7 @@ theorem income_below_the_minimum :
     (cell.fire later poor).1 = "income-too-low" ∧
     (cell.fire later poor).2.bind (·.granted) =
       .determined false [general2023, resources2023] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A requirement of article 62.3 a), c), d) or e) or of article 74 ter a) that fails. -/
 theorem a_requirement_unmet :
@@ -309,7 +309,7 @@ theorem a_requirement_unmet :
       .determined false
         [general2023, irregular2023, record2023, refusable2023, insured2023, besides,
           activity] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Fewer than three months of remote work leaves the length of the relationship with the
 company outside Spain as a missing fact; three months meet article 74 ter c) and d). -/
@@ -323,7 +323,7 @@ theorem three_months_of_remote_work :
       .undetermined [relationship, judgment, visa] ∧
     (cell.fire opening quarter).1 = "visa" ∧
     (cell.fire later quarter).1 = "visa" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 62.7 applies from 10 May 2023: before it a report of a threat changes nothing, and
 from it the competent body's judgment stands in the way. -/
@@ -334,7 +334,7 @@ theorem a_threat_from_10_may_2023 :
     (cell.fire reform flagged).2.bind (·.granted) = .undetermined [judgment, visa] ∧
     (cell.fire reform flaggedResident).1 = "threat" ∧
     (cell.fire reform flaggedResident).2.bind (·.granted) = .undetermined [judgment] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The minimum income waits for the competent bodies' instructions for every applicant, those
 who may not apply too. -/
@@ -343,13 +343,13 @@ theorem income_waits_for_the_instructions :
     (cell.standard later).2.bind (·.income) = .undetermined [instructions] ∧
     (cell.fire later novice).2.bind (·.income) = .undetermined [instructions] ∧
     (cell.fire later resident).2.bind (·.income) = .undetermined [instructions] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The human points of a graduate's answer: the standing, once for applying and once for the
 grant. -/
 theorem graduates_human_points :
     humanPoints (cell.fire later graduate).2 = [standing, standing] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The section does not apply to a citizen of the Union, in both versions, whatever the other
 facts. -/
@@ -366,7 +366,7 @@ theorem union_citizens_are_outside_the_section :
     (cell.fire reform europeanResident).1 = "union-citizen" ∧
     (cell.fire eve europeanMinor).1 = "union-citizen" ∧
     (cell.fire reform europeanMinor).1 = "union-citizen" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Until 9 May 2023 the section does not apply to a foreigner to whom the law of the Union applies
 as a beneficiary of free movement; the wording of 10 May 2023 no longer names that class, so from
@@ -381,7 +381,7 @@ theorem free_movement_until_9_may_2023 :
         [movement2022] ∧
     (cell.fire reform beneficiaryApplicant).1 = "visa" ∧
     (cell.fire later beneficiaryApplicant).1 = "visa" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 10 May 2023 the section does not apply to a foreigner with equivalent rights of free
 movement under agreements; until 9 May 2023 those words were not the law's, so such an applicant
@@ -396,13 +396,13 @@ theorem equivalent_rights_from_10_may_2023 :
         equivalent to those of the citizens of the Union under agreements between the Union and \
         its Member States and third countries." [movement2023] ∧
     (cell.fire later agreementApplicant).1 = "equivalent-rights" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An applicant whom both wordings describe is outside the section on each side of 10 May 2023,
 under the branch of each wording, and not answered as one in Spain regularly. -/
 theorem both_wordings_on_each_side_of_10_may_2023 :
     (cell.fire eve bothWordings).1 = "free-movement" ∧
     (cell.fire reform bothWordings).1 = "equivalent-rights" := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.MobilityDigitalNomadVisa

@@ -24,23 +24,23 @@ def nationalRate : Outcome Answer :=
 theorem standard_worker_gets_city_rate :
     (cell.answer august2026 standardWorker).value? =
       some { rate := { amount := { minor := 1500, currency := "ZZD" }, per := .hour } } := by
-  decide
+  and_intros <;> rfl
 
 /-- Before the bylaw, the city has no rule of its own, and says where it looked. -/
 theorem no_city_rate_before_the_bylaw :
     (cell.standard { year := 2026, month := 6, day := 30 }).1 = "no-city-rate" ∧
     (cell.standard { year := 2026, month := 6, day := 30 }).2 = .noRule searches [b1] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The branch before the bylaw cites no text and rests on the searches its answer reports. -/
 theorem branch_before_the_bylaw_rests_on_searches :
     beforeBylaw.general.basis = [] ∧ beforeBylaw.general.searched = searches := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The bylaw's rate applies from its first day. -/
 theorem city_rate_from_the_first_day :
     (cell.standard { year := 2026, month := 7, day := 1 }).1 = "city-rate" := by
-  decide
+  and_intros <;> rfl
 
 /-- The bylaw's classes begin with the bylaw: the day before, an apprentice and a share fisher had
 the answer of any worker. -/
@@ -54,7 +54,7 @@ theorem classes_begin_with_the_bylaw :
     (cell.fire { year := 2026, month := 7, day := 1 }
       { apprentice := false, shareFisher := true, national := nationalRate }).1 =
         "share-fisher" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A share fisher's pay rests on custom: an outside blocker, a finished answer. -/
 theorem share_fisher_is_paid_by_custom :
@@ -63,21 +63,21 @@ theorem share_fisher_is_paid_by_custom :
       [.outside .custom "the pay of a share fisher, by the custom of the harbour"] ∧
     isPartial (cell.fire august2026
       { apprentice := false, shareFisher := true, national := nationalRate }).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An apprentice gets the national answer, citing the bylaw first. -/
 theorem apprentice_takes_the_national_rate :
     (cell.fire august2026
       { apprentice := true, shareFisher := false, national := nationalRate }).2 =
       nationalRate.cite [b4] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Without Zedland's answer, the apprentice's rate shows the missing fact by name. -/
 theorem apprentice_alone_lacks_the_national_answer :
     blockersOf (cell.fire august2026
       { apprentice := true, shareFisher := false, national := national.missing }).2 =
       [.fact "cell:ZZ:labor.minimum-wage"] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- An apprentice who is a share fisher falls under two exceptions and the bylaw does not say
 which prevails: the answer is the conflict gap, naming both. -/
@@ -86,11 +86,11 @@ theorem apprentice_share_fisher_is_a_conflict :
       { apprentice := true, shareFisher := true, national := nationalRate }).1 = "conflict" ∧
     isPartial (cell.fire august2026
       { apprentice := true, shareFisher := true, national := nationalRate }).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before coverage is a gap. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 2025, month := 12, day := 31 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Harbour.Cells.LaborMinimumWage

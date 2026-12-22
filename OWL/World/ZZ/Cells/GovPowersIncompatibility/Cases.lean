@@ -17,7 +17,7 @@ def day2026 : Date := { year := 2026, month := 3, day := 1 }
 theorem ministers_may_not_sit :
     (cell.standard day2026).2.value?.map (·.ministerInLegislature.value?) =
       some (some .barred) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Whether a judge may sit in the Assembly or the Government is left to a person, under the
 open standard of article 58. The answer is finished: those points are a person's to decide, not
@@ -31,7 +31,7 @@ theorem two_points_left_to_a_person :
           "Whether membership of the Government is a public office incompatible with the \
           independence of the judiciary." ] ∧
     isPartial (cell.standard day2026).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Barred, not allowed: an answer that let a minister keep the seat would be a different one. -/
 theorem barred_not_allowed :
@@ -39,17 +39,17 @@ theorem barred_not_allowed :
       { ministerInLegislature := .determined .allowed [a25]
         judgeInLegislature := a.judgeInLegislature
         judgeInGovernment := a.judgeInGovernment }) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Neither pair with a judge is settled by the text. -/
 theorem judges_pairs_unsettled :
     (cell.standard day2026).2.value?.map (·.judgeInLegislature.value?) = some none ∧
     (cell.standard day2026).2.value?.map (·.judgeInGovernment.value?) = some none := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the constitution came into force is a gap. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 2000, month := 12, day := 31 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.GovPowersIncompatibility

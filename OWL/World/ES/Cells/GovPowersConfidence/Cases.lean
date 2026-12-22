@@ -25,24 +25,24 @@ theorem censure_takes_a_tenth_five_days_and_a_majority_of_all :
           .wait { count := 5, unit := .unqualifiedDay },
           .vote .lowerChamber
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }] ]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The motion names the successor. -/
 theorem the_candidate_succeeds :
     (cell.standard day2026).2.value?.map (·.follows.value?) = some (some .successor) := by
-  decide
+  and_intros <;> rfl
 
 /-- The five days are counted as the text counts them. -/
 theorem the_wait_is_five_days_as_the_text_counts :
     ((cell.standard day2026).2.value?.map (·.motion.value?.map (·.contains
       (.wait { count := 5, unit := .unqualifiedDay })))) = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Nothing in the answer is a gap or left to a person. -/
 theorem nothing_is_left_open :
     isPartial (cell.standard day2026).2 = false ∧
     humanPoints (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 24 February 1982 the vote also cites article 177.5 of the Congress's Standing Orders, and
 the day before it cites the Constitution alone. -/
@@ -60,17 +60,17 @@ theorem article_177_from_24_february_1982 :
           .wait { count := 5, unit := .unqualifiedDay },
           .vote .lowerChamber [majorityOfAllMembers] ]
         [a113move, a113wait, a113]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The first day the Constitution was in force is covered. -/
 theorem first_day_is_covered :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "censure" := by
-  decide
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is a gap. -/
 theorem day_before_the_constitution_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" ∧
     isPartial (cell.standard { year := 1978, month := 12, day := 28 }).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovPowersConfidence

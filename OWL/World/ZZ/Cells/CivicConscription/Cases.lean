@@ -27,7 +27,7 @@ def menUntil2014 : Duty :=
 theorem men_served_in_2010 :
     ((cell.standard day2010).2.map (·.men)).value? =
       some (.determined menUntil2014 [s2, s3clergy, s3objectors]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The groups excused are a set: listing them the other way round means the same. -/
 theorem exemptions_in_any_order :
@@ -35,29 +35,29 @@ theorem exemptions_in_any_order :
       (.compulsory (.determined { count := 12, unit := .month } [s2])
         (.determined { years := 19 } [s2])
         (.determined [.objectors, .clergy] [s3objectors])) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2015 the duty is suspended, as section 4 says. -/
 theorem suspended_since_2015 :
     (cell.standard { year := 2015, month := 1, day := 1 }).1 = "call-up-suspended" ∧
     ((cell.standard day2026).2.map (·.men)).value? = some (.determined .suspended [s2, s4]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Women have never had a duty to serve. -/
 theorem women_never_called_up :
     ((cell.standard day2010).2.map (·.women)).value? = some (.determined .voluntary [s2]) ∧
     ((cell.standard day2026).2.map (·.women)).value? = some (.determined .voluntary [s2]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A suspended duty is not the same answer as a voluntary one, nor as the duty of 2010. -/
 theorem suspended_is_neither_voluntary_nor_compulsory :
     Same.same (Duty.suspended) (Duty.voluntary) = false ∧
     Same.same (Duty.suspended) menUntil2014 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Act came into force is a gap. -/
 theorem day_before_the_act_is_a_gap :
     (cell.standard { year := 1990, month := 6, day := 30 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.CivicConscription

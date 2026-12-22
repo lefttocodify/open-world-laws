@@ -22,7 +22,7 @@ theorem duty_with_a_fine :
         (.compulsory (.determined [.fine { minor := 5000, currency := "ZZD" }] [s5])
           (.determined { years := 70 } [s6])
           (.determined [] [s4])) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A voter who gives an excuse still owes the duty, but whether the fine is due turns on
 whether the excuse is reasonable, which is left to a person. -/
@@ -32,12 +32,12 @@ theorem excuse_left_to_a_person :
       [.human s5 "reasonable excuse"
         "Whether the excuse is reasonable decides whether the fine is due; the Act does not say \
           who judges it or how."] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Without an excuse, nothing is left open or to a person. -/
 theorem no_excuse_leaves_nothing_open :
     blockersOf (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A duty is not the same answer as voting by choice. -/
 theorem duty_is_not_voluntary :
@@ -46,11 +46,11 @@ theorem duty_is_not_voluntary :
         (.determined { years := 70 } [s6])
         (.determined [] [s4]))
       Duty.voluntary = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Elections Act came into force is a gap. -/
 theorem day_before_the_act_is_a_gap :
     (cell.standard { year := 2005, month := 6, day := 30 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.CivicCompulsoryVoting

@@ -19,14 +19,14 @@ theorem return_of_the_whole_law :
     (cell.standard day2026).2.value?.map (·.kinds.value?) = some (some [.whole]) ∧
     (cell.standard day2026).2.value?.map (·.override.value?) =
       some (some [.vote .legislature [majorityOfAllMembers]]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The time to promulgate rests on convention: the answer is finished, since unwritten law is
 outside what the project encodes, and nothing is left to a person. -/
 theorem the_time_rests_on_convention :
     (cell.standard day2026).2.value?.map (·.time.value?) = some none ∧
     isPartial (cell.standard day2026).2 = false ∧ humanPoints (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The President returns the whole law: a veto of some of its provisions is not among the kinds.
 -/
@@ -35,7 +35,7 @@ theorem no_veto_of_a_part :
       { kinds := .determined [.whole, .part] [a38]
         override := a.override
         time := a.time }) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A majority of all members is not a majority of the votes cast. -/
 theorem all_members_not_votes_cast :
@@ -44,11 +44,11 @@ theorem all_members_not_votes_cast :
         [.vote .legislature
           [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]]
         [a38override])) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the constitution came into force is a gap. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 2000, month := 12, day := 31 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ZZ.Cells.GovPowersVeto

@@ -91,7 +91,7 @@ theorem left_to_the_cortes_until_15_april_1984 :
       some (.delegated (.body .legislature) [c87law]) ∧
     ((cell.standard { year := 1984, month := 4, day := 15 }).2.map (·.agenda)).value? =
       some (.delegated (.body .legislature) [c87law]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text lets voters call a vote of the voters, on any day the cell covers: each way is "no
 rule", resting on the searches, with articles 92 and 166 as evidence. -/
@@ -105,7 +105,7 @@ theorem no_vote_of_the_voters :
     ((cell.standard day1990).2.map (·.referendum)).value? = some (.noRule searches [c92, c166]) ∧
     ((cell.standard day2026).2.map (·.referendum)).value? =
       some (.noRule searches [c92, c166]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 16 April 1984 voters may propose a law to the Congress with 500,000 signatures gathered
 in six months, and the plenary votes on taking it into consideration. -/
@@ -115,7 +115,7 @@ theorem the_initiative_from_16_april_1984 :
       (some (.determined device1984 [l3y1984])) = true ∧
     Same.same ((cell.standard day1990).2.map (·.agenda)).value?
       (some (.determined device1984 [l3y1984])) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Until 27 May 2006 the steps are the Government's view, then the plenary's vote, by more than
 half of the members present with more than half of all the members there, with no period
@@ -136,7 +136,7 @@ theorem no_period_before_the_vote_until_27_may_2006 :
             excluded := excluded }
           [c87signatures, l3y1984, l7y1984, l13y1984, r126criterion, r126, r127, c87excluded,
             l2]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 28 May 2006 the signatures may be gathered in nine months, and the Congress must put
 the proposal on the plenary's agenda within six months, with no consequence stated. -/
@@ -146,7 +146,7 @@ theorem nine_months_and_six_to_take_it_up_from_28_may_2006 :
       (some (.determined device2006 [l3y2006])) = true ∧
     Same.same ((cell.standard day2026).2.map (·.agenda)).value?
       (some (.determined device2006 [l3y2006])) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The standard question asks about a proposal that would neither raise the budget's credits
 nor lower its revenue, so it takes the general branch where the exception stands. -/
@@ -157,7 +157,7 @@ theorem the_standard_question_costs_the_budget_nothing :
     cell.standard { year := 2006, month := 5, day := 28 } =
       cell.fire { year := 2006, month := 5, day := 28 } { budgetary := false } ∧
     (cell.fire { year := 2006, month := 5, day := 28 } { budgetary := false }).1 = "voters" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 16 April 1984 a proposal that would raise the budget's credits or lower its revenue
 needs the Government's consent, after its view, before the plenary's vote, under article 134.6.
@@ -176,7 +176,7 @@ theorem the_government_consents_first_from_16_april_1984 :
       ((cell.fire { year := 2006, month := 5, day := 27 } { budgetary := true }).2.map
         (·.agenda)).value?
       (some (.determined costly1984 [c134consent])) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 28 May 2006 such a proposal needs the Government's consent, after its view, before the
 six months in which the Congress must take it up, and the plenary's vote. -/
@@ -190,7 +190,7 @@ theorem the_government_consents_first_from_28_may_2006 :
     (cell.fire day2026 { budgetary := true }).1 = "government-consent" ∧
     Same.same ((cell.fire day2026 { budgetary := true }).2.map (·.agenda)).value?
       (some (.determined costly2006 [c134consent])) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 126.2 of the Standing Orders sends every proposal to the Government «para que
 manifieste su criterio respecto a la toma en consideración», and article 126.4 has that view read
@@ -221,7 +221,7 @@ theorem the_government_is_consulted_before_the_vote :
           .vote .lowerChamber
             [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]])) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The matters a proposal may not touch rest on article 87.3, on every article of the
 Constitution that leaves a matter to an organic law, on article 166 and on article 2 of the
@@ -238,7 +238,7 @@ theorem the_matters_excluded_rest_on_the_reservations :
         [c87excluded, c81, c8, c54, c55, c57, c69, c87law, c92kinds, c93, c104, c107, c116,
           c122, c136, c141, c144, c147, c148, c149, c150, c151, c152, c157, c161, c162, c165,
           cda4, cdt5, c166, l2, c131, c134] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A total revision of the Constitution, and a partial one that touches the parts article
 168.1 names, go to the voters, on every day the cell covers. -/
@@ -252,11 +252,11 @@ theorem a_revision_and_three_parts_go_to_the_voters :
           [c168revision, c168referendum]) ∧
     ((cell.standard day1990).2.map (·.mandatory)).value? = some mandatory ∧
     ((cell.standard day2026).2.map (·.mandatory)).value? = some mandatory := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.CivicDirectDemocracy

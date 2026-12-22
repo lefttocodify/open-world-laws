@@ -24,9 +24,10 @@ UNEXERCISED = (
     "answer in the version from 2027-01-01"
 )
 CASES = f"{owl_cells.FOLDER}/Cases.lean"
-WORKED = (owl_cells.ROOT / CASES).read_text(encoding="utf-8")
-"""The worked cell's Cases.lean: eleven cases, each proved by decide or decide +kernel."""
-CONVERTED = re.sub(r"^  decide(?: \+kernel)?$", "  and_intros <;> rfl", WORKED, flags=re.MULTILINE)
+CONVERTED = (owl_cells.ROOT / CASES).read_text(encoding="utf-8")
+"""The worked cell's Cases.lean: eleven cases, each proved by and_intros <;> rfl."""
+WORKED = re.sub(r"^  and_intros <;> rfl$", "  decide +kernel", CONVERTED, flags=re.MULTILINE)
+"""The same cases, each proved by decide +kernel, as they were before the new form."""
 FIRST = "standard_worker_gets_statutory_rate"
 
 

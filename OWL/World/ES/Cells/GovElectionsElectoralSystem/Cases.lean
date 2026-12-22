@@ -30,7 +30,7 @@ theorem the_parts_are_a_gap_until_20_june_1985 :
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.parts) =
       some (.undetermined [decree1977]) ∧
     isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 21 June 1985 the provinces elect 348 Diputados and Ceuta and Melilla one each. -/
 theorem three_hundred_and_forty_eight_and_two_from_21_june_1985 :
@@ -41,7 +41,7 @@ theorem three_hundred_and_forty_eight_and_two_from_21_june_1985 :
     (cell.standard day2026).2.value?.map
       (fun a => a.parts.value?.map (fun ps => ps.map (·.seats.value?))) =
       some (some [some (.exactly 348), some (.exactly 2)]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The provinces share their seats by the d'Hondt method, two at least in each, and Ceuta and
 Melilla each elect one Diputado by the most votes. -/
@@ -51,7 +51,7 @@ theorem dhondt_in_the_provinces_and_the_most_votes_in_ceuta_and_melilla :
     (cell.standard day1990).2.value?.map
       (fun a => a.parts.value?.map (fun ps => ps.map (·.magnitude.value?))) =
       some (some [some (.atLeast 2), some (.exactly 1)]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In each province a list needs 3 per cent of the valid votes there; Ceuta and Melilla have no
 threshold. -/
@@ -62,7 +62,7 @@ theorem three_per_cent_in_each_province_and_none_in_ceuta_and_melilla :
     (cell.standard day2026).2.value?.map
       (fun a => a.parts.value?.map (fun ps => ps.map (·.threshold.value?))) =
       some (some [some (some three), some none]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The parts are compared as a set: Ceuta and Melilla first is the same answer. Three hundredths
 in each province is the same threshold as 3 per cent, and 3 per cent in the nation is not. -/
@@ -99,17 +99,17 @@ theorem the_parts_in_any_order :
               magnitude := .determined (.exactly 1) [l162min]
               threshold := .determined none [l163plurality] } ]
           [l163dhondt] }) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From the electoral law nothing stands in the way, and no person's judgment is needed. -/
 theorem nothing_stands_in_the_way_from_21_june_1985 :
     blockersOf (cell.standard { year := 1985, month := 6, day := 21 }).2 = [] ∧
     humanPoints (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem day_before_coverage_is_a_gap :
     (cell.standard { year := 1978, month := 12, day := 28 }).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovElectionsElectoralSystem

@@ -30,7 +30,7 @@ article 12 of the Constitution and article 240 of the Civil Code. -/
 theorem standard_question_is_eighteen :
     (cell.standard day2026).1 = "common-civil-law" ∧
     (cell.standard day2026).2 = .determined { age := { years := 18 } } [a12, cc240, cc246] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 240 holds the age from 3 September 2021, and article 315 held it the day before. -/
 theorem article_240_from_3_september_2021 :
@@ -38,7 +38,7 @@ theorem article_240_from_3_september_2021 :
       .determined { age := { years := 18 } } [a12, cc240, cc246] ∧
     (cell.standard { year := 2021, month := 9, day := 2 }).2 =
       .determined { age := { years := 18 } } [a12, cc315, cc322] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 315 holds the age from 8 June 1981, and article 320 held it the day before. -/
 theorem article_315_from_8_june_1981 :
@@ -46,7 +46,7 @@ theorem article_315_from_8_june_1981 :
       .determined { age := { years := 18 } } [a12, cc315, cc322] ∧
     (cell.standard { year := 1981, month := 6, day := 7 }).2 =
       .determined { age := { years := 18 } } [a12, cc320, cc320capacity] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Constitution is cited from 29 December 1978, the day its final provision gives, and the
 Code alone the day before. -/
@@ -55,20 +55,20 @@ theorem article_12_from_29_december_1978 :
       .determined { age := { years := 18 } } [a12, cc320, cc320capacity] ∧
     (cell.standard { year := 1978, month := 12, day := 28 }).2 =
       .determined { age := { years := 18 } } [cc320, cc320capacity] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The first day the Code sets eighteen is covered. -/
 theorem first_day_is_covered :
     (cell.standard { year := 1978, month := 11, day := 17 }).1 = "common-civil-law" ∧
     (cell.standard { year := 1978, month := 11, day := 17 }).2.value? =
       some { age := { years := 18 } } := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before is outside the cell's coverage. -/
 theorem day_before_is_outside_coverage :
     (cell.standard { year := 1978, month := 11, day := 16 }).1 = "outside-coverage" ∧
     isPartial (cell.standard { year := 1978, month := 11, day := 16 }).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- For a Spaniard under a foral or special civil law, the Code applies only in default of that
 law, which the mirror does not hold. -/
@@ -79,7 +79,7 @@ theorem foral_laws_are_a_gap :
         person's own civil law sets another age, failing which article 13.2 of the Civil Code \
         applies the Code's"] ∧
     (cell.fire { year := 1978, month := 11, day := 17 } { standing := .foral }).1 = "foral" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- For a person who is not a Spaniard, the law of their nationality governs their capacity. -/
 theorem foreigners_wait_on_their_nationality :
@@ -89,7 +89,7 @@ theorem foreigners_wait_on_their_nationality :
         their capacity"] ∧
     (cell.fire { year := 1978, month := 11, day := 17 } { standing := .foreigner }).1 =
       "foreigner" := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Nothing in the standard answer, nor in the foral and foreign branches, is left to a person's
 judgment: every open point there is a fact or a missing law. The `ward` branch leaves one, as the
@@ -98,7 +98,7 @@ theorem nothing_left_to_a_person :
     humanPoints (cell.standard day2026).2 = [] ∧
     humanPoints (cell.fire day2026 { standing := .foral }).2 = [] ∧
     humanPoints (cell.fire day2026 { standing := .foreigner }).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A person who came of age under an earlier personal law keeps that majority, in every version:
 the answer waits on that law. -/
@@ -111,7 +111,7 @@ theorem a_change_of_personal_law_keeps_the_majority :
     (cell.fire day2000 { standing := .changed }).2.stops = [previous] ∧
     (cell.fire day2026 { standing := .changed }).2.stops = [previous] ∧
     isPartial (cell.fire day2026 { standing := .changed }).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A Spaniard with a dual nationality that Spanish law provides for waits on the treaties, which
 the mirror does not hold, and on their last residence, in every version. -/
@@ -123,7 +123,7 @@ theorem dual_nationals_wait_on_the_treaties :
     (cell.fire day2026 { standing := .dual }).1 = "dual" ∧
     (cell.fire day2000 { standing := .dual }).2.stops = [treaties, lastResidence] ∧
     (cell.fire day2026 { standing := .dual }).2.stops = [treaties, lastResidence] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A person with two nationalities or more, none of them Spanish, takes the law of their habitual
 residence, in every version. -/
@@ -135,7 +135,7 @@ theorem several_nationalities_wait_on_the_residence :
     (cell.fire day2026 { standing := .several }).1 = "several" ∧
     (cell.fire day2000 { standing := .several }).2.stops = [residence] ∧
     (cell.fire day2026 { standing := .several }).2.stops = [residence] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A person with no nationality, or an undetermined one, takes the law of their habitual
 residence, in every version. -/
@@ -147,7 +147,7 @@ theorem stateless_persons_wait_on_the_residence :
     (cell.fire day2026 { standing := .stateless }).1 = "stateless" ∧
     (cell.fire day2000 { standing := .stateless }).2.stops = [residence] ∧
     (cell.fire day2026 { standing := .stateless }).2.stops = [residence] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Until 14 November 1983, a person who comes of age in a state that restricts their legal
 personality has full capacity only when the cause of the tutela ends, which no age can hold. -/
@@ -159,7 +159,7 @@ theorem wards_until_1983_wait_for_the_cause_to_end :
     humanPoints (cell.fire day1979 { standing := .ward }).2 = [restriction] ∧
     humanPoints (cell.fire day1982 { standing := .ward }).2 = [restriction] ∧
     isPartial (cell.fire day1982 { standing := .ward }).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 15 November 1983 to 2 September 2021, a person incapacitated before they came of age has
 the capacity that the judgment leaves them, which no age can hold. -/
@@ -167,7 +167,7 @@ theorem wards_from_1983_have_what_the_judgment_leaves :
     (cell.fire day2000 { standing := .ward }).1 = "ward" ∧
     humanPoints (cell.fire day2000 { standing := .ward }).2 = [incapacitation] ∧
     isPartial (cell.fire day2000 { standing := .ward }).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 3 September 2021, the text does not say whether a person who comes of age with a measure
 of support comes of age with full capacity. -/
@@ -175,7 +175,7 @@ theorem wards_from_2021_have_a_measure_of_support :
     (cell.fire day2026 { standing := .ward }).1 = "ward" ∧
     humanPoints (cell.fire day2026 { standing := .ward }).2 = [support] ∧
     isPartial (cell.fire day2026 { standing := .ward }).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The reform of the tutela changes the `ward` branch from 15 November 1983, and leaves the
 standard answer as it was the day before. -/
@@ -188,7 +188,7 @@ theorem tutela_reform_from_15_november_1983 :
       .determined { age := { years := 18 } } [a12, cc315, cc322] ∧
     (cell.standard { year := 1983, month := 11, day := 15 }).2 =
       .determined { age := { years := 18 } } [a12, cc315, cc322] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The measures of support replace the incapacitation from 3 September 2021, the first day of
 article 240's wording. -/
@@ -197,7 +197,7 @@ theorem measures_of_support_from_3_september_2021 :
       [incapacitation] ∧
     humanPoints (cell.fire { year := 2021, month := 9, day := 3 } { standing := .ward }).2 =
       [support] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The parental authority kept past majority joins the `ward` branch from 8 June 1981, and its
 answer stays the same on both sides. -/
@@ -208,7 +208,7 @@ theorem wards_on_both_sides_of_8_june_1981 :
       [restriction] ∧
     humanPoints (cell.fire { year := 1981, month := 6, day := 8 } { standing := .ward }).2 =
       [restriction] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Each class answers for itself: a person in two is in the first that `Standing` lists, so no
 two exceptions apply to one person, and none waits on a fact for the standard person. -/
@@ -222,6 +222,6 @@ theorem each_class_answers_for_itself :
     (cell.fire day2026 { standing := .changed }).1 = "changed" ∧
     (cell.fire day2026 { standing := .ward }).1 = "ward" ∧
     (cell.standard day2026).2.value? = some { age := { years := 18 } } := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.CivicAgeOfMajority
