@@ -318,6 +318,21 @@ class CheckTree(unittest.TestCase):
             output.getvalue(),
         )
 
+    def test_a_module_above_the_warning_warns_and_the_commit_passes(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            write(root / "lakefile.toml", 'name = "X"\n')
+            write(root / memory.FILE, "budget = 5120\nwarning = 2560\nmargin = 10\n")
+            proc = owl_testing.fake_proc(root / "proc", {HEAVY: 4000})
+            output = io.StringIO()
+            with (
+                mock.patch.object(checks, "SAMPLER", lambda: memory.Sampler(proc)),
+                contextlib.redirect_stdout(output),
+            ):
+                failed = checks.check_tree(root, None, Recorder())
+        self.assertEqual(failed, [])
+        self.assertIn(f"::warning::{HEAVY} took 3.91 GiB at its peak.", output.getvalue())
+
     def test_a_listed_module_within_the_budget_fails_the_commit_that_keeps_it(self) -> None:
         # The replay reads each commit's own list, so the commit itself must take it off.
         with tempfile.TemporaryDirectory() as folder:

@@ -12,7 +12,8 @@ Linux's out-of-memory killer ended the build. So:
   `LEAN_NUM_THREADS`, the number of Lean processes it runs at once: PROCESSES. The
   kernel replay runs in PROCESSES parts.
 - `tools/ci/memory.toml` (FILE) holds the budget, the peak memory one module's build
-  may take, so that PROCESSES of them fit in a runner's memory at once, and the margin.
+  may take, so that PROCESSES of them fit in a runner's memory at once, the lower peak
+  above which a build only warns (`early`), and the margin.
   It lists the modules on `main` that are over the budget, each with the peak measured
   on a runner.
 - A listed module builds before the rest, in a Lake run of its own, and the kernel
@@ -50,7 +51,7 @@ DOCS = "docs/ci.md#the-memory-a-module-may-take"
 PROC = Path("/proc")
 INTERVAL = 0.5
 """The seconds between two readings of the Lean processes' memory."""
-KEYS = frozenset({"budget", "margin", "over"})
+KEYS = frozenset({"budget", "warning", "margin", "over"})
 LISTED_KEYS = frozenset({"module", "peak"})
 LEAN = "lean"
 LIBRARY = "lib/lean/"
@@ -77,6 +78,8 @@ class Budget:
     budget: int
     margin: int
     over: tuple[Listed, ...] = ()
+    warning: int | None = None
+    """The peak above which a build warns; None in a file written before there was one."""
 
     def listed(self, module: str) -> Listed | None:
         """Return the entry of a module the list names, or None."""
@@ -127,6 +130,11 @@ def parse(data: Mapping[str, Any]) -> Budget:
         raise BudgetError(f"{FILE}: budget must be a whole number of MiB above 0")
     if not is_count(margin):
         raise BudgetError(f"{FILE}: margin must be a whole number of percent, 0 or more")
+    warning = data.get("warning")
+    if warning is not None and (not is_count(warning) or not 0 < warning <= budget):
+        raise BudgetError(
+            f"{FILE}: warning must be a whole number of MiB above 0, and no more than the budget"
+        )
     if not isinstance(over, list):
         raise BudgetError(f"{FILE}: over must be a list of tables, [[over]]")
     listed: list[Listed] = []
@@ -143,7 +151,7 @@ def parse(data: Mapping[str, Any]) -> Budget:
         if any(one.module == module for one in listed):
             raise BudgetError(f"{FILE}: {module} is listed twice")
         listed.append(Listed(module, peak))
-    return Budget(budget, margin, tuple(listed))
+    return Budget(budget, margin, tuple(listed), warning)
 
 
 def load(root: Path) -> Budget:
@@ -322,6 +330,26 @@ def judge(peaks: Mapping[str, int], budget: Budget) -> list[str]:
                 f"the budget may not grow. {CAUSE}"
             )
     return problems
+
+
+def early(peaks: Mapping[str, int], budget: Budget) -> list[str]:
+    """Say which modules are within the budget but above its warning, and what to do.
+
+    Nothing fails for it. A listed module is over the budget, or must leave the list, and
+    `judge` and `within` speak of it.
+    """
+    if budget.warning is None:
+        return []
+    return [
+        f"{module} took {shown(peak)} at its peak. That passes, since one module may take "
+        f"{shown(budget.budget)}, but it is above {shown(budget.warning)}, where a build starts "
+        "to warn. Prove each of its cases by `and_intros <;> rfl`, and give a part that this form "
+        "cannot prove, such as a negation, a case of its own. Leave every quote, note and gap "
+        "text as it is. If the module is still above the warning, say so in the pull request: "
+        f"{DOCS}."
+        for module, peak in sorted(peaks.items())
+        if budget.listed(module) is None and budget.warning < peak <= budget.budget
+    ]
 
 
 def within(peaks: Mapping[str, int], budget: Budget, *, own: bool) -> list[str]:

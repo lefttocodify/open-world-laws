@@ -295,7 +295,8 @@ def build_in_passes(
     The budget is the checkout's own tools/ci/memory.toml; a checkout without one
     builds with none, and says so. It prints the peak memory of each module the
     build compiled, and each module whose peak breaks the budget, a listed module
-    within it too, since the list is the commit's own (owllib.memory).
+    within it too, since the list is the commit's own (owllib.memory). A module within
+    the budget but above its warning gets a warning, and fails nothing.
     Return what failed, the build or the budget, and the modules over the budget
     that the build compiled, which the kernel replays one at a time.
     """
@@ -324,6 +325,8 @@ def build_in_passes(
     if budget is not None:
         problems = memory.judge(measured.peaks, budget)
         problems += memory.within(measured.peaks, budget, own=True)
+        for warning in memory.early(measured.peaks, budget):
+            print(f"::warning::{warning}")
     for problem in problems:
         print(f"::error::{problem}")
     failed = (["build"] if status != 0 else []) + (["memory budget"] if problems else [])

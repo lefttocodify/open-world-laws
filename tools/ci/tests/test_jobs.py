@@ -853,6 +853,18 @@ class Build(Runner):
             printed,
         )
 
+    def test_a_module_above_the_warning_warns_and_passes(self) -> None:
+        budget = memory.Budget(5120, 10, (), 2560)
+        for own in (True, False):
+            with self.subTest(own=own):
+                status, printed, _ = self.build(budget, peaks={HEAVY: 4000}, own=own)
+                self.assertEqual(status, 0, printed)
+                self.assertIn(f"::warning::{HEAVY} took 3.91 GiB at its peak. That", printed)
+                self.assertNotIn("::error::", printed)
+        status, printed, _ = self.build(budget, peaks={HEAVY: 2560})
+        self.assertEqual(status, 0, printed)
+        self.assertNotIn("::warning::", printed)
+
     def test_a_listed_module_that_grew_fails_and_one_within_the_budget_must_leave(self) -> None:
         status, printed, _ = self.build(HEAVY_BUDGET, peaks={HEAVY: 9901})
         self.assertEqual(status, jobs.FAILED)
