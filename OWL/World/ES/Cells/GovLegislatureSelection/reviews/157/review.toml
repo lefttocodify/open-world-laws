@@ -191,3 +191,15 @@ provision = "boe-a-1994-10830/articulo-4"
 version = "1994-05-10"
 found_by = "reviewer"
 why = "It sets the Senate up once the Senators of direct election are confirmed, which agrees with the cell's entry; the cell's notes do not name it."
+
+[[superseded]]
+case = "r157_deputies_are_elected_by_the_voters_on_29_december_1978_where_listed"
+statement = "r157unless r157first r157early = true"
+reason = "The case takes the number of Diputados, where the cell gives one, to be the range from 300 to 400. The text mirror now holds the Real Decreto-ley 20/1977 as first published, whose article 19 gives each province its Diputados and Ceuta and Melilla one each, so on 29 December 1978 the cell gives exactly 350, all elected by the voters."
+pull_request = 303
+
+[[superseded]]
+case = "r157_deputies_are_elected_by_the_voters_on_20_june_1985_where_listed"
+statement = "r157unless r157old r157early = true"
+reason = "The case takes the number of Diputados, where the cell gives one, to be the range from 300 to 400. The text mirror now holds the Real Decreto-ley 20/1977 as first published, whose article 19 gives each province its Diputados and Ceuta and Melilla one each, so on 20 June 1985 the cell gives exactly 350, all elected by the voters."
+pull_request = 303

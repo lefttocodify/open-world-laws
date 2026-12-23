@@ -16,14 +16,41 @@ def day1990 : Date := { year := 1990, month := 6, day := 1 }
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 6, day := 1 }
 
-/-- From the Constitution's first day the voters elect every Deputy, and until the electoral law
-how many is in the rules in force before, which the text mirror does not hold. -/
+/-- From the Constitution's first day the voters elect every Deputy, 350 in all: the seats that
+article 19 of the Real Decreto-ley 20/1977 gives the provinces, Ceuta and Melilla. -/
 theorem the_voters_elect_the_deputies_from_29_december_1978 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "cortes-generales" ∧
     (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.lower.value?) =
-      some (some [{ seats := .undetermined [decree], selection := .direct }]) ∧
+      some (some
+        [{ seats := .determined (.exactly 350) [c68seats, cdt8, d19, d19seats, d19cities]
+           selection := .direct }]) ∧
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.lower.value?) =
-      some (some [{ seats := .undetermined [decree], selection := .direct }]) := by
+      some (some
+        [{ seats := .determined (.exactly 350) [c68seats, cdt8, d19, d19seats, d19cities]
+           selection := .direct }]) := by
+  and_intros <;> rfl
+
+/-- The chambers that approved the Constitution, while they hold the functions of the Congress and
+the Senate, on the first and the last day they may: how each was made up is a gap for the law for
+the political reform. -/
+theorem the_chambers_that_approved_the_constitution_are_a_gap :
+    cell.fire { year := 1978, month := 12, day := 29 } { constituent := true } =
+      ("constituent-chambers",
+        .determined { lower := .undetermined [reform], upper := .undetermined [reform] }
+          [cdt8chambers, d1]) ∧
+    (cell.fire { year := 1981, month := 6, day := 15 } { constituent := true }).1 =
+      "constituent-chambers" := by
+  and_intros <;> rfl
+
+/-- From 16 June 1981, once their mandate has ended, the question on those chambers has the
+standard answer, and the standard answer is the same on each side of that day. -/
+theorem the_standard_answer_across_16_june_1981 :
+    (cell.fire { year := 1981, month := 6, day := 16 } { constituent := true }).1 =
+      "cortes-generales" ∧
+    (cell.standard { year := 1981, month := 6, day := 15 }).1 = "cortes-generales" ∧
+    (cell.standard { year := 1981, month := 6, day := 16 }).1 = "cortes-generales" ∧
+    (cell.standard { year := 1981, month := 6, day := 15 }).2 =
+      (cell.standard { year := 1981, month := 6, day := 16 }).2 := by
   and_intros <;> rfl
 
 /-- From 21 June 1985 the voters elect 350 Deputies. -/
@@ -52,12 +79,12 @@ theorem the_senate_is_filled_two_ways :
       some true := by
   and_intros <;> rfl
 
-/-- Until the electoral law, the Senators the voters elect also turn on the rules in force before
-the Constitution, and those the Communities designate on their inhabitants. -/
+/-- Until the electoral law, how many Senators the voters elect turns on which are the island
+provinces, and how many the Communities designate on the Statutes and their inhabitants. -/
 theorem the_senate_before_21_june_1985 :
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.upper.value?) =
       some (some
-        [{ seats := .undetermined [decree, provinces], selection := .direct },
+        [{ seats := .undetermined [islandProvinces], selection := .direct },
           { seats := .undetermined [statutes, inhabitants]
             selection := .indirect .regions }]) := by
   and_intros <;> rfl

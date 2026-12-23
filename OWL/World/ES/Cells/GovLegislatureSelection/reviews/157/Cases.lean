@@ -119,22 +119,6 @@ theorem r157_day_of_the_constitution_is_inside_the_cell :
     ((cell.standard r157first).1 == "outside-coverage") = false := by
   and_intros <;> rfl
 
-/-- Article 68.1 of the Constitution: «El Congreso se compone de un mínimo de 300 y un máximo de
-400 Diputados, elegidos por sufragio universal, libre, igual, directo y secreto, en los
-términos que establezca la ley.» The electoral rules then in force, which fix the number,
-are not in the mirror. Where the cell lists the seats of the lower chamber on the first day,
-the voters fill them all, and their number, where the cell gives it, is from 300 to 400. -/
-theorem r157_deputies_are_elected_by_the_voters_on_29_december_1978_where_listed :
-    r157unless r157first r157early = true := by
-  and_intros <;> rfl
-
-/-- The Organic Law 5/1985 came into force the day after it was published. On 20 June 1985 the
-seats of the lower chamber, where the cell lists them, are filled by the voters, and their
-number, where the cell gives it, is still from 300 to 400. -/
-theorem r157_deputies_are_elected_by_the_voters_on_20_june_1985_where_listed :
-    r157unless r157old r157early = true := by
-  and_intros <;> rfl
-
 /-- Article 162.1 of the Organic Law 5/1985: «El Congreso está formado por trescientos cincuenta
 Diputados.» Article 68.1 of the Constitution has them «elegidos por sufragio universal,
 libre, igual, directo y secreto». From 21 June 1985 the lower chamber is 350 seats filled by
