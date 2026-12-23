@@ -67,40 +67,40 @@ def r111thirds : Step → Bool := fun s =>
 referendum. -/
 def r111asked : Local :=
   { part := .ordinary, passage := .agreed, referendum := true, brought := .bill,
-    emergency := false }
+    emergency := false, budgetary := false }
 
 /-- A reform of such a part that each chamber passes on the text of the joint committee, with no
 request for a referendum. -/
 def r111joint : Local :=
   { part := .ordinary, passage := .committee, referendum := false, brought := .bill,
-    emergency := false }
+    emergency := false, budgetary := false }
 
 /-- A reform of such a part that the Congress passes under article 167.2, with no request for a
 referendum. -/
 def r111second : Local :=
   { part := .ordinary, passage := .override, referendum := false, brought := .bill,
-    emergency := false }
+    emergency := false, budgetary := false }
 
 /-- A total revision of the Constitution, with no request for a referendum. -/
 def r111revision : Local :=
   { part := .revision, passage := .agreed, referendum := false, brought := .bill,
-    emergency := false }
+    emergency := false, budgetary := false }
 
 /-- A reform that touches the preliminary title, with no request for a referendum. -/
 def r111preliminary : Local :=
   { part := .preliminary, passage := .agreed, referendum := false, brought := .bill,
-    emergency := false }
+    emergency := false, budgetary := false }
 
 /-- A reform that touches the first section of the second chapter of Title I, with no request for
 a referendum. -/
 def r111fundamental : Local :=
   { part := .fundamental, passage := .agreed, referendum := false, brought := .bill,
-    emergency := false }
+    emergency := false, budgetary := false }
 
 /-- A reform that touches Title II, with no request for a referendum. -/
 def r111crown : Local :=
   { part := .crown, passage := .agreed, referendum := false, brought := .bill,
-    emergency := false }
+    emergency := false, budgetary := false }
 
 /-- Article 167.1 of the Constitution, «Los proyectos de reforma constitucional deberán ser
 aprobados por una mayoría de tres quintos de cada una de las Cámaras»: in 2026 the Congress

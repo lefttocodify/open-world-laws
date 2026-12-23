@@ -8,9 +8,10 @@ that touches the preliminary title, the first section of the second chapter of t
 II. Under article 167 the steps also turn on which way the chambers went, and on whether a
 referendum was asked for. A proposal goes by the chambers' Standing Orders, which article 89
 leaves it to, and is first taken into consideration by the chamber it is put to, which a bill of
-the Government is not; before 24 February 1982 those rules are not in the mirror. Article 169
-lets no amendment begin in time of war or while a state of alarm, exception or siege is in
-force.
+the Government is not; before 24 February 1982 those rules are not in the mirror. Article 134.6
+has a proposal that would raise the budget's credits or lower its revenue need the Government's
+consent. Article 169 lets no amendment begin in time of war or while a state of alarm, exception
+or siege is in force.
 -/
 
 namespace OWL.World.ES.Cells.GovConstitutionAmendment
@@ -67,6 +68,9 @@ structure Local where
   /-- Whether the amendment would be started in time of war, or while a state of alarm, exception
   or siege of article 116 is in force. -/
   emergency : Bool
+  /-- Whether the proposal would raise the budget's credits or lower its revenue, in the terms of
+  article 134.6 of the Constitution. -/
+  budgetary : Bool
   deriving DecidableEq, Repr
 
 end OWL.World.ES.Cells.GovConstitutionAmendment

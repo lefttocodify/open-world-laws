@@ -14,8 +14,10 @@ every case. No text sets the majority by which a referendum ratifies the reform,
 a referendum is left to a person. From 24 February 1982 the Congress's Standing Orders, and from
 10 May 1994 the Senate's, say of whom the three fifths are. The standard amendment is a bill of
 the Government. A proposal is first taken into consideration by the chamber it is put to, by the
-Standing Orders that article 89 leaves it to: by the Congress from 24 February 1982, and by the
-Senate from 10 May 1994. Before those days the chambers' rules are not in the mirror. Article
+Standing Orders that article 89 leaves it to: by the Congress from 24 February 1982, after the
+Government's view, and by the Senate from 10 May 1994. Under article 134.6 a proposal that would
+raise the budget's credits or lower its revenue needs the Government's consent too, by those
+Standing Orders. Before those days the chambers' rules are not in the mirror. Article
 169 lets no amendment begin in time of war or while a state of alarm, exception or siege is in
 force, an answer the topic has no form for.
 -/
@@ -173,6 +175,58 @@ def rc125 : Cite :=
       consideración por el Senado, serán tramitadas por el Congreso como tales proposiciones de \
       ley, excluido al trámite de toma en consideración." }
 
+/-- Constitution, article 134.6: a proposal that would raise the credits or lower the budget's
+revenue needs the Government's consent to go on. -/
+def a134 : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-134", version := "1978-12-29"
+    language := "es"
+    quote := "Toda proposición o enmienda que suponga aumento de los créditos o disminución de los \
+      ingresos presupuestarios requerirá la conformidad del Gobierno para su tramitación." }
+
+/-- The Congress's Standing Orders, article 126.2: every proposal goes to the Government, for its
+view on taking it into consideration. -/
+def rc126criterion : Cite :=
+  { source := "ES", provision := "boe-a-1982-5196/articulo-126", version := "1982-02-24"
+    language := "es"
+    quote := "su remisión al Gobierno para que manifieste su criterio respecto a la toma en \
+      consideración" }
+
+/-- The Congress's Standing Orders, article 126.2: the proposal goes to the Government, for its
+view, and for its consent where it would raise the credits or lower the budget's revenue. -/
+def rc126consent : Cite :=
+  { source := "ES", provision := "boe-a-1982-5196/articulo-126", version := "1982-02-24"
+    language := "es"
+    quote := "Ejercitada la iniciativa, la Mesa del Congreso ordenará la publicación de la \
+      proposición de ley y su remisión al Gobierno para que manifieste su criterio respecto a la \
+      toma en consideración, así como su conformidad o no a la tramitación si implicara aumento \
+      de los créditos o disminución de los ingresos presupuestarios." }
+
+/-- The Congress's Standing Orders, article 126.3: after thirty days without an express refusal,
+the proposal can go on the plenary's agenda. -/
+def rc126silence : Cite :=
+  { source := "ES", provision := "boe-a-1982-5196/articulo-126", version := "1982-02-24"
+    language := "es"
+    quote := "Transcurridos treinta días sin que el Gobierno hubiera negado expresamente su \
+      conformidad a la tramitación, la proposición de ley quedará en condiciones de ser incluida \
+      en el orden del día del Pleno para su toma en consideración." }
+
+/-- The Senate's Standing Orders, article 151.1: every proposal put to the Senate goes to the
+Government, for its consent under article 134.6 of the Constitution. -/
+def rs151 : Cite :=
+  { source := "ES", provision := "boe-a-1994-10830/articulo-151", version := "1994-05-10"
+    language := "es"
+    quote := "Toda proposición de ley presentada en el Senado será remitida de inmediato al \
+      Gobierno para que, al amparo del artículo 134. 6 de la Constitución, pueda manifestar su \
+      conformidad o disconformidad con su tramitación, si en su opinión supusiese aumento de los \
+      créditos o disminución de los ingresos presupuestarios." }
+
+/-- The Senate's Standing Orders, article 151.3: the Government's silence is its consent. -/
+def rs151silence : Cite :=
+  { source := "ES", provision := "boe-a-1994-10830/articulo-151", version := "1994-05-10"
+    language := "es"
+    quote := "Transcurridos dichos plazos se entenderá que el silencio del Gobierno expresa \
+      conformidad con que prosiga la tramitación." }
+
 /-- The Senate's Standing Orders, article 153: a proposal of reform is taken into
 consideration. -/
 def rs153 : Cite :=
@@ -245,6 +299,13 @@ def absoluteMajority : VoteThreshold :=
 /-- More than half of the members present. -/
 def majorityOfPresent : VoteThreshold :=
   { share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }
+
+/-- The Government gives its view on taking the proposal into consideration, which does not
+bind. -/
+def view : Step := .consultation .cabinet
+
+/-- The Government consents to the proposal going on, expressly or by its silence. -/
+def consent : Step := .decision .cabinet
 
 /-- The Congress takes the proposal into consideration, by article 79's majority and quorum. -/
 def congressTakesUp : Step := .vote .lowerChamber [majorityOfPresent] [absoluteMajority]
@@ -444,54 +505,64 @@ def senateProposal1978 : Exception Local Answer :=
     applies := fun _ l => l.part == .ordinary && l.brought == .senate && !l.referendum
     outcome := fun _ _ => .undetermined [senate1977] }
 
-/-- A proposal put to the Congress, with no referendum: the Congress first takes it into
-consideration, then the way of article 167 the chambers went. With the Congress's Standing Orders,
-before the Senate's. -/
+/-- A proposal put to the Congress, with no referendum: the Government gives its view, the Congress
+takes it into consideration, then the way of article 167 the chambers went. With the Congress's
+Standing Orders, before the Senate's. -/
 def congressProposal1982 : Exception Local Answer :=
   { name := "congress-proposal"
-    summary := "A proposal put to the Congress, which the Congress takes into consideration, and \
-      on which no referendum was asked for."
-    basis := [a79quorum, a79majority, rc146proposal, rc126, rc127]
-    applies := fun _ l => l.part == .ordinary && l.brought == .congress && !l.referendum
+    summary := "A proposal put to the Congress, which the Government gives its view on and the \
+      Congress takes into consideration, which would not raise the budget's credits or lower its \
+      revenue, and on which no referendum was asked for."
+    basis := [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127]
+    applies := fun _ l =>
+      l.part == .ordinary && l.brought == .congress && !l.budgetary && !l.referendum
     outcome := fun _ l =>
       if l.passage == .agreed then
-        .determined { steps := [congressTakesUp, congressVote, senateVote, fifteenDays] }
-          [a79quorum, a79majority, rc146proposal, rc126, rc127, a167, rc146, a167referendum]
-      else if l.passage == .committee then
-        .determined
-          { steps := [congressTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] }
-          [a79quorum, a79majority, rc146proposal, rc126, rc127, a167, a167committee, rc146,
-            rc146committee, a167referendum]
-      else
-        .determined
-          { steps :=
-              [congressTakesUp, jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
-          [a79quorum, a79majority, rc146proposal, rc126, rc127, a167committee, a167override,
-            a167referendum] }
-
-/-- A proposal put to the Congress, with no referendum: with both chambers' Standing Orders. -/
-def congressProposal1994 : Exception Local Answer :=
-  { name := "congress-proposal"
-    summary := "A proposal put to the Congress, which the Congress takes into consideration, and \
-      on which no referendum was asked for."
-    basis := [a79quorum, a79majority, rc146proposal, rc126, rc127]
-    applies := fun _ l => l.part == .ordinary && l.brought == .congress && !l.referendum
-    outcome := fun _ l =>
-      if l.passage == .agreed then
-        .determined { steps := [congressTakesUp, congressVote, senateVote, fifteenDays] }
-          [a79quorum, a79majority, rc146proposal, rc126, rc127, a167, rc146, rs156,
+        .determined { steps := [view, congressTakesUp, congressVote, senateVote, fifteenDays] }
+          [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127, a167, rc146,
             a167referendum]
       else if l.passage == .committee then
         .determined
-          { steps := [congressTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] }
-          [a79quorum, a79majority, rc146proposal, rc126, rc127, a167, a167committee, rc146,
-            rc146committee, rs156committee, a167referendum]
+          { steps :=
+              [view, congressTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] }
+          [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127, a167,
+            a167committee, rc146, rc146committee, a167referendum]
       else
         .determined
           { steps :=
-              [congressTakesUp, jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
-          [a79quorum, a79majority, rc146proposal, rc126, rc127, a167committee, a167override,
-            rs156override, a167referendum] }
+              [view, congressTakesUp, jointCommittee, senateMajority, congressTwoThirds,
+                fifteenDays] }
+          [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127, a167committee,
+            a167override, a167referendum] }
+
+/-- A proposal put to the Congress, with no referendum: the Government gives its view, the Congress
+takes it into consideration, then the way of article 167. With both chambers' Standing Orders. -/
+def congressProposal1994 : Exception Local Answer :=
+  { name := "congress-proposal"
+    summary := "A proposal put to the Congress, which the Government gives its view on and the \
+      Congress takes into consideration, which would not raise the budget's credits or lower its \
+      revenue, and on which no referendum was asked for."
+    basis := [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127]
+    applies := fun _ l =>
+      l.part == .ordinary && l.brought == .congress && !l.budgetary && !l.referendum
+    outcome := fun _ l =>
+      if l.passage == .agreed then
+        .determined { steps := [view, congressTakesUp, congressVote, senateVote, fifteenDays] }
+          [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127, a167, rc146,
+            rs156, a167referendum]
+      else if l.passage == .committee then
+        .determined
+          { steps :=
+              [view, congressTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] }
+          [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127, a167,
+            a167committee, rc146, rc146committee, rs156committee, a167referendum]
+      else
+        .determined
+          { steps :=
+              [view, congressTakesUp, jointCommittee, senateMajority, congressTwoThirds,
+                fifteenDays] }
+          [a79quorum, a79majority, rc146proposal, rc126criterion, rc126, rc127, a167committee,
+            a167override, rs156override, a167referendum] }
 
 /-- A proposal of Senators, with no referendum, before the Senate's Standing Orders of 1994:
 article 125 of the Congress's Standing Orders shows that the Senate took it into consideration
@@ -508,10 +579,12 @@ def senateProposal1982 : Exception Local Answer :=
 the Congress does not, then the way of article 167 the chambers went. -/
 def senateProposal1994 : Exception Local Answer :=
   { name := "senate-proposal"
-    summary := "A proposal of Senators, which the Senate takes into consideration, and on which \
-      no referendum was asked for."
+    summary := "A proposal of Senators, which the Senate takes into consideration, which would \
+      not raise the budget's credits or lower its revenue, and on which no referendum was asked \
+      for."
     basis := [a79quorum, a79majority, rs93, rs153, rc125, a89senate]
-    applies := fun _ l => l.part == .ordinary && l.brought == .senate && !l.referendum
+    applies := fun _ l =>
+      l.part == .ordinary && l.brought == .senate && !l.budgetary && !l.referendum
     outcome := fun _ l =>
       if l.passage == .agreed then
         .determined { steps := [senateTakesUp, congressVote, senateVote, fifteenDays] }
@@ -527,6 +600,90 @@ def senateProposal1994 : Exception Local Answer :=
               [senateTakesUp, jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
           [a79quorum, a79majority, rs93, rs153, rc125, a167committee, a167override,
             rs156override, a167referendum] }
+
+/-- Under article 134.6 of the Constitution, a proposal put to the Congress that would raise the
+budget's credits or lower its revenue, with no referendum: the Government gives its view and its
+consent, then the steps of `congress-proposal`. With the Congress's Standing Orders, before the
+Senate's. -/
+def consent1982 : Exception Local Answer :=
+  { name := "government-consent"
+    summary := "A proposal put to the Congress that would raise the budget's credits or lower its \
+      revenue, on which no referendum was asked for."
+    basis := [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126,
+      rc127]
+    applies := fun _ l =>
+      l.part == .ordinary && l.brought == .congress && l.budgetary && !l.referendum
+    outcome := fun _ l =>
+      if l.passage == .agreed then
+        .determined
+          { steps := [view, consent, congressTakesUp, congressVote, senateVote, fifteenDays] }
+          [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126, rc127,
+            a167, rc146, a167referendum]
+      else if l.passage == .committee then
+        .determined
+          { steps :=
+              [view, consent, congressTakesUp, jointCommittee, congressVote, senateVote,
+                fifteenDays] }
+          [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126, rc127,
+            a167, a167committee, rc146, rc146committee, a167referendum]
+      else
+        .determined
+          { steps :=
+              [view, consent, congressTakesUp, jointCommittee, senateMajority, congressTwoThirds,
+                fifteenDays] }
+          [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126, rc127,
+            a167committee, a167override, a167referendum] }
+
+/-- Under article 134.6 of the Constitution, a proposal that would raise the budget's credits or
+lower its revenue, with no referendum: put to the Congress, the Government gives its view and its
+consent; of Senators, the Government gives its consent; then the steps of `congress-proposal` or
+`senate-proposal`. With both chambers' Standing Orders. -/
+def consent1994 : Exception Local Answer :=
+  { name := "government-consent"
+    summary := "A proposal put to the Congress, or of Senators, that would raise the budget's \
+      credits or lower its revenue, on which no referendum was asked for."
+    basis := [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126,
+      rc127, rs151, rs151silence, rs93, rs153, rc125, a89senate]
+    applies := fun _ l =>
+      l.part == .ordinary && l.brought != .bill && l.budgetary && !l.referendum
+    outcome := fun _ l =>
+      if l.brought == .congress then
+        if l.passage == .agreed then
+          .determined
+            { steps := [view, consent, congressTakesUp, congressVote, senateVote, fifteenDays] }
+            [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126,
+              rc127, a167, rc146, rs156, a167referendum]
+        else if l.passage == .committee then
+          .determined
+            { steps :=
+                [view, consent, congressTakesUp, jointCommittee, congressVote, senateVote,
+                  fifteenDays] }
+            [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126,
+              rc127, a167, a167committee, rc146, rc146committee, rs156committee, a167referendum]
+        else
+          .determined
+            { steps :=
+                [view, consent, congressTakesUp, jointCommittee, senateMajority,
+                  congressTwoThirds, fifteenDays] }
+            [a134, rc126consent, rc126silence, a79quorum, a79majority, rc146proposal, rc126,
+              rc127, a167committee, a167override, rs156override, a167referendum]
+      else if l.passage == .agreed then
+        .determined { steps := [consent, senateTakesUp, congressVote, senateVote, fifteenDays] }
+          [a134, rs151, rs151silence, a79quorum, a79majority, rs93, rs153, rc125, a89senate, a167,
+            rc146, rs156, a167referendum]
+      else if l.passage == .committee then
+        .determined
+          { steps :=
+              [consent, senateTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] }
+          [a134, rs151, rs151silence, a79quorum, a79majority, rs93, rs153, rc125, a89senate, a167,
+            a167committee, rc146, rc146committee, rs156committee, a167referendum]
+      else
+        .determined
+          { steps :=
+              [consent, senateTakesUp, jointCommittee, senateMajority, congressTwoThirds,
+                fifteenDays] }
+          [a134, rs151, rs151silence, a79quorum, a79majority, rs93, rs153, rc125, a89senate,
+            a167committee, a167override, rs156override, a167referendum] }
 
 /-- Under article 168: a total revision, or an amendment to a part it names. -/
 def protectedPart : Exception Local Answer :=
@@ -569,6 +726,10 @@ def barOverCongressProposal : Precedence :=
 def barOverSenateProposal : Precedence :=
   { prevails := "war-or-emergency", over := "senate-proposal", basis := [a169] }
 
+/-- Article 169 prevails over the Government's consent. -/
+def barOverConsent : Precedence :=
+  { prevails := "war-or-emergency", over := "government-consent", basis := [a169] }
+
 /-- The Constitution alone, before the Congress's Standing Orders of 1982. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
@@ -602,11 +763,11 @@ def since1982 : Rule Local Answer :=
             [a167, rc146, a167referendum] }
     exceptions :=
       [agreedReferendum, committee1982, committeeReferendum, override1982, overrideReferendum,
-        protectedPart, congressProposal1982, senateProposal1982, emergencyBar]
+        protectedPart, congressProposal1982, consent1982, senateProposal1982, emergencyBar]
     precedence :=
       [barOverReferendum, barOverCommittee, barOverCommitteeReferendum, barOverOverride,
         barOverOverrideReferendum, barOverProtected, barOverCongressProposal,
-        barOverSenateProposal] }
+        barOverSenateProposal, barOverConsent] }
 
 /-- The Constitution and both chambers' Standing Orders. -/
 def since1994 : Rule Local Answer :=
@@ -621,11 +782,11 @@ def since1994 : Rule Local Answer :=
             [a167, rc146, rs156, a167referendum] }
     exceptions :=
       [agreedReferendum, committee1994, committeeReferendum, override1994, overrideReferendum,
-        protectedPart, congressProposal1994, senateProposal1994, emergencyBar]
+        protectedPart, congressProposal1994, senateProposal1994, consent1994, emergencyBar]
     precedence :=
       [barOverReferendum, barOverCommittee, barOverCommitteeReferendum, barOverOverride,
         barOverOverrideReferendum, barOverProtected, barOverCongressProposal,
-        barOverSenateProposal] }
+        barOverSenateProposal, barOverConsent] }
 
 /-- Spain's constitutional amendment cell. The standard amendment is a bill of the Government
 that touches a part that article 168 does not name, begun in no time of war or of a state of
@@ -636,7 +797,7 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ =>
       { part := .ordinary, passage := .agreed, referendum := false, brought := .bill,
-        emergency := false }
+        emergency := false, budgetary := false }
     versions := [since1978, since1982, since1994] }
 
 end OWL.World.ES.Cells.GovConstitutionAmendment
