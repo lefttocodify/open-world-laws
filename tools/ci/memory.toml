@@ -7,6 +7,10 @@
 # The peak one module may take: 6 GiB, so that two build at once on a runner of 16 GB
 # and leave it room for the rest.
 budget = 6144
+# The peak above which a build warns, and does not fail: 3 GiB, half the budget, so that
+# an author hears of a heavy module while there is still room. The heaviest module took
+# 1.59 GiB in a whole build on 23 December 2026, and the heaviest of cases 0.71 GiB.
+warning = 3072
 # How far past its listed peak a listed module may go, in percent, for the difference
 # between two runs.
 margin = 10

@@ -1024,13 +1024,14 @@ def memory_failed(measured: memory.Sampler, budget: memory.Budget, *, own: bool)
     A module that took too much fails (memory.judge). A listed module within the budget
     (memory.within) fails where the list is the change's own, and only warns where the
     list is main's and the files are a pull request's: only the pull request can take the
-    module off the list.
+    module off the list. A module within the budget but above its warning only warns
+    (memory.early).
     """
     problems = memory.judge(measured.peaks, budget)
     leaving = memory.within(measured.peaks, budget, own=own)
     for problem in problems + (leaving if own else []):
         print(f"::error::{annotation(problem)}")
-    for warning in [] if own else leaving:
+    for warning in memory.early(measured.peaks, budget) + ([] if own else leaving):
         print(f"::warning::{annotation(warning)}")
     return bool(problems or (own and leaving))
 

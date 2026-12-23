@@ -20,6 +20,7 @@ TAX = "OWL/World/ES/Cells/TaxCorporateIncomeRate/Cases.lean"
 DUAL = "OWL/World/ES/Cells/CivicCitizenshipDual/Cases.lean"
 LIGHT = "OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean"
 BUDGET = memory.Budget(5120, 10, (memory.Listed(TAX, 11000), memory.Listed(DUAL, 8000)))
+WARNING = memory.Budget(5120, 10, BUDGET.over, 2560)
 
 
 def data(**changes: Any) -> dict[str, Any]:  # noqa: ANN401  (any value a TOML file can hold)
@@ -39,6 +40,10 @@ class TheFile(unittest.TestCase):
     def test_a_budget_may_list_no_module(self) -> None:
         self.assertEqual(memory.parse({"budget": 6144, "margin": 0}), memory.Budget(6144, 0))
 
+    def test_a_budget_may_give_the_peak_that_warns(self) -> None:
+        self.assertEqual(memory.parse(data(warning=2560)).warning, 2560)
+        self.assertIsNone(memory.parse(data()).warning)
+
     def test_each_form_it_refuses(self) -> None:
         refused = [
             ("unknown key note", data(note="x")),
@@ -47,6 +52,9 @@ class TheFile(unittest.TestCase):
             ("budget must be", data(budget=5.5)),
             ("margin must be", data(margin=-1)),
             ("margin must be", {"budget": 5120}),
+            ("warning must be", data(warning=0)),
+            ("warning must be", data(warning="3 GiB")),
+            ("warning must be", data(warning=5121)),
             ("over must be", data(over={"module": TAX})),
             ("and nothing else", data(over=[{"module": TAX}])),
             ("and nothing else", data(over=[{"module": TAX, "peak": 1, "note": "x"}])),
@@ -94,6 +102,10 @@ class TheRepositorysBudget(unittest.TestCase):
     def test_it_reads(self) -> None:
         budget = memory.load(ROOT)
         self.assertGreater(budget.budget, 0)
+
+    def test_it_warns_at_half_the_budget(self) -> None:
+        budget = memory.load(ROOT)
+        self.assertEqual(budget.warning, budget.budget // 2)
 
     def test_each_listed_module_has_its_source_and_is_listed_over_the_budget(self) -> None:
         self.assertEqual(memory.stale(memory.load(ROOT), ROOT), [])
@@ -259,6 +271,27 @@ class Judge(unittest.TestCase):
             "change, and its own build job fails until it does.",
         )
 
+    def test_a_module_above_the_warning_is_named_with_its_peak_and_what_to_do(self) -> None:
+        [said] = memory.early({LIGHT: 2561, "OWL/Core.lean": 2560}, WARNING)
+        self.assertTrue(
+            said.startswith(
+                f"{LIGHT} took 2.50 GiB at its peak. That passes, since one module may take "
+                "5.00 GiB, but it is above 2.50 GiB, where a build starts to warn. Prove each of "
+                "its cases by `and_intros <;> rfl`"
+            ),
+            said,
+        )
+        self.assertIn("Leave every quote, note and gap text as it is.", said)
+        self.assertIn("say so in the pull request", said)
+        self.assertIn(memory.DOCS, said)
+        self.assertEqual(memory.judge({LIGHT: 2561}, WARNING), [])
+
+    def test_only_an_unlisted_module_within_the_budget_gets_the_early_warning(self) -> None:
+        self.assertEqual(memory.early({LIGHT: 5121, TAX: 11000, DUAL: 3000}, WARNING), [])
+        [said] = memory.early({LIGHT: 5120}, WARNING)
+        self.assertIn(LIGHT, said)
+        self.assertEqual(memory.early({LIGHT: 5120}, BUDGET), [])
+
     def test_the_guard_never_asks_to_cut_a_text(self) -> None:
         peaks = {LIGHT: 9000, TAX: 20000, DUAL: 900}
         said = " ".join(
@@ -266,6 +299,7 @@ class Judge(unittest.TestCase):
                 *memory.judge(peaks, BUDGET),
                 *memory.within(peaks, BUDGET, own=True),
                 *memory.within(peaks, BUDGET, own=False),
+                *memory.early({LIGHT: 4000}, WARNING),
             ]
         ).lower()
         for word in ("shorten", "cut", "fewer", "smaller", "remove", "delete", "trim"):
