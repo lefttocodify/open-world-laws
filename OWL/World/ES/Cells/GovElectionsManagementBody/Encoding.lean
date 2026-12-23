@@ -7,8 +7,11 @@ Until 20 June 1985 the eighth transitional provision of the Constitution applied
 electoral rules to elections, the Real Decreto-ley 20/1977 of 18 March. It gives the organisation of
 the elections to electoral boards, which its first transitional provision makes permanent bodies
 of the electoral administration until the law says otherwise, with the Junta Electoral Central at
-their head. The President of the Supreme Court presides over it, and who its other members are is
-in article 7, whose wording the text mirror does not hold. From 21 June 1985 the Organic Law on the
+their head. The President of the Supreme Court presides over it. Five more of its members hold
+their seats by another office, five are judges of the Supreme Court drawn by lot, and one is a
+professor of law drawn by lot. The Government named up to five more on the joint proposal of those
+who stood, and whether a later election has them is left to a person. From 21 June 1985 the
+Organic Law on the
 General Electoral Regime gives the elections to the electoral administration: the electoral boards,
 with the Junta Electoral Central at their head, and the polling stations. The Junta Electoral
 Central has eight judges of the Supreme Court, drawn by lot by the General Council of the
@@ -70,6 +73,80 @@ def d6 : Cite :=
   { source := "ES", provision := "boe-a-1977-7445/articulo-6", version := "1977-03-24"
     language := "es"
     quote := "La Junta Electoral Central será presidida por el Presidente del Tribunal Supremo" }
+
+/-- Real Decreto-ley 20/1977, article 7.Uno, first number, in its corrected wording: the five
+judges. -/
+def d7judges : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-7", version := "1977-04-20"
+    language := "es"
+    quote := "Cinco Magistrados del Tribunal Supremo." }
+
+/-- Article 7.Uno, second to sixth numbers, in its corrected wording: the members by right of
+another office. -/
+def d7offices : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-7", version := "1977-04-20"
+    language := "es"
+    quote := "Segundo.—El Consejero permanente de Estado de mayor antigüedad en el cargo. \
+      Tercero.—El Presidente de la Real Academia de Ciencias Morales y Políticas. Cuarto.—El \
+      Presidente de la Real Academia de Jurisprudencia y Legislación. Quinto.—El Presidente del \
+      Consejo General de la Abogacía. Sexto.—El Presidente de la Junta de Decanos de Colegios \
+      Notariales de España." }
+
+/-- Article 7.Uno, seventh number, in its corrected wording: the professor of law. -/
+def d7professor : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-7", version := "1977-04-20"
+    language := "es"
+    quote := "Un Catedrático de alguna de las Facultades de Derecho que radiquen en Madrid." }
+
+/-- Article 7.Uno, eighth number, in its corrected wording: up to five members named by Decreto. -/
+def d7decree : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-7", version := "1977-04-20"
+    language := "es"
+    quote := "Hasta cinco Vocales, designados por Decreto en la forma establecida en el apartado \
+      tres de este artículo." }
+
+/-- Article 7.Dos, in its corrected wording: the judges and the professor are drawn by lot, and
+stay members if they change post or retire. -/
+def d7lot : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-7", version := "1977-04-20"
+    language := "es"
+    quote := "Los Vocales a que hacen referencia los números primero y séptimo del apartado \
+      anterior serán designados, mediante insaculación, entre los que en la fecha del sorteo se \
+      encuentren en situación de activo, pero conservarán la condición de Vocales, aunque durante \
+      el período electoral pasen a otra situación o sean jubilados por razón de edad." }
+
+/-- Article 7.Dos, in its corrected wording: before whom the two draws are made. -/
+def d7draw : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-7", version := "1977-04-20"
+    language := "es"
+    quote := "El sorteo se efectuará, respectivamente, ante el Presidente del Tribunal Supremo y \
+      el Rector de la Universidad Complutense" }
+
+/-- Article 7.Tres, in its corrected wording: those who stand propose the last members to the
+Government. -/
+def d7proposal : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-7", version := "1977-04-20"
+    language := "es"
+    quote := "las asociaciones, federaciones y coaliciones que presenten candidatos en más de \
+      veinticinco distritos propondrán conjuntamente al Gobierno, entre Catedráticos de Derecho o \
+      Académicos, las personas que hayan de desempeñar estos cargos." }
+
+/-- Real Decreto-ley 20/1977, article 17.Uno, as first published: during an election the members
+keep the posts that give them their seats, but for a criminal judgment. -/
+def d17 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-17", version := "1977-03-24"
+    language := "es"
+    quote := "los miembros de las Juntas Electorales no podrán ser trasladados con carácter \
+      forzoso ni separados o suspendidos en los cargos que les atribuyan aquella condición sino \
+      por sentencia penal que lleve consigo la inhabilitación para cargos públicos o que recaiga \
+      sobre delitos electorales." }
+
+/-- Article 17.Tres, as first published: the Junta Central suspends its own members. -/
+def d17own : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-17", version := "1977-03-24"
+    language := "es"
+    quote := "La Junta Central será la competente para, con idéntica mayoría, acordar la \
+      suspensión de sus propios miembros." }
 
 /-- Real Decreto-ley 20/1977, first transitional provision, as first published: the members of the
 Junta Central that article 7.Tres mentions leave when the first elections end. -/
@@ -179,13 +256,21 @@ def l16 : Cite :=
     language := "es"
     quote := "Los miembros de las Juntas Electorales son inamovibles." }
 
-/-- The article of the earlier electoral rules on the members of the Junta Electoral Central, whose
-wording the mirror does not hold. -/
-def article7 : Blocker :=
-  .gap "the wording of article 7 of the Real Decreto-ley 20/1977 of 18 March on electoral rules, \
-    so far as it was in force from 29 December 1978 to 20 June 1985, which the text mirror does \
-    not hold: who the Vocales of the Junta Electoral Central are and how they are chosen, beside \
-    its President, whom article 6 makes the President of the Supreme Court"
+/-- Where a term for the members of the Junta Electoral Central, or a way to remove one, was
+searched for in the rules before 1985, and for what. -/
+abbrev earlier : List String :=
+  ["text mirror, ES at 3b2bfb2, boe-a-1977-7445, every provision it holds a wording of: mandato, \
+    renovaci, renovar, reeleg, reelec, duraci, permanente, vacante",
+   "text mirror, ES at 3b2bfb2, boe-a-1977-7445, every provision it holds a wording of: cese, \
+    cesar, cesan, separaci, separad, remoci, removid, destitu, inamovib, suspen, sustitu"]
+
+/-- Whether an election after the first has the members that article 7.Tres mentions. -/
+def later : Blocker :=
+  .human dt1members "al finalizar el proceso electoral al que estas normas se refieren"
+    "Article 7 gives the Junta Electoral Central up to five Vocales named by Decreto once the \
+      candidatures are proclaimed, and they left when the first elections ended. The text does \
+      not say whether a later election, to which the Constitution applies the same rules, has \
+      such members again until it ends, or none."
 
 /-- The King appoints, by Real Decreto. -/
 def king : Step := .decision .headOfState
@@ -193,6 +278,55 @@ def king : Step := .decision .headOfState
 /-- The members serve until the new board takes office at the start of the next legislature,
 with no limit on serving again. -/
 def mandate : Tenure := { endsWith := some .lowerChamber }
+
+/-- Under the decree-law, the six members by right of another office: the President of the Supreme
+Court, who presides, the longest-serving permanent Counsellor of State and four presidents. -/
+def offices : Route :=
+  { seats := .determined (.exactly 6) [d6, d7offices]
+    appointment :=
+      { nominate := .notApplicable
+          "these members sit by right of another office: no one puts a name forward"
+          [d6, d7offices]
+        appoint := .notApplicable
+          "these members sit by right of another office: no one appoints them to the board"
+          [d6, d7offices]
+        confirm := .determined [] [d6, d7offices]
+        term := .noRule earlier [d6, d7offices, dt1]
+        remove := .noRule earlier [d17, d17own] } }
+
+/-- Under the decree-law, the five judges of the Supreme Court. -/
+def drawnJudges : Route :=
+  { seats := .determined (.exactly 5) [d7judges]
+    appointment :=
+      { nominate := .notApplicable "these members are drawn by lot: no one puts a name forward"
+          [d7lot]
+        appoint := .determined [.lot (.other "Presidente del Tribunal Supremo")] [d7lot, d7draw]
+        confirm := .determined [] [d7lot]
+        term := .noRule earlier [d7lot, dt1]
+        remove := .noRule earlier [d17, d17own] } }
+
+/-- Under the decree-law, the professor of a faculty of law in Madrid. -/
+def drawnProfessor : Route :=
+  { seats := .determined (.exactly 1) [d7professor]
+    appointment :=
+      { nominate := .notApplicable "this member is drawn by lot: no one puts a name forward"
+          [d7lot]
+        appoint := .determined [.lot (.other "Rector de la Universidad Complutense")]
+          [d7lot, d7draw]
+        confirm := .determined [] [d7lot]
+        term := .noRule earlier [d7lot, dt1]
+        remove := .noRule earlier [d17, d17own] } }
+
+/-- Under the decree-law, the members whom the Government names on the proposal of those who
+stand: up to five in the first elections, and in a later one a point left to a person. -/
+def proposed : Route :=
+  { seats := .undetermined [later]
+    appointment :=
+      { nominate := .determined (.only [.actor .parties]) [d7proposal]
+        appoint := .determined [.decision .cabinet] [d7decree, d7proposal]
+        confirm := .determined [] [d7decree, d7proposal]
+        term := .undetermined [later]
+        remove := .noRule earlier [d17, d17own] } }
 
 /-- The eight judges of the Supreme Court, in the wording of 21 June 1985. -/
 def judges : Route :=
@@ -241,7 +375,7 @@ def professorsy1991 : Route :=
         remove := .determined [] [l16] } }
 
 /-- The Constitution, with the earlier electoral rules: the electoral boards run the elections, and
-the article on the members of the central one is not in the mirror. -/
+the members of the central one come in four ways. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
                  stop := some { year := 1985, month := 6, day := 20 } }
@@ -249,12 +383,15 @@ def since1978 : Rule Local Answer :=
       { name := "congress-elections"
         summary := "The general elections to the Congress of Deputies, under the rules in force \
           before the Constitution."
-        basis := [t8, d5, dt1, d69, d14, d6, dt1members]
+        basis := [t8, d5, dt1, d69, d14, d6, d7offices, d7judges, d7professor, d7lot, d7draw,
+          d7decree, d7proposal, d17, d17own, dt1members]
         outcome := fun _ _ =>
           .determined
             { body := .determined .electionBody [t8, d5, dt1, d69]
-              routes := .undetermined [article7] }
-            [t8, d5, dt1, d69, d14, d6, dt1members] } }
+              routes := .determined [offices, drawnJudges, drawnProfessor, proposed]
+                [d6, d7offices, d7judges, d7professor, d7lot, d7decree, d14] }
+            [t8, d5, dt1, d69, d14, d6, d7offices, d7judges, d7professor, d7lot, d7draw, d7decree,
+              d7proposal, d17, d17own, dt1members] } }
 
 /-- The Organic Law on the General Electoral Regime, in its first wording. -/
 def since1985 : Rule Local Answer :=

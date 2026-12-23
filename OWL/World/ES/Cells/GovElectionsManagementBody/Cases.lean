@@ -23,25 +23,69 @@ theorem the_electoral_boards_run_them_from_the_constitution :
       some (.determined .electionBody [t8, d5, dt1, d69]) := by
   and_intros <;> rfl
 
-/-- Until the electoral law, how the members of the Junta Electoral Central are chosen is in
-article 7 of the decree-law, whose wording the mirror does not hold. It is the answer's only
-blocker. -/
-theorem the_members_are_a_gap_until_20_june_1985 :
-    (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.routes) =
-      some (.undetermined [article7]) ∧
-    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.routes) =
-      some (.undetermined [article7]) ∧
-    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [article7] ∧
-    isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
+/-- Under the decree-law the members come in four ways, on the Constitution's first day and on the
+last day before the electoral law. -/
+theorem four_routes_until_20_june_1985 :
+    (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.routes.value?) =
+      some (some [offices, drawnJudges, drawnProfessor, proposed]) ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map
+        (fun a => a.routes.value?.map (·.map (·.seats.value?))) =
+      some (some [some (.exactly 6), some (.exactly 5), some (.exactly 1), none]) := by
   and_intros <;> rfl
 
-/-- The whole answer under the decree-law, with what it cites. -/
-theorem whole_answer_under_the_decree :
-    (cell.standard { year := 1982, month := 10, day := 1 }).2 =
-      .determined
-        { body := .determined .electionBody [t8, d5, dt1, d69]
-          routes := .undetermined [article7] }
-        [t8, d5, dt1, d69, d14, d6, dt1members] := by
+/-- On 20 June 1985 the board has judges drawn before the President of the Supreme Court, and from
+21 June 1985 judges drawn by the General Council of the Judiciary and appointed by the King. -/
+theorem the_ways_change_on_21_june_1985 :
+    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map
+        (fun a => a.routes.value?.map (·.map (·.appointment.appoint.value?))) =
+      some (some [none, some [.lot (.other "Presidente del Tribunal Supremo")],
+        some [.lot (.other "Rector de la Universidad Complutense")],
+        some [.decision .cabinet]]) ∧
+    (cell.standard { year := 1985, month := 6, day := 21 }).2.value?.map
+        (fun a => a.routes.value?.map (·.map (·.appointment.appoint.value?))) =
+      some (some [some [.lot .judicialCouncil, .decision .headOfState],
+        some [.decision .headOfState]]) := by
+  and_intros <;> rfl
+
+/-- The President of the Supreme Court and five others sit by right of another office: no one
+puts them forward or appoints them. -/
+theorem six_members_sit_by_right_of_another_office :
+    offices.seats = .determined (.exactly 6) [d6, d7offices] ∧
+    offices.appointment.nominate = .notApplicable
+      "these members sit by right of another office: no one puts a name forward"
+      [d6, d7offices] ∧
+    offices.appointment.appoint = .notApplicable
+      "these members sit by right of another office: no one appoints them to the board"
+      [d6, d7offices] := by
+  and_intros <;> rfl
+
+/-- Those who stand in more than twenty-five districts propose the last members, and the
+Government names them. -/
+theorem the_parties_propose_and_the_government_names_under_the_decree :
+    proposed.appointment.nominate.value? = some (.only [.actor .parties]) ∧
+    proposed.appointment.appoint.value? = some [.decision .cabinet] ∧
+    proposed.appointment.confirm.value? = some [] := by
+  and_intros <;> rfl
+
+/-- Whether an election after the first has those members is left to a person, and nothing else
+stands in the way of the answer under the decree-law. -/
+theorem the_proposed_members_of_a_later_election_are_left_to_a_person :
+    proposed.seats = .undetermined [later] ∧
+    proposed.appointment.term = .undetermined [later] ∧
+    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [later, later] ∧
+    isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = false := by
+  and_intros <;> rfl
+
+/-- The decree-law sets the other members no term, and says no way to remove a member from the
+board. -/
+theorem no_term_and_no_way_to_remove_under_the_decree :
+    offices.appointment.term = .noRule earlier [d6, d7offices, dt1] ∧
+    drawnJudges.appointment.term = .noRule earlier [d7lot, dt1] ∧
+    drawnProfessor.appointment.term = .noRule earlier [d7lot, dt1] ∧
+    offices.appointment.remove = .noRule earlier [d17, d17own] ∧
+    drawnJudges.appointment.remove = .noRule earlier [d17, d17own] ∧
+    drawnProfessor.appointment.remove = .noRule earlier [d17, d17own] ∧
+    proposed.appointment.remove = .noRule earlier [d17, d17own] := by
   and_intros <;> rfl
 
 /-- From 21 June 1985 the electoral administration runs the elections. -/

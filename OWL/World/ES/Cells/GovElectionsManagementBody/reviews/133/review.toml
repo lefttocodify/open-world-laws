@@ -346,3 +346,15 @@ case = "r133_who_runs_the_elections_is_still_a_gap_on_20_june_1985"
 statement = "(Same.same (cell.standard r133old).2 (.undetermined [r133gap]) || (cell.standard r133old).2.value?.map (fun a => Same.same a.body (.undetermined [r133gap])) == some true) = true"
 reason = "The text mirror now holds the Real Decreto-ley 20/1977 as first published. Its article 5.Uno gives the electoral organisation to the electoral boards, which its first transitional provision makes permanent bodies until the law says otherwise, so on 20 June 1985 the cell answers that an election body runs the elections."
 pull_request = 298
+
+[[superseded]]
+case = "r133_how_the_members_come_waits_for_the_decree_law_on_the_first_day"
+statement = "(Same.same (cell.standard r133first).2 (.undetermined [r133gap]) || (cell.standard r133first).2.value?.map (fun a => Same.outcomesBy Same.sets a.routes (.undetermined [r133gap])) == some true) = true"
+reason = "The text mirror now holds article 7 of the Real Decreto-ley 20/1977 in its corrected wording. It names the Vocales of the Junta Electoral Central and says how they come, so on 29 December 1978 the cell gives four routes, and only whether an election after the first has the Vocales of its third paragraph is left to a person."
+pull_request = 354
+
+[[superseded]]
+case = "r133_how_the_members_come_is_still_a_gap_on_20_june_1985"
+statement = "(Same.same (cell.standard r133old).2 (.undetermined [r133gap]) || (cell.standard r133old).2.value?.map (fun a => Same.outcomesBy Same.sets a.routes (.undetermined [r133gap])) == some true) = true"
+reason = "The text mirror now holds article 7 of the Real Decreto-ley 20/1977 in its corrected wording. It names the Vocales of the Junta Electoral Central and says how they come, so on 20 June 1985 the cell gives four routes, and only whether an election after the first has the Vocales of its third paragraph is left to a person."
+pull_request = 354
