@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.elections.electoral-system",
   "level": "L1",
-  "revision": 2,
-  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
-  "last_checked": "2026-12-23T08:06:36Z",
+  "revision": 3,
+  "texts_commit": "3b2bfb20d51730f088921c19476f15d78bf01079",
+  "last_checked": "2026-12-23T16:50:29Z",
   "review_due": null,
   "revisions": [
     {
@@ -152,6 +152,99 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "7b274c7ec43ba812567c01e3598e7e46ab99a773",
+      "merged_at": "2026-12-23T16:50:29Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "From 29 December 1978 to 20 June 1985, a gap filled from a text now in the mirror:\n\n| Part | Seats | Formula | Each district | Threshold |\n| --- | --- | --- | --- | --- |\n| The provinces | 348 | d'Hondt (20.Cuatro c) | from 3 to 33 (19.Tres) | 3 per cent of the valid votes in the district (20.Cuatro b) |\n| Ceuta and Melilla | 2 | the most votes (20.Siete) | 1 | none |\n\nFrom 21 June 1985 no answer changes. The two versions now differ only in the provinces' magnitude: the electoral law sets a least of two and no most.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1977-7445/articulo-19",
+          "version": "1977-03-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T16:49:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1977-7445/articulo-20",
+          "version": "1977-04-20",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T16:49:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1977-7445/articulo-69",
+          "version": "1977-03-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T16:49:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-68",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/disposicion-transitoria-octava",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-11672/acientosesentaydos",
+          "version": "1985-06-21",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:01Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-11672/acientosesentaytres",
+          "version": "1985-06-21",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:01Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-11672/acientosesentayuno",
+          "version": "1985-06-21",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:01Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -177,6 +270,19 @@
       "revision": 2,
       "commit": "4b9750127bcbb9d8935ab1f6689ae96f93b6f3ed",
       "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-23",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "7b274c7ec43ba812567c01e3598e7e46ab99a773",
+      "agent": "Claude Code",
       "model": "Claude Opus 5.6",
       "date": "2026-12-23",
       "withdrawn": null
