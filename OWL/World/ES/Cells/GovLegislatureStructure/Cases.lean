@@ -57,13 +57,14 @@ theorem two_chambers_of_four_years_from_29_december_1978 :
       some (some (some { term := some { count := 4, unit := .year } })) := by
   and_intros <;> rfl
 
-/-- Until the electoral law, the number of Deputies is in the rules in force before the
-Constitution, which the text mirror does not hold. -/
-theorem the_deputies_are_a_gap_until_20_june_1985 :
+/-- From the Constitution's first day the Congress has 350 Deputies: those that article 19 of the
+Real Decreto-ley 20/1977 gives the provinces, Ceuta and Melilla. The Senate's seats leave the answer
+open. -/
+theorem three_hundred_and_fifty_deputies_from_29_december_1978 :
     (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.lower.seats) =
-      some (.undetermined [decree]) ∧
+      some (.determined (.exactly 350) [c68seats, cdt8, d19, d19seats, d19cities]) ∧
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.lower.seats) =
-      some (.undetermined [decree]) ∧
+      some (.determined (.exactly 350) [c68seats, cdt8, d19, d19seats, d19cities]) ∧
     isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
   and_intros <;> rfl
 
@@ -76,12 +77,12 @@ theorem three_hundred_and_fifty_deputies_from_21_june_1985 :
   and_intros <;> rfl
 
 /-- The Senate's size turns on which provinces and Communities there are and on the Communities'
-populations, by the census of article 165.4 from 21 June 1985; before then the rules in force
-before the Constitution also stand in the way. -/
+populations, by the census of article 165.4 from 21 June 1985; before then, on which of the
+provinces are the island provinces, since the Real Decreto-ley 20/1977 names the provinces. -/
 theorem the_senators_turn_on_the_provinces_and_the_communities :
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map
       (·.upper.value?.map (·.seats)) =
-      some (some (.undetermined [decree, provinces, statutes, inhabitants])) ∧
+      some (some (.undetermined [islandProvinces, statutes, inhabitants])) ∧
     (cell.standard { year := 1985, month := 6, day := 21 }).2.value?.map
       (·.upper.value?.map (·.seats)) = some (some (.undetermined [provinces, statutes, census])) ∧
     (cell.standard day2026).2.value?.map (·.upper.value?.map (·.seats)) =
@@ -117,16 +118,17 @@ theorem the_standard_answer_is_the_same_on_each_side_of_each_new_version :
   and_intros <;> rfl
 
 /-- Until 15 June 1981 the chambers that approved the Constitution hold the functions of the
-Congress and the Senate: their seats rest on the rules they were made up under, which the cell has
-not read, and their term on a last day, which a tenure cannot write. From 16 June 1981 the fact
-changes nothing. -/
+Congress and the Senate: their seats rest on the law for the political reform, which the text mirror
+does not hold, and the Senate's on which are the island provinces too, and their term on a last day,
+which a tenure cannot write. From 16 June 1981 the fact changes nothing. -/
 theorem the_chambers_that_approved_the_constitution_until_15_june_1981 :
     (cell.fire { year := 1978, month := 12, day := 29 } constituentFacts).1 =
       "constituent-chambers" ∧
     (cell.fire { year := 1978, month := 12, day := 29 } constituentFacts).2.value?.map
-      (·.lower.seats) = some (.undetermined [earlier]) ∧
+      (·.lower.seats) = some (.undetermined [reform]) ∧
     (cell.fire { year := 1978, month := 12, day := 29 } constituentFacts).2.value?.map
-      (·.upper.value?.map (·.seats)) = some (some (.undetermined [earlier])) ∧
+      (·.upper.value?.map (·.seats)) =
+        some (some (.undetermined [reform, islandProvinces])) ∧
     lowerTerm { year := 1978, month := 12, day := 29 } constituentFacts =
       some (.undetermined [mandate]) ∧
     upperTerm { year := 1978, month := 12, day := 29 } constituentFacts =
@@ -172,7 +174,7 @@ theorem every_class_has_its_branch_from_29_december_1978_to_15_june_1981 :
     lowerTerm { year := 1978, month := 12, day := 29 } designatedFacts = some deputies ∧
     (cell.fire { year := 1978, month := 12, day := 29 } designatedFacts).2.value?.map
       (·.upper.value?.map (·.seats)) =
-      some (some (.undetermined [decree, provinces, statutes, inhabitants])) ∧
+      some (some (.undetermined [islandProvinces, statutes, inhabitants])) ∧
     (cell.fire { year := 1978, month := 12, day := 29 } deputationFacts).1 =
       "permanent-deputation" ∧
     lowerTerm { year := 1978, month := 12, day := 29 } deputationFacts =
@@ -180,7 +182,7 @@ theorem every_class_has_its_branch_from_29_december_1978_to_15_june_1981 :
     upperTerm { year := 1978, month := 12, day := 29 } deputationFacts =
       some (some (.undetermined [holdover])) ∧
     (cell.fire { year := 1978, month := 12, day := 29 } deputationFacts).2.value?.map
-      (·.lower.seats) = some (.undetermined [decree]) ∧
+      (·.lower.seats.value?) = some (some (.exactly 350)) ∧
     (cell.fire { year := 1981, month := 6, day := 15 } bothFacts).1 = "designated-senator" ∧
     lowerTerm { year := 1981, month := 6, day := 15 } bothFacts =
       some (.undetermined [holdover]) ∧
@@ -202,7 +204,7 @@ theorem every_class_has_its_branch_from_16_june_1981_to_23_february_1982 :
     lowerTerm { year := 1981, month := 6, day := 16 } designatedFacts = some deputies ∧
     (cell.fire { year := 1981, month := 6, day := 16 } designatedFacts).2.value?.map
       (·.upper.value?.map (·.seats)) =
-      some (some (.undetermined [decree, provinces, statutes, inhabitants])) ∧
+      some (some (.undetermined [islandProvinces, statutes, inhabitants])) ∧
     (cell.fire { year := 1981, month := 6, day := 16 } deputationFacts).1 =
       "permanent-deputation" ∧
     lowerTerm { year := 1981, month := 6, day := 16 } deputationFacts =
@@ -210,7 +212,7 @@ theorem every_class_has_its_branch_from_16_june_1981_to_23_february_1982 :
     upperTerm { year := 1981, month := 6, day := 16 } deputationFacts =
       some (some (.undetermined [holdover])) ∧
     (cell.fire { year := 1981, month := 6, day := 16 } deputationFacts).2.value?.map
-      (·.lower.seats) = some (.undetermined [decree]) ∧
+      (·.lower.seats.value?) = some (some (.exactly 350)) ∧
     (cell.fire { year := 1982, month := 2, day := 23 } bothFacts).1 = "designated-senator" ∧
     lowerTerm { year := 1982, month := 2, day := 23 } bothFacts =
       some (.undetermined [holdover]) ∧
@@ -232,7 +234,7 @@ theorem every_class_has_its_branch_from_24_february_1982_to_20_june_1985 :
     lowerTerm { year := 1982, month := 2, day := 24 } designatedFacts = some deputies ∧
     (cell.fire { year := 1982, month := 2, day := 24 } designatedFacts).2.value?.map
       (·.upper.value?.map (·.seats)) =
-      some (some (.undetermined [decree, provinces, statutes, inhabitants])) ∧
+      some (some (.undetermined [islandProvinces, statutes, inhabitants])) ∧
     (cell.fire { year := 1982, month := 2, day := 24 } deputationFacts).1 =
       "permanent-deputation" ∧
     lowerTerm { year := 1982, month := 2, day := 24 } deputationFacts =
@@ -240,7 +242,7 @@ theorem every_class_has_its_branch_from_24_february_1982_to_20_june_1985 :
     upperTerm { year := 1982, month := 2, day := 24 } deputationFacts =
       some (some (.undetermined [holdover])) ∧
     (cell.fire { year := 1982, month := 2, day := 24 } deputationFacts).2.value?.map
-      (·.lower.seats) = some (.undetermined [decree]) ∧
+      (·.lower.seats.value?) = some (some (.exactly 350)) ∧
     (cell.fire { year := 1985, month := 6, day := 20 } bothFacts).1 = "designated-senator" ∧
     lowerTerm { year := 1985, month := 6, day := 20 } bothFacts =
       some (.undetermined [holdover]) ∧

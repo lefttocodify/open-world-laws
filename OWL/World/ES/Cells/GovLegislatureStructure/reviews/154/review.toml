@@ -308,3 +308,15 @@ provision = "boe-a-1994-10830/articulo-46"
 version = "1994-05-10"
 found_by = "reviewer"
 why = "It fills the vacancies of the Senate's Diputación Permanente; it does not bear on seats or terms, and the cell's notes do not name it."
+
+[[superseded]]
+case = "r154_congress_is_from_300_to_400_on_29_december_1978_where_given"
+statement = "r154unless r154first r154range = true"
+reason = "The case takes the number of Diputados, where the cell gives one, to be the range from 300 to 400. The text mirror now holds the Real Decreto-ley 20/1977 as first published, whose article 19 gives each province its Diputados and Ceuta and Melilla one each, so on 29 December 1978 the cell gives exactly 350."
+pull_request = 306
+
+[[superseded]]
+case = "r154_congress_is_from_300_to_400_on_20_june_1985_where_given"
+statement = "r154unless r154old r154range = true"
+reason = "The case takes the number of Diputados, where the cell gives one, to be the range from 300 to 400. The text mirror now holds the Real Decreto-ley 20/1977 as first published, whose article 19 gives each province its Diputados and Ceuta and Melilla one each, so on 20 June 1985 the cell gives exactly 350."
+pull_request = 306
