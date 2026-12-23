@@ -31,20 +31,20 @@ hereditary monarch. -/
 theorem question_does_not_apply_on_the_day_of_publication :
     Same.same (cell.standard r65first).2
       (.notApplicable "The head of state is a hereditary monarch." [r65crown]) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Articles 56 and 57 have one wording in the mirror, in force from 29 December 1978, so the
 question still does not apply in December 2026. A later text can end this. -/
 theorem question_does_not_apply_in_december_2026 :
     Same.same (cell.standard r65late).2
       (.notApplicable "The head of state is a hereditary monarch." [r65crown]) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No provision gives the King a term or says how many times one person may reign, so the cell
 gives no term and no limit. -/
 theorem no_term_and_no_limit_are_given :
     (cell.standard r65first).2.value? = none ∧ (cell.standard r65late).2.value? = none := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Nothing stands in the way of the answer: no blocker, no gap, no missing fact and no point
 left to a person, on the first day as in December 2026. -/
@@ -52,7 +52,7 @@ theorem nothing_stands_in_the_way :
     (cell.standard r65first).2.stops = [] ∧ (cell.standard r65late).2.stops = [] ∧
     isPartial (cell.standard r65first).2 = false ∧ isPartial (cell.standard r65late).2 = false ∧
     humanPoints (cell.standard r65first).2 = [] ∧ humanPoints (cell.standard r65late).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The answer is not that no written rule fixes a term. The text makes the Crown hereditary, and
 the topic keeps "no rule" for an office whose term no text fixes, apart from a hereditary one. -/
@@ -60,7 +60,7 @@ theorem a_hereditary_crown_is_not_a_missing_rule :
     Same.same (cell.standard r65late).2
       (.noRule ["text mirror, ES at f0969ee, every snapshot: mandato, años, período"] []) =
       false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The final provision brings the Constitution into force on the day it is published, which the
 mirror dates 29 December 1978. The day before is outside what the cell covers, and the day itself
@@ -79,13 +79,13 @@ theorem later_wordings_leave_the_answer_as_it_was :
     cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r65first ∧
     cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r65first ∧
     cell.standard r65late = cell.standard r65first := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The cell's rule turns on no fact of its own, so the answer in the cell's own terms is the
 answer to the standard question. -/
 theorem no_local_fact_changes_the_answer :
     cell.fire r65first {} = cell.standard r65first ∧
     cell.fire r65late {} = cell.standard r65late := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovHeadOfStateTermLimit

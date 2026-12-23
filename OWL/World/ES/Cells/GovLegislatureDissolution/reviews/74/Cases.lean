@@ -30,7 +30,7 @@ theorem the_year_runs_from_the_last_dissolution :
       bs.any (fun b => Same.same b (.afterDissolution { count := 12, unit := .month })) &&
       !(bs.any (fun b => Same.same b (.afterElection { count := 1, unit := .year }))))) =
       some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 115.1: the President of the Government may propose the dissolution, and the King
 decrees it. The text puts the proposal under the President's sole responsibility and names no
@@ -41,7 +41,7 @@ theorem president_proposes_and_king_decrees :
         w.steps.any (fun s => Same.same s (.initiative [.actor .headOfGovernment])) &&
         w.steps.any (fun s => Same.same s (.decision .headOfState))))) =
       some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 115.1 in full: «previa deliberación del Consejo de Ministros», the President
 proposes, and the King decrees. The cabinet deliberates first and does not decide, since the
@@ -59,7 +59,7 @@ theorem cabinet_deliberates_before_the_proposal :
         { ground := .discretion
           steps := [.consultation .cabinet, .initiative [.actor .headOfGovernment],
             .decision .headOfState] }))) = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 99.5: if no candidate has won the confidence of the Congress two months after the
 first vote of investiture, the King dissolves both chambers. The ground is stated, the King
@@ -71,7 +71,7 @@ theorem king_dissolves_when_no_candidate_wins_confidence :
         !(w.steps.any (fun s => Same.same s (.vote .lowerChamber [r74twoThirds]))) &&
         !(w.steps.any (fun s => Same.same s (.vote .upperChamber [r74twoThirds])))))) =
       some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 168.1: when a total revision of the Constitution, or a partial one of the parts it
 names, is proposed, each chamber approves the principle by a majority of two thirds, and the
@@ -84,7 +84,7 @@ theorem revision_is_voted_by_two_thirds_of_each_chamber :
         w.steps.any (fun s => Same.same s (.vote .lowerChamber [r74twoThirds])) &&
         w.steps.any (fun s => Same.same s (.vote .upperChamber [r74twoThirds]))))) =
       some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The text gives three ways and no more: articles 115.1, 99.5 and 168.1. One is at discretion
 and two are on a stated ground, in whatever order the cell lists them. The end of the four years
@@ -103,7 +103,7 @@ first day as in December 2026. -/
 theorem dissolution_answer_leaves_nothing_open :
     isPartial (cell.standard r74first).2 = false ∧ humanPoints (cell.standard r74first).2 = [] ∧
     isPartial (cell.standard r74late).2 = false ∧ humanPoints (cell.standard r74late).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The final provision brings the Constitution into force on the day it is published, which the
 mirror dates 29 December 1978. The day before is outside what the cell covers, and the day itself
@@ -118,6 +118,6 @@ answer to the standard question. -/
 theorem no_fact_of_the_cell_changes_the_answer :
     cell.fire r74first {} = cell.standard r74first ∧
     cell.fire r74late {} = cell.standard r74late := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovLegislatureDissolution

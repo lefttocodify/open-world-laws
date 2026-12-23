@@ -50,7 +50,7 @@ theorem the_senate_is_filled_two_ways :
           [{ seats := .undetermined [statutes, census], selection := .indirect .regions },
             { seats := .undetermined [provinces], selection := .direct }] [c69designated] }) =
       some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Until the electoral law, the Senators the voters elect also turn on the rules in force before
 the Constitution, and those the Communities designate on their inhabitants. -/
@@ -72,7 +72,7 @@ theorem designated_by_an_assembly_not_appointed :
             { seats := .undetermined [statutes, census], selection := .appointed .regions }]
           [c69designated] }) = some false ∧
     humanPoints (cell.standard day2026).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem day_before_coverage_is_a_gap :

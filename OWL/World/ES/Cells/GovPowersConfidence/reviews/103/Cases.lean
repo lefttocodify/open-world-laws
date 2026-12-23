@@ -64,7 +64,7 @@ theorem a_tenth_moves_five_days_pass_and_a_majority_of_all_deputies_adopts :
           .wait { count := 5, unit := .unqualifiedDay },
           .vote .lowerChamber [r103majority] ]
         [r103vote])) = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 113.3 says «cinco días» and no more. The Constitution gives no rule for counting its
 periods of days, and the rule of the Standing Orders (article 90.1, «días hábiles») is for the
@@ -89,7 +89,7 @@ theorem five_days_are_neither_calendar_nor_working_days :
           .wait { count := 5, unit := .workingDay 6 },
           .vote .lowerChamber [r103majority] ]
         [r103vote])) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 114.2: the candidate the motion names «se entenderá investido de la confianza de la
 Cámara» and the King appoints that candidate. The motion names the successor, on the first day,
@@ -98,7 +98,7 @@ theorem adopted_motion_puts_its_candidate_in_office :
     (cell.standard r103first).2.value?.map (·.follows.value?) = some (some .successor) ∧
     (cell.standard r103early).2.value?.map (·.follows.value?) = some (some .successor) ∧
     (cell.standard r103late).2.value?.map (·.follows.value?) = some (some .successor) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A bare resignation is what article 114.1 gives for a question of confidence that is lost,
 which the topic leaves out, and article 115.2 bars a proposal to dissolve while a motion of
@@ -113,7 +113,7 @@ theorem adopted_motion_is_neither_bare_resignation_nor_dissolution :
       (.determined .resign [r103successor])) = some false ∧
     (cell.standard r103early).2.value?.map (fun a => Same.same a.follows
       (.determined .resignOrDissolve [r103successor])) = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Articles 113.2 and 113.3 are in the Constitution's first wording: before the Standing Orders
 of 1982, on the first day and in 1980, the motion already has the tenth of the deputies as its
@@ -128,7 +128,7 @@ theorem tenth_and_five_days_come_from_the_constitution_alone :
       s.any (fun x => Same.same x (.initiative [.members .lowerChamber (.share r103tenth)])) &&
       s.any (fun x => Same.same x (.wait { count := 5, unit := .unqualifiedDay }))) =
         some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Constitution was published and came into force on 29 December 1978. The day before is
 outside the cell, and the first day is not. -/
@@ -146,7 +146,7 @@ theorem senate_and_king_take_no_step_in_the_motion :
       s.any (fun x => Same.same x (.vote .upperChamber [r103majority])) ||
       s.any (fun x => Same.same x (.vote .legislature [r103majority])) ||
       s.any (fun x => Same.same x (.decision .headOfState))) = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 177.5 of the Standing Orders of the Congress, which the mirror holds from 24 February
 1982: «el voto favorable de la mayoría absoluta de los miembros del Congreso de los Diputados».
@@ -158,7 +158,7 @@ theorem standing_orders_count_the_majority_over_all_deputies :
       (·.motion.value?.map fun s =>
         s.any (fun x => Same.same x (.vote .lowerChamber [r103majority]))) =
           some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A majority of the deputies present is the rule for other decisions (Constitution,
 article 79.2), and not the majority that adopts the motion in 2026. -/
@@ -168,13 +168,13 @@ theorem majority_of_those_present_does_not_adopt :
         (.vote .lowerChamber
           [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }])))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2026 the text settles the whole answer: nothing in it is left open or to a person. -/
 theorem censure_answer_in_2026_leaves_nothing_open :
     isPartial (cell.standard r103late).2 = false ∧
     humanPoints (cell.standard r103late).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The whole answer in 2026, both parts at once. -/
 theorem whole_answer_in_2026_is_a_constructive_motion :
@@ -185,6 +185,6 @@ theorem whole_answer_in_2026_is_a_constructive_motion :
             .vote .lowerChamber [r103majority] ]
           [r103vote]
         follows := .determined .successor [r103successor] }) = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovPowersConfidence

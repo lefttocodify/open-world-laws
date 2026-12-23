@@ -100,7 +100,7 @@ def r129tenure : Tenure :=
 /-- The day before the Constitution was published is outside the cell's coverage. -/
 theorem eve_of_the_constitution_is_before_the_cell :
     (cell.standard r129eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- Article 124.4 of the Constitution: «El Fiscal General del Estado será nombrado por el Rey, a
 propuesta del Gobierno, oído el Consejo General del Poder Judicial.» On the Constitution's first
@@ -108,14 +108,14 @@ day only the Government puts a name forward. -/
 theorem government_alone_proposes_from_the_constitution :
     (cell.standard r129first).2.value?.map (·.appointment.nominate.value?) =
       some (some (.only [.actor .cabinet])) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same words: the Council is heard and the King appoints, and no text sets how the
 Government settles its proposal. -/
 theorem council_is_heard_and_the_king_appoints_from_the_constitution :
     (cell.standard r129first).2.value?.map (·.appointment.appoint.value?) =
       some (some r129appointing) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 124 of the Constitution says nothing of a term or of removal, and the Statute of 1926
 was then in force, which the mirror does not hold: on the first day each is a gap. -/
@@ -124,7 +124,7 @@ theorem term_and_removal_wait_for_the_old_statute :
       Same.same a.appointment.term (.undetermined [r129gap]) &&
       Same.same a.appointment.remove (.undetermined [r129gap]))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Nor does article 124 say who may instruct the holder: on the first day each list of
 instructions is a gap. -/
@@ -133,7 +133,7 @@ theorem instructions_wait_for_the_old_statute :
       Same.outcomesBy Same.sets a.inCase (.undetermined [r129gap]) &&
       Same.outcomesBy Same.sets a.general (.undetermined [r129gap]))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the mirror holds the Organic Statute from, 1 February 1982, the term and the
 removal are still gaps, and the appointment is still the Constitution's. -/
@@ -144,7 +144,7 @@ theorem nothing_changes_before_the_organic_statute :
       = some true ∧
     (cell.standard r129old).2.value?.map (·.appointment.appoint.value?) =
       some (some r129appointing) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 2 February 1982 the Organic Statute is held, and it writes no term: neither its article
 29 nor its article 31, in their first wordings, says how long the holder serves. -/
@@ -155,7 +155,7 @@ theorem first_wording_writes_no_term :
     (cell.standard r129middle).2.value?.map (fun a =>
       Same.same a.appointment.term (.noRule ["term"] []))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 29.1 of the Organic Statute, first wording: «El Fiscal General del Estado será
 nombrado y cesado por el Rey, a propuesta del Gobierno, oído previamente el Consejo General del
@@ -165,14 +165,14 @@ theorem king_removes_at_will_under_the_first_wording :
       = some (some true) ∧
     (cell.standard r129middle).2.value?.map (·.appointment.remove.value?.map (·.any r129dismisses))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The first wording states no cause and no other way: every way to remove is the King's, for
 any reason. -/
 theorem no_removal_for_cause_under_the_first_wording :
     (cell.standard r129middle).2.value?.map (·.appointment.remove.value?.map (·.all r129dismisses))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same sentence, read by its words: «oído previamente el Consejo General del Poder
 Judicial» stands after «nombrado y cesado», so the Council is heard before a removal as before an
@@ -181,7 +181,7 @@ theorem council_is_heard_before_a_removal_under_the_first_wording :
     (cell.standard r129middle).2.value?.map (·.appointment.remove.value?.map
       (·.any (fun r => r129consulted.any (fun k => Same.same r k))))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 29.1 of the Organic Statute keeps the Constitution's appointment: the Government
 proposes, the Council is heard and the King appoints, and no other body must approve. -/
@@ -192,7 +192,7 @@ theorem organic_statute_keeps_the_appointment :
       some (some r129appointing) ∧
     (cell.standard r129statute).2.value?.map (·.appointment.confirm.value?) =
       some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 55 of the Organic Statute: «Tampoco podrá recibir ningún miembro del Ministerio
 Fiscal órdenes o indicaciones relativas al modo de cumplir sus funciones más que de sus
@@ -204,7 +204,7 @@ From 2 February 1982 no one outside the service may instruct the holder in a cas
 theorem nobody_instructs_in_a_case_from_the_organic_statute :
     (cell.standard r129statute).2.value?.map (·.inCase.value?) = some (some []) ∧
     (cell.standard r129middle).2.value?.map (·.inCase.value?) = some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 28 of the Organic Statute, first wording: «Cuando se trate del Fiscal General del
 Estado resolverá el Ministro de Justicia.» A ruling on whether the holder must abstain is not an
@@ -214,14 +214,14 @@ theorem minister_who_rules_on_abstention_does_not_instruct :
       = some (some false) ∧
     (cell.standard r129middle).2.value?.map (·.general.value?.map (·.any (fun a => a == .minister)))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 55 by the same words: under the first wording no one outside the service may give
 the holder general instructions either. -/
 theorem nobody_instructs_in_general_under_the_first_wording :
     (cell.standard r129statute).2.value?.map (·.general.value?) = some (some []) ∧
     (cell.standard r129middle).2.value?.map (·.general.value?) = some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On 10 October 2007, the last day of the first wording of articles 29 and 31, there is still
 no term written and the King still removes for any reason. -/
@@ -231,7 +231,7 @@ theorem first_wording_lasts_until_10_october_2007 :
       = some true ∧
     (cell.standard r129before).2.value?.map (·.appointment.remove.value?.map (·.all r129dismisses))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 31.1 of the Organic Statute, wording of 2007: «El mandato del Fiscal General del
 Estado tendrá una duración de cuatro años.» From 11 October 2007 the term is four years. -/
@@ -239,7 +239,7 @@ theorem mandate_lasts_four_years_from_11_october_2007 :
     (cell.standard r129reform).2.value?.map (·.appointment.term.value?.map (fun t =>
       Same.same t.term (some { count := 4, unit := .year })))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 31.2, wording of 2007: «El mandato del Fiscal General del Estado no podrá ser
 renovado, excepto en los supuestos en que el titular hubiera ostentado el cargo durante un
@@ -248,7 +248,7 @@ theorem mandate_is_not_renewed_from_11_october_2007 :
     (cell.standard r129reform).2.value?.map (·.appointment.term.value?.map (fun t =>
       t.limit == .total 1))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 31.1 e), wording of 2007: the holder leaves «cuando cese el Gobierno que lo hubiera
 propuesto». The Government's end ends the mandate. -/
@@ -256,14 +256,14 @@ theorem mandate_ends_with_the_government_that_proposed :
     (cell.standard r129reform).2.value?.map (·.appointment.term.value?.map (fun t =>
       t.endsWith == some .cabinet))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2026 the tenure is those three and nothing else: no age at which to leave. -/
 theorem tenure_in_2026_is_four_years_once_ending_with_the_government :
     (cell.standard r129late).2.value?.map (·.appointment.term.value?.map (fun t =>
       Same.same t r129tenure))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 31.1 and 31.3, wording of 2007: «Antes de que concluya dicho mandato únicamente podrá
 cesar por los siguientes motivos», and «La existencia de las causas de cese mencionadas en los
@@ -275,7 +275,7 @@ theorem r129_cause_found_by_the_council_of_ministers_ends_the_mandate :
       = some (some true) ∧
     (cell.standard r129late).2.value?.map (·.appointment.remove.value?.map (·.any r129ousts))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same words, «únicamente»: from 11 October 2007 no way to remove is open to any reason,
 and the wording of 2007 of article 29.1 no longer says «cesado». -/
@@ -284,7 +284,7 @@ theorem no_removal_at_will_from_11_october_2007 :
       = some (some true) ∧
     (cell.standard r129late).2.value?.map (·.appointment.remove.value?.map (·.all r129ousts))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 29.2 of the Organic Statute, wording of 2007, has the Government tell the Congress
 of its proposal «a fin de que pueda disponer la comparecencia de la persona elegida ante la
@@ -298,13 +298,13 @@ theorem appointment_in_2026_is_still_the_constitutions :
       some (some r129appointing) ∧
     (cell.standard r129late).2.value?.map (·.appointment.confirm.value?) =
       some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Articles 8 and 55 of the Organic Statute have one wording each: in 2026 no one outside the
 service may instruct the holder in a case. -/
 theorem nobody_instructs_in_a_case_in_2026 :
     (cell.standard r129late).2.value?.map (·.inCase.value?) = some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2026 no Minister and no President of the Government may give the holder general
 instructions. The case does not say whether the Government is in the list: article 13.3, in its
@@ -313,7 +313,7 @@ directrices de política exterior emanadas del Gobierno». -/
 theorem nobody_but_at_most_the_government_instructs_in_general_in_2026 :
     (cell.standard r129late).2.value?.map (·.general.value?.map (·.all (fun a => a == .cabinet)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The wording of 6 August 2024 of article 29.1 adds who may not be proposed, and that of
 article 28 how the holder's abstention is decided. Neither changes a part of the answer: that
@@ -322,6 +322,6 @@ theorem wording_of_2024_changes_no_part_of_the_answer :
     (cell.standard r129sixth).2.value?.map (fun a =>
       (cell.standard r129fifth).2.value?.map (fun b => Same.same a b))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovProsecutionChief

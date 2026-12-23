@@ -592,7 +592,7 @@ def committeeVote : Step :=
 
 ## Cases
 
-A case is a theorem in `Cases.lean`, about what the cell answers, proved `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation or a disjunction, `by decide` or `by decide +kernel` ([lint.md](lint.md) says why). Reviews merged before `and_intros <;> rfl` keep their proofs by `decide`, as the one quoted [below](#a-review) does. Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
+A case is a theorem in `Cases.lean`, about what the cell answers, proved `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation or a disjunction, `by decide` or `by decide +kernel` ([lint.md](lint.md) says why). Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
 
 ```lean
 /-- A day in June 2026. -/
@@ -643,7 +643,7 @@ The review's `Cases.lean` is in the cell's namespace and imports the cell's `Enc
 theorem rate_when_the_act_begins :
     (cell.answer { year := 2026, month := 1, day := 1 } standardWorker).value? =
       some { rate := { amount := { minor := 1250, currency := "ZZD" }, per := .hour } } := by
-  decide
+  and_intros <;> rfl
 -- …
 /-- Section 4 does not apply to an agricultural worker, so an agricultural apprentice's minimum
 wage is left to the board as well: the answer is any agricultural worker's. -/
@@ -652,7 +652,7 @@ theorem board_sets_an_agricultural_apprentice_rate :
       { apprentice := true, sector := .agriculture }).2 =
     (cell.fire { year := 2027, month := 3, day := 15 }
       { apprentice := false, sector := .agriculture }).2 := by
-  decide +kernel
+  and_intros <;> rfl
 ```
 
 A case the encoding fails is a mismatch, and `review.toml` records it with how it ended. This one was withdrawn, so it left `Cases.lean`. From `OWL/World/ZZ/Cells/LaborMinimumWage/reviews/1/review.toml`:

@@ -51,12 +51,12 @@ def r179last : Date := { year := 2026, month := 12, day := 31 }
 mirror. The day before is outside it. -/
 theorem r179_day_before_the_statute_is_outside :
     (cell.standard r179eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- The first day is inside the cell. -/
 theorem r179_first_day_of_the_statute_is_inside :
     ((cell.standard r179first).1 == "outside-coverage") = false := by
-  decide
+  and_intros <;> rfl
 
 /-- Article 38.1 of the Workers' Statute: «El periodo de vacaciones anuales retribuidas, no
 sustituible por compensación económica, será el pactado en convenio colectivo o contrato
@@ -64,50 +64,50 @@ individual. En ningún caso la duración será inferior a treinta días naturale
 worker has thirty calendar days on the first day. -/
 theorem r179_thirty_calendar_days_on_the_first_day :
     r179is r179first standardWorker r179thirty = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The text counts «días naturales», calendar days: the answer on the first day is in days
 and not in working days or weeks. -/
 theorem r179_leave_is_counted_in_calendar_days :
     ((cell.answer r179first standardWorker).value?.map (fun a => a.leave.unit == .day)
       == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The figure is thirty. -/
 theorem r179_leave_is_thirty_of_its_unit :
     ((cell.answer r179first standardWorker).value?.map (fun a => a.leave.count == 30)
       == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 38 has one wording. The standard worker has thirty calendar days in 2020. -/
 theorem r179_thirty_calendar_days_in_2020 :
     r179is r179mid standardWorker r179thirty = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The standard worker has thirty calendar days at the end of 2026. -/
 theorem r179_thirty_calendar_days_at_the_end_of_2026 :
     r179is r179last standardWorker r179thirty = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- «En ningún caso»: article 38.1 gives one least length for every worker, and no provision
 found gives a worker under 18 another. -/
 theorem r179_a_worker_of_17_gets_the_same :
     r179same r179first r179minor = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No provision found gives an older worker another length. -/
 theorem r179_a_worker_of_64_gets_the_same :
     r179same r179first r179older = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No provision found gives more leave for longer service. -/
 theorem r179_twenty_years_of_service_get_the_same :
     r179same r179first r179long = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Calendar days do not turn on the days worked in a week. -/
 theorem r179_six_days_a_week_get_the_same :
     r179same r179first r179six = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.LaborAnnualLeave

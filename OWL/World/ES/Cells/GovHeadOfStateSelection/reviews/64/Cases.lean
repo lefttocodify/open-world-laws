@@ -31,13 +31,13 @@ def r64crown : Cite :=
 and the Crown passes by birth (article 57.1). -/
 theorem crown_by_birth_on_the_day_of_publication :
     (cell.standard r64first).2.value?.map (·.method.value?) = some (some .hereditary) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Articles 56 and 57 have one wording in the mirror, in force from 29 December 1978, so the
 Crown still passes by birth in December 2026. A later text can end this. -/
 theorem crown_by_birth_in_december_2026 :
     (cell.standard r64late).2.value?.map (·.method.value?) = some (some .hereditary) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No one puts a candidate forward for an office that passes by birth: the topic makes
 nomination not applicable, citing the text that settles the succession. -/
@@ -45,7 +45,7 @@ theorem no_one_puts_an_heir_forward :
     (cell.standard r64late).2.value?.map
       (fun a => Same.same a.nominate (.notApplicable "The Crown passes by birth." [r64crown])) =
       some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No body approves candidates for an office that passes by birth. Under article 61.1 the King
 is proclaimed before the Cortes Generales and takes an oath; the article gives them no approval.
@@ -54,14 +54,14 @@ theorem no_body_approves_an_heir :
     (cell.standard r64late).2.value?.map
       (fun a => Same.same a.vetting (.notApplicable "The Crown passes by birth." [r64crown])) =
       some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The standard answer leaves nothing open: no gap, no missing fact and no point left to a
 person, on the first day as in December 2026. -/
 theorem standard_answer_leaves_nothing_open :
     isPartial (cell.standard r64first).2 = false ∧ humanPoints (cell.standard r64first).2 = [] ∧
     isPartial (cell.standard r64late).2 = false ∧ humanPoints (cell.standard r64late).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The final provision brings the Constitution into force on the day it is published, which the
 mirror dates 29 December 1978. The day before is outside what the cell covers, and the day itself
@@ -76,7 +76,7 @@ which gives no facts, is the question with a line left. -/
 theorem standard_question_has_a_line_left :
     cell.standard r64first = cell.fire r64first { extinct := false } ∧
     cell.standard r64late = cell.fire r64late { extinct := false } := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Constitution's four later wordings in the mirror are of articles 13, 135, 49 and 69,
 from 28 August 1992, 27 September 2011, 17 February 2024 and 20 May 2026. None touches articles
@@ -87,7 +87,7 @@ theorem later_reforms_leave_the_crown_as_it_was :
     cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r64first ∧
     cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r64first ∧
     cell.standard r64late = cell.standard r64first := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Once every line called by law is extinct, no successor by birth is left, and article 57.3
 has the Cortes Generales provide for the succession: the Crown is then not said to pass by
@@ -102,6 +102,6 @@ theorem extinct_lines_end_the_succession_by_birth :
 first day as in December 2026. -/
 theorem extinct_lines_answer_is_one_since_1978 :
     cell.fire r64first { extinct := true } = cell.fire r64late { extinct := true } := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovHeadOfStateSelection
