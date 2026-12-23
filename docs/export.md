@@ -21,14 +21,14 @@ The code is in `OWL/Audit/Export/`: what runs in the interpreter in `Values.lean
 
 ## Where it runs
 
-The `data` job of the publish stage runs it after each merge, with `jobs.py data` ([docs/ci.md](ci.md#the-publish-stage)):
+The publish stage runs it after each merge, with `jobs.py data` ([docs/ci.md](ci.md#the-publish-stage)):
 
 1. It fetches the text mirror's pinned commit into its cache and checks the manifest, each part and each file of entries against the pin, as `owl setup` does, then writes the commit's files to a folder with `git archive`. Git fetched the commit by its hash, so the snapshot files in it are the pinned ones too.
 2. When the repository has a `ledger` branch, it fetches the branch's commit and writes its files to a folder, and computes the points from them with the formula of `tools/points.toml` (`owllib.points`, [docs/points.md](points.md)) into a file. Without one, it passes no ledger and no points.
 3. It runs the export in the build image with no network. The checkout is the working folder, so the build can write `.lake`; the mirror, the ledger and the points are read-only, and `OUT` is the only other folder it can write.
 4. It checks every file the export wrote against its contract with `owllib.exported`, and the upload job checks them again.
 
-The check stage's `build` job runs the same command after the build and the re-check, with the code of the commit it checks ([docs/ci.md](ci.md#the-check-stage)): after a push to `main`, in the merge queue, and on a pull request whose build is of the whole package, where it is the pull request's own code. On any other pull request, it runs the export of given cells instead, on the cells the plan marks ([below](#the-export-of-given-cells)). So a cell whose files a contract does not allow fails before it merges, and does not stop the publish stage on `main`.
+The check stage's `build` job runs the same command after the build and the re-check, with the code of the commit it checks ([docs/ci.md](ci.md#the-check-stage)): in the merge queue, and on a pull request whose build is of the whole package, where it is the pull request's own code. The daily check of `main` runs it in the same way ([docs/ci.md](ci.md#the-daily-check-of-main)). On any other pull request, it runs the export of given cells instead, on the cells the plan marks ([below](#the-export-of-given-cells)). So a cell whose files a contract does not allow fails before it merges, and does not stop the publish stage on `main`.
 
 To run it the same way on your machine, without the image: `GITHUB_REPOSITORY=lefttocodify/open-world-laws python3 tools/ci/jobs.py data --out OUT --inputs INPUTS --cache ~/.cache/open-world-laws`, with `OUT` and `INPUTS` empty.
 

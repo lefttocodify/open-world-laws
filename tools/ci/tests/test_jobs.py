@@ -2153,11 +2153,11 @@ class Plan(Runner):
         self.assertIn("lean-toolchain: the Lean toolchain", printed)
         self.assertFalse((self.out / buildplan.MODULES_FILE).exists())
 
-    def test_a_push_builds_the_whole_package(self) -> None:
-        status, printed = self.plan(full="a push to main")
+    def test_a_plan_made_with_full_is_whole_for_the_reason_given(self) -> None:
+        status, printed = self.plan(full="the daily check of main")
         self.assertEqual(status, 0, printed)
         self.assertEqual(self.commands, [])
-        self.assertEqual(buildplan.read_plan(self.out).full, ("a push to main",))
+        self.assertEqual(buildplan.read_plan(self.out).full, ("the daily check of main",))
 
     def test_a_program_that_cannot_read_the_imports_fails_the_plan(self) -> None:
         staged = self.stage({f"{CELL}/Encoding.lean": "-- changed\n"})
@@ -2256,12 +2256,12 @@ class PlannedBuild(Runner):
         self.assertIn("the plan's 1 target: 1 module in all.", printed)
 
     def test_a_whole_plan_builds_the_whole_package(self) -> None:
-        buildplan.write_plan(buildplan.whole("a push to main"), self.planned)
+        buildplan.write_plan(buildplan.whole("the daily check of main"), self.planned)
         _, _, commands = self.build()
         self.assertEqual(commands[0][-3:], ["lake", "build", "--wfail"])
 
     def test_a_whole_plan_builds_every_listed_module_alone_first(self) -> None:
-        buildplan.write_plan(buildplan.whole("a push to main"), self.planned)
+        buildplan.write_plan(buildplan.whole("the daily check of main"), self.planned)
         _, _, commands = self.build(HEAVY_BUDGET)
         self.assertEqual(
             [command[-4:] for command in commands],

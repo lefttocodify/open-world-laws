@@ -1875,7 +1875,8 @@ def build_for_export(
 
     The modules over the memory budget build first, one at a time (build_commands),
     and the peak memory of each module is printed. Nothing is judged against the
-    budget here: the export runs after the merge, and the build job judged it before.
+    budget here: the export runs after the merge, and the build job judged it before;
+    the daily check of main judges the whole (docs/ci.md).
     """
     try:
         budget = memory.load(ROOT) if budget is None else budget

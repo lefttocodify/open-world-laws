@@ -1,9 +1,10 @@
 # The check stage: the checks every change must pass. The job names are the
 # required checks on main: lint, test, build and, on pull requests, commits and
-# check. Every job runs the pull request's own code, so every job holds a
-# read-only token and no secrets, and the Lean build runs with no network. The
-# trusted stage, in verdict.yml, repeats the checks with main's code; see
-# docs/ci.md.
+# check. A push to main runs lint and test alone: publish.yml builds each merge,
+# and daily.yml checks the whole of main once a day. Every job runs the pull
+# request's own code, so every job holds a read-only token and no secrets, and the
+# Lean build runs with no network. The trusted stage, in verdict.yml, repeats the
+# checks with main's code; see docs/ci.md.
 name: CI
 
 on:
@@ -57,6 +58,7 @@ jobs:
 
   build:
     name: build
+    if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -91,17 +93,14 @@ jobs:
       # (tools/owllib/buildplan.py): the plan reads the paths the merge commit
       # changes from its first parent, and the imports the audit program the lint
       # step built reads in the headers. A change to the build tooling builds the
-      # whole package, and so do a push to main and a run in the merge queue,
-      # whose commits need not be one merge commit over the base. The plan says
-      # which, in the log and the run summary.
+      # whole package, and so does a run in the merge queue, whose commits need not
+      # be one merge commit over the base. The plan says which, in the log and the
+      # run summary.
       - name: Plan the build from what the pull request changes, with no network
         if: github.event_name == 'pull_request'
         run: >-
           python3 tools/ci/jobs.py plan --out "$RUNNER_TEMP/plan"
           --checkout "$PWD" --base HEAD^1 --image owl-build
-      - name: Plan a build of the whole package, after a push to main
-        if: github.event_name == 'push'
-        run: python3 tools/ci/jobs.py plan --out "$RUNNER_TEMP/plan" --full "a push to main"
       - name: Plan a build of the whole package, in the merge queue
         if: github.event_name == 'merge_group'
         run: >-

@@ -137,7 +137,9 @@ class Paths(unittest.TestCase):
             buildplan.make_plan(["docs/ci.md"], None)
 
     def test_a_reason_other_than_a_path(self) -> None:
-        self.assertEqual(buildplan.whole("a push to main").full, ("a push to main",))
+        self.assertEqual(
+            buildplan.whole("the daily check of main").full, ("the daily check of main",)
+        )
 
 
 class Affected(unittest.TestCase):
@@ -348,7 +350,7 @@ class Files(unittest.TestCase):
         self.assertEqual(cells, f"{ZZ_WAGE}\n")
 
     def test_a_whole_plan_writes_no_list(self) -> None:
-        buildplan.write_plan(buildplan.whole("a push to main"), self.place / "plan")
+        buildplan.write_plan(buildplan.whole("the daily check of main"), self.place / "plan")
         self.assertFalse((self.place / "plan" / buildplan.MODULES_FILE).exists())
         self.assertTrue(buildplan.read_plan(self.place / "plan").whole)
 
