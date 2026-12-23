@@ -13,13 +13,15 @@ open OWL OWL.Topics.Civic.VotingExclusions.V1
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
-/-- Until the electoral law, the whole answer rests on the earlier electoral rules and the Penal
-Code of 1973, which the mirror does not hold: on the Constitution's first day and on 20 June
-1985. -/
-theorem the_earlier_rules_are_a_gap_until_20_june_1985 :
+/-- Until the electoral law, the decree of 1977 gives the vote to those in the census and in full
+use of their rights, and the whole answer waits for the Penal Code of 1973 and for the rules on
+the census: on the Constitution's first day and on 20 June 1985. -/
+theorem the_code_and_the_census_are_a_gap_until_20_june_1985 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "electores" ∧
-    (cell.standard { year := 1978, month := 12, day := 29 }).2.stops = [earlier] ∧
-    (cell.standard { year := 1985, month := 6, day := 20 }).2.stops = [earlier] ∧
+    (cell.standard { year := 1978, month := 12, day := 29 }).2 =
+      .undetermined [code1973, census] ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2 =
+      .undetermined [code1973, census] ∧
     isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
   and_intros <;> rfl
 
@@ -82,6 +84,25 @@ theorem article_137_no_longer_takes_the_vote_from_24_may_1996 :
     (cell.standard day2026).2.value?.map (·.effective.value?) =
       some (some
         { groups := [{ group := .convicted, condition := .determined .byCourt [l3a2018] }] }) := by
+  and_intros <;> rfl
+
+/-- Someone sentenced under the Penal Code of 1973 is answered by that Code, which the mirror does
+not hold: from the first day of the Code of 1995, on both sides of 7 December 2018, and today. -/
+theorem a_sentence_under_the_code_of_1973_is_a_gap_after_1996 :
+    cell.fire { year := 1996, month := 5, day := 24 } { earlierCode := true } =
+      ("code-of-1973", .undetermined [code1973later]) ∧
+    cell.fire { year := 2018, month := 12, day := 6 } { earlierCode := true } =
+      ("code-of-1973", .undetermined [code1973later]) ∧
+    cell.fire { year := 2018, month := 12, day := 7 } { earlierCode := true } =
+      ("code-of-1973", .undetermined [code1973later]) ∧
+    cell.fire day2026 { earlierCode := true } =
+      ("code-of-1973", .undetermined [code1973later]) := by
+  and_intros <;> rfl
+
+/-- While that Code was in force it is the general branch's own gap, for everyone. -/
+theorem a_sentence_under_the_code_of_1973_has_the_general_gap_until_1996 :
+    cell.fire { year := 1996, month := 5, day := 23 } { earlierCode := true } =
+      ("electores", .undetermined [code1973]) := by
   and_intros <;> rfl
 
 /-- No text leaves prisoners as such, citizens abroad, the armed forces, the police, naturalised
