@@ -1,0 +1,160 @@
+# Review 198 of Spain's voting age cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:civic.voting-age"
+assignment = 198
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-12"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-56"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "2026-05-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-octava"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-adicional-segunda"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1977-7445/articulo-2"
+version = "1977-03-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1977-7445/disposicion-transitoria-cuarta"
+version = "1977-03-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-1"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-1"
+version = "1987-04-04"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-2"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-2"
+version = "2011-01-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-35"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-35"
+version = "1995-03-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-35"
+version = "2011-01-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-85"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-85"
+version = "1991-03-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-85"
+version = "1995-03-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-85"
+version = "1997-05-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+language = "es"
