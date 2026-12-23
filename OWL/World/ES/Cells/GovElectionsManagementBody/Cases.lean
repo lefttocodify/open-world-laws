@@ -13,13 +13,35 @@ open OWL OWL.Topics.Gov.Elections.ManagementBody.V1
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
-/-- Until the electoral law, the whole answer rests on the Real Decreto-ley 20/1977, which the
-mirror does not hold: on the Constitution's first day and on 20 June 1985. -/
-theorem the_earlier_rules_are_a_gap_until_20_june_1985 :
+/-- Until the electoral law, the electoral boards of the Real Decreto-ley 20/1977 run the
+elections: on the Constitution's first day and on 20 June 1985. -/
+theorem the_electoral_boards_run_them_from_the_constitution :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "congress-elections" ∧
-    (cell.standard { year := 1978, month := 12, day := 29 }).2 = .undetermined [decree1977] ∧
-    (cell.standard { year := 1985, month := 6, day := 20 }).2 = .undetermined [decree1977] ∧
+    (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.body) =
+      some (.determined .electionBody [t8, d5, dt1, d69]) ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.body) =
+      some (.determined .electionBody [t8, d5, dt1, d69]) := by
+  and_intros <;> rfl
+
+/-- Until the electoral law, how the members of the Junta Electoral Central are chosen is in
+article 7 of the decree-law, whose wording the mirror does not hold. It is the answer's only
+blocker. -/
+theorem the_members_are_a_gap_until_20_june_1985 :
+    (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.routes) =
+      some (.undetermined [article7]) ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.routes) =
+      some (.undetermined [article7]) ∧
+    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [article7] ∧
     isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
+  and_intros <;> rfl
+
+/-- The whole answer under the decree-law, with what it cites. -/
+theorem whole_answer_under_the_decree :
+    (cell.standard { year := 1982, month := 10, day := 1 }).2 =
+      .determined
+        { body := .determined .electionBody [t8, d5, dt1, d69]
+          routes := .undetermined [article7] }
+        [t8, d5, dt1, d69, d14, d6, dt1members] := by
   and_intros <;> rfl
 
 /-- From 21 June 1985 the electoral administration runs the elections. -/

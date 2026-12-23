@@ -4,14 +4,18 @@ import OWL.World.ES.Cells.GovElectionsManagementBody.Local
 # Spain's election management body: the encoding
 
 Until 20 June 1985 the eighth transitional provision of the Constitution applied the earlier
-electoral rules to elections, the Real Decreto-ley 20/1977 of 18 March, which the text mirror
-does not hold. From 21 June 1985 the Organic Law on the General Electoral Regime gives the
-elections to the electoral administration: the electoral boards, with the Junta Electoral Central
-at their head, and the polling stations. The Junta Electoral Central has eight judges of the
-Supreme Court, drawn by lot by the General Council of the Judiciary, and five professors, proposed
-jointly by the parties represented in the Congress, all appointed by Real Decreto. They serve
-until the new board takes office at the start of the next legislature, and cannot be removed.
-From 15 March 1991 the professors may be of law or of political science and sociology.
+electoral rules to elections, the Real Decreto-ley 20/1977 of 18 March. It gives the organisation of
+the elections to electoral boards, which its first transitional provision makes permanent bodies
+of the electoral administration until the law says otherwise, with the Junta Electoral Central at
+their head. The President of the Supreme Court presides over it, and who its other members are is
+in article 7, whose wording the text mirror does not hold. From 21 June 1985 the Organic Law on the
+General Electoral Regime gives the elections to the electoral administration: the electoral boards,
+with the Junta Electoral Central at their head, and the polling stations. The Junta Electoral
+Central has eight judges of the Supreme Court, drawn by lot by the General Council of the
+Judiciary, and five professors, proposed jointly by the parties represented in the Congress, all
+appointed by Real Decreto. They serve until the new board takes office at the start of the next
+legislature, and cannot be removed. From 15 March 1991 the professors may be of law or of political
+science and sociology.
 -/
 
 namespace OWL.World.ES.Cells.GovElectionsManagementBody
@@ -26,6 +30,55 @@ def t8 : Cite :=
     quote := "En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se \
       hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación \
       en las elecciones las normas vigentes con anterioridad" }
+
+/-- Real Decreto-ley 20/1977, article 5.Uno, as first published: the electoral organisation belongs
+to the electoral boards. -/
+def d5 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-5", version := "1977-03-24"
+    language := "es"
+    quote := "La organización electoral corresponderá a las Juntas Electorales, que se denominarán \
+      Central, Provincial y de Zona." }
+
+/-- Real Decreto-ley 20/1977, first transitional provision, as first published: the boards are
+permanent bodies until the law says otherwise. -/
+def dt1 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/disposicion-transitoria-primera"
+    version := "1977-03-24", language := "es"
+    quote := "En tanto la Ley no disponga otra cosa, las Juntas Electorales organizadas por estas \
+      normas tendrán la condición de órganos permanentes de la Administración electoral." }
+
+/-- Real Decreto-ley 20/1977, article 69.Uno, as first published: the President of the Junta
+Provincial proclaims the Diputados elected. -/
+def d69 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-69", version := "1977-03-24"
+    language := "es"
+    quote := "Establecido el número de escaños que corresponden a cada lista, el Secretario de la \
+      Junta leerá en voz alta el resumen general de resultados y el Presidente proclamará en el \
+      acto Diputados electos a los candidatos de las listas que hubieren obtenido escaños." }
+
+/-- Real Decreto-ley 20/1977, article 14, second power, as first published: the Junta Central
+answers the Juntas Provinciales and gives them instructions. -/
+def d14 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-14", version := "1977-03-24"
+    language := "es"
+    quote := "Resolver las consultas que le eleven las Juntas Provinciales y dictar instrucciones \
+      a las mismas en materia de su competencia." }
+
+/-- Real Decreto-ley 20/1977, article 6, as first published: the President of the Supreme Court
+presides over the Junta Central. -/
+def d6 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-6", version := "1977-03-24"
+    language := "es"
+    quote := "La Junta Electoral Central será presidida por el Presidente del Tribunal Supremo" }
+
+/-- Real Decreto-ley 20/1977, first transitional provision, as first published: the members of the
+Junta Central that article 7.Tres mentions leave when the first elections end. -/
+def dt1members : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/disposicion-transitoria-primera"
+    version := "1977-03-24", language := "es"
+    quote := "los Vocales de la Junta Central y de las Provinciales mencionados en el apartado \
+      tres del artículo siete y en el apartado tres del artículo ocho, cesarán en su condición de \
+      tales al finalizar el proceso electoral al que estas normas se refieren." }
 
 /-- Constitution, article 62 f): the King issues the decrees. -/
 def a62 : Cite :=
@@ -126,11 +179,13 @@ def l16 : Cite :=
     language := "es"
     quote := "Los miembros de las Juntas Electorales son inamovibles." }
 
-/-- The earlier electoral rules, which the mirror does not hold. -/
-def decree1977 : Blocker :=
-  .gap "the Real Decreto-ley 20/1977 of 18 March on electoral rules, which the eighth \
-    transitional provision of the Constitution applied to elections until the Organic Law on the \
-    General Electoral Regime repealed it, and which the text mirror does not hold"
+/-- The article of the earlier electoral rules on the members of the Junta Electoral Central, whose
+wording the mirror does not hold. -/
+def article7 : Blocker :=
+  .gap "the wording of article 7 of the Real Decreto-ley 20/1977 of 18 March on electoral rules, \
+    so far as it was in force from 29 December 1978 to 20 June 1985, which the text mirror does \
+    not hold: who the Vocales of the Junta Electoral Central are and how they are chosen, beside \
+    its President, whom article 6 makes the President of the Supreme Court"
 
 /-- The King appoints, by Real Decreto. -/
 def king : Step := .decision .headOfState
@@ -185,7 +240,8 @@ def professorsy1991 : Route :=
         term := .determined mandate [l9decreey1991]
         remove := .determined [] [l16] } }
 
-/-- The Constitution, with the earlier electoral rules, which the mirror does not hold. -/
+/-- The Constitution, with the earlier electoral rules: the electoral boards run the elections, and
+the article on the members of the central one is not in the mirror. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
                  stop := some { year := 1985, month := 6, day := 20 } }
@@ -193,8 +249,12 @@ def since1978 : Rule Local Answer :=
       { name := "congress-elections"
         summary := "The general elections to the Congress of Deputies, under the rules in force \
           before the Constitution."
-        basis := [t8]
-        outcome := fun _ _ => .undetermined [decree1977] } }
+        basis := [t8, d5, dt1, d69, d14, d6, dt1members]
+        outcome := fun _ _ =>
+          .determined
+            { body := .determined .electionBody [t8, d5, dt1, d69]
+              routes := .undetermined [article7] }
+            [t8, d5, dt1, d69, d14, d6, dt1members] } }
 
 /-- The Organic Law on the General Electoral Regime, in its first wording. -/
 def since1985 : Rule Local Answer :=
