@@ -16,6 +16,22 @@ def day1990 : Date := { year := 1990, month := 6, day := 1 }
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 6, day := 1 }
 
+/-- A proposal that would neither raise the budget's credits nor lower its revenue, whose period
+no one has extended: the standard question's. -/
+def plain : Local := { budgetary := false, extended := false }
+
+/-- A proposal that would raise the budget's credits or lower its revenue, whose period no one has
+extended. -/
+def costly : Local := { budgetary := true, extended := false }
+
+/-- A proposal whose period the Bureau of the Congress has extended, and which would neither raise
+the budget's credits nor lower its revenue. -/
+def longer : Local := { budgetary := false, extended := true }
+
+/-- A proposal that would raise the budget's credits or lower its revenue, and whose period the
+Bureau of the Congress has extended. -/
+def both : Local := { budgetary := true, extended := true }
+
 /-- The matters on which the popular initiative may not be used, in another order than the
 encoding's. -/
 def matters : List Matter :=
@@ -152,28 +168,28 @@ theorem nine_months_and_six_to_take_it_up_from_28_may_2006 :
 nor lower its revenue, so it takes the general branch where the exception stands. -/
 theorem the_standard_question_costs_the_budget_nothing :
     cell.standard { year := 1984, month := 4, day := 16 } =
-      cell.fire { year := 1984, month := 4, day := 16 } { budgetary := false } ∧
-    (cell.fire { year := 1984, month := 4, day := 16 } { budgetary := false }).1 = "voters" ∧
+      cell.fire { year := 1984, month := 4, day := 16 } plain ∧
+    (cell.fire { year := 1984, month := 4, day := 16 } plain).1 = "voters" ∧
     cell.standard { year := 2006, month := 5, day := 28 } =
-      cell.fire { year := 2006, month := 5, day := 28 } { budgetary := false } ∧
-    (cell.fire { year := 2006, month := 5, day := 28 } { budgetary := false }).1 = "voters" := by
+      cell.fire { year := 2006, month := 5, day := 28 } plain ∧
+    (cell.fire { year := 2006, month := 5, day := 28 } plain).1 = "voters" := by
   and_intros <;> rfl
 
 /-- From 16 April 1984 a proposal that would raise the budget's credits or lower its revenue
 needs the Government's consent, after its view, before the plenary's vote, under article 134.6.
 Before the law, the whole device is left to the Cortes Generales for such a proposal too. -/
 theorem the_government_consents_first_from_16_april_1984 :
-    (cell.fire { year := 1984, month := 4, day := 15 } { budgetary := true }).1 = "voters" ∧
-    (cell.fire { year := 1984, month := 4, day := 16 } { budgetary := true }).1 =
+    (cell.fire { year := 1984, month := 4, day := 15 } costly).1 = "voters" ∧
+    (cell.fire { year := 1984, month := 4, day := 16 } costly).1 =
       "government-consent" ∧
     Same.same
-      ((cell.fire { year := 1984, month := 4, day := 16 } { budgetary := true }).2.map
+      ((cell.fire { year := 1984, month := 4, day := 16 } costly).2.map
         (·.agenda)).value?
       (some (.determined costly1984 [c134consent])) = true ∧
-    (cell.fire { year := 2006, month := 5, day := 27 } { budgetary := true }).1 =
+    (cell.fire { year := 2006, month := 5, day := 27 } costly).1 =
       "government-consent" ∧
     Same.same
-      ((cell.fire { year := 2006, month := 5, day := 27 } { budgetary := true }).2.map
+      ((cell.fire { year := 2006, month := 5, day := 27 } costly).2.map
         (·.agenda)).value?
       (some (.determined costly1984 [c134consent])) = true := by
   and_intros <;> rfl
@@ -181,14 +197,14 @@ theorem the_government_consents_first_from_16_april_1984 :
 /-- From 28 May 2006 such a proposal needs the Government's consent, after its view, before the
 six months in which the Congress must take it up, and the plenary's vote. -/
 theorem the_government_consents_first_from_28_may_2006 :
-    (cell.fire { year := 2006, month := 5, day := 28 } { budgetary := true }).1 =
+    (cell.fire { year := 2006, month := 5, day := 28 } costly).1 =
       "government-consent" ∧
     Same.same
-      ((cell.fire { year := 2006, month := 5, day := 28 } { budgetary := true }).2.map
+      ((cell.fire { year := 2006, month := 5, day := 28 } costly).2.map
         (·.agenda)).value?
       (some (.determined costly2006 [c134consent])) = true ∧
-    (cell.fire day2026 { budgetary := true }).1 = "government-consent" ∧
-    Same.same ((cell.fire day2026 { budgetary := true }).2.map (·.agenda)).value?
+    (cell.fire day2026 costly).1 = "government-consent" ∧
+    Same.same ((cell.fire day2026 costly).2.map (·.agenda)).value?
       (some (.determined costly2006 [c134consent])) = true := by
   and_intros <;> rfl
 
@@ -199,21 +215,21 @@ on the first day of the Organic Law 3/1984 and in 2026. Where the proposal would
 credits or lower the revenue, the consent that the same sentence asks for, and article 134.6
 requires, is the Government's decision after it. -/
 theorem the_government_is_consulted_before_the_vote :
-    (cell.fire { year := 1984, month := 4, day := 16 } { budgetary := false }).2.value?.map
+    (cell.fire { year := 1984, month := 4, day := 16 } plain).2.value?.map
         (fun a => a.agenda.value?.map (fun v => v.steps.value?)) =
       some (some (some
         [.consultation .cabinet,
           .vote .lowerChamber
             [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]])) ∧
-    (cell.fire day2026 { budgetary := false }).2.value?.map
+    (cell.fire day2026 plain).2.value?.map
         (fun a => a.agenda.value?.map (fun v => v.steps.value?)) =
       some (some (some
         [.consultation .cabinet, .deadline { count := 6, unit := .month } .unstated,
           .vote .lowerChamber
             [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]])) ∧
-    (cell.fire day2026 { budgetary := true }).2.value?.map
+    (cell.fire day2026 costly).2.value?.map
         (fun a => a.agenda.value?.map (fun v => v.steps.value?)) =
       some (some (some
         [.consultation .cabinet, .decision .cabinet,
@@ -252,6 +268,65 @@ theorem a_revision_and_three_parts_go_to_the_voters :
           [c168revision, c168referendum]) ∧
     ((cell.standard day1990).2.map (·.mandatory)).value? = some mandatory ∧
     ((cell.standard day2026).2.map (·.mandatory)).value? = some mandatory := by
+  and_intros <;> rfl
+
+/-- From 16 April 1984, a proposal whose period the Bureau of the Congress has extended has six
+months and three more, nine months, to gather the signatures, under article 7.3 as first worded.
+Before the law, the whole device is left to the Cortes Generales for it too. -/
+theorem nine_months_extended_from_16_april_1984 :
+    (cell.fire { year := 1984, month := 4, day := 15 } longer).1 = "voters" ∧
+    (cell.fire { year := 1984, month := 4, day := 16 } longer).1 = "extended-period" ∧
+    (cell.fire { year := 1984, month := 4, day := 16 } longer).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 9, unit := .month } [l7y1984, l7y1984extension])) ∧
+    (cell.fire { year := 2006, month := 5, day := 27 } longer).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 9, unit := .month } [l7y1984, l7y1984extension])) := by
+  and_intros <;> rfl
+
+/-- From 28 May 2006, the extended period is nine months and three more, twelve months, under
+article 7.3 as worded that day, and still in 2026. The steps are those of the standard
+question. -/
+theorem twelve_months_extended_from_28_may_2006 :
+    (cell.fire { year := 2006, month := 5, day := 28 } longer).1 = "extended-period" ∧
+    (cell.fire { year := 2006, month := 5, day := 28 } longer).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 12, unit := .month } [l7y2006, l7y2006extension])) ∧
+    (cell.fire day2026 longer).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 12, unit := .month } [l7y2006, l7y2006extension])) ∧
+    (cell.fire day2026 longer).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.steps)) =
+      (cell.fire day2026 plain).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.steps)) := by
+  and_intros <;> rfl
+
+/-- A proposal that touches the budget and whose period is extended takes the Government's consent
+and the extended period: nine months in 1990, twelve in 2026. -/
+theorem consent_and_extension_together :
+    (cell.fire day1990 both).1 = "government-consent" ∧
+    (cell.fire day1990 both).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 9, unit := .month } [l7y1984, l7y1984extension])) ∧
+    (cell.fire day1990 both).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.steps)) =
+      (cell.fire day1990 costly).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.steps)) ∧
+    (cell.fire day2026 both).1 = "government-consent" ∧
+    (cell.fire day2026 both).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 12, unit := .month } [l7y2006, l7y2006extension])) := by
+  and_intros <;> rfl
+
+/-- A proposal that touches the budget and whose period no one has extended keeps the base
+period: six months in 1990, nine in 2026. -/
+theorem consent_without_extension_keeps_the_base_period :
+    (cell.fire day1990 costly).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 6, unit := .month } [l7y1984])) ∧
+    (cell.fire day2026 costly).2.value?.map
+        (fun a => a.agenda.value?.map (fun v => v.period)) =
+      some (some (.determined { count := 9, unit := .month } [l7y2006])) := by
   and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell. -/

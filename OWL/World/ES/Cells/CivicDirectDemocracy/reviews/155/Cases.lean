@@ -143,7 +143,7 @@ def r155late : Date := { year := 2026, month := 12, day := 1 }
 proposal that would raise the budget's credits or lower its revenue, and for one that would
 not: empty where the cell gives no answer, no such device or no steps. -/
 def r155path : Bool → Option (Option (Option (List Step))) := fun b =>
-  (cell.fire r155late { budgetary := b }).2.value?.map (fun a =>
+  (cell.fire r155late { budgetary := b, extended := false }).2.value?.map (fun a =>
     a.agenda.value?.map (fun v => v.steps.value?))
 
 /-- The Constitution was published on 29 December 1978; the day before is outside the cell. -/
