@@ -1,0 +1,278 @@
+# Review 226 of Spain's dual citizenship cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:civic.citizenship.dual"
+assignment = 226
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "fb05c6d936ccbc0b1e6d66520597bb3083005e77"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-11"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-19"
+version = "1978-11-17"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-22"
+version = "1975-05-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "1975-05-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-26"
+version = "1954-08-05"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-20"
+version = "1982-08-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-21"
+version = "1982-08-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-22"
+version = "1982-08-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "1982-08-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "1991-01-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-24"
+version = "1991-01-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "2003-01-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-24"
+version = "2003-01-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "2015-10-01"
+language = "es"
+
+[[mismatches]]
+case = "r226_loses_on_the_first_day"
+statement = "((cell.standard r226_first).2.bind (·.acquiring)).value? = some .loses"
+date = "1978-12-29"
+facts = "{ listed := false, treaty := false, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := false, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some .loses"
+answered = "none, undetermined: the facts `abroad` and `service`"
+ending = "withdrawn"
+reason = "Article 22 as worded in 1975 gives the loss effect only after three years outside Spain and not for a man in active military service, and the question gives neither: the field `recent`, false, says only that the question does not put the citizen in that class. The case took the loss as given."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-22"
+version = "1975-05-25"
+language = "es"
+
+[[mismatches]]
+case = "r226_emigrant_loses_in_1978"
+statement = "((cell.fire r226_first r226_emigrant).2.bind (·.acquiring)).value? = some .loses"
+date = "1978-12-29"
+facts = "{ listed := false, treaty := false, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := false, emigrant := true, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some .loses"
+answered = "none, undetermined: the facts `abroad` and `service`"
+ending = "withdrawn"
+reason = "Article 22 as worded in 1975 gives the loss effect only after three years outside Spain and not for a man in active military service, and the question gives neither: the field `recent`, false, says only that the question does not put the citizen in that class. Emigration changes nothing under this wording, so the class gets the general answer."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-22"
+version = "1975-05-25"
+language = "es"
+
+[[mismatches]]
+case = "r226_treaty_keeps_in_1978"
+statement = "((cell.fire r226_first r226_listedTreaty).2.bind (·.acquiring)).value? = some .keeps"
+date = "1978-12-29"
+facts = "{ listed := true, treaty := true, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := false, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some .keeps"
+answered = "none, undetermined: the gap `agreements` and the human point `constitution`"
+ending = "withdrawn"
+reason = "Article 22 as worded in 1975 turns on what the agreement with that State expressly says, and the mirror holds none. That there is a treaty of dual nationality does not say that it holds that clause."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-22"
+version = "1975-05-25"
+language = "es"
+
+[[mismatches]]
+case = "r226_iberoamerican_keeps_without_a_treaty_in_1978"
+statement = "((cell.fire r226_first r226_listed).2.bind (·.acquiring)).value? = some .keeps"
+date = "1978-12-29"
+facts = "{ listed := true, treaty := false, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := false, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some .keeps"
+answered = "none, undetermined: the gap `agreements` and the human point `constitution`"
+ending = "withdrawn"
+reason = "«En estos mismos países» may mean every country that the first sentence of article 11.3 names, or only those with which a treaty is made. The case pinned the first reading, which the text does not settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-11"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "r226_treaty_national_keeps_the_other_in_1978"
+statement = "((cell.fire r226_first r226_listedTreaty).2.bind (·.naturalising)).value? = some false"
+date = "1978-12-29"
+facts = "{ listed := true, treaty := true, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := false, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some false"
+answered = "none, undetermined: the gap `agreements`"
+ending = "withdrawn"
+reason = "Article 22 as worded in 1975 turns on what the agreement with that State expressly says, and the mirror holds none. The last paragraph asks for one that says so «de modo expreso»."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-22"
+version = "1975-05-25"
+language = "es"
+
+[[mismatches]]
+case = "r226_iberoamerican_without_a_treaty_renounces_in_1978"
+statement = "((cell.fire r226_first r226_listed).2.bind (·.naturalising)).value? = some true"
+date = "1978-12-29"
+facts = "{ listed := true, treaty := false, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := false, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some true"
+answered = "none, undetermined: the gap `agreements`"
+ending = "withdrawn"
+reason = "Article 22 as worded in 1975 turns on what the agreement with that State expressly says, and the mirror holds none. The field `treaty`, false, says only that the question names no treaty, as each field of the cell does, so whether there is an agreement stays open."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-22"
+version = "1975-05-25"
+language = "es"
+
+[[mismatches]]
+case = "r226_loses_from_1982"
+statement = "((cell.standard r226_first1982).2.bind (·.acquiring)).value? = some .loses"
+date = "1982-08-19"
+facts = "{ listed := false, treaty := false, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := false, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some .loses"
+answered = "none, undetermined: the fact `threeYears` and the human point `emigration`"
+ending = "withdrawn"
+reason = "Article 23 as worded in 1982 takes the nationality only from those with three years of residence abroad, which the question does not give, and spares those who justify emigration. The case took the loss as given."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "1982-08-19"
+language = "es"
+
+[[mismatches]]
+case = "r226_conscript_loses_from_1982"
+statement = "((cell.fire r226_first1982 r226_conscript).2.bind (·.acquiring)).value? = some .loses"
+date = "1982-08-19"
+facts = "{ listed := false, treaty := false, linked := false, war := false, minor := false, emancipated := false, home := false, recent := false, conscript := true, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some .loses"
+answered = "none, undetermined: the fact `threeYears` and the human point `emigration`"
+ending = "withdrawn"
+reason = "Article 23 as worded in 1982 takes the nationality only from those with three years of residence abroad, which the question does not give, and spares those who justify emigration. Military service changes nothing under this wording, so the class gets the general answer."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "1982-08-19"
+language = "es"
+
+[[mismatches]]
+case = "r226_emancipated_minor_loses_from_1982"
+statement = "((cell.fire r226_first1982 r226_emancipated).2.bind (·.acquiring)).value? = some .loses"
+date = "1982-08-19"
+facts = "{ listed := false, treaty := false, linked := false, war := false, minor := false, emancipated := true, home := false, recent := false, conscript := false, emigrant := false, derived := false, young := false, sephardic := false, extended := false, exclusive := false }"
+expected = "some .loses"
+answered = "none, undetermined: the fact `threeYears` and the human point `emigration`"
+ending = "withdrawn"
+reason = "Article 23 as worded in 1982 takes the nationality only from those with three years of residence abroad, which the question does not give, and spares those who justify emigration. One emancipated under eighteen is within the general rule, and gets its answer."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-23"
+version = "1982-08-19"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-21"
+version = "1982-08-19"
+found_by = "reviewer"
+why = "The letter of naturalisation takes the requirements of article 20. The cell cites article 22, which does the same for residence, and the answer is the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-26"
+version = "1954-08-05"
+found_by = "reviewer"
+why = "One born and living abroad to a Spanish parent also born abroad keeps the nationality by declaring it, until 18 August 1982. The cell's notes do not name this class. By the reading they give article 24.3, no answer changes."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-96"
+version = "1978-12-29"
+found_by = "author"
+why = "A treaty published in Spain is part of its law. The cell cites it for the gap on treaties, and the reader had left the treaties open without it."
