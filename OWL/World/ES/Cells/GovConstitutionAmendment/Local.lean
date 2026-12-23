@@ -6,9 +6,11 @@ import OWL.Topics.Gov.Constitution.Amendment.V1
 Article 168 of the Constitution sets a harder procedure for a total revision, and for an amendment
 that touches the preliminary title, the first section of the second chapter of title I, or title
 II. Under article 167 the steps also turn on which way the chambers went, and on whether a
-referendum was asked for. From 24 February 1982 a proposal is first taken into consideration by
-the chamber it is put to, which a bill of the Government is not. Article 169 lets no amendment
-begin in time of war or while a state of alarm, exception or siege is in force.
+referendum was asked for. A proposal goes by the chambers' Standing Orders, which article 89
+leaves it to, and is first taken into consideration by the chamber it is put to, which a bill of
+the Government is not; before 24 February 1982 those rules are not in the mirror. Article 169
+lets no amendment begin in time of war or while a state of alarm, exception or siege is in
+force.
 -/
 
 namespace OWL.World.ES.Cells.GovConstitutionAmendment

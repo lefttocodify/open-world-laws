@@ -293,16 +293,57 @@ theorem a_proposal_put_to_the_congress_on_the_other_ways :
       some [congressTakesUp, jointCommittee, senateMajority, congressTwoThirds, fifteenDays] := by
   and_intros <;> rfl
 
-/-- The Congress's Standing Orders take a proposal into consideration from 24 February 1982; the
-day before, under the Constitution alone, a proposal takes the standard answer. -/
+/-- The Congress's Standing Orders take a proposal into consideration from 24 February 1982. The
+day before, article 89.1 leaves how a proposal goes to the Congress's provisional Standing Orders
+of 1977, which the mirror does not hold. -/
 theorem a_proposal_put_to_the_congress_from_24_february_1982 :
     (cell.fire { year := 1982, month := 2, day := 24 } deputies).1 = "congress-proposal" ∧
     (cell.fire { year := 1982, month := 2, day := 24 } deputies).2 =
       .determined { steps := [congressTakesUp, congressVote, senateVote, fifteenDays] }
         [a79quorum, a79majority, rc146proposal, rc126, rc127, a167, rc146, a167referendum] ∧
-    (cell.fire { year := 1982, month := 2, day := 23 } deputies).1 = "three-fifths" ∧
-    (cell.fire { year := 1982, month := 2, day := 23 } senators).1 = "three-fifths" ∧
-    (cell.fire day1980 deputiesJoint).1 = "committee" := by
+    (cell.fire { year := 1982, month := 2, day := 23 } deputies).1 = "congress-proposal" ∧
+    (cell.fire { year := 1982, month := 2, day := 23 } deputies).2 =
+      .undetermined [congress1977] := by
+  and_intros <;> rfl
+
+/-- Under the Constitution alone, a proposal put to the Congress waits for the provisional
+Standing Orders of 1977 whichever way the chambers went, from the first day. -/
+theorem a_proposal_put_to_the_congress_before_24_february_1982 :
+    (cell.fire { year := 1978, month := 12, day := 29 } deputies).1 = "congress-proposal" ∧
+    (cell.fire { year := 1978, month := 12, day := 29 } deputies).2 =
+      .undetermined [congress1977] ∧
+    (cell.fire day1980 deputiesJoint).1 = "congress-proposal" ∧
+    (cell.fire day1980 deputiesJoint).2 = .undetermined [congress1977] ∧
+    (cell.fire day1980 deputiesSecond).1 = "congress-proposal" ∧
+    (cell.fire day1980 deputiesSecond).2 = .undetermined [congress1977] := by
+  and_intros <;> rfl
+
+/-- Before 24 February 1982 a proposal of Senators waits for the rules the Senate followed before
+its Standing Orders of 1982; from that day, for those Standing Orders too. -/
+theorem a_proposal_of_senators_before_24_february_1982 :
+    (cell.fire { year := 1982, month := 2, day := 23 } senators).1 = "senate-proposal" ∧
+    (cell.fire { year := 1982, month := 2, day := 23 } senators).2 = .undetermined [senate1977] ∧
+    (cell.fire day1980 senatorsJoint).2 = .undetermined [senate1977] ∧
+    (cell.fire day1980 senatorsSecond).1 = "senate-proposal" ∧
+    (cell.fire { year := 1982, month := 2, day := 24 } senators).2 =
+      .undetermined [senate1982] := by
+  and_intros <;> rfl
+
+/-- In the first version article 169 prevails over a proposal too. -/
+theorem a_proposal_in_wartime_before_24_february_1982 :
+    (cell.fire day1980
+        { part := .ordinary, passage := .agreed, referendum := false, brought := .congress,
+          emergency := true }).1 = "war-or-emergency" ∧
+    (cell.fire day1980
+        { part := .ordinary, passage := .committee, referendum := false, brought := .senate,
+          emergency := true }).2 = .undetermined [noStart] := by
+  and_intros <;> rfl
+
+/-- In the first version the joint committee's way and the way of article 167.2 are those of a
+bill of the Government. -/
+theorem the_ways_of_a_bill_in_1980 :
+    (cell.fire day1980 joint).1 = "committee" ∧
+    (cell.fire day1980 second).1 = "override" := by
   and_intros <;> rfl
 
 /-- From 24 February 1982 to 9 May 1994, a proposal of Senators waits for the Senate's earlier
