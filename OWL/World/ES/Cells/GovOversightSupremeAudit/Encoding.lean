@@ -8,10 +8,13 @@ the Cortes Generales, to which it sends an annual report, and leaves its composi
 law. Until 9 June 1982 the earlier law on the Tribunal, which the text mirror does not hold,
 governed its President. From 10 June 1982 the Organic Law 2/1982 has the King appoint the
 President from among the members, on the proposal of the Tribunal in plenary, for three years, and
-has the Tribunal report also to the regions' assemblies and to the Government. From 27 April 1988
-Law 7/1988 has the twelve Consejeros elect the President by an absolute majority, ends a
-President's period with the Tribunal's renewal at the latest, adds the local councils' plenaries
-to those reported to, and sets a removal whose deciding body turns on a fact and on a reading.
+has the Tribunal report also to the regions' assemblies and to the Government. No text sets how
+the plenary settles its proposal, so the Tribunal is the mover and the King's decision is the one
+step. The President then in office leaves on the day the Consejeros' appointments are published.
+From 27 April 1988 Law 7/1988 has the twelve Consejeros elect the President by an absolute
+majority, ends a President's period with the Tribunal's renewal at the latest, gives a President
+elected on a vacancy only what is left, adds the local councils' plenaries to those reported to,
+and sets a removal whose deciding body turns on a fact and on a reading.
 -/
 
 namespace OWL.World.ES.Cells.GovOversightSupremeAudit
@@ -58,12 +61,14 @@ def o29 : Cite :=
     quote := "El Presidente del Tribunal de Cuentas será nombrado de entre sus miembros por el \
       Rey, a propuesta del mismo Tribunal en Pleno y por un período de tres años." }
 
-/-- Article 21.2, in its wording of 10 June 1982: how the plenary decides. -/
-def o21 : Cite :=
-  { source := "ES", provision := "boe-a-1982-11584/articulo-21", version := "1982-06-10"
-    language := "es"
-    quote := "para la válida constitución del Pleno será el de dos tercios de sus componentes y \
-      sus acuerdos serán adoptados por mayoría de asistentes." }
+/-- The second transitional provision: the President in office leaves when the Consejeros'
+appointments are published. -/
+def o2transitional : Cite :=
+  { source := "ES", provision := "boe-a-1982-11584/disposicion-transitoria-segunda"
+    version := "1982-06-10", language := "es"
+    quote := "Los actuales Presidente y Ministros del Tribunal de Cuentas cesarán en sus cargos el \
+      día de la publicación de los nombramientos de los Consejeros de Cuentas, con arreglo a lo \
+      establecido en la presente Ley" }
 
 /-- Article 10: the declaration on the General State Account goes to the chambers and, by
 «traslado», to the Government. -/
@@ -206,12 +211,26 @@ def incapacity : Blocker :=
       resolution that proceeds, which may mean that the Committee resolves, or that it passes the \
       file to a chamber as article 25.3 does for disciplinary liability."
 
-/-- The plenary's proposal: more than half of those attending, two thirds of its members
-present. -/
-def plenary : Step :=
-  .vote .auditBody
-    [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
-    [{ share := { num := 2, den := 3 }, base := .allMembers, bound := .atLeast }]
+/-- The time in office of the President in office on 10 June 1982, which ends on a day that no
+number of years gives. -/
+def outgoing : Blocker :=
+  .human o2transitional "el día de la publicación de los nombramientos de los Consejeros de Cuentas"
+    "How long the President in office on 10 June 1982 serves: the second transitional provision \
+      of the Organic Law 2/1982 has them leave office on the day the appointments of the \
+      Consejeros de Cuentas are published, which turns on when the chambers designate them and the \
+      appointments appear, and a tenure writes a term only as a number. The text gives the answer \
+      and the cell cannot write it, so `human` stands in for it."
+
+/-- A President elected on a vacancy, or for a period that the Tribunal's renewal cuts short,
+serves what is left. -/
+def rest : Blocker :=
+  .human f21renew "por el que, en su caso, faltase para completar el periodo de tres años o para \
+      la total renovación del Tribunal"
+    "How long a President serves who is elected on a vacancy, or for a period that the renewal of \
+      the whole Tribunal cuts short: article 21.4 of Law 7/1988 has them serve what is left to \
+      complete the three years, or until the whole Tribunal is renewed, which turns on the day of \
+      the vacancy or of the renewal, and a tenure writes a term only as a number. The text gives \
+      the answer and the cell cannot write it, so `human` stands in for it."
 
 /-- The Consejeros' election: more than half of all of them, two thirds of them present. -/
 def election : Step :=
@@ -243,6 +262,26 @@ def since1978 : Rule Local Answer :=
               reports := .determined [.legislature] [c136report] }
             [c136, c136report, c136law] } }
 
+/-- The President in office on 10 June 1982: in office until the Consejeros' appointments are
+published, having come to office under the earlier law. -/
+def incumbent1982 : Exception Local Answer :=
+  { name := "incumbent"
+    summary := "The President in office on 10 June 1982, who came to office under the earlier law \
+      on the Tribunal."
+    basis := [c136, c136report, o2transitional, o12, o13, o10]
+    applies := fun _ l => l.holder == .incumbent
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .undetermined [law1953]
+              appoint := .undetermined [law1953]
+              confirm := .undetermined [law1953]
+              term := .undetermined [outgoing]
+              remove := .undetermined [law1953] }
+          reports := .determined [.legislature, .regions, .cabinet]
+            [c136report, o12, o13, o10] }
+        [c136, c136report, o2transitional, o12, o13, o10] }
+
 /-- The Organic Law 2/1982. -/
 def since1982 : Rule Local Answer :=
   { inForce := { start := { year := 1982, month := 6, day := 10 },
@@ -250,18 +289,44 @@ def since1982 : Rule Local Answer :=
     general :=
       { name := "tribunal-de-cuentas"
         summary := "The President of the Tribunal de Cuentas, and the Tribunal's reports."
-        basis := [c136, c136report, o29, o21, o12, o13, o10]
+        basis := [c136, c136report, o29, o12, o13, o10]
         outcome := fun _ _ =>
           .determined
             { appointment :=
-                { nominate := .undetermined [law1953]
-                  appoint := .determined [plenary, king] [o29, o21]
+                { nominate := .determined (.only [.actor .auditBody]) [o29]
+                  appoint := .determined [king] [o29]
                   confirm := .determined [] [o29]
                   term := .determined { term := some { count := 3, unit := .year } } [o29]
                   remove := .undetermined [law1953] }
               reports := .determined [.legislature, .regions, .cabinet]
                 [c136report, o12, o13, o10] }
-            [c136, c136report, o29, o21, o12, o13, o10] } }
+            [c136, c136report, o29, o12, o13, o10] }
+    exceptions := [incumbent1982] }
+
+/-- From 27 April 1988, a President elected on a vacancy, or for a period that the Tribunal's
+renewal cuts short: what is left, and the rest as for any President. -/
+def remainder1988 : Exception Local Answer :=
+  { name := "remainder"
+    summary := "A President elected on a vacancy, or for a period that the renewal of the whole \
+      Tribunal cuts short."
+    basis := [c136, c136report, o29, f21elect, f21majority, f21quorum, f21renew, f21proposal,
+      f3, f25, f25chamber, o12, o13, o10, f28, f28government]
+    searched := searches
+    applies := fun _ l => l.holder == .remainder
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .noRule searches [o29, f21elect]
+              appoint := .determined [election, king]
+                [o29, f21elect, f21majority, f21quorum, f21proposal]
+              confirm := .determined [] [o29, f21proposal]
+              term := .undetermined [rest]
+              remove := .undetermined [chamber, incapacity] }
+          reports := .determined
+            [.legislature, .regions, .cabinet, .other "Plenos de las Corporaciones Locales"]
+            [c136report, o12, o13, o10, f28, f28government] }
+        [c136, c136report, o29, f21elect, f21majority, f21quorum, f21renew, f21proposal, f3,
+          f25, f25chamber, o12, o13, o10, f28, f28government] }
 
 /-- The Organic Law 2/1982 with Law 7/1988. -/
 def since1988 : Rule Local Answer :=
@@ -287,14 +352,15 @@ def since1988 : Rule Local Answer :=
                 [.legislature, .regions, .cabinet, .other "Plenos de las Corporaciones Locales"]
                 [c136report, o12, o13, o10, f28, f28government] }
             [c136, c136report, o29, f21elect, f21majority, f21quorum, f21renew, f21proposal, f3,
-              f25, f25chamber, o12, o13, o10, f28, f28government] } }
+              f25, f25chamber, o12, o13, o10, f28, f28government] }
+    exceptions := [remainder1988] }
 
-/-- Spain's supreme-audit cell. -/
+/-- Spain's supreme-audit cell. The standard President is elected for a whole period. -/
 def cell : Cell topic :=
   { jurisdiction := "ES"
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
-    fromStandard := fun _ _ => {}
+    fromStandard := fun _ _ => { holder := .whole }
     versions := [since1978, since1982, since1988] }
 
 end OWL.World.ES.Cells.GovOversightSupremeAudit
