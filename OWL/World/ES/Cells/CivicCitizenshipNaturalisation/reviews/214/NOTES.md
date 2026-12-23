@@ -46,3 +46,48 @@ The searches of the mirror, in `ES` at `73bd99dad123`, every norm:
 ## Cases
 
 Thirty-four cases were written from the text alone, before the encoding was read: the day before the first day; ten years in each wording, on its first day, and in 2026; and, class by class, the period on one side or both sides of the day a wording gave or took it: services, adoption, Ibero-American and other listed nationals, Sephardic applicants, the born in Spain, children and grandchildren of Spaniards, those who let the option lapse, spouses, widows and widowers, the separated, wards, the full curatorship, refugees and those with asylum. One case is on an applicant in two classes.
+
+## After reading the encoding
+
+All thirty-four cases hold, as they were written. The cell has five versions, from 29 December 1978, 19 August 1982, 7 January 1991, 9 January 2003 and 3 September 2021, the boundaries the reader had found.
+
+On the points the reader left open:
+
+- One whose marriage to a Spaniard was declared null, from 1982 to 1991: the cell's branch `annulled` is undetermined, with the `human` blocker `nullity`. The reader had left the same point open, and finds the blocker right.
+- One born in Spain, or born abroad to a parent originally Spanish, until 18 August 1982: the cell gives two years, and reads an adult in either case as one who did not opt in time. Its notes say that one still within the year to opt needs no period. The reader finds the reading in the words of articles 18 and 20, and the exception stated where a person will see it.
+- A spouse until 18 August 1982: ten years by residence, with the option of article 21 as another route.
+- The year of marriage of article 22.2 d): a further condition, in the notes.
+
+## Mismatches
+
+None.
+
+## Citations
+
+Each of the cell's 46 quotes was searched for in its snapshot at `73bd99dad123`, runs of white space taken as one space. Each is there once.
+
+- The general branch cites the sentence that gives ten years in each wording, with the one on unbroken residence, and article 11.1 of the Constitution for the law that governs nationality.
+- Each class cites the sentence or the letter that names it, with the opening words that give the period. For 1978 to 1982 the first two classes cite article 18 beside article 20, which refers to it.
+- Each version cites the wording in force on its first day.
+
+## Classes
+
+Every class the reader found has a branch, or no different answer:
+
+- From 29 December 1978 to 18 August 1982: one born in Spain, `born-in-spain`; one born abroad to a parent originally Spanish, `born-abroad`; one adopted by Spaniards while a minor, `adopted`; nationals of origin of Ibero-American countries and the Philippines, `ibero-american`; notable services, `services`.
+- From 19 August 1982 to 6 January 1991: `born-in-spain`, `born-abroad`, `did-not-opt`; one who married a Spaniard, `spouse`, also when widowed, separated or divorced; `annulled`; `ibero-american`; Andorra, Equatorial Guinea and Portugal, `listed-country`; `sephardic`.
+- From 7 January 1991: `born-in-spain`, `did-not-opt`, `ward`, `spouse`, `widowed`, `born-abroad`, `ibero-american`, `listed-country`, `sephardic`, and `refugee`, which takes in asylum until 8 January 2003. From 9 January 2003 `born-abroad` takes in a grandparent, and from 3 September 2021 `ward` takes in the full curatorship.
+- The spouse of a diplomat abroad, a stateless person, and an applicant under eighteen or represented by another: the text gives these classes no different answer.
+
+The exceptions exclude one another with the shorter period first, so an applicant in two classes gets the shorter one, as «Bastará» and «Serán suficientes» allow.
+
+## The mutation check
+
+`owl review --mutants`, the default run, found 95 places and made eight changes, all in the version from 1978: the conditions and the periods of `born-in-spain`, `born-abroad`, `adopted` and `ibero-american`. All eight were caught. The other places were not tried, since the full run is long.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado: the mirror's snapshots are cut from the consolidated text.
+- The laws that made the wordings, published as `BOE-A-1982-19493`, `BOE-A-1990-30520`, `BOE-A-2002-19484` and `BOE-A-2021-9233`: the mirror holds none, so their transitional provisions were not read.
+- The treaties on nationality and the laws on asylum, which the mirror does not hold.
+- Independence beyond what this file says: the cell was written with Claude Opus 5.5 and read with Claude Opus 5.6, two models of one family, whose agreement is weaker evidence than that of two families.
