@@ -21,6 +21,16 @@ ROOT = owl_testing.TOOLS.parent
 FORM = owl_testing.TOOLS / "owllib" / "tests" / "fixtures" / "request-source.yml"
 LINK = "https://www.boe.es/buscar/act.php?id=BOE-A-2015-11430"
 SPAIN = [request.Publisher("Agencia Estatal Boletín Oficial del Estado", ("www.boe.es", "boe.es"))]
+GAZETTE = request.Publisher(
+    "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+    ("www.gacetaoficial.gob.cu",),
+    request.OFFICIAL,
+)
+LEGALIS = request.Publisher(
+    "elTOQUE, Legalis", ("legaliscuba.org", "api-gaceta.eltoque.com"), request.SECONDARY
+)
+CUBA = [GAZETTE, LEGALIS]
+COPY = "https://api-gaceta.eltoque.com/files/goc-2016-ex11.pdf"
 
 
 def query(address: str) -> dict[str, str]:
@@ -44,6 +54,9 @@ class Publishers(unittest.TestCase):
     def test_spain_has_its_gazette(self) -> None:
         self.assertEqual(request.publishers(ROOT, "ES"), SPAIN)
 
+    def test_cuba_has_its_gazette_first_and_a_secondary_publisher(self) -> None:
+        self.assertEqual(request.publishers(ROOT, "CU"), CUBA)
+
     def test_a_jurisdiction_without_publishers(self) -> None:
         self.assertEqual(request.publishers(ROOT, "FR"), [])
 
@@ -64,6 +77,10 @@ class Publishers(unittest.TestCase):
         cases = {
             "not toml": "schema = \n",
             "bad publisher": 'own_law = true\n[[publishers]]\nname = "A"\ndomains = "a.org"\n',
+            "no tier": 'own_law = true\n[[publishers]]\nname = "A"\ndomains = ["a.org"]\n',
+            "bad tier": (
+                'own_law = true\n[[publishers]]\nname = "A"\ndomains = ["a.org"]\ntier = "mirror"\n'
+            ),
         }
         for name, text in cases.items():
             with self.subTest(name=name), tempfile.TemporaryDirectory() as folder:
@@ -76,7 +93,25 @@ class Links(unittest.TestCase):
     def test_the_gazette(self) -> None:
         for link in (LINK, "https://boe.es/", "https://WWW.BOE.ES/diario_boe/"):
             with self.subTest(link=link):
-                request.check_link(link, "ES", SPAIN)
+                self.assertEqual(request.check_link(link, "ES", SPAIN), SPAIN[0])
+
+    def test_the_publisher_whose_domain_the_link_is_on(self) -> None:
+        cases = {
+            "https://www.gacetaoficial.gob.cu/es/gaceta-oficial-no-56-extraordinaria-de-2025": (
+                GAZETTE
+            ),
+            COPY: LEGALIS,
+            "https://legaliscuba.org/gacetas": LEGALIS,
+        }
+        for link, publisher in cases.items():
+            with self.subTest(link=link):
+                self.assertEqual(request.check_link(link, "CU", CUBA), publisher)
+
+    def test_a_refusal_lists_each_publisher_with_its_tier(self) -> None:
+        with self.assertRaisesRegex(request.RequestError, "Cuba, official: www.gacetaoficial"):
+            request.check_link("https://example.org/", "CU", CUBA)
+        with self.assertRaisesRegex(request.RequestError, "Legalis, secondary: legaliscuba.org"):
+            request.check_link("https://example.org/", "CU", CUBA)
 
     def test_refused(self) -> None:
         cases = {
@@ -100,6 +135,27 @@ class Links(unittest.TestCase):
     def test_no_publisher_yet(self) -> None:
         with self.assertRaisesRegex(request.RequestError, "source guide first"):
             request.check_link("https://www.legifrance.gouv.fr/", "FR", [])
+
+
+class OfficialFirst(unittest.TestCase):
+    def test_a_secondary_publisher_is_answered_with_the_rule(self) -> None:
+        note = request.secondary_note(LEGALIS, "CU", CUBA)
+        self.assertIn("elTOQUE, Legalis is a secondary publisher of CU.", note)
+        self.assertIn(
+            "official publisher's own file (Ministerio de Justicia, Gaceta Oficial de la "
+            "República de Cuba, at www.gacetaoficial.gob.cu) cannot be had",
+            note,
+        )
+        self.assertIn("say in the form where you looked for that file", note)
+        self.assertIn(request.RULE, note)
+
+    def test_an_official_publisher_needs_no_note(self) -> None:
+        self.assertEqual(request.secondary_note(GAZETTE, "CU", CUBA), "")
+        self.assertEqual(request.secondary_note(SPAIN[0], "ES", SPAIN), "")
+
+    def test_no_official_publisher_listed(self) -> None:
+        note = request.secondary_note(LEGALIS, "CU", [LEGALIS])
+        self.assertIn("official publisher's own file cannot be had", note)
 
 
 class Address(unittest.TestCase):
@@ -165,6 +221,20 @@ class CommandLine(unittest.TestCase):
             status, output = run("request-source", "ES", LINK)
         self.assertEqual(status, 0)
         self.assertIn("No browser opened", output)
+
+    def test_a_link_to_a_secondary_publisher_says_official_first(self) -> None:
+        with mock.patch("webbrowser.open") as opened:
+            status, output = run("request-source", "CU", COPY, "--no-browser")
+        self.assertEqual(status, 0)
+        opened.assert_not_called()
+        lines = output.splitlines()
+        self.assertEqual(query(lines[0])["link"], COPY)
+        self.assertEqual(lines[1], request.secondary_note(LEGALIS, "CU", CUBA))
+
+    def test_a_link_to_the_official_publisher_needs_no_note(self) -> None:
+        with mock.patch("webbrowser.open"):
+            _, output = run("request-source", "ES", LINK, "--no-browser")
+        self.assertNotIn("secondary publisher", output)
 
     def test_a_refused_request_opens_nothing(self) -> None:
         with mock.patch("webbrowser.open") as opened:

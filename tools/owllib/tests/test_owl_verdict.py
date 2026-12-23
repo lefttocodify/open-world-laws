@@ -38,7 +38,6 @@ NOTES_MD = """# Zedland's minimum wage: reading notes
 - A worker in agriculture: `agriculture`.
 """
 """Notes whose section "Classes" names both exceptions of the lint report's cell."""
-REGISTRY = 'schema = "jurisdiction/1"\nid = "ZZ"\n'
 # A tool a pull request may bring, which says so if anything ever runs it.
 TRAP = """import pathlib, sys
 pathlib.Path(sys.argv[0]).with_name("ran").write_text("the pull request's code ran")
@@ -96,7 +95,7 @@ class Repository(unittest.TestCase):
                 "lakefile.toml": 'name = "OpenWorldLaws"\n',
                 "OWL/Audit/Main.lean": "-- main's audit\n",
                 "OWL/Topics/Labor/MinimumWage/V1.lean": "-- a topic\n",
-                "OWL/World/ZZ/jurisdiction.toml": REGISTRY,
+                **owl_testing.FIXTURE_REGISTRY,
                 "OWL/World/ZZ/Notes.lean": "-- to be deleted\n",
             },
             "chore: start" + SIGNED,
