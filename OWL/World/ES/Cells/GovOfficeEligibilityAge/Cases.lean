@@ -13,16 +13,41 @@ open OWL OWL.Topics.Gov.Office.EligibilityAge.V1
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
-/-- Until the electoral law, elections follow the earlier electoral rules, which the mirror does
-not hold: both chambers are a gap on the Constitution's first day and on 20 June 1985. -/
-theorem the_earlier_rules_are_a_gap_until_20_june_1985 :
+/-- From the Constitution's first day a Diputado must be eighteen: the decree of 1977 makes eligible
+the Spaniards of age, and the Constitution sets the age of majority at eighteen. -/
+theorem the_congreso_from_eighteen_under_the_decree_of_1977 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "cortes-generales" ∧
-    ((cell.standard { year := 1978, month := 12, day := 29 }).2.map
-      (·.lowerChamber)).value? = some (.undetermined [decree1977]) ∧
-    ((cell.standard { year := 1978, month := 12, day := 29 }).2.map
-      (·.upperChamber)).value? = some (.undetermined [decree1977]) ∧
-    ((cell.standard { year := 1985, month := 6, day := 20 }).2.map
-      (·.lowerChamber)).value? = some (.undetermined [decree1977]) := by
+    ((cell.standard { year := 1978, month := 12, day := 29 }).2.map (·.lowerChamber)).value? =
+      some (.determined { years := 18 } [d3, c12, cdt8, c68]) ∧
+    ((cell.standard { year := 1985, month := 6, day := 20 }).2.map (·.lowerChamber)).value? =
+      some (.determined { years := 18 } [d3, c12, cdt8, c68]) := by
+  and_intros <;> rfl
+
+/-- The same age for the Senadores the voters elect, and nothing stands in the way of the answer. -/
+theorem the_senado_from_eighteen_under_the_decree_of_1977 :
+    ((cell.standard { year := 1978, month := 12, day := 29 }).2.map (·.upperChamber)).value? =
+      some (.determined { years := 18 } [d3, c12, cdt8, c69]) ∧
+    ((cell.standard { year := 1985, month := 6, day := 20 }).2.map (·.upperChamber)).value? =
+      some (.determined { years := 18 } [d3, c12, cdt8, c69]) ∧
+    blockersOf (cell.standard { year := 1978, month := 12, day := 29 }).2 = [] := by
+  and_intros <;> rfl
+
+/-- The age of a Senador that an Autonomous Community designates waits for the Statutes of Autonomy
+in both versions, and the Congreso's stays eighteen. -/
+theorem a_designated_senador_waits_for_the_statutes :
+    (cell.fire { year := 1985, month := 6, day := 20 } { designated := true }).1 =
+      "senador-designado" ∧
+    ((cell.fire { year := 1985, month := 6, day := 20 } { designated := true }).2.map
+      (·.lowerChamber)).value? = some (.determined { years := 18 } [d3, c12, cdt8, c68]) ∧
+    ((cell.fire { year := 1985, month := 6, day := 20 } { designated := true }).2.map
+      (·.upperChamber)).value? = some (.undetermined [statutes]) ∧
+    (cell.fire { year := 1985, month := 6, day := 21 } { designated := true }).1 =
+      "senador-designado" ∧
+    ((cell.fire { year := 1985, month := 6, day := 21 } { designated := true }).2.map
+      (·.lowerChamber)).value? = some (.determined { years := 18 } [l6, c12, l1, c68]) ∧
+    ((cell.fire { year := 1985, month := 6, day := 21 } { designated := true }).2.map
+      (·.upperChamber)).value? = some (.undetermined [statutes]) ∧
+    (cell.fire day2026 { designated := true }).1 = "senador-designado" := by
   and_intros <;> rfl
 
 /-- The King is the head of state and the Crown is hereditary, so there is no elected head of
