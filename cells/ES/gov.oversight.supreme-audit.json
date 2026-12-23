@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:gov.oversight.supreme-audit",
   "level": "L1",
-  "revision": 2,
-  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T20:19:01Z",
+  "revision": 3,
+  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
+  "last_checked": "2026-12-23T16:27:43Z",
   "review_due": null,
   "revisions": [
     {
@@ -232,6 +232,119 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "16f257d95d47c97205fe164a107c238a13786c8b",
+      "merged_at": "2026-12-23T16:27:43Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "- The standard answer, from 10 June 1982 to 26 April 1988: `nominate` was undetermined (the gap for the law of 1953) and is now the Tribunal, determined; `appoint` was the plenary's vote then the King's decision, and is now the King's decision alone. Article 21.2 sets the majority of every agreement of the plenary and does not set how this proposal is settled. The rest of the standard answer is unchanged on every day.\n- The President in office on 10 June 1982, from 10 June 1982 to 26 April 1988: the term was three years and is now undetermined, left to a person; `nominate`, `appoint` and `confirm` are now the gap for the law of 1953.\n- A President elected on a vacancy, or for a period the Tribunal's renewal cuts short, from 27 April 1988: the term was three years ending with the Tribunal, and is now undetermined, left to a person.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1978-31229/articulo-136",
+          "version": "1978-12-29",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T06:43:31Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-10",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-12",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-13",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/articulo-29",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1982-11584/disposicion-transitoria-segunda",
+          "version": "1982-06-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:44:53Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-21",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-25",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-28",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1988-8678/articulo-3",
+          "version": "1988-04-27",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T13:11:47Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -273,6 +386,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-11",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "16f257d95d47c97205fe164a107c238a13786c8b",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-23",
       "withdrawn": null
     }
   ],
