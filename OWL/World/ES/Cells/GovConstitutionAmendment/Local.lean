@@ -6,7 +6,9 @@ import OWL.Topics.Gov.Constitution.Amendment.V1
 Article 168 of the Constitution sets a harder procedure for a total revision, and for an amendment
 that touches the preliminary title, the first section of the second chapter of title I, or title
 II. Under article 167 the steps also turn on which way the chambers went, and on whether a
-referendum was asked for.
+referendum was asked for. From 24 February 1982 a proposal is first taken into consideration by
+the chamber it is put to, which a bill of the Government is not. Article 169 lets no amendment
+begin in time of war or while a state of alarm, exception or siege is in force.
 -/
 
 namespace OWL.World.ES.Cells.GovConstitutionAmendment
@@ -38,6 +40,17 @@ inductive Passage where
   | override
   deriving DecidableEq, Repr
 
+/-- How the amendment is brought. -/
+inductive Origin where
+  /-- A bill of the Government. -/
+  | bill
+  /-- A proposal put to the Congress: one of Deputies, or one of the assembly of an Autonomous
+  Community. -/
+  | congress
+  /-- A proposal of Senators, put to the Senate. -/
+  | senate
+  deriving DecidableEq, Repr
+
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
 structure Local where
   /-- What the amendment touches. -/
@@ -47,6 +60,11 @@ structure Local where
   /-- Whether a tenth of the members of either chamber asked for a referendum within fifteen days
   of the approval. -/
   referendum : Bool
+  /-- How the amendment is brought: a bill of the Government, or a proposal put to one chamber. -/
+  brought : Origin
+  /-- Whether the amendment would be started in time of war, or while a state of alarm, exception
+  or siege of article 116 is in force. -/
+  emergency : Bool
   deriving DecidableEq, Repr
 
 end OWL.World.ES.Cells.GovConstitutionAmendment

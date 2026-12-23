@@ -19,6 +19,106 @@ def day1980 : Date := { year := 1980, month := 6, day := 1 }
 /-- A day in 1990, under the Congress's Standing Orders and before the Senate's. -/
 def day1990 : Date := { year := 1990, month := 6, day := 1 }
 
+/-- A bill of the Government, passed on a joint committee's text, with no referendum. -/
+def joint : Local :=
+  { part := .ordinary, passage := .committee, referendum := false, brought := .bill,
+    emergency := false }
+
+/-- A bill of the Government, passed as article 167.2 says, with no referendum. -/
+def second : Local :=
+  { part := .ordinary, passage := .override, referendum := false, brought := .bill,
+    emergency := false }
+
+/-- A bill of the Government, passed by three fifths of each chamber, and a referendum asked
+for. -/
+def asked : Local :=
+  { part := .ordinary, passage := .agreed, referendum := true, brought := .bill,
+    emergency := false }
+
+/-- A bill of the Government, passed on a joint committee's text, and a referendum asked for. -/
+def jointAsked : Local :=
+  { part := .ordinary, passage := .committee, referendum := true, brought := .bill,
+    emergency := false }
+
+/-- A bill of the Government, passed as article 167.2 says, and a referendum asked for. -/
+def secondAsked : Local :=
+  { part := .ordinary, passage := .override, referendum := true, brought := .bill,
+    emergency := false }
+
+/-- A total revision. -/
+def revision : Local :=
+  { part := .revision, passage := .agreed, referendum := false, brought := .bill,
+    emergency := false }
+
+/-- An amendment to the preliminary title, with a referendum asked for. -/
+def preliminary : Local :=
+  { part := .preliminary, passage := .committee, referendum := true, brought := .bill,
+    emergency := false }
+
+/-- An amendment to the fundamental rights. -/
+def fundamental : Local :=
+  { part := .fundamental, passage := .override, referendum := false, brought := .bill,
+    emergency := false }
+
+/-- An amendment to title II, with a referendum asked for. -/
+def crownAsked : Local :=
+  { part := .crown, passage := .agreed, referendum := true, brought := .bill, emergency := false }
+
+/-- An amendment to title II. -/
+def crown : Local :=
+  { part := .crown, passage := .agreed, referendum := false, brought := .bill, emergency := false }
+
+/-- A bill of the Government to be started in time of war or of a state of article 116. -/
+def wartime : Local :=
+  { part := .ordinary, passage := .agreed, referendum := false, brought := .bill,
+    emergency := true }
+
+/-- A total revision, by a proposal of Senators, to be started in time of war or of a state of
+article 116, with a referendum asked for. -/
+def wartimeRevision : Local :=
+  { part := .revision, passage := .agreed, referendum := true, brought := .senate,
+    emergency := true }
+
+/-- A proposal put to the Congress, passed by three fifths of each chamber, with no referendum. -/
+def deputies : Local :=
+  { part := .ordinary, passage := .agreed, referendum := false, brought := .congress,
+    emergency := false }
+
+/-- A proposal put to the Congress, passed on a joint committee's text, with no referendum. -/
+def deputiesJoint : Local :=
+  { part := .ordinary, passage := .committee, referendum := false, brought := .congress,
+    emergency := false }
+
+/-- A proposal put to the Congress, passed as article 167.2 says, with no referendum. -/
+def deputiesSecond : Local :=
+  { part := .ordinary, passage := .override, referendum := false, brought := .congress,
+    emergency := false }
+
+/-- A proposal put to the Congress, and a referendum asked for. -/
+def deputiesAsked : Local :=
+  { part := .ordinary, passage := .agreed, referendum := true, brought := .congress,
+    emergency := false }
+
+/-- A proposal put to the Congress that touches title II. -/
+def deputiesCrown : Local :=
+  { part := .crown, passage := .agreed, referendum := false, brought := .congress,
+    emergency := false }
+
+/-- A proposal of Senators, passed by three fifths of each chamber, with no referendum. -/
+def senators : Local :=
+  { part := .ordinary, passage := .agreed, referendum := false, brought := .senate,
+    emergency := false }
+
+/-- A proposal of Senators, passed on a joint committee's text, with no referendum. -/
+def senatorsJoint : Local :=
+  { part := .ordinary, passage := .committee, referendum := false, brought := .senate,
+    emergency := false }
+
+/-- A proposal of Senators, passed as article 167.2 says, with no referendum. -/
+def senatorsSecond : Local :=
+  { part := .ordinary, passage := .override, referendum := false, brought := .senate,
+    emergency := false }
+
 /-- The standard amendment passes each chamber by three fifths of all its members, then fifteen
 days pass, as the text counts them. -/
 theorem three_fifths_of_each_chamber_then_fifteen_days :
@@ -34,11 +134,8 @@ theorem three_fifths_of_each_chamber_then_fifteen_days :
 
 /-- The joint committee presents a text, and it passes each chamber by three fifths. -/
 theorem the_joint_committee_text :
-    (cell.fire day2026 { part := .ordinary, passage := .committee, referendum := false }).1 =
-      "committee" ∧
-    (cell.fire day2026
-        { part := .ordinary, passage := .committee, referendum := false }).2.value?.map
-          (·.steps) =
+    (cell.fire day2026 joint).1 = "committee" ∧
+    (cell.fire day2026 joint).2.value?.map (·.steps) =
       some
         [ .initiative
             [.actor (.other "Comisión de composición paritaria de Diputados y Senadores")],
@@ -52,11 +149,8 @@ theorem the_joint_committee_text :
 /-- Under article 167.2, the joint committee's text, the Senate's absolute majority, then the
 Congress's two thirds. -/
 theorem the_committee_text_then_the_senate_majority_then_the_congress_two_thirds :
-    (cell.fire day2026 { part := .ordinary, passage := .override, referendum := false }).1 =
-      "override" ∧
-    (cell.fire day2026
-        { part := .ordinary, passage := .override, referendum := false }).2.value?.map
-          (·.steps) =
+    (cell.fire day2026 second).1 = "override" ∧
+    (cell.fire day2026 second).2.value?.map (·.steps) =
       some
         [ .initiative
             [.actor (.other "Comisión de composición paritaria de Diputados y Senadores")],
@@ -70,45 +164,29 @@ theorem the_committee_text_then_the_senate_majority_then_the_congress_two_thirds
 /-- Article 167.2 is the same way under the Constitution alone and under the Congress's Standing
 Orders. -/
 theorem the_override_in_1980_and_1990 :
-    (cell.fire day1980 { part := .ordinary, passage := .override, referendum := false }).1 =
-      "override" ∧
-    (cell.fire day1990 { part := .ordinary, passage := .override, referendum := false }).1 =
-      "override" ∧
-    (cell.fire day1990
-        { part := .ordinary, passage := .override, referendum := false }).2.value?.map
-          (·.steps) =
-      (cell.fire day2026
-        { part := .ordinary, passage := .override, referendum := false }).2.value?.map
-          (·.steps) := by
+    (cell.fire day1980 second).1 = "override" ∧
+    (cell.fire day1990 second).1 = "override" ∧
+    (cell.fire day1990 second).2.value?.map (·.steps) =
+      (cell.fire day2026 second).2.value?.map (·.steps) := by
   and_intros <;> rfl
 
 /-- On each way through article 167, a referendum asked for leaves its majority to a person. -/
 theorem a_referendum_asked_for_is_left_to_a_person :
-    (cell.fire day2026 { part := .ordinary, passage := .agreed, referendum := true }).1 =
-      "referendum" ∧
-    (cell.fire day2026 { part := .ordinary, passage := .committee, referendum := true }).1 =
-      "committee-referendum" ∧
-    (cell.fire day2026 { part := .ordinary, passage := .override, referendum := true }).1 =
-      "override-referendum" ∧
-    (cell.fire day2026 { part := .ordinary, passage := .agreed, referendum := true }).2.value? =
-      none ∧
-    humanPoints
-        (cell.fire day2026 { part := .ordinary, passage := .override, referendum := true }).2 =
-      [ratify167] := by
+    (cell.fire day2026 asked).1 = "referendum" ∧
+    (cell.fire day2026 jointAsked).1 = "committee-referendum" ∧
+    (cell.fire day2026 secondAsked).1 = "override-referendum" ∧
+    (cell.fire day2026 asked).2.value? = none ∧
+    humanPoints (cell.fire day2026 secondAsked).2 = [ratify167] := by
   and_intros <;> rfl
 
 /-- Every part that article 168 names takes its procedure, whatever the other facts, and its
 referendum leaves the majority to a person. -/
 theorem the_protected_parts_take_article_168 :
-    (cell.fire day2026 { part := .revision, passage := .agreed, referendum := false }).1 =
-      "protected-part" ∧
-    (cell.fire day2026 { part := .preliminary, passage := .committee, referendum := true }).1 =
-      "protected-part" ∧
-    (cell.fire day2026 { part := .fundamental, passage := .override, referendum := false }).1 =
-      "protected-part" ∧
-    (cell.fire day2026 { part := .crown, passage := .agreed, referendum := true }).1 =
-      "protected-part" ∧
-    humanPoints (cell.fire day1980 { part := .crown, passage := .agreed, referendum := false }).2 =
+    (cell.fire day2026 revision).1 = "protected-part" ∧
+    (cell.fire day2026 preliminary).1 = "protected-part" ∧
+    (cell.fire day2026 fundamental).1 = "protected-part" ∧
+    (cell.fire day2026 crownAsked).1 = "protected-part" ∧
+    humanPoints (cell.fire day1980 crown).2 =
       [ratify168] := by
   and_intros <;> rfl
 
@@ -118,8 +196,7 @@ theorem the_constitution_alone_until_23_february_1982 :
     (cell.standard { year := 1982, month := 2, day := 23 }).1 = "three-fifths" ∧
     (cell.standard { year := 1982, month := 2, day := 23 }).2.value?.map (·.steps) =
       (cell.standard day2026).2.value?.map (·.steps) ∧
-    (cell.fire day1980 { part := .ordinary, passage := .committee, referendum := false }).1 =
-      "committee" := by
+    (cell.fire day1980 joint).1 = "committee" := by
   and_intros <;> rfl
 
 /-- From 24 February 1982 the standard answer also cites article 146.2 of the Congress's Standing
@@ -133,14 +210,9 @@ theorem the_standing_orders_of_the_congress_from_24_february_1982 :
       .determined { steps := [congressVote, senateVote, fifteenDays] } [a167, a167referendum] ∧
     (cell.standard { year := 1994, month := 5, day := 9 }).2.value?.map (·.steps) =
       (cell.standard day2026).2.value?.map (·.steps) ∧
-    (cell.fire day1990 { part := .ordinary, passage := .committee, referendum := false }).1 =
-      "committee" ∧
-    (cell.fire day1990
-        { part := .ordinary, passage := .committee, referendum := false }).2.value?.map
-          (·.steps) =
-      (cell.fire day2026
-        { part := .ordinary, passage := .committee, referendum := false }).2.value?.map
-          (·.steps) := by
+    (cell.fire day1990 joint).1 = "committee" ∧
+    (cell.fire day1990 joint).2.value?.map (·.steps) =
+      (cell.fire day2026 joint).2.value?.map (·.steps) := by
   and_intros <;> rfl
 
 /-- From 10 May 1994 the standard answer also cites article 156.1 of the Senate's Standing Orders,
@@ -153,21 +225,126 @@ theorem the_standing_orders_of_the_senate_from_10_may_1994 :
     (cell.standard { year := 1994, month := 5, day := 9 }).2 =
       .determined { steps := [congressVote, senateVote, fifteenDays] }
         [a167, rc146, a167referendum] ∧
-    (cell.fire { year := 1994, month := 5, day := 10 }
-        { part := .ordinary, passage := .committee, referendum := false }).1 = "committee" := by
+    (cell.fire { year := 1994, month := 5, day := 10 } joint).1 = "committee" := by
   and_intros <;> rfl
 
 /-- From 10 May 1994 the way of article 167.2 also cites article 156.4 of the Senate's Standing
 Orders, and the day before it cites the Constitution alone. -/
 theorem the_override_cites_the_senate_from_10_may_1994 :
-    (cell.fire { year := 1994, month := 5, day := 10 }
-        { part := .ordinary, passage := .override, referendum := false }).2 =
+    (cell.fire { year := 1994, month := 5, day := 10 } second).2 =
       .determined { steps := [jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
         [a167committee, a167override, rs156override, a167referendum] ∧
-    (cell.fire { year := 1994, month := 5, day := 9 }
-        { part := .ordinary, passage := .override, referendum := false }).2 =
+    (cell.fire { year := 1994, month := 5, day := 9 } second).2 =
       .determined { steps := [jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
         [a167committee, a167override, a167referendum] := by
+  and_intros <;> rfl
+
+/-- Article 169: an amendment to be started in time of war or of a state of article 116 is left
+to a person, who reads that none may begin, in each version. -/
+theorem none_may_begin_in_war_or_a_state_of_article_116 :
+    (cell.fire { year := 1978, month := 12, day := 29 } wartime).1 = "war-or-emergency" ∧
+    (cell.fire day1980 wartime).1 = "war-or-emergency" ∧
+    (cell.fire day1990 wartime).1 = "war-or-emergency" ∧
+    (cell.fire day2026 wartime).1 = "war-or-emergency" ∧
+    (cell.fire day2026 wartime).2 = .undetermined [noStart] ∧
+    humanPoints (cell.fire day1980 wartime).2 = [noStart] := by
+  and_intros <;> rfl
+
+/-- Article 169 prevails whatever the amendment touches, whoever brings it, and whether or not a
+referendum was asked for. -/
+theorem article_169_prevails_over_every_other_branch :
+    (cell.fire day1980 wartimeRevision).1 = "war-or-emergency" ∧
+    (cell.fire day1990 wartimeRevision).1 = "war-or-emergency" ∧
+    (cell.fire day2026 wartimeRevision).1 = "war-or-emergency" ∧
+    (cell.fire day2026 wartimeRevision).2 = .undetermined [noStart] := by
+  and_intros <;> rfl
+
+/-- A proposal put to the Congress is first taken into consideration there, by more than half of
+the members present with more than half of all the members there, from 24 February 1982. -/
+theorem a_proposal_put_to_the_congress_is_taken_into_consideration_first :
+    (cell.fire day2026 deputies).1 = "congress-proposal" ∧
+    (cell.fire day2026 deputies).2.value?.map (·.steps) =
+      some
+        [ .vote .lowerChamber
+            [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }],
+          .vote .lowerChamber
+            [{ share := { num := 3, den := 5 }, base := .allMembers, bound := .atLeast }],
+          .vote .upperChamber
+            [{ share := { num := 3, den := 5 }, base := .allMembers, bound := .atLeast }],
+          .wait { count := 15, unit := .unqualifiedDay } ] ∧
+    (cell.fire day1990 deputies).1 = "congress-proposal" ∧
+    (cell.fire day1990 deputies).2.value?.map (·.steps) =
+      (cell.fire day2026 deputies).2.value?.map (·.steps) := by
+  and_intros <;> rfl
+
+/-- The vote to take a proposal put to the Congress into consideration comes before the joint
+committee's way and before the way of article 167.2. -/
+theorem a_proposal_put_to_the_congress_on_the_other_ways :
+    (cell.fire day2026 deputiesJoint).1 = "congress-proposal" ∧
+    (cell.fire day2026 deputiesJoint).2.value?.map (·.steps) =
+      some [congressTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] ∧
+    (cell.fire day2026 deputiesSecond).1 = "congress-proposal" ∧
+    (cell.fire day2026 deputiesSecond).2.value?.map (·.steps) =
+      some [congressTakesUp, jointCommittee, senateMajority, congressTwoThirds, fifteenDays] ∧
+    (cell.fire day1990 deputiesJoint).2.value?.map (·.steps) =
+      some [congressTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] ∧
+    (cell.fire day1990 deputiesSecond).2.value?.map (·.steps) =
+      some [congressTakesUp, jointCommittee, senateMajority, congressTwoThirds, fifteenDays] := by
+  and_intros <;> rfl
+
+/-- The Congress's Standing Orders take a proposal into consideration from 24 February 1982; the
+day before, under the Constitution alone, a proposal takes the standard answer. -/
+theorem a_proposal_put_to_the_congress_from_24_february_1982 :
+    (cell.fire { year := 1982, month := 2, day := 24 } deputies).1 = "congress-proposal" ∧
+    (cell.fire { year := 1982, month := 2, day := 24 } deputies).2 =
+      .determined { steps := [congressTakesUp, congressVote, senateVote, fifteenDays] }
+        [a79quorum, a79majority, rc146proposal, rc126, rc127, a167, rc146, a167referendum] ∧
+    (cell.fire { year := 1982, month := 2, day := 23 } deputies).1 = "three-fifths" ∧
+    (cell.fire { year := 1982, month := 2, day := 23 } senators).1 = "three-fifths" ∧
+    (cell.fire day1980 deputiesJoint).1 = "committee" := by
+  and_intros <;> rfl
+
+/-- From 24 February 1982 to 9 May 1994, a proposal of Senators waits for the Senate's earlier
+rules, by which the Senate took it into consideration. -/
+theorem a_proposal_of_senators_before_10_may_1994_is_a_gap :
+    (cell.fire { year := 1982, month := 2, day := 24 } senators).1 = "senate-proposal" ∧
+    (cell.fire day1990 senatorsJoint).1 = "senate-proposal" ∧
+    (cell.fire { year := 1994, month := 5, day := 9 } senatorsSecond).1 = "senate-proposal" ∧
+    (cell.fire day1990 senators).2 = .undetermined [senate1982] := by
+  and_intros <;> rfl
+
+/-- From 10 May 1994 a proposal of Senators is first taken into consideration by the Senate, by
+more than half of the Senators present with more than half of all of them there, and the Congress
+does not take it into consideration again. -/
+theorem a_proposal_of_senators_from_10_may_1994 :
+    (cell.fire { year := 1994, month := 5, day := 10 } senators).1 = "senate-proposal" ∧
+    (cell.fire { year := 1994, month := 5, day := 10 } senators).2 =
+      .determined { steps := [senateTakesUp, congressVote, senateVote, fifteenDays] }
+        [a79quorum, a79majority, rs93, rs153, rc125, a167, rc146, rs156, a167referendum] ∧
+    (cell.fire day2026 senators).2.value?.map (·.steps) =
+      some
+        [ .vote .upperChamber
+            [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }],
+          .vote .lowerChamber
+            [{ share := { num := 3, den := 5 }, base := .allMembers, bound := .atLeast }],
+          .vote .upperChamber
+            [{ share := { num := 3, den := 5 }, base := .allMembers, bound := .atLeast }],
+          .wait { count := 15, unit := .unqualifiedDay } ] ∧
+    (cell.fire day2026 senatorsJoint).2.value?.map (·.steps) =
+      some [senateTakesUp, jointCommittee, congressVote, senateVote, fifteenDays] ∧
+    (cell.fire day2026 senatorsSecond).2.value?.map (·.steps) =
+      some [senateTakesUp, jointCommittee, senateMajority, congressTwoThirds, fifteenDays] := by
+  and_intros <;> rfl
+
+/-- A proposal with a referendum asked for, or one that touches a part article 168 names, takes
+the branch of the referendum or of article 168, as a bill does. -/
+theorem a_proposal_with_a_referendum_or_on_a_protected_part :
+    (cell.fire day2026 deputiesAsked).1 = "referendum" ∧
+    humanPoints (cell.fire day2026 deputiesAsked).2 = [ratify167] ∧
+    (cell.fire day2026 deputiesCrown).1 = "protected-part" ∧
+    humanPoints (cell.fire day1990 deputiesCrown).2 = [ratify168] := by
   and_intros <;> rfl
 
 /-- Nothing in the standard answer is left to a person. -/
