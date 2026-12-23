@@ -28,10 +28,14 @@ the record lists on the marker's day: what the marker stands for, as the
 first-published wording that a correction of errors or a later change reached. The
 record changes nothing that may be cited.
 
-A wording whose snapshot gives first_published is the one the official gazette
-first published, and the mirror holds it until the provision's next version: a
-marker or, in a manual import, the wording that an amending norm printed, which
-gives first_published too and starts on the day that norm gives. It shows only that
+A wording whose snapshot gives first_published comes from the official gazette's
+first publication, not from a consolidated text, and the mirror holds it until the
+provision's next version: a marker or, in a manual import, the wording that an
+amending norm printed, which gives first_published too and starts on the day that
+norm gives. After the marker of a provision that a correction of errors corrected,
+the next version can be a corrected wording: the text first published with the
+replacements the correction prints, from the day the correction was published. It
+gives first_published too, and the gazette never printed it so. Each shows only that
 the publisher's record lists no later change naming the provision until then: a
 change by a norm that does not name it is not shown. So the check never calls such a
 wording in force: every message that names its snapshot labels it in the words of

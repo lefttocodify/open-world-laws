@@ -779,7 +779,8 @@ class FirstPublished(unittest.TestCase):
     def test_a_first_published_wording_is_shown_with_its_label(self) -> None:
         reader = markers_mirror()
         label = (
-            "as first published; the publisher's record lists no later change naming the provision"
+            "from the gazette's first publication, with any correction of errors; "
+            "the publisher's record lists no later change naming the provision"
         )
         self.assertEqual(mirror.FIRST_PUBLISHED, label)
         shown = {}
@@ -798,6 +799,21 @@ class FirstPublished(unittest.TestCase):
             },
         )
         self.assertNotIn("in force", label)
+
+    def test_a_corrected_wording_has_the_same_label_and_none_calls_it_as_printed(self) -> None:
+        # Its text comes from the first publication, and its gazette is the correction's.
+        path = "ZZ/lighthouses-act/2@1976-04-05.en.md"
+        value = {
+            **entry_line(MARKERS, KEEPERS),
+            "path": path,
+            "provision": "lighthouses-act/2",
+            "version": "1976-04-05",
+            "gazette": "https://laws.zz.example/gazette/1976/9",
+            "verification": "manual",
+        }
+        entry = mirror.parse_snapshot_entry(value, "test", version=4)
+        self.assertEqual(entry.shown, f"{path} ({mirror.FIRST_PUBLISHED})")
+        self.assertNotIn("as first published", entry.shown)
 
     def test_every_file_matches_its_entry(self) -> None:
         reader = markers_mirror()
@@ -952,17 +968,18 @@ class FirstPublished(unittest.TestCase):
         self.assertEqual(record.cut_at, "2026-12-10T10:00:05Z")
         changed, corrected, repealed = record.left_out
         said = "the mirror's record of the norm ZZ-A-1976-5 lists the wording of"
+        taken = "taken from the gazette's first publication"
         expected = {
             KEEPERS_CHANGED: [
-                f"{said} lighthouses-act/1 as first published, from 1982-05-10, as left out "
+                f"{said} lighthouses-act/1 {taken}, from 1982-05-10, as left out "
                 f"(changed): {changed.remark}"
             ],
             CORRECTED: [
-                f"{said} lighthouses-act/2 as first published, from 1976-03-01, as left out "
+                f"{said} lighthouses-act/2 {taken}, from 1976-03-01, as left out "
                 f"(corrected): {corrected.remark}"
             ],
             FOG_SIGNALS_REPEALED: [
-                f"{said} lighthouses-act/3 as first published, from 1990-01-01, as left out "
+                f"{said} lighthouses-act/3 {taken}, from 1990-01-01, as left out "
                 f"(changed): {repealed.remark}"
             ],
             # The record of the Archives Act lists the wording of a later day for this

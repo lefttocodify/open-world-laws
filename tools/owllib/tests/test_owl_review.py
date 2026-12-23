@@ -323,9 +323,10 @@ class Review(Harness):
                 "lighthouses-act/2",
                 "1976-03-01",
                 "from 1976-03-01 on; the mirror's record of the norm ZZ-A-1976-5 lists the "
-                "wording of lighthouses-act/2 as first published, from 1976-03-01, as left out "
-                "(corrected): ZZ-A-1976-9 (correction of errors): a correction of errors; its "
-                "own record names section 2, which it marks from the norm's first day",
+                "wording of lighthouses-act/2 taken from the gazette's first publication, from "
+                "1976-03-01, as left out (corrected): ZZ-A-1976-9 (correction of errors): a "
+                "correction of errors; its own record names section 2, which it marks from the "
+                "norm's first day",
             ),
         ):
             listed = {"jurisdiction": "ZZ", "provision": provision, "version": version}
