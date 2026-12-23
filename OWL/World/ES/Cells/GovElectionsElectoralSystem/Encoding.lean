@@ -5,8 +5,11 @@ import OWL.World.ES.Cells.GovElectionsElectoralSystem.Local
 
 Article 68 of the Constitution has the Congreso de los Diputados elected in the provinces, with one
 Diputado each for Ceuta and Melilla, by proportional representation in each constituency. Until 20
-June 1985 the eighth transitional provision held elections under the earlier electoral rules,
-which the text mirror does not hold, so until then the parts are a gap.
+June 1985 the eighth transitional provision held elections under the earlier electoral rules, the
+Real Decreto-ley 20/1977. Its article 19 gives each district a number of Diputados, 348 in the
+provinces and one each in Ceuta and Melilla, and its article 69 shares the seats out by the rules
+of article 20, whose wording the text mirror does not hold. So until then the parts are a gap for
+that article.
 
 From 21 June 1985 the Organic Law 5/1985 on the general electoral regime sets 350 Diputados, two at
 least for each province and 248 more shared among the provinces by population, and one each for
@@ -42,6 +45,42 @@ def cdt8 : Cite :=
     quote := "En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se \
       hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación \
       en las elecciones las normas vigentes con anterioridad" }
+
+/-- Real Decreto-ley 20/1977, article 19.Uno, as first published: the districts. -/
+def d19 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Para la elección de Diputados y de Senadores cada provincia y las ciudades de Ceuta \
+      y Melilla constituirán un distrito electoral." }
+
+/-- Real Decreto-ley 20/1977, article 19.Tres, as first published: the Diputados of each
+province. -/
+def d19seats : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Será elegido el número de Diputados siguientes: Tres en Soria, Guadalajara, Segovia, \
+      Teruel, Palencia, Ávila y Huesca; cuatro en Cuenca, Zamora, Álava, Logroño, Albacete, \
+      Lérida, Burgos y Salamanca; cinco en Almería, Huelva, Castellón, Lugo, Cáceres, Orense, \
+      Gerona, Valladolid, Toledo, Tarragona, Ciudad Real, Navarra y Santander; seis en León, \
+      Baleares y Las Palmas; siete en Badajoz, Jaén, Santa Cruz de Tenerife, Guipúzcoa, Córdoba y \
+      Granada; ocho en Zaragoza, Pontevedra, Murcia, Málaga y Cádiz; nueve en Alicante y La \
+      Coruña; diez en Oviedo y Vizcaya; doce en Sevilla; quince en Valencia; treinta y dos en \
+      Madrid y treinta y tres en Barcelona." }
+
+/-- Real Decreto-ley 20/1977, article 19.Tres, as first published: one Diputado each for Ceuta and
+Melilla. -/
+def d19cities : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Los distritos de Ceuta y Melilla elegirán un diputado cada uno de ellos." }
+
+/-- Real Decreto-ley 20/1977, article 69.Uno a), as first published: the seats go to the lists by
+the rules of article 20. -/
+def d69 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-69", version := "1977-03-24"
+    language := "es"
+    quote := "A adjudicar a las listas tantos escaños de Diputados como resulten de la aplicación \
+      de las reglas del número cuarto del artículo veinte." }
 
 /-- Organic Law 5/1985 on the general electoral regime, article 161.1: the provinces, Ceuta and
 Melilla are the constituencies. -/
@@ -102,21 +141,27 @@ def l163plurality : Cite :=
     quote := "En las circunscripciones de Ceuta y Melilla será proclamado electo el candidato que \
       mayor número de votos hubiese obtenido." }
 
-/-- The earlier electoral rules, which the mirror does not hold. -/
-def decree1977 : Blocker :=
-  .gap "the Real Decreto-ley 20/1977 of 18 March on electoral rules, which the eighth \
-    transitional provision of the Constitution applied to elections until the Organic Law on the \
-    General Electoral Regime repealed it, and which the text mirror does not hold"
+/-- The article of the earlier electoral rules that shares out the seats, whose wording the mirror
+does not hold. -/
+def article20 : Blocker :=
+  .gap "the wording of article 20 of the Real Decreto-ley 20/1977 of 18 March on electoral rules, \
+    so far as it was in force from 29 December 1978 to 20 June 1985, which the text mirror does \
+    not hold: how the Diputados are elected in each province and in Ceuta and Melilla, and \
+    whether a list needs a share of the votes, since article 69 of the decree-law shares the \
+    seats out by the rules of article 20"
 
-/-- Before the electoral law: the earlier electoral rules are not in the mirror. -/
+/-- Before the electoral law: the earlier electoral rules give each district its seats, and the
+article that shares them out is not in the mirror. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
                  stop := some { year := 1985, month := 6, day := 20 } }
     general :=
       { name := "congreso"
         summary := "A general election of the Congreso, before the electoral law of 1985."
-        basis := [c68, c68proportional, cdt8]
-        outcome := fun _ _ => .determined { parts := .undetermined [decree1977] } [c68, cdt8] } }
+        basis := [c68, c68proportional, cdt8, d19, d19seats, d19cities, d69]
+        outcome := fun _ _ =>
+          .determined { parts := .undetermined [article20] }
+            [c68, c68proportional, cdt8, d19, d19seats, d19cities, d69] } }
 
 /-- The electoral law: the d'Hondt method in the provinces, and the most votes in Ceuta and
 Melilla. -/

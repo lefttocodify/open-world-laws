@@ -1,6 +1,6 @@
 # Spain's electoral system cell. The Constitution of 1978, article 68 and its eighth
-# transitional provision; and the Organic Law 5/1985 on the general electoral regime,
-# articles 161, 162 and 163.
+# transitional provision; the Real Decreto-ley 20/1977 on electoral rules, articles 19 and 69;
+# and the Organic Law 5/1985 on the general electoral regime, articles 161, 162 and 163.
 schema = "cell-toml/1"
 id = "ES:gov.elections.electoral-system"
 topic = "gov.elections.electoral-system"
