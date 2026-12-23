@@ -740,8 +740,8 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
                 "ends on 1982-05-10: the pinned text mirror holds no wording of the provision "
                 "from 1982-05-10 on, and the version of the rule it supports starts on "
                 "2026-01-01; the mirror's record of the norm ZZ-A-1976-5 lists the wording of "
-                "lighthouses-act/1 as first published, from 1982-05-10, as left out (changed): "
-                f"{changed}",
+                "lighthouses-act/1 taken from the gazette's first publication, from 1982-05-10, "
+                f"as left out (changed): {changed}",
             ),
         )
 
@@ -757,7 +757,8 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
                 "from 1982-05-10 on, and the version of the rule it supports holds on "
                 "1982-05-10; it should end on 1982-05-09, the day before the marker's; the "
                 "mirror's record of the norm ZZ-A-1976-5 lists the wording of lighthouses-act/1 "
-                f"as first published, from 1982-05-10, as left out (changed): {changed}",
+                "taken from the gazette's first publication, from 1982-05-10, as left out "
+                f"(changed): {changed}",
             ),
         )
 
@@ -791,7 +792,8 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
                 "from 1990-01-01 on, and the version of the rule it supports holds on "
                 "1990-01-01; it should end on 1989-12-31, the day before the marker's; the "
                 "mirror's record of the norm ZZ-A-1976-5 lists the wording of lighthouses-act/3 "
-                f"as first published, from 1990-01-01, as left out (changed): {repealed}",
+                "taken from the gazette's first publication, from 1990-01-01, as left out "
+                f"(changed): {repealed}",
             ),
         )
 
@@ -840,8 +842,8 @@ class FirstPublishedQuotes(owl_cells.ReportTest):
                 f"{owl_cells.ENCODING}:200:3: cites ZZ/lighthouses-act/2@1976-03-01.en.md, a "
                 "marker: the pinned text mirror holds no wording of the provision from "
                 "1976-03-01 on, so there is nothing to quote; the mirror's record of the norm "
-                "ZZ-A-1976-5 lists the wording of lighthouses-act/2 as first published, from "
-                f"1976-03-01, as left out (corrected): {corrected}",
+                "ZZ-A-1976-5 lists the wording of lighthouses-act/2 taken from the gazette's "
+                f"first publication, from 1976-03-01, as left out (corrected): {corrected}",
             ),
         )
         self.assertEqual(len(result.notes), 1)

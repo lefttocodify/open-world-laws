@@ -51,16 +51,22 @@ entries as before. Each adds what a first-published wording needs: a snapshot cu
 from a norm as its official gazette first published it, not from a consolidated
 text, gives first_published, true, in its front matter
 and in its entry; the norm entry of that raw copy gives it too, with related, the
-records of other norms that the cut read. Such a wording says no more than this: it
-is the one the gazette first published, and from its version's day until the
+records of other norms that the cut read. Such a wording says no more than this: its
+text comes from the gazette's first publication, and from its version's day until the
 provision's next version, the publisher's record of the norm lists no later change
 that names the provision. That day is the norm's first day. The next version is a
-marker or, in a manual import, the wording that an amending norm printed, which is a
-first-published wording too and starts on the day that norm gives. A change by a norm
-that does not name the provision is not shown, so the wording is never shown as the
-one in force on a day; FIRST_PUBLISHED is how the tools label it. Version 2 of a cut
-entry also gives the reasons corrected, changed-from-start and changed, for the
-first-published wording that a marker stands for.
+marker or, in a manual import, one of two wordings that give first_published too: the
+one that an amending norm printed, which starts on the day that norm gives; or, after
+the marker of a provision that a correction of errors corrected, a corrected wording,
+which starts on the day the correction was published. A corrected wording is the text
+first published with the replacements the correction prints. The gazette printed no
+such text in one piece, so it is never called the wording as first published: its
+gazette links the correction, and its url the norm's first publication. A change by a
+norm that does not name the provision is not shown, so no such wording is shown as the
+one in force on a day; FIRST_PUBLISHED is how the tools label each of them, in words
+true of all. Version 2 of a cut entry also gives the reasons corrected,
+changed-from-start and changed, for the first-published wording that a marker stands
+for.
 
 texts-manifest-jurisdiction/6 adds the files of texts-note-entry/1. The reader
 checks them with the rest of the manifest. Notes cannot be cited. Snapshot entries
@@ -148,10 +154,12 @@ PART_VERSIONS: dict[str, PartVersion] = {
     "texts-manifest-jurisdiction/6": PartVersion(5, 2, 2, _ALL_FILES),
 }
 FIRST_PUBLISHED = (
-    "as first published; the publisher's record lists no later change naming the provision"
+    "from the gazette's first publication, with any correction of errors; "
+    "the publisher's record lists no later change naming the provision"
 )
 """How the tools label a first-published wording, wherever they show one: in these words
-and no stronger ones, and never as the wording in force on a day."""
+and no stronger ones, and never as the wording in force on a day. The words are true of
+a wording as the gazette printed it and of one put together with a correction of errors."""
 
 SEGMENT = r"[a-z0-9]+(?:[.-][a-z0-9]+)*"
 DATE = r"[0-9]{4}-(?:0[1-9]|1[0-2])-(?:0[1-9]|[12][0-9]|3[01])"
@@ -1058,8 +1066,10 @@ class SnapshotEntry:
     def first_published(self) -> bool:
         """Whether the snapshot was cut from a norm as its official gazette first published it.
 
-        Such a wording is shown as FIRST_PUBLISHED says, never as the one in force on a
-        day. A marker can give it too, and holds no wording all the same.
+        Its wording is the one the gazette printed, or that one with the replacements of
+        its correction of errors. Such a wording is shown as FIRST_PUBLISHED says, never
+        as the one in force on a day. A marker can give it too, and holds no wording all
+        the same.
         """
         return self.fields.get(FIRST_PUBLISHED_FIELD) is True
 
@@ -1570,13 +1580,17 @@ def left_out_said(record: CutEntry, item: LeftOut, *, another: bool = False) -> 
     `another` says that the mirror holds a snapshot of the same provision and day, so
     that the version left out is another wording than the one the snapshot holds. An
     item of FIRST_PUBLISHED_REASONS is the first-published wording from the day of the
-    marker that stands for it, which is its version, so `another` does not change it.
+    marker that stands for it, which is its version, so `another` does not change it. A
+    marker can end a corrected wording, so none is called the wording as first published.
     """
     name = item.provision or "a block that gets no provision id"
     if item.whole:
         what = f"{name} as left out whole"
     elif item.reason in FIRST_PUBLISHED_REASONS and item.version is not None:
-        what = f"the wording of {name} as first published, from {item.version}, as left out"
+        what = (
+            f"the wording of {name} taken from the gazette's first publication, from "
+            f"{item.version}, as left out"
+        )
     elif item.version is None:
         what = f"a version of {name} that gives no day as left out"
     else:
