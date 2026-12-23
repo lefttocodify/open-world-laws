@@ -49,3 +49,51 @@ Fourteen cases were written from the text alone, before the encoding was read: t
 The readings behind them: a day of effect that the law's own words name wins over the day the law came into force, whether it is earlier, as in 1995, or later, as in 2012.
 
 Before the commit that holds them, the cases were type-checked against an empty stand-in cell, with the cell's `Local` module built and nothing else of the cell.
+
+## After the encoding was read
+
+All fourteen blind cases hold and are in `Cases.lean` as they were written. The cell takes each rate from the day that the amending law names, as the reader did, and cites the clause with the wording. Its notes say what text was published on the days between.
+
+The cell and its notes say nothing of the equivalence surcharge. See "Points for a maintainer to judge".
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+None of the author's: every snapshot the cell cites is in the reader's list. Fourteen of the reader's; `review.toml` says why none changes the answer.
+
+## Citations
+
+Each of the cell's nine quotes was searched for in its snapshot at the pinned commit, with runs of white space taken as one space. Each is there, and no snapshot is a marker. Each quote supports what rests on it: article 1, that this is the general tax on consumption; article 90.1 in four wordings, the rates; and article 78 of the Law 41/1994, article 79 of the Law 26/2009 and article 23 of the Real Decreto-ley 20/2012, the day each rate starts.
+
+## Classes
+
+The cell has no exception, and its notes have no section on classes. The topic's module names no class. The reader finds none to which the text gives another standard rate:
+
+- Reduced rates and exemptions: left out by the topic.
+- Passengers by air and sea from 1993 to 1997, and the imports of article 167 bis: the general rate, so no different answer.
+- The goods and operations of article 90.3: the rate that the law gives the work or the service, so no different answer.
+- Supplies to a retailer under the special regime: the rate of article 90, with the equivalence surcharge beside it. The reader reads this as no different answer, and puts the point to a maintainer.
+- The Canary Islands, Ceuta and Melilla: left out by the topic, and named in the cell's notes. The Basque territories and Navarre: for their own tiers.
+
+## Points for a maintainer to judge
+
+- The equivalence surcharge. A business that supplies goods to a retailer under the special regime of articles 154 to 163 charges the tax and, beside it, a surcharge on the same base: 4 per cent in general, and 5.2 in the wording that the mirror dates 15 July 2012. The reader finds that this does not change the standard rate. Article 161 sets the «tipos del recargo de equivalencia» apart from the «tipo impositivo general» of article 90, and article 154.1 says that the surcharge is how the tax due from the retailer is collected, through the supplier. A maintainer who counts it in the rate would have the cell give this class a branch.
+
+## Points the cell's notes could say
+
+- That the surcharge was read, and why it is not part of the rate.
+- A "Classes" section, which `docs/cells.md` now asks for.
+
+## The mutation check
+
+`owl review --mutants`, the default run, found eight places to change and made all eight changes. All eight were caught.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The law behind the wording of 1 January 1996, BOE-A-1995-27964, which the mirror does not hold. That wording keeps the words on the rate.
+- Whether the Congress validated the Real Decreto-ley 20/2012. The mirror holds the decree-law as in force, and not the act of the Congress.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Opus 5.6: two models of one family, and where they agree, the agreement of two models of one family is weaker evidence than that of two families.
