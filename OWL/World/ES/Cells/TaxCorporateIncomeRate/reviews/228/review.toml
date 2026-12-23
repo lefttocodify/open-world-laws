@@ -1,0 +1,348 @@
+# Review 228 of Spain's corporate income tax rate cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:tax.corporate-income-rate"
+assignment = 228
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "7597a8e3441eb36da73b022b075b1b19e6e23c22"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2021-07-11"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2024-12-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-transitoria-trigesima-cuarta"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-transitoria-trigesima-cuarta"
+version = "2015-07-12"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-transitoria-cuadragesima-cuarta"
+version = "2024-12-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-transitoria-vigesima-segunda"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-transitoria-cuadragesima-primera"
+version = "2021-07-11"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-final-duodecima"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-final-primera"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-final-tercera"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-final-novena"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-derogatoria"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-2"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-6"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-6"
+version = "2022-10-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-7"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-7"
+version = "2015-04-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-9"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-9"
+version = "2020-07-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-15-bis"
+version = "2022-10-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-43"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-45"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-58"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-69"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-101"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-112"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-113"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-115"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2024-26694/disposicion-final-octava"
+version = "2024-12-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2024-26694/disposicion-final-vigesima-segunda"
+version = "2024-12-22"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-3"
+version = "2015-01-01"
+found_by = "author"
+why = "The treaties, one of the grounds of the `kept` kind, which the cell leaves as a gap. The reader's list had the repealing provision for that kind, and not this article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-44"
+version = "2015-01-01"
+found_by = "author"
+why = "The European groupings, relieved of the tax. The reader's list had articles 43 and 45 for the same answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2024-26694/articulo-17"
+version = "2024-12-22"
+found_by = "author"
+why = "It names the bonus of the especially protected cooperatives under the Law 20/1990. The reader had left their rate open for want of that law, and had not found these words."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-2"
+version = "2015-01-01"
+found_by = "reviewer"
+why = "The tax regimes of the Basque territories and Navarre, which the topic leaves to other tiers. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-7"
+version = "2015-01-01"
+found_by = "reviewer"
+why = "Who pays the tax. It sets no rate. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-7"
+version = "2015-04-29"
+found_by = "reviewer"
+why = "A later wording of the same list."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-15-bis"
+version = "2022-10-20"
+found_by = "reviewer"
+why = "Its paragraph 12 taxes some income of entities in the regime of income attribution. The cell's branch leaves that income out, and says so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2021-07-11"
+found_by = "reviewer"
+why = "It changes article 29.4 a) alone, on how shareholders are counted. The cell's notes name it, and the rate of 1 per cent stays."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-58"
+version = "2015-01-01"
+found_by = "reviewer"
+why = "What a tax group with a credit institution is. Article 69, which the cell cites, sends to it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-113"
+version = "2015-01-01"
+found_by = "reviewer"
+why = "Which shipping companies may take the regime whose rate article 115 gives."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-final-novena"
+version = "2015-01-01"
+found_by = "reviewer"
+why = "It lets the budget law change the rates, and sets none. The cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/disposicion-transitoria-trigesima-cuarta"
+version = "2015-07-12"
+found_by = "reviewer"
+why = "It repeals letter ñ) alone, which sets no rate. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2024-26694/disposicion-final-vigesima-segunda"
+version = "2024-12-22"
+found_by = "reviewer"
+why = "The general day of effect of the Law 7/2024. The cell's notes say why the days of its eighth final provision hold for article 29."
+
+[[mismatches]]
+case = "r228_new_banks_pay_15"
+statement = "r228says r228y2016 r228youngBank (r228flat r228at15) = true"
+date = "2016-01-01"
+facts = "{ sector := .credit, standing := .recent, turnover := .large, letterK := false, letterI := false }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took the clause «excepto si, de acuerdo con lo previsto en este artículo, deban tributar a un tipo inferior» to give a new credit institution 15 per cent, since 30 per cent is not lower. The clause says when the 15 per cent yields. It does not say in terms that it displaces the 30 per cent, which article 29.6 sets for credit institutions with no reservation. The case pinned the likelier of two readings, and the cell leaves the point to a person. Its answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2015-01-01"
+language = "es"
+
+[[mismatches]]
+case = "r228_a_cooperative_of_article_101_in_2027"
+statement = "r228says r228y2027 r228smallCoop (r228flat r228at19) = true"
+date = "2027-01-01"
+facts = "{ sector := .cooperative, standing := .settled, turnover := .medium, letterK := false, letterI := false }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took three points from the 22 per cent that the forty-fourth transitional provision gives for 2027. Article 29.2 takes them from «los tipos de gravamen previstos en el apartado anterior», which writes 20 per cent, and the transitional rates apply «salvo que deban tributar a un tipo diferente del general». Whether the base is 22 or 20 per cent is not settled by the text, and the cell leaves it to a person. Its answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2024-12-22"
+language = "es"
+
+[[mismatches]]
+case = "r228_a_cooperative_of_small_turnover_in_2026"
+statement = "r228says r228y2026 r228tinyCoop (r228split r228at16then18) = true"
+date = "2026-01-01"
+facts = "{ sector := .cooperative, standing := .settled, turnover := .micro, letterK := false, letterI := false }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The same point as the case before, for the scale: the case took three points from the 19 and 21 per cent of the forty-fourth transitional provision, and article 29.1 itself writes 17 and 20. The cell leaves it to a person. Its answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-2014-12328/articulo-29"
+version = "2024-12-22"
+language = "es"
