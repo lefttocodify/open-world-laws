@@ -13,10 +13,11 @@ chamber, a general election, the new chambers' ratification and two thirds, and 
 every case. No text sets the majority by which a referendum ratifies the reform, so every way with
 a referendum is left to a person. From 24 February 1982 the Congress's Standing Orders, and from
 10 May 1994 the Senate's, say of whom the three fifths are. The standard amendment is a bill of
-the Government. A proposal is first taken into consideration by the chamber it is put to: by the
-Congress from 24 February 1982, and by the Senate from 10 May 1994, before which the Senate's
-rules are not in the mirror. Article 169 lets no amendment begin in time of war or while a state
-of alarm, exception or siege is in force, an answer the topic has no form for.
+the Government. A proposal is first taken into consideration by the chamber it is put to, by the
+Standing Orders that article 89 leaves it to: by the Congress from 24 February 1982, and by the
+Senate from 10 May 1994. Before those days the chambers' rules are not in the mirror. Article
+169 lets no amendment begin in time of war or while a state of alarm, exception or siege is in
+force, an answer the topic has no form for.
 -/
 
 namespace OWL.World.ES.Cells.GovConstitutionAmendment
@@ -99,6 +100,43 @@ def a79majority : Cite :=
     language := "es"
     quote := "Dichos acuerdos, para ser válidos, deberán ser aprobados por la mayoría de los \
       miembros presentes" }
+
+/-- Constitution, article 166: the initiative of a reform, through article 87.1 and 87.2. -/
+def a166 : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-166", version := "1978-12-29"
+    language := "es"
+    quote := "La iniciativa de reforma constitucional se ejercerá en los términos previstos en los \
+      apartados 1 y 2 del artículo 87." }
+
+/-- Constitution, article 87.1: the initiative of the Government, the Congress and the Senate. -/
+def a87 : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-87", version := "1978-12-29"
+    language := "es"
+    quote := "La iniciativa legislativa corresponde al Gobierno, al Congreso y al Senado, de \
+      acuerdo con la Constitución y los Reglamentos de las Cámaras." }
+
+/-- Constitution, article 87.2: a proposal of the assembly of an Autonomous Community, put to the
+Congress. -/
+def a87assembly : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-87", version := "1978-12-29"
+    language := "es"
+    quote := "Las Asambleas de las Comunidades Autónomas podrán solicitar del Gobierno la adopción \
+      de un proyecto de ley o remitir a la Mesa del Congreso una proposición de ley" }
+
+/-- Constitution, article 89.1: the chambers' Standing Orders regulate how a proposal goes. -/
+def a89 : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-89", version := "1978-12-29"
+    language := "es"
+    quote := "La tramitación de las proposiciones de ley se regulará por los Reglamentos de las \
+      Cámaras" }
+
+/-- Constitution, article 89.2: a proposal the Senate takes into consideration goes to the
+Congress as such. -/
+def a89senate : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-89", version := "1978-12-29"
+    language := "es"
+    quote := "Las proposiciones de ley que, de acuerdo con el artículo 87, tome en consideración \
+      el Senado, se remitirán al Congreso para su trámite en éste como tal proposición." }
 
 /-- The Congress's Standing Orders, article 146.1: a proposal of reform goes the way of a
 proposal of law. -/
@@ -256,6 +294,16 @@ def noStart : Blocker :=
       gives that answer, and the topic's answer, a list of steps, has no form for it. Core has no \
       kind for an answer the text gives and a cell cannot write, so `human` stands in for it."
 
+/-- The Congress's rules before its Standing Orders of 1982, which the mirror does not hold. -/
+def congress1977 : Blocker :=
+  .gap "the Congress's provisional Standing Orders of 13 October 1977, which may set how the \
+    Congress takes a proposal into consideration, and which the text mirror does not hold"
+
+/-- The Senate's rules before 24 February 1982, which the mirror does not hold. -/
+def senate1977 : Blocker :=
+  .gap "the rules the Senate followed before its Standing Orders of 26 May 1982, which may set \
+    how the Senate takes a proposal into consideration, and which the text mirror does not hold"
+
 /-- The Senate's rules before its Standing Orders of 1994, which the mirror does not hold. -/
 def senate1982 : Blocker :=
   .gap "the Senate's Standing Orders of 26 May 1982 and their amendments, which its Standing \
@@ -279,13 +327,15 @@ def agreedReferendum : Exception Local Answer :=
     applies := fun _ l => l.part == .ordinary && l.passage == .agreed && l.referendum
     outcome := fun _ _ => .undetermined [ratify167] }
 
-/-- Under article 167, the joint committee's text, with no referendum: the Constitution alone. -/
+/-- Under article 167, a bill of the Government, the joint committee's text, with no referendum:
+the Constitution alone. -/
 def committee1978 : Exception Local Answer :=
   { name := "committee"
-    summary := "Each chamber passed by three fifths the text of a joint committee, and no \
-      referendum was asked for."
+    summary := "A bill of the Government. Each chamber passed by three fifths the text of a joint \
+      committee, and no referendum was asked for."
     basis := [a167, a167committee, a167referendum]
-    applies := fun _ l => l.part == .ordinary && l.passage == .committee && !l.referendum
+    applies := fun _ l =>
+      l.part == .ordinary && l.brought == .bill && l.passage == .committee && !l.referendum
     outcome := fun _ _ =>
       .determined { steps := [jointCommittee, congressVote, senateVote, fifteenDays] }
         [a167, a167committee, a167referendum] }
@@ -325,14 +375,15 @@ def committeeReferendum : Exception Local Answer :=
     applies := fun _ l => l.part == .ordinary && l.passage == .committee && l.referendum
     outcome := fun _ _ => .undetermined [ratify167] }
 
-/-- Under article 167.2, the joint committee's text, with no referendum: the Constitution
-alone. -/
+/-- Under article 167.2, a bill of the Government, the joint committee's text, with no referendum:
+the Constitution alone. -/
 def override1978 : Exception Local Answer :=
   { name := "override"
-    summary := "The Senate passed the joint committee's text by an absolute majority and the \
-      Congress by two thirds, and no referendum was asked for."
+    summary := "A bill of the Government. The Senate passed the joint committee's text by an \
+      absolute majority and the Congress by two thirds, and no referendum was asked for."
     basis := [a167committee, a167override, a167referendum]
-    applies := fun _ l => l.part == .ordinary && l.passage == .override && !l.referendum
+    applies := fun _ l =>
+      l.part == .ordinary && l.brought == .bill && l.passage == .override && !l.referendum
     outcome := fun _ _ =>
       .determined { steps := [jointCommittee, senateMajority, congressTwoThirds, fifteenDays] }
         [a167committee, a167override, a167referendum] }
@@ -371,6 +422,27 @@ def overrideReferendum : Exception Local Answer :=
     basis := [a167committee, a167override, a167referendum]
     applies := fun _ l => l.part == .ordinary && l.passage == .override && l.referendum
     outcome := fun _ _ => .undetermined [ratify167] }
+
+/-- A proposal put to the Congress, with no referendum, before the Congress's Standing Orders of
+1982: article 89.1 leaves how it goes to the Standing Orders, and the provisional ones of 1977 are
+not in the mirror. -/
+def congressProposal1978 : Exception Local Answer :=
+  { name := "congress-proposal"
+    summary := "A proposal put to the Congress, on which no referendum was asked for."
+    basis := [a166, a87, a87assembly, a89]
+    applies := fun _ l => l.part == .ordinary && l.brought == .congress && !l.referendum
+    outcome := fun _ _ => .undetermined [congress1977] }
+
+/-- A proposal of Senators, with no referendum, before 24 February 1982: article 89.2 has the
+Senate take it into consideration and send it to the Congress, by rules the mirror does not
+hold. -/
+def senateProposal1978 : Exception Local Answer :=
+  { name := "senate-proposal"
+    summary := "A proposal of Senators, which the Senate takes into consideration, and on which \
+      no referendum was asked for."
+    basis := [a166, a87, a89senate]
+    applies := fun _ l => l.part == .ordinary && l.brought == .senate && !l.referendum
+    outcome := fun _ _ => .undetermined [senate1977] }
 
 /-- A proposal put to the Congress, with no referendum: the Congress first takes it into
 consideration, then the way of article 167 the chambers went. With the Congress's Standing Orders,
@@ -428,7 +500,7 @@ def senateProposal1982 : Exception Local Answer :=
   { name := "senate-proposal"
     summary := "A proposal of Senators, which the Senate takes into consideration, and on which \
       no referendum was asked for."
-    basis := [rc125]
+    basis := [a89senate, rc125]
     applies := fun _ l => l.part == .ordinary && l.brought == .senate && !l.referendum
     outcome := fun _ _ => .undetermined [senate1982] }
 
@@ -438,7 +510,7 @@ def senateProposal1994 : Exception Local Answer :=
   { name := "senate-proposal"
     summary := "A proposal of Senators, which the Senate takes into consideration, and on which \
       no referendum was asked for."
-    basis := [a79quorum, a79majority, rs93, rs153, rc125]
+    basis := [a79quorum, a79majority, rs93, rs153, rc125, a89senate]
     applies := fun _ l => l.part == .ordinary && l.brought == .senate && !l.referendum
     outcome := fun _ l =>
       if l.passage == .agreed then
@@ -510,10 +582,11 @@ def since1978 : Rule Local Answer :=
           .determined { steps := [congressVote, senateVote, fifteenDays] } [a167, a167referendum] }
     exceptions :=
       [agreedReferendum, committee1978, committeeReferendum, override1978, overrideReferendum,
-        protectedPart, emergencyBar]
+        protectedPart, congressProposal1978, senateProposal1978, emergencyBar]
     precedence :=
       [barOverReferendum, barOverCommittee, barOverCommitteeReferendum, barOverOverride,
-        barOverOverrideReferendum, barOverProtected] }
+        barOverOverrideReferendum, barOverProtected, barOverCongressProposal,
+        barOverSenateProposal] }
 
 /-- The Constitution and the Congress's Standing Orders of 1982, before the Senate's of 1994. -/
 def since1982 : Rule Local Answer :=
