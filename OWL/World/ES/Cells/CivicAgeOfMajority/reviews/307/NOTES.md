@@ -44,3 +44,49 @@ The searches of the mirror, in `ES` at `73bd99dad123`, every norm:
 ## Cases
 
 Seventeen cases were written from the text alone, before the encoding was read: eighteen on each side of 29 December 1978, 8 June 1981 and 3 September 2021, on the first day and in 2026; the day before the first day; that a foreigner, a person under a foral law, one with two or more nationalities, one with none and one whose personal law changed get no determined age in 2026; and the same for a foreigner on the first day and for a person under a foral law the day before the Constitution.
+
+## After reading the encoding
+
+All seventeen cases hold, as they were written. The cell answers eighteen for the standard person in five versions and gives each class of `Standing` a branch of its own. The reader and the cell agree on what each class waits on: a `fact` for the foreigner, the changed law and the habitual residence, a `gap` for the foral laws and the treaties.
+
+The point the reader left open is a `human` blocker in the cell, in the branch `ward`, with its own words for each period. Until 2 September 2021 the cell says that the text gives an answer that no age holds, and from 3 September 2021 that the text does not say whether a person with a measure of support comes of age with full capacity. The reader's notes give the same two sides, and the reader finds the blocker right.
+
+The cell starts a version on 15 November 1983, which the reader had not made a boundary of: the standard answer does not change there, and only the `ward` branch does.
+
+## Mismatches
+
+None.
+
+## Citations
+
+Each of the cell's 43 quotes was searched for in its snapshot at `73bd99dad123`, runs of white space taken as one space. Each is there once. The snapshots of articles 171, 315, 320 and 322 have the status `repealed`, since the articles were repealed on 3 September 2021, and each is cited only in versions before that day.
+
+- The general branch: articles 320, then 315 and 322, then 240 and 246 of the Code, with article 12 of the Constitution from its first day. They support the age and the full capacity.
+- `foral`: articles 13.2, 14.1 and 16.1 of the Code, with the second additional provision and article 149.1.8.ª of the Constitution. They support that another law may come first, and not what it says, which is the gap.
+- `foreigner`, `changed`, `dual`, `several` and `stateless`: the sentences of article 9.1, 9.9 and 9.10 that send each class to a law. The quotes are the same words in the wordings of 1974 and 2021. The quote for `several` in the wording of 1974 stops before the consequence, which the snapshot prints with a slip, «él apartado siguiente»; the branch also cites article 9.10.
+- `ward`: the provisions on guardianship, prolonged parental authority, curatela and support, each in the wording in force on its version's first day.
+
+## Classes
+
+- In each version, a foreigner with one nationality, article 9.1: `foreigner`.
+- In each version, a Spaniard with another nationality that Spanish law provides for, article 9.9: `dual`.
+- In each version, a person with several nationalities, none Spanish, articles 9.9 and 9.10: `several`.
+- In each version, a person with no nationality or an undetermined one, article 9.10: `stateless`.
+- In each version, a person who came of age under an earlier personal law, article 9.1, second paragraph: `changed`.
+- In each version, a Spaniard under a foral or special civil law: `foral`.
+- In each version, a Spaniard under the common law who reaches eighteen in a restricted state, incapacitated or a prodigal, or with a measure of support, by the period: `ward`.
+- An emancipated minor and one given the benefit of majority, articles 317, 323, 324 and 247: full capacity comes at eighteen, so the text gives this class no different answer.
+
+No class that the reader found lacks a branch.
+
+## The mutation check
+
+`owl review --mutants`, the default run, found 23 places and made eight changes: the age one year up, and the conditions of `foral`, `foreigner` and `changed` negated. All eight were caught.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado: the mirror's snapshots are cut from the consolidated text.
+- The laws that made the wordings, published as `BOE-A-1978-28627`, `BOE-A-1981-11198`, `BOE-A-1983-28123` and `BOE-A-2021-9233`: the mirror holds none, so their transitional provisions were not read.
+- The foral and special civil laws and the treaties on dual nationality, which the mirror does not hold.
+- What the cell's notes take from the publisher's index of the Code, on the titles that articles 1 to 16 and 239 to 248 are under.
+- Independence beyond what this file says: the cell was written with Claude Opus 5.5 and read with Claude Opus 5.6, two models of one family, whose agreement is weaker evidence than that of two families.
