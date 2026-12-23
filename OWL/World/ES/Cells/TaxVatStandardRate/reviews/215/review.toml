@@ -11,7 +11,6 @@ commit = "37c36ed63fce058010d74f08349a61e8da50c9b3"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -146,3 +145,101 @@ jurisdiction = "ES"
 provision = "boe-a-2012-9364/disposicion-final-decimoquinta"
 version = "2012-07-15"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-2"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "The regimes of the Basque territories and Navarre, for the cells of those tiers. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-3"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "The territory of the tax, without the Canary Islands, Ceuta and Melilla. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-75"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "When the tax falls due, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-90"
+version = "1996-01-01"
+found_by = "reviewer"
+why = "It changes article 90.3 alone, and keeps the 16 per cent. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-91"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "The reduced rates, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-156"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "The equivalence surcharge on supplies to some retailers, which the law sets apart from the rate. The cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-161"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "The surcharge's own rates, 4 per cent in general."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-161"
+version = "1997-01-01"
+found_by = "reviewer"
+why = "A later wording with the same 4 per cent."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-161"
+version = "2012-07-15"
+found_by = "reviewer"
+why = "A later wording: 5.2 per cent in general."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-167-bis"
+version = "2021-07-01"
+found_by = "reviewer"
+why = "It gives some imports the general rate, and sets none. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/disposicion-final-segunda"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "The first day of the law, 1 January 1993. The cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/disposicion-final-tercera"
+version = "2021-07-01"
+found_by = "reviewer"
+why = "The same words under a new number."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/disposicion-transitoria-undecima"
+version = "1993-01-01"
+found_by = "reviewer"
+why = "Passengers by air and sea pay 15 per cent in 1993, which is the general rate. The cell's notes name the later wordings."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2012-9364/disposicion-final-decimoquinta"
+version = "2012-07-15"
+found_by = "reviewer"
+why = "The day the decree-law came into force. Its article 23, which the cell cites, names a later day for the rate."
