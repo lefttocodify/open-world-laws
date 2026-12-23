@@ -1,0 +1,148 @@
+# Review 215 of Spain's standard rate of consumption tax cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:tax.vat-standard-rate"
+assignment = 215
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "37c36ed63fce058010d74f08349a61e8da50c9b3"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-1"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-2"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-3"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-75"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-90"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-90"
+version = "1995-01-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-90"
+version = "1996-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-90"
+version = "2010-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-90"
+version = "2012-07-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-91"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-156"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-161"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-161"
+version = "1997-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-161"
+version = "2012-07-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/articulo-167-bis"
+version = "2021-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/disposicion-transitoria-undecima"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/disposicion-final-segunda"
+version = "1993-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-28740/disposicion-final-tercera"
+version = "2021-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-28967/articulo-78"
+version = "1995-01-20"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2009-20765/articulo-79"
+version = "2010-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2012-9364/articulo-23"
+version = "2012-07-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2012-9364/disposicion-final-decimoquinta"
+version = "2012-07-15"
+language = "es"
