@@ -1,0 +1,376 @@
+# Review 311 of Spain's judge selection cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.judiciary.judge-selection"
+assignment = 311
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-117"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-122"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-31"
+version = "1980-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-35"
+version = "1980-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-43"
+version = "1980-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/disposicion-transitoria-segunda"
+version = "1980-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/disposicion-transitoria-sexta"
+version = "1980-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/disposicion-transitoria-septima"
+version = "1980-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "2004-12-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientotreintayuno"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "2003-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2012-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosonce"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosonce"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosonce"
+version = "2009-11-05"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosonce"
+version = "2019-01-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdoce"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostrece"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostrece"
+version = "2004-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscatorce"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdieciseis"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosveintitres"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosveintiseis"
+version = "2019-01-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreinta"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreinta"
+version = "2004-01-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreintayuno"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuarentaytres"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuarentaycuatrobis"
+version = "2015-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentayocho"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentaynueve"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentaynueve"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochenta"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochenta"
+version = "1994-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayuno"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "1992-11-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "2015-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentaysiete"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayocho"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossetenta"
+version = "2013-06-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aq"
+version = "2021-03-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aq"
+version = "2022-07-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientosnoventaynueve"
+version = "2013-06-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientosdos"
+version = "2019-01-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientostreinta"
+version = "2013-06-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientostreinta"
+version = "2019-01-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientostreintaycuatro"
+version = "2013-06-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-vigesima-octava"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-trigesima-tercera"
+version = "1985-07-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/disposicion-transitoria-trigesima-sexta"
+version = "2000-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-29621/disposicion-adicional-primera"
+version = "1989-03-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1992-25817/disposicion-transitoria-segunda"
+version = "1992-11-22"
+language = "es"
