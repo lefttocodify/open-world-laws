@@ -1,0 +1,97 @@
+# Review 310 of Spain's annual leave cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:labor.annual-leave"
+assignment = 310
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "0d2a1c43e1681238b379887edab23dfaa3de27be"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-40"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-38"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-1"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-2"
+version = "2015-11-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentayuno"
+version = "2012-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentayuno"
+version = "2018-12-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientosdos"
+version = "2015-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-52"
+version = "1982-02-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2012-9364/articulo-8"
+version = "2015-11-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-40"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Paid leave as an aim of policy, with no length. The cell's notes name it and say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2012-9364/articulo-8"
+version = "2015-11-01"
+found_by = "reviewer"
+why = "The paragraphs that gave public officials their length are repealed here, before the cell's first day. No answer turns on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossetentaytres"
+version = "2018-12-30"
+found_by = "author"
+why = "Article 373.7 gives judges at least the rights of the State's officials that improve theirs. The reader's search on the word for leave found the article, and the reader did not list it. Read again, it leaves open whether it reaches the annual leave, as the cell says."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11430/articulo-2"
+version = "2017-05-14"
+found_by = "author"
+why = "A later wording of the list of special employment relations. The reader listed the first, whose opening words are the same."
