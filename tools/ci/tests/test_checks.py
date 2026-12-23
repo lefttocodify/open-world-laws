@@ -576,7 +576,7 @@ class Pull(unittest.TestCase):
                     schemas / "jurisdiction.schema.json"
                 ).read_bytes(),
                 "OWL/Topics/Labor/MinimumWage/V1.lean": "-- a topic\n",
-                "OWL/World/ZZ/jurisdiction.toml": 'schema = "jurisdiction/1"\nid = "ZZ"\n',
+                **owl_testing.FIXTURE_REGISTRY,
                 "texts-pin.toml": (
                     'schema = "texts-pin/1"\nrepo = "lefttocodify/open-world-texts"\n'
                     f'commit = "{owl_testing.FIXTURE_COMMIT}"\n'
@@ -670,6 +670,7 @@ class PinMove(unittest.TestCase):
             f"tools/schemas/{path.name}": path.read_bytes() for path in schemas.glob("*.json")
         }
         record = (schemas / "examples" / "review.toml").read_text(encoding="utf-8")
+        harbour = (schemas / "examples" / "jurisdiction-harbour.toml").read_bytes()
         files |= {
             "lakefile.toml": AUDIT_LAKEFILE,
             checks.LINT_SOURCE: "-- the lint\n",
@@ -677,6 +678,7 @@ class PinMove(unittest.TestCase):
             "OWL/Core.lean": "-- Core\n",
             **owl_cells.BASE,
             **owl_cells.CELL,
+            "OWL/World/ZZ/Harbour/jurisdiction.toml": harbour,
             f"{owl_cells.FOLDER}/reviews/41/review.toml": record,
             "texts-pin.toml": owl_texts.pin_text(self.pins["old"]),
         }

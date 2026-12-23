@@ -13,8 +13,9 @@ reads them from the headers, and the table of paths below.
 - texts-pin.toml, the pin of the text mirror, builds Core and the topics and
   marks no cell. No compiled file depends on it: the export reads the mirror only
   when it runs. What a move of the pin can change, the checks read instead: the
-  check stage and the verdict read every quote, review and registry entry at the
-  new pin, and the hash check reads the move itself (owllib.pinmove).
+  check stage and the verdict read every quote, review, registry entry and
+  snapshot entry at the new pin, and the hash check reads the move itself
+  (owllib.pinmove).
 - A Lean file under OWL/ is a module. A module is changed when its bytes differ
   between the base and the head, or when only one of them holds it. The affected
   modules are the changed ones and every module of the head that imports one,

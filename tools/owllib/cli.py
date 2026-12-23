@@ -219,12 +219,15 @@ def command_request_source(arguments: argparse.Namespace) -> int:
     try:
         repo = pin.read(arguments.root).repo
         approved = request.publishers(arguments.root, wanted.jurisdiction)
-        request.check_link(wanted.link, wanted.jurisdiction, approved)
+        chosen = request.check_link(wanted.link, wanted.jurisdiction, approved)
     except (pin.PinError, request.RequestError) as error:
         print(f"owl request-source: {error}")
         return FAILED
     address = request.form_address(repo, wanted)
     print(address)
+    note = request.secondary_note(chosen, wanted.jurisdiction, approved)
+    if note:
+        print(note)
     missing = [
         name
         for name, value in (("--provisions", wanted.provisions), ("--why", wanted.why))
@@ -547,7 +550,11 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915  (one statement 
         description=command_request_source.__doc__,
     )
     source.add_argument("jurisdiction", help="the jurisdiction id, such as ES or US-WA/seattle")
-    source.add_argument("link", help="the publisher's own page for the text")
+    source.add_argument(
+        "link",
+        help="the page of the text, on a domain of a publisher that the registry lists: "
+        "the official publisher's wherever the text can be had there",
+    )
     source.add_argument("--norm", default="", help="the norm, for the title")
     source.add_argument(
         "--provisions", default="", help="the provisions you need, such as article 27"

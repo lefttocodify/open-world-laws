@@ -19,13 +19,13 @@
         the peak memory of each module it compiled, and fails where one breaks the
         budget (owllib.memory). A commit whose change from there moves the text
         mirror's pin also runs the checks that read the mirror, schema, hash,
-        quote and review, at the pin it names, over every registry entry, cell and
-        review, with the report its Lean lint wrote; the mirror is fetched into a
-        cache of the replay's own, and the kind is the one the event's description
-        declares. With --image the Lean steps run in that container image, with no
-        network; without it, `lake exe owl-audit lint`, `lake build --wfail`, `lake
-        exe owl-audit kernel`, `lake exe owl-audit axioms` and `lake exe owl-audit
-        code` run on this machine.
+        publisher, quote and review, at the pin it names, over every registry entry,
+        cell and review, with the report its Lean lint wrote; the mirror is fetched
+        into a cache of the replay's own, and the kind is the one the event's
+        description declares. With --image the Lean steps run in that container
+        image, with no network; without it, `lake exe owl-audit lint`, `lake build
+        --wfail`, `lake exe owl-audit kernel`, `lake exe owl-audit axioms` and `lake
+        exe owl-audit code` run on this machine.
 
     python tools/ci/checks.py pull --cache FOLDER [--mirror FOLDER] [--lint-report FILE]
         Run owl check on the pull request of the event, as the check stage does: for
@@ -80,7 +80,7 @@ SAMPLER: Callable[[], memory.Sampler] = memory.Sampler
 LINT_REPORT = "lint-report.json"
 CACHE = "owl-cache"
 """The folder of the replay's own that holds the text mirror, beside each commit's tree."""
-MIRROR_CHECKS = ("schema", "hash", "quote", "review")
+MIRROR_CHECKS = ("schema", "hash", "publisher", "quote", "review")
 """The checks that read the text mirror, which a commit that moves the pin runs at its pin."""
 
 Runner = Callable[[Sequence[str], Path], int]

@@ -117,6 +117,15 @@ class Lookup(unittest.TestCase):
                 self.assertEqual(entry.path, path)
                 self.assertEqual(entry.licence_class, "open")
 
+    def test_every_snapshot_entry_of_a_jurisdiction(self) -> None:
+        reader = fixture_mirror()
+        for jurisdiction, folder, count in (("ZZ", "ZZ/", 26), ("ZZ/harbour", "ZZ--harbour/", 4)):
+            with self.subTest(jurisdiction=jurisdiction):
+                paths = sorted(entry.path for entry in reader.all_snapshot_entries(jurisdiction))
+                self.assertEqual(len(paths), count)
+                self.assertEqual(paths, [path for path in SNAPSHOTS if path.startswith(folder)])
+        self.assertEqual(list(reader.all_snapshot_entries("ES")), [])
+
     def test_every_version_and_language_of_a_provision(self) -> None:
         entries = fixture_mirror().snapshot_entries("ZZ", "wage-act/3")
         self.assertEqual(

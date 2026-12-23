@@ -23,8 +23,9 @@ pull request is data:
   commits as data (`pin_move`), and its commit is a full hexadecimal id and nothing
   else. Both pinned commits and the mirror's main branch are fetched from the
   repository of main's pin, with no credential, and main's code reads the mirror at
-  the pull request's pin: the hash check reads the move, and the quote, review and
-  schema checks read every citation, review and registry entry there.
+  the pull request's pin: the hash check reads the move, the quote, review and
+  schema checks read every citation, review and registry entry there, and the
+  publisher check every snapshot entry.
 
 The verdict repeats the mechanical checks of owl check with main's code, and says
 whether the pull request passed and whether it may merge with no person, in words
