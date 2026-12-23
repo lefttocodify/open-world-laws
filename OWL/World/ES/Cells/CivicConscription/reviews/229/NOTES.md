@@ -1,6 +1,6 @@
 # Spain's conscription: review 229
 
-A dual-model reading, assigned by issue #229 and done by Claude Opus 5.6 in Claude Code, from the maintainer's account. The cell was written with Claude Opus 5.5. This file was written in two steps: the sections down to "Cases" with the provisions and the cases, before the cell's `Encoding.lean`, `Cases.lean` and `NOTES.md` were opened, and the sections after it once the cases had been run.
+A dual-model reading, assigned by issue #229 and done by Claude Opus 5.6 in Claude Code, from the maintainer's account. The cell was written with Claude Opus 5.5. This file was written in two steps: the sections down to "Cases" with the provisions and the cases, before the cell's `Encoding.lean`, `Cases.lean` and `NOTES.md` were opened, and the sections after it once the cases had been run. The sections after "Cases" were brought in step with the cell on 23 December 2026, once pull request 329 had amended it.
 
 ## Read before the cases
 
@@ -44,3 +44,50 @@ The searches of the mirror, in `ES` at `73bd99dad123`, every norm:
 ## Cases
 
 Ten cases were written from the text alone, before the encoding was read: the duty of men and of women on the first day, on 30 June 2009 and in 2026; that both are the same; that nothing is left open on the first day and in 2026; and the day before the cell's first day.
+
+## After reading the encoding
+
+All ten cases hold, as they were written. The cell takes the reading the reader took, `suspended` for men and for women, on the same articles, and its notes give the other reading, `voluntary`, and why it is not taken.
+
+## The amendment
+
+The cell was first read as merged at `34b53a72`. It then had no branch for those whom article 136.1 of the Law 39/2007 leaves outside a declaration, and the reader sent that to the coordinator as a finding. Pull request 329 gave them the branch `fuera-de-edad`, on the fact `outsideAges`, and the review now reads the cell on `main` at `16f257d9`. The ten blind cases hold on the amended cell with no change.
+
+The branch was read against the text. Article 136.1 limits the declaration to «los que en el año cumplan una edad comprendida entre diecinueve y veinticinco años», and the fact is stated in the same words, by the age reached in the year and not the age on the day. Article 3.1 gives the Spanish a professional engagement and sets no duty. No other provision found keeps a military duty for those outside the ages, so `voluntary` follows for men and for women, by the topic's rule on silence. Both articles have one wording from 1 January 2008, so the branch has the days of the cell's one version. It is the only exception, so nothing overlaps it.
+
+## Cases written after the encoding was read
+
+The five cases under "After the amendment" in `Cases.lean` were written after the encoding had been read, so they are not blind. They pin the class outside the ages on the first day, on 30 June 2009 and in 2026, the class within them on the first day and in 2026, and the day before the first. The answer changes on no other day. All five hold.
+
+## Mismatches
+
+None. No blind case failed: the finding was of a class that no case could state while `Local` had no fact.
+
+The reader first sent the classes of articles 136.4, 138 and 139.2 as well. The coordinator answered that they operate only once a declaration is made, so that on every day the cell covers their answer is `suspended`, and that the topic puts the groups excused inside `compulsory`. The reader agrees, and the list below says so.
+
+## Citations
+
+Each of the cell's six quotes was searched for in its snapshot at `73bd99dad123`, runs of white space taken as one space. Each is there once, and every snapshot is `in-force`. Article 30.1 of the Constitution, article 29 a) of the Organic Law 5/2005 and article 122.1 of the Law 39/2007 support that the duty is kept; article 123.2 supports that no one is called up until the Council of Ministers and the Congress act; article 136.1 supports whom a declaration would reach; article 3.1 of the same law, which the amendment added, supports that the others join by an engagement.
+
+The cell's first searches name the mirror's commit `9d06deb`, of 33 norms, and the amendment's names the pin. The reader's searches at the pin, of 51 norms, find no other duty to serve.
+
+## Classes
+
+- Article 136.1 of the Law 39/2007: a declaration reaches «los que en el año cumplan una edad comprendida entre diecinueve y veinticinco años». Whoever reaches another age in the year has no duty kept for them, so the answer is `voluntary`: `fuera-de-edad`.
+- Article 138: those who declare a conscientious objection «sólo podrán ser asignados a organizaciones con fines de interés general en las que no se requiera el empleo de armas». Until a declaration is made they are called up no more than others: the text gives this class no different answer.
+- Article 139.2: those excluded «por limitaciones psicofísicas», by a table left to regulation. The exclusion comes after the activation of a declared reservist: the text gives this class no different answer.
+- Article 136.4: those whom a cause «de carácter personal, profesional, de género o de otra índole» lets have their incorporation suspended. It too supposes a declaration: the text gives this class no different answer.
+- Women: article 122.1, «los españoles». The text gives this class no different answer, save for the causes of article 136.4.
+- Voluntary reservists, article 122.2 a), and those of special availability, article 122.3: reserve duties, which the topic leaves out.
+- Foreigners, article 3.5: the question is about citizens.
+
+## The mutation check
+
+`owl review --mutants`, the default run, on the amended cell found two places and made two changes: the first day and the condition of `fuera-de-edad`. Both were caught.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado: the mirror's snapshots are cut from the consolidated text.
+- The regulation on reservists, the Real Decreto 383/2011, the Law 8/2006 on troops and the Law 22/1998 on conscientious objection: the mirror records them and holds no text of them. The Law 22/1998 is recorded as in force, and the cell's notes do not name it; article 138 of the Law 39/2007 governs the objection of a compulsory reservist.
+- Articles 150 to 155 and 160 to 162 of the Law 17/1999, still in force, which the cell's notes say a reviewer read in the gazette.
+- Independence beyond what this file says: the cell was written with Claude Opus 5.5 and read with Claude Opus 5.6, two models of one family, whose agreement is weaker evidence than that of two families.

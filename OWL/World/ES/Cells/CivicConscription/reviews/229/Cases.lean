@@ -3,8 +3,9 @@ import OWL.World.ES.Cells.CivicConscription.Encoding
 /-!
 # Spain's conscription: the cases of review 229
 
-Each case is a theorem that the kernel checks, written from the text before the cell's
-`Encoding.lean`, `Cases.lean` and `NOTES.md` were read.
+Each case is a theorem that the kernel checks. The first ten were written from the text before the
+cell's `Encoding.lean`, `Cases.lean` and `NOTES.md` were read. Those after the heading "After the
+amendment" were written once the encoding, amended by pull request 329, had been read.
 -/
 
 namespace OWL.World.ES.Cells.CivicConscription
@@ -73,6 +74,49 @@ theorem r229_nothing_open_on_the_first_day :
 /-- In 2026 the answer leaves nothing open. -/
 theorem r229_nothing_open_in_2026 :
     isPartial (cell.standard r229_in2026).2 = false := by
+  and_intros <;> rfl
+
+/-! ## After the amendment
+
+These cases were written after the encoding, amended by pull request 329, had been read. -/
+
+/-- A person who reaches in the year an age outside nineteen to twenty-five. -/
+def r229_outside : Local := { outsideAges := true }
+
+/-- A person who reaches in the year an age from nineteen to twenty-five. -/
+def r229_within : Local := { outsideAges := false }
+
+/-- No declaration can reach a person outside the ages of article 136.1, so on the first day service
+is voluntary for them, man or woman: article 3.1. -/
+theorem r229_outside_the_ages_on_the_first_day :
+    ((cell.fire r229_first r229_outside).2.bind (·.men)).value? = some .voluntary ∧
+    ((cell.fire r229_first r229_outside).2.bind (·.women)).value? = some .voluntary := by
+  and_intros <;> rfl
+
+/-- The same when the temporary reservists end. -/
+theorem r229_outside_the_ages_when_temporary_reservists_end :
+    ((cell.fire r229_lastTemporary r229_outside).2.bind (·.men)).value? = some .voluntary ∧
+    ((cell.fire r229_lastTemporary r229_outside).2.bind (·.women)).value? = some .voluntary := by
+  and_intros <;> rfl
+
+/-- The same in 2026, with nothing left open. -/
+theorem r229_outside_the_ages_in_2026 :
+    ((cell.fire r229_in2026 r229_outside).2.bind (·.men)).value? = some .voluntary ∧
+    ((cell.fire r229_in2026 r229_outside).2.bind (·.women)).value? = some .voluntary ∧
+    isPartial (cell.fire r229_in2026 r229_outside).2 = false := by
+  and_intros <;> rfl
+
+/-- Within the ages the duty is kept and no one is called up, on the first day and in 2026. -/
+theorem r229_within_the_ages :
+    ((cell.fire r229_first r229_within).2.bind (·.men)).value? = some .suspended ∧
+    ((cell.fire r229_first r229_within).2.bind (·.women)).value? = some .suspended ∧
+    ((cell.fire r229_in2026 r229_within).2.bind (·.men)).value? = some .suspended ∧
+    ((cell.fire r229_in2026 r229_within).2.bind (·.women)).value? = some .suspended := by
+  and_intros <;> rfl
+
+/-- The day before the Law 39/2007 came into force, the cell does not answer for them either. -/
+theorem r229_outside_the_ages_on_the_eve :
+    (cell.fire r229_eve r229_outside).1 = "outside-coverage" := by
   and_intros <;> rfl
 
 end OWL.World.ES.Cells.CivicConscription

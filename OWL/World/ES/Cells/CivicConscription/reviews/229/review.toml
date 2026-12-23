@@ -5,13 +5,12 @@ cell = "ES:civic.conscription"
 assignment = 229
 kind = "dual-model"
 model = "Claude Code (Claude Opus 5.6)"
-commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
+commit = "16f257d95d47c97205fe164a107c238a13786c8b"
 # The three lists start empty. To fill one, delete its line below and write a table for
 # each item at the end of the file, as tools/schemas/examples/review.toml does: each
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -92,3 +91,52 @@ jurisdiction = "ES"
 provision = "boe-a-2007-19880/disposicion-transitoria-undecima"
 version = "2008-01-01"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-8"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It sets up the armed forces, which the topic asks for where the answer is voluntary. The cell's notes quote it; the answer is suspended and does not rest on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2005-18933/disposicion-derogatoria-unica"
+version = "2005-12-08"
+found_by = "reviewer"
+why = "It repeals the Organic Law 13/1991 on military service, which shows that no basic service is in force in 2008. The cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2007-19880/articulo-138"
+version = "2008-01-01"
+found_by = "reviewer"
+why = "The conscientious objection of a declared reservist, which operates only once a declaration is made, so it changes no answer while the duty is suspended. The cell's notes read it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2007-19880/articulo-139"
+version = "2008-01-01"
+found_by = "reviewer"
+why = "The exclusion of a declared reservist for physical or mental limits, which operates only once a declaration is made, so it changes no answer while the duty is suspended."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2007-19880/disposicion-derogatoria-unica"
+version = "2008-01-01"
+found_by = "reviewer"
+why = "It repeals the laws on service, mobilisation and objection before the cell's first day. The cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2007-19880/disposicion-final-duodecima"
+version = "2008-01-01"
+found_by = "reviewer"
+why = "It brings the law into force on 1 January 2008, the cell's first day. The cell's notes quote it and the encoding cites no text for the day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2007-19880/disposicion-transitoria-undecima"
+version = "2008-01-01"
+found_by = "reviewer"
+why = "It ends the temporary reservists on 30 June 2009, a reserve duty after a service, which the topic leaves out."
