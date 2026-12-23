@@ -1,0 +1,64 @@
+# Review 213 of Spain's citizenship by birth cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:civic.citizenship.by-birth"
+assignment = 213
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-17"
+version = "1954-08-05"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-17"
+version = "1982-08-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-17"
+version = "1991-01-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-18"
+version = "1954-08-05"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-11"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-14"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+language = "es"
