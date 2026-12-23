@@ -1,0 +1,60 @@
+# The daily check of main: once a day, and by hand from main, the whole package is
+# linted, built, checked again and exported, as the build job of ci.yml does it for
+# a change to the build tooling. A merge is compiled once, by publish.yml, which
+# does not lint, replay Lean's kernel or judge the memory budget; this run does so
+# for main as a whole. When it fails, the run is red, and nothing else happens. It
+# holds a read-only token and no secret, and Lean runs with no network; see
+# docs/ci.md.
+#
+# It is a workflow of its own, and its job has a name of its own: the job names of
+# ci.yml are the required checks on main, and a run there on main would also wait
+# for, or replace, the runs of pushes.
+name: Daily
+
+on:
+  schedule:
+    - cron: "43 5 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: daily
+  cancel-in-progress: false
+
+jobs:
+  whole:
+    name: whole
+    if: github.repository == 'lefttocodify/open-world-laws' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: read # check out main
+    steps:
+      - name: Check out main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Make the image that holds the pinned toolchain
+        run: python3 tools/ci/jobs.py image --tag owl-build
+      - name: Read the Lean files with the lint before the build, with no network
+        run: >-
+          docker run --rm --network none --user "$(id -u):$(id -g)"
+          --volume "$PWD:/work" --workdir /work owl-build lake exe owl-audit lint
+      - name: Plan a build of the whole package
+        run: >-
+          python3 tools/ci/jobs.py plan --out "$RUNNER_TEMP/plan"
+          --full "the daily check of main"
+      - name: Build the whole package with warnings as errors, with no network
+        run: >-
+          python3 tools/ci/jobs.py build --staged "$PWD" --image owl-build
+          --plan "$RUNNER_TEMP/plan"
+      - name: Check the compiled files again with Lean's kernel and the audit, with no network
+        run: >-
+          python3 tools/ci/jobs.py recheck --staged "$PWD" --image owl-build
+          --plan "$RUNNER_TEMP/plan"
+      - name: Run the export with no network, and check every file it wrote
+        run: >-
+          python3 tools/ci/jobs.py data --out "$RUNNER_TEMP/data"
+          --inputs "$RUNNER_TEMP/inputs" --cache "$RUNNER_TEMP/owl-cache" --image owl-build
+          --plan "$RUNNER_TEMP/plan"

@@ -25,6 +25,7 @@ It runs wherever the axiom audit runs, and before any build of the files it read
 - **The check stage** (`ci.yml`): the `build` job runs it in the build image with no network before `lake build --wfail`, and keeps the report for the `check` job, which runs `owl check` with it. These jobs run the pull request's own lint, built with its own Core and topics; like everything in the check stage, their result is advice.
 - **Each commit on its own** (`tools/ci/checks.py replay`): before the build of each commit that has the lint. A commit the lint rejects is not built.
 - **The verdict** (`verdict.yml`, job `lean`): `main`'s lint, as the next section describes. The `verdict` job reads its report.
+- **The daily check** (`daily.yml`): over every Lean file of `main`, before it builds them ([docs/ci.md](ci.md#the-daily-check-of-main)).
 
 ## Syntax comes from `main`
 
