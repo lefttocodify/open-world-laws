@@ -44,9 +44,22 @@
   - Article 90: "Salvo disposición en contrario, los plazos señalados por días en este Reglamento se computarán en días hábiles, y los señalados por meses de fecha a fecha." (90.1); "Se excluirán del cómputo los períodos en los que el Congreso no celebre sesiones" (90.2).
   - The wording of 31 July 2025 of articles 126 and 67 changes their words for the President and the members. It keeps the words of 126.2, 126.3, 126.4 and 126.5 that the cell quotes.
 
+## Classes
+
+- Until 15 April 1984, article 87.3 of the Constitution leaves the whole device to an organic law, and no provision read gives a class a different answer.
+- From 16 April 1984, article 134.6 of the Constitution and article 126.2 of the Congress's Standing Orders: a proposal that would raise the budget's credits or lower its revenue needs the Government's consent, a further step after its view: `government-consent`, on `budgetary`.
+- From 16 April 1984 to 27 May 2006, article 7.3 of the Organic Law 3/1984 as first worded, "Este plazo podrá ser prorrogado por tres meses cuando concurra causa mayor apreciada por la Mesa del Congreso.": a proposal whose period the Mesa has extended has nine months to gather the signatures: `extended-period` from 16 April 1984 to 27 May 2006, on `extended`.
+- From 28 May 2006, article 7.3 as worded that day, "Este plazo podrá ser prorrogado por tres meses cuando concurra una causa mayor apreciada por la Mesa del Congreso.": twelve months: `extended-period` from 28 May 2006, on `extended`.
+- From 16 April 1984, a proposal that would raise the budget's credits or lower its revenue and whose period the Mesa has extended: the Government's consent and the extended period, nine months and from 28 May 2006 twelve: `government-consent`, on `budgetary` and `extended`.
+- From 16 April 1984, article 4 of the Organic Law 3/1984: a proposal lodged outside the session periods, whose "plazos comenzarán a computarse en el período siguiente". The periods start later and are as long, so the text gives this class no different answer.
+- From 16 April 1984, article 14: a proposal before a chamber when it is dissolved "no decaerá", and no new count of signatures is needed. The device is the same, so the text gives this class no different answer.
+- The topic's module names no class.
+
+The matters left out, under article 87.3 of the Constitution and article 2 of the Organic Law 3/1984, are the field `excluded`, not a class. The causes of inadmission of article 5.2 c) to f) are conditions of admission, which the Mesa applies before any signature is gathered, as "Choices" says, not a class with another device. Proposals of the assemblies of the Autonomous Communities, under article 87.2, are not made by voters, so they are not in the question.
+
 ## Choices
 
-- The cell covers the Constitution from 29 December 1978, the day of its final provision, as the mirror dates its wording. It has three versions, each with a general branch named `voters`, and the second and third also have the exception `government-consent`:
+- The cell covers the Constitution from 29 December 1978, the day of its final provision, as the mirror dates its wording. It has three versions, each with a general branch named `voters`, and the second and third also have the exceptions `government-consent` and `extended-period`:
   - until 15 April 1984, the Constitution alone;
   - from 16 April 1984, the Organic Law 3/1984 as first worded;
   - from 28 May 2006, the Organic Law 3/1984 as worded that day.
@@ -57,7 +70,7 @@
 - Until 15 April 1984 the whole `agenda` is delegated to the legislature, citing article 87.3, as Spain's Ombudsman cell does for the years before its organic law. The Constitution sets the initiative up and leaves "las formas de ejercicio y requisitos" to an organic law, and no earlier law on it existed, so there is no gap and no point for a person. From its first day article 87.3 bound that law to a floor of 500,000 signatures and kept the initiative from the matters it names, and article 166 kept it from an amendment. The organic law came on 16 April 1984.
 - From 16 April 1984 `agenda` is the popular initiative:
   - `signatures`: `.number 500000`, at least that many, citing article 87.3 ("no menos de 500.000 firmas acreditadas") and article 3.1 ("al menos, 500.000 electores");
-  - `period`: six months, citing article 7.3 as first worded, and nine months from 28 May 2006. The Mesa's extension of three months "cuando concurra causa mayor" is a further period on the Mesa's judgment, and the cell gives the base period;
+  - `period`: six months, citing article 7.3 as first worded, and nine months from 28 May 2006. The Mesa's extension of three months "cuando concurra causa mayor" is the exception `extended-period`, below;
   - `steps`: the Government's consultation, `.consultation .cabinet`, then the plenary's vote on taking the proposal into consideration, `.vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]`. The consultation cites article 126.2 of the Standing Orders. The vote cites article 13.1, articles 126.5 and 127 of the Standing Orders, and article 79 of the Constitution for the majority of the members present and the quorum of a majority of the members, as Spain's other cells read article 79;
   - from 28 May 2006 a deadline of six months comes between the consultation and the vote, `.deadline { count := 6, unit := .month } .unstated`, since article 13.1 obliges the Congress to put the proposal on the plenary's agenda within six months and states no consequence. The cell gives the six months as the text does. Whether the months without sessions count toward them is left to a person, below.
 - The Government's view is a consultation. A consultation is a body, other than the one that decides, that the provision setting the act requires to be heard, to report or to deliberate before the act, and whose view does not bind; the word the text uses does not decide it. Article 127 sends a proposal of popular initiative to the procedure of article 126, and from 24 February 1982 article 126.2 has the Mesa send every proposal to the Government "para que manifieste su criterio respecto a la toma en consideración". The Government is not the Congress, the article asks for its view before the plenary's vote, and no text read makes that view bind: article 126.4 has it read before the debate, "si lo hubiere". So the consultation is the first step of every proposal from 16 April 1984, in both versions and in the exception too.
@@ -72,6 +85,11 @@
 
   They cite article 134.6, and articles 126.2, 126.3 and 127 of the Standing Orders, with the general branch's citations for the vote. The wordings of 29 December 1978 and 24 February 1982 are in force on the first day of both versions. The rest of the device is the general branch's.
 - The thirty days of article 126.3 are not a step. If the Government has not expressly refused its consent within them, the proposal "quedará en condiciones de ser incluida en el orden del día del Pleno para su toma en consideración", so its silence lets the proposal go on. Article 90.1 counts the Standing Orders' periods in days "en días hábiles".
+- From 16 April 1984 a proposal whose period the Mesa del Congreso has extended takes the exception `extended-period`, on the local fact `extended`, which is false for the standard question. This follows review 308, which found the class with no branch. Whether a "causa mayor" exists is the Mesa's to find; the fact is that it has found one and extended the period. The period is the sum the text makes, and the number check flags it, since no quote states it:
+  - from 16 April 1984 to 27 May 2006, six months, "en el plazo de seis meses a contar desde la notificación a que se refiere el apartado anterior", and three more, "Este plazo podrá ser prorrogado por tres meses cuando concurra causa mayor apreciada por la Mesa del Congreso.": 6 + 3 = 9 months, citing both sentences of article 7.3 as first worded;
+  - from 28 May 2006, nine months, "en el plazo de nueve meses a contar desde la notificación a que se refiere el apartado anterior", and three more, "Este plazo podrá ser prorrogado por tres meses cuando concurra una causa mayor apreciada por la Mesa del Congreso.": 9 + 3 = 12 months, citing both sentences of article 7.3 as worded that day.
+  The rest of the answer is the general branch's.
+- Where both facts hold, the proposal takes `government-consent`, whose period is the extended one when `extended` holds: its steps add the Government's consent, and article 7.3 extends the period of any proposal. `extended-period` applies only where `budgetary` does not, so the two never meet.
 - Until 15 April 1984 the whole `agenda` is delegated, so that version has no exception, and a proposal that would raise the credits takes the general branch too.
 - `excluded` is the same from 16 April 1984 and from 28 May 2006. "materias propias de ley orgánica", in article 87.3 and article 2.1 of the 1984 law, is read through to the matters that each article of the Constitution leaves to an organic law, each cited:
   - article 81.1: the development of fundamental rights and public freedoms, `.rights`; the Statutes of Autonomy, `.regions`; the general electoral regime, `.elections`;
@@ -135,7 +153,9 @@
 
    None gives voters a vote of their own.
 
-These are the two searches that the encoding's `searches` lists, and on which `initiative` and `referendum` rest. For the years until 27 May 2006 the cell also read articles 67, 68, 126 and 127 of the Congress's Standing Orders, for a duty to put the proposal on the agenda, and found none.
+3. Text mirror, ES at 73bd99d, the 51 norms, every provision and wording, for classes the answer treats differently: "iniciativa popular", "iniciativa legislativa popular", "iniciativas legislativas populares" find article 87 of the Constitution, article 127 of the Congress's Standing Orders, and articles 2, 3, 5, 13 and 14 and the second additional provision of the Organic Law 3/1984; "prorrog", "prórroga" in the Organic Law 3/1984 find article 7 in its two wordings. Classes found: proposals whose period the Mesa extends, article 7.3; proposals lodged outside the sessions, article 4; and proposals before a chamber when it is dissolved, article 14. The second additional provision has the State pay the promoters back and gives no class another device.
+
+Searches 1 and 2 are the two that the encoding's `searches` lists, and on which `initiative` and `referendum` rest. For the years until 27 May 2006 the cell also read articles 67, 68, 126 and 127 of the Congress's Standing Orders, for a duty to put the proposal on the agenda, and found none.
 
 ## Left to a person
 

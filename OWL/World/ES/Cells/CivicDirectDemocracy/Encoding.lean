@@ -12,7 +12,9 @@ los Diputados, which votes on whether to take it into consideration, and from 28
 Congress must put it on the plenary's agenda within six months. Article 79 gives the vote its
 majority and its quorum. A proposal that would raise the budget's credits or
 lower its revenue needs the Government's consent first, under article 134.6 and the Congress's
-Standing Orders. No text lets voters call a vote of the voters:
+Standing Orders. Where the Bureau of the Congress finds a «causa mayor», article 7.3 of the Organic
+Law extends the period to gather the signatures by three months. No text lets voters call a vote
+of the voters:
 under article 92 the King calls a consultative referendum on the proposal of the President of
 the Government, with the Congress's authorisation, and article 166 leaves an amendment of the
 Constitution to the initiatives of article 87.1 and 87.2. Article 168 sends a total revision of
@@ -357,6 +359,22 @@ def l7y2006 : Cite :=
       Electoral Central de las firmas recogidas, en el plazo de nueve meses a contar desde la \
       notificación a que se refiere el apartado anterior." }
 
+/-- Organic Law 3/1984, article 7.3, as first worded: the Bureau of the Congress may extend the
+period by three months. -/
+def l7y1984extension : Cite :=
+  { source := "ES", provision := "boe-a-1984-7249/articulo-7", version := "1984-04-16"
+    language := "es"
+    quote := "Este plazo podrá ser prorrogado por tres meses cuando concurra causa mayor apreciada \
+      por la Mesa del Congreso." }
+
+/-- Organic Law 3/1984, article 7.3, from 28 May 2006: the Bureau of the Congress may extend the
+period by three months. -/
+def l7y2006extension : Cite :=
+  { source := "ES", provision := "boe-a-1984-7249/articulo-7", version := "2006-05-28"
+    language := "es"
+    quote := "Este plazo podrá ser prorrogado por tres meses cuando concurra una causa mayor \
+      apreciada por la Mesa del Congreso." }
+
 /-- Organic Law 3/1984, article 13.1, as first worded: the proposal may go on the plenary's
 agenda. -/
 def l13y1984 : Cite :=
@@ -478,24 +496,30 @@ def since1978 : Rule Local Answer :=
             [c87law, c92, c166, c168revision, c168referendum] } }
 
 /-- Under the Organic Law 3/1984 as first worded, a proposal that would raise the budget's credits
-or lower its revenue: the Government's view and its consent come before the plenary's vote. -/
+or lower its revenue: the Government's view and its consent come before the plenary's vote. Where
+the Bureau of the Congress has extended the period too, it has nine months, as `extended-period`
+does. -/
 def consent1984 : Exception Local Answer :=
   { name := "government-consent"
     summary := "Voters acting by themselves, on a proposal that would raise the budget's credits \
       or lower its revenue, under the Organic Law 3/1984 as first worded."
     basis := [c134consent, r126consent, r126silence, r127, c87signatures, l3y1984, l7y1984,
-      l13y1984, r126, c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision,
-      c168referendum]
+      l7y1984extension, l13y1984, r126, c79quorum, c79majority, c87excluded, l2, c166, c92,
+      c168revision, c168referendum]
     searched := searches
     applies := fun _ l => l.budgetary
-    outcome := fun _ _ =>
+    outcome := fun _ l =>
       .determined
         { initiative := .noRule searches [c92, c166]
           referendum := .noRule searches [c92, c166]
           agenda :=
             .determined
               { signatures := .determined (.number 500000) [c87signatures, l3y1984]
-                period := .determined { count := 6, unit := .month } [l7y1984]
+                period :=
+                  if l.extended then
+                    .determined { count := 9, unit := .month }
+                      [l7y1984, l7y1984extension]
+                  else .determined { count := 6, unit := .month } [l7y1984]
                 steps :=
                   .determined
                     [.consultation .cabinet, .decision .cabinet,
@@ -512,24 +536,29 @@ def consent1984 : Exception Local Answer :=
 
 /-- Under the Organic Law 3/1984 from 28 May 2006, a proposal that would raise the budget's
 credits or lower its revenue: the Government's view and its consent come before the six months
-and the plenary's vote. -/
+and the plenary's vote. Where the Bureau of the Congress has extended the period too, it has twelve
+months, as `extended-period` does. -/
 def consent2006 : Exception Local Answer :=
   { name := "government-consent"
     summary := "Voters acting by themselves, on a proposal that would raise the budget's credits \
       or lower its revenue, under the Organic Law 3/1984 as worded from 28 May 2006."
     basis := [c134consent, r126consent, r126silence, r127, c87signatures, l3y2006, l7y2006,
-      l13y2006, r126, c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision,
-      c168referendum]
+      l7y2006extension, l13y2006, r126, c79quorum, c79majority, c87excluded, l2, c166, c92,
+      c168revision, c168referendum]
     searched := searches
     applies := fun _ l => l.budgetary
-    outcome := fun _ _ =>
+    outcome := fun _ l =>
       .determined
         { initiative := .noRule searches [c92, c166]
           referendum := .noRule searches [c92, c166]
           agenda :=
             .determined
               { signatures := .determined (.number 500000) [c87signatures, l3y2006]
-                period := .determined { count := 9, unit := .month } [l7y2006]
+                period :=
+                  if l.extended then
+                    .determined { count := 12, unit := .month }
+                      [l7y2006, l7y2006extension]
+                  else .determined { count := 9, unit := .month } [l7y2006]
                 steps :=
                   .determined
                     [.consultation .cabinet, .decision .cabinet,
@@ -544,6 +573,38 @@ def consent2006 : Exception Local Answer :=
         [c134consent, r126consent, r126silence, r127, c87signatures, l3y2006, l7y2006, l13y2006,
           r126, c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision,
           c168referendum] }
+
+/-- Under the Organic Law 3/1984 as first worded, a proposal whose period the Bureau of the
+Congress has extended: six months and three more, nine months to gather the signatures. A proposal
+that would also raise the budget's credits or lower its revenue is `government-consent`, which
+gives the same nine months. -/
+def extended1984 : Exception Local Answer :=
+  { name := "extended-period"
+    summary := "Voters acting by themselves, on a proposal whose period to gather the signatures \
+      the Bureau of the Congress has extended, under the Organic Law 3/1984 as first worded."
+    basis := [c87signatures, l3y1984, l7y1984, l7y1984extension, l13y1984, r126criterion, r126,
+      r127, c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum]
+    searched := searches
+    applies := fun _ l => l.extended && !l.budgetary
+    outcome := fun _ _ =>
+      .determined
+        { initiative := .noRule searches [c92, c166]
+          referendum := .noRule searches [c92, c166]
+          agenda :=
+            .determined
+              { signatures := .determined (.number 500000) [c87signatures, l3y1984]
+                period := .determined { count := 9, unit := .month } [l7y1984, l7y1984extension]
+                steps :=
+                  .determined
+                    [.consultation .cabinet,
+                      .vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]]
+                    [r126criterion, l13y1984, r126, r127, c79quorum, c79majority]
+                excluded := excluded }
+              [c87signatures, l3y1984, l7y1984, l7y1984extension, l13y1984, r126criterion, r126,
+                r127, c87excluded, l2]
+          mandatory := mandatory }
+        [c87signatures, l3y1984, l7y1984, l7y1984extension, l13y1984, r126criterion, r126, r127,
+          c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum] }
 
 /-- The Organic Law 3/1984 as first worded: the proposal goes to the Government for its view,
 and to the plenary's vote on taking it into consideration, which no text obliges the Congress to
@@ -577,7 +638,40 @@ def since1984 : Rule Local Answer :=
               mandatory := mandatory }
             [c87signatures, l3y1984, l7y1984, l13y1984, r126criterion, r126, r127, c79quorum,
               c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum] }
-    exceptions := [consent1984] }
+    exceptions := [consent1984, extended1984] }
+
+/-- Under the Organic Law 3/1984 from 28 May 2006, a proposal whose period the Bureau of the
+Congress has extended: nine months and three more, twelve months to gather the signatures. A
+proposal that would also raise the budget's credits or lower its revenue is `government-consent`,
+which gives the same twelve months. -/
+def extended2006 : Exception Local Answer :=
+  { name := "extended-period"
+    summary := "Voters acting by themselves, on a proposal whose period to gather the signatures \
+      the Bureau of the Congress has extended, under the Organic Law 3/1984 as worded from 28 May \
+      2006."
+    basis := [c87signatures, l3y2006, l7y2006, l7y2006extension, l13y2006, r126criterion, r126,
+      r127, c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum]
+    searched := searches
+    applies := fun _ l => l.extended && !l.budgetary
+    outcome := fun _ _ =>
+      .determined
+        { initiative := .noRule searches [c92, c166]
+          referendum := .noRule searches [c92, c166]
+          agenda :=
+            .determined
+              { signatures := .determined (.number 500000) [c87signatures, l3y2006]
+                period := .determined { count := 12, unit := .month } [l7y2006, l7y2006extension]
+                steps :=
+                  .determined
+                    [.consultation .cabinet, .deadline { count := 6, unit := .month } .unstated,
+                      .vote .lowerChamber [majorityOfPresent] [majorityOfAllMembers]]
+                    [r126criterion, l13y2006, r126, r127, c79quorum, c79majority]
+                excluded := excluded }
+              [c87signatures, l3y2006, l7y2006, l7y2006extension, l13y2006, r126criterion, r126,
+                r127, c87excluded, l2]
+          mandatory := mandatory }
+        [c87signatures, l3y2006, l7y2006, l7y2006extension, l13y2006, r126criterion, r126, r127,
+          c79quorum, c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum] }
 
 /-- The Organic Law 3/1984 from 28 May 2006: nine months to gather the signatures, the
 Government's view, and the plenary must take the proposal up within six months. -/
@@ -609,15 +703,15 @@ def since2006 : Rule Local Answer :=
               mandatory := mandatory }
             [c87signatures, l3y2006, l7y2006, l13y2006, r126criterion, r126, r127, c79quorum,
               c79majority, c87excluded, l2, c166, c92, c168revision, c168referendum] }
-    exceptions := [consent2006] }
+    exceptions := [consent2006, extended2006] }
 
 /-- Spain's direct democracy cell. The standard question asks about a proposal that would neither
-raise the budget's credits nor lower its revenue. -/
+raise the budget's credits nor lower its revenue, and whose period no one has extended. -/
 def cell : Cell topic :=
   { jurisdiction := "ES"
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
-    fromStandard := fun _ _ => { budgetary := false }
+    fromStandard := fun _ _ => { budgetary := false, extended := false }
     versions := [since1978, since1984, since2006] }
 
 end OWL.World.ES.Cells.CivicDirectDemocracy
