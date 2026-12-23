@@ -35,23 +35,25 @@ theorem the_constitution_has_it_report_to_the_cortes :
         (·.reports.value?) = some (some [.legislature]) := by
   and_intros <;> rfl
 
-/-- From 10 June 1982 the Tribunal in plenary proposes the President, by a majority of those
-attending with two thirds of its members present, and the King appoints. -/
+/-- From 10 June 1982 the Tribunal in plenary proposes the President, and the King appoints. No
+text sets how the plenary settles its proposal, so the Tribunal is the mover and the King's
+decision is the one step. -/
 theorem the_plenary_proposes_and_the_king_appoints_from_10_june_1982 :
     (cell.standard { year := 1982, month := 6, day := 10 }).1 = "tribunal-de-cuentas" ∧
     (cell.standard { year := 1982, month := 6, day := 10 }).2.value?.map
-        (·.appointment.appoint.value?) =
-      some (some
-        [.vote .auditBody
-          [{ share := { num := 1, den := 2 }, base := .membersPresent, bound := .moreThan }]
-          [{ share := { num := 2, den := 3 }, base := .allMembers, bound := .atLeast }],
-         .decision .headOfState]) ∧
+        (·.appointment.appoint.value?) = some (some [.decision .headOfState]) ∧
+    (cell.standard { year := 1982, month := 6, day := 10 }).2.value?.map
+        (·.appointment.nominate.value?) = some (some (.only [.actor .auditBody])) ∧
+    (cell.standard { year := 1988, month := 4, day := 26 }).2.value?.map
+        (·.appointment.nominate) = some (.determined (.only [.actor .auditBody]) [o29]) ∧
+    (cell.standard { year := 1988, month := 4, day := 26 }).2.value?.map
+        (·.appointment.appoint) = some (.determined [king] [o29]) ∧
     (cell.standard { year := 1982, month := 6, day := 10 }).2.value?.map
         (·.appointment.confirm.value?) = some (some []) := by
   and_intros <;> rfl
 
-/-- From 10 June 1982 the President serves three years. Who puts a name forward, and how a
-President is removed, still rest on the earlier law. -/
+/-- From 10 June 1982 the President serves three years. How a President is removed still rests
+on the earlier law. -/
 theorem three_years_from_10_june_1982 :
     (cell.standard { year := 1982, month := 6, day := 10 }).2.value?.map
         (·.appointment.term.value?) =
@@ -59,8 +61,6 @@ theorem three_years_from_10_june_1982 :
     (cell.standard { year := 1988, month := 4, day := 26 }).2.value?.map
         (·.appointment.term.value?) =
       some (some { term := some { count := 3, unit := .year } }) ∧
-    (cell.standard { year := 1988, month := 4, day := 26 }).2.value?.map
-        (·.appointment.nominate) = some (.undetermined [law1953]) ∧
     (cell.standard { year := 1988, month := 4, day := 26 }).2.value?.map
         (·.appointment.remove) = some (.undetermined [law1953]) := by
   and_intros <;> rfl
@@ -131,6 +131,64 @@ theorem same_in_2026 :
     (cell.standard day2026).2.value?.map (·.reports.value?) =
       some (some
         [.legislature, .regions, .cabinet, .other "Plenos de las Corporaciones Locales"]) := by
+  and_intros <;> rfl
+
+/-- From 10 June 1982 the President then in office serves until the Consejeros' appointments are
+published, a day the cell cannot write, and came to office under the earlier law. -/
+theorem the_president_in_office_on_10_june_1982 :
+    (cell.fire { year := 1982, month := 6, day := 10 } { holder := .incumbent }).1 = "incumbent" ∧
+    (cell.fire { year := 1982, month := 6, day := 10 } { holder := .incumbent }).2.value?.map
+        (·.appointment.term) = some (.undetermined [outgoing]) ∧
+    (cell.fire { year := 1982, month := 6, day := 10 } { holder := .incumbent }).2.value?.map
+        (·.appointment.appoint) = some (.undetermined [law1953]) ∧
+    (cell.fire { year := 1982, month := 6, day := 10 } { holder := .incumbent }).2.value?.map
+        (·.appointment.nominate) = some (.undetermined [law1953]) ∧
+    (cell.fire { year := 1982, month := 6, day := 10 } { holder := .incumbent }).2.value?.map
+        (·.reports.value?) = some (some [.legislature, .regions, .cabinet]) ∧
+    humanPoints
+        (cell.fire { year := 1985, month := 1, day := 1 } { holder := .incumbent }).2 =
+      [outgoing] := by
+  and_intros <;> rfl
+
+/-- On 9 June 1982, before the Organic Law, the President in office takes the general branch,
+whose parts all wait for the earlier law. -/
+theorem the_president_in_office_before_10_june_1982 :
+    (cell.fire { year := 1982, month := 6, day := 9 } { holder := .incumbent }).1 =
+      "tribunal-de-cuentas" ∧
+    (cell.fire { year := 1982, month := 6, day := 9 } { holder := .incumbent }).2.value?.map
+        (·.appointment.term) = some (.undetermined [law1953]) := by
+  and_intros <;> rfl
+
+/-- From 27 April 1988 a President elected on a vacancy, or for a period the Tribunal's renewal
+cuts short, serves what is left, which the cell cannot write; the rest is any President's. -/
+theorem a_president_elected_for_what_is_left_from_27_april_1988 :
+    (cell.fire { year := 1988, month := 4, day := 27 } { holder := .remainder }).1 =
+      "remainder" ∧
+    (cell.fire { year := 1988, month := 4, day := 27 } { holder := .remainder }).2.value?.map
+        (·.appointment.term) = some (.undetermined [rest]) ∧
+    (cell.fire day2026 { holder := .remainder }).1 = "remainder" ∧
+    (cell.fire day2026 { holder := .remainder }).2.value?.map (·.appointment.appoint.value?) =
+      some (some
+        [.vote .auditBody
+          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]
+          [{ share := { num := 2, den := 3 }, base := .allMembers, bound := .atLeast }],
+         .decision .headOfState]) ∧
+    (cell.fire day2026 { holder := .remainder }).2.value?.map (·.appointment.remove) =
+      some (.undetermined [chamber, incapacity]) ∧
+    (cell.fire day2026 { holder := .remainder }).2.value?.map (·.reports.value?) =
+      some (some
+        [.legislature, .regions, .cabinet, .other "Plenos de las Corporaciones Locales"]) ∧
+    humanPoints (cell.fire day2026 { holder := .remainder }).2 = [rest, incapacity] := by
+  and_intros <;> rfl
+
+/-- On 26 April 1988, under the Organic Law alone, a President elected on a vacancy serves three
+years, as any President. -/
+theorem a_president_elected_on_a_vacancy_before_27_april_1988 :
+    (cell.fire { year := 1988, month := 4, day := 26 } { holder := .remainder }).1 =
+      "tribunal-de-cuentas" ∧
+    (cell.fire { year := 1988, month := 4, day := 26 } { holder := .remainder }).2.value?.map
+        (·.appointment.term.value?) =
+      some (some { term := some { count := 3, unit := .year } }) := by
   and_intros <;> rfl
 
 /-- The day before the Constitution came into force is outside the cell's coverage. -/
