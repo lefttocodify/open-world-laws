@@ -17,7 +17,7 @@ Before the first line of Lean, write down each decision the cell makes, under "C
 The cell covers from the first day on which the mirror holds a wording of the provision its answer rests on, as [the next section](#the-day-a-wording-starts) dates it. "What the text says" quotes the provision that brought that text into force, such as the final provision of Spain's Constitution: "Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado."
 
 - Days before the first day are outside the cell. The notes say which law the mirror does not hold for them, where a text read names it. Spain's annual-leave and working-hours cells cover from 13 November 2015, the day the mirror dates the Workers' Statute: the mirror does not hold the statute before it, the Real Decreto Legislativo 1/1995 that the Statute's repealing provision names.
-- On the days the cell covers, a law in force that the mirror does not hold is a gap, as [A text the mirror does not hold](#a-text-the-mirror-does-not-hold) says. The first day does not move to avoid it. Spain's constitutional cells cover from 29 December 1978, with gaps for the laws the Constitution left in force, such as the Law 54/1978 on political parties; the minimum-wage cell covers from 13 November 2015, the first day of article 27.1 of the Workers' Statute, with a gap for the royal decrees that fixed the figures until 19 February 2026.
+- On the days the cell covers, a law in force that the mirror does not hold is a gap, as [A text the mirror does not hold](#a-text-the-mirror-does-not-hold) says. The first day does not move to avoid it. Spain's constitutional cells cover from 29 December 1978, with gaps for the laws the Constitution left in force, such as the Law of 3 December 1953 on the Tribunal de Cuentas in the supreme-audit cell; the minimum-wage cell covers from 13 November 2015, the first day of article 27.1 of the Workers' Statute, with a gap for the royal decrees that fixed the figures until 19 February 2026.
 - A cell does not answer for days on which no text it can cite says what applied. Spain's digital nomad visa cell covers from 23 December 2022, the day the mirror dates the provisions that made the visa: no text it can cite says that there was none before.
 
 ### The day a wording starts
@@ -510,19 +510,16 @@ def statutes : Blocker :=
     its Senators under article 69.5 of the Constitution, and which the text mirror does not hold"
 ```
 
-A later law may replace a regime without amending the words of the text the mirror holds, so that the publisher's consolidated text still shows the old regime. Where a text read shows that it did, the part it governs is a gap that names that law, for the days from its change until the mirror holds a wording to cite. Where a text the mirror holds shows that a provision of another law was in force on those days, the cell reads that law's own additional and transitional provisions, which a consolidated text does not show. From `OWL/World/ES/Cells/GovPartiesPluralism/Encoding.lean`, a gap that names four laws, each from a repealing provision read in the mirror, and the days of each:
+A later law may replace a regime without amending the words of the text the mirror holds, so that the publisher's consolidated text still shows the old regime. Where a text read shows that it did, the part it governs is a gap that names that law, for the days from its change until the mirror holds a wording to cite. Where a text the mirror holds shows that a provision of another law was in force on those days, the cell reads that law's own additional and transitional provisions, which a consolidated text does not show. From `OWL/World/ES/Cells/GovOversightSupremeAudit/Encoding.lean`, a gap that names the earlier law on the Tribunal de Cuentas, the law that amended it and two regulations, each from the repealing provision of Law 7/1988 read in the mirror, so far as each was in force:
 
 ```lean
-/-- The law on parties in force before the Organic Law 6/2002, the public order law's articles
-in force before 6 June 1981, and the Penal Code in force before 24 May 1996, which the text
-mirror does not hold. -/
-def earlier : Blocker :=
-  .gap "the Law 54/1978 of 4 December on Political Parties and the articles of the Law 21/1976 \
-    of 14 June then in force, which the repealing provision of the Organic Law 6/2002 names; \
-    before 6 June 1981, the Law 45/1959 of 30 July on Public Order, whose articles 25 to 51 the \
-    repealing provision of the Organic Law 4/1981 repeals from that day; and, before 24 May \
-    1996, the Penal Code published by the Decreto 3096/1973 of 14 September, so far as each was \
-    in force, which the text mirror does not hold"
+/-- The earlier law on the Tribunal, which the mirror does not hold. -/
+def law1953 : Blocker :=
+  .gap "the Law of 3 December 1953 on the organisation, functions and procedures of the \
+    Tribunal de Cuentas del Reino, as Law 87/1961 of 23 December amended it, with the Regulation \
+    of the Tribunal de Cuentas of 16 July 1935 and the Organic Regulation of 3 March 1925 so far \
+    as they concern the Tribunal, so far as each was in force, which the first final provision \
+    of Law 7/1988 repealed, and which the text mirror does not hold"
 ```
 
 Ask for each missing text that the mirror could hold, as [find-sources](../skills/find-sources/SKILL.md) says.
@@ -565,7 +562,7 @@ The answer gives the headline, the conditions and the answer once they are appli
             [a10, p4, p5, e12] } }
 ```
 
-A kind is searched for only where every law in force that could hold it was read. Where a law in force on those days is not in the mirror, the kind can be neither found nor searched for, and an answer cannot say that a law was not read: the whole answer for those days is undetermined, with the gap that names the law. Spain's pluralism cell answers so until 28 June 2002, with the gap `earlier` above, and its voting-exclusions cell until 23 May 1996, with a gap for the Penal Code of 1973.
+A kind is searched for only where every law in force that could hold it was read. Where a law in force on those days is not in the mirror, the kind can be neither found nor searched for, and an answer cannot say that a law was not read: the whole answer for those days is undetermined, with the gap that names the law. Spain's voting-exclusions cell answers so until 23 May 1996, with a gap for the Penal Code of 1973.
 
 ### Procedures
 
