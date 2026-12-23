@@ -1,6 +1,7 @@
 # Spain's selection of the legislature cell. The Constitution of 1978, articles 66, 68, 69
-# and 141 and its eighth transitional provision; and the Organic Law 5/1985 on the
-# general electoral regime, articles 161, 162 and 165.
+# and 141 and its eighth transitional provision; the Real Decreto-ley 20/1977 on electoral
+# rules, articles 1 and 19; and the Organic Law 5/1985 on the general electoral regime,
+# articles 161, 162 and 165.
 schema = "cell-toml/1"
 id = "ES:gov.legislature.selection"
 topic = "gov.legislature.selection"
