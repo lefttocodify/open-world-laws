@@ -1,0 +1,463 @@
+# Review 314 of Spain's supreme audit body cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.oversight.supreme-audit"
+assignment = 314
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "fb05c6d936ccbc0b1e6d66520597bb3083005e77"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-136"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-153"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-10"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-12"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-13"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-14"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-20"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-29"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-30"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-31"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-33"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-35"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-36"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-1"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-1"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-21"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-21"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-30"
+version = "2024-08-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/disposicion-transitoria-primera"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/disposicion-transitoria-segunda"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/disposicion-transitoria-sexta"
+version = "1982-06-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-2"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-3"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-4"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-21"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-22"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-24"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-25"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-27"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-28"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-44"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/disposicion-final-primera"
+version = "1988-04-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-199"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaycuatro"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaycuatro"
+version = "2003-03-12"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaycuatro"
+version = "2015-04-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-153"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It gives the Tribunal the control of the regions' organs, and no report or appointment. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-1"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The Tribunal depends on the Cortes Generales, which article 136 of the Constitution says."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-1"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "The Tribunal depends on the Cortes Generales, which article 136 of the Constitution says."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-14"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The measures the Tribunal proposes go to the Cortes Generales, already in the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-20"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The President's functions in the Tribunal, which the topic does not ask."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-21"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "The wording of 1 April 2015 changes nothing the answer rests on, and comes after the version that cites the article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-30"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The choice of the Consejeros and their nine years: who may be President, not who appoints. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-30"
+version = "2024-08-22"
+found_by = "reviewer"
+why = "The choice of the Consejeros and their nine years: who may be President, not who appoints. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-31"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The presidents of the sections, not of the Tribunal."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-33"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The Consejeros' incompatibilities, which the topic does not ask."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-35"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "It leaves discipline to the law on the functioning. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-36"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The causes for leaving office, with no procedure. The cell leaves the removal undetermined and its notes quote the article."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/disposicion-transitoria-primera"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "The Joint Committee of the two chambers, which receives reports for the Cortes Generales."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-21"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "Its paragraph 2 is the quorum and the majority of every agreement of the plenary. The cell cited it for the proposal until pull request 332, and its notes now say why it does not set how the proposal is settled."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/disposicion-transitoria-sexta"
+version = "1982-06-10"
+found_by = "reviewer"
+why = "It changes nobody who appoints and nobody who receives a report."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-199"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "How the Congress deals with the report once received. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaycuatro"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "The report on electoral accounts goes to the Government and the Joint Committee, already in the answer. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaycuatro"
+version = "2003-03-12"
+found_by = "reviewer"
+why = "The report on electoral accounts goes to the Government and the Joint Committee, already in the answer. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/acientotreintaycuatro"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "The report on electoral accounts goes to the Government and the Joint Committee, already in the answer. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-2"
+version = "1988-04-27"
+found_by = "reviewer"
+why = "The President's functions, which the topic does not ask."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-22"
+version = "1988-04-27"
+found_by = "reviewer"
+why = "The renewal of the Consejeros. The cell's notes give it for the end of the President's term."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-24"
+version = "1988-04-27"
+found_by = "reviewer"
+why = "The status of the Consejeros, with no procedure for the President's choice or removal."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-27"
+version = "1988-04-27"
+found_by = "reviewer"
+why = "Where a region's own body audits, the Tribunal informs the Cortes Generales, already in the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-4"
+version = "1988-04-27"
+found_by = "reviewer"
+why = "The plenary's quorum and ordinary majority, which do not govern the Consejeros' election. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-44"
+version = "1988-04-27"
+found_by = "reviewer"
+why = "Reports to the regional assemblies and the local plenaries, already in the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/disposicion-final-primera"
+version = "1988-04-27"
+found_by = "reviewer"
+why = "It repeals the law of 3 December 1953, which the cell names as a gap. The cell's notes quote it."
+
+[[mismatches]]
+case = "r314_the_tribunal_proposes_and_the_king_appoints_from_10_june_1982"
+statement = "r314says r314act (fun a => r314proposed a && r314plain a) = true"
+date = "1982-06-10"
+facts = "{ holder := .whole }"
+expected = "true"
+answered = "false"
+ending = "fixed"
+reason = "Article 29 gives the proposal to the plenary and sets nothing on how the plenary makes it. Article 21.2 sets the quorum and the majority of every agreement of the plenary, which does not set how this proposal is settled. The cell had made the plenary's vote a step of `appoint`, and `nominate` a gap. Pull request 332 makes the Tribunal the mover and the King's decision the only step, as the apex-court and judge-selection cells read such a rule."
+pull_request = 332
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1982-11584/articulo-29"
+version = "1982-06-10"
+language = "es"
+
+[[mismatches]]
+case = "r314_the_members_elect_and_the_king_appoints_from_27_april_1988"
+statement = "r314says r314law r314elected = true"
+date = "1988-04-27"
+facts = "{ holder := .whole }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case accepted an election, or a vote by an absolute majority with no quorum. The cell has that vote with a quorum of two thirds of all the Consejeros, which article 21.3 sets: the election is valid «siempre que concurran las dos terceras partes de los Consejeros». The case left the quorum out, and the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-21"
+version = "1988-04-27"
+language = "es"
+
+[[mismatches]]
+case = "r314_there_is_a_way_of_removal_from_27_april_1988"
+statement = "r314says r314law (fun a => a.appointment.remove.value?.map (fun w => w.any (fun _ => true)) == some true) = true"
+date = "1988-04-27"
+facts = "{ holder := .whole }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected the ways of removal to be determined. Article 25.3 names who decides a disciplinary file only, the chamber that elected the Consejero. For incapacity and incompatibility article 25.2 says how the file opens, and article 3 l) sends it to the Joint Committee «para la resolución que proceda», which does not say who resolves. The cell leaves the point to a person and names the chamber as a fact, and its answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1988-8678/articulo-3"
+version = "1988-04-27"
+language = "es"
