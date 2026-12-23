@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "ES:labor.working-hours",
-  "level": "L2",
-  "revision": 1,
-  "texts_commit": "9d06deb7375a6e58c9bcb6254e120c0c943ca3bc",
-  "last_checked": "2026-12-11T19:03:25Z",
+  "level": "L1",
+  "revision": 2,
+  "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
+  "last_checked": "2026-12-23T03:29:29Z",
   "review_due": null,
   "revisions": [
     {
@@ -59,6 +59,269 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "092a8e517ca2033f352cc0001c55f5a87efc732e",
+      "merged_at": "2026-12-23T03:29:29Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "For each class below, the cell gave the answer of its general branch `statute`, as for any worker of 18 or over by day: 9 hours a day and 40 a week, overtime beyond 40 a week, and no written maximum. It now answers:\n\n- a part-time worker: the normal working time and the most undetermined, with a `fact` blocker on the working time of a comparable full-time worker; on hours of article 35.3, the most is that of every worker;\n- a worker on a contract for training and apprenticeship, until 29 March 2022: 30 hours a week in the first year and 34 in the second and third, with nine hours a day (eight under 18 or at night), and those limits are the most; from 30 March 2022, undetermined with a gap;\n- from 30 March 2022, a worker on a contract for training in alternation: 26 hours a week in the first year and 34 in the second; one on a contract for professional practice: 9 hours a day and 40 a week, which are the most;\n- a worker of 18 or over by day while the company applies a measure of article 47 that bars overtime: 9 hours a day and 40 a week are the most;\n- a worker while the company applies a procedure of the tenth transitional provision: the most undetermined with a gap;\n- a civil servant, an official of the Administración de Justicia, a worker in a special employment relationship, in a sector, work or category set apart, or on night work in an activity of article 36.1: the whole answer undetermined with a gap, or for an artist in public shows from 31 March 2022 with a gap and a `human` blocker.\n\nReason: the Statute and the Ley Orgánica 6/1985 give these classes those answers, as the provisions quoted under \"Classes\" say, and the cell had answered them as the standard worker. The standard worker's answer does not change in any version; nor does the answer of a worker under 18 or a night worker in none of these classes.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/acuatrocientossetenta",
+          "version": "2015-10-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/acuatrocientossetentaycuatro",
+          "version": "2004-01-15",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-1985-12666/aquinientos",
+          "version": "2015-10-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:45:13Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-1",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-11",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-11",
+          "version": "2019-03-08",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-11",
+          "version": "2021-01-01",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-11",
+          "version": "2022-03-30",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-12",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-12",
+          "version": "2019-03-08",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-12",
+          "version": "2021-12-31",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-2",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-2",
+          "version": "2017-02-26",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-2",
+          "version": "2017-03-24",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-2",
+          "version": "2017-05-14",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-2",
+          "version": "2022-03-31",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-34",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-34",
+          "version": "2019-03-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-35",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-36",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-47",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-47",
+          "version": "2021-12-31",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-47-bis",
+          "version": "2021-12-31",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/articulo-6",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2015-11430/disposicion-transitoria-decima",
+          "version": "2015-11-13",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:47:38Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -88,6 +351,19 @@
       "date": "2026-12-11",
       "withdrawn": null,
       "raises": true
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "092a8e517ca2033f352cc0001c55f5a87efc732e",
+      "agent": null,
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-23",
+      "withdrawn": null
     }
   ],
   "disputes": [],
