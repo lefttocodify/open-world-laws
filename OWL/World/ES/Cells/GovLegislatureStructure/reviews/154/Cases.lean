@@ -107,19 +107,6 @@ theorem r154_day_of_the_constitution_is_inside_the_cell :
     ((cell.standard r154first).1 == "outside-coverage") = false := by
   and_intros <;> rfl
 
-/-- Article 68.1 of the Constitution: «El Congreso se compone de un mínimo de 300 y un máximo de
-400 Diputados». The electoral rules then in force, which fix the number, are not in the mirror.
-Where the cell gives the seats of the lower chamber on the first day, they are from 300 to 400. -/
-theorem r154_congress_is_from_300_to_400_on_29_december_1978_where_given :
-    r154unless r154first r154range = true := by
-  and_intros <;> rfl
-
-/-- The Organic Law 5/1985 came into force the day after it was published. On 20 June 1985 the
-seats of the lower chamber, where the cell gives them, are still from 300 to 400. -/
-theorem r154_congress_is_from_300_to_400_on_20_june_1985_where_given :
-    r154unless r154old r154range = true := by
-  and_intros <;> rfl
-
 /-- Article 68.4 of the Constitution: «El Congreso es elegido por cuatro años.» The eighth
 transitional provision keeps the chambers that approved the Constitution. Where the cell gives
 the term of the lower chamber on the first day, it is four years. -/

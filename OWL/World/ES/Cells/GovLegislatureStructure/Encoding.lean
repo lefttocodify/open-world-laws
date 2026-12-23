@@ -6,18 +6,20 @@ import OWL.World.ES.Cells.GovLegislatureStructure.Local
 Article 66.1 of the Constitution makes up the Cortes Generales of two chambers, the Congreso de
 los Diputados and the Senado. The Congress has from 300 to 400 members under article 68.1, whom
 article 68.2 shares out by population, so it is the lower chamber. The electoral law fixes them at
-350 from 21 June 1985; until then the Constitution's eighth transitional provision held elections
-under the rules in force before, which the text mirror does not hold. The Senate has four Senators
-for each province, those of the islands, Ceuta and Melilla, and those each Autonomous Community
-designates by its population, so its size turns on which provinces and Communities there are and on
-the Communities' populations. Each chamber is elected for four years.
+350 from 21 June 1985. Until then the Constitution's eighth transitional provision held elections
+under the rules in force before, the Real Decreto-ley 20/1977, whose article 19 gives each province
+its Deputies and Ceuta and Melilla one each, 350 in all. The Senate has four Senators for each
+province, those of the islands, Ceuta and Melilla, and those each Autonomous Community designates
+by its population, so its size turns on which are the island provinces, on which Communities there
+are and on the Communities' populations. Each chamber is elected for four years.
 
 Three classes have branches of their own. A Senator that an Autonomous Community designates
 serves for the period of the designation, which the Statutes of Autonomy set and the mirror does
 not hold; from 10 May 1994 the Senate's Standing Orders say that it need not match the Senate's
 term. A member of a chamber's Diputación Permanente goes on serving after the mandate ends, until
 the new chamber, which a tenure cannot write. And the chambers that approved the Constitution held
-the functions of the Congress and the Senate until 15 June 1981 at the latest.
+the functions of the Congress and the Senate until 15 June 1981 at the latest: how they were made up
+is in the law for the political reform, which the text mirror does not hold.
 -/
 
 namespace OWL.World.ES.Cells.GovLegislatureStructure
@@ -123,6 +125,13 @@ def cdt8chambers : Cite :=
       para el Congreso y el Senado, sin que en ningún caso su mandato se extienda más allá del 15 \
       de junio de 1981." }
 
+/-- The same paragraph: article 69.3 of the Constitution, on the islands, applies directly. -/
+def cdt8islands : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/disposicion-transitoria-octava"
+    version := "1978-12-29", language := "es"
+    quote := "así como lo dispuesto en la misma respecto a la edad para el voto y lo establecido \
+      en el artículo 69,3." }
+
 /-- Constitution, article 78.3: the Diputaciones Permanentes go on after the mandate. -/
 def c78 : Cite :=
   { source := "ES", provision := "boe-a-1978-31229/articulo-78", version := "1978-12-29"
@@ -143,6 +152,64 @@ def d22end : Cite :=
   { source := "ES", provision := "boe-a-1982-5196/articulo-22", version := "1982-02-24"
     language := "es"
     quote := "hasta la constitución de la nueva Cámara." }
+
+/-- Real Decreto-ley 20/1977, article 1, as first published: the first elections, held as the law
+for the political reform provides. -/
+def d1 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-1", version := "1977-03-24"
+    language := "es"
+    quote := "El presente Real Decreto-ley, en cumplimiento de lo previsto en la disposición \
+      transitoria primera de la Ley para la Reforma Política, tiene por objeto regular las \
+      primeras elecciones al Congreso de los Diputados y al Senado que han de constituir las \
+      nuevas Cortes Españolas, de conformidad con lo previsto en la citada Ley." }
+
+/-- Real Decreto-ley 20/1977, article 19.Uno, as first published: the districts. -/
+def d19 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Para la elección de Diputados y de Senadores cada provincia y las ciudades de Ceuta \
+      y Melilla constituirán un distrito electoral." }
+
+/-- Real Decreto-ley 20/1977, article 19.Dos, as first published: the districts of the island
+provinces, for the Senators. -/
+def d19islands : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Se exceptúan de lo dispuesto en el número anterior, a efectos de la elección de \
+      Senadores, las provincias insulares, en las que a tal efecto se formarán los nueve distritos \
+      siguientes: Mallorca, Menorca, Ibiza-Formentera, Gran Canaria, Lanzarote, Fuerteventura, \
+      Tenerife, La Palma, La Gomera-Hierro." }
+
+/-- Real Decreto-ley 20/1977, article 19.Tres, as first published: the Deputies of each
+province. -/
+def d19seats : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Será elegido el número de Diputados siguientes: Tres en Soria, Guadalajara, Segovia, \
+      Teruel, Palencia, Ávila y Huesca; cuatro en Cuenca, Zamora, Álava, Logroño, Albacete, \
+      Lérida, Burgos y Salamanca; cinco en Almería, Huelva, Castellón, Lugo, Cáceres, Orense, \
+      Gerona, Valladolid, Toledo, Tarragona, Ciudad Real, Navarra y Santander; seis en León, \
+      Baleares y Las Palmas; siete en Badajoz, Jaén, Santa Cruz de Tenerife, Guipúzcoa, Córdoba y \
+      Granada; ocho en Zaragoza, Pontevedra, Murcia, Málaga y Cádiz; nueve en Alicante y La \
+      Coruña; diez en Oviedo y Vizcaya; doce en Sevilla; quince en Valencia; treinta y dos en \
+      Madrid y treinta y tres en Barcelona." }
+
+/-- Real Decreto-ley 20/1977, article 19.Tres, as first published: one Deputy each for Ceuta and
+Melilla. -/
+def d19cities : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Los distritos de Ceuta y Melilla elegirán un diputado cada uno de ellos." }
+
+/-- Real Decreto-ley 20/1977, article 19.Cuatro, as first published: the Senators of each
+district. -/
+def d19senators : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-19", version := "1977-03-24"
+    language := "es"
+    quote := "Cada distrito electoral elegirá cuatro Senadores, a excepción de los siguientes: \
+      Mallorca, Gran Canaria y Tenerife, que elegirán tres; Ceuta y Melilla, que elegirán dos, y \
+      Menorca, Ibiza-Formentera, Lanzarote, Fuerteventura, La Palma, La Gomera-Hierro, que \
+      elegirán uno." }
 
 /-- Organic Law 5/1985 on the general electoral regime, article 161.1: each province is a
 constituency. -/
@@ -223,12 +290,14 @@ def s46y2008 : Cite :=
       después de expirado su mandato o de disuelto el Senado y hasta que se reúna el que \
       posteriormente resulte elegido." }
 
-/-- The earlier electoral rules, under which elections were held until the electoral law, which
-the text mirror does not hold. -/
-def decree : Blocker :=
-  .gap "the Real Decreto-ley 20/1977 of 18 March on electoral rules, which the eighth \
-    transitional provision of the Constitution applied to elections until the Organic Law on the \
-    General Electoral Regime repealed it, and which the text mirror does not hold"
+/-- Until the electoral law: which of the provinces are the island provinces, which no text in the
+mirror says. -/
+def islandProvinces : Blocker :=
+  .gap "the norms that fix which of the provinces are the island provinces, so far as they were in \
+    force from 29 December 1978 to 20 June 1985, which the text mirror does not hold: article 19 \
+    of the Real Decreto-ley 20/1977 of 18 March names every province with its Deputies, and gives \
+    the island provinces Senators by island in place of four each without saying which of the \
+    provinces they are"
 
 /-- Which provinces there are, which no text in the mirror says. -/
 def provinces : Blocker :=
@@ -273,9 +342,11 @@ def holdover : Blocker :=
       writes a term only as a number."
 
 /-- How the chambers that approved the Constitution were made up. -/
-def earlier : Blocker :=
-  .gap "the rules in force before the Constitution under which the chambers that approved it had \
-    been made up, which the cell has not read"
+def reform : Blocker :=
+  .gap "the Ley 1/1977, de 4 de enero, para la Reforma Política, under which article 1 of the Real \
+    Decreto-ley 20/1977 of 18 March held the first elections to the Congreso and the Senado, and \
+    which the text mirror does not hold: whether the voters elected every member of each chamber \
+    that approved the Constitution, and how any other member was chosen"
 
 /-- How long a member of the chambers that approved the Constitution serves, which a tenure cannot
 write. -/
@@ -298,13 +369,15 @@ def senators : Outcome Tenure :=
 
 /-- The Congress until the electoral law, with the term of the member asked about. -/
 def congress1978 : Outcome Tenure → Chamber :=
-  fun t => { seats := .undetermined [decree], term := t }
+  fun t =>
+    { seats := .determined (.exactly 350) [c68seats, cdt8, d19, d19seats, d19cities], term := t }
 
 /-- The Senate until the electoral law, with the term of the member asked about. -/
 def senate1978 : Outcome Tenure → Outcome Chamber :=
   fun t =>
-    .determined { seats := .undetermined [decree, provinces, statutes, inhabitants], term := t }
-      [c69territory, c69provinces, c69islands, c69cities, c69designated, c69term, c141, cdt8]
+    .determined { seats := .undetermined [islandProvinces, statutes, inhabitants], term := t }
+      [c69territory, c69provinces, c69islands, c69cities, c69designated, c69term, cdt8,
+        cdt8islands, d19, d19islands, d19senators]
 
 /-- The Congress from the electoral law, with the term of the member asked about. -/
 def congress1985 : Outcome Tenure → Chamber :=
@@ -332,17 +405,19 @@ Diputación Permanente the time it goes on after the mandate. -/
 def constituentTerm : Local → Outcome Tenure :=
   fun l => if l.deputation then .undetermined [mandate, holdover] else .undetermined [mandate]
 
-/-- The Cortes Generales until the electoral law of 1985: the Constitution, with the rules in
-force before for elections. -/
+/-- The Cortes Generales until the electoral law of 1985: the Constitution, with the Real
+Decreto-ley 20/1977 for elections. -/
 def cortes1978 : Branch Local Answer :=
   { name := "cortes-generales"
     summary := "The Cortes Generales, before the electoral law of 1985."
     basis := [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands,
-      c69cities, c69designated, c69term, c141, cdt8]
+      c69cities, c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+      d19senators]
     outcome := fun _ _ =>
       .determined { lower := congress1978 deputies, upper := senate1978 senators }
         [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands, c69cities,
-          c69designated, c69term, c141, cdt8] }
+          c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+          d19senators] }
 
 /-- The Cortes Generales from the electoral law of 1985: 350 Deputies. -/
 def cortes1985 : Branch Local Answer :=
@@ -356,21 +431,22 @@ def cortes1985 : Branch Local Answer :=
           c69cities, c69designated, c69term, c141, l161, l165] }
 
 /-- The chambers that approved the Constitution, while they hold the functions of the Congress
-and the Senate: their seats rest on the rules they were made up under, and their mandate could not
+and the Senate: their seats rest on the law they were made up under, and their mandate could not
 run past 15 June 1981. -/
 def constituentSince1978 : Exception Local Answer :=
   { name := "constituent-chambers"
     summary := "The chambers that approved the Constitution, while they hold the functions of the \
       Congress and the Senate."
-    basis := [cdt8chambers, c78]
+    basis := [cdt8chambers, d1, d19, d19islands, d19senators, c78]
     applies := fun _ l => l.constituent
     outcome := fun _ l =>
       .determined
-        { lower := { seats := .undetermined [earlier], term := constituentTerm l }
+        { lower := { seats := .undetermined [reform], term := constituentTerm l }
           upper :=
-            .determined { seats := .undetermined [earlier], term := constituentTerm l }
-              [cdt8chambers] }
-        [cdt8chambers, c78] }
+            .determined
+              { seats := .undetermined [reform, islandProvinces], term := constituentTerm l }
+              [cdt8chambers, d19, d19islands, d19senators] }
+        [cdt8chambers, d1, d19, d19islands, d19senators, c78] }
 
 /-- A Senator that an Autonomous Community designates, under the Constitution, while the chambers
 that approved it may still sit. -/
@@ -379,13 +455,15 @@ def designatedSince1978 : Exception Local Answer :=
     summary := "A Senator that an Autonomous Community designates, before the electoral law of \
       1985."
     basis := [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands,
-      c69cities, c69designated, c69term, c141, cdt8, c78]
+      c69cities, c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+      d19senators, c78]
     applies := fun _ l => !l.constituent && l.designated
     outcome := fun _ l =>
       .determined
         { lower := congress1978 (deputyTerm l), upper := senate1978 (designatedTerm l) }
         [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands, c69cities,
-          c69designated, c69term, c141, cdt8, c78] }
+          c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+          d19senators, c78] }
 
 /-- A member of a chamber's Diputación Permanente, under the Constitution, while the chambers that
 approved it may still sit. -/
@@ -393,14 +471,16 @@ def deputationSince1978 : Exception Local Answer :=
   { name := "permanent-deputation"
     summary := "A member of a chamber's Diputación Permanente, before the electoral law of 1985."
     basis := [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands,
-      c69cities, c69designated, c69term, c141, cdt8, c78]
+      c69cities, c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+      d19senators, c78]
     applies := fun _ l => !l.constituent && !l.designated && l.deputation
     outcome := fun _ _ =>
       .determined
         { lower := congress1978 (.undetermined [holdover])
           upper := senate1978 (.undetermined [holdover]) }
         [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands, c69cities,
-          c69designated, c69term, c141, cdt8, c78] }
+          c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+          d19senators, c78] }
 
 /-- A Senator that an Autonomous Community designates, from 16 June 1981. -/
 def designatedSince1981 : Exception Local Answer :=
@@ -408,27 +488,31 @@ def designatedSince1981 : Exception Local Answer :=
     summary := "A Senator that an Autonomous Community designates, before the electoral law of \
       1985."
     basis := [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands,
-      c69cities, c69designated, c69term, c141, cdt8, c78]
+      c69cities, c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+      d19senators, c78]
     applies := fun _ l => l.designated
     outcome := fun _ l =>
       .determined
         { lower := congress1978 (deputyTerm l), upper := senate1978 (designatedTerm l) }
         [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands, c69cities,
-          c69designated, c69term, c141, cdt8, c78] }
+          c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+          d19senators, c78] }
 
 /-- A member of a chamber's Diputación Permanente, from 16 June 1981. -/
 def deputationSince1981 : Exception Local Answer :=
   { name := "permanent-deputation"
     summary := "A member of a chamber's Diputación Permanente, before the electoral law of 1985."
     basis := [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands,
-      c69cities, c69designated, c69term, c141, cdt8, c78]
+      c69cities, c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+      d19senators, c78]
     applies := fun _ l => !l.designated && l.deputation
     outcome := fun _ _ =>
       .determined
         { lower := congress1978 (.undetermined [holdover])
           upper := senate1978 (.undetermined [holdover]) }
         [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands, c69cities,
-          c69designated, c69term, c141, cdt8, c78] }
+          c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+          d19senators, c78] }
 
 /-- A Senator that an Autonomous Community designates, from 24 February 1982. -/
 def designatedSince1982 : Exception Local Answer :=
@@ -436,27 +520,31 @@ def designatedSince1982 : Exception Local Answer :=
     summary := "A Senator that an Autonomous Community designates, before the electoral law of \
       1985."
     basis := [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands,
-      c69cities, c69designated, c69term, c141, cdt8, c78, d22, d22end]
+      c69cities, c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+      d19senators, c78, d22, d22end]
     applies := fun _ l => l.designated
     outcome := fun _ l =>
       .determined
         { lower := congress1978 (deputyTerm l), upper := senate1978 (designatedTerm l) }
         [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands, c69cities,
-          c69designated, c69term, c141, cdt8, c78, d22, d22end] }
+          c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+          d19senators, c78, d22, d22end] }
 
 /-- A member of a chamber's Diputación Permanente, from 24 February 1982. -/
 def deputationSince1982 : Exception Local Answer :=
   { name := "permanent-deputation"
     summary := "A member of a chamber's Diputación Permanente, before the electoral law of 1985."
     basis := [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands,
-      c69cities, c69designated, c69term, c141, cdt8, c78, d22, d22end]
+      c69cities, c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+      d19senators, c78, d22, d22end]
     applies := fun _ l => !l.designated && l.deputation
     outcome := fun _ _ =>
       .determined
         { lower := congress1978 (.undetermined [holdover])
           upper := senate1978 (.undetermined [holdover]) }
         [c66, c68seats, c68population, c68term, c69territory, c69provinces, c69islands, c69cities,
-          c69designated, c69term, c141, cdt8, c78, d22, d22end] }
+          c69designated, c69term, cdt8, cdt8islands, d19, d19islands, d19seats, d19cities,
+          d19senators, c78, d22, d22end] }
 
 /-- A Senator that an Autonomous Community designates, from the electoral law of 1985. -/
 def designatedSince1985 : Exception Local Answer :=
