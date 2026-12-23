@@ -11,6 +11,9 @@ declaration of compulsory reservists reaches those who turn 19 to 25 in the year
 the Council of Ministers, which must ask the Congress of Deputies to authorise it. So the duty is
 kept, and no one is called up until those bodies act: for men and for women, the duty is
 suspended.
+
+A person who reaches, in the year, an age outside nineteen to twenty-five is outside the duty the
+law keeps: for them the armed forces are joined by engagement alone, so the answer is voluntary.
 -/
 
 namespace OWL.World.ES.Cells.CivicConscription
@@ -65,6 +68,28 @@ def l136 : Cite :=
       obligatorios que afectará a los que en el año cumplan una edad comprendida entre diecinueve \
       y veinticinco años." }
 
+/-- Law 39/2007, article 3.1: Spaniards may join the armed forces as professionals. -/
+def l3 : Cite :=
+  { source := "ES", provision := "boe-a-2007-19880/articulo-3", version := "2008-01-01"
+    language := "es"
+    quote := "Los españoles podrán vincularse profesionalmente a las Fuerzas Armadas como \
+      militares de carrera, como militares de tropa y marinería y también como militares de \
+      complemento." }
+
+/-- From 1 January 2008, a person who reaches, in the year, an age outside nineteen to twenty-five
+is outside the duty the law keeps, and joins the armed forces only by engagement. -/
+def outside2008 : Exception Local Answer :=
+  { name := "fuera-de-edad"
+    summary := "A Spaniard who lives in Spain, man or woman, and reaches in the year an age \
+      outside nineteen to twenty-five."
+    basis := [l3, l136]
+    applies := fun _ l => l.outsideAges
+    outcome := fun _ _ =>
+      .determined
+        { men := .determined .voluntary [l3, l136]
+          women := .determined .voluntary [l3, l136] }
+        [l3, l136] }
+
 /-- From 1 January 2008: the duty is kept, and no one is called up until the Council of
 Ministers, with the authorisation of the Congress of Deputies, declares compulsory reservists. -/
 def since2008 : Rule Local Answer :=
@@ -77,14 +102,15 @@ def since2008 : Rule Local Answer :=
           .determined
             { men := .determined .suspended [c30, d29, l122, l123, l136]
               women := .determined .suspended [c30, d29, l122, l123, l136] }
-            [c30, d29, l122, l123, l136] } }
+            [c30, d29, l122, l123, l136] }
+    exceptions := [outside2008] }
 
-/-- Spain's conscription cell. -/
+/-- Spain's conscription cell. The standard citizen is in no exception. -/
 def cell : Cell topic :=
   { jurisdiction := "ES"
     covers := { start := { year := 2008, month := 1, day := 1 } }
     Local := Local
-    fromStandard := fun _ _ => {}
+    fromStandard := fun _ _ => { outsideAges := false }
     versions := [since2008] }
 
 end OWL.World.ES.Cells.CivicConscription
