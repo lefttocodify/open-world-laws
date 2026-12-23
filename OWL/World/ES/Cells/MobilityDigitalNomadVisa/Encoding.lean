@@ -403,7 +403,7 @@ def standing2022 : Exception Local Answer :=
     basis :=
       [qualified, general2022, adult2022, resources2022, irregular2022, record2022, refusable2022,
         insured2022, besides, activity, employment, business, abroad, issued, supplied, regular,
-        silence2022]
+        silence2022, empowered2022]
     applies := fun _ l =>
       !l.citizen && !l.beneficiary && l.yearsExperience < 3 && (l.hasDegree || l.training)
     outcome := fun _ l =>
@@ -413,10 +413,10 @@ def standing2022 : Exception Local Answer :=
           granted :=
             if l.age < 18 || !l.meetsIncome || l.unmet then .undetermined [standing]
             else if l.monthsRemote < 3 then
-              (if l.inSpain then .undetermined [standing, relationship]
-                else .undetermined [standing, relationship, visa])
-            else if l.inSpain then .undetermined [standing]
-            else .undetermined [standing, visa] }
+              (if l.inSpain then .undetermined [standing, relationship, instructions]
+                else .undetermined [standing, relationship, visa, instructions])
+            else if l.inSpain then .undetermined [standing, instructions]
+            else .undetermined [standing, visa, instructions] }
         [qualified] }
 
 /-- 2023: as in 2022, with the judgment of article 62.7. -/
@@ -427,7 +427,7 @@ def standing2023 : Exception Local Answer :=
     basis :=
       [qualified, general2023, adult2023, resources2023, irregular2023, record2023, refusable2023,
         insured2023, besides, activity, employment, business, refusal2023, abroad, issued, supplied,
-        regular, silence2023]
+        regular, silence2023, empowered2023]
     applies := fun _ l =>
       !l.citizen && !l.agreement && l.yearsExperience < 3 && (l.hasDegree || l.training)
     outcome := fun _ l =>
@@ -438,15 +438,15 @@ def standing2023 : Exception Local Answer :=
             if l.age < 18 || !l.meetsIncome || l.unmet then .undetermined [standing]
             else if l.monthsRemote < 3 then
               (if l.threat then
-                (if l.inSpain then .undetermined [standing, relationship, judgment]
-                  else .undetermined [standing, relationship, judgment, visa])
-              else if l.inSpain then .undetermined [standing, relationship]
-              else .undetermined [standing, relationship, visa])
+                (if l.inSpain then .undetermined [standing, relationship, judgment, instructions]
+                  else .undetermined [standing, relationship, judgment, visa, instructions])
+              else if l.inSpain then .undetermined [standing, relationship, instructions]
+              else .undetermined [standing, relationship, visa, instructions])
             else if l.threat then
-              (if l.inSpain then .undetermined [standing, judgment]
-                else .undetermined [standing, judgment, visa])
-            else if l.inSpain then .undetermined [standing]
-            else .undetermined [standing, visa] }
+              (if l.inSpain then .undetermined [standing, judgment, instructions]
+                else .undetermined [standing, judgment, visa, instructions])
+            else if l.inSpain then .undetermined [standing, instructions]
+            else .undetermined [standing, visa, instructions] }
         [qualified] }
 
 /-- 2022: an applicant under 18 who may apply does not get the permit. -/
@@ -553,7 +553,7 @@ question does not say. -/
 def short2022 : Exception Local Answer :=
   { name := "short-remote-work"
     summary := "The requirements above met, and fewer than three months of remote work."
-    basis := [qualified, besides, employment, business]
+    basis := [qualified, besides, employment, business, empowered2022]
     applies := fun _ l =>
       !l.citizen && !l.beneficiary && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
         !l.unmet && l.monthsRemote < 3
@@ -562,8 +562,8 @@ def short2022 : Exception Local Answer :=
         { mayApply := .determined true [qualified]
           income := .undetermined [instructions]
           granted :=
-            if l.inSpain then .undetermined [relationship]
-            else .undetermined [relationship, visa] }
+            if l.inSpain then .undetermined [relationship, instructions]
+            else .undetermined [relationship, visa, instructions] }
         [qualified, employment, business] }
 
 /-- 2023: fewer than three months of remote work, with the judgment of article 62.7 where a report
@@ -571,7 +571,7 @@ says the person may be a threat. -/
 def short2023 : Exception Local Answer :=
   { name := "short-remote-work"
     summary := "The requirements above met, and fewer than three months of remote work."
-    basis := [qualified, besides, employment, business]
+    basis := [qualified, besides, employment, business, empowered2023]
     applies := fun _ l =>
       !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
         !l.unmet && l.monthsRemote < 3
@@ -581,17 +581,17 @@ def short2023 : Exception Local Answer :=
           income := .undetermined [instructions]
           granted :=
             if l.threat then
-              (if l.inSpain then .undetermined [relationship, judgment]
-                else .undetermined [relationship, judgment, visa])
-            else if l.inSpain then .undetermined [relationship]
-            else .undetermined [relationship, visa] }
+              (if l.inSpain then .undetermined [relationship, judgment, instructions]
+                else .undetermined [relationship, judgment, visa, instructions])
+            else if l.inSpain then .undetermined [relationship, instructions]
+            else .undetermined [relationship, visa, instructions] }
         [qualified, employment, business] }
 
 /-- From 10 May 2023: a report says the person may be a threat, and the competent body judges. -/
 def danger2023 : Exception Local Answer :=
   { name := "threat"
     summary := "The requirements met, and a report that the person may be a threat."
-    basis := [refusal2023]
+    basis := [refusal2023, empowered2023]
     applies := fun _ l =>
       !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
         !l.unmet && 3 ≤ l.monthsRemote && l.threat
@@ -600,7 +600,8 @@ def danger2023 : Exception Local Answer :=
         { mayApply := .determined true [qualified]
           income := .undetermined [instructions]
           granted :=
-            if l.inSpain then .undetermined [judgment] else .undetermined [judgment, visa] }
+            if l.inSpain then .undetermined [judgment, instructions]
+            else .undetermined [judgment, visa, instructions] }
         [qualified, refusal2023] }
 
 /-- 2022: an applicant in Spain regularly applies for the authorisation, which the Act grants on
@@ -608,7 +609,7 @@ the requirements, and by silence. -/
 def authorisation2022 : Exception Local Answer :=
   { name := "authorisation"
     summary := "The requirements met, in Spain regularly: the authorisation."
-    basis := [qualified, regular, besides, general2022, silence2022]
+    basis := [qualified, regular, besides, general2022, silence2022, empowered2022]
     applies := fun _ l =>
       !l.citizen && !l.beneficiary && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
         !l.unmet && 3 ≤ l.monthsRemote && l.inSpain
@@ -616,7 +617,7 @@ def authorisation2022 : Exception Local Answer :=
       .determined
         { mayApply := .determined true [qualified]
           income := .undetermined [instructions]
-          granted := .determined true [besides, silence2022] }
+          granted := .undetermined [instructions] }
         [qualified, regular, besides, silence2022] }
 
 /-- 2023: the authorisation, where no report says the person may be a threat. -/
@@ -624,7 +625,7 @@ def authorisation2023 : Exception Local Answer :=
   { name := "authorisation"
     summary := "The requirements met, no report of a threat, in Spain regularly: the \
       authorisation."
-    basis := [qualified, regular, besides, general2023, silence2023]
+    basis := [qualified, regular, besides, general2023, silence2023, empowered2023]
     applies := fun _ l =>
       !l.citizen && !l.agreement && 3 ≤ l.yearsExperience && 18 ≤ l.age && l.meetsIncome &&
         !l.unmet && 3 ≤ l.monthsRemote && !l.threat && l.inSpain
@@ -632,7 +633,7 @@ def authorisation2023 : Exception Local Answer :=
       .determined
         { mayApply := .determined true [qualified]
           income := .undetermined [instructions]
-          granted := .determined true [besides, silence2023] }
+          granted := .undetermined [instructions] }
         [qualified, regular, besides, silence2023] }
 
 /-- From 23 December 2022 to 9 May 2023. -/
@@ -648,7 +649,7 @@ def from2022 : Rule Local Answer :=
           .determined
             { mayApply := .determined true [qualified]
               income := .undetermined [instructions]
-              granted := .undetermined [visa] }
+              granted := .undetermined [visa, instructions] }
             [teleworkers2022, qualified, abroad] }
     exceptions := [citizen2022, beneficiary2022, noRoute2022, standing2022, minor2022, income2022,
       unmet2022, short2022, authorisation2022] }
@@ -665,7 +666,7 @@ def from2023 : Rule Local Answer :=
           .determined
             { mayApply := .determined true [qualified]
               income := .undetermined [instructions]
-              granted := .undetermined [visa] }
+              granted := .undetermined [visa, instructions] }
             [teleworkers2023, qualified, abroad] }
     exceptions := [citizen2023, agreement2023, noRoute2023, standing2023, minor2023, income2023,
       unmet2023, short2023, danger2023, authorisation2023] }
