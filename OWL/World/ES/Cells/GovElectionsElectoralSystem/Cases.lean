@@ -21,15 +21,26 @@ def three : Threshold :=
   { level := { share := { num := 3, den := 100 }, base := .validVotes, bound := .atLeast }
     scope := .district }
 
-/-- Until the electoral law, how the Congreso is elected is in the rules in force before the
-Constitution, which the text mirror does not hold. -/
+/-- Until the electoral law, how the seats of the Congreso are shared out is in article 20 of the
+Real Decreto-ley 20/1977, whose wording the text mirror does not hold. It is the answer's only
+blocker, on the first day and on the last. -/
 theorem the_parts_are_a_gap_until_20_june_1985 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "congreso" ∧
     (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.parts) =
-      some (.undetermined [decree1977]) ∧
+      some (.undetermined [article20]) ∧
     (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.parts) =
-      some (.undetermined [decree1977]) ∧
+      some (.undetermined [article20]) ∧
+    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [article20] ∧
     isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
+  and_intros <;> rfl
+
+/-- The whole answer until the electoral law: the parts a gap for article 20 of the decree-law,
+citing the Constitution, the districts and seats of its article 19, and its article 69, which
+sends to article 20. -/
+theorem whole_answer_under_the_decree :
+    (cell.standard { year := 1982, month := 10, day := 1 }).2 =
+      .determined { parts := .undetermined [article20] }
+        [c68, c68proportional, cdt8, d19, d19seats, d19cities, d69] := by
   and_intros <;> rfl
 
 /-- From 21 June 1985 the provinces elect 348 Diputados and Ceuta and Melilla one each. -/
