@@ -4,10 +4,9 @@ import OWL.World.ES.Cells.GovLegislatureGenderQuota.Local
 # Spain's gender quota in the legislature: the encoding
 
 Until 20 June 1985 the eighth transitional provision of the Constitution held elections under the
-earlier electoral rules, the Real Decreto-ley 20/1977 of 18 March. No provision of it that the text
-mirror holds sets a quota or reserves seats, but two of them send to article 20 for what a list
-must contain and for how the seats go to the lists, and the mirror does not hold its wording. So
-until then the answer is a gap for that article.
+earlier electoral rules, the Real Decreto-ley 20/1977 of 18 March. Its article 20 asks a list for
+as many candidates as the district has seats, and shares the seats among the lists by their votes.
+Neither it nor any other provision of the decree-law read sets a quota or reserves seats.
 From 21 June 1985 the Organic Law 5/1985 on the general electoral regime governs the lists for the
 Congreso de los Diputados, and until 23 March 2007 no text read sets a quota or reserves seats.
 From 24 March 2007 its article 44 bis asks each list for at least 40 per cent of each sex, in the
@@ -30,13 +29,16 @@ abbrev searches : List String :=
    "text mirror, ES at 9d06deb, every norm, every provision in every wording: reserv in the same \
     paragraph as mujer or sexo"]
 
-/-- Constitution, article 68.1: the law sets the terms of the Congreso's election. -/
-def c68 : Cite :=
-  { source := "ES", provision := "boe-a-1978-31229/articulo-68", version := "1978-12-29"
-    language := "es"
-    quote := "El Congreso se compone de un mínimo de 300 y un máximo de 400 Diputados, elegidos \
-      por sufragio universal, libre, igual, directo y secreto, en los términos que establezca la \
-      ley." }
+/-- Where the electoral rules before 1985 were searched for a quota or reserved seats, and for
+what. -/
+abbrev earlier : List String :=
+  ["text mirror, ES at 3b2bfb2, boe-a-1977-7445, every provision it holds a wording of: mujer, \
+    sexo, hembra, varón, varones, género, femenin, masculin, cuota, paridad, reservad, paritari, \
+    equilibrad",
+   "text mirror, ES at 3b2bfb2, every norm, every provision in every wording: candidatur or listas \
+    in the same paragraph as mujer or sexo",
+   "text mirror, ES at 3b2bfb2, every norm, every provision in every wording: reserv, escaño or \
+    diputad in the same paragraph as mujer or sexo"]
 
 /-- Constitution, eighth transitional provision, paragraph 3: until a law develops articles 68
 and 69, elections follow the rules in force before. -/
@@ -47,29 +49,13 @@ def cdt8 : Cite :=
       hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación \
       en las elecciones las normas vigentes con anterioridad" }
 
-/-- Real Decreto-ley 20/1977, article 33.Dos, as first published: the grounds on which a candidature
-is not proclaimed. -/
-def d33 : Cite :=
-  { source := "ES", provision := "boe-a-1977-7445/articulo-33", version := "1977-03-24"
+/-- Real Decreto-ley 20/1977, article 20.Dos, in its corrected wording: what a list must
+contain. -/
+def d20 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-20", version := "1977-04-20"
     language := "es"
-    quote := "Las Juntas Provinciales no proclamarán las candidaturas en las que concurra alguna \
-      de las circunstancias siguientes:" }
-
-/-- Real Decreto-ley 20/1977, article 33.Dos, fourth ground, as first published: a list needs the
-number of candidates that article 20.Dos asks for. -/
-def d33number : Cite :=
-  { source := "ES", provision := "boe-a-1977-7445/articulo-33", version := "1977-03-24"
-    language := "es"
-    quote := "No alcanzar la relación de candidatos incluidos en la lista el número exigido en el \
-      apartado dos del artículo veinte." }
-
-/-- Real Decreto-ley 20/1977, article 69.Uno a), as first published: the seats go to the lists by
-the rules of article 20. -/
-def d69 : Cite :=
-  { source := "ES", provision := "boe-a-1977-7445/articulo-69", version := "1977-03-24"
-    language := "es"
-    quote := "A adjudicar a las listas tantos escaños de Diputados como resulten de la aplicación \
-      de las reglas del número cuarto del artículo veinte." }
+    quote := "Las listas que concurran a la elección dentro de un distrito deberán contener, como \
+      mínimo, tantos nombres de candidatos cuantos sea el número de escaños asignado al mismo." }
 
 /-- Organic Law 5/1985 on the general electoral regime, article 44 bis.1, as first worded: at
 least 40 per cent of each sex in the whole list. -/
@@ -117,23 +103,14 @@ def b24whole : Cite :=
     quote := "La regla anterior se aplicará en el conjunto de las listas, sin separar titulares y \
       suplentes." }
 
-/-- The article of the earlier electoral rules on the lists and their seats, whose wording the
-mirror does not hold. -/
-def article20 : Blocker :=
-  .gap "the wording of article 20 of the Real Decreto-ley 20/1977 of 18 March on electoral rules, \
-    so far as it was in force from 29 December 1978 to 20 June 1985, which the text mirror does \
-    not hold: whether it asks a list for a share of women or of each sex, or reserves seats, \
-    since article 33 of the decree-law sends to it for the number of candidates a list must have \
-    and article 69 for the rules that give the lists their seats"
-
 /-- The number of places on a list for fewer than five seats, on which the proportion turns. -/
 def places : Blocker :=
   .fact "the number of places on a list for a constituency that fills fewer than five seats, for \
     which article 44 bis.1 of the electoral law asks a proportion of women and men as close as \
     possible to equal numbers"
 
-/-- Before the electoral law: the article of the earlier electoral rules on the lists and their
-seats is not in the mirror. -/
+/-- Before the electoral law: no provision read of the earlier electoral rules sets a quota or
+reserves seats. The article on what a list must contain is kept as evidence. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
                  stop := some { year := 1985, month := 6, day := 20 } }
@@ -141,8 +118,9 @@ def since1978 : Rule Local Answer :=
       { name := "lista"
         summary := "A full list of candidates for a constituency of the Congreso, before the \
           electoral law of 1985."
-        basis := [c68, cdt8, d33, d33number, d69]
-        outcome := fun _ _ => .undetermined [article20] } }
+        basis := [cdt8, d20]
+        searched := earlier
+        outcome := fun _ _ => .noRule earlier [cdt8, d20] } }
 
 /-- The electoral law before article 44 bis: no text read sets a quota or reserves seats. -/
 def since1985 : Rule Local Answer :=
