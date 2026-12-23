@@ -1,0 +1,157 @@
+# Review 182 of Spain's pension age cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:labor.pension-age"
+assignment = 182
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "945b2d83fbfa8c75b59dbfd7d14ab870a10bab7d"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-204"
+version = "2016-01-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-205"
+version = "2016-01-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-206"
+version = "2016-01-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-206"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-206-bis"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-transitoria-septima"
+version = "2016-01-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-transitoria-cuarta"
+version = "2016-01-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-transitoria-cuarta"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-adicional-vigesima"
+version = "2016-01-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-adicional-vigesima-bis"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-adicional-vigesima-ter"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-247"
+version = "2016-01-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-247"
+version = "2023-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-318"
+version = "2016-01-02"
+language = "es"
+
+[[mismatches]]
+case = "r182_fifteen_70_0"
+statement = "((cell.fire r182_in2026 r182_fifteen).2.bind (·.men)).value? = some { years := 70 }"
+date = "2026-12-01"
+facts = "{ born := { year := 1960, month := 7, day := 1 }, careerStart := 55, arduous := false, disability := false, earlierLaw := false, group := .other, partTime := false }"
+expected = "some { years := 70 }"
+answered = "none, undetermined: the human point `working`"
+ending = "withdrawn"
+reason = "The text gives 70, fifteen years after 55, and the blocker `working` says the same rule in words: the start of the career plus fifteen years. The cell leaves it to a person because each age is written as a literal, so one branch cannot hold an age that moves with the start. The two readings agree on the law and differ on the form, so the case asks for more than the branch can say."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-205"
+version = "2016-01-02"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-204"
+version = "2016-01-02"
+found_by = "reviewer"
+why = "What the pension is. It leaves the age to the articles that follow, so no answer turns on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-247"
+version = "2023-10-01"
+found_by = "reviewer"
+why = "From 1 October 2023 part-time work counts whole. The cell's notes quote it, and its third version starts on that day. No branch cites it, since the class then has the standard answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/articulo-318"
+version = "2016-01-02"
+found_by = "reviewer"
+why = "The same articles on the age hold for the self-employed, so no answer turns on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-transitoria-cuarta"
+version = "2023-04-01"
+found_by = "author"
+why = "A later wording that keeps the words of paragraphs 2 to 5. The amended cell cites it for the version from 1 October 2023."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-transitoria-undecima"
+version = "2016-01-02"
+found_by = "author"
+why = "It keeps earlier rules on the reducing coefficients of some special schemes. The reader's search found it, and the reader did not take it for a class. Read again, it gives those workers another answer, as the cell says."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2015-11724/disposicion-transitoria-undecima"
+version = "2022-01-01"
+found_by = "author"
+why = "The same, with the number of the paragraph of article 206 changed."
