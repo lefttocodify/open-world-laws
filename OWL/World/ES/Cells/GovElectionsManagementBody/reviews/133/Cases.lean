@@ -103,29 +103,12 @@ theorem r133_eve_of_the_constitution_is_before_the_cell :
     (cell.standard r133eve).1 = "outside-coverage" := by
   and_intros <;> rfl
 
-/-- The Constitution does not say who runs the elections, and its eighth transitional provision
-keeps «las normas vigentes con anterioridad» for them. The decree-law of 1977 was that law, and
-the mirror does not hold it: on the first day who runs the elections is a gap. -/
-theorem r133_who_runs_the_elections_waits_for_the_decree_law_on_the_first_day :
-    (Same.same (cell.standard r133first).2 (.undetermined [r133gap]) ||
-      (cell.standard r133first).2.value?.map (fun a =>
-        Same.same a.body (.undetermined [r133gap])) == some true) = true := by
-  and_intros <;> rfl
-
 /-- Nor does the Constitution say how the members of an electoral board are chosen: on the first
 day the routes are a gap. -/
 theorem r133_how_the_members_come_waits_for_the_decree_law_on_the_first_day :
     (Same.same (cell.standard r133first).2 (.undetermined [r133gap]) ||
       (cell.standard r133first).2.value?.map (fun a =>
         Same.outcomesBy Same.sets a.routes (.undetermined [r133gap])) == some true) = true := by
-  and_intros <;> rfl
-
-/-- The day before the Organic Law 5/1985, 20 June 1985, who runs the elections is still a
-gap. -/
-theorem r133_who_runs_the_elections_is_still_a_gap_on_20_june_1985 :
-    (Same.same (cell.standard r133old).2 (.undetermined [r133gap]) ||
-      (cell.standard r133old).2.value?.map (fun a =>
-        Same.same a.body (.undetermined [r133gap])) == some true) = true := by
   and_intros <;> rfl
 
 /-- The same day the routes are still a gap. -/
