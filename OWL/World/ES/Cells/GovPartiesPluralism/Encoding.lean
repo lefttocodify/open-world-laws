@@ -5,8 +5,16 @@ import OWL.World.ES.Cells.GovPartiesPluralism.Local
 
 Article 6 of the Constitution makes the creation of parties and their activity free within
 respect for the Constitution and the law, so the headline is that several parties are allowed.
-Until 28 June 2002 the law on parties then in force, which the text mirror does not hold,
-governed what limits a party, so the whole answer is a gap.
+Until 5 June 1981 the articles of the Law 45/1959 on Public Order then in force, which the text
+mirror does not hold, governed emergency law, so the whole answer is a gap.
+
+From 6 June 1981 to 28 June 2002 the Law 54/1978 on Political Parties narrows the headline. A
+party gains legal personality by depositing a notarial act in the Registry, and only a judge
+dissolves it, on the two grounds of article 5.2: an unlawful association under the Penal Code,
+and an organisation or activity contrary to democratic principles. Parties are created in the
+exercise of the right of association, whose secret and paramilitary forms article 22 of the
+Constitution bans. From 24 May 1996 article 515 of the Penal Code of 1995 lists the unlawful
+associations.
 
 From 29 June 2002 the Organic Law 6/2002 on Political Parties narrows the headline. A party
 needs promoters who meet article 2.1 and a founding act in a public document, and it gains legal
@@ -33,6 +41,70 @@ def c6 : Cite :=
       manifestación de la voluntad popular y son instrumento fundamental para la participación \
       política. Su creación y el ejercicio de su actividad son libres dentro del respeto a la \
       Constitución y a la ley." }
+
+/-- Constitution, article 22.2: associations with criminal ends or means are illegal. -/
+def c22crime : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-22", version := "1978-12-29"
+    language := "es"
+    quote := "Las asociaciones que persigan fines o utilicen medios tipificados como delito son \
+      ilegales." }
+
+/-- Constitution, article 22.5: secret and paramilitary associations are banned. -/
+def c22secret : Cite :=
+  { source := "ES", provision := "boe-a-1978-31229/articulo-22", version := "1978-12-29"
+    language := "es"
+    quote := "Se prohíben las asociaciones secretas y las de carácter paramilitar." }
+
+/-- Law 54/1978, article 1: Spaniards may create parties freely, in the exercise of the right of
+association. -/
+def l1 : Cite :=
+  { source := "ES", provision := "boe-a-1978-29843/articulo-1", version := "1978-12-09"
+    language := "es"
+    quote := "Los españoles podrán crear libremente partidos políticos en el ejercicio de su \
+      derecho fundamental de asociación." }
+
+/-- Law 54/1978, article 2.1: legal personality by deposit in the Registry. -/
+def l2 : Cite :=
+  { source := "ES", provision := "boe-a-1978-29843/articulo-2", version := "1978-12-09"
+    language := "es"
+    quote := "Los partidos políticos adquirirán personalidad jurídica el vigésimo primer día \
+      siguiente a aquel en que los dirigentes o promotores depositen, en el Registro que a estos \
+      efectos existirá en el Ministerio del Interior, acta notarial suscrita por los mismos" }
+
+/-- Law 54/1978, article 3.1: signs of criminal unlawfulness go to the prosecutor. -/
+def l3 : Cite :=
+  { source := "ES", provision := "boe-a-1978-29843/articulo-3", version := "1978-12-09"
+    language := "es"
+    quote := "Si del examen de la documentación presentada se dedujesen indicios racionales de \
+      ilicitud penal del partido, el Ministerio del Interior lo pondrá en conocimiento del \
+      Ministerio Fiscal en el plazo de quince días" }
+
+/-- Law 54/1978, article 5.1: only a judge suspends or dissolves a party. -/
+def l5 : Cite :=
+  { source := "ES", provision := "boe-a-1978-29843/articulo-5", version := "1978-12-09"
+    language := "es"
+    quote := "La suspensión y disolución de los partidos políticos sólo podrá acordarse por \
+      decisión de la autoridad judicial competente." }
+
+/-- Law 54/1978, article 5.2: the only grounds of dissolution. -/
+def l5grounds : Cite :=
+  { source := "ES", provision := "boe-a-1978-29843/articulo-5", version := "1978-12-09"
+    language := "es"
+    quote := "La disolución de los partidos sólo podrá declararse en los siguientes casos:" }
+
+/-- Law 54/1978, article 5.2 a): an unlawful association under the Penal Code. -/
+def l5illicit : Cite :=
+  { source := "ES", provision := "boe-a-1978-29843/articulo-5", version := "1978-12-09"
+    language := "es"
+    quote := "Cuando incurran en supuestos tipificados como asociación ilícita en el Código \
+      Penal." }
+
+/-- Law 54/1978, article 5.2 b): an organisation or activity contrary to democratic
+principles. -/
+def l5democratic : Cite :=
+  { source := "ES", provision := "boe-a-1978-29843/articulo-5", version := "1978-12-09"
+    language := "es"
+    quote := "Cuando su organización o actividades sean contrarias a los principios democráticos." }
 
 /-- Organic Law 6/2002, article 1.1, as made in 2002: Spaniards may create parties freely. -/
 def free2002 : Cite :=
@@ -202,6 +274,12 @@ def extinction : Cite :=
       declaración judicial de extinción de un partido político que se encuentre en alguna de las \
       siguientes situaciones:" }
 
+/-- Penal Code, article 515, as worded from 24 May 1996: the illicit associations. -/
+def penal1996 : Cite :=
+  { source := "ES", provision := "boe-a-1995-25444/articulo-515", version := "1996-05-24"
+    language := "es"
+    quote := "Son punibles las asociaciones ilícitas, teniendo tal consideración:" }
+
 /-- Penal Code, article 515, as worded from 1 February 2000: the illicit associations. -/
 def penal2000 : Cite :=
   { source := "ES", provision := "boe-a-1995-25444/articulo-515", version := "2000-02-01"
@@ -214,16 +292,12 @@ def penal2010 : Cite :=
     language := "es"
     quote := "Son punibles las asociaciones ilícitas, teniendo tal consideración:" }
 
-/-- The law on parties in force before the Organic Law 6/2002, the public order law's articles
-in force before 6 June 1981, and the Penal Code in force before 24 May 1996, which the text
-mirror does not hold. -/
-def earlier : Blocker :=
-  .gap "the Law 54/1978 of 4 December on Political Parties and the articles of the Law 21/1976 \
-    of 14 June then in force, which the repealing provision of the Organic Law 6/2002 names; \
-    before 6 June 1981, the Law 45/1959 of 30 July on Public Order, whose articles 25 to 51 the \
-    repealing provision of the Organic Law 4/1981 repeals from that day; and, before 24 May \
-    1996, the Penal Code published by the Decreto 3096/1973 of 14 September, so far as each was \
-    in force, which the text mirror does not hold"
+/-- The public order law's articles in force before 6 June 1981, which the text mirror does not
+hold. -/
+def publicOrder : Blocker :=
+  .gap "before 6 June 1981, the Law 45/1959 of 30 July on Public Order, whose articles 25 to 51 \
+    the repealing provision of the Organic Law 4/1981 repeals from that day, so far as it was in \
+    force, which the text mirror does not hold"
 
 /-- Where the law was searched for an ideology or loyalty every party must follow, and for
 what. -/
@@ -244,6 +318,45 @@ what. -/
 abbrev emergencySearches : List String :=
   ["text mirror, ES at b09dbad, boe-a-1978-31229 articles 55 and 116, and boe-a-1981-12774, \
     every provision and wording: partido, asociaci, suspen"]
+
+/-- Where the law was searched, at the commit that holds the Law 54/1978, for an ideology or
+loyalty every party must follow, and for what. -/
+abbrev ideologySearches1981 : List String :=
+  ["text mirror, ES at 73bd99d, the 51 norms, every provision and wording that has partido: \
+    ideolog, lealtad, fidelidad, acatamiento, principios, valores"]
+
+/-- Where the law was searched, at the commit that holds the Law 54/1978, for a party named as
+leading, or a front every party must join, and for what. -/
+abbrev partySearches1981 : List String :=
+  ["text mirror, ES at 73bd99d, the 51 norms, every provision and wording: partido",
+   "text mirror, ES at 73bd99d, the 51 norms, every provision and wording that has partido: \
+    frente, coalici, federaci, único, dirig"]
+
+/-- Where the law was searched, at the commit that holds the Law 54/1978, for the suspension of
+parties under emergency law, and for what. -/
+abbrev emergencySearches1981 : List String :=
+  ["text mirror, ES at 73bd99d, boe-a-1978-31229 articles 55 and 116, and boe-a-1981-12774, \
+    every provision and wording: partido, asociaci, suspen"]
+
+/-- Every kind on the checklist under the Law 54/1978, before the Penal Code of 1995. -/
+def conditions1981 : Kind → Accounted
+  | .requiredIdeology => .searched ideologySearches1981
+  | .leadingParty => .searched partySearches1981
+  | .bannedKinds => .found .narrows [l1, c22crime, c22secret, l5illicit]
+  | .compulsoryFront => .searched partySearches1981
+  | .registrationThreshold => .found .narrows [l2, l3]
+  | .dissolutionGrounds => .found .narrows [l5, l5grounds, l5illicit, l5democratic]
+  | .emergencySuspension => .searched emergencySearches1981
+
+/-- Every kind on the checklist under the Law 54/1978, with the Penal Code of 1995. -/
+def conditions1996 : Kind → Accounted
+  | .requiredIdeology => .searched ideologySearches1981
+  | .leadingParty => .searched partySearches1981
+  | .bannedKinds => .found .narrows [l1, c22crime, c22secret, l5illicit, penal1996]
+  | .compulsoryFront => .searched partySearches1981
+  | .registrationThreshold => .found .narrows [l2, l3]
+  | .dissolutionGrounds => .found .narrows [l5, l5grounds, l5illicit, l5democratic]
+  | .emergencySuspension => .searched emergencySearches1981
 
 /-- Every kind on the checklist under the Organic Law 6/2002 as made in 2002. -/
 def conditions2002 : Kind → Accounted
@@ -266,15 +379,54 @@ def conditions2015 : Kind → Accounted
     .found .narrows [dissolution2015, grounds2015, illegal2015, extinction, entry2015]
   | .emergencySuspension => .searched emergencySearches
 
-/-- Before the Organic Law 6/2002: the law then in force is not in the mirror. -/
+/-- Before the Organic Law 4/1981: the public order law then in force is not in the mirror. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
+                 stop := some { year := 1981, month := 6, day := 5 } }
+    general :=
+      { name := "partidos"
+        summary := "Any party, before the Organic Law 4/1981 on the states of alarm, exception \
+          and siege."
+        basis := [c6]
+        outcome := fun _ _ => .undetermined [publicOrder] } }
+
+/-- The Law 54/1978, from the Organic Law 4/1981, before the Penal Code of 1995. -/
+def since1981 : Rule Local Answer :=
+  { inForce := { start := { year := 1981, month := 6, day := 6 },
+                 stop := some { year := 1996, month := 5, day := 23 } }
+    general :=
+      { name := "partidos"
+        summary := "Any party, under the Law 54/1978, before the Penal Code of 1995."
+        basis := [c6, l1, l2, l3, l5, l5grounds, l5illicit, l5democratic, c22crime, c22secret]
+        outcome := fun _ _ =>
+          .determined
+            { headline := .determined .several [c6]
+              conditions := conditions1981
+              effective :=
+                .determined .several
+                  [c6, l1, l2, l3, l5, l5grounds, l5illicit, l5democratic, c22crime,
+                    c22secret] }
+            [c6, l1, l2, l3, l5, l5grounds, l5illicit, l5democratic, c22crime, c22secret] } }
+
+/-- The Law 54/1978, with the Penal Code of 1995, before the Organic Law 6/2002. -/
+def since1996 : Rule Local Answer :=
+  { inForce := { start := { year := 1996, month := 5, day := 24 },
                  stop := some { year := 2002, month := 6, day := 28 } }
     general :=
       { name := "partidos"
-        summary := "Any party, before the Organic Law 6/2002."
-        basis := [c6]
-        outcome := fun _ _ => .undetermined [earlier] } }
+        summary := "Any party, under the Law 54/1978 and the Penal Code of 1995."
+        basis := [c6, l1, l2, l3, l5, l5grounds, l5illicit, l5democratic, c22crime, c22secret,
+          penal1996]
+        outcome := fun _ _ =>
+          .determined
+            { headline := .determined .several [c6]
+              conditions := conditions1996
+              effective :=
+                .determined .several
+                  [c6, l1, l2, l3, l5, l5grounds, l5illicit, l5democratic, c22crime, c22secret,
+                    penal1996] }
+            [c6, l1, l2, l3, l5, l5grounds, l5illicit, l5democratic, c22crime, c22secret,
+              penal1996] } }
 
 /-- The Organic Law 6/2002, as made in 2002. -/
 def since2002 : Rule Local Answer :=
@@ -324,6 +476,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
     fromStandard := fun _ _ => {}
-    versions := [since1978, since2002, since2015] }
+    versions := [since1978, since1981, since1996, since2002, since2015] }
 
 end OWL.World.ES.Cells.GovPartiesPluralism
