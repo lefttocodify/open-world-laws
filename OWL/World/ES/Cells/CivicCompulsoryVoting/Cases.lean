@@ -13,12 +13,15 @@ open OWL OWL.Topics.Civic.CompulsoryVoting.V1
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 3, day := 1 }
 
-/-- Until the electoral law, elections follow the earlier electoral rules, which the mirror does
-not hold: on the Constitution's first day and on 20 June 1985. -/
-theorem the_earlier_rules_are_a_gap_until_20_june_1985 :
+/-- Under the decree of 1977 voting is voluntary, on the Constitution's first day and on 20 June
+1985: the vote is a right, and no text makes a duty of it. -/
+theorem voting_is_voluntary_under_the_decree_until_20_june_1985 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "sufragio" ∧
-    (cell.standard { year := 1978, month := 12, day := 29 }).2.stops = [decree1977] ∧
-    (cell.standard { year := 1985, month := 6, day := 20 }).2.stops = [decree1977] := by
+    (cell.standard { year := 1978, month := 12, day := 29 }).2 =
+      .determined { duty := .voluntary } [d2, d86, df3, c23, c68, cdt8] ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).1 = "sufragio" ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2 =
+      .determined { duty := .voluntary } [d2, d86, df3, c23, c68, cdt8] := by
   and_intros <;> rfl
 
 /-- On the electoral law's first day no one may be forced to vote: voting is voluntary, citing
