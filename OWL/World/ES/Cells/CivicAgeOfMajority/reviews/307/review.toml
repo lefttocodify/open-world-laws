@@ -11,7 +11,6 @@ commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -212,3 +211,73 @@ jurisdiction = "ES"
 provision = "boe-a-1889-4763/articulo-247"
 version = "2021-09-03"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-200"
+version = "1983-11-15"
+found_by = "reviewer"
+why = "The causes for which a person may be declared incapable. The cell's ward branch rests on what the judgment does to the person's capacity, in articles 171, 222, 276, 278, 286 and 289, and not on its causes."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-201"
+version = "1983-11-15"
+found_by = "reviewer"
+why = "It lets a minor be declared incapable where the cause will outlast the coming of age, which is how the ward class begins. The cell cites articles 276 and 278, which say what follows at eighteen."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-247"
+version = "2021-09-03"
+found_by = "reviewer"
+why = "The limits kept on an emancipated minor until the coming of age, from 3 September 2021. The cell's notes read it and say that it gives this class no different answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-249"
+version = "2021-09-03"
+found_by = "reviewer"
+why = "The purpose of the measures of support. The cell's notes quote it, and the ward branch cites articles 250, 254 and 269."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-317"
+version = "1889-08-16"
+found_by = "reviewer"
+why = "The limits kept on an emancipated minor until the coming of age, until 7 June 1981. The cell's notes read it and say that it gives this class no different answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-323"
+version = "1981-06-08"
+found_by = "reviewer"
+why = "The same limits from 8 June 1981, for the emancipated and for the benefit of majority. The cell's notes read it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-324"
+version = "1889-08-16"
+found_by = "reviewer"
+why = "It applies the limits of article 317 to the benefit of majority, until 7 June 1981. The cell's notes read it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-213"
+version = "1889-08-16"
+found_by = "author"
+why = "Until 14 November 1983 a person of age among the insane and deaf-mutes needs a declaration before a guardian is named. The reader read it before the cases and did not list it; it bears on the ward class, on which the reader wrote no case."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-222"
+version = "1983-11-15"
+found_by = "author"
+why = "It puts the incapacitated under guardianship where the judgment says so. The reader read it before the cases and did not list it; it supports the ward branch."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-289"
+version = "1983-11-15"
+found_by = "author"
+why = "It limits the curatela of the incapacitated to the acts the judgment names. The reader read it before the cases and did not list it; it supports the ward branch."
