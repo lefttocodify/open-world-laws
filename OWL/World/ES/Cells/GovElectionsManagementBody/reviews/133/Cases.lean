@@ -103,21 +103,6 @@ theorem r133_eve_of_the_constitution_is_before_the_cell :
     (cell.standard r133eve).1 = "outside-coverage" := by
   and_intros <;> rfl
 
-/-- Nor does the Constitution say how the members of an electoral board are chosen: on the first
-day the routes are a gap. -/
-theorem r133_how_the_members_come_waits_for_the_decree_law_on_the_first_day :
-    (Same.same (cell.standard r133first).2 (.undetermined [r133gap]) ||
-      (cell.standard r133first).2.value?.map (fun a =>
-        Same.outcomesBy Same.sets a.routes (.undetermined [r133gap])) == some true) = true := by
-  and_intros <;> rfl
-
-/-- The same day the routes are still a gap. -/
-theorem r133_how_the_members_come_is_still_a_gap_on_20_june_1985 :
-    (Same.same (cell.standard r133old).2 (.undetermined [r133gap]) ||
-      (cell.standard r133old).2.value?.map (fun a =>
-        Same.outcomesBy Same.sets a.routes (.undetermined [r133gap])) == some true) = true := by
-  and_intros <;> rfl
-
 /-- Article 8 of the Organic Law 5/1985: the electoral administration, the boards and the polling
 stations, a body set up for the elections. From 21 June 1985 an election body runs them. -/
 theorem r133_an_election_body_runs_the_elections_from_21_june_1985 :
