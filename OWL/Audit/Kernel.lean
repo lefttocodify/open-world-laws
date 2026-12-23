@@ -31,8 +31,8 @@ the cache holds no name from a compiled file.
 The parts share the modules as they go: when a part has replayed a module, it takes the next one
 that no part has taken. A few modules take most of the kernel's time, and sharing the modules out in
 advance, every fourth to each part, could leave one part with several of them, to run on long after
-the others had ended. The modules of cases come first, since their proofs by `decide` are most of
-the kernel's work, and a part that took one of them last would run on alone. The parent and every
+the others had ended. The modules of cases come first, since a proof by `decide` is the heaviest
+work the kernel has, and a part that took one of them last would run on alone. The parent and every
 part compute this order from the same compiled files. A part takes a module by creating a file named
 for the module's place in the order, in a folder that the replay makes for that and deletes when it
 ends; the file system refuses to create it again, so no other part can take the same module. A file

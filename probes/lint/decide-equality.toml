@@ -1,0 +1,13 @@
+about = "Proves two equalities joined by `∧` with `decide +kernel`, which `and_intros <;> rfl` proves at almost no cost."
+check = "lint"
+message = "[proof] a case that is an equality, or equalities joined by `∧`, is proved by `by and_intros <;> rfl`, not by `decide`"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- The apprentice's branch fires, and its answer is left to a person. -/
+theorem apprentice_is_left_to_a_person :
+    (cell.fire june2026 { apprentice := true, sector := .general }).1 = "apprentice" ∧
+    (cell.fire june2026 { apprentice := true, sector := .general }).2.isDetermined = false := by
+  decide +kernel'''

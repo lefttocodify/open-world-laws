@@ -25,7 +25,7 @@
 
 ## What could not be checked
 
-<!-- What NOTES.md leaves to a person after the change, and why each flag of the checks is right. -->
+<!-- What NOTES.md leaves to a person after the change, and why each flag of the checks is right. A file of cases that is still slow or heavy to build is named here; no text is ever shortened for it. -->
 
 ## Model
 

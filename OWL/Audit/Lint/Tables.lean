@@ -67,6 +67,12 @@ def termKinds : List SyntaxNodeKind :=
    `«term_||_», `«term!_», `«term¬_», `«term_<_», `«term_≤_», `«term_>_», `«term_≥_»,
    `«term_+_», `«term_-_», `«term_*_», `termIfThenElse]
 
+/-- The forms of a statement that `and_intros <;> rfl` cannot prove, so that a case may be proved by
+`decide`: a negation, `≠`, a disjunction, an implication, and an order between two values. -/
+def notByRfl : List SyntaxNodeKind :=
+  [`«term¬_», `«term_≠_», `«term_∨_», ``Lean.Parser.Term.arrow, `«term_<_», `«term_≤_»,
+   `«term_>_», `«term_≥_»]
+
 /-- The tokens a cell's syntax may contain, outside string and number literals and comments. -/
 def cellTokens : List String :=
   ["import", "namespace", "end", "open", "def", "abbrev", "theorem", "structure", "inductive",

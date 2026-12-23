@@ -11,7 +11,7 @@ The cell's five files pass the lint and the build, with `Cases.lean` still a fra
 
 ## Steps
 
-1. Write `Cases.lean`: theorems about what the cell answers, each with a doc comment that says what it tests, and each proved `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation, `by decide` or `by decide +kernel` ([docs/cells.md](../../docs/cells.md#cases) shows the forms). Write at least 5:
+1. Write `Cases.lean`: theorems about what the cell answers, each with a doc comment that says what it tests, and each proved `by and_intros <;> rfl`. The lint refuses `decide` where that form proves the case, and it stays only for a case with a part such as a negation: read [How a case is proved](../../docs/cells.md#how-a-case-is-proved) before the first one. Never shorten a quote, a note or a gap text to make a build cheaper; if a file is still heavy, say so in the pull request. Write at least 5:
    - the standard question, on a date of each version;
    - each exception, with local facts that bring it into play, in each version, pinning each figure it gives: one for each class under "Classes" in `NOTES.md` that has a branch, whether or not the topic names the class, and, where a version adds a class or ends one, a case on each side of that version's first day;
    - each boundary: the first day of each version, the cell's own first day, which is inside the cell, and the day before it, whose branch is `outside-coverage`;

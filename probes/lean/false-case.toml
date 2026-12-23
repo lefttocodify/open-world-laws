@@ -1,4 +1,4 @@
-about = "A case that states a rate the cell does not give: the lint reads only its form, and Lean's build refuses the proof."
+about = "A case that denies the branch the cell fires, proved by `decide`, which the lint lets a negation take: the lint reads only its form, and Lean's build refuses the proof."
 check = "build"
 message = "Tactic `decide` proved that the proposition"
 
@@ -6,8 +6,7 @@ message = "Tactic `decide` proved that the proposition"
 file = "Cases.lean"
 at = "end"
 text = '''
-/-- The standard worker gets 13.00 an hour, which the cell does not say. -/
-theorem standard_worker_gets_more :
-    (cell.answer june2026 standardWorker).value? =
-      some { rate := { amount := { minor := 1300, currency := "ZZD" }, per := .hour } } := by
+/-- The standard worker does not get the statutory rate, which is not what the cell says. -/
+theorem standard_worker_gets_another_rate :
+    ¬ (cell.standard june2026).1 = "statutory-rate" := by
   decide'''

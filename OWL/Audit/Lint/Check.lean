@@ -16,7 +16,8 @@ A cell's files and `Interactions.lean` are held to the strict rules:
   topic's or in `leanNames`;
 - structures written out field by field, with the literal fields of `forms` written as literals;
 - match arms that each name a constructor, so no wildcard answers for cases the cell never names;
-- proofs that are `by and_intros <;> rfl`, `by decide` or `by decide +kernel`, and nothing else.
+- proofs that are `by and_intros <;> rfl`, `by decide` or `by decide +kernel`, and nothing else,
+  and a case proved by `decide` only where its statement holds a part `rfl` cannot prove.
 
 Core, topics and queries are held to the rules that keep their syntax and their build safe: the
 commands, modifiers and attributes of the library tables, tactics from `libraryTactics`, and no
@@ -121,6 +122,24 @@ def proofForm? (stx : Syntax) : Option String := do
       (child positive 1).getId == `kernel)
     return "decide +kernel"
   | _ => none
+
+/-- Whether `rfl` cannot prove a statement, by its shape: it is one of the forms in `notByRfl`, or
+a conjunction, at any depth, with a part that is. An equality is not, whatever its two sides hold,
+nor is a value that Lean reads as "it is true", such as `isPartial x`, which is an equality too. -/
+partial def beyondRfl (stx : Syntax) : Bool :=
+  let stx := unparen stx
+  if stx.getKind == `«term_∧_» then beyondRfl (child stx 0) || beyondRfl (child stx 2)
+  else notByRfl.contains stx.getKind
+
+/-- What the lint says of a case proved by `decide` that `and_intros <;> rfl` proves. -/
+def needlessDecide : String :=
+  "a case that is an equality, or equalities joined by `∧`, is proved by \
+    `by and_intros <;> rfl`, not by `decide`, which makes Lean compare the long texts in the \
+    answer letter by letter, again in every case. Change the proof alone: no quote, note or gap \
+    text needs shortening. If Lean then stops with \"maximum recursion depth\", compare the parts \
+    of the answer in separate conjuncts or cases, and tell a maintainer if that does not help. \
+    `decide` is for a case with a part `rfl` cannot prove, such as \
+    `¬`, `≠` or `∨`: docs/cells.md#how-a-case-is-proved"
 
 /-! ## Constructors written out -/
 
@@ -598,6 +617,9 @@ def checkDeclaration (cmd : Syntax) : CheckM Unit := do
       if value.getKind == ``Lean.Parser.Command.declValSimple &&
           proof.getKind == ``Lean.Parser.Term.byTactic then
         checkValue value
+        let decided := (proofForm? proof).any (· != "and_intros <;> rfl")
+        if decided && !(signatureTypes (child decl 2)).any beyondRfl then
+          flag proof "proof" needlessDecide
       else flag value "proof" s!"a case is proved by {proofForms}"
     else
       checkSignature (child decl 2) "a definition"
