@@ -784,7 +784,7 @@ The three examples describe one made-up world: Zedland, `ZZ`, and a city in it, 
 | level | `L1`, drafted: one reading. `L2`, read a second time: cross-read by an account that did not write the revision, or read by a second model from a maintainer's account, the model differing from that of every writer of the cell. `L3`: reviewed by a named expert. |
 | flag | `partial`, `stale`, `disputed`, `restricted-source`, `under-re-review` or `checklist-behind`. |
 | mark | `provisional`, which belongs to the topic, or `dual-model`: a second model read the revision the cell stands at, from the account of a writer of the cell. Whether that reading raised the level, `rests_on` says. |
-| source tier | `official`; `official-transcribed`, official scans typed out and read again by a second person; or `secondary`, a recognised database that is not the publisher. |
+| source tier | `official`; `official-transcribed`, official scans typed out and read a second time, by a reading that did not see the first; or `secondary`, a recognised database that is not the publisher. |
 | value | A Lean value written as JSON, as the next sections describe. |
 
 ### What every export file holds
