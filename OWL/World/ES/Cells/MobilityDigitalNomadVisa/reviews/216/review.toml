@@ -1,0 +1,141 @@
+# Review 216 of Spain's remote work visa cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:mobility.digital-nomad-visa"
+assignment = 216
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "7b274c7ec43ba812567c01e3598e7e46ab99a773"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-61"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-61"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-62"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-62"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-74-bis"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-74-ter"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-74-quater"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-74-quinquies"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-75"
+version = "2018-09-04"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-76"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-76"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/disposicion-adicional-vigesima"
+version = "2022-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/disposicion-adicional-vigesima"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/disposicion-adicional-cuarta"
+version = "2013-09-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/disposicion-adicional-quinta"
+version = "2013-09-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/disposicion-final-decimotercera"
+version = "2018-09-04"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/disposicion-adicional-cuarta"
+version = "2013-09-29"
+found_by = "reviewer"
+why = "How an application is processed, in a single procedure. The cell's notes say that it changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/disposicion-adicional-quinta"
+version = "2013-09-29"
+found_by = "reviewer"
+why = "The national employment situation is not taken into account for the section's permits, so it adds no requirement."
+
+[[mismatches]]
+case = "r216_two_months_of_the_relation_are_not_enough"
+statement = "r216says r216first r216recent r216refused = true"
+date = "2022-12-23"
+facts = "{ age := 35, monthsRemote := 2, yearsExperience := 5, hasDegree := true, meetsIncome := true, and the other facts false }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected a refusal for two months of remote work. Article 74 ter c) and d) count the months of the relation with the company outside Spain, «durante al menos, los últimos tres meses», and the topic's fact counts the months of remote work. A person may have had the relation for longer than they have worked remotely. The cell leaves the grant undetermined, with that length as the missing fact, and its answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-2013-10074/articulo-74-ter"
+version = "2022-12-23"
+language = "es"
