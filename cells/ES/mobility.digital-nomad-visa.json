@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "ES:mobility.digital-nomad-visa",
   "level": "L1",
-  "revision": 2,
+  "revision": 3,
   "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
-  "last_checked": "2026-12-18T01:01:10Z",
+  "last_checked": "2026-12-23T16:27:38Z",
   "review_due": null,
   "revisions": [
     {
@@ -312,6 +312,159 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "ab79480496d6607511934ef6879e253e85638355",
+      "merged_at": "2026-12-23T16:27:38Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "Only the part `granted` changes; `mayApply` and `income` do not.\n\n- An applicant in Spain regularly who meets the requirements (`authorisation`), from 23 December 2022: was `granted` true, now undetermined (`instructions`). This is the one determined answer that changes.\n- The standard applicant abroad (`visa`), and applicants in `short-remote-work`, `threat` and `recognised-standing` who could still be granted the permit, on every day: `granted` was undetermined and stays undetermined, now with `instructions` added to its blockers.",
+      "sources": [
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-61",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-61",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-62",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-62",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-bis",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-quater",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-quinquies",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-74-ter",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-75",
+          "version": "2018-09-04",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-76",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/articulo-76",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/disposicion-adicional-vigesima",
+          "version": "2022-12-23",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/disposicion-adicional-vigesima",
+          "version": "2023-05-10",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "ES",
+          "provision": "boe-a-2013-10074/disposicion-final-decimotercera",
+          "version": "2018-09-04",
+          "language": "es",
+          "publisher": "Agencia Estatal Boletín Oficial del Estado",
+          "tier": "official",
+          "fetched_at": "2026-12-11T08:46:29Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -339,6 +492,19 @@
       "agent": null,
       "model": "Claude Opus 5.5",
       "date": "2026-12-18",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "ab79480496d6607511934ef6879e253e85638355",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.5",
+      "date": "2026-12-23",
       "withdrawn": null
     }
   ],
