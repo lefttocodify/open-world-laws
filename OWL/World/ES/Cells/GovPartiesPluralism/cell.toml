@@ -1,6 +1,6 @@
-# Spain's party pluralism cell. The Constitution of 1978, article 6; the Organic Law 6/2002 on
-# Political Parties, articles 1, 2, 3, 4, 9, 10, 12 and 12 bis; and the Penal Code of 1995,
-# article 515.
+# Spain's party pluralism cell. The Constitution of 1978, articles 6 and 22; the Law 54/1978 on
+# Political Parties, articles 1, 2, 3 and 5; the Organic Law 6/2002 on Political Parties, articles
+# 1, 2, 3, 4, 9, 10, 12 and 12 bis; and the Penal Code of 1995, article 515.
 schema = "cell-toml/1"
 id = "ES:gov.parties.pluralism"
 topic = "gov.parties.pluralism"

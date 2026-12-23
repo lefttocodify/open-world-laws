@@ -714,3 +714,15 @@ provision = "boe-a-2002-12756/disposicion-final-segunda"
 version = "2002-06-29"
 found_by = "reviewer"
 why = "It brings the law into force the day after its publication; the cell's notes quote it."
+
+[[superseded]]
+case = "r143_older_parties_law_is_a_gap_on_24_may_1996"
+statement = "r143gap r143code = true"
+reason = "The mirror now holds the Law 54/1978, and the articles of the Law 21/1976 left in force do not stop the answer, so from 6 June 1981 to 28 June 2002 the cell answers from that law and article 6 of the Constitution. On 24 May 1996 the answer is determined and holds no gap."
+pull_request = 336
+
+[[superseded]]
+case = "r143_older_parties_law_is_a_gap_on_28_june_2002"
+statement = "r143gap r143old = true"
+reason = "The mirror now holds the Law 54/1978, and the articles of the Law 21/1976 left in force do not stop the answer, so from 6 June 1981 to 28 June 2002 the cell answers from that law and article 6 of the Constitution. On 28 June 2002 the answer is determined and holds no gap."
+pull_request = 336

@@ -137,19 +137,6 @@ theorem r143_no_emergency_suspension_on_6_june_1981_where_answered :
     r143unless r143siege (r143none .emergencySuspension) = true := by
   and_intros <;> rfl
 
-/-- The repealing provision of the Organic Law 6/2002 names «la Ley 54/1978, de 4 de diciembre, de
-Partidos Políticos, y los artículos vigentes de la Ley 21/1976, de 14 de junio», in force until
-that law replaced them. The mirror holds neither. On 24 May 1996 the answer holds a gap. -/
-theorem r143_older_parties_law_is_a_gap_on_24_may_1996 :
-    r143gap r143code = true := by
-  and_intros <;> rfl
-
-/-- The Organic Law 6/2002 came into force «el día siguiente al de su publicación», 29 June 2002.
-On 28 June 2002 the older laws that it repeals are still in force, and the answer holds a gap. -/
-theorem r143_older_parties_law_is_a_gap_on_28_june_2002 :
-    r143gap r143old = true := by
-  and_intros <;> rfl
-
 /-- Article 6 of the Constitution is the highest rule on the parties: on 29 June 2002 the headline
 is several parties. -/
 theorem r143_headline_is_several_on_29_june_2002 :
