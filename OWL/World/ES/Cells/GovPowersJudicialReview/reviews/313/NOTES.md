@@ -53,3 +53,65 @@ The searches of the mirror, in `ES` at `73bd99dad123`:
 Twenty-six cases were written from the text alone, before the encoding was read: the day before the cell; the first day; the Court's organic law on its first day; the prior appeal for each kind of statute, on each side of each day it changes; the conflict of 12 May 1999; the movers in 2026; and three things that the text does not say: that the Government as a body may appeal, that forty-nine Deputies may, and that the kind of statute matters once it is in force.
 
 Before the commit that holds them, the cases were type-checked against an empty stand-in cell, with the cell's `Local` module built and nothing else of the cell.
+
+## After the encoding was read
+
+All twenty-six cases hold, and they are in `Cases.lean` as they were written.
+
+Where the reader had left a point open, the cell answers so:
+
+- The Court is not a mover for the question its plenary puts to itself, and the person who brings an amparo is not one either: by article 55.2 the Court raises the question, not the person.
+- The regions may bring the prior appeal, with the condition of article 32.2 in the notes.
+- Without a prior appeal, `before` is no rule, on the searches. Before 25 October 1979 it is delegated to the legislature, on articles 161.1 d) and 165 of the Constitution.
+- The local bodies are the municipality or province that a law alone addresses, the Juntas Generales and the Diputaciones Forales. Those that need a share of their number and of the population are a gap, since a mover of Core cannot hold such a share.
+- Navarre's two bodies are not named apart. The notes list the provision.
+
+The reader finds each of these supported by the text. The earlier review, 107, was read after the cases. The two points it raised, on the fifth additional provision's third paragraph and on the sole addressee of article 75 ter.1 a), are now in the encoding.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+None of the author's: every snapshot the cell cites is in the reader's list. Twenty of the reader's; `review.toml` says why each does not change the answer.
+
+## Citations
+
+Each of the cell's twenty-nine quotes was searched for in its snapshot at the pinned commit, with runs of white space taken as one space. Each is there, and no snapshot is a marker. Each quote supports what rests on it:
+
+- Articles 161 and 164 of the Constitution and 39.1 of the Court's organic law: the one court, and that its ruling strikes the law down for everyone.
+- Articles 162.1 a) and 163 of the Constitution and 29.1, 32 and 35.1 of the organic law: the six movers against a law in force.
+- Articles 161.1 d), 162.2 and 165 of the Constitution: what is left to the organic law before 25 October 1979.
+- Articles 2.1 e), 31 and 79 of the organic law, in each wording: the prior appeal, whom it is open to, and that it reaches no other statute.
+- Articles 75 bis.1 and 75 ter.1 a), and the fourth and fifth additional provisions: the local and the foral bodies.
+
+## Classes
+
+- An ordinary statute: the general branch of each version.
+- A draft organic law, and a draft statute of autonomy, from 25 October 1979 to 7 June 1985: `organic-law`.
+- A draft statute of autonomy or of its reform, from 24 September 2015: `statute-of-autonomy`.
+- An organic law from 8 June 1985, and a statute of autonomy from then to 23 September 2015: the general branch, with no prior appeal.
+- A law with one local addressee, or that applies to the Basque Country: movers of the general branch, with their conditions in the notes.
+- A law older than the Constitution: no branch, and the notes do not speak of it. See the next section.
+
+## Points for a maintainer to judge
+
+- Laws older than the Constitution. Its repealing provision, paragraph 3, says that «quedan derogadas cuantas disposiciones se opongan a lo establecido en esta Constitución». If a court may find that repeal by itself, such a law has a second reviewing body, the ordinary courts. No text in the mirror says who finds it. The texts that do speak of such laws give them the same answer as any other: article 163 has no exception for them, and the second transitional provision of the Court's organic law opens the appeal against «Leyes» earlier than the Court. So the reader sees no different answer in the text and no fault in the encoding. Whether case law gives one is outside the mirror. The notes could name the class and say why it has no branch.
+
+## Points the cell's notes could say
+
+- Article 75 quinquies.5: the first ruling in a conflict in defence of local autonomy says whether that autonomy was harmed, and does not void the law. The notes quote it, and do not say why `courts` has no second entry with `declare` from 12 May 1999. The text gives the reason: by 75 quinquies.6 the declaration that the law is unconstitutional is a ruling of its own, with the ordinary effects.
+- The fifth transitional provision gives the regions' standing to Navarre's Diputación and Parlamento Foral. The notes list it and do not say that the cell counts them within `regions`.
+
+## The mutation check
+
+`owl review --mutants`, the default run, found eighteen places to change and made eight changes. All eight were caught.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The laws that repealed article 79 in 1985 and wrote it again in 2015, which the mirror does not hold, for transitional rules of their own.
+- The day the Court was first constituted, which the mirror does not give.
+- The case law on laws older than the Constitution.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Opus 5.6: two models of one family, and where they agree, the agreement of two models of one family is weaker evidence than that of two families.
