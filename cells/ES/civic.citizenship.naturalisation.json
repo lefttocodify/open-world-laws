@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "ES:civic.citizenship.naturalisation",
-  "level": "L1",
+  "level": "L2",
   "revision": 2,
   "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
-  "last_checked": "2026-12-16T03:15:22Z",
+  "last_checked": "2026-12-23T09:09:38Z",
   "review_due": null,
   "revisions": [
     {
@@ -95,7 +95,7 @@
       "commit": "740e5121f411612a192260e492fd73fae1baddb4",
       "merged_at": "2026-12-16T03:15:22Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": "The standard applicant's answer does not change: ten years in every version. From 3 September 2021 it cites article 22 as worded that day instead of as worded on 9 January 2003.\n\nThese answers change, each from ten years, the general branch, because the cell now encodes the class:\n\n| Days | Applicant | Before | After |\n| --- | --- | --- | --- |\n| 29 December 1978 to 18 August 1982 | one who rendered \"señalados servicios\" (`merit`) | 10 years | 5 years, `services` |\n| 29 December 1978 to 18 August 1982 | one adopted by Spaniards while a minor (`adopted`) | 10 years | 2 years, `adopted` |\n| 29 December 1978 to 18 August 1982 | one born abroad to a parent originally Spanish (`descent`) | 10 years | 2 years, `born-abroad` |\n| 19 August 1982 to 6 January 1991 | `descent` | 10 years | 1 year, `born-abroad` |\n| 19 August 1982 to 6 January 1991 | one who did not opt in time (`lapsed`) | 10 years | 1 year, `did-not-opt` |\n| 19 August 1982 to 6 January 1991 | a widow or widower (`widowed`), one separated or divorced (`separated`) | 10 years | 1 year, `spouse` |\n| 19 August 1982 to 6 January 1991 | one whose marriage to a Spaniard was declared null (`annulled`) | 10 years | undetermined, `annulled`, `human` blocker |\n| 7 January 1991 onwards | `lapsed`, a ward (`ward`), `widowed`, `descent` | 10 years | 1 year, `did-not-opt`, `ward`, `widowed`, `born-abroad` |\n| 7 January 1991 to 8 January 2003 | one granted asylum without refugee status (`asylum`) | 10 years | 5 years, `refugee` |\n| 9 January 2003 onwards | one born abroad to a grandparent originally Spanish (`grandchild`) | 10 years | 1 year, `born-abroad` |\n| 3 September 2021 onwards | one under the full curatela (`curatorship`) | 10 years | 1 year, `ward` |\n\nFrom 3 September 2021 every branch cites article 22 as worded that day instead of as worded on 9 January 2003, with the same period, for the classes encoded before too: one born in Spain, a spouse, the favoured nationals and a refugee.\n\nAn applicant in two classes gets the shorter period, as before, so one in a new class and in a class encoded before may now get a shorter period: an Ibero-American national who was a ward gets one year from 7 January 1991, not two. Where a new class comes earlier in the text's order than one encoded before with the same period, the branch named changes and the period does not: a spouse who also did not opt in time is now `did-not-opt` from 19 August 1982.",
       "sources": [
         {
@@ -210,6 +210,20 @@
       "model": "Claude Opus 5.5",
       "date": "2026-12-16",
       "withdrawn": null
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "adfee02fb1514f68989b5e8c2deb7768d2214522",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-23",
+      "withdrawn": null,
+      "raises": true
     }
   ],
   "disputes": [],
