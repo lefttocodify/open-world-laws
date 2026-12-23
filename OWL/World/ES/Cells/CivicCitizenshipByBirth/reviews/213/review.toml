@@ -5,13 +5,12 @@ cell = "ES:civic.citizenship.by-birth"
 assignment = 213
 kind = "dual-model"
 model = "Claude Code (Claude Opus 5.6)"
-commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
+commit = "16f257d95d47c97205fe164a107c238a13786c8b"
 # The three lists start empty. To fill one, delete its line below and write a table for
 # each item at the end of the file, as tools/schemas/examples/review.toml does: each
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -62,3 +61,17 @@ jurisdiction = "ES"
 provision = "boe-a-1978-31229/disposicion-final"
 version = "1978-12-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-18"
+version = "1954-08-05"
+found_by = "reviewer"
+why = "The option that the grown child born in Spain of foreign parents had until 18 August 1982: it is acquired after majority and not at birth, so it does not change the answer. The cell's notes read it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day it was published, which is the cell's first day. The cell's notes quote it and the encoding cites no text for the day."
