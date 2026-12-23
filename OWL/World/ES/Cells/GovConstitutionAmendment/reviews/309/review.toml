@@ -1,0 +1,354 @@
+# Review 309 of Spain's constitutional amendment cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.constitution.amendment"
+assignment = 309
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "1be905c278b149c98b13a14b29af9f8d8deb8bad"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-166"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-168"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-169"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-126"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-146"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-146"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-108"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-153"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-156"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-157"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-158"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-158"
+version = "2025-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-159"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/disposicion-final"
+version = "1994-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-5"
+version = "1980-01-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-7"
+version = "1980-01-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-16"
+version = "1980-01-24"
+language = "es"
+
+[[mismatches]]
+case = "r309_three_fifths_on_the_first_day"
+statement = "(cell.standard r309_first).2.value? = some r309_agreed"
+date = "1978-12-29"
+facts = "{ part := .ordinary, passage := .agreed, referendum := false, brought := .bill, emergency := false, budgetary := false }"
+expected = "some { steps := [.vote .lowerChamber [r309_threeFifths], .vote .upperChamber [r309_threeFifths]] }"
+answered = "some { steps := [congressVote, senateVote, fifteenDays] }"
+ending = "withdrawn"
+reason = "Article 167.3 gives a tenth of the members of either chamber fifteen days after the approval to ask for a referendum, so an amendment that draws no request still waits for them. The case listed the two votes and left that period out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "r309_three_fifths_under_the_congress_orders"
+statement = "(cell.standard r309_congressOrders).2.value? = some r309_agreed"
+date = "1982-02-24"
+facts = "{ part := .ordinary, passage := .agreed, referendum := false, brought := .bill, emergency := false, budgetary := false }"
+expected = "some { steps := [.vote .lowerChamber [r309_threeFifths], .vote .upperChamber [r309_threeFifths]] }"
+answered = "some { steps := [congressVote, senateVote, fifteenDays] }"
+ending = "withdrawn"
+reason = "Article 167.3 gives a tenth of the members of either chamber fifteen days after the approval to ask for a referendum, so an amendment that draws no request still waits for them. The case listed the two votes and left that period out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "r309_three_fifths_under_the_senate_orders"
+statement = "(cell.standard r309_senateOrders).2.value? = some r309_agreed"
+date = "1994-05-10"
+facts = "{ part := .ordinary, passage := .agreed, referendum := false, brought := .bill, emergency := false, budgetary := false }"
+expected = "some { steps := [.vote .lowerChamber [r309_threeFifths], .vote .upperChamber [r309_threeFifths]] }"
+answered = "some { steps := [congressVote, senateVote, fifteenDays] }"
+ending = "withdrawn"
+reason = "Article 167.3 gives a tenth of the members of either chamber fifteen days after the approval to ask for a referendum, so an amendment that draws no request still waits for them. The case listed the two votes and left that period out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "r309_three_fifths_in_2026"
+statement = "(cell.standard r309_in2026).2.value? = some r309_agreed"
+date = "2026-12-01"
+facts = "{ part := .ordinary, passage := .agreed, referendum := false, brought := .bill, emergency := false, budgetary := false }"
+expected = "some { steps := [.vote .lowerChamber [r309_threeFifths], .vote .upperChamber [r309_threeFifths]] }"
+answered = "some { steps := [congressVote, senateVote, fifteenDays] }"
+ending = "withdrawn"
+reason = "Article 167.3 gives a tenth of the members of either chamber fifteen days after the approval to ask for a referendum, so an amendment that draws no request still waits for them. The case listed the two votes and left that period out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "The states during which article 169 lets no amendment begin. The amended cell cites article 169, which names this one, for its branch war-or-emergency."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-16"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "How the votes of a referendum are counted. The cell's notes quote it, and it sets no majority."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-5"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "How a referendum is decided. The cell's notes quote it, and it sets no majority."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-7"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "The call of the referendums on an amendment. The cell's notes quote it, and it sets no majority."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-146"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "A later wording that keeps the words the cell cites from the wording of 1982."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "The Congress's part in the procedure of article 168. The cell's notes quote it, and the branch is undetermined."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-147"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "A later wording that changes no majority."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-108"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "The vote in the Senate on taking a proposal into consideration. The amended cell cites article 153, which sends a proposal of amendment to it, and quotes this article in its notes."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-157"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "The request of a tenth of the Senators. The cell cites article 167.3 of the Constitution for it, and quotes this article in its notes."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-158"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "The Senate's part in the procedure of article 168. The cell's notes quote it, and the branch is undetermined."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-158"
+version = "2025-11-15"
+found_by = "reviewer"
+why = "A later wording that changes the debate and no majority."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-159"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "The ratification by the new Senate. The cell's notes quote it, and the branch is undetermined."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/disposicion-final"
+version = "1994-05-10"
+found_by = "reviewer"
+why = "It repeals the Senate's earlier Standing Orders. The cell's notes quote it, and no answer rests on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-87"
+version = "1978-12-29"
+found_by = "author"
+why = "Who has the initiative. Article 166, which the reader found, sends to it, and the reader did not list it. It supports that Deputies, Senators and the assemblies bring proposals."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-89"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves how a proposal goes to the chambers' Standing Orders. The reader missed it before the cases, found it when reading amendment 330, and sent it as a finding, which pull request 355 settled."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-134"
+version = "1978-12-29"
+found_by = "author"
+why = "The Government's consent to a proposal that touches the budget. The reader missed it: the searches were for the words of an amendment of the Constitution, which it does not have."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-125"
+version = "1982-02-24"
+found_by = "author"
+why = "It keeps the Congress from taking a proposal of the Senate into consideration again. The reader did not list it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-127"
+version = "1982-02-24"
+found_by = "author"
+why = "It sends the proposal of an Autonomous Community the way of article 126. The reader did not list it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-93"
+version = "1994-05-10"
+found_by = "author"
+why = "The Senate's quorum and ordinary majority, which restate article 79 of the Constitution. The reader found that article and not this one."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1994-10830/articulo-151"
+version = "1994-05-10"
+found_by = "author"
+why = "It asks for the Government's consent to a proposal presented in the Senate. The reader missed it, as article 134 of the Constitution."
