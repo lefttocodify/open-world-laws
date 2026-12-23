@@ -1,0 +1,214 @@
+# Review 307 of Spain's age of majority cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:civic.age-of-majority"
+assignment = 307
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-320"
+version = "1978-11-17"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-315"
+version = "1981-06-08"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-322"
+version = "1981-06-08"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-240"
+version = "2021-09-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-246"
+version = "2021-09-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-12"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-adicional-segunda"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-149"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-9"
+version = "1974-07-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-9"
+version = "2021-09-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-13"
+version = "1974-07-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-14"
+version = "1974-07-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-14"
+version = "1990-11-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-16"
+version = "1974-07-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-16"
+version = "1990-11-07"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-32"
+version = "1889-08-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-200"
+version = "1889-08-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-278"
+version = "1978-11-17"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-171"
+version = "1981-06-08"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-171"
+version = "1983-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-200"
+version = "1983-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-201"
+version = "1983-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-276"
+version = "1983-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-278"
+version = "1983-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-286"
+version = "1983-11-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-249"
+version = "2021-09-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-250"
+version = "2021-09-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-254"
+version = "2021-09-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-269"
+version = "2021-09-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-317"
+version = "1889-08-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-324"
+version = "1889-08-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-323"
+version = "1981-06-08"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1889-4763/articulo-247"
+version = "2021-09-03"
+language = "es"
