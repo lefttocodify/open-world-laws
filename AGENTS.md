@@ -160,7 +160,7 @@ Each kind of pull request has a template in [.github/PULL_REQUEST_TEMPLATE/](.gi
 
 Anything else is maintenance, which maintainers review: Core, topics, tools, CI and the documents.
 
-Every commit carries the account owner's sign-off, added with `git commit -s`, and a trailer that names the model, such as `Assisted-by:` or `Co-Authored-By:`. The message follows [docs/style.md](docs/style.md#the-message), such as `feat(ZZ:labor.annual-leave): encode 25 working days`. Keep a pull request to one commit, or two at most: CI's `commits` job builds and checks each commit on its own, and stops after 105 minutes, which is time for two. The pull request states the model, what could not be checked, and every outcome that is not `determined`.
+Every commit carries the account owner's sign-off, added with `git commit -s`, and a trailer that names the model, such as `Assisted-by:` or `Co-Authored-By:`. The message follows [docs/style.md](docs/style.md#the-message), such as `feat(ZZ:labor.annual-leave): encode 25 working days`. Keep a pull request to as few commits as its changes need: CI's `commits` job builds and checks each commit on its own, and stops after 105 minutes. A commit that changes `tools/` costs one whole build: the job took 6 min 41 s for one on 23 December 2026. The pull request states the model, what could not be checked, and every outcome that is not `determined`.
 
 ## Where things are
 
