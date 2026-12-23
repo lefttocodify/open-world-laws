@@ -196,7 +196,7 @@ theorem standard_applicant_on_the_first_day :
       .determined
         { mayApply := .determined true [qualified]
           income := .undetermined [instructions]
-          granted := .undetermined [visa] }
+          granted := .undetermined [visa, instructions] }
         [teleworkers2022, qualified, abroad] := by
   and_intros <;> rfl
 
@@ -207,24 +207,25 @@ theorem new_wording_from_10_may_2023 :
       .determined
         { mayApply := .determined true [qualified]
           income := .undetermined [instructions]
-          granted := .undetermined [visa] }
+          granted := .undetermined [visa, instructions] }
         [teleworkers2022, qualified, abroad] ∧
     (cell.standard reform).1 = "visa" ∧
     (cell.standard reform).2 =
       .determined
         { mayApply := .determined true [qualified]
           income := .undetermined [instructions]
-          granted := .undetermined [visa] }
+          granted := .undetermined [visa, instructions] }
         [teleworkers2023, qualified, abroad] := by
   and_intros <;> rfl
 
-/-- An applicant in Spain regularly applies for the authorisation, which the Act grants on the
-requirements of article 74 ter and by silence under article 76.1, in both versions. -/
+/-- An applicant in Spain regularly applies for the authorisation, in both versions. Its grant
+waits for the instructions with the specific requirements that the twentieth additional provision
+lets the competent bodies issue, which the mirror does not hold. -/
 theorem authorisation_for_an_applicant_in_spain :
     (cell.fire opening resident).1 = "authorisation" ∧
-    (cell.fire opening resident).2.bind (·.granted) = .determined true [besides, silence2022] ∧
+    (cell.fire opening resident).2.bind (·.granted) = .undetermined [instructions] ∧
     (cell.fire later resident).1 = "authorisation" ∧
-    (cell.fire later resident).2.bind (·.granted) = .determined true [besides, silence2023] := by
+    (cell.fire later resident).2.bind (·.granted) = .undetermined [instructions] := by
   and_intros <;> rfl
 
 /-- Three years of professional experience is enough to apply without a degree; two, with no
@@ -242,39 +243,47 @@ theorem three_years_of_experience :
 
 /-- With fewer than three years, a degree, vocational training or a business school lets the
 applicant apply only if it is of recognised standing, which is left to a person; the grant waits
-for that and for the visa's law. -/
+for that, for the visa's law and for the instructions. -/
 theorem graduates_wait_for_recognised_standing :
     (cell.fire opening graduate).1 = "recognised-standing" ∧
     (cell.fire opening graduate).2.bind (·.mayApply) = .undetermined [standing] ∧
-    (cell.fire opening graduate).2.bind (·.granted) = .undetermined [standing, visa] ∧
+    (cell.fire opening graduate).2.bind (·.granted) =
+      .undetermined [standing, visa, instructions] ∧
     (cell.fire opening trained).1 = "recognised-standing" ∧
     (cell.fire opening trained).2.bind (·.mayApply) = .undetermined [standing] ∧
     (cell.fire later graduate).1 = "recognised-standing" ∧
-    (cell.fire later trained).2.bind (·.granted) = .undetermined [standing, visa] := by
+    (cell.fire later trained).2.bind (·.granted) =
+      .undetermined [standing, visa, instructions] := by
   and_intros <;> rfl
 
 /-- For a graduate, the grant lists every point that stands in its way once the standing is
 settled; where a requirement fails, only the standing does. -/
 theorem graduates_list_every_point :
     (cell.fire later doubtful).2.bind (·.granted) =
-      .undetermined [standing, relationship, judgment, visa] ∧
-    (cell.fire later doubtfulResident).2.bind (·.granted) = .undetermined [standing, judgment] ∧
+      .undetermined [standing, relationship, judgment, visa, instructions] ∧
+    (cell.fire later doubtfulResident).2.bind (·.granted) =
+      .undetermined [standing, judgment, instructions] ∧
     (cell.fire opening doubtful).2.bind (·.granted) =
-      .undetermined [standing, relationship, visa] ∧
-    (cell.fire opening doubtfulResident).2.bind (·.granted) = .undetermined [standing] ∧
+      .undetermined [standing, relationship, visa, instructions] ∧
+    (cell.fire opening doubtfulResident).2.bind (·.granted) =
+      .undetermined [standing, instructions] ∧
     (cell.fire later young).2.bind (·.granted) = .undetermined [standing] := by
   and_intros <;> rfl
 
 /-- For a graduate, the age of 18 and three months of remote work are the same boundaries as for
 an applicant with three years of experience: at 17 the grant waits for the standing alone, at 18
-it waits for the law of the visa too, and three months of remote work leave no question on the
-relationship. -/
+it waits for the law of the visa and the instructions too, and three months of remote work leave
+no question on the relationship. -/
 theorem graduates_at_eighteen_and_three_months :
     (cell.fire opening young).2.bind (·.granted) = .undetermined [standing] ∧
-    (cell.fire opening graduateEighteen).2.bind (·.granted) = .undetermined [standing, visa] ∧
-    (cell.fire later graduateEighteen).2.bind (·.granted) = .undetermined [standing, visa] ∧
-    (cell.fire opening graduateQuarter).2.bind (·.granted) = .undetermined [standing, visa] ∧
-    (cell.fire later graduateQuarter).2.bind (·.granted) = .undetermined [standing, visa] := by
+    (cell.fire opening graduateEighteen).2.bind (·.granted) =
+      .undetermined [standing, visa, instructions] ∧
+    (cell.fire later graduateEighteen).2.bind (·.granted) =
+      .undetermined [standing, visa, instructions] ∧
+    (cell.fire opening graduateQuarter).2.bind (·.granted) =
+      .undetermined [standing, visa, instructions] ∧
+    (cell.fire later graduateQuarter).2.bind (·.granted) =
+      .undetermined [standing, visa, instructions] := by
   and_intros <;> rfl
 
 /-- Under 18 an applicant who may apply does not get the permit; at 18 the requirement is met. -/
@@ -315,12 +324,15 @@ theorem a_requirement_unmet :
 company outside Spain as a missing fact; three months meet article 74 ter c) and d). -/
 theorem three_months_of_remote_work :
     (cell.fire opening recent).1 = "short-remote-work" ∧
-    (cell.fire opening recent).2.bind (·.granted) = .undetermined [relationship, visa] ∧
-    (cell.fire opening recentResident).2.bind (·.granted) = .undetermined [relationship] ∧
+    (cell.fire opening recent).2.bind (·.granted) =
+      .undetermined [relationship, visa, instructions] ∧
+    (cell.fire opening recentResident).2.bind (·.granted) =
+      .undetermined [relationship, instructions] ∧
     (cell.fire later recent).1 = "short-remote-work" ∧
-    (cell.fire later recentResident).2.bind (·.granted) = .undetermined [relationship] ∧
+    (cell.fire later recentResident).2.bind (·.granted) =
+      .undetermined [relationship, instructions] ∧
     (cell.fire later recentFlagged).2.bind (·.granted) =
-      .undetermined [relationship, judgment, visa] ∧
+      .undetermined [relationship, judgment, visa, instructions] ∧
     (cell.fire opening quarter).1 = "visa" ∧
     (cell.fire later quarter).1 = "visa" := by
   and_intros <;> rfl
@@ -331,9 +343,11 @@ theorem a_threat_from_10_may_2023 :
     (cell.fire eve flagged).1 = "visa" ∧
     (cell.fire eve flaggedResident).1 = "authorisation" ∧
     (cell.fire reform flagged).1 = "threat" ∧
-    (cell.fire reform flagged).2.bind (·.granted) = .undetermined [judgment, visa] ∧
+    (cell.fire reform flagged).2.bind (·.granted) =
+      .undetermined [judgment, visa, instructions] ∧
     (cell.fire reform flaggedResident).1 = "threat" ∧
-    (cell.fire reform flaggedResident).2.bind (·.granted) = .undetermined [judgment] := by
+    (cell.fire reform flaggedResident).2.bind (·.granted) =
+      .undetermined [judgment, instructions] := by
   and_intros <;> rfl
 
 /-- The minimum income waits for the competent bodies' instructions for every applicant, those
