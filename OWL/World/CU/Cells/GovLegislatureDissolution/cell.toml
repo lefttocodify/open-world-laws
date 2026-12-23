@@ -1,0 +1,9 @@
+# Cuba's dissolution of the legislature cell. The Constitution of 2019, article 105, and Ley 127/2019,
+# the Ley Electoral, articles 12 and 189.
+schema = "cell-toml/1"
+id = "CU:gov.legislature.dissolution"
+topic = "gov.legislature.dissolution"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
