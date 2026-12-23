@@ -101,7 +101,7 @@ def r133ousts : List Removal → Bool := fun w =>
 /-- The Constitution was published on 29 December 1978; the day before is outside the cell. -/
 theorem r133_eve_of_the_constitution_is_before_the_cell :
     (cell.standard r133eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- The Constitution does not say who runs the elections, and its eighth transitional provision
 keeps «las normas vigentes con anterioridad» for them. The decree-law of 1977 was that law, and
@@ -110,7 +110,7 @@ theorem r133_who_runs_the_elections_waits_for_the_decree_law_on_the_first_day :
     (Same.same (cell.standard r133first).2 (.undetermined [r133gap]) ||
       (cell.standard r133first).2.value?.map (fun a =>
         Same.same a.body (.undetermined [r133gap])) == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Nor does the Constitution say how the members of an electoral board are chosen: on the first
 day the routes are a gap. -/
@@ -118,7 +118,7 @@ theorem r133_how_the_members_come_waits_for_the_decree_law_on_the_first_day :
     (Same.same (cell.standard r133first).2 (.undetermined [r133gap]) ||
       (cell.standard r133first).2.value?.map (fun a =>
         Same.outcomesBy Same.sets a.routes (.undetermined [r133gap])) == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Organic Law 5/1985, 20 June 1985, who runs the elections is still a
 gap. -/
@@ -126,20 +126,20 @@ theorem r133_who_runs_the_elections_is_still_a_gap_on_20_june_1985 :
     (Same.same (cell.standard r133old).2 (.undetermined [r133gap]) ||
       (cell.standard r133old).2.value?.map (fun a =>
         Same.same a.body (.undetermined [r133gap])) == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same day the routes are still a gap. -/
 theorem r133_how_the_members_come_is_still_a_gap_on_20_june_1985 :
     (Same.same (cell.standard r133old).2 (.undetermined [r133gap]) ||
       (cell.standard r133old).2.value?.map (fun a =>
         Same.outcomesBy Same.sets a.routes (.undetermined [r133gap])) == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 8 of the Organic Law 5/1985: the electoral administration, the boards and the polling
 stations, a body set up for the elections. From 21 June 1985 an election body runs them. -/
 theorem r133_an_election_body_runs_the_elections_from_21_june_1985 :
     (cell.standard r133law).2.value?.map (·.body.value?) = some (some .electionBody) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 9.1: the central board «está compuesta por» eight members and five. The routes are
 two, of eight seats and of five, in either order. -/
@@ -155,21 +155,21 @@ theorem r133_eight_seats_and_five_from_21_june_1985 :
 theorem r133_nobody_puts_forward_the_eight_judges :
     r133route r133law r133judges (fun r =>
       Same.same r.appointment.nominate (.notApplicable "drawn by lot" [r133nine])) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 9.1 a): the General Council of the Judiciary holds the draw. -/
 theorem r133_judicial_council_draws_the_eight_judges_by_lot :
     r133route r133law r133judges (fun r =>
       r.appointment.appoint.value?.map (·.any (fun s => Same.same s r133lot)) == some true) =
       true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 9.3: the judges drawn are appointed by Royal Decree, the King's act. -/
 theorem r133_royal_decree_appoints_the_eight_judges :
     r133route r133law r133judges (fun r =>
       r.appointment.appoint.value?.map (·.any (fun s => Same.same s r133king)) == some true) =
       true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No one votes on the eight judges and no one elects them: every step is the draw, or belongs
 to the decree or to the ninety days. -/
@@ -177,7 +177,7 @@ theorem r133_nothing_but_the_draw_and_the_decree_for_the_eight_judges :
     r133route r133law r133judges (fun r =>
       r.appointment.appoint.value?.map (·.all (fun s => Same.same s r133lot || r133decree s)) ==
         some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 9.1 b): the five professors are designated «a propuesta conjunta de los partidos,
 federaciones, coaliciones o agrupaciones de electores con representación en el Congreso de los
@@ -186,14 +186,14 @@ theorem r133_parties_in_the_congress_put_forward_the_five_professors :
     r133route r133law r133professors (fun r =>
       r.appointment.nominate.value?.map (fun n => Same.same n (.only [.actor .parties])) ==
         some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 9.3: the professors designated are appointed by Royal Decree, the King's act. -/
 theorem r133_royal_decree_appoints_the_five_professors :
     r133route r133law r133professors (fun r =>
       r.appointment.appoint.value?.map (·.any (fun s => Same.same s r133king)) == some true) =
       true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text sets how the parties settle their joint proposal, and the Bureau of the Congress
 designates only when no proposal comes in time, a later round. No lot, no vote and no election
@@ -201,19 +201,19 @@ is a step for the five professors: every step belongs to the decree or to the ni
 theorem r133_nothing_but_the_decree_for_the_five_professors :
     r133route r133law r133professors (fun r =>
       r.appointment.appoint.value?.map (·.all r133decree) == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No other body must approve a member of either route. -/
 theorem r133_nobody_confirms_a_member :
     r133each r133law (fun r => r.appointment.confirm.value? == some []) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 9.3: the members «continuarán en su mandato hasta la toma de posesión de la nueva
 Junta Electoral Central, al inicio de la siguiente legislatura». The mandate is written, and no
 length of time is. -/
 theorem r133_mandate_has_no_length_in_time :
     r133each r133law (fun r => r.appointment.term.value?.map (·.term) == some none) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Articles 9.2 and 9.3: a new board is designated after each constitutive session of the
 Congress, and the members serve until it takes office. The mandate ends with the Congress's, or
@@ -222,26 +222,26 @@ theorem r133_mandate_ends_with_the_legislature :
     r133each r133law (fun r =>
       r.appointment.term.value?.map (·.endsWith) == some (some .lowerChamber) ||
         r.appointment.term.value?.map (·.endsWith) == some (some .legislature)) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text limits how many times a person may be a member. -/
 theorem r133_no_limit_on_serving_again :
     r133each r133law (fun r => r.appointment.term.value?.map (·.limit) == some .unlimited) =
       true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text sets an age at which a member must leave the board. -/
 theorem r133_no_age_ends_the_mandate :
     r133each r133law (fun r => r.appointment.term.value?.map (·.retirement) == some none) =
       true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 16: the members «son inamovibles», and may only be suspended for electoral offences,
 by the central board itself for its own members. No one removes a member for any reason: the
 ways to remove are none, or the one for cause by the board's own decision. -/
 theorem r133_nobody_removes_a_member_at_will :
     r133each r133law (fun r => r.appointment.remove.value?.map r133ousts == some true) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The wording of 15 March 1991 of article 9 adds professors of political science and of
 sociology and the president's exclusive dedication. Neither changes a part of the answer: that
@@ -250,12 +250,12 @@ theorem r133_wording_of_1991_changes_no_part_of_the_answer :
     (cell.standard r133second).2.value?.map (fun a =>
       (cell.standard r133before).2.value?.map (fun b => Same.same a b))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2026 an election body still runs the elections. -/
 theorem r133_an_election_body_runs_the_elections_in_2026 :
     (cell.standard r133late).2.value?.map (·.body.value?) = some (some .electionBody) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2026 the routes are still two, of eight seats and of five, in either order. -/
 theorem r133_eight_seats_and_five_in_2026 :
@@ -273,6 +273,6 @@ theorem r133_answer_in_2026_is_that_of_21_june_1985 :
     (cell.standard r133late).2.value?.map (fun a =>
       (cell.standard r133law).2.value?.map (fun b => Same.same a b))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovElectionsManagementBody

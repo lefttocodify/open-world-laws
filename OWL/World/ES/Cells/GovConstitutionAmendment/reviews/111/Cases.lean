@@ -94,13 +94,13 @@ passes a reform by three fifths of its members. -/
 theorem congress_passes_a_reform_by_three_fifths :
     (cell.standard r111late).2.value?.map (·.steps.any (r111votes .lowerChamber r111fifths))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same words: in 2026 the Senate passes it by three fifths of its members. -/
 theorem senate_passes_a_reform_by_three_fifths :
     (cell.standard r111late).2.value?.map (·.steps.any (r111votes .upperChamber r111fifths))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.3: a tenth of either chamber may ask for a referendum «dentro de los quince días
 siguientes a su aprobación». Where nobody asks, the fifteen days are a wait, in days the text
@@ -108,7 +108,7 @@ does not qualify. -/
 theorem fifteen_days_pass_where_nobody_asks_for_a_referendum :
     (cell.standard r111late).2.value?.map (·.steps.any (fun s => Same.same s r111fifteen))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The standard reform in 2026 is those three steps and no other, the Congress first: no
 referendum, no election, and no step of the King or the Government. -/
@@ -120,41 +120,41 @@ theorem standard_reform_is_two_votes_and_a_wait :
           [.vote .lowerChamber [r111fifths] [r111quorum],
             .vote .upperChamber [r111fifths] [r111quorum], r111fifteen])
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.1 was in force on the Constitution's first day, and its three fifths are «de cada
 una de las Cámaras»: the Congress's vote is in the answer from then. -/
 theorem three_fifths_of_the_congress_on_the_first_day :
     (cell.standard r111first).2.value?.map (·.steps.any (r111votes .lowerChamber r111fifths))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same for the Senate's vote on the first day. -/
 theorem three_fifths_of_the_senate_on_the_first_day :
     (cell.standard r111first).2.value?.map (·.steps.any (r111votes .upperChamber r111fifths))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.3 was in force on the first day too: the fifteen days are in the answer from
 then. -/
 theorem fifteen_days_on_the_first_day :
     (cell.standard r111first).2.value?.map (·.steps.any (fun s => Same.same s r111fifteen))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 146.2 of the Standing Orders of the Congress asks «el voto favorable de los tres
 quintos de los miembros de la Cámara», which restates the Constitution: on the Standing Orders'
 first day the standard answer is the one of 2026. -/
 theorem congress_standing_orders_keep_the_standard_reform :
     Same.same (cell.standard r111orders).2 (cell.standard r111late).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 156.1 of the Standing Orders of the Senate asks «una mayoría favorable de tres quintos
 de Senadores en una votación final sobre el conjunto», which restates the Constitution: on the
 first day the mirror holds them the standard answer is the one of 2026. -/
 theorem senate_standing_orders_keep_the_standard_reform :
     Same.same (cell.standard r111senate).2 (cell.standard r111late).2 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.3: where a tenth of a chamber asks, the reform «será sometida a referéndum para
 su ratificación». No text in the mirror sets the majority by which the voters ratify, so the way
@@ -167,7 +167,7 @@ theorem a_referendum_asked_for_has_no_set_majority :
 /-- On the Constitution's first day the way through a referendum is not determined either. -/
 theorem a_referendum_asked_for_on_the_first_day_is_not_determined :
     (cell.fire r111first r111asked).2.isDetermined = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 168.3: a total revision «será sometida a referéndum para su ratificación», asked
 for or not, and no text sets the majority. -/
@@ -203,13 +203,13 @@ theorem joint_committee_text_needs_three_fifths_of_each_chamber :
       a.steps.any (r111votes .lowerChamber r111fifths) &&
         a.steps.any (r111votes .upperChamber r111fifths))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The way through the joint committee has a step the standard reform lacks, the committee
 putting its text to the chambers: the two answers are not the same. -/
 theorem joint_committee_way_is_not_the_standard_one :
     Same.same (cell.fire r111late r111joint).2 (cell.standard r111late).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.3 follows every approval by the Cortes: the fifteen days are in the way through
 the joint committee too. -/
@@ -217,13 +217,13 @@ theorem joint_committee_way_keeps_the_fifteen_days :
     (cell.fire r111late r111joint).2.value?.map
       (·.steps.any (fun s => Same.same s r111fifteen))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.2: where the chambers do not pass the joint committee's text, the Congress may
 pass the reform another way, which is not the standard one. -/
 theorem second_way_of_article_167_is_not_the_standard_one :
     Same.same (cell.fire r111late r111second).2 (cell.standard r111late).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.2, «siempre que el texto hubiere obtenido el voto favorable de la mayoría absoluta
 del Senado»: where the answer on that way is determined, it holds a vote of the Senate by more
@@ -231,18 +231,18 @@ than half of its members. -/
 theorem second_way_needs_an_absolute_majority_of_the_senate :
     ((cell.fire r111late r111second).2.value?.map
       (·.steps.any (r111votes .upperChamber r111absolute)) == some false) = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 167.2, «el Congreso, por mayoría de dos tercios, podrá aprobar la reforma»: where
 the answer on that way is determined, it holds a vote of the Congress by two thirds. -/
 theorem second_way_needs_two_thirds_in_the_congress :
     ((cell.fire r111late r111second).2.value?.map (·.steps.any r111thirds) == some false)
       = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution was published is outside the cell's coverage. -/
 theorem eve_of_the_constitution_is_not_covered :
     (cell.standard r111eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovConstitutionAmendment

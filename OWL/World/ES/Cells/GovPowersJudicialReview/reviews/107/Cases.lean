@@ -71,7 +71,7 @@ theorem constitutional_court_alone_strikes_a_law_down :
       some (some [{ court := .apexCourt, remedy := .annul }]) ∧
     (cell.standard r107late).2.value?.map (·.courts.value?) =
       some (some [{ court := .apexCourt, remedy := .annul }]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 164.1 of the Constitution: the rulings that declare a law unconstitutional «tienen
 plenos efectos frente a todos», and under article 164.2 the law stays in force only in the part
@@ -80,7 +80,7 @@ Constitutional Court and its ruling is for everyone. -/
 theorem constitution_alone_gives_effects_against_all :
     (cell.standard r107first).2.value?.map (·.courts.value?) =
       some (some [{ court := .apexCourt, remedy := .annul }]) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A judge who thinks a law may be contrary to the Constitution «planteará la cuestión ante el
 Tribunal Constitucional» (Constitution, article 163). The ordinary courts refer and do not
@@ -90,7 +90,7 @@ theorem ordinary_courts_refer_and_do_not_review :
       (·.courts.value?.map (·.any fun r => r.court == .courts)) = some (some false) ∧
     (cell.standard r107late).2.value?.map
       (·.courts.value?.map (·.any fun r => r.court == .courts)) = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- In 2026 a law in force may be challenged by the President of the Government, the Defender of
 the People, fifty deputies and fifty senators (Constitution, article 162.1 a); Organic Law,
@@ -100,7 +100,7 @@ theorem four_state_movers_and_the_judges_challenge_a_law_in_force :
     (cell.standard r107late).2.value?.map (·.after.value?.map fun l =>
       r107four l.named && l.named.any (fun x => Same.same x r107judges)) =
         some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same movers are in the Constitution's first wording: on its first day, before the Organic
 Law, articles 162.1 a) and 163 already name them. -/
@@ -108,7 +108,7 @@ theorem constitution_names_the_challengers_from_its_first_day :
     (cell.standard r107first).2.value?.map (·.after.value?.map fun l =>
       r107four l.named && l.named.any (fun x => Same.same x r107judges)) =
         some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 162.1 a) of the Constitution names the executives and the assemblies of the
 Autonomous Communities with no condition. Article 32.2 of the Organic Law gives them standing
@@ -122,7 +122,7 @@ theorem regions_challenge_and_are_named_with_their_condition :
       l.named.any (fun x => Same.same x r107regions)) = some (some true) ∧
     (cell.standard r107late).2.value?.map (·.after.value?.map fun l =>
       l.named.any (fun x => Same.same x r107regions)) = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 162.1 a) does not name a person, the public prosecutor, the King or the Government as
 a body: article 162.1 b) gives a person and the prosecutor the appeal for protection, which
@@ -135,7 +135,7 @@ theorem no_person_prosecutor_king_or_cabinet_challenges_a_law :
       l.named.any (fun x => Same.same x (.actor .chiefProsecutor)) ||
       l.named.any (fun x => Same.same x (.actor .headOfState)) ||
       l.named.any (fun x => Same.same x (.actor .cabinet))) = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 79 of the Organic Law in its first wording: the drafts of statutes of autonomy and of
 organic laws may be appealed before they are law, by those who may appeal against such laws once
@@ -145,7 +145,7 @@ theorem prior_appeal_of_1979_reaches_organic_laws_and_statutes :
       (·.before.value?.map r107four) = some (some true) ∧
     (cell.fire r107prior { statute := .autonomy }).2.value?.map
       (·.before.value?.map r107four) = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Between the repeal of 1985 and the wording of 2015 no draft of any kind can be brought before
 the Court: in 1990, and on 23 September 2015. -/
@@ -156,7 +156,7 @@ theorem no_prior_appeal_between_1985_and_2015 :
       (fun a => r107nobody a.before) = some true ∧
     (cell.fire { year := 2015, month := 9, day := 23 } { statute := .autonomy }).2.value?.map
       (fun a => r107nobody a.before) = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 79 in its wording of 24 September 2015 gives the prior appeal back for the drafts of
 statutes of autonomy and of their reforms, and for nothing else: from that day the four movers
@@ -168,7 +168,7 @@ theorem prior_appeal_of_2015_reaches_statutes_of_autonomy_only :
       (·.before.value?.map r107four) = some (some true) ∧
     (cell.fire r107late { statute := .organic }).2.value?.map
       (fun a => r107nobody a.before) = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 79 gives the prior appeal to those who may appeal against a statute of autonomy once
 it is law. Article 32.2 of the Organic Law gives the regions' executives and assemblies that
@@ -182,7 +182,7 @@ theorem regions_join_the_prior_appeal_against_a_statute_of_autonomy :
     (cell.fire r107late { statute := .autonomy }).2.value?.map
       (·.before.value?.map fun s => s.any (fun x => Same.same x r107regions)) =
         some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Statutes of autonomy and the other organic laws are laws that the Court reviews like any other
 (Organic Law, article 27.2 a)). In 2026 the kind of statute changes neither the court nor who may
@@ -196,7 +196,7 @@ theorem kind_of_statute_changes_nothing_once_in_force :
       (cell.fire r107late { statute := .autonomy }).2.value?.map (fun b =>
         Same.outcomesBy Same.sets a.courts b.courts && Same.same a.after b.after)) =
         some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Constitution was published and came into force on 29 December 1978. The day before is
 outside the cell, and the first day is not. -/

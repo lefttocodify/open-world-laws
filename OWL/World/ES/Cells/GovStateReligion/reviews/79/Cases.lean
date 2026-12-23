@@ -31,14 +31,14 @@ no official religion. The same paragraph names the Catholic Church, and only as 
 confessions with which the public powers keep relations of cooperation. -/
 theorem no_confession_is_of_the_state :
     (cell.standard r79late).2.value?.map (·.religion.value?) = some (some none) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 16.3 is in the Constitution's first wording, so the State has had no official
 religion since the day the Constitution came into force. -/
 theorem no_state_religion_from_the_day_of_publication :
     (cell.standard r79first).2.value?.map (·.religion.value?) = some (some none) ∧
     (cell.standard r79before).2.value?.map (·.religion.value?) = some (some none) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Constitution says in words that no confession is of the State, so the answer for the
 religion is determined on every day the cell covers, and not a "no rule" that rests on
@@ -47,7 +47,7 @@ theorem religion_rests_on_words_and_not_on_silence :
     (cell.standard r79first).2.value?.map (·.religion.isDetermined) = some true ∧
     (cell.standard r79organic).2.value?.map (·.religion.isDetermined) = some true ∧
     (cell.standard r79late).2.value?.map (·.religion.isDetermined) = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 1.2 of the organic law on religious freedom: «No podrán alegarse motivos religiosos
 para impedir a nadie el ejercicio de cualquier trabajo o actividad o el desempeño de cargos o
@@ -56,7 +56,7 @@ tests is empty, from the day the mirror dates the law. -/
 theorem no_office_requires_a_belief_under_the_organic_law :
     (cell.standard r79organic).2.value?.map (·.tests.value?) = some (some []) ∧
     (cell.standard r79late).2.value?.map (·.tests.value?) = some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 61.1 has the King take an oath to carry out his functions faithfully and to keep the
 Constitution and the laws. The oath names no belief, and no article of the Crown's title asks one
@@ -86,7 +86,7 @@ theorem later_wordings_leave_the_answer_as_it_was :
     cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r79organic ∧
     cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r79organic ∧
     cell.standard r79late = cell.standard r79organic := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The cell's rule turns on no fact of its own, so the answer in the cell's own terms is the
 answer to the standard question. -/
@@ -94,6 +94,6 @@ theorem no_fact_of_the_cell_changes_the_answer :
     cell.fire r79first {} = cell.standard r79first ∧
     cell.fire r79organic {} = cell.standard r79organic ∧
     cell.fire r79late {} = cell.standard r79late := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovStateReligion

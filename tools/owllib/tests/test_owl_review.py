@@ -42,6 +42,8 @@ CASES = (
     ("board_sets_the_agricultural_rate", "2026-05-01"),
     ("board_sets_an_agricultural_apprentice_rate", "2027-03-15"),
 )
+# How each of those cases is proved, as its last line.
+PROOF = "  and_intros <;> rfl"
 WITHDRAWN = "new_rate_from_july_2026"
 LATER = "amended_rate_in_2028"
 LATER_STATEMENT = (
@@ -634,7 +636,7 @@ class Superseding(Harness):
     def test_a_comment_after_a_proof_ends_its_case(self) -> None:
         before = "theorem rate_when_the_amendment_begins :"
         start = self.worked.index(before)
-        end = self.worked.index("  decide\n", start) + len("  decide")
+        end = self.worked.index(PROOF, start) + len(PROOF)
         commented = f"{self.worked[:end]} -- the amended rate{self.worked[end:]}"
         self.move_main(review_files(record(self.read_at), cases=commented))
         result = self.moved(cases=without(commented, LATER))
@@ -642,10 +644,10 @@ class Superseding(Harness):
 
     def test_a_case_in_each_form_the_lint_allows_is_read(self) -> None:
         start = self.worked.index(f"theorem {LATER} :")
-        end = self.worked.index("  decide\n", start) + len("  decide")
-        for proof in ("and_intros <;> rfl", "decide +kernel"):
+        end = self.worked.index(PROOF, start) + len(PROOF)
+        for proof in ("decide", "decide +kernel"):
             with self.subTest(proof=proof):
-                cases = f"{self.worked[: end - len('decide')]}{proof}{self.worked[end:]}"
+                cases = f"{self.worked[: end - len(PROOF)]}  {proof}{self.worked[end:]}"
                 self.move_main(review_files(record(self.read_at), cases=cases))
                 result = self.moved(cases=without(cases, LATER))
                 self.assertEqual(result.status, FLAGGED, result.problems)

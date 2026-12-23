@@ -99,14 +99,14 @@ theorem president_proposes_and_the_king_decrees :
     (cell.standard r116late).2.value?.map
       (·.ways.value?.map (·.any (fun w => Same.same w r116plain || Same.same w r116deliberated)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same words were in force on the Constitution's first day. -/
 theorem president_proposes_from_the_first_day :
     (cell.standard r116first).2.value?.map
       (·.ways.value?.map (·.any (fun w => Same.same w r116plain || Same.same w r116deliberated)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 115.1 states no ground, «bajo su exclusiva responsabilidad»: no way that holds the
 President's proposal is on a stated ground. -/
@@ -115,7 +115,7 @@ theorem president_needs_no_stated_ground :
       (·.ways.value?.map (·.any (fun w =>
         w.ground == .stated && w.steps.any (fun s => Same.same s r116proposal))))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 99.5 of the Constitution: «Si transcurrido el plazo de dos meses, a partir de la
 primera votación de investidura, ningún candidato hubiere obtenido la confianza del Congreso, el
@@ -124,13 +124,13 @@ without the President's proposal. -/
 theorem failed_investiture_dissolves_without_a_proposal :
     (cell.standard r116late).2.value?.map (·.ways.value?.map (·.any r116investiture))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same words were in force on the Constitution's first day. -/
 theorem failed_investiture_from_the_first_day :
     (cell.standard r116first).2.value?.map (·.ways.value?.map (·.any r116investiture))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 168.1 of the Constitution: «se procederá a la aprobación del principio por mayoría
 de dos tercios de cada Cámara, y a la disolución inmediata de las Cortes». In 2026 one way is on
@@ -138,14 +138,14 @@ that stated ground, with a vote of each chamber by two thirds of all its members
 theorem revision_dissolves_after_two_thirds_of_each_chamber :
     (cell.standard r116late).2.value?.map (·.ways.value?.map (·.any r116revision))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same words were in force on the Constitution's first day, before either chamber's
 Standing Orders said whose two thirds they are. -/
 theorem revision_from_the_first_day :
     (cell.standard r116first).2.value?.map (·.ways.value?.map (·.any r116revision))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 147.2 of the Standing Orders of the Congress, «las dos terceras partes de los
 miembros de la Cámara»: on the Standing Orders' first day the way of the revision is in the
@@ -153,14 +153,14 @@ answer. -/
 theorem revision_on_the_first_day_of_the_standing_orders :
     (cell.standard r116orders).2.value?.map (·.ways.value?.map (·.any r116revision))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 158.3 of the Standing Orders of the Senate, «dos tercios del número de Senadores»:
 on the day the mirror holds them from, the way of the revision is in the answer. -/
 theorem revision_on_the_first_day_of_the_senates_standing_orders :
     (cell.standard r116senate).2.value?.map (·.ways.value?.map (·.any r116revision))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text in the mirror gives another way: in 2026 every way is the President's, the one of
 the failed investiture or the one of the revision. The Congress has no vote to dissolve itself
@@ -170,7 +170,7 @@ theorem no_way_but_those_three :
       (·.ways.value?.map (·.all (fun w =>
         r116discretionary w || r116investiture w || r116revision w)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 115.2 of the Constitution: «La propuesta de disolución no podrá presentarse cuando
 esté en trámite una moción de censura.» -/
@@ -178,7 +178,7 @@ theorem no_proposal_while_a_motion_of_censure_is_in_train :
     (cell.standard r116late).2.value?.map
       (·.bars.value?.map (·.any (fun b => Same.same b .motionPending)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 115.3 of the Constitution: «No procederá nueva disolución antes de que transcurra un
 año desde la anterior». -/
@@ -186,7 +186,7 @@ theorem no_dissolution_within_a_year_of_the_last :
     (cell.standard r116late).2.value?.map
       (·.bars.value?.map (·.any (fun b => Same.same b r116year)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The year of article 115.3 runs «desde la anterior», from the last dissolution, and not from
 the last election. -/
@@ -195,7 +195,7 @@ theorem the_year_does_not_run_from_the_election :
       (·.bars.value?.map (·.any (fun b =>
         Same.same b (.afterElection { count := 1, unit := .year }))))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 116.5 of the Constitution: «No podrá procederse a la disolución del Congreso
 mientras estén declarados algunos de los estados comprendidos en el presente artículo». -/
@@ -203,7 +203,7 @@ theorem no_dissolution_while_a_state_is_declared :
     (cell.standard r116late).2.value?.map
       (·.bars.value?.map (·.any (fun b => Same.same b .emergency)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Articles 115.2, 115.3 and 116.5 were in force on the Constitution's first day: the three
 bars are in the answer from then. -/
@@ -213,20 +213,20 @@ theorem three_bars_from_the_first_day :
         l.any (fun b => Same.same b .motionPending) && l.any (fun b => Same.same b r116year) &&
           l.any (fun b => Same.same b .emergency)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text in the mirror in force on the Constitution's first day states another bar: every
 bar is then one of those three. -/
 theorem no_fourth_bar_on_the_first_day :
     (cell.standard r116first).2.value?.map (·.bars.value?.map (·.all r116constitutional))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the mirror holds the Government Act from, the bars are still those three. -/
 theorem no_fourth_bar_before_the_government_act :
     (cell.standard r116before).2.value?.map (·.bars.value?.map (·.all r116constitutional))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 21.4 a) of the Government Act: «El Presidente del Gobierno en funciones no podrá
 ejercer las siguientes facultades», the first of them «Proponer al Rey la disolución de alguna
@@ -235,13 +235,13 @@ Constitution's three. -/
 theorem acting_president_may_not_propose_from_the_government_act :
     (cell.standard r116act).2.value?.map (·.bars.value?.map (·.all r116constitutional))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same bar is in the answer in 2026: the mirror holds one wording of article 21. -/
 theorem acting_president_may_not_propose_in_2026 :
     (cell.standard r116late).2.value?.map (·.bars.value?.map (·.all r116constitutional))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Government Act adds a bar and no way: its article 2.2 c) restates the President's
 proposal, «Proponer al Rey, previa deliberación del Consejo de Ministros, la disolución del
@@ -251,11 +251,11 @@ theorem government_act_changes_no_way :
     (cell.standard r116act).2.value?.map (fun a =>
       (cell.standard r116before).2.value?.map (fun b => Same.same a.ways b.ways))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the Constitution was published is outside the cell's coverage. -/
 theorem eve_of_the_constitution_is_outside_coverage :
     (cell.standard r116eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovLegislatureDissolution

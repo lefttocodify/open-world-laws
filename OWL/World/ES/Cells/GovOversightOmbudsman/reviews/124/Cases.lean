@@ -112,7 +112,7 @@ def r124ousts : Removal → Bool := fun r => r124ousting.any (fun k => Same.same
 /-- The day before the Constitution was published is outside the cell's coverage. -/
 theorem day_before_the_constitution_is_outside_coverage :
     (cell.standard r124eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- Article 54 of the Constitution: «Una ley orgánica regulará la institución del Defensor del
 Pueblo, como alto comisionado de las Cortes Generales, designado por éstas». On the
@@ -124,7 +124,7 @@ theorem choosing_is_left_to_the_organic_law_on_the_first_day :
       Same.same a.appoint (.delegated (.body .legislature) [r124fiftyfour]) &&
       Same.same a.confirm (.delegated (.body .legislature) [r124fiftyfour]))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On the same day the term and the removal are left to the legislature too: article 54 says
 nothing of either, and sends the institution to the organic law. -/
@@ -133,7 +133,7 @@ theorem term_and_removal_are_left_to_the_organic_law_on_the_first_day :
       Same.same a.term (.delegated (.body .legislature) [r124fiftyfour]) &&
       Same.same a.remove (.delegated (.body .legislature) [r124fiftyfour]))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The day before the mirror holds the Organic Law from, 26 May 1981, no part of the answer is
 determined yet. -/
@@ -142,7 +142,7 @@ theorem no_part_is_determined_the_day_before_the_organic_law :
       a.nominate.isDetermined || a.appoint.isDetermined || a.confirm.isDetermined ||
         a.term.isDetermined || a.remove.isDetermined)
       = some false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- That day the five parts are still left to the legislature. -/
 theorem every_part_is_still_delegated_the_day_before_the_organic_law :
@@ -153,7 +153,7 @@ theorem every_part_is_still_delegated_the_day_before_the_organic_law :
       Same.same a.term (.delegated (.body .legislature) [r124fiftyfour]) &&
       Same.same a.remove (.delegated (.body .legislature) [r124fiftyfour]))
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- From 27 May 1981 the Organic Law gives every part: its article 2 the proposal, the election
 and the ratification, its article 2.1 the term, and its article 5 the removal. -/
@@ -162,7 +162,7 @@ theorem organic_law_determines_every_part_from_its_first_day :
       a.nominate.isDetermined && a.appoint.isDetermined && a.confirm.isDetermined &&
         a.term.isDetermined && a.remove.isDetermined)
       = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 2.1 of the Organic Law: «El Defensor del Pueblo será elegido por las Cortes
 Generales para un periodo de cinco años». In 2026 the term is five years, with no age to leave
@@ -172,21 +172,21 @@ theorem holder_serves_five_years :
     (cell.standard r124late).2.value?.map (·.term.value?.map (fun t =>
       Same.same t { term := some { count := 5, unit := .year } }))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same term on the Organic Law's first day. -/
 theorem holder_serves_five_years_from_the_organic_law :
     (cell.standard r124law).2.value?.map (·.term.value?.map (fun t =>
       Same.same t.term (some { count := 5, unit := .year })))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No provision of the Organic Law speaks of a second term: the answer sets no limit. -/
 theorem law_sets_no_limit_on_serving_again :
     (cell.standard r124late).2.value?.map (·.term.value?.map (fun t =>
       t.limit == .unlimited))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 2.4 of the Organic Law: «Será designado quien obtuviese una votación favorable de
 las tres quintas partes de los miembros del Congreso». In 2026 the steps that appoint hold the
@@ -195,14 +195,14 @@ theorem congress_elects_by_three_fifths_of_its_members :
     (cell.standard r124late).2.value?.map
       (·.appoint.value?.map (·.any (r124votes .lowerChamber)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same vote on the Organic Law's first day. -/
 theorem congress_elects_by_three_fifths_from_the_organic_law :
     (cell.standard r124law).2.value?.map
       (·.appoint.value?.map (·.any (r124votes .lowerChamber)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 2.4 of the Organic Law: «Propuesto el candidato o candidatos, se convocará en
 término no inferior a diez días al Pleno del Congreso para que proceda a su elección.» The steps
@@ -211,7 +211,7 @@ theorem ten_days_pass_before_the_congress_votes :
     (cell.standard r124late).2.value?.map
       (·.appoint.value?.map (·.any (fun s => Same.same s r124ten)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Senate's part is the ratification, and article 4.1 of the Organic Law has the Presidents
 of the two chambers attest the appointment: the steps that appoint hold no vote of the Senate
@@ -221,7 +221,7 @@ theorem appointing_holds_no_senate_vote_and_no_act_of_king_or_government :
       r124votes .upperChamber s || Same.same s (.decision .headOfState) ||
         Same.same s (.decision .cabinet) || Same.same s (.decision .headOfGovernment))))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 2.4 of the Organic Law: «y posteriormente, en un plazo máximo de veinte días, fuese
 ratificado por esta misma mayoría del Senado». In 2026 the steps that confirm hold the Senate's
@@ -230,14 +230,14 @@ theorem senate_ratifies_by_the_same_three_fifths :
     (cell.standard r124late).2.value?.map
       (·.confirm.value?.map (·.any (r124votes .upperChamber)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same ratification on the Organic Law's first day. -/
 theorem senate_ratifies_by_three_fifths_from_the_organic_law :
     (cell.standard r124law).2.value?.map
       (·.confirm.value?.map (·.any (r124votes .upperChamber)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same words: the Senate has twenty days, in the law's own unit, and whoever is not
 ratified within them is not appointed. -/
@@ -245,7 +245,7 @@ theorem senate_has_twenty_days_to_ratify :
     (cell.standard r124late).2.value?.map
       (·.confirm.value?.map (·.any (fun s => Same.same s r124twenty)))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The first round is the one the answer gives: the steps that confirm hold no vote of the
 Congress, and not the Senate's «mayoría absoluta» of the later rounds of article 2.5. -/
@@ -254,7 +254,7 @@ theorem confirming_holds_no_congress_vote_and_no_absolute_majority :
       r124votes .lowerChamber s || Same.same s (.vote .upperChamber [r124half]) ||
         Same.same s (.vote .upperChamber [r124half] [r124half]))))
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 2.3 of the Organic Law, second wording: «Dicha Comisión se reunirá cuando así lo
 acuerden conjuntamente el Presidente del Congreso y del Senado, y en todo caso, para proponer a
@@ -263,13 +263,13 @@ joint committee puts a name forward. -/
 theorem joint_committee_alone_proposes_the_candidates :
     (cell.standard r124late).2.value?.map (·.nominate.value?.map r124committee)
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same from the first day of that wording, 26 March 1992. -/
 theorem one_joint_committee_proposes_from_the_second_wording :
     (cell.standard r124joint).2.value?.map (·.nominate.value?.map r124committee)
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 2.3 of the Organic Law, first wording: «Ambas Comisiones se reunirán conjuntamente
 cuando así lo acuerde el Presidente del Congreso, y en todo caso y bajo su presidencia, para
@@ -281,7 +281,7 @@ theorem no_joint_committee_under_the_first_wording :
       = some (some false) ∧
     (cell.standard r124law).2.value?.map (·.nominate.value?.map r124committee)
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Under either wording the candidates come from the committees of the chambers: nobody applies
 for the post, and not anyone may put a name forward. -/
@@ -290,7 +290,7 @@ theorem nobody_applies_and_not_anyone_proposes :
       = some (some false) ∧
     (cell.standard r124late).2.value?.map (·.nominate.value?.map r124open)
       = some (some false) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 5.2 of the Organic Law: «En los demás casos se decidirá, por mayoría de las tres
 quintas partes de los componentes de cada Cámara, mediante debate y previa audiencia del
@@ -299,13 +299,13 @@ the Senate's, each by three fifths of all its members. -/
 theorem each_chamber_removes_for_cause_by_three_fifths :
     (cell.standard r124late).2.value?.map (·.remove.value?.map (·.any r124ousts))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same removal on the Organic Law's first day. -/
 theorem each_chamber_removes_for_cause_from_the_organic_law :
     (cell.standard r124law).2.value?.map (·.remove.value?.map (·.any r124ousts))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 5.1 of the Organic Law lists the causes, and its article 5.2 has the President of the
 Congress declare the vacancy «en los casos de muerte, renuncia y expiración del plazo del
@@ -313,7 +313,7 @@ mandato», none of which removes a holder: the answer holds no other way, and no
 theorem no_way_to_remove_but_the_vote_of_both_chambers :
     (cell.standard r124late).2.value?.map (·.remove.value?.map (·.all r124ousts))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The second wording of article 2 keeps its paragraphs 1 and 4, and article 5 has one wording:
 the election, the ratification, the term and the removal on 26 March 1992 are those of the day
@@ -324,6 +324,6 @@ theorem second_wording_changes_only_who_proposes :
         Same.same a.appoint b.appoint && Same.same a.confirm b.confirm &&
           Same.same a.term b.term && Same.same a.remove b.remove))
       = some (some true) := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovOversightOmbudsman

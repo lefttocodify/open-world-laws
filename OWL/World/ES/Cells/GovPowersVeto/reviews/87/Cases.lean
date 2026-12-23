@@ -30,13 +30,13 @@ promulgará». The text gives the King a duty and no choice, for every law the C
 pass, so the King has no veto: the list of kinds is empty. -/
 theorem king_must_sanction_every_law :
     (cell.standard r87late).2.value?.map (·.kinds.value?) = some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 91 is in the Constitution's first wording, so the King has had no veto since the day
 the Constitution came into force. -/
 theorem no_veto_on_the_day_of_publication :
     (cell.standard r87first).2.value?.map (·.kinds.value?) = some (some []) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The one veto the Constitution names is the Senate's, in article 90.2, against a bill that the
 Congress has passed. It is a step in passing the law and not the head of state's, so the King has
@@ -55,7 +55,7 @@ theorem nothing_for_the_cortes_to_override :
       (.notApplicable "The King has no veto." [r87sanction])) = some true ∧
     (cell.standard r87late).2.value?.map (fun a => Same.same a.override
       (.notApplicable "The King has no veto." [r87sanction])) = some true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 91 gives the King «el plazo de quince días» to sanction. The text says fifteen days
 and does not say calendar or working days, and no provision in the mirror says how the
@@ -66,7 +66,7 @@ theorem fifteen_days_as_the_text_counts_them :
       some (some { count := 15, unit := .unqualifiedDay }) ∧
     (cell.standard r87late).2.value?.map (·.time.value?) =
       some (some { count := 15, unit := .unqualifiedDay }) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Where the Constitution means calendar days it says so: article 90.3 gives the Senate «veinte
 días naturales». Article 91 does not, so the fifteen days are not written as calendar days, nor
@@ -84,7 +84,7 @@ theorem fifteen_days_are_not_made_calendar_or_working_days :
 theorem veto_answer_leaves_nothing_open :
     isPartial (cell.standard r87first).2 = false ∧ humanPoints (cell.standard r87first).2 = [] ∧
     isPartial (cell.standard r87late).2 = false ∧ humanPoints (cell.standard r87late).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The final provision brings the Constitution into force on the day it is published, which the
 mirror dates 29 December 1978. The day before is outside what the cell covers, and the day itself
@@ -106,13 +106,13 @@ theorem later_wordings_leave_the_veto_answer_as_it_was :
     cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r87first ∧
     cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r87first ∧
     cell.standard r87late = cell.standard r87first := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The cell's rule turns on no fact of its own, so the answer in the cell's own terms is the
 answer to the standard question. -/
 theorem no_fact_of_the_cell_changes_the_veto_answer :
     cell.fire r87first {} = cell.standard r87first ∧
     cell.fire r87late {} = cell.standard r87late := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovPowersVeto

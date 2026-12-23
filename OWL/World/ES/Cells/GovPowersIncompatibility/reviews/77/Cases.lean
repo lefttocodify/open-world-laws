@@ -26,7 +26,7 @@ one person be a member of the Government and of the Cortes Generales. -/
 theorem member_of_the_government_may_sit_in_the_cortes :
     (cell.standard r77late).2.value?.map (·.ministerInLegislature.value?) =
       some (some .allowed) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No text makes a member of the Government sit in the Cortes Generales, and none bars it: the
 answer for that pair is neither `required` nor `barred`. -/
@@ -44,7 +44,7 @@ incompatible «con todo mandato representativo». A judge may not sit in the Cor
 theorem judge_may_not_sit_in_the_cortes :
     (cell.standard r77late).2.value?.map (·.judgeInLegislature.value?) =
       some (some .barred) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 127.1 bars a judge in active service from every other public office, and article
 159.4 makes a member of the Constitutional Court incompatible «con los cargos políticos o
@@ -52,7 +52,7 @@ administrativos». A judge may not be a member of the Government. -/
 theorem judge_may_not_be_a_member_of_the_government :
     (cell.standard r77late).2.value?.map (·.judgeInGovernment.value?) =
       some (some .barred) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The three answers hold from the first day. The eighth transitional provision applies the
 exception of article 70.1 b) for the members of the Government directly, even before an electoral
@@ -64,7 +64,7 @@ theorem three_pairs_on_the_day_of_publication :
       some (some .barred) ∧
     (cell.standard r77first).2.value?.map (·.judgeInGovernment.value?) =
       some (some .barred) := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The answer leaves nothing open: no gap, no missing fact and no point left to a person.
 Article 127.2 asks a law for a regime that secures «la total independencia» of the judges, but the
@@ -73,7 +73,7 @@ on that standard. -/
 theorem incompatibility_answer_leaves_nothing_open :
     isPartial (cell.standard r77first).2 = false ∧ humanPoints (cell.standard r77first).2 = [] ∧
     isPartial (cell.standard r77late).2 = false ∧ humanPoints (cell.standard r77late).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The final provision brings the Constitution into force on the day it is published, which the
 mirror dates 29 December 1978. The day before is outside what the cell covers, and the day itself
@@ -92,13 +92,13 @@ theorem later_wordings_leave_the_three_pairs_as_they_were :
     cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r77first ∧
     cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r77first ∧
     cell.standard r77late = cell.standard r77first := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The cell's rule turns on no fact of its own, so the answer in the cell's own terms is the
 answer to the standard question. -/
 theorem no_fact_of_the_cell_changes_the_three_pairs :
     cell.fire r77first {} = cell.standard r77first ∧
     cell.fire r77late {} = cell.standard r77late := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovPowersIncompatibility

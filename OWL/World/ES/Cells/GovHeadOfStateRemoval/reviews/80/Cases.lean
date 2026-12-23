@@ -81,7 +81,7 @@ theorem abdication_by_organic_law_is_not_a_delegated_removal :
 theorem removal_answer_leaves_nothing_open :
     isPartial (cell.standard r80first).2 = false ∧ humanPoints (cell.standard r80first).2 = [] ∧
     isPartial (cell.standard r80late).2 = false ∧ humanPoints (cell.standard r80late).2 = [] := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The final provision brings the Constitution into force on the day it is published, which the
 mirror dates 29 December 1978. The day before is outside what the cell covers, and the day itself
@@ -102,13 +102,13 @@ theorem later_wordings_leave_removal_as_it_was :
     cell.standard { year := 2024, month := 2, day := 17 } = cell.standard r80first ∧
     cell.standard { year := 2026, month := 5, day := 20 } = cell.standard r80first ∧
     cell.standard r80late = cell.standard r80first := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The cell's rule turns on no fact of its own, so the answer in the cell's own terms is the
 answer to the standard question. -/
 theorem no_fact_of_the_cell_changes_removal :
     cell.fire r80first {} = cell.standard r80first ∧
     cell.fire r80late {} = cell.standard r80late := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovHeadOfStateRemoval

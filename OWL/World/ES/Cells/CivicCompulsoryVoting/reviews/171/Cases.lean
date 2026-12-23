@@ -62,12 +62,12 @@ def r171last : Date := { year := 2026, month := 12, day := 31 }
 day before is outside it. -/
 theorem r171_day_before_the_constitution_is_outside :
     (cell.standard r171eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- The first day is inside the cell. -/
 theorem r171_first_day_of_the_constitution_is_inside :
     ((cell.standard r171first).1 == "outside-coverage") = false := by
-  decide
+  and_intros <;> rfl
 
 /-- Article 23.1 of the Constitution: «Los ciudadanos tienen el derecho a participar en los
 asuntos públicos, directamente o por medio de representantes, libremente elegidos en elecciones
@@ -76,38 +76,38 @@ Until the electoral law, elections followed earlier rules that the mirror does n
 the first day the cell answers that voting is voluntary or gives no answer. -/
 theorem r171_no_duty_on_the_first_day_where_the_cell_answers :
     r171unless r171first = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same on the last day before the Organic Law 5/1985. -/
 theorem r171_no_duty_on_20_june_1985_where_the_cell_answers :
     r171unless r171old = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The topic takes silence as a voluntary vote, citing the provision that gives the right to
 vote, which article 23.1 of the Constitution does: on the first day the cell does not answer
 that no written rule exists. -/
 theorem r171_first_day_is_not_silence :
     r171silent r171first = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 5 of the Organic Law 5/1985: «Nadie puede ser obligado o coaccionado bajo ningún
 pretexto en el ejercicio de su derecho de sufragio, ni a revelar su voto.» From the first day
 of that law voting is a right and not a duty. -/
 theorem r171_voting_is_voluntary_on_21_june_1985 :
     r171free r171law = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The second wordings of articles 2 and 146 of the Organic Law 5/1985 make no duty of the
 vote. Article 146.1 b) punishes those who press on voters «para que no usen de su derecho, lo
 ejerciten contra su voluntad o descubran el secreto de voto». -/
 theorem r171_voting_is_voluntary_on_30_january_2011 :
     r171free r171y2011 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The last day before the Workers' Statute of 2015. -/
 theorem r171_voting_is_voluntary_on_12_november_2015 :
     r171free r171before = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 37.3 d) of the Workers' Statute gives paid leave «para el cumplimiento de un deber
 inexcusable de carácter público y personal, comprendido el ejercicio del sufragio activo». It
@@ -115,23 +115,23 @@ gives the worker a leave and puts no duty on the voter, so the answer on its fir
 answer of the day before. -/
 theorem r171_leave_to_vote_makes_no_duty_on_13_november_2015 :
     r171free r171statute = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The last day of the first wording of article 3 of the Organic Law 5/1985. -/
 theorem r171_voting_is_voluntary_on_6_december_2018 :
     r171free r171y2018 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 3.2 of the Organic Law 5/1985, in the wording of 7 December 2018: «Toda persona
 podrá ejercer su derecho de sufragio activo, consciente, libre y voluntariamente, cualquiera
 que sea su forma de comunicarlo y con los medios de apoyo que requiera.» -/
 theorem r171_voting_is_voluntary_on_7_december_2018 :
     r171free r171free2018 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- At the end of 2026 voting is a right and not a duty. -/
 theorem r171_voting_is_voluntary_at_the_end_of_2026 :
     r171free r171last = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.CivicCompulsoryVoting

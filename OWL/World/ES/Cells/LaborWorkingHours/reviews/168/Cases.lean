@@ -99,39 +99,39 @@ def r168last : Date := { year := 2026, month := 12, day := 31 }
 the cell covers from that day. The day before is outside it. -/
 theorem r168_day_before_the_statute_is_outside :
     (cell.standard r168eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- The first day is inside the cell. -/
 theorem r168_first_day_of_the_statute_is_inside :
     ((cell.standard r168first).1 == "outside-coverage") = false := by
-  decide
+  and_intros <;> rfl
 
 /-- Article 34.1 of the Workers' Statute: «La duración máxima de la jornada ordinaria de trabajo
 será de cuarenta horas semanales de trabajo efectivo de promedio en cómputo anual.» The
 normal working time of the standard worker has forty hours a week. -/
 theorem r168_normal_time_is_forty_hours_a_week_on_the_first_day :
     r168on r168first r168adult (fun a => r168has r168forty a.normal) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 34.3: «El número de horas ordinarias de trabajo efectivo no podrá ser superior a
 nueve diarias», unless an agreement distributes the daily time otherwise. The normal working
 time has forty hours a week and, if the cell lists it, nine hours a day, and no other limit. -/
 theorem r168_normal_time_has_no_other_limit_on_the_first_day :
     r168on r168first r168adult (fun a => r168only r168forty r168nine a.normal) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 35.1: «Tendrán la consideración de horas extraordinarias aquellas horas de trabajo
 que se realicen sobre la duración máxima de la jornada ordinaria de trabajo, fijada de
 acuerdo con el artículo anterior.» Overtime starts beyond forty hours a week. -/
 theorem r168_overtime_starts_beyond_forty_hours_a_week_on_the_first_day :
     r168on r168first r168adult (fun a => r168has r168forty a.overtime) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The start of overtime has forty hours a week and, if the cell lists it, the nine ordinary
 hours a day, and nothing else. -/
 theorem r168_overtime_has_no_other_start_on_the_first_day :
     r168on r168first r168adult (fun a => r168only r168forty r168nine a.overtime) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 35.2: «El número de horas extraordinarias no podrá ser superior a ochenta al año».
 The standard worker may work overtime, so the most that worker may work is not the forty
@@ -139,50 +139,50 @@ hours a week and the nine hours a day of ordinary time alone. The case does not 
 maximum is. -/
 theorem r168_maximum_is_more_than_the_ordinary_limits_on_the_first_day :
     r168on r168first r168adult (fun a => r168more r168forty r168nine a.maximum) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The eight hours a day of articles 34.3 and 36.1 are for workers under 18 and for night
 workers. The maximum of the standard worker, where the cell lists it, has no eight hours a
 day. -/
 theorem r168_maximum_of_an_adult_by_day_has_no_eight_hours_on_the_first_day :
     r168on r168first r168adult (fun a => r168lacks r168eight a.maximum) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 34.3: «Los trabajadores menores de dieciocho años no podrán realizar más de ocho
 horas diarias de trabajo efectivo». Article 6.3: «Se prohíbe realizar horas extraordinarias
 a los menores de dieciocho años.» The maximum of a worker aged 17 has eight hours a day. -/
 theorem r168_worker_of_17_may_work_eight_hours_a_day_at_most_on_the_first_day :
     r168on r168first r168minor (fun a => r168has r168eight a.maximum) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The same for a worker aged 16, the youngest whom article 6.1 lets work. -/
 theorem r168_worker_of_16_may_work_eight_hours_a_day_at_most_on_the_first_day :
     r168on r168first r168young (fun a => r168has r168eight a.maximum) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A worker aged 17 does not get the answer of the standard worker: eight hours a day at most,
 and no overtime. -/
 theorem r168_worker_of_17_is_not_as_the_standard_worker_on_the_first_day :
     r168same r168first 17 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The limits of articles 6 and 34.3 are for workers «menores de dieciocho años». A worker aged
 18 gets the answer of the standard worker. -/
 theorem r168_worker_of_18_is_as_the_standard_worker_on_the_first_day :
     r168same r168first 18 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No provision read turns on a higher age. A worker aged 64 gets the answer of the standard
 worker. -/
 theorem r168_worker_of_64_is_as_the_standard_worker_on_the_first_day :
     r168same r168first 64 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 6.1: «Se prohíbe la admisión al trabajo a los menores de dieciséis años.» Whatever
 the cell answers for a child of 15, it is not the answer of the standard worker. -/
 theorem r168_child_of_15_is_not_as_the_standard_worker_on_the_first_day :
     r168same r168first 15 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 36.1: «La jornada de trabajo de los trabajadores nocturnos no podrá exceder de ocho
 horas diarias de promedio, en un periodo de referencia de quince días. Dichos trabajadores
@@ -190,66 +190,66 @@ no podrán realizar horas extraordinarias.» The maximum of a night worker has e
 day. -/
 theorem r168_night_worker_may_work_eight_hours_a_day_at_most_on_the_first_day :
     r168on r168first r168night (fun a => r168has r168eight a.maximum) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- A night worker does not get the answer of a worker by day. -/
 theorem r168_night_worker_is_not_as_the_standard_worker_on_the_first_day :
     Same.same (cell.fire r168first r168night).2 (cell.fire r168first r168adult).2 = false := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- No limit read turns on how many days a week the worker works. A worker aged 30 who works six
 days a week gets the answer of the standard worker. -/
 theorem r168_six_days_a_week_change_nothing_on_the_first_day :
     Same.same (cell.answer r168first { age := 30, daysPerWeek := 6 })
       (cell.answer r168first standardWorker) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The wording of 8 March 2019, which rewrites paragraph 8, leaves paragraphs 1 to 3 of article
 34 as they were, and articles 6, 35 and 36 have one wording. The standard worker gets the
 answer of the first day. -/
 theorem r168_wording_of_8_march_2019_changes_nothing :
     r168kept r168first r168y2019 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The wording of 13 March 2019, which rewrites paragraph 7 and adds paragraph 9 on the daily
 record, leaves paragraphs 1 to 3 of article 34 as they were, and articles 6, 35 and 36 have
 one wording. The standard worker gets the answer of the first day. -/
 theorem r168_wording_of_13_march_2019_changes_nothing :
     r168kept r168first r168record = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The wording of 30 June 2023, which rewrites paragraph 8, leaves paragraphs 1 to 3 of article
 34 as they were, and articles 6, 35 and 36 have one wording. The standard worker gets the
 answer of the first day. -/
 theorem r168_wording_of_30_june_2023_changes_nothing :
     r168kept r168first r168y2023 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The wording of 26 November 2026, which touches paragraph 8, leaves paragraphs 1 to 3 of
 article 34 as they were, and articles 6, 35 and 36 have one wording. The standard worker
 gets the answer of the first day. -/
 theorem r168_wording_of_26_november_2026_changes_nothing :
     r168kept r168first r168y2026 = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- At the end of 2026 the normal working time still has forty hours a week. -/
 theorem r168_normal_time_is_forty_hours_a_week_at_the_end_of_2026 :
     r168on r168last r168adult (fun a => r168has r168forty a.normal) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- At the end of 2026 overtime still starts beyond forty hours a week. -/
 theorem r168_overtime_starts_beyond_forty_hours_a_week_at_the_end_of_2026 :
     r168on r168last r168adult (fun a => r168has r168forty a.overtime) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- At the end of 2026 the maximum of a worker aged 17 still has eight hours a day. -/
 theorem r168_worker_of_17_may_work_eight_hours_a_day_at_most_at_the_end_of_2026 :
     r168on r168last r168minor (fun a => r168has r168eight a.maximum) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- At the end of 2026 the maximum of a night worker still has eight hours a day. -/
 theorem r168_night_worker_may_work_eight_hours_a_day_at_most_at_the_end_of_2026 :
     r168on r168last r168night (fun a => r168has r168eight a.maximum) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.LaborWorkingHours

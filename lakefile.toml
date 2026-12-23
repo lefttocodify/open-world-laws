@@ -16,9 +16,19 @@ name = "Topics"
 globs = ["OWL.Topics.+"]
 
 # One folder per jurisdiction, with its cells under Cells/.
+#
+# maxRecDepth is how deep Lean may recurse before it gives up, 512 unless a package
+# says otherwise. A case proved by `and_intros <;> rfl` that compares whole answers can
+# need more: three of Spain's stopped at 768 and pass at 1024. The lint lets no cell
+# raise it, so it is raised here, to leave room for longer answers. It is a limit, not
+# a cost: on 22 December 2026 the heaviest modules of cases took the same time and
+# memory at 1024, 2048, 4096 and 8192 (legislature selection, the heaviest that needs
+# it, 1.4 s and 0.6 GiB at each), a case that needs no more than 512 took the same as
+# at 512, and one too deep for 4096 stopped with Lean's own error, in about a second.
 [[lean_lib]]
 name = "World"
 globs = ["OWL.World.+"]
+leanOptions = { maxRecDepth = 4096 }
 
 # Questions asked across jurisdictions.
 [[lean_lib]]

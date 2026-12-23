@@ -112,12 +112,12 @@ def r157late : Date := { year := 2026, month := 12, day := 1 }
 /-- The Constitution was published on 29 December 1978; the day before is outside the cell. -/
 theorem r157_eve_of_the_constitution_is_before_the_cell :
     (cell.standard r157eve).1 = "outside-coverage" := by
-  decide
+  and_intros <;> rfl
 
 /-- The day the Constitution was published is inside the cell. -/
 theorem r157_day_of_the_constitution_is_inside_the_cell :
     ((cell.standard r157first).1 == "outside-coverage") = false := by
-  decide
+  and_intros <;> rfl
 
 /-- Article 68.1 of the Constitution: «El Congreso se compone de un mínimo de 300 y un máximo de
 400 Diputados, elegidos por sufragio universal, libre, igual, directo y secreto, en los
@@ -126,14 +126,14 @@ are not in the mirror. Where the cell lists the seats of the lower chamber on th
 the voters fill them all, and their number, where the cell gives it, is from 300 to 400. -/
 theorem r157_deputies_are_elected_by_the_voters_on_29_december_1978_where_listed :
     r157unless r157first r157early = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The Organic Law 5/1985 came into force the day after it was published. On 20 June 1985 the
 seats of the lower chamber, where the cell lists them, are filled by the voters, and their
 number, where the cell gives it, is still from 300 to 400. -/
 theorem r157_deputies_are_elected_by_the_voters_on_20_june_1985_where_listed :
     r157unless r157old r157early = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 162.1 of the Organic Law 5/1985: «El Congreso está formado por trescientos cincuenta
 Diputados.» Article 68.1 of the Constitution has them «elegidos por sufragio universal,
@@ -141,46 +141,46 @@ libre, igual, directo y secreto». From 21 June 1985 the lower chamber is 350 se
 the voters, and nothing else. -/
 theorem r157_congress_is_350_seats_filled_by_the_voters_on_21_june_1985 :
     r157on r157law r157lower = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 162 has one wording: 350 seats filled by the voters on 1 January 2000. -/
 theorem r157_congress_is_350_seats_filled_by_the_voters_on_1_january_2000 :
     r157on r157y2000 r157lower = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The second wording of article 69 of the Constitution is on the Senate: the lower chamber is
 the same on 20 May 2026. -/
 theorem r157_congress_is_350_seats_filled_by_the_voters_on_20_may_2026 :
     r157on r157y2026 r157lower = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The second wording of article 165 of the Organic Law 5/1985 is on the Senate: the lower
 chamber is the same on 3 July 2026. -/
 theorem r157_congress_is_350_seats_filled_by_the_voters_on_3_july_2026 :
     r157on r157islands r157lower = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- At the end of 2026 the lower chamber is 350 seats filled by the voters. -/
 theorem r157_congress_is_350_seats_filled_by_the_voters_at_the_end_of_2026 :
     r157on r157late r157lower = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 66.1 of the Constitution: the Cortes Generales «están formadas por el Congreso de
 los Diputados y el Senado». Where the cell answers on the first day, there is an upper
 chamber. -/
 theorem r157_two_chambers_on_29_december_1978_where_answered :
     r157unless r157first r157two = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- On 21 June 1985 there is an upper chamber. -/
 theorem r157_two_chambers_on_21_june_1985 :
     r157on r157law r157two = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 66 has one wording: at the end of 2026 there is an upper chamber. -/
 theorem r157_two_chambers_at_the_end_of_2026 :
     r157on r157late r157two = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 69.2 of the Constitution: «En cada provincia se elegirán cuatro Senadores por
 sufragio universal, libre, igual, directo y secreto por los votantes de cada una de ellas».
@@ -189,13 +189,13 @@ las circunscripciones provinciales, insulares y en Ceuta y Melilla». Where the 
 the seats of the upper chamber on 21 June 1985, some are filled by the voters. -/
 theorem r157_senators_of_the_provinces_are_elected_by_the_voters_on_21_june_1985_where_listed :
     r157on r157law (r157senate r157voted) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 69.2 is the same in the wording of 20 May 2026. Where the cell lists the seats of
 the upper chamber at the end of 2026, some are filled by the voters. -/
 theorem r157_senators_of_the_provinces_are_elected_by_the_voters_at_the_end_of_2026_where_listed :
     r157on r157late (r157senate r157voted) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 69.5 of the Constitution: «Las Comunidades Autónomas designarán además un Senador y
 otro más por cada millón de habitantes de su respectivo territorio. La designación
@@ -205,19 +205,19 @@ some are filled by the Comunidades Autónomas, whether it writes the designation
 election by a body or as an appointment. -/
 theorem r157_communities_fill_seats_of_the_senate_on_21_june_1985_where_listed :
     r157on r157law (r157senate (fun l => l.any r157regional)) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 69.5 is the same in the wording of 20 May 2026. -/
 theorem r157_communities_fill_seats_of_the_senate_on_20_may_2026_where_listed :
     r157on r157y2026 (r157senate (fun l => l.any r157regional)) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 165.4 of the Organic Law 5/1985, in both its wordings: «Las Comunidades Autónomas
 designan además un Senador y otro más para cada millón de habitantes de su respectivo
 territorio.» -/
 theorem r157_communities_fill_seats_of_the_senate_at_the_end_of_2026_where_listed :
     r157on r157late (r157senate (fun l => l.any r157regional)) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 69 of the Constitution knows two kinds of Senator: those elected by the voters of
 the provinces, the islands, Ceuta and Melilla, and those that the Comunidades Autónomas
@@ -226,19 +226,19 @@ the Constitution by 15 June 1981. Where the cell lists the seats of the upper ch
 January 1982, each is of one of the two kinds. -/
 theorem r157_no_other_kind_of_senator_on_1_january_1982_where_listed :
     r157unless r157y1982 (r157senate r157kinds) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Where the cell lists the seats of the upper chamber on 21 June 1985, each is filled by the
 voters or by the Comunidades Autónomas. -/
 theorem r157_no_other_kind_of_senator_on_21_june_1985_where_listed :
     r157on r157law (r157senate r157kinds) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Where the cell lists the seats of the upper chamber at the end of 2026, each is filled by
 the voters or by the Comunidades Autónomas. -/
 theorem r157_no_other_kind_of_senator_at_the_end_of_2026_where_listed :
     r157on r157late (r157senate r157kinds) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- Article 69.5 of the Constitution gives each Comunidad Autónoma «un Senador y otro más por
 cada millón de habitantes de su respectivo territorio», so the number of designated Senators
@@ -246,12 +246,12 @@ moves with the population. Where the cell gives the seats that the Comunidades A
 fill as a size on 21 June 1985, the size is not one exact number. -/
 theorem r157_designated_senators_are_no_exact_number_on_21_june_1985 :
     r157on r157law (r157senate r157loose) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 /-- The wordings of 2026 keep the Senators that the Comunidades Autónomas designate: their seats
 are still not one exact number. -/
 theorem r157_designated_senators_are_no_exact_number_on_3_july_2026 :
     r157on r157islands (r157senate r157loose) = true := by
-  decide +kernel
+  and_intros <;> rfl
 
 end OWL.World.ES.Cells.GovLegislatureSelection
