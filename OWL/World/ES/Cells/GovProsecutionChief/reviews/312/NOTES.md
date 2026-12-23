@@ -59,3 +59,69 @@ The searches of the mirror, in `ES` at `73bd99dad123`:
 Thirty-one cases were written from the text alone, before the encoding was read: the day before the cell; the first day and the last day of the Statute of 1926; the appointment, the term, the removal and the two kinds of instruction in 1982, on each side of 11 October 2007, and in 2026; the two holders apart; a council past its term; and the bar of 2024.
 
 Before the commit that holds them, the cases were type-checked against an empty stand-in cell, with the cell's `Local` module built and nothing else of the cell.
+
+## After the encoding was read
+
+All thirty-one cases hold, and they are in `Cases.lean` as they were written.
+
+Where the reader had left a point open, the cell answers so:
+
+- The Congress hearing of article 29.2 is not a step: a committee hears the candidate and does not vote.
+- The limit is one mandate in a lifetime, `.total 1`. The cell's notes rest it on Core's meaning of `total` and on the second paragraph of the ninth transitional provision, which would have nothing to save if article 31.2 barred only the mandate that follows the last.
+- From 11 October 2007 the removal is the Council of Ministers' decision alone, and the King is not a step.
+- Until 10 October 2007 the Government's proposal to dismiss is a step, an `initiative`, before the council's hearing and the King's decision.
+- The absence of a term until 2007 is `noRule`, on the searches.
+- The Minister's decision of article 28 is not an instruction.
+
+The reader finds each of these supported by the text. The cell also gives an order to its two exceptions: the holder of 11 October 2007 who had held the office for less than two years is answered as the holder kept on. The reader wrote no case for that holder.
+
+The earlier review, 129, was read after the cases. It raised the foreign-policy guidelines of article 13.3, in the wording of 11 October 2007, and the cell's notes now answer it: they frame the work of the Technical Secretariat and are not addressed to the Fiscal General. The reader had read article 13 before the cases and had not listed those words as an open point. Read again, they give the Government no instruction to the holder in terms, and the notes' reading stands.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+None of the author's: every snapshot the cell cites is in the reader's list. Twenty-six of the reader's; `review.toml` says why each does not change the answer. The cell's notes name most of them.
+
+## Citations
+
+Each of the cell's sixteen quotes was searched for in its snapshot at the pinned commit, with runs of white space taken as one space. Each is there, and no snapshot is a marker. Each quote supports what rests on it:
+
+- `a124` and `a124law`, article 124 of the Constitution: the proposal, the hearing, the appointment, and the law that sets the rest.
+- `s29`, article 29.1 of 1982: the appointment and the dismissal, both by the King, on the Government's proposal, with the council heard.
+- `s29y2007` and `s29hearing`, article 29 of 2007: the appointment, and the candidate's appearance before a committee.
+- `s31term`, `s31causes`, `s31renew` and `s31council`, article 31 of 2007: the four years, the causes, the bar on renewal with its exception, and who finds the causes.
+- `t9first` and `t9`, the ninth transitional provision: the holder kept on, and the earlier holders.
+- `s55`, `s8`, `s8resolve`, `s11` and `s11y2007`: requests that the Fiscal General resolves, and no orders from outside the service.
+
+## Classes
+
+- A holder of less than two years, article 31.2: `under-two-years`.
+- The holder of 11 October 2007, ninth transitional provision, first paragraph: `kept-on-in-2007`.
+- A person who held the office before that day, second paragraph: the general branch. That person may serve one mandate of article 31, as anyone may, and the notes list the class.
+- A person who held a political post in the five years before, from 6 August 2024: who is eligible, which the topic does not ask. The notes say so.
+- A member of the prosecution career, and a council past its term: no different answer.
+
+Every class the reader found has a branch, or gets the general branch's answer, or is outside the question.
+
+## Points for a maintainer to judge
+
+None.
+
+## Points the cell's notes could say
+
+- Article 599.1, 2.ª, of the Judiciary Act, in its wordings from 30 June 2013, gives the council's plenary «la emisión del informe previo sobre el nombramiento del Fiscal General del Estado». The notes list what the search for `Fiscal General del Estado` found and do not name it. It is the hearing that the cell already has.
+
+## The mutation check
+
+`owl review --mutants`, the default run, found nine places to change and made eight changes. All eight were caught.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The Statute of 21 June 1926, which the mirror does not hold. The cell's gap names it.
+- The regulation of the service and the Organic Law 4/1987 that article 22 names, which the mirror does not hold.
+- The days on which the wordings of the Organic Statute came into force, beyond the mirror's record.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Opus 5.6: two models of one family, and where they agree, the agreement of two models of one family is weaker evidence than that of two families.
