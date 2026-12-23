@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "ES:tax.corporate-income-rate",
-  "level": "L1",
+  "level": "L2",
   "revision": 3,
   "texts_commit": "73bd99dad123dbd89fe7a1c2d86afb477cf11186",
-  "last_checked": "2026-12-18T00:54:42Z",
+  "last_checked": "2026-12-23T09:33:25Z",
   "review_due": null,
   "revisions": [
     {
@@ -198,7 +198,7 @@
       "commit": "f8d5f0855b1d4a0b3aa6fcb6ea5422f4157ebaa8",
       "merged_at": "2026-12-18T00:54:42Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": "The standard company's answer does not change in any version, and neither does the answer of any company of the kinds the cell encoded before: a check over every combination of the facts at twelve dates, from 1 January 2015 to 1 January 2030, found the same branch and outcome for each, and no two exceptions applying at once.\n\nThese answers change, each from the general branch or a branch by size, because the cell now encodes the class:\n\n| Days | Company | Before | After |\n| --- | --- | --- | --- |\n| 2015 | protected cooperative (`cooperative`) | 28 per cent, or letter j) or k) | 20 per cent, `protected-cooperative`; with letter k), undetermined |\n| 2016 to 2024 | protected cooperative | 25 per cent, and 23 under 1 million euros from 2023 | 20 per cent, `protected-cooperative` |\n| from 2025 | protected cooperative | the general rate or the rates by size | 12 per cent if new; from 2027 the scale of 14 and 17 per cent under 1 million euros; from 2029 17 per cent of article 101; otherwise undetermined, `human` |\n| 2015 to 2024 | new protected cooperative, credit cooperative or rural bank | 15 per cent | undetermined, `human` |\n| 2015 | credit cooperative or rural bank (`creditCooperative`) | 28 per cent, or letter j) or k) | 25 per cent, `credit-cooperative`; of article 101 or new, undetermined |\n| every version | protected credit cooperative (`protectedCredit`) | the general rate or the rates by size | undetermined, `human` |\n| every version | entity of the Law 49/2002 (`charity`) | the general rate or the rates by size | 10 per cent, `law-49-2002` |\n| every version | investment company or fund (`investment`) | the general rate or the rates by size | 1 per cent, `one-per-cent` |\n| every version | pension fund (`pension`) | the general rate or the rates by size | 0 per cent, `pension-fund` |\n| 2015 | storage company (`storage`) | 28 per cent, or letter j) or k) | 25 per cent, `hydrocarbon-storage` |\n| 2023 and 2024 | storage company under 1 million euros | 23 per cent | 25 per cent, `hydrocarbon-storage` |\n| from 2025 | storage company under 1 million euros or of article 101 | the rates by size | undetermined, `human` |\n| every version | new storage company | 15 per cent | undetermined, `human` |\n| 2015 | kind of letter i) 1.º, 2.º, 4.º to 8.º (`letterI`) | 28 per cent, or letter j) or k) | 25 per cent, `letter-i`; new or of article 101, undetermined |\n| 2015 | community that owns common woodland (`woodland`) | 28 per cent, or letter j) or k) | 25 per cent, `letter-i`; new or of article 101, undetermined |\n| from 2016 | new community that owns common woodland | 15 per cent | undetermined, `human` |\n| from 2025 | community that owns common woodland under 1 million euros or of article 101 | the rates by size | undetermined, `human` |\n| 2015 | shipping company in the tonnage regime (`shipping`) | 28 per cent, or letter j) or k), or 15 if new | 28 per cent, `tonnage-regime` |\n| from 2016 | new shipping company | 15 per cent | the general rate of its year, `tonnage-regime`: 25 per cent, 23 under 1 million euros in 2023 and 2024, and from 2025 undetermined under 1 million euros |\n| from 2025 | shipping company of article 101 | 24 to 20 per cent by year | 25 per cent, `tonnage-regime` |\n| from 2025 | shipping company under 1 million euros | the scale | undetermined, `human` |\n| every version | tax group with a credit institution (`creditGroup`) | the general rate or the rates by size | 30 per cent, `credit-group` |\n| every version | entity exempt under article 9.1, in income attribution, or a grouping on its members' part | the general rate or the rates by size | not applicable |\n| every version | company set up in 2013 or 2014, or under the reduced rate for jobs | 15 per cent or the general rate | undetermined, `gap` |\n| every version | other cooperative, especially protected cooperative, SOCIMI, political party, or entity under another law or a treaty | the general rate or the rates by size | undetermined, `gap` |\n| 2015 | company of letter k) of a kind of article 29.2 to 29.5 | 25 per cent | undetermined, `human` |\n\nSave where the table says, the credit cooperatives and rural banks, the communities that own common woodland and the shipping companies keep from 2016 the figures they had, now under their own branches.",
       "sources": [
         {
@@ -496,6 +496,20 @@
       "model": "Claude Opus 5.5",
       "date": "2026-12-18",
       "withdrawn": null
+    },
+    {
+      "role": "second-model",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "0b43866842d9879d3ea4d7ab3525d28beddf7ad7",
+      "agent": "Claude Code",
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-23",
+      "withdrawn": null,
+      "raises": true
     }
   ],
   "disputes": [],
