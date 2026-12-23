@@ -11,7 +11,6 @@ commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -374,3 +373,297 @@ jurisdiction = "ES"
 provision = "boe-a-1992-25817/disposicion-transitoria-segunda"
 version = "1992-11-22"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-44"
+version = "1980-02-01"
+found_by = "author"
+why = "The acts of the council's organs take effect at once, which the cell cites for the empty confirmation. The reader had read it, and its cases of 1982 pin no confirmation."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "1994-12-09"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on the proposal to the Tribunal Supremo."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "2002-05-07"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on the proposal to the Tribunal Supremo."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscatorce"
+version = "1994-12-09"
+found_by = "author"
+why = "A later wording of an article the reader listed: the council still names the board of the tests."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscatorce"
+version = "2000-12-24"
+found_by = "author"
+why = "A later wording of an article the reader listed: the council still names the board of the tests."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscatorce"
+version = "2015-10-01"
+found_by = "author"
+why = "A later wording of an article the reader listed: the council still names the board of the tests."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "1994-12-09"
+found_by = "author"
+why = "A later wording of an article the reader listed: the council still names the board of the open examination."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuarentaycinco"
+version = "1985-07-03"
+found_by = "author"
+why = "The merit asked of the lawyers and jurists of the Tribunal Supremo, whom article 343, which the reader listed, already gives their seats."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuarentaycinco"
+version = "1994-12-09"
+found_by = "author"
+why = "The same rule in a later wording; it changes no part of the appointment."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuarentaytres"
+version = "1994-12-09"
+found_by = "author"
+why = "A later wording of an article the reader listed; it changes the years of service asked for."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdos"
+version = "1985-07-03"
+found_by = "author"
+why = "Who may sit the examination. The reader had read it, and found the open examination in article 301."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdos"
+version = "1994-12-09"
+found_by = "author"
+why = "The same rule in a later wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdos"
+version = "2004-01-15"
+found_by = "author"
+why = "The same rule in a later wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosonce"
+version = "2004-01-15"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same four vacancies."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosonce"
+version = "2015-10-01"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same four vacancies."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "2000-12-24"
+found_by = "author"
+why = "The Selection Commission calls the examination. The reader listed articles 304 and 305 of the same day, by which it names the board."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosseis"
+version = "2004-01-15"
+found_by = "author"
+why = "The same rule in a later wording."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "1994-12-09"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same sentence on the appointment."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2004-01-15"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same sentence on the appointment."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientossiete"
+version = "2019-01-18"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same sentence on the appointment."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostrece"
+version = "1994-12-09"
+found_by = "author"
+why = "A later wording of an article the reader listed: the council calls the jurists' competition and the board of the open examination decides it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostrece"
+version = "2015-10-01"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on who calls the competition."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreinta"
+version = "1994-12-09"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on the assembly's three names."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreinta"
+version = "2000-12-24"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on the assembly's three names."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreinta"
+version = "2003-07-11"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on the assembly's three names."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreinta"
+version = "2009-11-05"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on the assembly's three names."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientostreinta"
+version = "2019-01-18"
+found_by = "author"
+why = "A later wording of an article the reader listed, with the same words on the assembly's three names."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "2000-12-24"
+found_by = "author"
+why = "A later wording of an article the reader listed: entry is still by the open examination."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosuno"
+version = "2015-10-01"
+found_by = "author"
+why = "A later wording of an article the reader listed: entry is still by the open examination."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-31"
+version = "1980-02-01"
+found_by = "reviewer"
+why = "The plenary decides separation, in the cases the law sets. The cell's notes quote it and leave removal a gap, since the file before the decision is in the earlier laws."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-35"
+version = "1980-02-01"
+found_by = "reviewer"
+why = "Which organ of the council decides a regulated appointment. The cell's notes say that it does not change who the actor is."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientotreintayuno"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "Which organ of the council decides a regulated appointment; the actor is the council in either case."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aq"
+version = "2022-07-29"
+found_by = "reviewer"
+why = "The later wording adds the proposal for the Constitutional Court and keeps the rest. The cell's notes say that it needs no version."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossetenta"
+version = "2013-06-30"
+found_by = "reviewer"
+why = "What makes the council be in office past its term, which the cell takes as a fact of the question."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientosdos"
+version = "2019-01-18"
+found_by = "reviewer"
+why = "Which organ of the council decides a regulated appointment; the actor is the council in either case."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aseiscientostreinta"
+version = "2013-06-30"
+found_by = "reviewer"
+why = "The simple majority of every agreement. The cell's notes name it, and the cell leaves the vote for the Tribunal Supremo a gap in those years, for the council's regulation."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscinco"
+version = "2000-12-24"
+found_by = "reviewer"
+why = "Who sits on the Selection Commission. The cell's notes give it as the reason why the commission is written as another actor."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuarentaycuatrobis"
+version = "2015-10-01"
+found_by = "reviewer"
+why = "The seats of the Sala de lo Militar, which the cell leaves out as a specialised court, as the topic does."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientoscuatro"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "Who sits on the board of the open examination, which changes no step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosdoce"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "What the tests for Magistrado are; the cell cites articles 311 and 314 for the same tests."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/atrescientosochentayseis"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "Sixty-five years. The cell gives the ages of the transitional schedule in its place, and its notes say why."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1992-25817/disposicion-transitoria-segunda"
+version = "1992-11-22"
+found_by = "reviewer"
+why = "Those already sixty-eight on 22 November 1992 are outside the new age. The cell's notes say it, and it is no answer for a judge who enters."

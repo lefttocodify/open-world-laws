@@ -56,3 +56,78 @@ The searches of the mirror, in `ES` at `73bd99dad123`:
 Thirty-seven cases were written from the text alone, before the encoding was read: the day before the cell; the first day, 1980 and 1982, when the earlier law governs; the standard judge in 1985 and 2026; the tests called before the Act; removal; each age of retirement and each day it changes; each way to the post but two that differ only by their day; the council's three fifths, of all and of those present; and a council past its term on each side of 31 March 2021.
 
 Before the commit that holds them, the cases were type-checked against an empty stand-in cell, with the cell's `Local` module built and nothing else of the cell.
+
+## After the encoding was read
+
+All thirty-seven cases hold, and they are in `Cases.lean` as they were written.
+
+Where the reader had left a point open, the cell answers so:
+
+- The examination is the council's until 23 December 2000, since the council names the board, and then the Selection Commission's, which calls it. The course at the school is not a step.
+- The age is seventy from 3 July 1985, sixty-nine in 1987, sixty-eight in 1988, a gap in January and February 1989, and sixty-eight from 1 March 1989 to 21 November 1992. From 1 October 2015 it is seventy-two, since the judge's request binds the council; the notes say that a judge who does not ask leaves at seventy.
+- A removal has the reports of the prosecution and of the governing chamber as two consultations, then the council's decision. Until 2 July 1985 it is a gap.
+- A council past its term appoints those who pass the examination as any council does.
+
+## Mismatches
+
+None.
+
+## Provisions that only one side found
+
+Twenty-nine of the author's and thirteen of the reader's; `review.toml` says why each does not change the answer. Most of the author's are other wordings of articles that the reader listed.
+
+## Citations
+
+Each of the cell's 111 quotes was searched for in its snapshot at the pinned commit, with runs of white space taken as one space. Each is there, and no snapshot is a marker. The snapshots of the Organic Law 1/1980 have the status `repealed`, as they should for a law that ended on 2 July 1985. Each quote supports what rests on it:
+
+- Articles 117 and 122 of the Constitution: a judge leaves only for a cause of the law, and the organic law sets the rest.
+- Articles 43 and 44 of the Organic Law 1/1980 and its second, sixth and seventh transitional provisions: the council's appointment, the King's Real Despacho, the plenary's choice for the Tribunal Supremo, and the earlier laws for the rest.
+- Articles 301, 302, 304 to 307 and 634 of the Judiciary Act: the open examination and the council's order. Articles 311, 313, 314 and 316: the routes to Magistrado and the King's Real Decreto. Articles 326, 343, 345, 127, 599 and 630: the Tribunal Supremo. Articles 330 and 331: the assembly's list. Articles 323, 380, 381, 387 and 388: rehabilitation.
+- Articles 378, 379 and 388: removal for a cause. Article 386, transitional provisions 28 and 36 and the Organic Law 7/1988: the ages.
+- Article 570 bis: a council past its term.
+
+## Classes
+
+- A Juez by the open examination, article 301: the general branch, `juez`.
+- A jurist who enters as Juez, article 301.2 of 1985 and 301.3 of 1994 to 2003: the general branch. The cell writes a competition decided by a board as an examination here and for the jurists who enter as Magistrado, so the steps are the same, and its notes list this class.
+- A person with a disability, article 301.8: the text gives this class no different answer.
+- A Juez promoted by seniority, article 311.1: `seniority`. By the tests, with those in commercial law from 5 November 2009 and those on violence against women from 18 January 2019: `tests`.
+- A prosecutor who enters by the tests, article 311.2, from 9 December 1994 and more widely from 18 January 2019: `prosecutors`.
+- A jurist who enters as Magistrado, articles 311.1 and 313: `jurists`.
+- A Magistrado of the Tribunal Supremo, articles 127, 326, 343 and 630: `supreme-court`. From 31 March 2021 with a council past its term, article 570 bis: `lapsed-supreme-court`.
+- A Magistrado of the Sala de lo Militar, article 344 bis: left out as a specialised court, as version 1 of the topic does.
+- A jurist from an assembly's list, article 330: `assembly-list`, and `lapsed-assembly-list` with a council past its term, with a `human` blocker.
+- A former judge who asks to come back, articles 323, 380, 381 and 387.3: `rehabilitation`, and `lapsed-rehabilitation` with a council past its term, with a `human` blocker.
+- One who comes by tests called before the Act, transitional provision 33: `called-before-1985`.
+- Before the first council, sixth transitional provision of the Organic Law 1/1980: `before-the-council`. A Magistrado under that law, articles 31 and 43 and the second transitional provision: `magistrate` and `supreme-court`.
+- Those already sixty-eight on 22 November 1992, second transitional provision of `boe-a-1992-25817`: no answer for a judge who enters, and the notes name them.
+
+Every class the reader found has a branch, or gets the general branch's answer, or is one the topic leaves out.
+
+## Points for a maintainer to judge
+
+- Whether a council past its term may appoint a Juez who passed the examination. Article 560.1 sets apart the proposal of the appointment of Jueces and Magistrados, its 2.ª, and the part in their selection, its 6.ª. The list of article 570 bis.1 repeats the second and leaves out the first. The cell leaves a jurist from an assembly's list to a person, on whether that proposal is part of the selection, and answers the Juez with no blocker. Its notes say that the list leaves the council «la selección de Jueces y Magistrados», and do not speak of article 560.1, 2.ª. The appointment of a Juez is regulated, with no choice left to the council, which may be the reason for the difference; the text does not say so.
+- Who puts names before the plenary for the Tribunal Supremo from 30 December 2004 to 5 March 2010. The cell answers that no rule says it. Article 125.4 lets the council's President put to the plenary «cuantas propuestas considere oportunas en materias de la competencia del Pleno». It is a rule for every matter, as the rule on every agreement's majority is, so the answer may stand; the searches do not find it, and the notes do not name it.
+
+## Points the cell's notes could say
+
+- Search 22 gives article 125.5, in the wording of 7 May 2002, to the Comisión Permanente. Article 125 lists the functions of the council's President.
+
+## The mutation check
+
+`owl review --mutants`, the default run, found 96 places to change and made eight changes. Three were caught and five survived. All five are in `serves`, the definition that gives the age to every class but the standard judge; the general branch writes its own ages. No case asks a class for its age on those days, the author's or a reader's: the reader's one case on a class's age is of 5 November 2009. At each place the reader compared the figure with the text, and the text has the cell's figure:
+
+- Line 1029, sixty-nine in 1987: transitional provision 28, «Durante 1987, los que vayan cumpliendo sesenta y nueve años.»
+- Line 1031, sixty-eight in 1988: the same, «Durante 1988, los que vayan cumpliendo sesenta y ocho años.»
+- Line 1035, sixty-eight from 1 March 1989: the Organic Law 7/1988, first additional provision, «a medida que vaya cumpliendo sesenta y ocho años de edad».
+- Line 1037, seventy from 22 November 1992: article 386.1, «al cumplir la edad de setenta años».
+- Line 1039, seventy-two from 24 December 2000: transitional provision 36, «se fija en los setenta y dos años».
+
+The provisions speak of Magistrados del Tribunal Supremo, Magistrados and Jueces, or of Jueces and Magistrados, so the ages are the same for every class. A later amendment of the cell could add a case for each.
+
+## Not checked
+
+- The quotes against the official edition of the Boletín Oficial del Estado. The mirror's snapshots are cut from the consolidated texts, and each says `authentic: false`.
+- The laws in force before 3 July 1985 other than the Organic Law 1/1980, and the council's Reglamento 1/2010 (BOE-A-2010-3608), which the mirror does not hold. The gaps of the cell name them.
+- The laws that made the later wordings of the Judiciary Act and that the mirror does not hold, for transitional rules of their own.
+- Whether the reading is independent of the author's beyond what this file says. The cell was written with Claude Opus 5.5 and read with Claude Opus 5.6: two models of one family, and where they agree, the agreement of two models of one family is weaker evidence than that of two families.
