@@ -1,0 +1,10 @@
+# Cuba's state-religion cell. The Constitution of 2019, articles 15, 42, 57 and 80;
+# the Ley Electoral, Ley 127/2019, articles 11 and 25; Ley 132/2019 on the municipal
+# assemblies, article 14; and Ley 140/2021 on the courts, articles 59, 60 and 124.
+schema = "cell-toml/1"
+id = "CU:gov.state-religion"
+topic = "gov.state-religion"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
