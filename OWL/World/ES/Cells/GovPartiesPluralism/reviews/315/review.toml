@@ -1,0 +1,701 @@
+# Review 315 of Spain's party pluralism cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:gov.parties.pluralism"
+assignment = 315
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "adfee02fb1514f68989b5e8c2deb7768d2214522"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-6"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-22"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-55"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-127"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-1"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-2"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-3"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-4"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-5"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-6"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/disposicion-final-primera"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/disposicion-final-segunda"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/disposicion-transitoria"
+version = "1978-12-09"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-10"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-10"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2011-01-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-12-bis"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-12"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-1"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-1"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-2"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-3"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-3"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-4"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-4"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-5"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2024-08-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-8"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-8"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-9"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-9"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-transitoria-unica"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "1996-05-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2004-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2010-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2015-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "1996-05-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2000-02-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2004-10-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2010-12-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2015-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2021-06-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-520"
+version = "1996-05-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-22"
+version = "1981-06-06"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "1985-06-21"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2002-06-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2011-01-30"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-4"
+version = "1978-12-09"
+found_by = "reviewer"
+why = "Democratic principles in how a party is organised, before 29 June 2002. The cell's notes say why this is no required ideology."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-6"
+version = "1978-12-09"
+found_by = "reviewer"
+why = "Public money for parties, which no kind of the checklist covers."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/disposicion-final-primera"
+version = "1978-12-09"
+found_by = "reviewer"
+why = "The day the law came into force, before the cell's first day."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/disposicion-final-segunda"
+version = "1978-12-09"
+found_by = "reviewer"
+why = "What it repeals of the Law 21/1976. The articles left are not in the mirror."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/disposicion-transitoria"
+version = "1978-12-09"
+found_by = "reviewer"
+why = "Parties registered earlier keep their personality, with no other answer for them."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "The states of alarm, exception and siege, with nothing on parties. The cell's emergency searches name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-127"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Who may not join a party, not what a party may be. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-55"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "The rights that may be suspended, without parties or associations. The cell's emergency searches name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1981-12774/articulo-22"
+version = "1981-06-06"
+found_by = "reviewer"
+why = "Parties' own meetings are protected. The cell's notes quote it for the kind it searched."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "Who presents candidates, not what a party may be. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "Who presents candidates, not what a party may be. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-44"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "Who presents candidates, not what a party may be. The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "1996-05-24"
+found_by = "reviewer"
+why = "The measures a criminal court may add. The kind on dissolution is found without it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2004-10-01"
+found_by = "reviewer"
+why = "The measures a criminal court may add. The kind on dissolution is found without it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2010-12-23"
+found_by = "reviewer"
+why = "The measures a criminal court may add. The kind on dissolution is found without it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-129"
+version = "2015-07-01"
+found_by = "reviewer"
+why = "The measures a criminal court may add. The kind on dissolution is found without it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2004-10-01"
+found_by = "reviewer"
+why = "This wording leaves the kind of banned parties found and narrowing. The cell cites the wording in force on each version's first day, and its notes give the others."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2015-07-01"
+found_by = "reviewer"
+why = "This wording leaves the kind of banned parties found and narrowing. The cell cites the wording in force on each version's first day, and its notes give the others."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-515"
+version = "2021-06-25"
+found_by = "reviewer"
+why = "This wording leaves the kind of banned parties found and narrowing. The cell cites the wording in force on each version's first day, and its notes give the others."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1995-25444/articulo-520"
+version = "1996-05-24"
+found_by = "reviewer"
+why = "Courts dissolve an unlawful association. The kind on dissolution is found without it, and the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "Who asks for the dissolution and how. The grounds are in article 10."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-11"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "Who asks for the dissolution and how. The grounds are in article 10."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-4"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "How the register works in 2002. The kind on registration is found on articles 2 and 3."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-5"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "How the Ministry examines a request to register. The kind on registration is found on articles 2 and 3."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "Democratic principles and respect for the law. The cell's notes say why this is no required ideology."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-6"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "Democratic principles and respect for the law. The cell's notes say why this is no required ideology."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "Internal democracy, which is a ground of article 10.2 b). The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "Internal democracy, which is a ground of article 10.2 b). The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-7"
+version = "2024-08-22"
+found_by = "reviewer"
+why = "Internal democracy, which is a ground of article 10.2 b). The cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-8"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "The members' rights and duties. A breach is a ground of article 10.2 b), which the cell cites."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/articulo-8"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "The members' rights and duties. A breach is a ground of article 10.2 b), which the cell cites."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "It repeals the Law 54/1978. The cell's notes quote it for the version before 2002."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-derogatoria-unica"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "It repeals the Law 54/1978. The cell's notes quote it for the version before 2002."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-2002-12756/disposicion-transitoria-unica"
+version = "2002-06-29"
+found_by = "reviewer"
+why = "Parties registered earlier keep their personality, with no other answer for them."
+
+[[mismatches]]
+case = "r315_several_parties_from_the_first_day"
+statement = "r315says r315first (fun a => a.headline.value? == some .several) = true"
+date = "1978-12-29"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Withdrawn by the maintainer's decision. Until 5 June 1981 the Law 45/1959 on public order was partly in force. The mirror does not hold it, and the checklist has no way to say that a law in force was not read, so the whole answer stays a gap for it on this day. The cell's gap also named the Law 54/1978, which the mirror holds, and the amendment takes that name out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-6"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "r315_the_law_of_1978_leaves_several_parties"
+statement = "r315says r315first (fun a => a.effective.value? == some .several) = true"
+date = "1978-12-29"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Withdrawn by the maintainer's decision. Until 5 June 1981 the Law 45/1959 on public order was partly in force. The mirror does not hold it, and the checklist has no way to say that a law in force was not read, so the whole answer stays a gap for it on this day. The cell's gap also named the Law 54/1978, which the mirror holds, and the amendment takes that name out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-1"
+version = "1978-12-09"
+language = "es"
+
+[[mismatches]]
+case = "r315_dissolution_has_grounds_from_the_first_day"
+statement = "r315found r315first .dissolutionGrounds = true"
+date = "1978-12-29"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Withdrawn by the maintainer's decision. Until 5 June 1981 the Law 45/1959 on public order was partly in force. The mirror does not hold it, and the checklist has no way to say that a law in force was not read, so the whole answer stays a gap for it on this day. The cell's gap also named the Law 54/1978, which the mirror holds, and the amendment takes that name out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-5"
+version = "1978-12-09"
+language = "es"
+
+[[mismatches]]
+case = "r315_some_kinds_are_banned_from_the_first_day"
+statement = "r315found r315first .bannedKinds = true"
+date = "1978-12-29"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Withdrawn by the maintainer's decision. Until 5 June 1981 the Law 45/1959 on public order was partly in force. The mirror does not hold it, and the checklist has no way to say that a law in force was not read, so the whole answer stays a gap for it on this day. The cell's gap also named the Law 54/1978, which the mirror holds, and the amendment takes that name out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-22"
+version = "1978-12-29"
+language = "es"
+
+[[mismatches]]
+case = "r315_a_party_is_registered_from_the_first_day"
+statement = "r315found r315first .registrationThreshold = true"
+date = "1978-12-29"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Withdrawn by the maintainer's decision. Until 5 June 1981 the Law 45/1959 on public order was partly in force. The mirror does not hold it, and the checklist has no way to say that a law in force was not read, so the whole answer stays a gap for it on this day. The cell's gap also named the Law 54/1978, which the mirror holds, and the amendment takes that name out."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-2"
+version = "1978-12-09"
+language = "es"
+
+[[mismatches]]
+case = "r315_several_parties_on_28_june_2002"
+statement = "r315says r315oldLast (fun a => a.effective.value? == some .several) = true"
+date = "2002-06-28"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "fixed"
+reason = "The cell left the whole answer a gap until 28 June 2002, for the Law 54/1978 among others, which it said the mirror did not hold. The mirror holds that law, and pull request 336 answers from it from 6 June 1981."
+pull_request = 336
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-1"
+version = "1978-12-09"
+language = "es"
+
+[[mismatches]]
+case = "r315_dissolution_has_grounds_on_28_june_2002"
+statement = "r315found r315oldLast .dissolutionGrounds = true"
+date = "2002-06-28"
+facts = "{}"
+expected = "true"
+answered = "false"
+ending = "fixed"
+reason = "The cell left the whole answer a gap until 28 June 2002, for the Law 54/1978 among others, which it said the mirror did not hold. The mirror holds that law, and pull request 336 answers from it from 6 June 1981."
+pull_request = 336
+
+[mismatches.provision]
+jurisdiction = "ES"
+provision = "boe-a-1978-29843/articulo-5"
+version = "1978-12-09"
+language = "es"
