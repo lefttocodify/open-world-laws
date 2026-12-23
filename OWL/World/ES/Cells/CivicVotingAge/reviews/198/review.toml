@@ -11,7 +11,6 @@ commit = "34b53a72487a33fb854e291a0ce7186a8392687a"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -158,3 +157,87 @@ jurisdiction = "ES"
 provision = "boe-a-1985-11672/disposicion-final"
 version = "1985-06-21"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-68"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "The reviewer lists it for the direct election of the Congress and for its electors. The cell quotes it in its notes and does not cite it, since it states no age."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "2026-05-20"
+found_by = "reviewer"
+why = "A later wording that changes paragraph 3 alone. The cell's notes name it, and paragraph 2, which the cell cites, reads the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-adicional-segunda"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "The reviewer read it for the class of Spaniards under a foral law. It changes no answer, and the cell's notes read it the same way."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-2"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "A later wording that keeps paragraph 1, which the cell cites in its first wording, and adds one on municipal elections."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-35"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "The registration of minors in advance. The cell's notes quote it, and the day of reckoning rests on article 85.2 alone."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-35"
+version = "1995-03-24"
+found_by = "reviewer"
+why = "The registration of minors in advance, reworded. The cell's notes quote it, and no answer rests on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-35"
+version = "2011-01-30"
+found_by = "reviewer"
+why = "The registration of minors in advance, reworded again. The cell's notes name it, and no answer rests on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-85"
+version = "1995-03-24"
+found_by = "reviewer"
+why = "A later wording that keeps paragraph 2, which the cell cites in the wording of 1991."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/articulo-85"
+version = "1997-05-31"
+found_by = "reviewer"
+why = "A later wording that keeps paragraph 2, which the cell cites in the wording of 1991."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-derogatoria"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It ends the Real Decreto-ley 20/1977. The cell's notes quote it, and its versions carry the dates."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-11672/disposicion-final"
+version = "1985-06-21"
+found_by = "reviewer"
+why = "It gives the law's first day. The cell's notes quote it, and its versions carry the dates."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+found_by = "author"
+why = "The cell cites paragraph 3 for the removal of any earlier rule on the age that says otherwise. The reviewer read the provision after the cases and agrees that it supports that."
