@@ -1,0 +1,474 @@
+# Review 308 of Spain's direct democracy cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "ES:civic.direct-democracy"
+assignment = 308
+kind = "dual-model"
+model = "Claude Code (Claude Opus 5.6)"
+commit = "e9463fc6b554ac657f5bd0ea60153cb95bcae9c6"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-79"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-81"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-87"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-92"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-131"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-134"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-166"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-168"
+version = "1978-12-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-1"
+version = "1984-04-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-2"
+version = "1984-04-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-3"
+version = "1984-04-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-3"
+version = "2006-05-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-5"
+version = "1984-04-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-5"
+version = "2006-05-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-7"
+version = "1984-04-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-7"
+version = "2006-05-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-13"
+version = "1984-04-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-13"
+version = "2006-05-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-13"
+version = "2015-04-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-78"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2011-09-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-108"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-126"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-126"
+version = "2025-07-31"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-127"
+version = "1982-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-2"
+version = "1980-01-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-6"
+version = "1980-01-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-7"
+version = "1980-01-24"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-167"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "The referendum that a tenth of the members of a chamber may ask for. The cell's notes quote it and leave it out, since voters do not ask for it and it is not always held."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-2"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "Who authorises and calls a referendum. The cell's notes quote it, and article 92 of the Constitution, which the cell cites, supports the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-6"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "The Congress's leave for a consultative referendum. The cell's notes quote it, and no answer rests on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-1564/articulo-7"
+version = "1980-01-24"
+found_by = "reviewer"
+why = "The call of the referendums of articles 167 and 168 of the Constitution. It adds no matter to article 168."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-108"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "It gives voters the initiative as article 87.3 of the Constitution does, which the cell cites."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-126"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "A later wording that keeps the words the cell quotes from the wording of 1982."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-78"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "The quorum in the Standing Orders. The cell cites article 79.1 of the Constitution, which says the same."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "1982-02-24"
+found_by = "reviewer"
+why = "The majority in the Standing Orders. The cell cites article 79.2 of the Constitution."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2011-09-01"
+found_by = "reviewer"
+why = "A later wording that counts authorised absent members as present, and changes no threshold."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-5196/articulo-79"
+version = "2025-07-31"
+found_by = "reviewer"
+why = "A later wording that changes no threshold."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-13"
+version = "2015-04-01"
+found_by = "reviewer"
+why = "A later wording that keeps paragraph 1 and adds a hearing in committee. The cell's notes say why the hearing is not a step."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-1"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "Who may use the initiative. The cell's notes quote it, and article 3.1, which the cell cites, gives the number."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-5"
+version = "1984-04-16"
+found_by = "reviewer"
+why = "The causes of inadmission. The cell's notes quote them, and say why they are not matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1984-7249/articulo-5"
+version = "2006-05-28"
+found_by = "reviewer"
+why = "The causes of inadmission, reworded. The cell's notes quote them, and say why they are not matters."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-8"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-54"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-55"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-57"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-69"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-93"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-104"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-107"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-116"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-122"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-136"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-141"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-144"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-147"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-148"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-149"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-150"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-151"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-152"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-157"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-161"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-162"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-165"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list each article, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-adicional-cuarta"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list it, since no case turned on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-transitoria-quinta"
+version = "1978-12-29"
+found_by = "author"
+why = "It leaves a matter to an organic law, and the cell cites it in the list of matters. The reviewer saw it in the search for organic laws and did not list it, since no case turned on it."
