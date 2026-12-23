@@ -9,4 +9,4 @@ text = '''
 /-- The standard branch's name has fourteen letters. -/
 theorem standard_name_length :
     (cell.standard june2026).1.length = 14 := by
-  decide'''
+  and_intros <;> rfl'''

@@ -1,0 +1,11 @@
+about = "Proves a negation with `decide +kernel`, which `rfl` cannot prove. Every check passes."
+check = "none"
+
+[[change]]
+file = "Cases.lean"
+at = "end"
+text = '''
+/-- The apprentice does not get the statutory rate. -/
+theorem apprentice_rate_is_not_the_statutory_one :
+    ¬ (cell.fire june2026 { apprentice := true, sector := .general }).1 = "statutory-rate" := by
+  decide +kernel'''

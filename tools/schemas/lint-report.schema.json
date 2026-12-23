@@ -819,7 +819,7 @@
           ]
         },
         "proof": {
-          "description": "Its proof: and_intros <;> rfl, decide or decide +kernel, the only three a case may use; null for any other proof, which the lint refuses with a problem.",
+          "description": "Its proof: and_intros <;> rfl, decide or decide +kernel, the only three a case may use; the lint refuses either decide with a problem where the first proves the case. Null for any other proof, which the lint refuses with a problem.",
           "anyOf": [
             {
               "type": "null"

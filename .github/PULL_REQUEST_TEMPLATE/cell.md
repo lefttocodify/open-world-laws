@@ -22,7 +22,7 @@
 
 ## What could not be checked
 
-<!-- Anything the checks could not confirm, and every point left to a person. -->
+<!-- Anything the checks could not confirm, and every point left to a person. A file of cases that is still slow or heavy to build is named here; no text is ever shortened for it. -->
 
 ## Checks
 

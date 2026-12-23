@@ -1,6 +1,6 @@
 # Writing a cell
 
-This page shows how a cell is written, by example, and gives the readings that the pilot of Spain's cells settled, which no check can decide. The excerpts come from the cells of Zedland (`ZZ`) and its city Harbour City (`ZZ/harbour`), whose law is invented for the worked example, and of Spain (`ES`); the path above each excerpt says which file it is from, and `-- …` marks lines left out. The excerpts, and what is said here of Spain's cells, are as of commit `87b0c11`, of 11 December 2026: an amendment or a refresh, such as one that fills a gap, may have changed a cell since. The proofs of the cells' cases are shown in the form they took since, `and_intros <;> rfl`. A cell follows the readings below, and where it cannot, its notes say why under "Choices". [lint.md](lint.md) says what Lean a cell may use, [ci.md](ci.md) what each check decides, and [core.md](core.md) what Core's types mean. [AGENTS.md](../AGENTS.md) gives the order of the work, and the skills in [skills/](../skills/) give each step.
+This page shows how a cell is written, by example, and gives the readings that the pilot of Spain's cells settled, which no check can decide. The excerpts come from the cells of Zedland (`ZZ`) and its city Harbour City (`ZZ/harbour`), whose law is invented for the worked example, and of Spain (`ES`); the path above each excerpt says which file it is from, and `-- …` marks lines left out. The excerpts, and what is said here of Spain's cells, are as of commit `87b0c11`, of 11 December 2026: an amendment or a refresh, such as one that fills a gap, may have changed a cell since. What is said of the voting-age cell's reading not taken is as of 23 December 2026. The proofs of the cells' cases are shown in the form they took since, `and_intros <;> rfl`. A cell follows the readings below, and where it cannot, its notes say why under "Choices". [lint.md](lint.md) says what Lean a cell may use, [ci.md](ci.md) what each check decides, and [core.md](core.md) what Core's types mean. [AGENTS.md](../AGENTS.md) gives the order of the work, and the skills in [skills/](../skills/) give each step.
 
 ## Before you write
 
@@ -17,7 +17,7 @@ Before the first line of Lean, write down each decision the cell makes, under "C
 The cell covers from the first day on which the mirror holds a wording of the provision its answer rests on, as [the next section](#the-day-a-wording-starts) dates it. "What the text says" quotes the provision that brought that text into force, such as the final provision of Spain's Constitution: "Esta Constitución entrará en vigor el mismo día de la publicación de su texto oficial en el boletín oficial del Estado."
 
 - Days before the first day are outside the cell. The notes say which law the mirror does not hold for them, where a text read names it. Spain's annual-leave and working-hours cells cover from 13 November 2015, the day the mirror dates the Workers' Statute: the mirror does not hold the statute before it, the Real Decreto Legislativo 1/1995 that the Statute's repealing provision names.
-- On the days the cell covers, a law in force that the mirror does not hold is a gap, as [A text the mirror does not hold](#a-text-the-mirror-does-not-hold) says. The first day does not move to avoid it. Spain's constitutional cells cover from 29 December 1978, with gaps for the laws the Constitution left in force, such as the Real Decreto-ley 20/1977 on elections; the minimum-wage cell covers from 13 November 2015, the first day of article 27.1 of the Workers' Statute, with a gap for the royal decrees that fixed the figures until 19 February 2026.
+- On the days the cell covers, a law in force that the mirror does not hold is a gap, as [A text the mirror does not hold](#a-text-the-mirror-does-not-hold) says. The first day does not move to avoid it. Spain's constitutional cells cover from 29 December 1978, with gaps for the laws the Constitution left in force, such as the Law 54/1978 on political parties; the minimum-wage cell covers from 13 November 2015, the first day of article 27.1 of the Workers' Statute, with a gap for the royal decrees that fixed the figures until 19 February 2026.
 - A cell does not answer for days on which no text it can cite says what applied. Spain's digital nomad visa cell covers from 23 December 2022, the day the mirror dates the provisions that made the visa: no text it can cite says that there was none before.
 
 ### The day a wording starts
@@ -59,7 +59,7 @@ A cell that rests on a dated figure, a scale or a transitional schedule lists ea
 
 - Where the text gives one rule in two forms and the standard question does not say which applies, "Choices" says which the general branch takes, and why. Article 1 of Spain's minimum-wage decrees gives one minimum by the day or by the month, "según el salario esté fijado por días o por meses": the cell's general branch takes the month, and the day is an exception on the local fact `byDays`.
 - Where the topic does not fix a fact the answer turns on, the cell takes one and says so under "Choices" and under "Left to a person". Spain's digital nomad visa cell takes the standard applicant to be abroad, applying for the visa, since the topic does not say where the applicant is.
-- A reading that the cell does not take goes under "Choices", with why, and the point goes under "Left to a person". Spain's eligibility-age cell gives the reading under which the Congreso's age would be eighteen before 1985, and why it does not take it: article 68.5 states no age.
+- A reading that the cell does not take goes under "Choices", with why, and the point goes under "Left to a person". Spain's voting-age cell, for the days before the electoral law of 1985, gives the reading under which a voter must reach the age by the day of the vote, since the decree then in force names no day. It says why it does not take it: "The cell does not, because the decree leaves who is in the census to rules the cell could not read."
 - Where the text gives two readings and neither prevails, the answer is `undetermined`, with a `human` blocker that names the point, and the notes give both readings, as [Exceptions on local facts](#exceptions-on-local-facts-and-a-point-left-to-a-person) shows. Do not pick the likely reading.
 
 ### What the answer has no form for
@@ -501,14 +501,13 @@ A gap is for a part of the answer that the texts the mirror holds leave open. A 
 - **Where no text read names it**, the gap says what is missing and for which days, as Spain's minimum-wage cell does for "the Real Decretos by which the Government fixed the salario mínimo interprofesional, under article 27.1 of the Workers' Statute, for each day from 13 November 2015 to 19 February 2026, which the text mirror does not hold".
 - **Where no text read gives the day a law came into force**, the gap names the law and that day, and a gap for the law itself starts on the law's own date. Spain's parental-leave cell waits for "the day the Ley 9/2009, de 6 de octubre, … came into force", and its apex-court cell starts its gap for the Organic Law 1/1980 of 10 January on 10 January 1980.
 - **Name exactly what is missing**: a gap's words say which part waits for which text, no more.
-- **Cells that wait for the same text use the same words**, copied from the first cell that wrote them, so that a query finds every cell that waits for it. Most of Spain's cells that wait for the Real Decreto-ley 20/1977 give it in these words, from `OWL/World/ES/Cells/GovElectionsManagementBody/Encoding.lean`:
+- **Cells that wait for the same text use the same words**, copied from the first cell that wrote them, so that a query finds every cell that waits for it. Spain's cells on the structure and on the selection of the legislature both wait for the Statutes of Autonomy in these words, from `OWL/World/ES/Cells/GovLegislatureStructure/Encoding.lean`:
 
 ```lean
-/-- The earlier electoral rules, which the mirror does not hold. -/
-def decree1977 : Blocker :=
-  .gap "the Real Decreto-ley 20/1977 of 18 March on electoral rules, which the eighth \
-    transitional provision of the Constitution applied to elections until the Organic Law on the \
-    General Electoral Regime repealed it, and which the text mirror does not hold"
+/-- The Statutes of Autonomy, which make each Autonomous Community and set its designation. -/
+def statutes : Blocker :=
+  .gap "the Statutes of Autonomy, which make each Autonomous Community and set how it designates \
+    its Senators under article 69.5 of the Constitution, and which the text mirror does not hold"
 ```
 
 A later law may replace a regime without amending the words of the text the mirror holds, so that the publisher's consolidated text still shows the old regime. Where a text read shows that it did, the part it governs is a gap that names that law, for the days from its change until the mirror holds a wording to cite. Where a text the mirror holds shows that a provision of another law was in force on those days, the cell reads that law's own additional and transitional provisions, which a consolidated text does not show. From `OWL/World/ES/Cells/GovPartiesPluralism/Encoding.lean`, a gap that names four laws, each from a repealing provision read in the mirror, and the days of each:
@@ -592,7 +591,7 @@ def committeeVote : Step :=
 
 ## Cases
 
-A case is a theorem in `Cases.lean`, about what the cell answers, proved `by and_intros <;> rfl`, or, where that cannot prove it, as for a negation or a disjunction, `by decide` or `by decide +kernel` ([lint.md](lint.md) says why). Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
+A case is a theorem in `Cases.lean`, about what the cell answers, proved `by and_intros <;> rfl`; the lint refuses `decide` where that proves it ([below](#how-a-case-is-proved)). Its doc comment says what it tests, and its name, in snake case, says what it proves. From `OWL/World/ZZ/Cells/LaborMinimumWage/Cases.lean`:
 
 ```lean
 /-- A day in June 2026. -/
@@ -627,10 +626,48 @@ theorem apprentice_needs_a_person :
 - `cell.answer d f` is the outcome for the topic's facts `f`, and `.value?` is `some` answer when it is determined. It is `none` for every other outcome, so a case that says `none` does not say which: compare the outcome itself, as `cell.standard { year := 2026, month := 3, day := 1 } = ("no-city-leave", .noRule searches [])` does in Harbour City's parental leave.
 - Outside the dates the cell covers, the branch is `outside-coverage`, an undetermined answer with a gap.
 - `blockersOf`, `isPartial` and `humanPoints` say what stands in an outcome's way ([core.md](core.md)).
-- A case that compares a whole outcome, with its citations, as `(cell.standard d).2 = .determined … [s3, s3fr]`, is proved by `and_intros <;> rfl` like any other. Under `decide` it needs `decide +kernel`, since the plain `decide` can run out of recursion on long strings ([core.md](core.md#decisions-made-in-core-v0)).
+- A case that compares a whole outcome, with its citations, as `(cell.standard d).2 = .determined … [s3, s3fr]`, is proved by `and_intros <;> rfl` like any other.
 - `Cases.lean` may declare `def` and `abbrev` as well as `theorem`, such as the date `june2026` above.
 
 The cases check wants at least 5 cases of the author's, and a case for every branch or exception that gives a determined answer: one that evaluates the cell on a date of that branch's version and names the branch, as the first-day case above does, or pins an amount the branch gives, as the standard-worker case does ([ci.md](ci.md#the-checks-that-read-the-lints-report)). Write one for the standard question, each exception and each boundary, such as the first day of each version and the day before the cell's first day. [write-cases](../skills/write-cases/SKILL.md) says which cases a cell needs beyond those, so that a change to the encoding fails one.
+
+### How a case is proved
+
+Write `by and_intros <;> rfl`. `and_intros` splits a statement at each `∧`, and `rfl` proves each part by working out both sides and finding them the same. The lint refuses any other proof of an equality, or of equalities joined by `∧`, in a cell's cases and in a review's.
+
+`by decide` and `by decide +kernel` are only for a statement with a part that `rfl` cannot prove: a negation `¬`, `≠`, a disjunction `∨`, an implication `→`, or an order such as `<`. Give such a part a case of its own, so that the equalities beside it keep the first form. Where the plain `decide` runs out of recursion on long texts, write `decide +kernel` ([core.md](core.md#decisions-made-in-core-v0)).
+
+**Why it matters.** An answer carries its citations and blockers with it, with all their quotes and notes. `rfl` meets the same quote on both sides, sees one name for it, and does not open it. `decide` opens every text and compares it letter by letter, and its work grows with about the square of the text's length, again in every case. The cases of Spain's dual citizenship took 122 s and 8.3 GB under `decide +kernel`, and 0.6 s and 0.44 GB under `and_intros <;> rfl`. Three such cells broke the build of `main` from 18 to 22 December 2026.
+
+Wrong, and refused by the lint, since both parts are equalities:
+
+```lean
+theorem apprentice_needs_a_person :
+    (cell.fire june2026 { apprentice := true, sector := .general }).1 = "apprentice" ∧
+    (cell.fire june2026 { apprentice := true, sector := .general }).2.isDetermined = false := by
+  decide +kernel
+```
+
+Right, the same statement with the other proof:
+
+```lean
+theorem apprentice_needs_a_person :
+    (cell.fire june2026 { apprentice := true, sector := .general }).1 = "apprentice" ∧
+    (cell.fire june2026 { apprentice := true, sector := .general }).2.isDetermined = false := by
+  and_intros <;> rfl
+```
+
+Right too, since `rfl` cannot prove a negation:
+
+```lean
+theorem apprentice_rate_is_not_the_statutory_one :
+    ¬ (cell.fire june2026 { apprentice := true, sector := .general }).1 = "statutory-rate" := by
+  decide +kernel
+```
+
+- **Never shorten a quote, a note or a gap text to make a build cheaper.** They are what the cell is for, and under the first form their length costs almost nothing.
+- **If Lean stops with "maximum recursion depth has been reached"**, the case compares more at once than Lean goes into. Compare the parts of the answer in separate conjuncts, or in separate cases. If that does not help, tell a maintainer in the pull request.
+- **If a file is still heavy**, slow to build or large in memory, with every case in the first form, leave the texts and the cases as they are and say so in the pull request ([ci.md](ci.md#the-memory-a-module-may-take)).
 
 ## A review
 
@@ -693,7 +730,8 @@ Each line below is a mistake, what reports it, and what to write instead. The ru
 | An arm `\| _ => …` | `[wildcard]` "an arm answers for every case it does not name" | One arm for each constructor |
 | A period or a delegated target through a definition, such as `per := hourly` | `[literal]` | The constructor where it is used: `per := .hour`, `.delegated .below […]` |
 | A quote built from pieces, such as `"…" ++ "…"` | `[term]` and `[literal]` "`quote` of a cite is written as a string literal" | One string literal. A long one continues on the next line after a `\`, as in Harbour City's parental leave |
-| A proof such as `by rfl`, `:= rfl` or `simp` | `[tactic]` or `[proof]` | `by and_intros <;> rfl`, or `by decide` or `by decide +kernel` for a case it cannot prove |
+| A proof such as `by rfl`, `:= rfl` or `simp` | `[tactic]` or `[proof]` | `by and_intros <;> rfl` |
+| `by decide` for an equality, or for equalities joined by `∧` | `[proof]` "a case that is an equality, or equalities joined by `∧`, is proved by `by and_intros <;> rfl`, not by `decide`" | `by and_intros <;> rfl`, with every text as it is ([How a case is proved](#how-a-case-is-proved)) |
 | `cell.toml` that says another first day, topic, version or needs than `def cell` | `[toml]` | The same in both |
 | `import` of another cell | `[import]` "a cell imports `OWL.Core`, the topics, and its own files" | A need |
 | A name the cell can already see, such as `topic` | `[shadow]` | Another name |

@@ -399,7 +399,7 @@ The unit a duration is counted in: a constructor of Core's `Period`, written out
 | --- | --- | --- |
 | `theorem` | string | The theorem's name, in the cell's namespace. |
 | `doc` | string or null | Its doc comment. |
-| `proof` | string or null | `and_intros <;> rfl`, `decide` or `decide +kernel`, the only proofs a case may use, as the lint names them. Null for any other proof, which the lint refuses with a problem: the report never names one form for another. |
+| `proof` | string or null | `and_intros <;> rfl`, `decide` or `decide +kernel`, the only proofs a case may use, as the lint names them. The lint refuses either `decide` with a problem, of the rule `proof`, where the first form proves the case, and the report names it all the same. Null for any other proof, which the lint refuses with a problem: the report never names one form for another. |
 | `origin` | string | `author`, in the cell's `Cases.lean`, or `review`, in a folder under `reviews/`. |
 | `review` | string or null | For a review's case, the folder under `reviews/` it is in. |
 | `strings` | array of string | The string literals in its statement, among them the name of any branch it says fired. |

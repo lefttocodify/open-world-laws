@@ -767,8 +767,8 @@ namespace OWL.World.ZZ.Cells.Test
 
 open OWL
 
-theorem decided : 1 = 1 := by decide
-theorem kernelDecided : 1 = 1 := by decide +kernel
+theorem decided : 1 ≠ 2 := by decide
+theorem kernelDecided : 1 ≠ 2 := by decide +kernel
 theorem split : 1 = 1 ∧ 2 = 2 := by and_intros <;> rfl
 theorem splitBelow : 1 = 1 ∧ 2 = 2 := by
   and_intros <;> rfl
@@ -790,5 +790,72 @@ theorem native : 1 = 1 := by decide +native
 
 end OWL.World.ZZ.Cells.Test
 "#
+
+/-- The lines of a `Cases.lean` where the lint refuses `decide` for a case that
+`and_intros <;> rfl` proves, in a cell's cases or in a review's. -/
+def needless (role : Role) (statements : List String) : CommandElabM Unit := do
+  let env ← getEnv
+  let libs : Libraries := { grammar := env, names := env, words := {}, libraryWords := {} }
+  let ns := `OWL.World.ZZ.Cells.Test
+  let cases := statements.zipIdx.map fun (s, i) => s!"theorem t{i} : {s}"
+  let text := s!"import OWL.Core\n\nnamespace {ns}\n\nopen OWL\n\n{"\n".intercalate cases}\n\n\
+    end {ns}\n"
+  let result ← lintText libs "OWL/World/ZZ/Cells/Test/Cases.lean" text role ns {}
+    (fun _ => none) [] []
+  let shown := result.problems.toList.map fun p =>
+    let said := if p.message == needlessDecide then "needless `decide`" else p.message
+    s!"{(statements[p.place.line - 7]?).getD "?"}: [{p.rule}] {said}"
+  logInfo m!"{"\n".intercalate shown}"
+
+/-- Equalities, alone, in parentheses and joined by `∧`, whatever their sides hold; and values
+that Lean reads as "it is true". -/
+def equalities : List String :=
+  ["1 = 1 := by decide", "1 = 1 := by decide +kernel", "((1 = 1)) := by decide",
+   "1 = 1 ∧ 2 = 2 := by decide", "(1 = 1 ∧ 2 = 2) ∧ (3 = 3 ∧ (4 = 4)) := by decide +kernel",
+   "(!false) = true := by decide", "(1 != 2) = true := by decide", "(1 == 1) := by decide",
+   "(true || false) = true := by decide", "(fun x => x != 2) 1 = true := by decide",
+   "true := by decide"]
+
+/-- Statements with a part that `rfl` cannot prove. -/
+def others : List String :=
+  ["¬ 1 = 2 := by decide", "¬ (1 = 2) := by decide +kernel", "1 ≠ 2 := by decide",
+   "1 = 1 ∨ 1 = 2 := by decide", "1 = 1 ∧ 1 ≠ 2 := by decide",
+   "1 = 1 ∧ (2 = 2 ∧ (3 = 3 ∨ 3 = 4)) := by decide", "1 = 2 → 1 = 3 := by decide",
+   "1 < 2 := by decide", "2 ≥ 1 := by decide", "1 = 1 ∧ 2 = 2 := by and_intros <;> rfl"]
+
+-- `decide` is refused for an equality and for equalities joined by `∧`, in both roles.
+/--
+info: 1 = 1 := by decide: [proof] needless `decide`
+1 = 1 := by decide +kernel: [proof] needless `decide`
+((1 = 1)) := by decide: [proof] needless `decide`
+1 = 1 ∧ 2 = 2 := by decide: [proof] needless `decide`
+(1 = 1 ∧ 2 = 2) ∧ (3 = 3 ∧ (4 = 4)) := by decide +kernel: [proof] needless `decide`
+(!false) = true := by decide: [proof] needless `decide`
+(1 != 2) = true := by decide: [proof] needless `decide`
+(1 == 1) := by decide: [proof] needless `decide`
+(true || false) = true := by decide: [proof] needless `decide`
+(fun x => x != 2) 1 = true := by decide: [proof] needless `decide`
+true := by decide: [proof] needless `decide`
+-/
+#guard_msgs in
+#eval needless .cases equalities
+
+/--
+info: 1 = 1 := by decide: [proof] needless `decide`
+1 = 1 := by decide +kernel: [proof] needless `decide`
+((1 = 1)) := by decide: [proof] needless `decide`
+1 = 1 ∧ 2 = 2 := by decide: [proof] needless `decide`
+-/
+#guard_msgs in
+#eval needless .review (equalities.take 4)
+
+-- It passes where a part of the statement is one that `rfl` cannot prove.
+/-- info: -/
+#guard_msgs in
+#eval needless .cases others
+
+/-- info: -/
+#guard_msgs in
+#eval needless .review others
 
 end OWL.Audit.Lint.Tests

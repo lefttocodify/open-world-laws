@@ -49,7 +49,13 @@ class Reading(unittest.TestCase):
     def test_a_case_gives_its_proof_or_none_for_a_proof_the_lint_refuses(self) -> None:
         cell = lintreport.load(owl_testing.LINT_PASSED).cell(CELL)
         assert cell is not None
-        self.assertEqual({case.proof for case in cell.cases}, {"decide", "decide +kernel"})
+        self.assertEqual({case.proof for case in cell.cases}, {"and_intros <;> rfl"})
+        for proof in ("decide", "decide +kernel"):
+            data = example()
+            data["cells"][0]["cases"][0]["proof"] = proof
+            read = lintreport.parse(data).cell(CELL)
+            assert read is not None
+            self.assertEqual(read.cases[0].proof, proof)
         rejected = lintreport.load(owl_testing.LINT_REJECTED).cell(owl_testing.LINT_REJECTED_CELL)
         assert rejected is not None
         self.assertEqual([case.proof for case in rejected.cases], ["and_intros <;> rfl", None])

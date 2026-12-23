@@ -484,7 +484,7 @@
         {
           "theorem": "standard_worker_gets_statutory_rate",
           "doc": "The standard worker gets the statutory rate, and the case pins the amount.",
-          "proof": "decide",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["ZZD"],
@@ -500,7 +500,7 @@
         {
           "theorem": "statutory_rate_cites_both_languages",
           "doc": "The answer cites section 3 in both authentic languages.",
-          "proof": "decide +kernel",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["ZZD"],
@@ -516,7 +516,7 @@
         {
           "theorem": "first_day_of_coverage_gets_statutory_rate",
           "doc": "The first day of coverage already has the statutory rate.",
-          "proof": "decide",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["statutory-rate"],
@@ -532,7 +532,7 @@
         {
           "theorem": "day_before_coverage_is_a_gap",
           "doc": "The day before coverage is a gap, never a guess.",
-          "proof": "decide +kernel",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["outside-coverage"],
@@ -548,7 +548,7 @@
         {
           "theorem": "last_day_of_2026_keeps_the_old_rate",
           "doc": "The last day of 2026 keeps the rate of 2026.",
-          "proof": "decide",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["ZZD"],
@@ -564,7 +564,7 @@
         {
           "theorem": "amended_rate_from_2027",
           "doc": "The amended rate applies from 1 January 2027.",
-          "proof": "decide",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["ZZD"],
@@ -580,7 +580,7 @@
         {
           "theorem": "apprentice_needs_a_person",
           "doc": "The case names the branch it expects to fire, and the apprentice rate is left to a person.",
-          "proof": "decide",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["apprentice"],
@@ -596,7 +596,7 @@
         {
           "theorem": "apprentice_rate_is_one_human_point",
           "doc": "The apprentice branch leaves exactly one point to a person: what is reasonable.",
-          "proof": "decide +kernel",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["reasonable", "The Act sets no apprentice rate."],
@@ -612,7 +612,7 @@
         {
           "theorem": "agricultural_worker_is_left_to_the_board",
           "doc": "An agricultural worker's rate is delegated to the Agricultural Wages Board.",
-          "proof": "decide +kernel",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["Agricultural Wages Board"],
@@ -628,7 +628,7 @@
         {
           "theorem": "agricultural_apprentice_follows_section_7",
           "doc": "An agricultural apprentice falls under section 7, which the text says prevails.",
-          "proof": "decide",
+          "proof": "and_intros <;> rfl",
           "origin": "author",
           "review": null,
           "strings": ["agriculture", "agriculture"],
