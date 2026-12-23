@@ -11,7 +11,6 @@ commit = "044663ba1db53dc17c0cc8ee293133e15da4bfb5"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -224,3 +223,185 @@ jurisdiction = "ES"
 provision = "boe-a-1982-837/disposicion-final-segunda"
 version = "1982-02-02"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-101"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "When the Government leaves office, which is when the holder leaves by article 31.1 e). The cell's `endsWith` names the Government and needs no more."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-3"
+version = "1980-02-01"
+found_by = "reviewer"
+why = "The council's hearing in its own law, in the words of article 124.4 of the Constitution, which the cell cites. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1980-720/articulo-31"
+version = "1980-02-01"
+found_by = "reviewer"
+why = "The council's plenary gives the hearing of article 124.4 of the Constitution. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-2"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "The service's functional autonomy, evidence for the empty lists of instructions that the cell rests on articles 8, 11 and 55. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-2"
+version = "2007-10-11"
+found_by = "reviewer"
+why = "A later wording with the same functional autonomy. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-22"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "The holder heads the service and gives its orders. It names nobody outside the service."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-28"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "The Minister of Justice decides whether the holder must keep out of a case. The cell's notes read it as a ruling on impartiality, not an instruction, as the reader does."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-28"
+version = "2007-10-11"
+found_by = "reviewer"
+why = "The same ruling passes to the board of senior prosecutors, inside the service. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-29"
+version = "2024-08-06"
+found_by = "reviewer"
+why = "The later wording keeps every word the cell quotes and adds who may not be proposed, which the topic does not ask. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-31"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "It sets no term, which the cell answers as no rule from its searches. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-31"
+version = "1988-03-30"
+found_by = "reviewer"
+why = "It sets no term either. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/articulo-7"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "The service's objectivity and independence, evidence for the empty lists of instructions. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1982-837/disposicion-final-segunda"
+version = "1982-02-02"
+found_by = "reviewer"
+why = "It repeals the Statute of 1926, which the cell's gap names with this provision. The gap carries no citation."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoocho"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "The council's hearing in the Judiciary Act, in the words of article 124.4 of the Constitution. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoocho"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "A later wording with the same hearing. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "1985-07-03"
+found_by = "reviewer"
+why = "The council's plenary gives the hearing. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "1994-12-09"
+found_by = "reviewer"
+why = "A later wording with the same hearing by the plenary."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "2002-05-07"
+found_by = "reviewer"
+why = "A later wording with the same hearing by the plenary. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/acientoveintisiete"
+version = "2004-12-30"
+found_by = "reviewer"
+why = "A later wording with the same hearing by the plenary. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aq"
+version = "2021-03-31"
+found_by = "reviewer"
+why = "A council past its term is still heard, so the step stays. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aq"
+version = "2022-07-29"
+found_by = "reviewer"
+why = "A later wording with the same hearing. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientosnoventaynueve"
+version = "2013-06-30"
+found_by = "reviewer"
+why = "The plenary issues the report on the appointment, which is the council's hearing that the cell has. The cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientosnoventaynueve"
+version = "2024-08-22"
+found_by = "reviewer"
+why = "A later wording with the same report by the plenary. The cell's notes do not name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossesenta"
+version = "2013-06-30"
+found_by = "reviewer"
+why = "The council is heard by the Government before the appointment. The cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossesenta"
+version = "2019-01-18"
+found_by = "reviewer"
+why = "A later wording with the same hearing."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1985-12666/aquinientossesenta"
+version = "2021-06-16"
+found_by = "reviewer"
+why = "A later wording with the same hearing."
