@@ -5,16 +5,21 @@ import OWL.World.ES.Cells.CivicVotingExclusions.Local
 
 Article 68.5 of the Constitution makes electors of the Spaniards in full use of their political
 rights, so the headline is a qualified vote. Until 20 June 1985 the eighth transitional
-provision held elections under the earlier electoral rules, and until 23 May 1996 the penalties
-on the vote were those of the Penal Code of 1973. The text mirror holds neither, so until then
-the whole answer is a gap.
+provision held elections under the earlier electoral rules, the Real Decreto-ley 20/1977, which
+gives the vote to the Spaniards of age who are in the census and in full use of their civil and
+political rights, and takes it for every electoral offence. Who is in the census is a matter for
+rules that the decree keeps, and until 23 May 1996 the penalties on the vote were those of the
+Penal Code of 1973. The text mirror holds neither, so until 20 June 1985 the whole answer is a gap
+for both, and until 23 May 1996 a gap for that Code.
 
 From 24 May 1996 article 3 of the Organic Law on the General Electoral Regime says who lacks the
 vote: those sentenced by a final judgment to the penalty of losing it, for as long as they serve
 it; those whom a final judgment declares incapable and expressly without the vote; and those
 committed to a psychiatric hospital with a judge's authorisation that says the same. On that day
 the Penal Code of 1995 repealed the words by which article 137 took the vote for every electoral
-offence, and the Code's own penalties reach only standing for election. From 7 December 2018
+offence, and the Code's own penalties reach only standing for election. For an offence committed
+before, its first transitional provision keeps the earlier Code, so the answer for those sentenced
+under it stays a gap. From 7 December 2018
 the last two groups are gone. No text leaves prisoners as such, citizens abroad, the armed
 forces, the police, naturalised citizens, ministers of religion or those who cannot read out of
 the vote.
@@ -40,6 +45,30 @@ def cdt8 : Cite :=
     quote := "En caso de disolución, de acuerdo con lo previsto en el artículo 115, y si no se \
       hubiera desarrollado legalmente lo previsto en los artículos 68 y 69, serán de aplicación \
       en las elecciones las normas vigentes con anterioridad" }
+
+/-- Real Decreto-ley 20/1977, article 2.Uno, as first published: the vote of the Spaniards of age
+who are in the census and in full use of their civil and political rights. -/
+def d2 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-2", version := "1977-03-24"
+    language := "es"
+    quote := "Serán electores todos los españoles mayores de edad incluidos en el Censo y que se \
+      hallen en pleno uso de sus derechos civiles y políticos." }
+
+/-- Real Decreto-ley 20/1977, article 80, as first published: every electoral offence carries the
+loss of the right to vote and to stand. -/
+def d80 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-80", version := "1977-03-24"
+    language := "es"
+    quote := "Por todos los delitos a que se refiere este título se impondrán además de la pena \
+      señalada en los artículos siguientes, la de inhabilitación especial para el derecho de \
+      sufragio activo y pasivo." }
+
+/-- Real Decreto-ley 20/1977, fourth transitional provision, as first published: the revision of
+the census goes on under the rules that governed it. -/
+def dt4 : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/disposicion-transitoria-cuarta"
+    version := "1977-03-24", language := "es"
+    quote := "La revisión del Censo proseguirá de acuerdo con las normas que ahora la rigen" }
 
 /-- Organic Law 5/1985 on the general electoral regime, article 2.1, as first worded: the vote
 belongs to the Spaniards of age whom article 3 does not leave out. -/
@@ -99,18 +128,35 @@ def l137 : Cite :=
       señalada en los artículos siguientes, la de inhabilitación especial para el derecho del \
       sufragio activo y pasivo." }
 
-/-- The earlier electoral rules and the Penal Code of 1973, which the text mirror does not
-hold. -/
-def earlier : Blocker :=
-  .gap "the Real Decreto-ley 20/1977 of 18 March on electoral rules, which the eighth \
-    transitional provision of the Constitution applied to elections until the Organic Law on the \
-    General Electoral Regime repealed it, and the Penal Code published by the Decreto 3096/1973 \
-    of 14 September, so far as each was in force, which the text mirror does not hold"
+/-- The Penal Code of 1995, first transitional provision: an offence committed until the day the
+Code came into force is judged under the laws it repeals. -/
+def p1 : Cite :=
+  { source := "ES", provision := "boe-a-1995-25444/disposicion-transitoria-primera"
+    version := "1996-05-24", language := "es"
+    quote := "Los delitos y faltas cometidos hasta el día de la entrada en vigor de este Código se \
+      juzgarán conforme al cuerpo legal y demás leyes penales especiales que se derogan." }
+
+/-- The rules on the revision of the census that the decree of 1977 keeps, which the mirror does
+not hold. -/
+def census : Blocker :=
+  .gap "the rules on the revision of the census of voters to which the fourth transitional \
+    provision of the Real Decreto-ley 20/1977 of 18 March sends («las normas que ahora la \
+    rigen»), so far as they were in force from 29 December 1978 to 20 June 1985, which the text \
+    mirror does not hold: which citizens were in the census, outside which article 2 of the \
+    decree gives no one the vote"
 
 /-- The Penal Code of 1973, in force until 23 May 1996, which the text mirror does not hold. -/
 def code1973 : Blocker :=
   .gap "the Penal Code published by the Decreto 3096/1973 of 14 September, so far as it was in \
     force, which the text mirror does not hold"
+
+/-- The Penal Code of 1973, as it goes on being applied to an offence committed while it was in
+force, which the text mirror does not hold. -/
+def code1973later : Blocker :=
+  .gap "the Penal Code published by the Decreto 3096/1973 of 14 September, which the first \
+    transitional provision of the Penal Code of 1995 keeps for the offences committed until the \
+    day that Code came into force, unless its own provisions are more favourable to the \
+    offender, and which the text mirror does not hold: which of its penalties took the vote"
 
 /-- Where the law was searched for a provision that leaves prisoners out of the vote, and for
 what. -/
@@ -187,16 +233,17 @@ def conditions2018 : Kind → Accounted
   | .clergy => .searched clergySearches
   | .illiterate => .searched readSearches
 
-/-- Before the electoral law: the earlier electoral rules and the Penal Code of 1973 are not in
-the mirror. -/
+/-- Before the electoral law: the decree of 1977, while the rules on the census that it keeps and
+the Penal Code of 1973 are not in the mirror. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
                  stop := some { year := 1985, month := 6, day := 20 } }
     general :=
       { name := "electores"
-        summary := "Any citizen of voting age, before the electoral law of 1985."
-        basis := [c68, cdt8]
-        outcome := fun _ _ => .undetermined [earlier] } }
+        summary := "Any citizen of voting age, under the electoral decree of 1977 and the Penal \
+          Code of 1973."
+        basis := [c68, cdt8, d2, d80, dt4]
+        outcome := fun _ _ => .undetermined [code1973, census] } }
 
 /-- The electoral law, while the Penal Code of 1973, which the mirror does not hold, gave the
 penalties on the vote. -/
@@ -208,6 +255,15 @@ def since1985 : Rule Local Answer :=
         summary := "Any citizen of voting age, under the electoral law and the Penal Code of 1973."
         basis := [c68, l2y1985, l3a1985, l3b, l3c, l137]
         outcome := fun _ _ => .undetermined [code1973] } }
+
+/-- From 24 May 1996, those sentenced under the Penal Code of 1973: whether a penalty of theirs
+takes the vote is for that Code. -/
+def earlier1996 : Exception Local Answer :=
+  { name := "code-of-1973"
+    summary := "A citizen sentenced for an offence to which the Penal Code of 1973 still applies."
+    basis := [l2y1985, l3a1985, p1]
+    applies := fun _ l => l.earlierCode
+    outcome := fun _ _ => .undetermined [code1973later] }
 
 /-- The electoral law, under the Penal Code of 1995, which repealed the words of article 137 on the
 vote. -/
@@ -229,7 +285,16 @@ def since1996 : Rule Local Answer :=
                        { group := .underGuardianship, condition := .determined .byCourt [l3b] },
                        { group := committed, condition := .determined .byCourt [l3c] }] }
                   [l2y1985, l3a1985, l3b, l3c] }
-            [c68, l2y1985, l3a1985, l3b, l3c] } }
+            [c68, l2y1985, l3a1985, l3b, l3c] }
+    exceptions := [earlier1996] }
+
+/-- The same people, under article 3 as worded from 7 December 2018. -/
+def earlier2018 : Exception Local Answer :=
+  { name := "code-of-1973"
+    summary := "A citizen sentenced for an offence to which the Penal Code of 1973 still applies."
+    basis := [l2y2011, l3a2018, p1]
+    applies := fun _ l => l.earlierCode
+    outcome := fun _ _ => .undetermined [code1973later] }
 
 /-- The electoral law, from the day its article 3 lost letters b) and c). -/
 def since2018 : Rule Local Answer :=
@@ -248,14 +313,15 @@ def since2018 : Rule Local Answer :=
                   { groups :=
                       [{ group := .convicted, condition := .determined .byCourt [l3a2018] }] }
                   [l2y2011, l3a2018] }
-            [c68, l2y2011, l3a2018] } }
+            [c68, l2y2011, l3a2018] }
+    exceptions := [earlier2018] }
 
 /-- Spain's exclusion from voting cell. -/
 def cell : Cell topic :=
   { jurisdiction := "ES"
     covers := { start := { year := 1978, month := 12, day := 29 } }
     Local := Local
-    fromStandard := fun _ _ => {}
+    fromStandard := fun _ _ => { earlierCode := false }
     versions := [since1978, since1985, since1996, since2018] }
 
 end OWL.World.ES.Cells.CivicVotingExclusions
