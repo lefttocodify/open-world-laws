@@ -6,10 +6,11 @@ import OWL.World.ES.Cells.GovElectionsElectoralSystem.Local
 Article 68 of the Constitution has the Congreso de los Diputados elected in the provinces, with one
 Diputado each for Ceuta and Melilla, by proportional representation in each constituency. Until 20
 June 1985 the eighth transitional provision held elections under the earlier electoral rules, the
-Real Decreto-ley 20/1977. Its article 19 gives each district a number of Diputados, 348 in the
-provinces and one each in Ceuta and Melilla, and its article 69 shares the seats out by the rules
-of article 20, whose wording the text mirror does not hold. So until then the parts are a gap for
-that article.
+Real Decreto-ley 20/1977. Its article 19 gives each district a number of Diputados, from 3 to 33 in
+each province, 348 in all, and one each in Ceuta and Melilla. Its article 20, as its correction of
+errors corrected it, shares the provinces' seats among the lists by the d'Hondt method, among
+those with at least 3 per cent of the valid votes in the district, and gives the seats of Ceuta and
+Melilla to the candidate with the most votes.
 
 From 21 June 1985 the Organic Law 5/1985 on the general electoral regime sets 350 Diputados, two at
 least for each province and 248 more shared among the provinces by population, and one each for
@@ -82,6 +83,37 @@ def d69 : Cite :=
     quote := "A adjudicar a las listas tantos escaños de Diputados como resulten de la aplicación \
       de las reglas del número cuarto del artículo veinte." }
 
+/-- Real Decreto-ley 20/1977, article 20.Cuatro b), in its corrected wording: the threshold. -/
+def d20threshold : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-20", version := "1977-04-20"
+    language := "es"
+    quote := "No serán tenidas en cuenta aquellas listas que no hubiesen obtenido, por lo menos, \
+      el tres por ciento de los votos válidos emitidos en el distrito." }
+
+/-- Real Decreto-ley 20/1977, article 20.Cuatro c), in its corrected wording: the d'Hondt
+divisors. -/
+def d20dhondt : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-20", version := "1977-04-20"
+    language := "es"
+    quote := "Se dividirá el total de votos obtenidos por cada lista por uno, dos, tres, etcétera, \
+      hasta un número igual al de escaños correspondientes al distrito" }
+
+/-- Real Decreto-ley 20/1977, article 20.Cuatro c), in its corrected wording: the largest
+quotients take the seats. -/
+def d20quotients : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-20", version := "1977-04-20"
+    language := "es"
+    quote := "Los escaños se atribuirán a las listas a los que correspondan en el cuadro los \
+      mayores cocientes, procediéndose a esa atribución por orden decreciente de éstos." }
+
+/-- Real Decreto-ley 20/1977, article 20.Siete, in its corrected wording: in Ceuta and Melilla
+the candidate with the most votes wins. -/
+def d20plurality : Cite :=
+  { source := "ES", provision := "boe-a-1977-7445/articulo-20", version := "1977-04-20"
+    language := "es"
+    quote := "En los distritos de Ceuta y Melilla será proclamado electo el candidato que mayor \
+      número de votos hubiese obtenido." }
+
 /-- Organic Law 5/1985 on the general electoral regime, article 161.1: the provinces, Ceuta and
 Melilla are the constituencies. -/
 def l161 : Cite :=
@@ -141,27 +173,37 @@ def l163plurality : Cite :=
     quote := "En las circunscripciones de Ceuta y Melilla será proclamado electo el candidato que \
       mayor número de votos hubiese obtenido." }
 
-/-- The article of the earlier electoral rules that shares out the seats, whose wording the mirror
-does not hold. -/
-def article20 : Blocker :=
-  .gap "the wording of article 20 of the Real Decreto-ley 20/1977 of 18 March on electoral rules, \
-    so far as it was in force from 29 December 1978 to 20 June 1985, which the text mirror does \
-    not hold: how the Diputados are elected in each province and in Ceuta and Melilla, and \
-    whether a list needs a share of the votes, since article 69 of the decree-law shares the \
-    seats out by the rules of article 20"
-
-/-- Before the electoral law: the earlier electoral rules give each district its seats, and the
-article that shares them out is not in the mirror. -/
+/-- Before the electoral law: the earlier electoral rules, with the d'Hondt method in the provinces
+and the most votes in Ceuta and Melilla. -/
 def since1978 : Rule Local Answer :=
   { inForce := { start := { year := 1978, month := 12, day := 29 },
                  stop := some { year := 1985, month := 6, day := 20 } }
     general :=
       { name := "congreso"
         summary := "A general election of the Congreso, before the electoral law of 1985."
-        basis := [c68, c68proportional, cdt8, d19, d19seats, d19cities, d69]
+        basis := [c68, c68proportional, cdt8, d19, d19seats, d19cities, d20threshold, d20dhondt,
+          d20quotients, d20plurality, d69]
         outcome := fun _ _ =>
-          .determined { parts := .undetermined [article20] }
-            [c68, c68proportional, cdt8, d19, d19seats, d19cities, d69] } }
+          .determined
+            { parts :=
+                .determined
+                  [ { seats := .determined (.exactly 348) [d19seats]
+                      formula := .proportional .dHondt
+                      magnitude := .determined (.between 3 33) [d19seats]
+                      threshold :=
+                        .determined
+                          (some
+                            { level := { share := { num := 3, den := 100 }, base := .validVotes,
+                                         bound := .atLeast }
+                              scope := .district })
+                          [d20threshold] },
+                    { seats := .determined (.exactly 2) [d19, d19cities]
+                      formula := .plurality
+                      magnitude := .determined (.exactly 1) [d19cities]
+                      threshold := .determined none [d20plurality] } ]
+                  [c68, c68proportional, cdt8, d19, d20dhondt, d20quotients, d20plurality, d69] }
+            [c68, c68proportional, cdt8, d19, d19seats, d19cities, d20threshold, d20dhondt,
+              d20quotients, d20plurality, d69] } }
 
 /-- The electoral law: the d'Hondt method in the provinces, and the most votes in Ceuta and
 Melilla. -/

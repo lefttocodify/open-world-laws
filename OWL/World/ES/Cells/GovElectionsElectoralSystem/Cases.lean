@@ -21,26 +21,56 @@ def three : Threshold :=
   { level := { share := { num := 3, den := 100 }, base := .validVotes, bound := .atLeast }
     scope := .district }
 
-/-- Until the electoral law, how the seats of the Congreso are shared out is in article 20 of the
-Real Decreto-ley 20/1977, whose wording the text mirror does not hold. It is the answer's only
-blocker, on the first day and on the last. -/
-theorem the_parts_are_a_gap_until_20_june_1985 :
+/-- Under the decree-law, from the first day the cell covers to the last before the electoral law,
+the provinces elect 348 Diputados and Ceuta and Melilla one each. -/
+theorem three_hundred_and_forty_eight_and_two_under_the_decree :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "congreso" ∧
-    (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map (·.parts) =
-      some (.undetermined [article20]) ∧
-    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map (·.parts) =
-      some (.undetermined [article20]) ∧
-    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [article20] ∧
-    isPartial (cell.standard { year := 1985, month := 6, day := 20 }).2 = true := by
+    (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map
+      (fun a => a.parts.value?.map (fun ps => ps.map (·.seats.value?))) =
+      some (some [some (.exactly 348), some (.exactly 2)]) ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map
+      (fun a => a.parts.value?.map (fun ps => ps.map (·.seats.value?))) =
+      some (some [some (.exactly 348), some (.exactly 2)]) := by
   and_intros <;> rfl
 
-/-- The whole answer until the electoral law: the parts a gap for article 20 of the decree-law,
-citing the Constitution, the districts and seats of its article 19, and its article 69, which
-sends to article 20. -/
-theorem whole_answer_under_the_decree :
-    (cell.standard { year := 1982, month := 10, day := 1 }).2 =
-      .determined { parts := .undetermined [article20] }
-        [c68, c68proportional, cdt8, d19, d19seats, d19cities, d69] := by
+/-- Under the decree-law the provinces already share their seats by the d'Hondt method, and Ceuta
+and Melilla each elect one Diputado by the most votes. -/
+theorem dhondt_and_the_most_votes_under_the_decree :
+    (cell.standard { year := 1982, month := 10, day := 1 }).2.value?.map
+      (fun a => a.parts.value?.map (fun ps => ps.map (·.formula))) =
+      some (some [.proportional .dHondt, .plurality]) := by
+  and_intros <;> rfl
+
+/-- Under the decree-law a list needs 3 per cent of the valid votes in the district; Ceuta and
+Melilla have no threshold. -/
+theorem three_per_cent_in_each_district_under_the_decree :
+    (cell.standard { year := 1978, month := 12, day := 29 }).2.value?.map
+      (fun a => a.parts.value?.map (fun ps => ps.map (·.threshold.value?))) =
+      some (some [some (some three), some none]) ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map
+      (fun a => a.parts.value?.map (fun ps => ps.map (·.threshold.value?))) =
+      some (some [some (some three), some none]) := by
+  and_intros <;> rfl
+
+/-- What changes on 21 June 1985: until the day before, the decree-law's own list gives each
+province from 3 to 33 Diputados; from that day the electoral law sets a least of two and no
+most. -/
+theorem from_three_to_thirty_three_until_20_june_1985_and_then_at_least_two :
+    (cell.standard { year := 1985, month := 6, day := 20 }).2.value?.map
+      (fun a => a.parts.value?.map (fun ps => ps.map (·.magnitude.value?))) =
+      some (some [some (.between 3 33), some (.exactly 1)]) ∧
+    (cell.standard { year := 1985, month := 6, day := 21 }).2.value?.map
+      (fun a => a.parts.value?.map (fun ps => ps.map (·.magnitude.value?))) =
+      some (some [some (.atLeast 2), some (.exactly 1)]) := by
+  and_intros <;> rfl
+
+/-- The branch before the electoral law rests on the Constitution, the districts and seats of
+article 19 of the decree-law, the rules of its article 20, and its article 69, which sends to
+them. -/
+theorem what_the_answer_under_the_decree_rests_on :
+    since1978.general.basis =
+      [c68, c68proportional, cdt8, d19, d19seats, d19cities, d20threshold, d20dhondt,
+        d20quotients, d20plurality, d69] := by
   and_intros <;> rfl
 
 /-- From 21 June 1985 the provinces elect 348 Diputados and Ceuta and Melilla one each. -/
@@ -112,8 +142,11 @@ theorem the_parts_in_any_order :
           [l163dhondt] }) = some false := by
   and_intros <;> rfl
 
-/-- From the electoral law nothing stands in the way, and no person's judgment is needed. -/
-theorem nothing_stands_in_the_way_from_21_june_1985 :
+/-- On no day the cell covers does anything stand in the way, and no person's judgment is needed. -/
+theorem nothing_stands_in_the_way :
+    blockersOf (cell.standard { year := 1978, month := 12, day := 29 }).2 = [] ∧
+    blockersOf (cell.standard { year := 1985, month := 6, day := 20 }).2 = [] ∧
+    humanPoints (cell.standard { year := 1985, month := 6, day := 20 }).2 = [] ∧
     blockersOf (cell.standard { year := 1985, month := 6, day := 21 }).2 = [] ∧
     humanPoints (cell.standard day2026).2 = [] := by
   and_intros <;> rfl
