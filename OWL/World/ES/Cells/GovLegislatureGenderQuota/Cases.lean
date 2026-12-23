@@ -20,12 +20,14 @@ def day2026 : Date := { year := 2026, month := 12, day := 1 }
 def forty : List Quota :=
   [.share { num := 40, den := 100 } .eachSex, .placement 2 5 .eachBlock .eachSex]
 
-/-- Until the electoral law, the lists were for the earlier electoral rules, which the text mirror
-does not hold. -/
+/-- Until the electoral law, the lists were for the earlier electoral rules, whose article 20 the
+text mirror does not hold. The fact that the list is a short one changes nothing. -/
 theorem a_gap_until_20_june_1985 :
     (cell.standard { year := 1978, month := 12, day := 29 }).1 = "lista" ∧
-    (cell.standard { year := 1978, month := 12, day := 29 }).2 = .undetermined [decree1977] ∧
-    (cell.standard { year := 1985, month := 6, day := 20 }).2 = .undetermined [decree1977] := by
+    (cell.standard { year := 1978, month := 12, day := 29 }).2 = .undetermined [article20] ∧
+    (cell.standard { year := 1985, month := 6, day := 20 }).2 = .undetermined [article20] ∧
+    (cell.fire { year := 1985, month := 6, day := 20 } { short := true }).2 =
+      .undetermined [article20] := by
   and_intros <;> rfl
 
 /-- From the electoral law until 23 March 2007 no text read sets a quota or reserves seats: the
