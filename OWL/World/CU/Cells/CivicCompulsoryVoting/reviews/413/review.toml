@@ -1,0 +1,70 @@
+# Review 413 of Cuba's compulsory voting cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.compulsory-voting"
+assignment = 413
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "cbecba3fa2dad1bc43d349c3753e4561397b776a"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-80"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-90"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-204"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-205"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-208"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-final-segunda"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-4"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-5"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-6"
+version = "2019-07-13"
+language = "es"
