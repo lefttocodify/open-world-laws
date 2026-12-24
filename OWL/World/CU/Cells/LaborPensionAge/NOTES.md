@@ -1,5 +1,14 @@
 # Cuba's pension age: reading notes
 
+## What changed
+
+A correction of December 2026. [Issue 493](https://github.com/lefttocodify/open-world-laws/issues/493) reports the first two points, and the third comes from the review of [pull request 448](https://github.com/lefttocodify/open-world-laws/pull/448).
+
+- `category-ii-late-start` and `short-career` answered `human` for ages that the text gives. They now give the ages, worked out under "Choices". The same was done for the days before the regulation.
+- The mirror now holds the Decretos-Leyes 297 and 298 of 2012 and 312 of 2013. Their persons, who were in the gap of `special-scheme`, have branches of their own: `cooperative-member`, `land-in-usufruct`, `artist-scheme` and `artist-seniority`. `special-scheme` keeps the other schemes.
+- The notes name article 17, item i), of Ley 189/2026, and the searches were made again at the current pin.
+- In `Local`, `heavyWork` became `work`, which also takes the artists' activities, and `standing` has four more values.
+
 ## What the text says
 
 Every provision that the cell cites is held from the gazette's first publication, with any correction of errors; the publisher's record lists no later change naming the provision, from its own day until its next version, if any. A change by a norm that does not name the provision would not show.
@@ -31,11 +40,30 @@ Ley 116/2013, the labour code, `go-2014-ex29-ley-116`, from 18 June 2014 to 24 S
 
 Ley 189/2026, the new labour code, `goc-2026-540-o78`, from 25 September 2026:
 
+- Article 17, item i): among the worker's rights, "recibir la protección mediante el Sistema de Seguridad Social, en casos de enfermedad, accidente, maternidad, incapacidad, vejez", "de conformidad con lo establecido en la legislación específica". So the code leaves the pension to Ley 105/2008 and gives no age.
 - Its fifth final provision, item b), repeals Ley 116/2013, and its seventh has it enter into force "en un plazo de siete días posteriores a su publicación". The mirror dates that day 25 September 2026. Article 3.2 applies it to foreigners who are "residente permanente, provisional, temporal, de inmobiliaria y humanitario".
 
 Ley 105/2008 in the wording of 25 November 2026:
 
 - Article 3.3: a new list of the special schemes, which article 5 held before. Both say that legislation of their own governs them.
+
+Decreto-Ley 297/2012, on the members of the Cooperativas de Producción Agropecuaria, `go-2012-ex43-decreto-ley-297`, from 1 October 2012 to 2 December 2024:
+
+- Sixth final provision: it is in force from its publication, which the mirror dates 1 October 2012. The mirror has no wording of it from 3 December 2024, since the Decreto-Ley 80 of 2023 repealed it.
+- Article 6, the ordinary pension: "tener las mujeres 60 años o más y los hombres 65 años o más de edad", with thirty years of service. Article 7, the extraordinary one: the same ages with twenty years.
+- First transitional provision: for who reaches 55, a woman, or 60, a man, in its first seven years, the age and the years rise up to five years, by date of birth and sex, "en los mismos términos y condiciones que se establecen en el Decreto No. 283". Third: who already had those ages and 25 years of service keeps them. Fourth: the years of the extraordinary pension rise from fifteen, as Decreto 283 says.
+- Fifth transitional provision: a member who brought land and joined before 1 August 1988 has the least pension at 60 or 65, "sin que se les exija acreditar tiempo de servicio alguno".
+
+Decreto-Ley 298/2012, on the holders of land in usufruct, `go-2012-ex43-decreto-ley-298`, for the same days:
+
+- Article 59, the ordinary pension: 60 years for a woman and 65 for a man, with thirty years of contribution. Article 61, the extraordinary one: "tener las mujeres 62 años de edad y los hombres 67 años", with twenty. It has no gradual rise.
+- Article 31 and the first special provision: who left the state sector from 1 July 2008 and took up the land within a year may choose the rules for salaried workers.
+
+Decreto-Ley 312/2013, on creators, artists and their support staff, `go-2013-ex28-decreto-ley-312`, from 7 October 2013:
+
+- Articles 22 and 24: 60 years for a woman and 65 for a man, with thirty years of contribution for the ordinary pension and twenty for the extraordinary one. It has no gradual rise.
+- Articles 2, 77 and 78: a pension by seniority, "con independencia de la edad", for the artists of a list of activities, "cualquiera que sea su condición laboral": fifteen years of service for "las bailarinas figurantes", twenty for dancers, mimes, circus artists and wind players, twenty-five for clowns, commentators, announcers, singers and percussionists, among others, and thirty for actors.
+- First final provision: Ley 105/2008 and its regulation apply in what is not opposed.
 
 These are near the topic and change no part of the answer:
 
@@ -48,6 +76,11 @@ These are near the topic and change no part of the answer:
 - Ley 105/2008, third final provision: the Council of Ministers may set a different treatment for some kinds of work. No such act is in the mirror.
 - Ley 105/2008, article 108 c): who reaches the age without the years of service is protected by social assistance, which is not this pension.
 - Ley 105/2008, article 11.2, from 25 November 2026: the least amount of a pension.
+- Decreto-Ley 297/2012, article 8, and sixth special provision: asking for the pension after leaving, and the Minister's exceptional pensions. Decreto-Ley 297/2012, articles 52 and 55, Decreto-Ley 298/2012, articles 29 and 30 and fourth transitional provision, and Decreto-Ley 312/2013, articles 45 and 46 and fourth transitional provision: the periods that count, and the least contribution of who was a salaried worker before. A person who has paid in to the scheme without a break has no use for them. Some have no wording from 14 December 2021.
+- Decreto-Ley 298/2012, fourth special provision, and Decreto-Ley 312/2013, article 6: who need not join at 60 and 65.
+- Decreto-Ley 312/2013, article 85: artistic workers on contracts for a fixed time have the general scheme's terms.
+- Decreto-Ley 312/2013, sole special provision: the Council of Ministers may add activities to article 77. No such act is in the mirror.
+- Ley 118/2014, articles 27 and 28, on foreign investment: social security law applies there, and who is not a permanent resident may have a labour regime of its own. It names no pension.
 - The Constitution, `goc-2019-406-ex5`, article 68: the law protects the worker in old age. It gives no age.
 - Decreto-Ley 224/2001, articles 49 and 51: the ages at which military service ends. They are no pension age.
 
@@ -55,15 +88,15 @@ These are near the topic and change no part of the answer:
 
 The classes the topic's module names:
 
-- In each version, article 22, item 2, of Ley 105/2008, and from 24 April 2009 items 3 and 4 of article 26 of Decreto 283/2009: arduous work, "los trabajadores comprendidos en la Categoría II", five years earlier than the others, 55 for a woman and 60 for a man at the end of the rise: `category-ii`, on `heavyWork`.
+- In each version, article 22, item 2, of Ley 105/2008, and from 24 April 2009 items 3 and 4 of article 26 of Decreto 283/2009: arduous work, "los trabajadores comprendidos en la Categoría II", five years earlier than the others, 55 for a woman and 60 for a man at the end of the rise: `category-ii`, on `work`.
 - In each version, persons with disabilities: articles 47 to 69 of Ley 105/2008 give a pension for incapacity, "la pensión por invalidez total o parcial", which article 11 lists apart from the pension by age. Within the topic's question the text gives this class no different answer.
 - In each version, mothers of several children: articles 19 to 28 of Ley 105/2008 and 16 to 31 of Decreto 283/2009 were read, and the text gives this class no different answer.
 
 The classes by the years of service, with work in Category I:
 
 - In each version, a person who has paid in since 31 to 40. The ordinary pension comes when the years of the scale are reached, and the extraordinary one of article 23, with twenty years, at 60 for a woman and 65 for a man: `late-start`, on `careerStart`.
-- In each version, a person who has paid in since 41 or later. A woman has fewer than twenty years at 60, and from 46 a man has fewer at 65: `short-career`, on `careerStart`.
-- In each version, a person in Category II who has paid in since 26 or later: `category-ii-late-start`, on `heavyWork` and `careerStart`.
+- In each version, a person who has paid in since 41 or later. A woman reaches the twenty years at 61 or after, and from 46 a man at 66 or after, save the fewer years of article 29 of Decreto 283/2009 for those born before 1954 and 1949: `short-career`, on `careerStart`.
+- In each version, a person in Category II who has paid in since 26 or later: `category-ii-late-start`, on `work` and `careerStart`.
 
 The classes of the change of law:
 
@@ -74,13 +107,19 @@ The classes of the change of law:
 
 The classes with other law, or outside the general scheme:
 
-- Until 24 November 2026, article 5 of Ley 105/2008: the military, the combatants of the Ministry of the Interior, artists, members of agricultural cooperatives, holders of land in usufruct, the self-employed and others, in special schemes with "legislaciones específicas": `special-scheme`, on `standing`.
+- Until 24 November 2026, article 5 of Ley 105/2008: the military, the combatants of the Ministry of the Interior, the self-employed and others, in special schemes with legislation of their own: `special-scheme`, on `standing`.
 - From 25 November 2026, article 3.3 of Ley 105/2008: the new list, with seafarers, athletes, those who hire themselves out abroad and members of private companies, among others: `special-scheme`, on `standing`.
+- In each version, the members of the Cooperativas de Producción Agropecuaria, item d) of article 5 of Ley 105/2008, and "productores agropecuarios y forestales", item h) of article 3.3 from 25 November 2026. Decreto-Ley 297/2012 gives their ages, and before and after it they are a gap: `cooperative-member`, on `standing`.
+- From 1 October 2012 to 2 December 2024, fifth transitional provision of Decreto-Ley 297/2012: the member "aportador de tierra" who joined before 1 August 1988, with 60 and 65 years and no years of service: `cooperative-member`, on `standing`.
+- In each version, the holders of land in usufruct, item e) of article 5 of Ley 105/2008 and item h) of article 3.3. Decreto-Ley 298/2012 gives their ages, and before and after it they are a gap: `land-in-usufruct`, on `standing`.
+- From 1 October 2012 to 2 December 2024, first special provision of Decreto-Ley 298/2012: a holder of land who left the state sector from 1 July 2008 and chooses the rules for salaried workers. The person then has the common ages, as `standing` with the value `common`: `old-age-pension`, on `born`.
+- In each version, creators, artists and their support staff in a special scheme, item c) of both articles. Decreto-Ley 312/2013 gives their ages from 7 October 2013, and before it they are a gap: `artist-scheme`, on `standing`.
+- In each version, the artists of the activities of article 77 of Decreto-Ley 312/2013, salaried or not, with a pension by years of service at any age. Before 7 October 2013 the salaried ones are a gap: `artist-seniority`, on `work`.
 - In each version, fourth special provision of Ley 105/2008: "los profesionales universitarios, no universitarios y las demás personas" protected by the Ley No. 1165 of 1964, "de acuerdo con las condiciones" of that law: `insured-professional`, on `standing`.
 - In each version, article 12, items c) and d), of Ley 105/2008: workers who are not Cuban, in missions, international bodies and foreign companies, or sent abroad, where the article names "los trabajadores cubanos" alone: `foreigner-in-mission`, on `standing`.
 - From 18 June 2014 to 24 September 2026, article 9 a) of Ley 116/2013: foreigners and persons without citizenship who are not permanent residents, with or without a work permit, outside the words "cubana o extranjera residente permanente": `not-permanent-resident`, on `standing`.
 - Until 17 June 2014, the same persons: article 7 a) of Ley 105/2008 defines a worker by the contract, designation or election, and articles 12 a) and 19 protect salaried workers and every worker, with no word on residence, so the text gives this class no different answer.
-- From 25 September 2026, the same persons: Ley 116/2013 is repealed. Article 3.2 of Ley 189/2026 applies the new code to five migratory classes, and nothing in it limits social security to them. For a foreigner in none of the five, Ley 105/2008 decides alone, as before 2014, so the text gives this class no different answer.
+- From 25 September 2026, the same persons: Ley 116/2013 is repealed. Article 3.2 of Ley 189/2026 applies the new code to five migratory classes, and its article 17, item i), gives the worker the protection of social security in old age "de conformidad con lo establecido en la legislación específica". Nothing in the code limits social security to the five classes. For a foreigner in none of them, Ley 105/2008 decides alone, as before 2014, so the text gives this class no different answer.
 
 The classes that a provision names and whose age is the same:
 
@@ -89,12 +128,13 @@ The classes that a provision names and whose age is the same:
 - From 25 November 2026, those who care for a dependent relative, articles 7 a) and 93.2 of Ley 105/2008: the time counts as service, and the text gives this class no different answer.
 - From 18 June 2014 to 24 September 2026, redundant workers with 25 years of service or more, article 71 of Decreto 326/2014: they need not be in work when they reach the age, and the text gives this class no different answer.
 - From 1 January 2022, judges, articles 74 and 77 of Ley 140/2021, and from 10 May 2023 prosecutors, article 72 of Ley 160/2022: the age is that of the general law, so the text gives this class no different answer.
+- From 28 June 2014, persons who are not permanent residents and work in foreign investments, article 28 of Ley 118/2014: the company may set their labour regime, and article 27 keeps the law on social security. On the pension the text gives this class no different answer.
 - From 25 September 2026, prisoners who work, article 446.2 of Ley 189/2026: the general scheme governs them, and the text gives this class no different answer.
 
 ## Choices
 
 - **First day.** 22 January 2009, the first day of Ley 105/2008. The option not taken is 24 April 2009, that of the regulation. The first day does not move to avoid the open answer before it.
-- **Versions.** Five. The second starts with Decreto 283/2009. The third and the fourth start with Ley 116/2013 and Ley 189/2026, for `not-permanent-resident` alone. The fifth starts on 25 November 2026, for the wording of article 3.3 that `special-scheme` cites. The standard person's ages are the same from the second on.
+- **Versions.** Eight. The second starts with Decreto 283/2009, on 24 April 2009. The third starts with the Decretos-Leyes 297 and 298 of 2012, on 1 October 2012, the fourth with Decreto-Ley 312/2013, on 7 October 2013, and the sixth on 3 December 2024, when the first two were no longer in force: these three are for the branches of those schemes alone. The fifth and the seventh start with Ley 116/2013 and Ley 189/2026, for `not-permanent-resident` alone. The eighth starts on 25 November 2026, for the wording of article 3.3. The standard person's ages are the same from the second on.
 - **`old-age-pension`, the general branch.** Category I, a career from 30 or before.
   - From 24 April 2009 the standard person, born in 1960, takes the pension at 60, a woman, on article 26.1 g), and at 65, a man, on article 26.2 g). Neither is in the gradual rise.
   - Until 23 April 2009 the man's age is 65, on article 22. The woman's is `delegated` to the Council of Ministers: born on 1 July 1960, she reaches 55 on 1 July 2015, inside the seven years. The option not taken is 60, the end of the rise. The law then says only that her age rises "hasta cinco años", as the regulation is to say.
@@ -108,32 +148,60 @@ The classes that a provision names and whose age is the same:
   - the third transitional provision: 55 or 60 with 25 years of service by 22 January 2009. For a woman who started at 31 that is 56, if born by 22 January 1953.
   - A woman born from 23 January to 31 December 1953 who started at 31 had 55 years and not yet 25 of service on the first day. Article 26 has no row for her, so she waits for 60. The same holds for the other starts and for men born in 1948.
   - Until 23 April 2009 those whom the gradual rise reaches are `delegated`, save where the extraordinary pension's 60 or 65 comes first in any event.
-- **`short-career`.** From 41 a woman's age is the start of the career plus twenty years, and from 46 a man's too. The text gives it, but as one age for each start, and a cell writes an age only as a literal. Core has no kind for that, so `human` stands in, as in Spain's cell.
-- **`category-ii`.** From 24 April 2009 the scale of items 3 and 4: for the standard person, born in 1960, 51 for a woman and 60 for a man. A woman born before 1959 and a man born before 1954 have no row, and the earlier law's ages for Category II are a gap. Until 23 April 2009 the point is `human`: the first transitional provision speaks of who reaches 55 or 60, and names no category. It is settled for a woman born after 21 January 1966 and a man born after 21 January 1961, who turn 50 or 55 after the seven years: a rise of at most five years starts no lower. `heavyWork` means the share of service that article 22 and article 26 ask.
-- **`category-ii-late-start`.** A woman has fewer years than the scale asks at its age, so hers is one age for each start and year of birth, and the cell does not write them all: `human`. A man who started by 30 has the years at the scale's age.
-- **`special-scheme`.** The topic leaves out other schemes of their own, but the law names these persons and gives them other rules, so they have a branch. Their ages are a gap: the mirror holds none of the laws. The gap covers every scheme of the two lists: three have a known decree-law, asked for in lefttocodify/open-world-texts#188, and the others, those of the military, the Ministry of the Interior and the self-employed among them, wait for laws not yet identified. Decreto-Ley 56/2021, second final provision, names two of them, the Decreto-Ley 298 of 2012 and the Decreto-Ley 312 of 2013. The branch takes in the salaried artists whom article 3.3 c) names since 25 November 2026.
+- **`short-career`.** The age is the later of 60, a woman, or 65, a man, and the start of the career plus the years of the extraordinary pension. From 24 April 2009 article 29 of Decreto 283/2009 gives the years: twenty for a woman born from 1954 and a man born from 1949, and one fewer for each year before, down to fifteen for 1949 and 1944. So a woman who started at 45 has the pension at 65.
+  - Who was born earlier has no row there, and the earlier law's requirements are a gap.
+  - Until 23 April 2009 the fourth transitional provision left to the regulation the years of who reached 60 or 65 in the law's first five years, by 21 January 2014, so that age is `delegated`. The others need twenty.
+- **Ages written one by one.** A cell writes an age only as a literal, so the tables `reachTwenty`, `womenYears` and the others in `Encoding.lean` write each age that a sum can give, up to 75. An age above 75, for a career started after 55, or below 25, for an artist who started as a child, stays `human`: the text gives it, and Core has no kind for an answer that a cell does not write.
+- **`category-ii`.** From 24 April 2009 the scale of items 3 and 4: for the standard person, born in 1960, 51 for a woman and 60 for a man. A woman born before 1959 and a man born before 1954 have no row, and the earlier law's ages for Category II are a gap. Until 23 April 2009 the point is `human`: the first transitional provision speaks of who reaches 55 or 60, and names no category. It is settled for a woman born after 21 January 1966 and a man born after 21 January 1961, who turn 50 or 55 after the seven years: a rise of at most five years starts no lower. The value `heavy` of `work` means the share of service that article 22 and article 26 ask.
+- **`category-ii-late-start`.** Article 23 gives the extraordinary pension at 60 and 65 in any category, and items 3 and 4 of article 26 give the years of service of the ordinary one by year of birth. A career from 26, for a woman, reaches those years after the scale's age, so the age is the start plus the years, at most 60. For a man it is so from 31, at most 65.
+
+  | A woman born in | A man born in | Years | A woman who started at 26, and at 34 | A man who started at 31, and at 39 |
+  | --- | --- | --- | --- | --- |
+  | 1959 | 1954 | 25 and 6 months | 51 and 6 months, 59 and 6 months | 56 and 6 months, 64 and 6 months |
+  | 1960 | 1955 | 26 | 52, 60 | 57, 65 |
+  | 1961 | 1956 | 26 and 6 months | 52 and 6 months, 60 | 57 and 6 months, 65 |
+  | 1962 | 1957 | 27 | 53, 60 | 58, 65 |
+  | 1963 | 1958 | 28 | 54, 60 | 59, 65 |
+  | 1964 | 1959 | 29 | 55, 60 | 60, 65 |
+  | from 1965 | from 1960 | 30 | 56, 60 | 61, 65 |
+
+  - From 35, a woman, or 40, a man, the age is 60 or 65 in every year of birth, since no row asks fewer than twenty-five years. From 41 or 46 it is that of `short-career`.
+  - A woman born before 1959 and a man born before 1954, with an earlier start, have no row, and wait for the earlier law, as in `category-ii`.
+  - Until 23 April 2009, who is outside the gradual rise, born after 21 January 1966 or 1961, has the start plus thirty years, at most 60 or 65. For the others only the point of `category-ii` is left to a person, and it does not matter from 35 or 40.
+- **`cooperative-member`.** Decreto-Ley 297/2012 has the shape of Ley 105/2008, with other days.
+  - Who had 55 or 60 years and 25 of service on 1 October 2012 keeps that age: a woman born by 1 October 1957 and a man born by 1 October 1952, with a career from 30 or 35.
+  - Who reaches 55 or 60 from 1 October 2012 to 30 September 2019 has the row of article 26 of Decreto 283/2009 for the year of birth, since the rise is "en los mismos términos y condiciones" as there: 57 for a woman born from 2 October to 31 December 1957, 58 for 1958, 59 for 1959 and 60 from 1960. A man's rows are five years earlier in birth and five years higher in age. The reading not taken is a scale moved on by the days between the two laws, which no text writes.
+  - Late careers are worked out as in `late-start` and `short-career`. Who was already 55 or 60 on the first day, without the 25 years, is in no row and waits for 60 or 65.
+  - The founder who brought land needs no years, so only a career from 41 or 46 changes: 60 and 65.
+- **`land-in-usufruct`.** The lowest of the ordinary pension, 60 or 65 with thirty years, and the extraordinary one, 62 or 67 with twenty. A woman who started at 31 has the thirty years at 61, and one who started from 32 to 42 waits for 62.
+- **`artist-scheme`.** 60 and 65, or the start plus twenty years from 41 and 46. The first final provision applies Ley 105/2008 only in what is not opposed, and articles 22 and 24 write their own ages and years, so the gradual scales are not carried over.
+- **`artist-seniority`.** The pension by seniority asks no age and has no reduction for drawing it early, so the cell takes it as this pension for the artists it names. The age is the start plus fifteen, twenty, twenty-five or thirty years, or the age of the pension by age if that comes first: the special scheme's for its members, and the general scheme's, with its scale, for a salaried artist. An actor who started at 22 has it at 52. The option not taken is to leave it out as a pension of another kind, since article 79 fixes it at a lower share, from 30 to 50 per cent.
+  - Items a) of articles 77 and 78 name "bailarinas figurantes", in the feminine alone. Whether a man who does that work counts as a dancer, with twenty years, or has no such pension is `human`, save where the pension by age comes first in both.
+- **`special-scheme`.** The topic leaves out other schemes of their own, but the law names these persons and gives them other rules, so they have a branch. Their ages are a gap: the mirror holds none of the laws of the military, the Ministry of the Interior, the self-employed, the members of the Unidades Básicas de Producción Cooperativa and the others that only article 3.3 names.
+- **The farming sector since 3 December 2024.** The members of cooperatives and the holders of land are a gap, for the Decreto-Ley 80 of 27 November 2023.
 - **`insured-professional` and `pending-file`.** Gaps, for the Ley No. 1165 of 1964 and the Ley No. 24 of 1979.
 - **`foreigner-in-mission`.** `human`: article 12 names Cuban workers alone there, and article 19 gives the pension to "Todo trabajador".
 - **`not-permanent-resident`.** `human`: article 9 a) of Ley 116/2013 gives the rights of social security to a worker who is Cuban or a permanent resident, while Ley 105/2008 has its own definition, in article 7 a), with no word on residence. The class is everyone outside the words of article 9 a), with a work permit or without. Before and after that law the person has the common ages.
-- **Precedence.** `not-permanent-resident` prevails over the four branches on the career and on heavy work, since whether the person is protected comes before the age. The other values of `standing` meet none of them.
-- **One fact, six values.** `standing` holds one value, so a person in two of those classes, such as an artist with a file open in 2009, takes the one that the question gives.
+- **Precedence.** `not-permanent-resident` prevails over the four branches on the career and on heavy work and over `artist-seniority`, since whether the person is protected comes before the age. The other values of `standing` meet none of them.
+- **One fact, ten values.** `standing` holds one value, so a person in two of those classes, such as an artist with a file open in 2009, takes the one that the question gives. `work` holds one value too, for the whole career.
 - **Language.** The cell cites the texts in Spanish (`es`), the only language the mirror holds them in and the one `jurisdiction.toml` marks as authentic.
 
 ## Searches
 
-All were made in the text mirror, CU at 3885d11, the 36 norms it holds, every provision and wording, without regard to capitals.
+All were made in the text mirror, CU at 4946b5e, the 57 norms it holds, every provision and wording, without regard to capitals.
 
-1. "pensión por edad", "pensiones por edad" and "jubila". For the topic: Ley 105/2008, Decreto 283/2009, article 71 of Decreto 326/2014, articles 74 and 77 of Ley 140/2021 and article 72 of Ley 160/2022. Set aside: retirement as the end of a job or of an office (Ley 116/2013, Ley 189/2026, Ley 158/2022, Decreto-Ley 224/2001), the pay of retired persons (Decreto 326/2014), the employer's application (article 391 of Ley 189/2026), and money for pensions in the tax and budget laws. Classes: arduous work, redundant workers, judges and prosecutors.
-2. "años de edad", "años o más de edad" and "60 o más años de edad": for the topic, articles 22 and 23 of Ley 105/2008 and articles 8 and 26 of Decreto 283/2009. The others are ages for minors, orphans, widows, offices, penalties and permits. Classes: the years of birth of article 26.
-3. "años de servicio" and "años de servicios": for the topic, Ley 105/2008 and Decreto 283/2009. The hits in Decreto-Ley 224/2001 are on military ranks, and those in the labour codes and Ley 140/2021 on jobs and holidays. Classes: those with fewer years, and mothers of children with a severe disability.
+1. "pensión por edad", "pensiones por edad", "pensión ordinaria", "pensión extraordinaria", "edad de jubilación" and "jubila". For the topic: Ley 105/2008, Decreto 283/2009, the Decretos-Leyes 297 and 298 of 2012 and 312 of 2013, article 71 of Decreto 326/2014, articles 74 and 77 of Ley 140/2021 and article 72 of Ley 160/2022. Set aside: retirement as the end of a job or of an office (Ley 82/1997, Ley 83/1997, Ley 116/2013, Ley 189/2026, Ley 158/2022, Decreto-Ley 224/2001), the pay of retired persons (Decreto 326/2014), the employer's application (article 391 of Ley 189/2026), and money for pensions in the tax and budget laws. Classes: arduous work, redundant workers, judges and prosecutors, and the persons of the three decree-laws.
+2. "años de edad", "años o más de edad" and "60 o más años de edad": for the topic, articles 22 and 23 of Ley 105/2008, articles 8 and 26 of Decreto 283/2009, articles 6 and 7 of Decreto-Ley 297/2012, articles 59 and 61 of Decreto-Ley 298/2012 and, with the number in words, articles 22 and 24 of Decreto-Ley 312/2013. The others are ages for minors, orphans, widows, offices, penalties and permits. Classes: the years of birth of article 26.
+3. "años de servicio" and "años de servicios": for the topic, Ley 105/2008, Decreto 283/2009, Decreto-Ley 297/2012 and, as "tiempo de servicios", article 78 of Decreto-Ley 312/2013. The hits in Decreto-Ley 224/2001 are on military ranks, and those in the labour codes and Ley 140/2021 on jobs and holidays. Classes: those with fewer years, mothers of children with a severe disability, and artists with a pension by seniority.
 4. "Categoría II": articles 21 and 22 of Ley 105/2008 and articles 16 to 28 of Decreto 283/2009. In Ley 116/2013, Ley 189/2026 and the pay rules of `goc-2020-794-ex69` the words are of other categories. Class: arduous work.
-5. "régimen especial" and "regímenes especiales": articles 3 to 6 of Ley 105/2008; articles 67, 100, 105, 302, 320 and 366 of Ley 113/2012, on contributions; Decreto-Ley 56/2021, on maternity, whose second final provision names two decree-laws; article 145 of Decreto 326/2014; and the budget laws. None gives an age. Class: the special schemes.
-6. "seguridad social", in every norm: besides those above, articles 60 of Ley 171/2024 and 125 of Decreto 136/2025, which give the right to some foreign residents, and article 446 of Ley 189/2026. Classes: foreigners by residence, and prisoners.
-7. "residente permanente" and "residente temporal": for the topic, article 9 of Ley 116/2013, article 107 of Decreto 326/2014 and article 3 of Ley 189/2026. Class: foreigners who are not permanent residents.
-8. "trabajadores cubanos": article 12 of Ley 105/2008. Class: foreigners in missions.
+5. "régimen especial" and "regímenes especiales": articles 3 to 6 of Ley 105/2008; articles 67, 100, 105, 302, 320 and 366 of Ley 113/2012, on contributions; Decreto-Ley 56/2021, on maternity, whose second final provision names two decree-laws; the three decree-laws themselves; article 145 of Decreto 326/2014; and the budget laws. In Ley 75/1994, Ley 83/1997, its Reglamento of 1998 and Ley 118/2014 the words are of other things. Only the three decree-laws give an age. Classes: the special schemes.
+6. "seguridad social", in every norm: besides those above, articles 60 of Ley 171/2024 and 125 of Decreto 136/2025, which give the right to some foreign residents, articles 17 and 446 of Ley 189/2026, and articles 27 and 28 of Ley 118/2014. Classes: foreigners by residence, and prisoners.
+7. "residente permanente" and "residente temporal": for the topic, article 9 of Ley 116/2013, article 107 of Decreto 326/2014, article 3 of Ley 189/2026 and article 28 of Ley 118/2014. Class: foreigners who are not permanent residents.
+8. "trabajadores cubanos": article 12 of Ley 105/2008. In Ley 118/2014 the words are on who hires them. Class: foreigners in missions.
 9. "Ley No. 24" with 1979, "Ley No. 1165" and "Ley No. 1100": the fourth special and fourth final provisions of Ley 105/2008 and article 247 of Decreto 283/2009. None of those laws is in the mirror. Classes: the insured professionals and the files open in 2009.
 10. "discapacidad", "invalidez", and "madre" near "hijos": for the topic, article 293 of Decreto 283/2009. The rest is on the pension for incapacity, maternity, the family and penalties. Classes: persons with disabilities and mothers.
-11. Ley 105/2008, articles 1 to 30 and 90 to 93 and its special, transitional and final provisions, and Decreto 283/2009, articles 5 to 31, 213 to 220 and 232 to 247 and its special, transitional and final provisions, every wording, read in full. Classes: those above.
+11. "Decreto-Ley" with 80, 217, 247, 270, 297, 298 or 312: the three decree-laws themselves, and the second final provision of Decreto-Ley 56/2021. The Decretos-Leyes 80, 217, 247 and 270 are not in the mirror. Classes: the same persons before and after the three.
+12. Ley 105/2008, articles 1 to 30 and 90 to 93 and its special, transitional and final provisions, and Decreto 283/2009, articles 5 to 31, 213 to 220 and 232 to 247 and its special, transitional and final provisions, every wording, read in full, and so the articles of the three decree-laws on whom they protect, on the pension by age and by seniority and on the time that counts, with their special, transitional and final provisions. Classes: those above.
 
 ## Left to a person
 
@@ -142,9 +210,18 @@ All were made in the text mirror, CU at 3885d11, the 36 norms it holds, every pr
 - Whether article 9 a) of Ley 116/2013 left a foreigner who is not a permanent resident without this pension from 18 June 2014 to 24 September 2026.
 - Whether a foreigner under none of the five classes of article 3.2 of Ley 189/2026, or one who works without a permit, has the common ages before 18 June 2014 and from 25 September 2026. The cell says so because Ley 105/2008 asks for neither residence nor permit.
 - Whether article 12 of Ley 105/2008 leaves out workers who are not Cuban, in missions, foreign companies or abroad.
-- The ages the text gives and a cell cannot write as one literal: for a woman, from a career started at 41, and for a man at 46, the start plus twenty years; and in Category II, those of careers started at 26 or later for a woman and 31 for a man.
-- The gaps wait for texts that the mirror does not hold: the Ley No. 24 of 28 August 1979, for the files open in 2009 and the earlier ages of Category II; the Ley No. 1165 of 23 September 1964 and the Ley No. 1100 of 27 March 1963, for the insured professionals; and the legislation of every special scheme: the Decretos-Leyes 297 and 298 of 2012 and the Decreto-Ley 312 of 2013, for agricultural cooperatives, holders of land in usufruct and artists, and that of the other schemes, such as those of the military, the Ministry of the Interior, the self-employed and, from 25 November 2026, seafarers, athletes and members of private companies.
-- The three decree-laws, which are not all the special schemes, are asked for in lefttocodify/open-world-texts#188. The cell's author, an AI agent, read their pension articles on 24 December 2026 in archived files of the Gaceta Oficial, No. 43 Extraordinaria of 1 October 2012 and No. 28 Extraordinaria of 7 October 2013. All three ask 60 years of a woman and 65 of a man with 30 years of service or contribution. The Decreto-Ley 298 asks 62 and 67 for its extraordinary pension, and article 78 of the Decreto-Ley 312 gives some artists a pension by years of service alone, at any age. The cell cites none of this, and the answer stays a gap.
+- The ages above 75, for a career started after 55, and those below 25, for an artist who started as a child: the text gives them and the cell does not write them.
+- Whether "los mismos términos y condiciones" of Decreto 283/2009, in the first transitional provision of Decreto-Ley 297/2012, are its rows by year of birth as they stand. The cell says so.
+- That who had turned 55 or 60 before 1 October 2012 without 25 years of service is outside the rise of Decreto-Ley 297/2012, though article 26 has a row for the year of birth.
+- Whether the pension by seniority of artists is within the topic, and whether a man counts among the "bailarinas figurantes".
+- The gaps wait for texts that the mirror does not hold:
+  - the Ley No. 24 of 28 August 1979, for the files open in 2009, the earlier ages of Category II, and the extraordinary pension of women born before 1949 and men born before 1944;
+  - the Ley No. 1165 of 23 September 1964 and the Ley No. 1100 of 27 March 1963, for the insured professionals;
+  - the Decreto-Ley 217 of 2001, on cooperatives, and the Decreto-Ley 247 of 2007, on land in usufruct, until 30 September 2012, and the Decreto-Ley 270 of 2010 and the resolutions before it, on artists, until 6 October 2013;
+  - the Decreto-Ley 80 of 2023, on the farming and forestry sector, from 3 December 2024;
+  - the legislation of the other special schemes, such as those of the military, the Ministry of the Interior, the self-employed and, from 25 November 2026, seafarers, athletes and members of private companies.
+- The Decreto-Ley 80 is asked for in lefttocodify/open-world-texts#210. The cell's author, an AI agent, read it on 24 December 2026 in an archived file of the Gaceta Oficial, No. 49 Ordinaria of 6 June 2024. Its articles 34 and 35 ask 60 years of a woman and 65 of a man, with thirty and twenty years, and it repeals the Decretos-Leyes 297 and 298 and the Decreto-Ley 5 of 2020, on the members of the Unidades Básicas de Producción Cooperativa. The cell cites none of this, and the answer stays a gap.
+- The mirror's texts of the Decretos-Leyes 297 and 298, and of a few provisions of the Decreto-Ley 312, are transcriptions of page images, read twice by agents. A person has not compared the ages the cell takes from them with the pages.
 - No request was opened for the Ley No. 24 of 1979. The Gazette's archived record of it names no issue, so its first publication could not be confirmed. The laws of 1963 and 1964 were not looked for there.
 - That the scale's ages, below 60 and 65, are ages of a full pension, though article 28 of Decreto 283/2009 calculates it by other percentages. A reader could take them as early drawing.
 - That someone who turned 55 or 60 on 22 January 2009 itself already had the requirements of the third transitional provision.
