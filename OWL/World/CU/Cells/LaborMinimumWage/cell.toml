@@ -1,0 +1,8 @@
+# Cuba's minimum wage cell. Leyes 116/2013 and 189/2026, Resoluciones 29/2020 and 14/2026.
+schema = "cell-toml/1"
+id = "CU:labor.minimum-wage"
+topic = "labor.minimum-wage"
+topic_version = 1
+covers_from = "2014-06-18"
+languages = ["es"]
+needs = []
