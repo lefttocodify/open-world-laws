@@ -1,6 +1,7 @@
-# Cuba's ombudsman cell. The Constitution of 2019, articles 61, 156 and 160; Ley 160/2022 on the
-# Fiscalía, articles 12, 48 and 49; Ley 158/2022 on the Contraloría, articles 3 and 102; and
-# Ley 167/2023 on complaints and petitions, articles 1, 9, 12 and 44.
+# Cuba's ombudsman cell. The Constitution of 2019, articles 61, 156 and 160; on the Fiscalía,
+# Ley 83/1997, articles 20, 21 and 24, article 47 of its regulation, and Ley 160/2022, articles
+# 12, 48 and 49; on the Contraloría, Ley 107/2009, articles 1 and 31, and Ley 158/2022, articles
+# 3 and 102; and Ley 167/2023 on complaints and petitions, articles 1, 9, 12 and 44.
 schema = "cell-toml/1"
 id = "CU:gov.oversight.ombudsman"
 topic = "gov.oversight.ombudsman"
