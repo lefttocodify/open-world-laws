@@ -36,13 +36,25 @@ inductive Regime where
   Revolucionarias and the Ministerio del Interior. -/
   | armedInstitutions
   /-- Work of a foreigner or stateless person who is not a permanent resident in Cuba, with or
-  without a work permit and whatever the employer. It is set apart until 24 September 2026; from
-  the next day the cell answers for it as for the common regime, since the person is in one of the
-  classifications that article 3.2 of Ley 189/2026 lists. -/
+  without a work permit and whatever the employer, outside the posts of `foreignInvestmentPost`. It
+  is set apart until 24 September 2026; from the next day the cell answers for it as for the common
+  regime, since the person is in one of the classifications that article 3.2 of Ley 189/2026 lists.
+  -/
   | notPermanentResident
   /-- Work of the same person, where the migratory classification is none of those that article 3.2
   of Ley 189/2026 lists. It is set apart on every day. -/
   | unlistedForeigner
+  /-- Work of a person who is not a permanent resident in Cuba, in a senior management post or a
+  technical post of a joint venture, a wholly foreign company or an international economic
+  association contract that article 28.2 of Ley 118/2014 lets those bodies or parties give to such
+  a person. It is set apart from 28 June 2014 to 24 September 2026. Before, the cell answers for it
+  as for `notPermanentResident`. From 25 September 2026 it answers as for `foreignInvestment`, for a
+  person under one of the classifications that article 3.2 of Ley 189/2026 lists; who is under none
+  has `unlistedForeigner` from that day. -/
+  | foreignInvestmentPost
+  /-- Work in a budgeted unit, «unidad presupuestada». It is set apart from 1 July 2019 to 30
+  November 2020; on the other days the cell answers for it as for the common regime. -/
+  | budgetedUnit
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/

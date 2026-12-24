@@ -14,6 +14,18 @@ open OWL OWL.Topics.Labor.MinimumWage.V1
 /-- The first day the cell covers, the mirror's for Ley 116/2013. -/
 def firstDay : Date := { year := 2014, month := 6, day := 18 }
 
+/-- The last day before Ley 118/2014, on foreign investment. -/
+def beforeLey118 : Date := { year := 2014, month := 6, day := 27 }
+
+/-- The first day of Ley 118/2014. -/
+def firstLey118 : Date := { year := 2014, month := 6, day := 28 }
+
+/-- The last day before Resolución 25/2019 applies. -/
+def beforeBudgeted : Date := { year := 2019, month := 6, day := 30 }
+
+/-- The first day Resolución 25/2019 applies. -/
+def firstBudgeted : Date := { year := 2019, month := 7, day := 1 }
+
 /-- The last day before Resolución 29/2020 applies. -/
 def lastEarlier : Date := { year := 2020, month := 11, day := 30 }
 
@@ -294,7 +306,7 @@ theorem not_permanent_resident_on_the_first_day_of_ley_189 :
       some { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } } := by
   and_intros <;> rfl
 
-/-- The same point in each earlier version, with the amount a gap too in the first. -/
+/-- The same point in each earlier version, with the amount a gap too before December 2020. -/
 theorem not_permanent_resident_in_each_earlier_version :
     cell.fire firstDay { week := .fortyFour, hourly := false, regime := .notPermanentResident } =
       ("not-permanent-resident", .undetermined [residentScope, earlier]) ∧
@@ -351,6 +363,163 @@ theorem unlisted_foreigner_comes_first :
       ("unlisted-foreigner", .undetermined [unlistedScope]) ∧
     cell.fire newCode { week := .assessed, hourly := false, regime := .unlistedForeigner } =
       ("unlisted-foreigner", .undetermined [unlistedScope]) := by
+  and_intros <;> rfl
+
+/-- On 27 June 2014 the holder of such a post in foreign investment is one of the foreigners whom
+the Code leaves out. From the next day Ley 118/2014 leaves the labour rules of the post to the
+company. -/
+theorem foreign_investment_post_from_the_first_day_of_ley_118 :
+    cell.fire beforeLey118
+      { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost } =
+      ("not-permanent-resident", .undetermined [residentScope, earlier]) ∧
+    cell.fire firstLey118
+      { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost } =
+      ("foreign-investment-post",
+        .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+            o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+            asociación económica internacional"))
+          [posts2014]) := by
+  and_intros <;> rfl
+
+/-- The company sets those rules in each version until 24 September 2026, whatever the hours or the
+form of pay. -/
+theorem foreign_investment_post_in_each_version_of_ley_116 :
+    (cell.fire firstLey118
+      { week := .partTime, hourly := true, regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire lastEarlier
+      { week := .partTime, hourly := true, regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire december2020
+      { week := .partTime, hourly := true, regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire noScale
+      { week := .partTime, hourly := true, regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire july2026
+      { week := .partTime, hourly := true, regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    cell.fire lastOldCode
+      { week := .forty, hourly := false, regime := .foreignInvestmentPost } =
+      ("foreign-investment-post",
+        .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+            o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+            asociación económica internacional"))
+          [posts2014]) := by
+  and_intros <;> rfl
+
+/-- From 25 September 2026 the floor of foreign investment reaches the holder of such a post. -/
+theorem foreign_investment_post_on_the_first_day_of_ley_189 :
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost } =
+      ("foreign-investment", .undetermined [scaleGap2026, post]) ∧
+    cell.fire newCode
+      { week := .partTime, hourly := true, regime := .foreignInvestmentPost } =
+      ("foreign-investment", .undetermined [scaleGap2026, post]) := by
+  and_intros <;> rfl
+
+/-- The other foreigners who are not permanent residents have the same two readings on each side of
+28 June 2014 and of 1 July 2019. -/
+theorem not_permanent_resident_on_each_side_of_ley_118 :
+    cell.fire beforeLey118
+      { week := .fortyFour, hourly := false, regime := .notPermanentResident } =
+      ("not-permanent-resident", .undetermined [residentScope, earlier]) ∧
+    cell.fire firstLey118
+      { week := .fortyFour, hourly := false, regime := .notPermanentResident } =
+      ("not-permanent-resident", .undetermined [residentScope, earlier]) ∧
+    cell.fire beforeBudgeted
+      { week := .fortyFour, hourly := false, regime := .notPermanentResident } =
+      ("not-permanent-resident", .undetermined [residentScope, earlier]) ∧
+    cell.fire firstBudgeted
+      { week := .fortyFour, hourly := false, regime := .notPermanentResident } =
+      ("not-permanent-resident", .undetermined [residentScope, earlier]) := by
+  and_intros <;> rfl
+
+/-- In a budgeted unit the scale of Resolución 25/2019 gives 400 pesos a month from 1 July 2019. The
+day before, the amount is a gap. -/
+theorem budgeted_unit_from_july_2019 :
+    cell.fire beforeBudgeted
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit } =
+      ("earlier-amount", .undetermined [earlier]) ∧
+    (cell.fire firstBudgeted
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).1 =
+      "budgeted-unit" ∧
+    (cell.fire firstBudgeted
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 40000, currency := "CUP" }, per := .month } } := by
+  and_intros <;> rfl
+
+/-- With a full week of 40 hours the same group has 364 pesos. -/
+theorem budgeted_unit_at_forty_hours :
+    cell.fire beforeBudgeted
+      { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("earlier-amount", .undetermined [earlier]) ∧
+    (cell.fire firstBudgeted
+      { week := .forty, hourly := false, regime := .budgetedUnit }).1 =
+      "budgeted-unit-forty-hours" ∧
+    (cell.fire firstBudgeted
+      { week := .forty, hourly := false, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 36400, currency := "CUP" }, per := .month } } := by
+  and_intros <;> rfl
+
+/-- On 30 November 2020 those amounts still hold. From the next day the budgeted units have the
+country's 2100 pesos, as every employer. -/
+theorem budgeted_unit_in_december_2020 :
+    (cell.fire lastEarlier
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 40000, currency := "CUP" }, per := .month } } ∧
+    (cell.fire lastEarlier
+      { week := .forty, hourly := false, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 36400, currency := "CUP" }, per := .month } } ∧
+    (cell.fire december2020
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).1 =
+      "monthly-minimum" ∧
+    (cell.fire december2020
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 210000, currency := "CUP" }, per := .month } } ∧
+    cell.fire december2020
+      { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("forty-hours", .undetermined [forty2020]) := by
+  and_intros <;> rfl
+
+/-- Part-time work in a budgeted unit has a proportion of an amount that the mirror holds, and
+elsewhere of one that it does not. -/
+theorem part_time_in_a_budgeted_unit :
+    cell.fire firstBudgeted
+      { week := .partTime, hourly := false, regime := .budgetedUnit } =
+      ("part-time", .undetermined [share2014]) ∧
+    cell.fire firstBudgeted
+      { week := .assessed, hourly := false, regime := .budgetedUnit } =
+      ("part-time", .undetermined [share2014]) ∧
+    cell.fire firstBudgeted
+      { week := .partTime, hourly := false, regime := .ordinary } =
+      ("part-time", .undetermined [share2014, earlier]) := by
+  and_intros <;> rfl
+
+/-- Outside the budgeted units the amount is a gap on each side of 1 July 2019. -/
+theorem standard_worker_around_july_2019 :
+    cell.standard beforeBudgeted = ("earlier-amount", .undetermined [earlier]) ∧
+    cell.standard firstBudgeted = ("earlier-amount", .undetermined [earlier]) := by
+  and_intros <;> rfl
+
+/-- Under Ley 189/2026 the other exceptions reach a worker of a budgeted unit as they reach any
+worker. -/
+theorem budgeted_unit_in_the_exceptions_of_ley_189 :
+    (cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).1 =
+      "monthly-minimum" ∧
+    (cell.fire newCode
+      { week := .fortyFour, hourly := true, regime := .budgetedUnit }).1 =
+      "hourly-rate" ∧
+    (cell.fire newCode
+      { week := .partTime, hourly := false, regime := .budgetedUnit }).1 =
+      "part-time" ∧
+    (cell.fire newCode
+      { week := .forty, hourly := false, regime := .budgetedUnit }).1 =
+      "forty-hours" ∧
+    (cell.fire newCode
+      { week := .assessed, hourly := false, regime := .budgetedUnit }).1 =
+      "special-education" := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.LaborMinimumWage
