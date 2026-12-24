@@ -10,9 +10,12 @@ The Assembly's Reglamento of 1996 speaks of instructions of the Assembly too. Th
 Reglamento is in force from 18 December 1998. From 10 April 2019 the Constitution puts the service
 under the President of the Republic, who now proposes, and gives it functional independence. The Ley
 No. 131/2019 changes how the Assembly's votes are counted, and the Ley No. 136/2020 says how the
-President deals with the service. From 10 May 2023 the Ley 160/2022 replaces the law of 1997 and
-says nothing of instructions from outside. Who may instruct the Fiscal General, whether instructions
-may concern one case, and what holds during an exceptional situation, are left to a person.
+President deals with the service. From 10 May 2023 the Ley 160/2022 replaces the law of 1997 and its
+Reglamento, and says nothing of instructions from outside. Its own Reglamento, the Decreto
+Presidencial 679/2023, is in force from 19 October 2023, and has the Fiscal General receive and
+carry out indications of the President of the Republic. Who gave general instructions before that
+day, whether instructions may concern one case, and what holds during an exceptional situation, are
+left to a person.
 -/
 
 namespace OWL.World.CU.Cells.GovProsecutionChief
@@ -23,19 +26,27 @@ open OWL OWL.Topics.Gov.Prosecution.Chief.V1
 the Ley 160/2022, and for what. Declared with `abbrev`, so that the proofs that a branch and an
 answer rest on something see through the name to the list. -/
 abbrev termSearches : List String :=
-  ["text mirror, CU at 4946b5e, go-1997-ex8-ley-83, every provision, read in full: término, \
+  ["text mirror, CU at 99c5e1a, go-1997-ex8-ley-83, every provision, read in full: término, \
     período, mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 4946b5e, go-1998-o63-acuerdo-p1045, every provision: término, período, \
+   "text mirror, CU at 99c5e1a, go-1998-o63-acuerdo-p1045, every provision: término, período, \
     mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 4946b5e, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+   "text mirror, CU at 99c5e1a, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
     provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
     consecutivos, each for one that names the Fiscal General"]
 
-/-- The same, since the Ley 160/2022. -/
+/-- The same, from the Ley 160/2022 to its Reglamento. -/
 abbrev termSearches2023 : List String :=
-  ["text mirror, CU at 4946b5e, goc-2023-56-o5, every provision, read in full: término, período, \
+  ["text mirror, CU at 99c5e1a, goc-2023-56-o5, every provision, read in full: término, período, \
     mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 4946b5e, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+   "text mirror, CU at 99c5e1a, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+    provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
+    consecutivos, each for one that names the Fiscal General"]
+
+/-- The same, since the Reglamento of the Ley 160/2022. -/
+abbrev termSearches679 : List String :=
+  ["text mirror, CU at 99c5e1a, goc-2023-56-o5 and goc-2023-871-o100, every provision, read in \
+    full: término, período, mandato, años, edad, sin sujeción, reelección, jubilación",
+   "text mirror, CU at 99c5e1a, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
     provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
     consecutivos, each for one that names the Fiscal General"]
 
@@ -360,6 +371,33 @@ def f72 : Cite :=
       Artículo 60, incisos c) y d), de esta Ley; e) pérdida de competencias para el desempeño; \
       f) pasar a desempeñar otras funciones; g) jubilación; y h) fallecimiento." }
 
+/-- Reglamento of the Ley 160/2022, article 3.1: the Fiscal General receives and carries out
+indications of the President of the Republic. -/
+def q3 : Cite :=
+  { source := "CU", provision := "goc-2023-871-o100/articulo-3"
+    version := "2023-10-19", language := "es"
+    quote := "El Fiscal General de la República, además de sus atribuciones, recibe y \
+      cumple indicaciones del Presidente de la República, conforme a lo establecido en la \
+      Constitución de la República y la ley." }
+
+/-- Reglamento of the Ley 160/2022, article 27 b): whose indications the work goals of the Fiscalía
+General follow. -/
+def q27 : Cite :=
+  { source := "CU", provision := "goc-2023-871-o100/articulo-27"
+    version := "2023-10-19", language := "es"
+    quote := "proponer los objetivos de trabajo y controlar su cumplimiento, en \
+      correspondencia con las indicaciones del Presidente de la República y del Fiscal \
+      General de la República y la ley" }
+
+/-- Reglamento of the Ley 160/2022, article 96: who revokes the Fiscal General, when, and on whose
+proposal. -/
+def q96 : Cite :=
+  { source := "CU", provision := "goc-2023-871-o100/articulo-96"
+    version := "2023-10-19", language := "es"
+    quote := "El Fiscal General de la República puede ser revocado en el cargo en cualquier \
+      momento por la Asamblea Nacional del Poder Popular a propuesta del Presidente de la \
+      República" }
+
 /-- The Constitution of 1976, which the mirror does not hold: a term of office. -/
 def constitution1976 : Blocker :=
   .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
@@ -380,13 +418,6 @@ def reglamento1978 : Blocker :=
   .gap "the Reglamento of the Fiscalía General de la República of 24 March 1978, which the \
     final provision of the Reglamento of the Ley No. 83 repeals, so far as it was in force from \
     1 January to 17 December 1998: whether it says who may instruct the Fiscal General, in \
-    general or in a particular case, and which the text mirror does not hold"
-
-/-- The Reglamento of the Ley 160/2022, which the mirror does not hold. -/
-def reglamento2023 : Blocker :=
-  .gap "the Reglamento de la Ley de la Fiscalía General de la República, which the first final \
-    provision of the Ley 160/2022 has the President of the Republic approve, so far as it is in \
-    force on or after 10 May 2023: whether it says who may instruct the Fiscal General, in \
     general or in a particular case, and which the text mirror does not hold"
 
 /-- The law under which a holder kept on in 1998 was chosen, which the mirror does not hold. -/
@@ -482,7 +513,7 @@ def instruct2020 : Blocker :=
     outside the body does, since article 106 lets the President only ask the Fiscal General for \
     action."
 
-/-- The same, since the Ley 160/2022. -/
+/-- The same, from the Ley 160/2022 to its Reglamento. -/
 def instruct2023 : Blocker :=
   .human f10 "con obediencia a la subordinación establecida en la Constitución"
     "Whether the President of the Republic may instruct the Fiscal General, in general or in a \
@@ -493,6 +524,21 @@ def instruct2023 : Blocker :=
     functional independence, article 106 of the Ley No. 136 lets the President only ask for \
     action, and the Ley 160 names no instructions from outside, while article 9 of the Ley \
     158/2022 has the Contralor General receive them from the President."
+
+/-- Whether instructions reach a particular case, since the Reglamento of the Ley 160/2022. -/
+def singleCase679 : Blocker :=
+  .human q3 "recibe y cumple indicaciones del Presidente de la República"
+    "Whether the President of the Republic may instruct the Fiscal General in a particular \
+    case. Article 3.1 of the Reglamento of the Ley 160 has the Fiscal General receive and \
+    carry out the President's indications, in accordance with the Constitution and the law, \
+    and does not say what they may be about. On one reading they reach a particular case: the \
+    article sets no such limit, the body is subordinate to the President, and articles 31 and \
+    34 of the Ley 160 use the same words for the indications that the chief prosecutors of \
+    the provinces and municipalities receive from the Fiscal General. On the other they do \
+    not: article 157 of the Constitution and articles 2.1 and 10 d) of the Ley 160 give the \
+    body functional independence, article 106 of the Ley No. 136/2020 lets the President only \
+    ask for action, and article 27 b) of the Reglamento ties the indications to the work \
+    goals of the body. No text held says that a prosecution may be ordered or stopped."
 
 /-- The head and the instructions during an exceptional situation, under the Ley No. 83 alone. -/
 def situation : Blocker :=
@@ -538,6 +584,19 @@ def situation2023 : Blocker :=
     Estado. But neither names the choice of the Fiscal General or any instructions, and article \
     22.1 of the Ley 160 names the Assembly alone, so the election can also be read to wait \
     until the situation ends."
+
+/-- Who instructs the Fiscal General during such a situation, since the Reglamento of the Ley
+160/2022. -/
+def situation679 : Blocker :=
+  .human f15 "actúa en correspondencia con las disposiciones normativas dictadas al efecto"
+    "Who instructs the Fiscal General during an exceptional or disaster situation, in general \
+    or in a particular case. The body then acts by the rules issued for the situation, and \
+    article 218 of the Constitution has the Consejo de Defensa Nacional take on the powers of \
+    the organs of the State. On one reading the Fiscal General still carries out the \
+    indications of the President of the Republic, as article 3.1 of the Reglamento of the Ley \
+    160 says with no exception. On the other that council gives the instructions, in the \
+    President's place or beside the President. The Reglamento names neither these situations \
+    nor that council."
 
 /-- The special legislation that the mirror does not hold, until the Constitution of 2019. -/
 def specialRules : Blocker :=
@@ -608,7 +667,7 @@ def elected2020 : Appointment :=
     remove := .determined [.atWill [presidentMoves, assemblyVoteSince2020]]
       [c109revoke, c158, c122, c128, n21, n22, n18, n108, c110quorum] }
 
-/-- The Fiscal General since the Ley 160/2022. -/
+/-- The Fiscal General from the Ley 160/2022 to its Reglamento. -/
 def elected2023 : Appointment :=
   { nominate := .determined (.only [.actor .headOfState]) [f22, c128, c125]
     appoint := .determined [.elect .legislature] [f22, c109, n20, n22]
@@ -616,6 +675,15 @@ def elected2023 : Appointment :=
     term := .noRule termSearches2023 [f22, f72]
     remove := .determined [.atWill [presidentMoves, assemblyVoteSince2020]]
       [f22, f72, c109revoke, c158, c122, c128, n21, n22, n18, n108, c110quorum] }
+
+/-- The Fiscal General since the Reglamento of the Ley 160/2022. -/
+def elected679 : Appointment :=
+  { nominate := .determined (.only [.actor .headOfState]) [f22, c128, c125]
+    appoint := .determined [.elect .legislature] [f22, c109, n20, n22]
+    confirm := .determined [] [f22, c109]
+    term := .noRule termSearches679 [f22, f72]
+    remove := .determined [.atWill [presidentMoves, assemblyVoteSince2020]]
+      [f22, f72, q96, c109revoke, c158, c122, c128, n21, n22, n18, n108, c110quorum] }
 
 /-- A Fiscal General in office on 1 January 1998, under the Ley No. 83 alone. -/
 def kept1998 : Appointment :=
@@ -816,7 +884,7 @@ def exceptional2021 : Exception Local Answer :=
           general := .undetermined [instruct2020, situation2020, specialRules2019] }
         [c156, c157, c158, c218, n236, p24, p105, p106, l2, l9, l34, d13] }
 
-/-- The same, since the Ley 160/2022. -/
+/-- The same, from the Ley 160/2022 to its Reglamento. -/
 def exceptional2023 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional or disaster situation lasts in the country."
@@ -831,9 +899,28 @@ def exceptional2023 : Exception Local Answer :=
               confirm := .undetermined [situation2023, specialRules2019]
               term := .noRule termSearches2023 [f22, f72]
               remove := .undetermined [situation2023, specialRules2019] }
-          inCase := .undetermined [instruct2023, situation2023, reglamento2023, specialRules2019]
-          general := .undetermined [instruct2023, situation2023, reglamento2023, specialRules2019] }
+          inCase := .undetermined [instruct2023, situation2023, specialRules2019]
+          general := .undetermined [instruct2023, situation2023, specialRules2019] }
         [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, d13] }
+
+/-- The same, since the Reglamento of the Ley 160/2022. -/
+def exceptional679 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional or disaster situation lasts in the country."
+    basis := [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, q3, d13]
+    searched := termSearches679
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .undetermined [situation2023, specialRules2019]
+              appoint := .undetermined [situation2023, specialRules2019]
+              confirm := .undetermined [situation2023, specialRules2019]
+              term := .noRule termSearches679 [f22, f72]
+              remove := .undetermined [situation2023, specialRules2019] }
+          inCase := .undetermined [singleCase679, situation679, specialRules2019]
+          general := .undetermined [situation679, specialRules2019] }
+        [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, q3, d13] }
 
 /-- From 1 January to 17 December 1998: the Ley No. 83 before its Reglamento. -/
 def underLaw83 : Rule Local Answer :=
@@ -931,10 +1018,11 @@ def underLaw136 : Rule Local Answer :=
              n108, p24, p105, p106, l2, l34, m17, m22, m51] }
     exceptions := [exceptional2021, keptOn2021] }
 
-/-- From 10 May 2023: the Ley 160/2022, in place of the Ley No. 83. -/
-def sinceLaw160 : Rule Local Answer :=
+/-- From 10 May to 18 October 2023: the Ley 160/2022, before its Reglamento. -/
+def underLaw160 : Rule Local Answer :=
   { inForce :=
-      { start := { year := 2023, month := 5, day := 10 } }
+      { start := { year := 2023, month := 5, day := 10 }
+        stop := some { year := 2023, month := 10, day := 18 } }
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
@@ -944,11 +1032,30 @@ def sinceLaw160 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined
             { appointment := elected2023
-              inCase := .undetermined [instruct2023, reglamento2023]
-              general := .undetermined [instruct2023, reglamento2023] }
+              inCase := .undetermined [instruct2023]
+              general := .undetermined [instruct2023] }
             [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
              n108, p24, p105, p106, f2, f10, f21, f22, f72] }
     exceptions := [exceptional2023] }
+
+/-- From 19 October 2023: the Ley 160/2022 with its Reglamento. -/
+def sinceReglamento679 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2023, month := 10, day := 19 } }
+    general :=
+      { name := "elected-by-assembly"
+        summary := "The National Assembly elects the Fiscal General, on an ordinary day."
+        basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
+          n22, n108, p24, p105, p106, f2, f10, f21, f22, f72, q3, q27, q96]
+        searched := termSearches679
+        outcome := fun _ _ =>
+          .determined
+            { appointment := elected679
+              inCase := .undetermined [singleCase679]
+              general := .determined [.headOfState] [q3, q27, c125] }
+            [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
+             n108, p24, p105, p106, f2, f10, f21, f22, f72, q3, q27, q96] }
+    exceptions := [exceptional679] }
 
 /-- Cuba's chief prosecutor cell. The standard question is about an ordinary day and a Fiscal
 General elected under the law of that day. -/
@@ -958,6 +1065,7 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ => { exceptional := false, keptOn := false }
     versions :=
-      [underLaw83, underReglamento, underConstitution, underLaw131, underLaw136, sinceLaw160] }
+      [underLaw83, underReglamento, underConstitution, underLaw131, underLaw136, underLaw160,
+       sinceReglamento679] }
 
 end OWL.World.CU.Cells.GovProsecutionChief
