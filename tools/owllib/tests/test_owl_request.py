@@ -29,7 +29,10 @@ GAZETTE = request.Publisher(
 LEGALIS = request.Publisher(
     "elTOQUE, Legalis", ("legaliscuba.org", "api-gaceta.eltoque.com"), request.SECONDARY
 )
-CUBA = [GAZETTE, LEGALIS]
+ASSEMBLY = request.Publisher(
+    "Asamblea Nacional del Poder Popular", ("www.parlamentocubano.gob.cu",), request.SECONDARY
+)
+CUBA = [GAZETTE, LEGALIS, ASSEMBLY]
 COPY = "https://api-gaceta.eltoque.com/files/goc-2016-ex11.pdf"
 
 
@@ -54,7 +57,7 @@ class Publishers(unittest.TestCase):
     def test_spain_has_its_gazette(self) -> None:
         self.assertEqual(request.publishers(ROOT, "ES"), SPAIN)
 
-    def test_cuba_has_its_gazette_first_and_a_secondary_publisher(self) -> None:
+    def test_cuba_has_its_gazette_first_and_two_secondary_publishers(self) -> None:
         self.assertEqual(request.publishers(ROOT, "CU"), CUBA)
 
     def test_a_jurisdiction_without_publishers(self) -> None:

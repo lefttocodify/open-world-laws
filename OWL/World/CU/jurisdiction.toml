@@ -25,3 +25,9 @@ name = "elTOQUE, Legalis"
 tier = "secondary"
 domains = ["legaliscuba.org", "api-gaceta.eltoque.com"]
 licence = "cu-ley-154-2022-art-9"
+
+[[publishers]]
+name = "Asamblea Nacional del Poder Popular"
+tier = "secondary"
+domains = ["www.parlamentocubano.gob.cu"]
+licence = "cu-ley-154-2022-art-9"
