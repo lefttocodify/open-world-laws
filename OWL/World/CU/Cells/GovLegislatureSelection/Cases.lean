@@ -1,0 +1,188 @@
+import OWL.World.CU.Cells.GovLegislatureSelection.Encoding
+
+/-!
+# Cuba's selection of the legislature: cases
+
+Each case is a theorem that the kernel checks.
+-/
+
+namespace OWL.World.CU.Cells.GovLegislatureSelection
+
+open OWL OWL.Topics.Gov.Legislature.Selection.V1
+
+/-- The first day of Ley 72/1992, and of the cell. -/
+def first : Date := { year := 1992, month := 11, day := 2 }
+
+/-- The last day before the Assembly's rules of 1996. -/
+def before1996 : Date := { year := 1996, month := 12, day := 26 }
+
+/-- The first day of the Assembly's rules of 1996. -/
+def rules : Date := { year := 1996, month := 12, day := 27 }
+
+/-- The last day before the Constitution of 2019. -/
+def before2019 : Date := { year := 2019, month := 4, day := 9 }
+
+/-- The first day of the Constitution of 2019. -/
+def constitution : Date := { year := 2019, month := 4, day := 10 }
+
+/-- The last day of Ley 72/1992. -/
+def eve : Date := { year := 2019, month := 7, day := 12 }
+
+/-- The first day of Ley 127/2019. -/
+def law : Date := { year := 2019, month := 7, day := 13 }
+
+/-- A day in 2026. -/
+def day2026 : Date := { year := 2026, month := 6, day := 1 }
+
+/-- The seats of the Assembly, for the facts on a day. -/
+def lower : Date → Local → Option (Option (List Seats)) :=
+  fun d l => (cell.fire d l).2.value?.map (·.lower.value?)
+
+/-- Under Ley 72/1992 the voters elect every deputy, and the number turns on the municipalities and
+their inhabitants: on the first and the last day of each version that rests on that law. -/
+theorem the_voters_elect_the_deputies_under_ley_72 :
+    (cell.standard first).1 = "asamblea-nacional" ∧
+    (cell.standard first).2.value?.map (·.lower) =
+      some (.determined
+        [{ seats := .undetermined [divisions, population], selection := .direct }]
+        [e14, e14voters]) ∧
+    (cell.standard before1996).2.value?.map (·.lower) =
+      (cell.standard first).2.value?.map (·.lower) ∧
+    (cell.standard rules).1 = "asamblea-nacional" ∧
+    (cell.standard rules).2.value?.map (·.lower) =
+      some (.determined
+        [{ seats := .undetermined [divisions, population], selection := .direct }]
+        [e14, e14voters, r2]) ∧
+    (cell.standard before2019).2 = (cell.standard rules).2 ∧
+    (cell.standard constitution).1 = "asamblea-nacional" ∧
+    (cell.standard constitution).2.value?.map (·.lower) =
+      some (.determined
+        [{ seats := .undetermined [divisions, population], selection := .direct }]
+        [c104, c209, e14, e14voters]) ∧
+    (cell.standard eve).2 = (cell.standard constitution).2 := by
+  and_intros <;> rfl
+
+/-- Under Ley 127/2019 the voters still elect every deputy, and the count is that law's. -/
+theorem the_voters_elect_the_deputies_under_ley_127 :
+    (cell.standard law).1 = "asamblea-nacional" ∧
+    (cell.standard law).2.value?.map (·.lower) =
+      some (.determined
+        [{ seats := .undetermined [municipalities, inhabitants], selection := .direct }]
+        [c104, c209, l21, l21two, l21voters]) ∧
+    (cell.standard day2026).2 = (cell.standard law).2 := by
+  and_intros <;> rfl
+
+/-- Until 26 December 1996 whether there was an upper chamber waits for the Constitution of 1976.
+From the Assembly's rules on there is none, by article 2 of those rules and then by articles 103 and
+104 of the Constitution of 2019. -/
+theorem the_upper_chamber :
+    (cell.standard first).2.value?.map (·.upper) = some (.undetermined [former]) ∧
+    (cell.standard before1996).2.value?.map (·.upper) = some (.undetermined [former]) ∧
+    (cell.standard rules).2.value?.map (·.upper) =
+      some (.notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
+        legislative power, and has a single chamber, made up of deputies." [r2]) ∧
+    (cell.standard before2019).2.value?.map (·.upper) =
+      (cell.standard rules).2.value?.map (·.upper) ∧
+    (cell.standard constitution).2.value?.map (·.upper) =
+      some (.notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
+        legislative power, and has a single chamber, made up of deputies." [c103, c104]) ∧
+    (cell.standard day2026).2.value?.map (·.upper) =
+      (cell.standard constitution).2.value?.map (·.upper) := by
+  and_intros <;> rfl
+
+/-- What stands in the way of the standard answer in each version. No point is left to a person. -/
+theorem the_blockers_of_the_standard_answer :
+    blockersOf (cell.standard first).2 = [divisions, population, former] ∧
+    blockersOf (cell.standard rules).2 = [divisions, population] ∧
+    blockersOf (cell.standard eve).2 = [divisions, population] ∧
+    blockersOf (cell.standard law).2 = [municipalities, inhabitants] ∧
+    humanPoints (cell.standard first).2 = [] ∧
+    humanPoints (cell.standard day2026).2 = [] := by
+  and_intros <;> rfl
+
+/-- The day before Ley 72/1992 came into force is outside the cell. -/
+theorem day_before_coverage_is_a_gap :
+    (cell.standard { year := 1992, month := 11, day := 1 }).1 = "outside-coverage" ∧
+    isPartial (cell.standard { year := 1992, month := 11, day := 1 }).2 = true := by
+  and_intros <;> rfl
+
+/-- The constitutional reform of 18 July 2025 changes article 127 alone, and Ley 131/2019, from 16
+January 2020, repeats article 104: the answer is the same on each side of both days. -/
+theorem two_later_laws_change_nothing :
+    (cell.standard { year := 2020, month := 1, day := 15 }).2 =
+      (cell.standard { year := 2020, month := 1, day := 16 }).2 ∧
+    (cell.standard { year := 2025, month := 7, day := 17 }).2 =
+      (cell.standard { year := 2025, month := 7, day := 18 }).2 := by
+  and_intros <;> rfl
+
+/-- A vacant seat that the municipal assembly fills as an electoral college, under Ley 72/1992: the
+seats the voters filled, and those the college did. -/
+theorem a_vacant_seat_under_ley_72 :
+    (cell.fire first { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
+    lower first { assembly := .ordinary, college := true } =
+      some (some
+        [{ seats := .undetermined [divisions, population, filled], selection := .direct },
+          { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) ∧
+    (cell.fire rules { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
+    lower rules { assembly := .ordinary, college := true } =
+      some (some
+        [{ seats := .undetermined [divisions, population, filled], selection := .direct },
+          { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) ∧
+    (cell.fire eve { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
+    lower eve { assembly := .ordinary, college := true } =
+      some (some
+        [{ seats := .undetermined [divisions, population, filled], selection := .direct },
+          { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) := by
+  and_intros <;> rfl
+
+/-- The same under Ley 127/2019, with that law's count. -/
+theorem a_vacant_seat_under_ley_127 :
+    (cell.fire law { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
+    lower law { assembly := .ordinary, college := true } =
+      some (some
+        [{ seats := .undetermined [municipalities, inhabitants, filled], selection := .direct },
+          { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) ∧
+    (cell.fire day2026 { assembly := .ordinary, college := true }).2 =
+      (cell.fire law { assembly := .ordinary, college := true }).2 := by
+  and_intros <;> rfl
+
+/-- The deputies in office when Ley 72/1992 came into force: who elected them waits for the law
+before it, whether or not a seat has been filled since. -/
+theorem the_deputies_in_office_in_1992 :
+    cell.fire first { assembly := .sitting, college := false } =
+      ("deputies-in-office",
+        .determined { lower := .undetermined [earlier], upper := .undetermined [former] }
+          [et2, efinal]) ∧
+    cell.fire before1996 { assembly := .sitting, college := true } =
+      cell.fire first { assembly := .sitting, college := false } ∧
+    (cell.fire rules { assembly := .sitting, college := false }).1 = "deputies-in-office" ∧
+    blockersOf (cell.fire rules { assembly := .sitting, college := false }).2 = [earlier] ∧
+    cell.fire before2019 { assembly := .sitting, college := true } =
+      cell.fire rules { assembly := .sitting, college := false } := by
+  and_intros <;> rfl
+
+/-- The IX Legislatura has the standard answer until 12 July 2019. From 13 July 2019 its deputies
+are still those the voters elected, and their number is still that of Ley 72/1992. -/
+theorem the_ninth_legislature :
+    cell.fire constitution { assembly := .ninth, college := false } =
+      cell.standard constitution ∧
+    cell.fire eve { assembly := .ninth, college := false } = cell.standard eve ∧
+    (cell.fire law { assembly := .ninth, college := false }).1 = "ninth-legislature" ∧
+    (cell.fire law { assembly := .ninth, college := false }).2.value?.map (·.lower) =
+      some (.determined
+        [{ seats := .undetermined [divisions, population], selection := .direct }]
+        [c104, special]) := by
+  and_intros <;> rfl
+
+/-- A vacant seat of the IX Legislatura that the municipal delegates fill: `vacant-seat` until 12
+July 2019, and then the branch of the IX Legislatura, with the college's seats. -/
+theorem a_vacant_seat_in_the_ninth_legislature :
+    (cell.fire eve { assembly := .ninth, college := true }).1 = "vacant-seat" ∧
+    (cell.fire law { assembly := .ninth, college := true }).1 = "ninth-legislature" ∧
+    lower law { assembly := .ninth, college := true } =
+      some (some
+        [{ seats := .undetermined [divisions, population, filled], selection := .direct },
+          { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) := by
+  and_intros <;> rfl
+
+end OWL.World.CU.Cells.GovLegislatureSelection
