@@ -77,3 +77,9 @@ provision = "goc-2026-128-o11/disposicion-final-decimoprimera"
 version = "2026-01-28"
 found_by = "reviewer"
 why = "It names the day Law 178 comes into force, on which the cell's second version starts; the cell's notes quote it."
+
+[[superseded]]
+case = "r405_day_before_is_outside"
+statement = "(cell.standard r405_eve).1 = \"outside-coverage\""
+reason = "The cell now starts on 25 August 1997, the first day on which the mirror holds a wording of article 16 of the Penal Code of 1987. So 28 November 2022 is inside it, and that article answers sixteen for every offence."
+pull_request = 577
