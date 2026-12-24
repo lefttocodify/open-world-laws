@@ -1,0 +1,9 @@
+# Cuba's cell for the age of criminal responsibility. The Penal Code of 2022, with the Code on
+# childhood, adolescence and youth from 2026.
+schema = "cell-toml/1"
+id = "CU:civic.age-of-criminal-responsibility"
+topic = "civic.age-of-criminal-responsibility"
+topic_version = 1
+covers_from = "2022-11-29"
+languages = ["es"]
+needs = []
