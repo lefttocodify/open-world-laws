@@ -13,11 +13,20 @@ open OWL OWL.Topics.Labor.PensionAge.V1
 /-- A day before the regulation. -/
 def march2009 : Date := { year := 2009, month := 3, day := 1 }
 
-/-- A day under the regulation, before Ley 116/2013. -/
+/-- A day under the regulation, before the decree-laws on special schemes. -/
 def june2010 : Date := { year := 2010, month := 6, day := 1 }
+
+/-- A day under Decretos-Leyes 297 and 298 of 2012, before Decreto-Ley 312/2013. -/
+def june2013 : Date := { year := 2013, month := 6, day := 1 }
+
+/-- A day under Decreto-Ley 312/2013, before Ley 116/2013. -/
+def march2014 : Date := { year := 2014, month := 3, day := 1 }
 
 /-- A day under Ley 116/2013. -/
 def june2020 : Date := { year := 2020, month := 6, day := 1 }
+
+/-- A day under Ley 116/2013, after Decretos-Leyes 297 and 298. -/
+def june2026 : Date := { year := 2026, month := 6, day := 1 }
 
 /-- A day after Ley 116/2013 and before the new list of special schemes. -/
 def october2026 : Date := { year := 2026, month := 10, day := 15 }
@@ -27,62 +36,67 @@ def december2026 : Date := { year := 2026, month := 12, day := 24 }
 
 /-- The standard person, in heavy work. -/
 def heavy22 : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, heavyWork := true
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .heavy
     standing := .common }
 
 /-- The standard person with a career from 26, in heavy work. -/
 def heavy26 : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 26, heavyWork := true
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 26, work := .heavy
     standing := .common }
 
 /-- The standard person with a career from 31, in heavy work. -/
 def heavy31 : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 31, heavyWork := true
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 31, work := .heavy
     standing := .common }
 
 /-- The standard person, in a special scheme. -/
 def scheme : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, heavyWork := false
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .normal
     standing := .specialScheme }
 
 /-- The standard person, insured under the Ley No. 1165 of 1964. -/
 def insuredPerson : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, heavyWork := false
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .normal
     standing := .insuredProfessional }
 
 /-- The standard person, with a pension file open in January 2009. -/
 def openFile2009 : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, heavyWork := false
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .normal
     standing := .pendingFile }
 
 /-- The standard person, not Cuban and working in a mission. -/
 def missionWorker : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, heavyWork := false
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .normal
     standing := .foreignerInMission }
 
 /-- The standard person, a foreigner without permanent residence. -/
 def foreignWorker : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, heavyWork := false
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .normal
     standing := .notPermanentResident }
 
 /-- A foreigner without permanent residence with a career from 31. -/
 def foreign31 : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 31, heavyWork := false
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 31, work := .normal
     standing := .notPermanentResident }
 
 /-- A foreigner without permanent residence with a career from 41. -/
 def foreign41 : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 41, heavyWork := false
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 41, work := .normal
     standing := .notPermanentResident }
 
 /-- A foreigner without permanent residence in heavy work. -/
 def foreignHeavy : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, heavyWork := true
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .heavy
     standing := .notPermanentResident }
 
 /-- A foreigner without permanent residence in heavy work with a career from 26. -/
 def foreignHeavy26 : Local :=
-  { born := { year := 1960, month := 7, day := 1 }, careerStart := 26, heavyWork := true
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 26, work := .heavy
+    standing := .notPermanentResident }
+
+/-- A foreigner without permanent residence who is a salaried actor. -/
+def foreignActor : Local :=
+  { born := { year := 1960, month := 7, day := 1 }, careerStart := 22, work := .actor
     standing := .notPermanentResident }
 
 /-- The ages of an answer: a man's, then a woman's; `none` where the answer does not state one. -/
@@ -93,12 +107,26 @@ def ages : Outcome Answer → Option (List (Option Age)) :=
 theorem standard_person_from_the_regulation :
     ages (cell.standard june2010).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard june2013).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard march2014).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2020).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard june2026).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard october2026).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard december2026).2 =
-      some [some { years := 65 }, some { years := 60 }] := by
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.standard march2009).1 = "old-age-pension" ∧
+    (cell.standard june2010).1 = "old-age-pension" ∧
+    (cell.standard june2013).1 = "old-age-pension" ∧
+    (cell.standard march2014).1 = "old-age-pension" ∧
+    (cell.standard june2020).1 = "old-age-pension" ∧
+    (cell.standard june2026).1 = "old-age-pension" ∧
+    (cell.standard october2026).1 = "old-age-pension" ∧
+    (cell.standard december2026).1 = "old-age-pension" := by
   and_intros <;> rfl
 
 /-- The standard person's ages rest on article 22 of the law and the scale of the regulation. -/
@@ -676,39 +704,197 @@ theorem career_from_40_1 :
 theorem late_careers_name_their_branch :
     (cell.fire december2026
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
-        heavyWork := false, standing := .common }).1 =
+        work := .normal, standing := .common }).1 =
       "old-age-pension" ∧
     (cell.fire december2026
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
-        heavyWork := false, standing := .common }).1 =
+        work := .normal, standing := .common }).1 =
       "late-start" ∧
     (cell.fire december2026
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
-        heavyWork := false, standing := .common }).1 =
+        work := .normal, standing := .common }).1 =
       "late-start" ∧
     (cell.fire december2026
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
-        heavyWork := false, standing := .common }).1 =
+        work := .normal, standing := .common }).1 =
       "short-career" := by
   and_intros <;> rfl
 
-/-- A career from 41 to 45: the man has twenty years at 65, and the woman's age is not written. From
-46 neither is. -/
+/-- A career from 41: the extraordinary pension at 60 and 65, or after twenty years. -/
 theorem short_careers :
-    ages (cell.answer december2026
-        { born := { year := 1960, month := 7, day := 1 }, careerStart := 41 }) =
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 42
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 62 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 50
+        work := .normal, standing := .common }).2 =
+      some [some { years := 70 }, some { years := 70 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .common }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .common }).2 =
+      some [none, none] := by
+  and_intros <;> rfl
+
+/-- The years of the extraordinary pension by year of birth, on both sides of each edge. -/
+theorem short_careers_by_birth_1 :
+    ages (cell.fire june2010
+      { born := { year := 1943, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1943, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1944, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
       some [some { years := 65 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1944, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1945, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1945, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1946, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1946, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, none] := by
+  and_intros <;> rfl
+
+/-- The years of the extraordinary pension by year of birth, on both sides of each edge. -/
+theorem short_careers_by_birth_2 :
+    ages (cell.fire june2010
+      { born := { year := 1947, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1947, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1948, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 66 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 66 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1949, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 62 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1949, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 62 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1950, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 63 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1950, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 63 }] := by
+  and_intros <;> rfl
+
+/-- The years of the extraordinary pension by year of birth, on both sides of each edge. -/
+theorem short_careers_by_birth_3 :
+    ages (cell.fire june2010
+      { born := { year := 1951, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 64 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1951, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 64 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1952, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 65 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1952, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 65 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1953, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 66 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 66 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 67 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1954, month := 12, day := 31 }, careerStart := 47
+        work := .normal, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 67 }] := by
+  and_intros <;> rfl
+
+/-- A career from 56 passes the ages the cell writes; who has no row waits for the earlier law. -/
+theorem short_careers_left_open :
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .common }).2 =
+      [unwritten, unwritten] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1943, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .common }).2 =
+      [earlierYears, earlierYears] := by
+  and_intros <;> rfl
+
+/-- A career from 45, in each version from the regulation. -/
+theorem short_careers_in_each_version :
+    ages (cell.answer june2010
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer june2013
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer march2014
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer june2020
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer june2026
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer october2026
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer december2026
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
-      some [some { years := 65 }, none] ∧
-    (cell.answer december2026
-        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
-      .determined
-        { men := .determined { years := 65 } [extraordinary], women := .undetermined [lateYears] }
-        [extraordinary, yearsScale] ∧
-    (cell.answer december2026
-        { born := { year := 1960, month := 7, day := 1 }, careerStart := 46 }) =
-      .undetermined [lateYears] := by
+      some [some { years := 65 }, some { years := 65 }] := by
   and_intros <;> rfl
 
 /-- Before the regulation: who already met the earlier requirements, who is in the gradual rise, and
@@ -901,24 +1087,59 @@ theorem before_the_regulation_delegates :
       (·.men)).value? = some (.delegated (.body .cabinet) [gradual, gradualRules, regulator]) := by
   and_intros <;> rfl
 
-/-- Before the regulation, careers from 41. -/
+/-- Before the regulation, careers from 41, on both sides of the edge of the first five years. -/
 theorem before_the_regulation_short_careers :
-    (cell.answer march2009
-        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
-      .determined
-        { men := .determined { years := 65 } [extraordinary]
-          women := .undetermined [lateYears2009] }
-        [extraordinary, gradualYears] ∧
-    (cell.answer march2009
-        { born := { year := 1960, month := 7, day := 1 }, careerStart := 46 }) =
-      .undetermined [lateYears2009] ∧
+    ages (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .common }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1949, month := 1, day := 21 }, careerStart := 46
+        work := .normal, standing := .common }).2 =
+      some [none, none] ∧
+    ages (cell.fire march2009
+      { born := { year := 1949, month := 1, day := 22 }, careerStart := 46
+        work := .normal, standing := .common }).2 =
+      some [some { years := 66 }, none] ∧
+    ages (cell.fire march2009
+      { born := { year := 1954, month := 1, day := 21 }, careerStart := 46
+        work := .normal, standing := .common }).2 =
+      some [some { years := 66 }, none] ∧
+    ages (cell.fire march2009
+      { born := { year := 1954, month := 1, day := 22 }, careerStart := 46
+        work := .normal, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- Until the regulation set the years, the others were left to the Council of Ministers. -/
+theorem before_the_regulation_short_careers_delegate :
+    ((cell.answer march2009
+        { born := { year := 1954, month := 1, day := 21 }, careerStart := 46 }).map
+      (·.women)).value? =
+      some (.delegated (.body .cabinet) [gradualYears, regulator]) ∧
+    ((cell.answer march2009
+        { born := { year := 1949, month := 1, day := 21 }, careerStart := 46 }).map
+      (·.men)).value? =
+      some (.delegated (.body .cabinet) [gradualYears, regulator]) ∧
     (cell.fire march2009
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
-        heavyWork := false, standing := .common }).1 =
+        work := .normal, standing := .common }).1 =
       "late-start" ∧
     (cell.fire march2009
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
-        heavyWork := false, standing := .common }).1 =
+        work := .normal, standing := .common }).1 =
       "short-career" := by
   and_intros <;> rfl
 
@@ -926,39 +1147,39 @@ theorem before_the_regulation_short_careers :
 theorem heavy_work_by_birth_1 :
     ages (cell.fire december2026
       { born := { year := 1953, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [none, none] ∧
     ages (cell.fire december2026
       { born := { year := 1954, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 55, months := 6 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1954, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 55, months := 6 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1955, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 56 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1955, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 56 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1956, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 56, months := 6 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1956, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 56, months := 6 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1957, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 57 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1957, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 57 }, none] := by
   and_intros <;> rfl
 
@@ -966,39 +1187,39 @@ theorem heavy_work_by_birth_1 :
 theorem heavy_work_by_birth_2 :
     ages (cell.fire december2026
       { born := { year := 1958, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 58 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1958, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 58 }, none] ∧
     ages (cell.fire december2026
       { born := { year := 1959, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 59 }, some { years := 50, months := 6 }] ∧
     ages (cell.fire december2026
       { born := { year := 1959, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 59 }, some { years := 50, months := 6 }] ∧
     ages (cell.fire december2026
       { born := { year := 1960, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire december2026
       { born := { year := 1960, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire december2026
       { born := { year := 1961, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 51, months := 6 }] ∧
     ages (cell.fire december2026
       { born := { year := 1961, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 51, months := 6 }] ∧
     ages (cell.fire december2026
       { born := { year := 1962, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 52 }] := by
   and_intros <;> rfl
 
@@ -1006,31 +1227,31 @@ theorem heavy_work_by_birth_2 :
 theorem heavy_work_by_birth_3 :
     ages (cell.fire december2026
       { born := { year := 1962, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire december2026
       { born := { year := 1963, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 53 }] ∧
     ages (cell.fire december2026
       { born := { year := 1963, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 53 }] ∧
     ages (cell.fire december2026
       { born := { year := 1964, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 54 }] ∧
     ages (cell.fire december2026
       { born := { year := 1964, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 54 }] ∧
     ages (cell.fire december2026
       { born := { year := 1965, month := 1, day := 1 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 55 }] ∧
     ages (cell.fire december2026
       { born := { year := 1965, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 55 }] := by
   and_intros <;> rfl
 
@@ -1039,7 +1260,13 @@ a woman. -/
 theorem heavy_work_of_the_standard_person :
     ages (cell.fire june2010 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire june2013 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire march2014 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2020 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire june2026 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire october2026 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
@@ -1052,82 +1279,1542 @@ theorem heavy_work_of_the_standard_person :
 theorem heavy_work_before_the_scale :
     blockersOf (cell.fire december2026
       { born := { year := 1953, month := 12, day := 31 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       [earlierHeavy, earlierHeavy] := by
   and_intros <;> rfl
 
-/-- Heavy work with a career from 26: a woman's age is not written, and a man's is the
-scale's until 30. -/
+/-- The example of issue 493: born in July 1970, in heavy work since 35, asked on 1 June 2010: the
+extraordinary pension at 60 for a woman and 65 for a man. -/
 theorem heavy_work_with_a_late_start :
-    ages (cell.fire december2026 heavy26).2 =
-      some [some { years := 60 }, none] ∧
-    blockersOf (cell.fire december2026 heavy26).2 = [lateHeavy] ∧
-    (cell.fire december2026 heavy26).1 = "category-ii-late-start" ∧
-    (cell.fire december2026
-      { born := { year := 1960, month := 7, day := 1 }, careerStart := 25
-        heavyWork := true, standing := .common }).1 =
-      "category-ii" ∧
-    (cell.fire december2026
-      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
-        heavyWork := true, standing := .common }).2.value?.map
-      (fun a => a.men.value?) = some (some { years := 60 }) ∧
-    (cell.fire december2026 heavy31).2 = .undetermined [lateHeavy] ∧
-    blockersOf (cell.fire december2026
-      { born := { year := 1953, month := 12, day := 31 }, careerStart := 26
-        heavyWork := true, standing := .common }).2 =
-      [earlierHeavy, lateHeavy] ∧
-    (cell.fire december2026
-      { born := { year := 1954, month := 1, day := 1 }, careerStart := 26
-        heavyWork := true, standing := .common }).2.value?.map
-      (fun a => a.men.value?) = some (some { years := 55, months := 6 }) := by
+    ages (cell.fire june2010
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire june2010
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire june2010
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 25
+        work := .heavy, standing := .common }).1 =
+      "category-ii" := by
   and_intros <;> rfl
 
-/-- The same with a career from 26, in each version from the regulation. -/
+/-- Heavy work after the rise: the start of the career plus thirty years, at most 60 and 65. -/
+theorem heavy_work_after_the_rise_1 :
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 56 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 29
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 61 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 40
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 41
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 61 }] := by
+  and_intros <;> rfl
+
+/-- Heavy work after the rise: the start of the career plus thirty years, at most 60 and 65. -/
+theorem heavy_work_after_the_rise_2 :
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 45
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 46
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 50
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 70 }, some { years := 70 }] := by
+  and_intros <;> rfl
+
+/-- Heavy work with a career from 26, by year of birth, on both sides of the edges of the scale
+for women. -/
+theorem heavy_work_of_women_from_26 :
+    ages (cell.fire december2026
+      { born := { year := 1958, month := 12, day := 31 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 58 }, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 51, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 1, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 52, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1962, month := 1, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 53 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1963, month := 1, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 54 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1964, month := 1, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 55 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1965, month := 1, day := 1 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 56 }] := by
+  and_intros <;> rfl
+
+/-- Heavy work with a career from 30, by year of birth, on both sides of the edges of the scale
+for women. -/
+theorem heavy_work_of_women_from_30 :
+    ages (cell.fire december2026
+      { born := { year := 1958, month := 12, day := 31 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 58 }, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 55, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 56 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 1, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 56, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1962, month := 1, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 57 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1963, month := 1, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 58 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1964, month := 1, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1965, month := 1, day := 1 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- Heavy work with a career from 34, by year of birth, on both sides of the edges of the scale
+for women. -/
+theorem heavy_work_of_women_from_34 :
+    ages (cell.fire december2026
+      { born := { year := 1958, month := 12, day := 31 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 62 }, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 63 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 1, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1962, month := 1, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1963, month := 1, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1964, month := 1, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1965, month := 1, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- Heavy work with a career from 31, by year of birth, on both sides of the edges of the scale
+for men. -/
+theorem heavy_work_of_men_from_31 :
+    ages (cell.fire june2010
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 56, months := 6 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 57 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 57, months := 6 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1957, month := 1, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 58 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 59 }, none] ∧
+    ages (cell.fire june2010
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 56, months := 6 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 61 }, some { years := 57 }] := by
+  and_intros <;> rfl
+
+/-- Heavy work with a career from 35, by year of birth, on both sides of the edges of the scale
+for men. -/
+theorem heavy_work_of_men_from_35 :
+    ages (cell.fire june2010
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 61 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 61, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1957, month := 1, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 62 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 63 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- Heavy work with a career from 39, by year of birth, on both sides of the edges of the scale
+for men. -/
+theorem heavy_work_of_men_from_39 :
+    ages (cell.fire june2010
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1957, month := 1, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2010
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- The starts from which every year of birth waits for 60, a woman, or 65, a man. -/
+theorem heavy_work_that_waits_for_the_last_age :
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 6, day := 1 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 6, day := 1 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 6, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 6, day := 1 }, careerStart := 40
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 6, day := 1 }, careerStart := 47
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 67 }, some { years := 63 }] := by
+  and_intros <;> rfl
+
+/-- What stays open in heavy work with a late start: who has no row in the scale. -/
+theorem heavy_work_with_a_late_start_left_open :
+    blockersOf (cell.fire december2026
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      [earlierHeavy, earlierHeavy] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1955, month := 6, day := 1 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      [] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1958, month := 12, day := 31 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      [earlierHeavy] := by
+  and_intros <;> rfl
+
+/-- Heavy work of the standard person with a career from 26 and from 31, in each version from the
+regulation. -/
 theorem heavy_work_with_a_late_start_in_each_version :
-    (cell.fire june2010 heavy26).1 = "category-ii-late-start" ∧
-    (cell.fire june2020 heavy26).1 = "category-ii-late-start" ∧
-    (cell.fire october2026 heavy26).1 = "category-ii-late-start" ∧
-    (cell.fire december2026 heavy26).1 = "category-ii-late-start" ∧
     ages (cell.fire june2010 heavy26).2 =
-      some [some { years := 60 }, none] ∧
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire june2013 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire march2014 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2020 heavy26).2 =
-      some [some { years := 60 }, none] ∧
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire june2026 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire october2026 heavy26).2 =
-      some [some { years := 60 }, none] := by
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire december2026 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire june2010 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire june2013 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire march2014 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire june2020 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire june2026 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire october2026 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire december2026 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] := by
   and_intros <;> rfl
 
 /-- Heavy work before the regulation: whether the gradual rise reached it is open, save for
 who turns 50, a woman, or 55, a man, after its seven years. -/
-theorem heavy_work_before_the_regulation :
+theorem heavy_work_before_the_regulation_1 :
     ages (cell.fire march2009
       { born := { year := 1961, month := 1, day := 21 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [none, none] ∧
     ages (cell.fire march2009
       { born := { year := 1961, month := 1, day := 22 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, none] ∧
     ages (cell.fire march2009
       { born := { year := 1966, month := 1, day := 21 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, none] ∧
     ages (cell.fire march2009
       { born := { year := 1966, month := 1, day := 22 }, careerStart := 22
-        heavyWork := true, standing := .common }).2 =
+        work := .heavy, standing := .common }).2 =
       some [some { years := 60 }, some { years := 55 }] ∧
-    blockersOf (cell.fire march2009 heavy22).2 = [heavyRise, heavyRise] ∧
-    (cell.fire march2009 heavy22).1 = "category-ii" := by
+    ages (cell.fire march2009
+      { born := { year := 1961, month := 1, day := 22 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, none] ∧
+    ages (cell.fire march2009
+      { born := { year := 1966, month := 1, day := 22 }, careerStart := 26
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 56 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1966, month := 1, day := 22 }, careerStart := 29
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 59 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1966, month := 1, day := 22 }, careerStart := 30
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 60 }] := by
   and_intros <;> rfl
 
-/-- Heavy work before the regulation, with a career from 26. -/
-theorem heavy_work_before_the_regulation_late :
-    (cell.fire march2009 heavy26).1 = "category-ii-late-start" ∧
-    blockersOf (cell.fire march2009 heavy26).2 = [heavyRise, lateHeavy2009] ∧
+/-- Heavy work before the regulation: whether the gradual rise reached it is open, save for
+who turns 50, a woman, or 55, a man, after its seven years. -/
+theorem heavy_work_before_the_regulation_2 :
     ages (cell.fire march2009
-      { born := { year := 1961, month := 1, day := 22 }, careerStart := 30
-        heavyWork := true, standing := .common }).2 =
-      some [some { years := 60 }, none] ∧
-    (cell.fire march2009 heavy31).2 = .undetermined [lateHeavy2009] := by
+      { born := { year := 1966, month := 1, day := 22 }, careerStart := 31
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 61 }, some { years := 60 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1966, month := 1, day := 22 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1961, month := 1, day := 21 }, careerStart := 34
+        work := .heavy, standing := .common }).2 =
+      some [none, none] ∧
+    ages (cell.fire march2009
+      { born := { year := 1961, month := 1, day := 21 }, careerStart := 35
+        work := .heavy, standing := .common }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1961, month := 1, day := 21 }, careerStart := 39
+        work := .heavy, standing := .common }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1961, month := 1, day := 21 }, careerStart := 40
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1961, month := 1, day := 21 }, careerStart := 46
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire march2009
+      { born := { year := 1954, month := 1, day := 21 }, careerStart := 46
+        work := .heavy, standing := .common }).2 =
+      some [some { years := 66 }, none] := by
+  and_intros <;> rfl
+
+/-- The point left to a person before the regulation, and the branches. -/
+theorem heavy_work_before_the_regulation_left_open :
+    blockersOf (cell.fire march2009 heavy22).2 = [heavyRise, heavyRise] ∧
+    (cell.fire march2009 heavy22).1 = "category-ii" ∧
+    (cell.fire march2009 heavy26).1 = "category-ii-late-start" ∧
+    blockersOf (cell.fire march2009 heavy31).2 = [heavyRise, heavyRise] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 22, on both sides of the edges. -/
+theorem cooperative_by_birth_1 :
+    ages (cell.fire june2013
+      { born := { year := 1952, month := 10, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 60 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1952, month := 10, day := 2 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 62 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1952, month := 12, day := 31 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 62 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1953, month := 1, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 63 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 63 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1954, month := 12, day := 31 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 55 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 22, on both sides of the edges. -/
+theorem cooperative_by_birth_2 :
+    ages (cell.fire june2013
+      { born := { year := 1957, month := 10, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 55 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1957, month := 10, day := 2 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 57 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1957, month := 12, day := 31 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 57 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 58 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1958, month := 12, day := 31 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 58 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 59 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1959, month := 12, day := 31 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 59 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 31, on both sides of the edges. -/
+theorem cooperative_from_31 :
+    ages (cell.fire june2020
+      { born := { year := 1956, month := 10, day := 1 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 56 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1956, month := 10, day := 2 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1957, month := 9, day := 30 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1957, month := 10, day := 1 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 58 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1957, month := 12, day := 31 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 58 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1958, month := 12, day := 31 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 31
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 32, on both sides of the edges. -/
+theorem cooperative_from_32 :
+    ages (cell.fire june2013
+      { born := { year := 1955, month := 10, day := 1 }, careerStart := 32
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 57 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1955, month := 10, day := 2 }, careerStart := 32
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1957, month := 9, day := 30 }, careerStart := 32
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1957, month := 10, day := 1 }, careerStart := 32
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 59 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1957, month := 12, day := 31 }, careerStart := 32
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 59 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 32
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 33, on both sides of the edges. -/
+theorem cooperative_from_33 :
+    ages (cell.fire june2020
+      { born := { year := 1954, month := 10, day := 1 }, careerStart := 33
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 58 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1954, month := 10, day := 2 }, careerStart := 33
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 34, on both sides of the edges. -/
+theorem cooperative_from_34 :
+    ages (cell.fire june2013
+      { born := { year := 1953, month := 10, day := 1 }, careerStart := 34
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 63 }, some { years := 59 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1953, month := 10, day := 2 }, careerStart := 34
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 63 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 36, on both sides of the edges. -/
+theorem cooperative_from_36 :
+    ages (cell.fire june2013
+      { born := { year := 1951, month := 10, day := 1 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 61 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1951, month := 10, day := 2 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1952, month := 9, day := 30 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1952, month := 10, day := 1 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 63 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1952, month := 12, day := 31 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 63 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1953, month := 1, day := 1 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 37, on both sides of the edges. -/
+theorem cooperative_from_37 :
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 10, day := 1 }, careerStart := 37
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 62 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 10, day := 2 }, careerStart := 37
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1952, month := 9, day := 30 }, careerStart := 37
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1952, month := 10, day := 1 }, careerStart := 37
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1952, month := 12, day := 31 }, careerStart := 37
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1953, month := 1, day := 1 }, careerStart := 37
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 38, on both sides of the edges. -/
+theorem cooperative_from_38 :
+    ages (cell.fire june2013
+      { born := { year := 1949, month := 10, day := 1 }, careerStart := 38
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 63 }, some { years := 60 }] ∧
+    ages (cell.fire june2013
+      { born := { year := 1949, month := 10, day := 2 }, careerStart := 38
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 39, on both sides of the edges. -/
+theorem cooperative_from_39 :
+    ages (cell.fire june2020
+      { born := { year := 1948, month := 10, day := 1 }, careerStart := 39
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1948, month := 10, day := 2 }, careerStart := 39
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 35 or later. -/
+theorem cooperative_late_careers_1 :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 75 }, some { years := 75 }] := by
+  and_intros <;> rfl
+
+/-- A member of a cooperative with a career from 35 or later. -/
+theorem cooperative_late_careers_2 :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2020
+      { born := { year := 1949, month := 1, day := 1 }, careerStart := 46
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 66 }, some { years := 61 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 6, day := 1 }, careerStart := 46
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 66 }, some { years := 62 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1953, month := 6, day := 1 }, careerStart := 46
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 66 }, some { years := 65 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire june2020
+      { born := { year := 1943, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [none, none] := by
+  and_intros <;> rfl
+
+/-- Who brought land to a cooperative before August 1988 needs no years of service at 60 and 65. -/
+theorem cooperative_founders :
+    ages (cell.fire june2020
+      { born := { year := 1943, month := 6, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeFounder }).2 =
+      some [some { years := 60 }, some { years := 55 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1943, month := 6, day := 1 }, careerStart := 44
+        work := .normal, standing := .cooperativeFounder }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1939, month := 6, day := 1 }, careerStart := 47
+        work := .normal, standing := .cooperativeFounder }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1957, month := 6, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeFounder }).2 =
+      some [some { years := 65 }, some { years := 55 }] := by
+  and_intros <;> rfl
+
+/-- A holder of land in usufruct: thirty years at 60 and 65, or twenty at 62 and 67, or after. -/
+theorem land_in_usufruct_1 :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 32
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 65 }, some { years := 62 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 65 }, some { years := 62 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 66 }, some { years := 62 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 37
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 67 }, some { years := 62 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 42
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 67 }, some { years := 62 }] := by
+  and_intros <;> rfl
+
+/-- A holder of land in usufruct: thirty years at 60 and 65, or twenty at 62 and 67, or after. -/
+theorem land_in_usufruct_2 :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 43
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 67 }, some { years := 63 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 47
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 67 }, some { years := 67 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 48
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 68 }, some { years := 68 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .landHolder }).2 =
+      some [none, none] := by
+  and_intros <;> rfl
+
+/-- A creator or artist of the special scheme: 60 and 65, or after twenty years. -/
+theorem artists_1 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 65 }] := by
+  and_intros <;> rfl
+
+/-- A creator or artist of the special scheme: 60 and 65, or after twenty years. -/
+theorem artists_2 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .artist }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1950, month := 6, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- The special scheme of artists has no category of work. -/
+theorem artists_in_heavy_work :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- An artist with a pension by seniority after fifteen years, in the special scheme. -/
+theorem seniority_after_fifteen_years :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .figurant, standing := .artist }).2 =
+      some [none, some { years := 33 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 44
+        work := .figurant, standing := .artist }).2 =
+      some [none, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .figurant, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 49
+        work := .figurant, standing := .artist }).2 =
+      some [some { years := 69 }, some { years := 64 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 50
+        work := .figurant, standing := .artist }).2 =
+      some [some { years := 70 }, some { years := 65 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 44
+        work := .figurant, standing := .artist }).2 =
+      some [none, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .figurant, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .figurant, standing := .artist }).2 =
+      some [some { years := 66 }, some { years := 61 }] := by
+  and_intros <;> rfl
+
+/-- The same after fifteen years, for a salaried artist, against the general scheme. -/
+theorem seniority_after_fifteen_years_of_a_salaried_artist :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .figurant, standing := .common }).2 =
+      some [none, some { years := 33 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 44
+        work := .figurant, standing := .common }).2 =
+      some [none, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 44
+        work := .figurant, standing := .common }).2 =
+      some [none, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .figurant, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 44
+        work := .figurant, standing := .common }).2 =
+      some [none, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .figurant, standing := .common }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .figurant, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 61 }] := by
+  and_intros <;> rfl
+
+/-- An artist with a pension by seniority after twenty years, in the special scheme. -/
+theorem seniority_after_twenty_years :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .dancer, standing := .artist }).2 =
+      some [some { years := 38 }, some { years := 38 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 39
+        work := .dancer, standing := .artist }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .dancer, standing := .artist }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 44
+        work := .dancer, standing := .artist }).2 =
+      some [some { years := 64 }, some { years := 64 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .dancer, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .dancer, standing := .artist }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- The same after twenty years, for a salaried artist, against the general scheme. -/
+theorem seniority_after_twenty_years_of_a_salaried_artist_1 :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 38 }, some { years := 38 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1954, month := 6, day := 1 }, careerStart := 35
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 55 }, some { years := 55 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1954, month := 6, day := 1 }, careerStart := 36
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 56 }, some { years := 56 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1955, month := 12, day := 31 }, careerStart := 36
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 56 }, some { years := 56 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 36
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 56 }, some { years := 56 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1957, month := 12, day := 31 }, careerStart := 37
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 57 }, some { years := 57 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 37
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 57 }, some { years := 57 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1958, month := 12, day := 31 }, careerStart := 38
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 58 }, some { years := 58 }] := by
+  and_intros <;> rfl
+
+/-- The same after twenty years, for a salaried artist, against the general scheme. -/
+theorem seniority_after_twenty_years_of_a_salaried_artist_2 :
+    ages (cell.fire june2020
+      { born := { year := 1959, month := 1, day := 1 }, careerStart := 38
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 58 }, some { years := 58 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1959, month := 12, day := 31 }, careerStart := 39
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 39
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1950, month := 12, day := 31 }, careerStart := 41
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 61 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1951, month := 1, day := 1 }, careerStart := 41
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 61 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1952, month := 12, day := 31 }, careerStart := 42
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 62 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1953, month := 1, day := 1 }, careerStart := 42
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 62 }, some { years := 61 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 43
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 63 }, some { years := 62 }] := by
+  and_intros <;> rfl
+
+/-- The same after twenty years, for a salaried artist, against the general scheme. -/
+theorem seniority_after_twenty_years_of_a_salaried_artist_3 :
+    ages (cell.fire june2020
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 43
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 63 }, some { years := 63 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1954, month := 12, day := 31 }, careerStart := 44
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 64 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 44
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 64 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .dancer, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- An artist with a pension by seniority after twenty-five years, in the special scheme. -/
+theorem seniority_after_twenty_five_years :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .vocalist, standing := .artist }).2 =
+      some [some { years := 43 }, some { years := 43 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 34
+        work := .vocalist, standing := .artist }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .vocalist, standing := .artist }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 39
+        work := .vocalist, standing := .artist }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .vocalist, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .vocalist, standing := .artist }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- The same after twenty-five years, for a salaried artist, against the general scheme. -/
+theorem seniority_after_twenty_five_years_of_a_salaried_artist :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .vocalist, standing := .common }).2 =
+      some [some { years := 43 }, some { years := 43 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 34
+        work := .vocalist, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 34
+        work := .vocalist, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .vocalist, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 39
+        work := .vocalist, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .vocalist, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- An artist with a pension by seniority after thirty years, in the special scheme. -/
+theorem seniority_after_thirty_years :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 48 }, some { years := 48 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 29
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 34
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- The same after thirty years, for a salaried artist, against the general scheme. -/
+theorem seniority_after_thirty_years_of_a_salaried_artist :
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .actor, standing := .common }).2 =
+      some [some { years := 48 }, some { years := 48 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 29
+        work := .actor, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 56, months := 6 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 29
+        work := .actor, standing := .common }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .actor, standing := .common }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 34
+        work := .actor, standing := .common }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .actor, standing := .common }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- Whether a man is a figurante is left to a person. -/
+theorem seniority_left_open :
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .figurant, standing := .artist }).2 =
+      [figurantMan] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).2 =
+      [] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 5
+        work := .dancer, standing := .artist }).2 =
+      [] := by
+  and_intros <;> rfl
+
+/-- The days of the scheme of cooperatives: a gap before Decreto-Ley 297/2012 and after it. -/
+theorem cooperative_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      .undetermined [coopBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" ∧
+    (cell.fire { year := 2012, month := 9, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      .undetermined [coopBefore] ∧
+    (cell.fire { year := 2012, month := 9, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" ∧
+    ages (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" ∧
+    ages (cell.fire { year := 2024, month := 12, day := 2 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2024, month := 12, day := 2 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" ∧
+    (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" ∧
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" ∧
+    (cell.fire { year := 2026, month := 10, day := 15 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2026, month := 10, day := 15 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember }).1 =
+      "cooperative-member" := by
+  and_intros <;> rfl
+
+/-- The days of the scheme of land in usufruct: a gap before Decreto-Ley 298/2012 and after it. -/
+theorem land_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      .undetermined [landBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire { year := 2012, month := 9, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      .undetermined [landBefore] ∧
+    (cell.fire { year := 2012, month := 9, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" ∧
+    ages (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" ∧
+    ages (cell.fire { year := 2024, month := 12, day := 2 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2024, month := 12, day := 2 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire { year := 2026, month := 10, day := 15 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2026, month := 10, day := 15 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).2 =
+      .undetermined [farmScheme] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder }).1 =
+      "land-in-usufruct" := by
+  and_intros <;> rfl
+
+/-- The days of the scheme of artists: a gap before Decreto-Ley 312/2013. -/
+theorem artists_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      .undetermined [artistsBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" ∧
+    (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      .undetermined [artistsBefore] ∧
+    (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" ∧
+    (cell.fire { year := 2013, month := 10, day := 6 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      .undetermined [artistsBefore] ∧
+    (cell.fire { year := 2013, month := 10, day := 6 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" ∧
+    ages (cell.fire { year := 2013, month := 10, day := 7 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2013, month := 10, day := 7 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" ∧
+    ages (cell.fire { year := 2014, month := 6, day := 18 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" ∧
+    ages (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" ∧
+    ages (cell.fire { year := 2026, month := 9, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist }).1 =
+      "artist-scheme" := by
+  and_intros <;> rfl
+
+/-- The days of the pension by seniority of a salaried actor: a gap before Decreto-Ley 312/2013. -/
+theorem seniority_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      .undetermined [artistsBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" ∧
+    (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      .undetermined [artistsBefore] ∧
+    (cell.fire { year := 2012, month := 10, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" ∧
+    (cell.fire { year := 2013, month := 10, day := 6 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      .undetermined [artistsBefore] ∧
+    (cell.fire { year := 2013, month := 10, day := 6 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2013, month := 10, day := 7 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2013, month := 10, day := 7 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2014, month := 6, day := 18 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2026, month := 9, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common }).1 =
+      "artist-seniority" := by
+  and_intros <;> rfl
+
+/-- The same for an actor of the special scheme, from the first day of the decree-law. -/
+theorem seniority_in_the_scheme_by_day :
+    ages (cell.fire { year := 2013, month := 10, day := 7 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2013, month := 10, day := 7 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2014, month := 6, day := 18 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2024, month := 12, day := 3 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2026, month := 9, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).1 =
+      "artist-seniority" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .artist }).1 =
+      "artist-seniority" := by
   and_intros <;> rfl
 
 /-- A special scheme waits for its own legislation, in each version. -/
@@ -1136,7 +2823,13 @@ theorem special_scheme_is_undetermined :
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2010 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire june2013 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire march2014 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2020 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire june2026 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire october2026 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
@@ -1150,7 +2843,13 @@ theorem insured_professional_is_undetermined :
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2010 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire june2013 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire march2014 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2020 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire june2026 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire october2026 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
@@ -1164,7 +2863,13 @@ theorem pending_file_is_undetermined :
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2010 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire june2013 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire march2014 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2020 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire june2026 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire october2026 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
@@ -1178,7 +2883,13 @@ theorem foreigner_in_mission_is_undetermined :
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2010 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire june2013 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire march2014 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2020 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire june2026 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire october2026 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
@@ -1210,6 +2921,8 @@ theorem not_permanent_resident_prevails :
     cell.fire june2020 foreignHeavy =
       ("not-permanent-resident", .undetermined [residence]) ∧
     cell.fire june2020 foreignHeavy26 =
+      ("not-permanent-resident", .undetermined [residence]) ∧
+    cell.fire june2020 foreignActor =
       ("not-permanent-resident", .undetermined [residence]) := by
   and_intros <;> rfl
 
@@ -1219,6 +2932,7 @@ theorem not_permanent_resident_with_another_branch :
     (cell.fire october2026 foreign41).1 = "short-career" ∧
     (cell.fire october2026 foreignHeavy).1 = "category-ii" ∧
     (cell.fire october2026 foreignHeavy26).1 = "category-ii-late-start" ∧
+    (cell.fire october2026 foreignActor).1 = "artist-seniority" ∧
     (cell.fire march2009 foreign31).1 = "late-start" ∧
     (cell.fire march2009 foreign41).1 = "short-career" ∧
     (cell.fire march2009 foreignHeavy).1 = "category-ii" ∧
