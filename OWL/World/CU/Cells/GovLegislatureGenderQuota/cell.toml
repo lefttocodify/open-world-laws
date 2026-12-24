@@ -1,0 +1,9 @@
+# Cuba's gender quota in the legislature cell. The Constitution of 2019, article 104; and Ley
+# 127/2019, the Ley Electoral, articles 173 and 177.
+schema = "cell-toml/1"
+id = "CU:gov.legislature.gender-quota"
+topic = "gov.legislature.gender-quota"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
