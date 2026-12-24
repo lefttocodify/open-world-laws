@@ -1,0 +1,539 @@
+# Review 499 of Cuba's working hours cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:labor.working-hours"
+assignment = 499
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "9260ccc94666ee3364266cfaef8edbb576ace537"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-8"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-9"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-22"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-27"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-31"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-61"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-65"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-72"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-74"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-86"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-87"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-88"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-118"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-121"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/disposicion-final-cuarta"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-14"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-105"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-106"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-122"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-147"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/disposicion-final-octava"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2009-ex4-ley-105/articulo-49"
+version = "2009-01-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-27"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-28"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-67"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-794-ex69/decimonoveno"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-3"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-7"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-35"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-54"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-61"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-133"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-177"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-203"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-218"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-219"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-220"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-224"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-227"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-229"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-300"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-429"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-441"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-444"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-445"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-449"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-460"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-461"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-especial-quinta"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-especial-decima"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-quinta"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-septima"
+version = "2026-09-25"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-27"
+version = "2014-06-28"
+found_by = "reviewer"
+why = "It applies the labour law to foreign investment with adaptations; the cell's notes quote it and no branch rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-106"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It lifts the limit on driving in urgent cases; the cell's notes name it, and `Local` puts such a driver under the ordinary arrangement."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-122"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It says how reduced hours are asked for; the cell's notes name it as setting no figure."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-147"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It says which hours are not overtime for pay, which the topic leaves out; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/disposicion-final-octava"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It starts the Regulation with the Code; the cell's notes date both from the sixth final provision of the Code."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-61"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It frees pregnant workers and mothers of small children from the duty to work overtime, and sets no other hours; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-8"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It applies the Code to foreign investment with adaptations; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-794-ex69/decimonoveno"
+version = "2021-01-01"
+found_by = "reviewer"
+why = "It keeps a pay for drivers with a month of 240 hours; a rule on pay, which the cell's notes name."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-177"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It frees pregnant workers and mothers of small children from the duty to work overtime; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-429"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It leaves the adaptations of foreign investment to other norms; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-441"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It asks for a written contract for work abroad; the answer for that class rests on articles 444 and 445."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-461"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It lifts the limit on driving in urgent cases; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-7"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It bars adaptations in foreign investment from touching the workers' rights; the cell's notes rest the posts of article 28.2 on it from 25 September 2026."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-especial-quinta"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It keeps those of seventeen at work with the protection of their age; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-quinta"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It repeals Law 116 and Decree 326, behind the fourth version; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-septima"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It dates the Code, behind the fourth version's first day; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-107"
+version = "2014-06-18"
+found_by = "author"
+why = "It lets temporary residents be employed with a permit; the reader rested the class of non-residents on article 9 a) of the Code alone."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-224"
+version = "2014-06-18"
+found_by = "author"
+why = "It makes it an infringement to employ a non-resident without a permit; the reader's search did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-2"
+version = "2014-06-18"
+found_by = "author"
+why = "It prohibits child labour; the reader missed the class of those under fifteen."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-4"
+version = "2014-06-18"
+found_by = "author"
+why = "It limits the Code to Cubans and permanent residents, as article 9 a) does, which the reader listed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-73"
+version = "2014-06-18"
+found_by = "author"
+why = "It has the parties agree the working time with an employer who is a natural person; the reader listed articles 72 and 74 and not this one."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-79"
+version = "2014-06-18"
+found_by = "author"
+why = "It asks a permit of temporary residents; the reader did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-85"
+version = "2014-06-18"
+found_by = "author"
+why = "It has the working time approved into the collective agreement, on which the delegated start of overtime rests; the reader left that start unpinned and did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-11"
+version = "2026-09-25"
+found_by = "author"
+why = "It prohibits work by those under fifteen; the reader missed the class."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-225"
+version = "2026-09-25"
+found_by = "author"
+why = "It has the Minister approve reduced hours; the reader read it and listed article 224."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-27"
+version = "2026-09-25"
+found_by = "author"
+why = "It sets the age of capacity; the reader listed article 133 for the young."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-483"
+version = "2026-09-25"
+found_by = "author"
+why = "It puts the regime of work and rest into the collective agreement; the reader left the start of overtime unpinned."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-55"
+version = "2026-09-25"
+found_by = "author"
+why = "It has the hours of part time agreed in the contract; the reader listed article 54."
+
+[[mismatches]]
+case = "r499_professional_driver"
+statement = "(r499_maximum r499_in2020 r499_driver).any (fun x => x.contains r499_nine) = true ∧ (r499_normal r499_in2020 r499_driver).any (fun x => x.contains r499_eight) = true ∧ (r499_maximum r499_dec2026 r499_driver).any (fun x => x.contains r499_nine) = true"
+date = "2020-06-01"
+facts = "{ age := 30, arrangement := .driver }"
+expected = "true ∧ true"
+answered = "false ∧ false"
+ending = "withdrawn"
+reason = "The case took the limit of nine hours of driving a day for the most a driver may work. Article 105 b) of the Regulation, and article 460.1 b) of the Code of 2026, speak of the duration of driving alone. The cell leaves to a person whether other work may be added, which is the right answer on those words. The fault is the case's."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-105"
+version = "2014-06-18"
+language = "es"
