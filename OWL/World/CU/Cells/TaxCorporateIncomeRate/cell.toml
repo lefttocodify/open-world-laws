@@ -1,0 +1,8 @@
+# Cuba's corporate income tax rate cell.
+schema = "cell-toml/1"
+id = "CU:tax.corporate-income-rate"
+topic = "tax.corporate-income-rate"
+topic_version = 1
+covers_from = "2013-01-01"
+languages = ["es"]
+needs = []
