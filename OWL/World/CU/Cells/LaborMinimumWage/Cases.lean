@@ -274,4 +274,62 @@ theorem armed_institutions_whatever_the_hours :
       "armed-institutions" := by
   and_intros <;> rfl
 
+/-- On 24 September 2026 the text does not settle whether the minimum reaches a temporary resident.
+-/
+theorem temporary_resident_on_the_last_day_of_ley_116 :
+    cell.fire lastOldCode { week := .fortyFour, hourly := false, regime := .temporaryResident } =
+      ("temporary-resident", .undetermined [residentScope]) ∧
+    humanPoints (cell.fire lastOldCode
+      { week := .fortyFour, hourly := false, regime := .temporaryResident }).2 =
+      [residentScope] := by
+  and_intros <;> rfl
+
+/-- On 25 September 2026 the temporary resident has the minimum, by the Code of 2026. -/
+theorem temporary_resident_on_the_first_day_of_ley_189 :
+    (cell.fire newCode { week := .fortyFour, hourly := false, regime := .temporaryResident }).1 =
+      "monthly-minimum" ∧
+    (cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .temporaryResident }).2.value? =
+      some { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } } := by
+  and_intros <;> rfl
+
+/-- The same point in each earlier version, with the amount a gap too in the first. -/
+theorem temporary_resident_in_each_earlier_version :
+    cell.fire firstDay { week := .fortyFour, hourly := false, regime := .temporaryResident } =
+      ("temporary-resident", .undetermined [residentScope, earlier]) ∧
+    cell.fire december2020 { week := .fortyFour, hourly := false, regime := .temporaryResident } =
+      ("temporary-resident", .undetermined [residentScope]) ∧
+    cell.fire noScale { week := .fortyFour, hourly := false, regime := .temporaryResident } =
+      ("temporary-resident", .undetermined [residentScope]) ∧
+    cell.fire july2026 { week := .fortyFour, hourly := false, regime := .temporaryResident } =
+      ("temporary-resident", .undetermined [residentScope]) := by
+  and_intros <;> rfl
+
+/-- Until 24 September 2026 the hours and the form of pay change nothing for a temporary resident,
+and no answer is a conflict. -/
+theorem temporary_resident_whatever_the_hours :
+    (cell.fire lastEarlier { week := .partTime, hourly := true, regime := .temporaryResident }).1 =
+      "temporary-resident" ∧
+    (cell.fire december2020 { week := .forty, hourly := true, regime := .temporaryResident }).1 =
+      "temporary-resident" ∧
+    (cell.fire noScale { week := .forty, hourly := false, regime := .temporaryResident }).1 =
+      "temporary-resident" ∧
+    (cell.fire july2026 { week := .partTime, hourly := true, regime := .temporaryResident }).1 =
+      "temporary-resident" ∧
+    (cell.fire lastOldCode { week := .forty, hourly := true, regime := .temporaryResident }).1 =
+      "temporary-resident" := by
+  and_intros <;> rfl
+
+/-- Under Ley 189/2026 the other exceptions reach a temporary resident as they reach any worker. -/
+theorem temporary_resident_in_the_exceptions_of_ley_189 :
+    (cell.fire newCode { week := .fortyFour, hourly := true, regime := .temporaryResident }).1 =
+      "hourly-rate" ∧
+    (cell.fire newCode { week := .partTime, hourly := false, regime := .temporaryResident }).1 =
+      "part-time" ∧
+    (cell.fire newCode { week := .forty, hourly := false, regime := .temporaryResident }).1 =
+      "forty-hours" ∧
+    (cell.fire newCode { week := .assessed, hourly := false, regime := .temporaryResident }).1 =
+      "special-education" := by
+  and_intros <;> rfl
+
 end OWL.World.CU.Cells.LaborMinimumWage
