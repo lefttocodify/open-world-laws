@@ -76,5 +76,11 @@
     }
   ],
   "disputes": [],
-  "firsts": []
+  "firsts": [
+    {
+      "first": "first-done",
+      "revision": 1,
+      "date": "2026-12-24"
+    }
+  ]
 }
