@@ -32,3 +32,39 @@ that the period is open on the first day, on 31 October 2026 and for a spouse in
 on 1 November and 24 December 2026; two for a spouse, a parent and one who is both; and, for a
 partner, an adopted minor, a minor child and a President's case, only that the answer is not the
 five years of the general rule.
+
+All thirteen hold on the cell as it is. The default mutation run made eight changes of ten places
+that could change, and the cell's and this review's cases caught all eight. The cases on the days
+to 31 October 2026 rest on Decreto 358 not being held. Those from 1 November 2026 turn on the day
+the mirror counts for Ley 172, which no official text read states.
+
+## Mismatches
+
+None.
+
+## Citations
+
+Each quotation of `Encoding.lean` is in its snapshot, as the quote check reads it, and supports the
+part of the rule that rests on it. The reading missed the thirty-sixth final provision of the
+Código de las Familias, which includes the registered partner in every norm that names the spouse,
+and is the stronger ground for the two years of `registered-partner`.
+
+## Classes
+
+- Spouse, mother or father of a Cuban citizen by birth: two years. `spouse-or-parent`.
+- Registered partner of a Cuban citizen by birth: two years. `registered-partner`.
+- A minor adopted abroad, or with a kinship recognised abroad: the parents' two years, an answer
+  the topic has no form for. `adopted-minor`, `human`.
+- A minor child of a citizen by naturalisation: `minor-child`, `human`.
+- The President's cases: no written period. `president-decides`.
+
+No class that a provision read answers differently lacks a branch.
+
+A point for the cell's notes that changes no answer. Under "Left to a person" they say that Decreto
+358 has not been asked for. It has since been asked for in lefttocodify/open-world-texts, in issue
+180, which was open when this review was written.
+
+## Not checked
+
+Decreto 358 of 1944, which the mirror does not hold. Rules below the law. The mirror's copies
+against the gazette's issues. The mutation run that changes every place was not run.
