@@ -1,0 +1,8 @@
+# Cuba's standard rate of consumption tax cell.
+schema = "cell-toml/1"
+id = "CU:tax.vat-standard-rate"
+topic = "tax.vat-standard-rate"
+topic_version = 1
+covers_from = "2013-01-01"
+languages = ["es"]
+needs = []
