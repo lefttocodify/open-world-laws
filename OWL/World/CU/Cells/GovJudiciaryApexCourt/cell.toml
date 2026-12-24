@@ -1,0 +1,8 @@
+# Cuba's apex court cell.
+schema = "cell-toml/1"
+id = "CU:gov.judiciary.apex-court"
+topic = "gov.judiciary.apex-court"
+topic_version = 1
+covers_from = "1998-01-01"
+languages = ["es"]
+needs = []
