@@ -62,11 +62,6 @@ theorem r405_general_on_the_first_day :
       some { years := 18 } := by
   and_intros <;> rfl
 
-/-- The day before the Penal Code is outside the cell. -/
-theorem r405_day_before_is_outside :
-    (cell.standard r405_eve).1 = "outside-coverage" := by
-  and_intros <;> rfl
-
 /-- The day before the Code on childhood the minimum is sixteen. -/
 theorem r405_minimum_before_the_code :
     ((cell.standard r405_codeEve).2.bind (·.minimum)).value? =
