@@ -1,0 +1,9 @@
+# Cuba's remote work visa cell. Ley 171/2024, articles 33, 34 and 72, and Decreto 136/2025, articles 70,
+# 96 and 195.
+schema = "cell-toml/1"
+id = "CU:mobility.digital-nomad-visa"
+topic = "mobility.digital-nomad-visa"
+topic_version = 1
+covers_from = "2026-11-01"
+languages = ["es"]
+needs = []
