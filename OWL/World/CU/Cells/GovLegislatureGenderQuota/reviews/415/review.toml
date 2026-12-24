@@ -11,7 +11,6 @@ commit = "a002f6f6edef2f49a091b1f2635d1f61fbf002e4"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -80,3 +79,59 @@ jurisdiction = "CU"
 provision = "goc-2019-735-o60/disposicion-final-primera"
 version = "2019-07-13"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It forbids discrimination by sex or gender and sets no quota; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-43"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It gives women and men equal rights and opportunities and sets no share of candidates or seats; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-44"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It has the State further inclusion by policies and laws, and sets no quota; it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-207"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It gives citizens, men and women, the right to be elected and sets no share; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-153"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It puts the Federación de Mujeres Cubanas among the organisations that make up the candidacy commissions, a rule on who proposes and not on who is proposed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-180"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It says from whom the draft candidacy is formed, with no rule on sex."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-193"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It caps the candidates who are municipal delegates at half, with no rule on sex."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-primera"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It repeals the Ley 72 of 1992, which is why the days before 13 July 2019 are a gap; the cell's notes and gap quote it and the encoding does not cite it."
