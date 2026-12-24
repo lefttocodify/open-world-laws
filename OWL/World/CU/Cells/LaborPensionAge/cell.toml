@@ -1,0 +1,8 @@
+# Cuba's pension age cell.
+schema = "cell-toml/1"
+id = "CU:labor.pension-age"
+topic = "labor.pension-age"
+topic_version = 1
+covers_from = "2009-01-22"
+languages = ["es"]
+needs = []
