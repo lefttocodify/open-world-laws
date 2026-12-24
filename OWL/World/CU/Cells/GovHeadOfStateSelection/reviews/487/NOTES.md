@@ -60,16 +60,56 @@ the holder in the interim and a President to be elected during an exceptional si
 
 ## Mismatches
 
-To be written after the cases are run.
+None: all 15 blind cases hold on the encoding.
 
 ## Citations
 
-To be written after the encoding is read.
+The encoding's 18 citations were compared by script with the mirror's snapshots at the pinned
+commit: each quote is in its snapshot. Read against them, each supports the part of the rule that
+rests on it: article 109's last paragraph and the first transitional provision the delegated
+nomination and vetting; articles 166 d) and 221.1 of Ley 127 the Commission; its articles 221.3,
+141.1 and 222 the Assembly's approval; article 224.1 the majority; article 218 of the Constitution
+and article 236.1 of Ley 131 the point left to a person. Article 141 is written for the delegates
+of a municipal assembly and applies to the President through article 221.3, as the citation's
+comment says.
 
 ## Classes
 
-To be written after the encoding is read.
+- Constitution art. 109 a), art. 126; Ley 127 arts. 141, 166 d), 221, 222 and 224; Ley 131 art.
+  20.1 a); Ley 136 art. 8: a President elected on an ordinary day, the general branch
+  `assembly-election`. No other class in them.
+- Constitution art. 109's last paragraph and first transitional provision: the same branch until
+  12 July 2019, with nomination and vetting delegated to the legislature.
+- Constitution art. 125: names the office. No class.
+- Art. 131, fourth paragraph, and Ley 136 art. 14.2: the President of the National Assembly in the
+  interim, branch `interim-president`. Its other paragraphs: a Vice President acts in the
+  President's functions without taking the office, and a definitive absence is filled by an
+  election, the general branch. I agree that the Vice President who acts is not a class.
+- Art. 132: chooses no one anew. No class.
+- Art. 218 and Ley 131 art. 236.1: a President to be elected during an exceptional or disaster
+  situation, branch `exceptional-situation`, in each version.
+
+## Mutants
+
+Eight changes, all caught. The script had nine places and made eight; the answer does not change
+on the day Ley 136 starts, which adds citations only.
+
+## After reading the encoding
+
+- The vetting. The blind notes left open whether the Assembly's approval of the candidacy is a
+  body's approval or a step of its own election, and no blind case pins it. The cell answers the
+  legislature. The topic's words support that: `vetting` is empty only where the body that receives
+  the nominations must accept every valid one, and articles 221.3 and 222 have the Assembly
+  approve the candidacy by more than half of those present before it votes. No dispute.
+- The movers. The cell names the Commission alone. Article 221.1 has deputies send it anonymous
+  proposals, which it is not bound by, and article 166 d) gives the Commission the candidacy. No
+  dispute.
+- The gap of `exceptional-situation` names the Reglamento of the National Defence Council and a law
+  on disaster situations. The pinned mirror holds 48 Cuban instruments now, against the 42 the
+  cell's notes count, and by their titles neither is among them.
 
 ## Not checked
 
-To be written after the encoding is read.
+The snapshots were not compared with the Gazette's PDFs. The Constitution's preamble and the
+Gazette's edition of the whole Constitution of 2025 are not in the mirror. The publisher's site
+was not searched for a later change.
