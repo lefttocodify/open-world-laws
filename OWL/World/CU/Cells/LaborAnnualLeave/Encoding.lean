@@ -9,7 +9,9 @@ Ley 189/2026 since. Who works less has leave in proportion. Until 24 September 2
 who is a natural person had to guarantee seven days only. Who stays at work instead of the leave,
 by agreement, keeps a least rest of seven days, and of fifteen under Ley 189/2026. Other norms,
 which the text mirror does not hold, govern the two armed ministries and, under Ley 189/2026,
-prisoners, seafarers with foreign shipowners and those who work abroad.
+prisoners, seafarers with foreign shipowners and those who work abroad. Ley 116/2013 governs the
+work of Cubans and permanent residents only, and no norm read gives a leave to temporary residents
+until the code of 2026 takes them in.
 -/
 
 namespace OWL.World.CU.Cells.LaborAnnualLeave
@@ -87,6 +89,38 @@ def reservist2014 : Cite :=
     quote := "los ministerios de las Fuerzas Armadas Revolucionarias y del Interior les \
       conceden los períodos de vacaciones que les correspondan durante el tiempo que presten \
       servicios en estos." }
+
+/-- Ley 116/2013, article 4, first paragraph: whose work the Code governs. -/
+def scope2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-4"
+    version := "2014-06-18", language := "es"
+    quote := "Este Código regula las relaciones de trabajo que se establecen entre empleadores \
+      radicados en el territorio nacional y las personas nacionales o extranjeras con residencia \
+      permanente en el país, para el cumplimiento de los derechos y deberes recíprocos de las \
+      partes." }
+
+/-- Ley 116/2013, article 9 a): who is a worker. -/
+def worker2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-9"
+    version := "2014-06-18", language := "es"
+    quote := "trabajador: persona natural cubana o extranjera residente permanente en el \
+      territorio nacional con capacidad jurídica, que labora con subordinación a una persona \
+      jurídica o natural y percibe por ello una remuneración" }
+
+/-- Ley 116/2013, article 79: temporary residents need a permit to work. -/
+def permit2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-79"
+    version := "2014-06-18", language := "es"
+    quote := "Los extranjeros y las personas sin ciudadanía residentes temporales en Cuba, están \
+      obligados a obtener el permiso de trabajo para realizar cualquier labor, en cumplimiento \
+      de las disposiciones contenidas al respecto en el Reglamento de este Código." }
+
+/-- Decreto 326/2014, article 107: who may employ them, with that permit. -/
+def employ2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-decreto-326/articulo-107"
+    version := "2014-06-18", language := "es"
+    quote := "pueden emplear extranjeros y personas sin ciudadanía residentes temporales en Cuba \
+      solo cuando posean el Permiso de Trabajo actualizado" }
 
 /-- Ley 189/2026, article 238.1: a month for each eleven months of effective work. -/
 def month2026 : Cite :=
@@ -229,6 +263,15 @@ def armedGap2014 : Blocker :=
     fourth final provision of Ley 116/2013, which the text mirror does not hold: whether they \
     set a paid annual leave of their own, and how long"
 
+/-- Until 24 September 2026: the leave of temporary residents. -/
+def residentGap : Blocker :=
+  .gap "the written law on the paid annual leave of a foreigner or stateless person who is a \
+    temporary resident and works with a permit. Articles 4 and 9 a) of Ley 116/2013 limit the \
+    Code to Cubans and permanent residents; its article 79 and article 107 of Decreto 326/2014 \
+    let a temporary resident be employed, and state no leave. The norms on foreign investment, on \
+    migration and on foreigners of those days are not in the text mirror: whether any gives a \
+    paid annual leave, and how long"
+
 /-- The two ministries' labour rules, under Ley 189/2026. -/
 def armedGap2026 : Blocker :=
   .gap "the labour rules that the Ministerio de las Fuerzas Armadas Revolucionarias and the \
@@ -260,7 +303,8 @@ def fewer2014 : Exception Local Answer :=
     summary := "The worker, by the nature of the activity or for other circumstances, does not \
       work eleven months."
     basis := [share2014, month2014]
-    applies := fun _ l => l.underElevenMonths && !(l.regime == .armedInstitutions)
+    applies := fun _ l =>
+      l.underElevenMonths && !(l.regime == .armedInstitutions) && !(l.regime == .temporaryResident)
     outcome := fun _ _ => .undetermined [part2014] }
 
 /-- Ley 116/2013: a worker kept at work rests seven days a year at least. -/
@@ -269,7 +313,8 @@ def atWork2014 : Exception Local Answer :=
     summary := "In exceptional circumstances the employer and the worker agree that the worker \
       stays at work and is paid the leave and the wage at the same time."
     basis := [kept2014, calendar2014]
-    applies := fun _ l => l.keptAtWork && !(l.regime == .armedInstitutions)
+    applies := fun _ l =>
+      l.keptAtWork && !(l.regime == .armedInstitutions) && !(l.regime == .temporaryResident)
     outcome := fun _ _ =>
       .determined { leave := { count := 7, unit := .day } } [kept2014, calendar2014] }
 
@@ -291,6 +336,15 @@ def forces2014 : Exception Local Answer :=
     basis := [armed2014, reservist2014]
     applies := fun _ l => l.regime == .armedInstitutions
     outcome := fun _ _ => .undetermined [armedGap2014] }
+
+/-- Until 24 September 2026: temporary residents, whom Ley 116/2013 does not take in. -/
+def resident2014 : Exception Local Answer :=
+  { name := "temporary-resident"
+    summary := "A foreigner or stateless person who is a temporary resident in Cuba and works \
+      with a permit."
+    basis := [scope2014, worker2014, permit2014, employ2014]
+    applies := fun _ l => l.regime == .temporaryResident
+    outcome := fun _ _ => .undetermined [residentGap] }
 
 /-- Article 74 c) sets its seven days with no condition on the time worked, while its item b), on
 pay, sets one, so it prevails over the proportion of article 101. -/
@@ -315,7 +369,7 @@ def underLey116 : Rule Local Answer :=
         basis := [month2014]
         outcome := fun _ _ =>
           .determined { leave := { count := 30, unit := .day } } [month2014] }
-    exceptions := [fewer2014, atWork2014, person2014, forces2014]
+    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014]
     precedence := [personOverFewer, personOverKept] }
 
 /-- Ley 189/2026: fewer than eleven months of work give leave in proportion. -/
@@ -326,7 +380,8 @@ def fewer2026 : Exception Local Answer :=
     basis := [share2026, month2026, thirty2026]
     applies := fun _ l =>
       l.underElevenMonths && !l.partTime &&
-        (l.regime == .ordinary || l.regime == .naturalPerson)
+        (l.regime == .ordinary || l.regime == .naturalPerson ||
+          l.regime == .temporaryResident)
     outcome := fun _ _ => .undetermined [part2026] }
 
 /-- Ley 189/2026: part-time work gives leave in proportion. -/
@@ -335,7 +390,8 @@ def part2026Leave : Exception Local Answer :=
     summary := "The agreed day and week are shorter than the full ones."
     basis := [partial2026, month2026, thirty2026]
     applies := fun _ l =>
-      l.partTime && (l.regime == .ordinary || l.regime == .naturalPerson)
+      l.partTime && (l.regime == .ordinary || l.regime == .naturalPerson ||
+          l.regime == .temporaryResident)
     outcome := fun _ _ => .undetermined [hours2026] }
 
 /-- Ley 189/2026: a worker kept at work rests fifteen days a year at least. -/
@@ -345,7 +401,8 @@ def atWork2026 : Exception Local Answer :=
       the worker stays at work and is paid the leave and the wage at the same time."
     basis := [kept2026, rest2026, calendar2026]
     applies := fun _ l =>
-      l.keptAtWork && (l.regime == .ordinary || l.regime == .naturalPerson)
+      l.keptAtWork && (l.regime == .ordinary || l.regime == .naturalPerson ||
+          l.regime == .temporaryResident)
     outcome := fun _ _ =>
       .determined { leave := { count := 15, unit := .day } } [kept2026, rest2026, calendar2026] }
 
