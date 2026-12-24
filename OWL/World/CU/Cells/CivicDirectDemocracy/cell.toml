@@ -1,0 +1,11 @@
+# Cuba's direct democracy cell. The Constitution of 2019, articles 108, 164, 204, 218, 222, 223 and
+# 226 to 229 and its eleventh transitional provision; Ley 127/2019, article 256; and Ley 131/2019,
+# articles 117, 124, 134, 146, 213, 214, 236, 239, 241, 244 and 247 to 249; and the last final
+# provision of the Código de las Familias.
+schema = "cell-toml/1"
+id = "CU:civic.direct-democracy"
+topic = "civic.direct-democracy"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
