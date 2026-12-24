@@ -35,10 +35,14 @@ inductive Regime where
   /-- The military and the civilian workers of the Ministerio de las Fuerzas Armadas
   Revolucionarias and the Ministerio del Interior. -/
   | armedInstitutions
-  /-- Work of a foreigner or stateless person who is a temporary resident in Cuba and works with a
-  permit, whatever the employer. It is set apart until 24 September 2026; from the next day the
-  cell answers for it as for the common regime. -/
-  | temporaryResident
+  /-- Work of a foreigner or stateless person who is not a permanent resident in Cuba, with or
+  without a work permit and whatever the employer. It is set apart until 24 September 2026; from
+  the next day the cell answers for it as for the common regime, since the person is in one of the
+  classifications that article 3.2 of Ley 189/2026 lists. -/
+  | notPermanentResident
+  /-- Work of the same person, where the migratory classification is none of those that article 3.2
+  of Ley 189/2026 lists. It is set apart on every day. -/
+  | unlistedForeigner
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
