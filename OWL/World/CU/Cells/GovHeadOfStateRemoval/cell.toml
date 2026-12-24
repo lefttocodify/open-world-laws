@@ -1,0 +1,9 @@
+# Cuba's cell on the removal of the head of state. The Constitution of 2019, the electoral laws of
+# 1992 and 2019, the Ley No. 89 of 1999 and the Leyes No. 131/2019, 135/2020 and 136/2020.
+schema = "cell-toml/1"
+id = "CU:gov.head-of-state.removal"
+topic = "gov.head-of-state.removal"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
