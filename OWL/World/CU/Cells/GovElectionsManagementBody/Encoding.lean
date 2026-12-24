@@ -11,8 +11,9 @@ or, between its sessions, the Consejo de Estado elects and revokes. The Ley Elec
 13 July 2019, gives it twenty-one members for five years: a president, a vice-president and a
 secretary, whom the President of the Republic proposes, and eighteen others, whom the president of
 the council proposes. The Ley No. 131/2019 and the Ley No. 136/2020 add to who elects between
-sessions and to who proposes. The first council was elected in 2019 on another proposal. What holds
-during an exceptional or disaster situation is left to a person.
+sessions and to who proposes, and leave to a person who elects the vice-president and the secretary
+between sessions, as the Ley Electoral does. The first council was elected in 2019 on another
+proposal. What holds during an exceptional or disaster situation is left to a person.
 -/
 
 namespace OWL.World.CU.Cells.GovElectionsManagementBody
@@ -396,6 +397,18 @@ def recessElectorSince2020 : Blocker :=
     But articles 36.2 and 227.1 of the Ley Electoral name the Assembly alone for them, and \
     articles 231.2 and 231.3 have the Assembly elect a new one at its next session, so the \
     election can also be read to wait for that session."
+
+/-- Who elects the vice-president and the secretary between sessions, since the Ley No. 136/2020. -/
+def recessElectorSince136 : Blocker :=
+  .human p24 "según corresponda"
+    "Whether the Consejo de Estado elects the vice-president and the secretary of the Consejo \
+    Electoral Nacional between two sessions of the National Assembly. Article 24 p) of the Ley \
+    No. 136/2020 has the President of the Republic propose their election to the Assembly or to \
+    the Consejo de Estado, and does not say which of the two elects, or when. Article 308.2 a) of \
+    the Ley No. 131/2019 has the Consejo de Estado elect the members of this council between \
+    sessions, without setting these two apart. But articles 36.2 and 227.1 of the Ley Electoral \
+    name the Assembly alone for them, and articles 231.2 and 231.3 have the Assembly elect a new \
+    one at its next session, so the election can also be read to wait for that session."
 
 /-- Who runs the elections during an exceptional or disaster situation. -/
 def runner : Blocker :=
@@ -814,8 +827,7 @@ def deputiesRecessLaw136 : Route :=
   { seats := .determined (.exactly 2) [e36]
     appointment :=
       { nominate := .determined (.only [.actor .headOfState]) [e36chairs, e227, p24]
-        appoint := .determined [councilVote, .elect (.other "Consejo de Estado")]
-          [c122, c213elected, n308, p24, e227vote, e227secret, c123]
+        appoint := .undetermined [recessElectorSince136]
         confirm := .determined [] [c213elected, e36chairs]
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .determined
