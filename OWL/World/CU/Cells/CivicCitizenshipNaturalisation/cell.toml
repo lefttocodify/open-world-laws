@@ -1,0 +1,8 @@
+# Cuba's residence for naturalisation cell. Constitution, article 35, and Ley 172/2024, articles 36 to 40.
+schema = "cell-toml/1"
+id = "CU:civic.citizenship.naturalisation"
+topic = "civic.citizenship.naturalisation"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
