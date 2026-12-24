@@ -1,0 +1,9 @@
+# Cuba's veto cell. The Constitution of 2019, articles 125 and 128 d); Ley 131/2019, articles 150 and
+# 151.1; and Ley 136/2020, article 46.
+schema = "cell-toml/1"
+id = "CU:gov.powers.veto"
+topic = "gov.powers.veto"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
