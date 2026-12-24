@@ -1,0 +1,8 @@
+# Cuba's working hours cell. The labour codes of 2014 (Ley 116) and 2026 (Ley 189), with their rules.
+schema = "cell-toml/1"
+id = "CU:labor.working-hours"
+topic = "labor.working-hours"
+topic_version = 1
+covers_from = "2014-06-18"
+languages = ["es"]
+needs = []
