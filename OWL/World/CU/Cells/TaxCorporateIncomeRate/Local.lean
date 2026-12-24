@@ -8,9 +8,12 @@ companies with no permanent establishment (article 98), to companies that pay on
 (articles 109 to 111), to cooperatives outside agriculture (articles 106 to 108) and to the
 cooperatives and state entities of agriculture (articles 366 to 372). It exempts some bodies
 (article 101), and lets the Council of Ministers raise the rate where natural resources are
-exploited (article 97). The budget laws for 2025 and 2026 add the exceptions of Ley 118, on foreign
-investment, and exonerate some cooperatives. So the rule turns on the company's kind and on whether
-it exploits natural resources.
+exploited (article 97). Ley 118/2014, on foreign investment, gives a rate and years of exemption to
+joint ventures and to the parties to contracts of international economic association (article 36),
+and keeps the benefits of the law before it. The budget laws exonerate some cooperatives, and one
+of them ends the exoneration of new small companies. So the rule turns on the company's kind, on
+whether it exploits natural resources, on whether its years of exemption still run, and on the crop
+of a cooperative unit.
 -/
 
 namespace OWL.World.CU.Cells.TaxCorporateIncomeRate
@@ -22,15 +25,26 @@ inductive Kind where
   fraternal institution recognised in the Registro de Asociaciones, or an international non-profit
   institution with legal personality and its central seat in Cuba. -/
   | exemptBody
-  /-- A company to which Ley 118, on foreign investment, or the law before it, gives a rate or an
-  exemption of its own. -/
-  | foreignInvestor
-  /-- A foreign company with income in Cuba and no permanent establishment there, as articles 73 and
-  98 of Ley 113/2012 say. -/
+  /-- A company with foreign investment to which the law in force before Ley 118/2014, Decreto-Ley
+  50 of 1982 or Ley 77 of 1995, gave a rate, an exemption or another benefit of its own from the
+  tax on profits, as the first transitional provision of Ley 118/2014 says. -/
+  | earlierForeign
+  /-- A joint venture (empresa mixta), or a national or foreign party to a contract of
+  international economic association, as article 36.1 of Ley 118/2014 says. A party to a contract
+  for the management of hotels, production or services, or for professional services, is not of
+  this kind, by article 43.1. Nor is a wholly foreign company, by article 44. -/
+  | association
+  /-- A foreign company with income in Cuba and no permanent establishment there, as articles 73
+  and 98 of Ley 113/2012 say. -/
   | nonresident
-  /-- A company that pays on its gross income under article 109 of Ley 113/2012, because its taxable
-  profit cannot be reliably determined. -/
+  /-- A company that pays on its gross income under article 109 of Ley 113/2012, because its
+  taxable profit cannot be reliably determined. -/
   | grossIncome
+  /-- A new micro, small or medium company or cooperative outside agriculture, or one that comes
+  from the conversion of another business, in the time for which it was exonerated from taxes, as
+  the third special provision of Ley 164/2023 says. The cell reads it only until the end of 2023.
+  -/
+  | newSmall
   /-- A cooperative outside agriculture, a cooperativa no agropecuaria, as article 106 says. -/
   | workerCoop
   /-- A cooperativa de producción agropecuaria or unidad básica de producción cooperativa, with at
@@ -51,19 +65,35 @@ inductive Kind where
   | ordinary
   deriving DecidableEq, Repr
 
+/-- The crop of a unidad básica de producción cooperativa, so far as the budget laws ask it. -/
+inductive Crop where
+  /-- A unit outside the sugar-cane sector with more than half of its income from selling its farm
+  products or from services tied to them, as article 72 of Ley 164/2023, article 70 of Ley 174/2024
+  and article 54 of Ley 181/2025 say. -/
+  | noncane
+  /-- A unit of the sugar-cane sector, which article 74 of Ley 164/2023 does not name. -/
+  | cane
+  /-- Any other company, a cooperativa de producción agropecuaria among them. -/
+  | other
+  deriving DecidableEq, Repr
+
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
 structure Local where
   /-- The company's kind. -/
   kind : Kind
   /-- Whether the company exploits natural resources, renewable or not, in the terms of the second
-  paragraph of article 97 of Ley 113/2012. The cell reads it only for a company of the `ordinary`
-  or `foreignInvestor` kind, since the law sets the other kinds a rate apart from article 97. -/
+  paragraph of article 97 of Ley 113/2012 and of article 36.4 of Ley 118/2014. The cell reads it
+  only for a company of the `ordinary`, `earlierForeign` or `association` kind, since the law sets
+  the other kinds a rate apart from those articles. -/
   resources : Bool
-  /-- Whether the company is a unidad básica de producción cooperativa outside the sugar-cane sector
-  with more than half of its income from selling its farm products or from services tied to them, as
-  article 70 of Ley 174/2024 and article 54 of Ley 181/2025 say. The cell reads it only for a
-  company of the `farmCoop` or `mixedFarmCoop` kind. -/
-  noncaneUnit : Bool
+  /-- Whether eight years have not passed since the joint venture or the association was
+  constituted, or a longer time of exemption that the Council of Ministers approved still runs, as
+  article 36.2 of Ley 118/2014 says. The cell reads it only for a company of the `association`
+  kind. -/
+  exemptYears : Bool
+  /-- The crop of the cooperative unit. The cell reads it only for a company of the `farmCoop` or
+  `mixedFarmCoop` kind. -/
+  crop : Crop
   deriving DecidableEq, Repr
 
 end OWL.World.CU.Cells.TaxCorporateIncomeRate
