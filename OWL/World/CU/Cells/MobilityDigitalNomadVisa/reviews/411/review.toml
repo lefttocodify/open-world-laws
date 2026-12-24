@@ -1,0 +1,58 @@
+# Review 411 of Cuba's remote work visa cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:mobility.digital-nomad-visa"
+assignment = 411
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "9479e9c3ed448bc989317ceda3c3e73edd300680"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-290-o39/articulo-32"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-290-o39/articulo-33"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-290-o39/articulo-34"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-290-o39/articulo-72"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-293-o39/articulo-70"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-293-o39/articulo-96"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-293-o39/articulo-195"
+version = "2026-11-01"
+language = "es"
