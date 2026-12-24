@@ -1,0 +1,8 @@
+# Cuba's exclusion from voting cell.
+schema = "cell-toml/1"
+id = "CU:civic.voting-exclusions"
+topic = "civic.voting-exclusions"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
