@@ -37,6 +37,8 @@ ROOT = owl_testing.TOOLS.parent
 WAGE = owl_texts.WAGE
 LATER_WAGE = "ZZ/wage-act/3@2027-01-01.en.md"
 SECTION_7 = owl_texts.SECTION_7
+BEFORE_MARKER = owl_testing.BEFORE_MARKER
+MARKER = owl_testing.MARKER
 # The files of entries that list WAGE and SECTION_7.
 WAGE_FILE = "manifest/ZZ/snapshots/9e.jsonl"
 SECTION_7_FILE = "manifest/ZZ/snapshots/d0.jsonl"
@@ -59,6 +61,26 @@ UNSET_PIN = pin.Pin(owl_texts.REPO, pin.UNPINNED_COMMIT, "0" * 64, owl_texts.PIN
 MERGED = "OWL/World/ZZ/Cells/LaborMerged"
 Spoil = Callable[[Path], None]
 """A change to a copy of the mirror that no commit of the mirror may make."""
+
+
+def write_snapshot(root: Path, path: str, front: bytes, text: bytes, **fields: object) -> None:
+    """Write a snapshot file, with its entry's hashes and the fields given."""
+    (root / path).write_bytes(front + text)
+    owl_texts.edit_entry(
+        root,
+        path,
+        file_sha256=owl_texts.sha256(front + text),
+        text_sha256=owl_texts.sha256(text),
+        **fields,
+    )
+
+
+def fill_marker(root: Path) -> None:
+    """Put a wording in the place of a marker, as a manual import of the mirror may."""
+    text = b"6. Fees\n\nThe archives office may charge a fee of 11 crowns.\n"
+    front = (root / MARKER).read_bytes().replace(b"not-held", b"in-force")
+    front = front.replace(owl_texts.sha256(b"").encode(), owl_texts.sha256(text).encode())
+    write_snapshot(root, MARKER, front, text, status="in-force")
 
 
 def of_another_repository(pinned: pin.Pin) -> pin.Pin:
@@ -228,6 +250,126 @@ class Growth(unittest.TestCase):
                     self.changed(change),
                     [f"{path}: the old pin lists it in {file}, and the new one does not"],
                 )
+
+    def test_a_wording_in_the_place_of_a_marker_passes(self) -> None:
+        def filled(root: Path) -> None:
+            fill_marker(root)
+
+        self.assertEqual(self.changed(filled, owl_testing.MARKERS), [])
+
+    def test_any_other_change_of_a_marker_or_a_wording_fails(self) -> None:
+        def wording_to_wording(root: Path) -> None:
+            owl_texts.change_text(root, BEFORE_MARKER, b"10 crowns", b"11 crowns")
+
+        def wording_to_marker(root: Path) -> None:
+            data = (root / BEFORE_MARKER).read_bytes()
+            text = mirror.split(data).text
+            front = data[: len(data) - len(text)].replace(b"in-force", b"not-held")
+            front = front.replace(b'title: "Fees"', b"title:")
+            front = front.replace(owl_texts.sha256(text).encode(), owl_texts.sha256(b"").encode())
+            write_snapshot(root, BEFORE_MARKER, front, b"", status="not-held", title=None)
+
+        def marker_to_marker(root: Path) -> None:
+            url = "https://laws.zz.example/acts/2025/4/en"
+            front = (root / MARKER).read_bytes()
+            front = front.replace(b"https://laws.zz.example/acts/2025/3/en", url.encode())
+            write_snapshot(root, MARKER, front, b"", gazette=url)
+
+        for change, path, fields in (
+            (wording_to_wording, BEFORE_MARKER, "'file_sha256' and 'text_sha256'"),
+            (
+                wording_to_marker,
+                BEFORE_MARKER,
+                "'file_sha256', 'status', 'text_sha256' and 'title'",
+            ),
+            (marker_to_marker, MARKER, "'file_sha256' and 'gazette'"),
+        ):
+            with self.subTest(change=change.__name__):
+                self.assertEqual(
+                    self.changed(change, owl_testing.MARKERS),
+                    [f"{path}: the new pin changes {fields}, and no takedown allows that"],
+                )
+
+    def test_a_marker_that_is_gone_or_moves_fails(self) -> None:
+        def removed(root: Path) -> None:
+            owl_texts.remove_snapshot(root, MARKER)
+
+        def moved_to(version: str, language: str) -> Callable[[Path], None]:
+            def moved(root: Path) -> None:
+                fill_marker(root)
+                data = (root / MARKER).read_bytes()
+                data = data.replace(b"version: 2025-07-01", f"version: {version}".encode())
+                data = data.replace(b"language: en", f"language: {language}".encode())
+                path = f"ZZ/archives-act/6@{version}.{language}.md"
+                (root / MARKER).unlink()
+                (root / path).write_bytes(data)
+                file = root / "manifest/ZZ/snapshots/d4.jsonl"
+                values = owl_texts.read_lines(file)
+                [entry] = [value for value in values if value["path"] == MARKER]
+                entry.update(path=path, version=version, language=language)
+                entry["file_sha256"] = owl_texts.sha256(data)
+                owl_texts.write_lines(file, values)
+
+            return moved
+
+        file = "manifest/ZZ/snapshots/d4.jsonl"
+        for name, change in (
+            ("removed", removed),
+            ("another version", moved_to("2025-08-01", "en")),
+            ("another language", moved_to("2025-07-01", "fr")),
+        ):
+            with self.subTest(name=name):
+                new = self.copy(f"new {name}", owl_testing.MARKERS)
+                change(new)
+                self.assertEqual(
+                    self.grown(self.copy(f"old {name}", owl_testing.MARKERS), new),
+                    [f"{MARKER}: the old pin lists it in {file}, and the new one does not"],
+                )
+
+    def test_a_marker_filled_by_an_entry_or_a_file_that_does_not_fit_fails(self) -> None:
+        def another_day(root: Path) -> None:
+            fill_marker(root)
+            owl_texts.edit_entry(root, MARKER, version="2025-08-01")
+
+        def another_language(root: Path) -> None:
+            fill_marker(root)
+            owl_texts.edit_entry(root, MARKER, language="fr")
+
+        def another_provision(root: Path) -> None:
+            fill_marker(root)
+            owl_texts.edit_entry(root, MARKER, provision="archives-act/7")
+
+        def another_file(root: Path) -> None:
+            fill_marker(root)
+            (root / MARKER).write_bytes((root / MARKER).read_bytes() + b"More words.\n")
+
+        def no_file(root: Path) -> None:
+            fill_marker(root)
+            (root / MARKER).unlink()
+
+        def no_text(root: Path) -> None:
+            front = (root / MARKER).read_bytes().replace(b"not-held", b"in-force")
+            write_snapshot(root, MARKER, front, b"", status="in-force")
+
+        def listed_twice(root: Path) -> None:
+            fill_marker(root)
+            file = root / "manifest/ZZ/snapshots/d4.jsonl"
+            values = owl_texts.read_lines(file)
+            again = [value for value in values if value["path"] == MARKER]
+            owl_texts.write_lines(file, [*values, *again])
+
+        for change in (
+            another_day,
+            another_language,
+            another_provision,
+            another_file,
+            no_file,
+            no_text,
+            listed_twice,
+        ):
+            with self.subTest(change=change.__name__):
+                [problem] = self.changed(change, owl_testing.MARKERS)
+                self.assertTrue(problem.startswith(f"{MARKER}: "), problem)
 
     def test_a_takedown_that_the_list_records_passes(self) -> None:
         def taken_down(root: Path) -> None:
