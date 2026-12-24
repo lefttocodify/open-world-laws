@@ -1,0 +1,112 @@
+# Review 574 of Cuba's party pluralism cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.parties.pluralism"
+assignment = 574
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "22d2969b234a905eaf66ca963556a8c4b9b7cf00"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-4"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-5"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-14"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-56"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-222"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-224"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-2"
+version = "1986-06-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-3"
+version = "1986-06-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-5"
+version = "1986-06-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-8"
+version = "1986-06-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-19"
+version = "1986-06-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/articulo-208"
+version = "1988-04-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-120"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-274"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-2"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-10"
+version = "1995-02-24"
+language = "es"
