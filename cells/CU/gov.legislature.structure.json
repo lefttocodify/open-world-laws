@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:gov.legislature.structure",
-  "level": "L1",
+  "level": "L2",
   "revision": 2,
-  "texts_commit": "54cce84bef041aed48dfb07d6bd8fd9a0a020b4d",
-  "last_checked": "2026-12-24T20:11:47Z",
+  "texts_commit": "a6b3a6371a1742780aa24cda945015898a2bb490",
+  "last_checked": "2026-12-24T20:47:27Z",
   "review_due": null,
   "revisions": [
     {
@@ -170,7 +170,7 @@
       "commit": "fcf9a6154a453ac2fa53ce2ceae3d8f2a5e7c442",
       "merged_at": "2026-12-24T20:11:47Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": "One answer goes from undetermined to determined:\n\n- **The term of a deputy of the IX Legislatura, in its ordinary period**, on every day from 10 April 2019: five years. Reason: the first special provision of the Constitution keeps these deputies until their mandate ends, and article 11 of Ley 72/1992, article 3 of the rules of 1996 and article 9 of Ley 131/2019 all give five years.\n\nThese stay undetermined, with other blockers:\n\n- **The number of deputies**, from 10 April to 12 July 2019: from the gap for Ley 72/1992 to the municipalities and their inhabitants.\n- **The number of deputies of the IX Legislatura**, on every day: the same change.\n- **The term of a deputy elected to a vacant seat**, from 10 April to 12 July 2019: from a gap to a point left to a person. From 13 July 2019 it was already one, and only its words change.\n- **The term in the IX Legislatura with an extended period or a vacant seat**, on every day: the gap goes, and the blockers of those classes stay.\n\nThe standard question's term and upper chamber do not change on any day, and its seats do not change from 13 July 2019.",
       "sources": [
         {
@@ -442,6 +442,19 @@
       "commit": "fcf9a6154a453ac2fa53ce2ceae3d8f2a5e7c442",
       "agent": null,
       "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "9260ccc94666ee3364266cfaef8edbb576ace537",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
       "date": "2026-12-24",
       "withdrawn": null
     }
