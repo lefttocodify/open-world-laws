@@ -1,4 +1,5 @@
-# Cuba's voting age cell. The Constitution of 2019, article 205, and Ley 127/2019, articles 6 and 7.
+# Cuba's voting age cell. The Constitution of 2019, article 205, with Ley 72/1992, articles 5
+# and 6, until 12 July 2019, and Ley 127/2019, articles 6 and 7, from the next day.
 schema = "cell-toml/1"
 id = "CU:civic.voting-age"
 topic = "civic.voting-age"

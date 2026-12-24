@@ -9,11 +9,13 @@ the President of the Republic, who is the head of state. So the age is sixteen f
 chamber, and no other direct election is asked about.
 
 The Constitution leaves who is in the register of electors to the law. Until 12 July 2019 that is
-the Ley No. 72 of 1992, with the rules on the register of the Decreto-Ley No. 248 of 2007, which
-the text mirror does not hold, so the day by which the age must be reached is a gap. From 13 July
-2019 the Ley Electoral, Ley 127/2019, asks the voter to have reached sixteen and names no earlier
-day, registers at once whoever meets the requirements, and lets an elector missing from the list be
-added at the polling station.
+the Ley No. 72 of 1992, with Title II of the Decreto-Ley No. 248 of 2007 on the register. The first
+asks the voter to have reached sixteen and names no day. The second registers whoever has the vote
+under the first, keeps the register up to date all the time, and lets a citizen ask to be entered at
+any time before the day of the election. From 13 July 2019 the Ley Electoral, Ley 127/2019, asks the
+voter to have reached sixteen and names no earlier day, registers at once whoever meets the
+requirements, and lets an elector missing from the list be added at the polling station. So in both
+versions the age is reckoned on the day of the vote.
 -/
 
 namespace OWL.World.CU.Cells.CivicVotingAge
@@ -63,6 +65,50 @@ def c206 : Cite :=
     quote := "El Registro de Electores tiene carácter público y permanente; lo conforman de \
       oficio todos los ciudadanos con capacidad legal para ejercer el derecho al voto, de \
       conformidad con lo previsto en la ley." }
+
+/-- Ley 72/1992, article 5: who has reached sixteen takes part in the elections. -/
+def l5 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-5", version := "1992-11-02"
+    language := "es"
+    quote := "Todos los cubanos, hombres y mujeres, incluidos los miembros de los institutos \
+      armados, que hayan cumplido los dieciséis (16) años de edad, que se encuentren en pleno \
+      goce de sus derechos políticos y no estén comprendidos en las excepciones previstas en la \
+      Constitución y la ley, tienen derecho a participar como electores en las elecciones \
+      periódicas y referendos que se convoquen." }
+
+/-- Ley 72/1992, article 6 a): to vote, a Cuban has reached sixteen. -/
+def l6 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-6", version := "1992-11-02"
+    language := "es"
+    quote := "Todo cubano para ejercer el derecho de sufragio activo debe reunir los siguientes \
+      requisitos: a) haber cumplido dieciséis (16) años de edad;" }
+
+/-- Decreto-Ley 248/2007, article 10: the register holds whoever has the vote under the electoral
+law. -/
+def d10 : Cite :=
+  { source := "CU", provision := "go-2007-ex32-decreto-ley-248/articulo-10"
+    version := "2007-07-02", language := "es"
+    quote := "En cada municipio se constituye el Registro de Electores con carácter público y \
+      permanente, y en él se inscriben, de oficio, todos los ciudadanos con capacidad legal para \
+      ejercer el derecho al sufragio, según lo establecido en la Ley Electoral." }
+
+/-- Decreto-Ley 248/2007, article 16: the register is kept up to date all the time. -/
+def d16 : Cite :=
+  { source := "CU", provision := "go-2007-ex32-decreto-ley-248/articulo-16"
+    version := "2007-07-02", language := "es"
+    quote := "El Registro de Electores se actualiza, permanentemente, con la información que \
+      brindan:" }
+
+/-- Decreto-Ley 248/2007, article 18: a citizen may ask to be entered at any time before the day of
+the election. -/
+def d18 : Cite :=
+  { source := "CU", provision := "go-2007-ex32-decreto-ley-248/articulo-18"
+    version := "2007-07-02", language := "es"
+    quote := "Los ciudadanos con capacidad para ejercer el sufragio pueden solicitar, por sí, \
+      mediante un representante, o un familiar allegado, al Responsable del Registro de \
+      Electores de su demarcación, la inclusión, exclusión, o subsanación de errores en \
+      cualquier momento anterior a la fecha fijada por el Consejo de Estado para la celebración \
+      de las elecciones." }
 
 /-- Ley Electoral of 2019, article 6: who has reached sixteen votes in national elections. -/
 def e6 : Cite :=
@@ -117,15 +163,6 @@ def e104list : Cite :=
     quote := "Realizadas esas comprobaciones y conforme a sus resultados, se procede a su \
       inscripción o no en la Lista de Electores." }
 
-/-- Until Ley 127/2019: the rules on the register of electors, which the text mirror does not
-hold. -/
-def register : Blocker :=
-  .gap "the Ley No. 72, 'Ley Electoral', of 29 October 1992, and Title II, 'Del Registro de \
-    Electores', of the Decreto-Ley No. 248 of 22 June 2007, which the first final provision of \
-    Ley 127/2019 repeals, so far as each was in force from 10 April to 12 July 2019, and which \
-    the text mirror does not hold: by which day a voter had to reach the age to be in the \
-    register of electors, under article 206 of the Constitution"
-
 /-- No direct election chooses the head of state. -/
 def president : Outcome Age :=
   .notApplicable "The Asamblea Nacional del Poder Popular elects the President of the Republic, \
@@ -136,23 +173,23 @@ def single : Outcome Age :=
   .notApplicable "The Asamblea Nacional del Poder Popular is the only body with legislative power, \
     and has a single chamber, made up of deputies." [c103, c104]
 
-/-- The Constitution, before Ley 127/2019: the age is the Constitution's, and the day waits for the
-rules on the register. -/
+/-- The Constitution, with Ley 72/1992 and Decreto-Ley 248/2007: the age, which the voter must have
+reached by the day of the vote. -/
 def fromConstitution : Rule Local Answer :=
   { inForce :=
       { start := { year := 2019, month := 4, day := 10 }
         stop := some { year := 2019, month := 7, day := 12 } }
     general :=
       { name := "sixteen-for-deputies"
-        summary := "Any citizen who may vote, before the electoral law of 2019."
-        basis := [c205, c104, c125, c126, c103, c206]
+        summary := "Any citizen who may vote, under the electoral law of 1992."
+        basis := [c205, c104, l5, l6, c125, c126, c103, c206, d10, d16, d18]
         outcome := fun _ _ =>
           .determined
             { headOfState := president
-              lowerChamber := .determined { years := 16 } [c205, c104]
+              lowerChamber := .determined { years := 16 } [c205, c104, l5, l6]
               upperChamber := single
-              reckoned := .undetermined [register] }
-            [c205, c104, c125, c126, c103, c206] } }
+              reckoned := .determined .onTheDay [l6, d10, d16, d18] }
+            [c205, c104, l5, l6, c125, c126, c103, c206, d10, d16, d18] } }
 
 /-- From Ley 127/2019: the same age, which the voter must have reached by the day of the vote. -/
 def fromElectoralLaw : Rule Local Answer :=
