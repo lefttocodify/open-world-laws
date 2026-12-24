@@ -51,11 +51,12 @@ theorem nothing_to_override :
         [c128, l151, p46]) := by
   and_intros <;> rfl
 
-/-- Ley 131/2019 sets the time from 16 January 2020. The day before, the time waits for the
-Assembly's rules of 1996; from that day, only which days are working days is left to a person. -/
+/-- Ley 131/2019 sets the time from 16 January 2020. The day before, no text sets one, neither the
+Constitution nor the Assembly's rules of 1996; from that day, only which days are working days is
+left to a person. -/
 theorem time_from_16_january_2020 :
     (cell.standard { year := 2020, month := 1, day := 15 }).2.value?.map (·.time) =
-      some (.undetermined [rules1996]) ∧
+      some (.noRule searches [c128, r5]) ∧
     (cell.standard { year := 2020, month := 1, day := 16 }).2.value?.map (·.time) =
       some (.undetermined [workingDays131]) := by
   and_intros <;> rfl
@@ -69,11 +70,13 @@ theorem time_from_24_december_2020 :
       some (.undetermined [workingDays136]) := by
   and_intros <;> rfl
 
-/-- Before Ley 131/2019 the only thing open is a gap, for the time. -/
-theorem one_gap_before_law_131 :
-    blockersOf (cell.standard { year := 2019, month := 4, day := 10 }).2 = [rules1996] ∧
-    isPartial (cell.standard { year := 2019, month := 4, day := 10 }).2 = true ∧
-    humanPoints (cell.standard { year := 2019, month := 4, day := 10 }).2 = [] := by
+/-- From the Constitution's first day until Ley 131/2019 there is no rule on the time, and nothing
+waits for a text or is left to a person. -/
+theorem nothing_open_before_law_131 :
+    (cell.standard { year := 2019, month := 4, day := 10 }).2.value?.map (·.time) =
+      some (.noRule searches [c128, r5]) ∧
+    blockersOf (cell.standard { year := 2019, month := 4, day := 10 }).2 = [] ∧
+    blockersOf (cell.standard { year := 2020, month := 1, day := 15 }).2 = [] := by
   and_intros <;> rfl
 
 /-- In 2026 the only thing open is which days are working days, and nothing waits for a text. -/
