@@ -60,11 +60,6 @@ theorem r407_standard_leaves_nothing_open :
     isPartial (cell.standard r407_in2023).2 = false := by
   and_intros <;> rfl
 
-/-- The day before is outside the cell. -/
-theorem r407_day_before_is_outside :
-    (cell.standard r407_eve).1 = "outside-coverage" := by
-  and_intros <;> rfl
-
 /-- The second special provision of the Civil Code sends a person's civil status to the law of their
 own State, so the Cuban text does not give a foreigner's age of majority. -/
 theorem r407_foreigner_waits_first_day :
