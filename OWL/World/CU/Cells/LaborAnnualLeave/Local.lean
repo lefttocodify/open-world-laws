@@ -27,6 +27,10 @@ inductive Regime where
   /-- Work in another country under a cooperation agreement, a contract for the export of services
   or the like. -/
   | workingAbroad
+  /-- Work of a foreigner or stateless person who is a temporary resident in Cuba and works with a
+  permit, whatever the employer. It is set apart until 24 September 2026; from the next day the
+  cell answers for it as for the common regime. -/
+  | temporaryResident
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
