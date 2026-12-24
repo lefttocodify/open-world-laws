@@ -733,8 +733,10 @@ def exceptional1998 : Exception Local Answer :=
               confirm := .undetermined [situation, specialRules]
               term := .undetermined [constitution1976]
               remove := .undetermined [situation, specialRules] }
-          inCase := .undetermined [assembly1998, situation, specialRules]
-          general := .undetermined [assembly1998, situation, specialRules] }
+          inCase := .undetermined
+            [assembly1998, situation, constitutionInstructions, reglamento1978, specialRules]
+          general := .undetermined
+            [assembly1998, situation, constitutionInstructions, reglamento1978, specialRules] }
         [l1, l2, l9, l11, l29, l35, r100, d13] }
 
 /-- The same, since the Reglamento of the Ley No. 83. -/
@@ -751,8 +753,10 @@ def exceptionalSince1998 : Exception Local Answer :=
               confirm := .undetermined [situation, specialRules]
               term := .undetermined [constitution1976]
               remove := .undetermined [situation, specialRules] }
-          inCase := .undetermined [assemblySince1998, situation, specialRules]
-          general := .undetermined [assemblySince1998, situation, specialRules] }
+          inCase := .undetermined
+            [assemblySince1998, situation, constitutionInstructions, specialRules]
+          general := .undetermined
+            [assemblySince1998, situation, constitutionInstructions, specialRules] }
         [l1, l2, l9, l11, l29, l35, r100, m17, m22, d13] }
 
 /-- An exceptional or disaster situation, under the Constitution. -/
@@ -827,8 +831,8 @@ def exceptional2023 : Exception Local Answer :=
               confirm := .undetermined [situation2023, specialRules2019]
               term := .noRule termSearches2023 [f22, f72]
               remove := .undetermined [situation2023, specialRules2019] }
-          inCase := .undetermined [instruct2023, situation2023, specialRules2019]
-          general := .undetermined [instruct2023, situation2023, specialRules2019] }
+          inCase := .undetermined [instruct2023, situation2023, reglamento2023, specialRules2019]
+          general := .undetermined [instruct2023, situation2023, reglamento2023, specialRules2019] }
         [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, d13] }
 
 /-- From 1 January to 17 December 1998: the Ley No. 83 before its Reglamento. -/
