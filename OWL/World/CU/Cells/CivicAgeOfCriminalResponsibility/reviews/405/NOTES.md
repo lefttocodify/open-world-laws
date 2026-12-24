@@ -50,11 +50,15 @@ Nineteen cases from the text alone: the three parts of the standard answer, the 
 
 ## Mismatches
 
-To be written after the run.
+None: all nineteen cases hold against the encoding.
 
 ## Citations
 
-To be written after reading the encoding.
+The cell has three citations. Each quote was found in its snapshot at `2477e0f`, spaces and line breaks apart, and each supports what rests on it:
+
+- `p18`, article 18.1 of Law 151: the minimum of sixteen.
+- `p18cases`, article 18.2: eighteen for every offence in the general branch, read with 18.1, and sixteen in `sixteen-for-every-offence`.
+- `n95`, article 95.3 of Law 178: the minimum from 28 January 2026. The quote ends at the semicolon; what follows it sends those under sixteen to reintegration programmes, which the topic leaves out.
 
 ## Classes
 
@@ -66,3 +70,19 @@ To be written after reading the encoding.
 ## Not checked
 
 The quotes against the printed Gazette; the Penal Code of 1987 and the law before 29 November 2022, which is outside the cell.
+
+## After reading the encoding
+
+The classes above, with the branch that answers each in both versions:
+
+- article 18.2 b), on `contempt`: `sixteen-for-every-offence`;
+- article 18.2 c), on `reiterative`: `sixteen-for-every-offence`;
+- article 18.2 a), a class of offence: `eighteen-for-every-offence`, whose `minimum` of sixteen and `general` of eighteen state it.
+
+No class the reader found lacks a branch, and the reader found no class the cell lacks. The cell's notes list more provisions read near the topic than the reader did; none of them changes an age. The reader did not reread articles 147, 199.6, 282.2, 288, 299.2, 342, 363.3, 369.5 and 433 of Law 151, which the cell's notes give as grounds of exemption that turn on the case and not on age.
+
+Provisions only the reader listed: the first and second final provisions of Law 151, and article 93 and the eleventh final provision of Law 178. The cell's notes quote or name each, and the encoding cites none. None changes the answer.
+
+The mutation run, by `owl review --mutants` alone: twelve places to change, eight changes, all eight caught by the cell's cases and this review's together. The other four places were not changed.
+
+The reader, Claude Sonnet 5.6, and the writer, Claude Opus 5.6, are models of one family, so their agreement is weaker evidence than that of two families.

@@ -11,7 +11,6 @@ commit = "6c553dfef187546ee5e45496a6c8071c7ecbe565"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -50,3 +49,31 @@ jurisdiction = "CU"
 provision = "goc-2026-128-o11/disposicion-final-decimoprimera"
 version = "2026-01-28"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/disposicion-final-primera"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "It repeals the Penal Code of 1987 and whatever opposes Law 151, which bears on the days before the cell and on no age in it; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/disposicion-final-segunda"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "It gives the counted day Law 151 comes into force, behind the cell's first day; the cell's notes quote it and take the mirror's day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-93"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "It meets an act of one under sixteen with programmes and measures, not penalties, which version 1 of the topic leaves out; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/disposicion-final-decimoprimera"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "It names the day Law 178 comes into force, on which the cell's second version starts; the cell's notes quote it."
