@@ -52,8 +52,10 @@ inductive Regime where
   person under one of the classifications that article 3.2 of Ley 189/2026 lists; who is under none
   has `unlistedForeigner` from that day. -/
   | foreignInvestmentPost
-  /-- Work in a budgeted unit, «unidad presupuestada». It is set apart from 1 July 2019 to 30
-  November 2020; on the other days the cell answers for it as for the common regime. -/
+  /-- Work in a budgeted unit, «unidad presupuestada», which is the budgeted sector, «sector
+  presupuestado», of Resolución 15/2026. It is set apart from 1 July 2019 to 30 November 2020 and,
+  for a week of 40 hours, from 1 July 2026; otherwise the cell answers for it as for the common
+  regime. -/
   | budgetedUnit
   deriving DecidableEq, Repr
 
