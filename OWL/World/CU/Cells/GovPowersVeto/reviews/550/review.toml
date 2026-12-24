@@ -1,0 +1,140 @@
+# Review 550 of Cuba's veto cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.powers.veto"
+assignment = 550
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "d3f40e41f849fa27525094608f85256787e40445"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-111"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-5"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-34"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-149"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-150"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-151"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-46"
+version = "2020-12-24"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-111"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It has the President of the Assembly, who is not the head of state, sign the laws; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-34"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It has the President of the Assembly send the signed law to the President of the Republic, as the cell's article 150 does."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-149"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It puts the law before the President of the Assembly for signature, as the cell's notes say."
+
+[[mismatches]]
+case = "r550_thirty_days_from_law_131"
+statement = "(cell.standard { year := 2020, month := 1, day := 16 }).2.value?.map (fun a => a.time.value?.map (fun t => Same.same t r550_five || Same.same t r550_six)) = some (some true)"
+date = "2020-01-16"
+facts = "{}"
+expected = "some (some true)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The text says thirty \"días hábiles\" and not which days those are, and Core writes a working day only with their number in the week. The case took five or six for settled; the cell takes neither and leaves the time to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-151"
+version = "2020-01-16"
+language = "es"
+
+[[mismatches]]
+case = "r550_thirty_days_from_law_136"
+statement = "(cell.standard { year := 2020, month := 12, day := 24 }).2.value?.map (fun a => a.time.value?.map (fun t => Same.same t r550_five || Same.same t r550_six)) = some (some true)"
+date = "2020-12-24"
+facts = "{}"
+expected = "some (some true)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The text says thirty \"días hábiles\" and not which days those are, and Core writes a working day only with their number in the week. The case took five or six for settled; the cell takes neither and leaves the time to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-46"
+version = "2020-12-24"
+language = "es"
+
+[[mismatches]]
+case = "r550_thirty_days_2026"
+statement = "(cell.standard { year := 2026, month := 12, day := 24 }).2.value?.map (fun a => a.time.value?.map (fun t => Same.same t r550_five || Same.same t r550_six)) = some (some true)"
+date = "2026-12-24"
+facts = "{}"
+expected = "some (some true)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The text says thirty \"días hábiles\" and not which days those are, and Core writes a working day only with their number in the week. The case took five or six for settled; the cell takes neither and leaves the time to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-46"
+version = "2020-12-24"
+language = "es"
