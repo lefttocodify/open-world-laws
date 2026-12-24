@@ -63,3 +63,9 @@ provision = "goc-2022-919-o99/disposicion-final-vigesimoctava"
 version = "2022-09-27"
 found_by = "author"
 why = "It takes civil incapacity out of two articles on the civil register and bears on whether an earlier declaration still holds, a point both readings leave open."
+
+[[superseded]]
+case = "r407_day_before_is_outside"
+statement = '(cell.standard r407_eve).1 = "outside-coverage"'
+reason = "The mirror now holds the Civil Code in its first wording, from 12 April 1988, so the cell starts on that day and answers eighteen on 26 September 2022, under article 29.1 a)."
+pull_request = 563
