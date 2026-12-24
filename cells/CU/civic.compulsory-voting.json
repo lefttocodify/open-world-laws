@@ -1,0 +1,61 @@
+{
+  "schema": "ledger/1",
+  "cell": "CU:civic.compulsory-voting",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "c1094e4b848b6814d4aca3a97ff79b9c6ad5d795",
+  "last_checked": "2026-12-24T16:19:34Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "1ea86b8ba008354b42af7d74e19ec403f3a15d72",
+      "merged_at": "2026-12-24T16:19:34Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-204",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-205",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 1,
+      "commit": "1ea86b8ba008354b42af7d74e19ec403f3a15d72",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
