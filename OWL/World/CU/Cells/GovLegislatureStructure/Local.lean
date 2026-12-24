@@ -16,7 +16,8 @@ namespace OWL.World.CU.Cells.GovLegislatureStructure
 structure Local where
   /-- Whether the question is about the IX Legislatura, whose deputies the first special provision
   of the Constitution keeps in office: "Los diputados a la Asamblea Nacional del Poder Popular de la
-  IX Legislatura se mantienen en sus cargos hasta tanto concluya su mandato." The standard question
+  IX Legislatura se mantienen en sus cargos hasta tanto concluya su mandato." It changes the answer
+  from 13 July 2019, when Ley 127/2019 counts the deputies in another way. The standard question
   leaves it false. -/
   ninth : Bool
   /-- Whether the Assembly has extended its own period under the second paragraph of article 105,
@@ -25,8 +26,8 @@ structure Local where
   extended : Bool
   /-- Whether the deputy asked about was elected to a seat that the general election left unfilled,
   since no candidate had more than half of the valid votes, or that fell vacant, for which article
-  210 leaves the procedure to the law, and which articles 211 and 232 of Ley 127/2019 govern from 13
-  July 2019. The standard question leaves it false. -/
+  210 leaves the procedure to the law: articles 125 and 153 of Ley 72/1992 until 12 July 2019, and
+  articles 211 and 232 of Ley 127/2019 from 13 July 2019. The standard question leaves it false. -/
   vacancy : Bool
   deriving DecidableEq, Repr
 
