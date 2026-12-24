@@ -1,0 +1,94 @@
+# Review 571 of Cuba's gender quota in the legislature cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.legislature.gender-quota"
+assignment = 571
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "92b5ab857436c39e137093da67c08b348efaccc6"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-43"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-104"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-207"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-8"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-68"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-87"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-92"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-93"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-153"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-173"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-176"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-177"
+version = "2019-07-13"
+language = "es"
