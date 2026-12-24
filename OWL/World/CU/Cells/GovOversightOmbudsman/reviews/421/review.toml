@@ -1,0 +1,187 @@
+# Review 421 of Cuba's ombudsman cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.oversight.ombudsman"
+assignment = 421
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "322535527c1115ca157c133e4272153e2d94503c"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-156"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-160"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-12"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-48"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-49"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-102"
+version = "2023-05-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-2"
+version = "2025-03-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-9"
+version = "2025-03-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-12"
+version = "2025-03-13"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-2"
+version = "2025-03-13"
+found_by = "reviewer"
+why = "It says what a complaint is and leaves out claims that have a judicial or other route; it sets up no office, and no rule rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-3"
+version = "2023-05-30"
+found_by = "author"
+why = "It repeats the mission that article 160 of the Constitution gives the Contraloría, which the reader listed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-1"
+version = "2025-03-13"
+found_by = "author"
+why = "It says what Ley 167 regulates; the reader read it, and articles 9 and 12 carry the rule."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-44"
+version = "2025-03-13"
+found_by = "author"
+why = "It gives the unit at the seat of the President and the Government method and coordination alone; the reader read it and found no office apart from the administration."
+
+[[mismatches]]
+case = "r421_first_day"
+statement = "r421_noOffice (cell.standard r421_first).2 = true"
+date = "2019-04-10"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected noRule for a day whose laws are not all in the mirror: Ley 83/1997 on the Fiscalía, Ley 107/2009 on the Contraloría and the earlier rules on complaints. The reader had read none of them, and noRule would say that the laws in force set up no such office. The cell's undetermined answer with a gap stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-156"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r421_eve_of_the_prosecutors_law"
+statement = "r421_noOffice (cell.standard r421_eveFiscal).2 = true"
+date = "2023-05-09"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected noRule for a day whose laws are not all in the mirror: Ley 83/1997 on the Fiscalía, Ley 107/2009 on the Contraloría and the earlier rules on complaints. The reader had read none of them, and noRule would say that the laws in force set up no such office. The cell's undetermined answer with a gap stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-156"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r421_the_prosecutors_law"
+statement = "r421_noOffice (cell.standard r421_fiscal).2 = true"
+date = "2023-05-10"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected noRule for a day whose laws are not all in the mirror: Ley 107/2009 on the Contraloría and the earlier rules on complaints. The reader had read none of them, and noRule would say that the laws in force set up no such office. The cell's undetermined answer with a gap stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-160"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r421_the_comptrollers_law"
+statement = "r421_noOffice (cell.standard r421_comptroller).2 = true"
+date = "2023-05-30"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected noRule for a day whose laws are not all in the mirror: the earlier rules on complaints. The reader had read none of them, and noRule would say that the laws in force set up no such office. The cell's undetermined answer with a gap stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r421_eve_of_the_complaints_law"
+statement = "r421_noOffice (cell.standard r421_eveComplaints).2 = true"
+date = "2025-03-12"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case expected noRule for a day whose laws are not all in the mirror: the earlier rules on complaints. The reader had read none of them, and noRule would say that the laws in force set up no such office. The cell's undetermined answer with a gap stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
