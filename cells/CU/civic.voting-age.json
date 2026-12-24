@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:civic.voting-age",
-  "level": "L1",
+  "level": "L2",
   "revision": 2,
-  "texts_commit": "4c36870364f669df022fbe1927048ae0d182fcb3",
-  "last_checked": "2026-12-24T20:49:50Z",
+  "texts_commit": "a77d86f4af9ee76382c99eda4865acb3ce894016",
+  "last_checked": "2026-12-24T23:12:47Z",
   "review_due": null,
   "revisions": [
     {
@@ -150,7 +150,7 @@
       "commit": "74aa810ac72c16c9a414b8688a2f03571edc48b8",
       "merged_at": "2026-12-24T20:49:50Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": "- `reckoned`, from 10 April to 12 July 2019: from `undetermined`, with a gap, to `onTheDay`. Ley 72/1992, article 6 a), asks for sixteen years reached and names no day, which the topic reads as the day of the vote. The rules on the register fix no earlier day.\n- `lowerChamber`, on the same days: still sixteen, now also on Ley 72/1992, articles 5 and 6.\n\nNo answer that was determined changes. The answers from 13 July 2019 on stay as they were.",
       "sources": [
         {
@@ -386,6 +386,19 @@
       "commit": "74aa810ac72c16c9a414b8688a2f03571edc48b8",
       "agent": null,
       "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "ca30e71129b389ce0621a03b80334b7e20db4cf6",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
       "date": "2026-12-24",
       "withdrawn": null
     }
