@@ -532,4 +532,146 @@ theorem unlisted_foreigner_comes_first :
       .undetermined [unlistedGap] := by
   and_intros <;> rfl
 
+/-- From 28 June 2014 Ley 118/2014 leaves the labour rules of these posts to the company. The day
+before, the person is one of those whom the Code leaves out. -/
+theorem foreign_investment_post_from_the_first_day_of_ley_118 :
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "not-permanent-resident" ∧
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .undetermined [firstDaysGap] ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+          o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+          asociación económica internacional"))
+        [posts2014] := by
+  and_intros <;> rfl
+
+/-- On 24 September 2026 the company still sets those rules. From the next day the labour code
+applies to the person, who is under one of its five classifications, and gives the month. -/
+theorem foreign_investment_post_on_each_side_of_the_new_code :
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+          o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+          asociación económica internacional"))
+        [posts2014] ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2.value? =
+      some { leave := { count := 30, unit := .day } } := by
+  and_intros <;> rfl
+
+/-- The company sets those rules whatever the hours, the months worked or the agreement to stay at
+work. -/
+theorem foreign_investment_post_comes_first_under_ley_118 :
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .foreignInvestmentPost }).2 =
+      .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+          o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+          asociación económica internacional"))
+        [posts2014] := by
+  and_intros <;> rfl
+
+/-- Under Ley 189/2026 the other exceptions reach the holder of such a post as they reach any
+worker. -/
+theorem foreign_investment_post_in_the_exceptions_of_ley_189 :
+    (cell.fire december2026
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "under-eleven-months" ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := true, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "part-time" ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .foreignInvestmentPost }).1 =
+      "kept-at-work" ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .foreignInvestmentPost }).2.value? =
+      some { leave := { count := 15, unit := .day } } := by
+  and_intros <;> rfl
+
+/-- On each side of 28 June 2014 the other foreigners who are not permanent residents wait for the
+norms that the mirror does not hold, which are not the same ones. -/
+theorem not_permanent_resident_on_each_side_of_ley_118 :
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .notPermanentResident }).1 =
+      "not-permanent-resident" ∧
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .notPermanentResident }).2 =
+      .undetermined [firstDaysGap] ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .notPermanentResident }).1 =
+      "not-permanent-resident" ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .notPermanentResident }).2 =
+      .undetermined [residentGap] := by
+  and_intros <;> rfl
+
+/-- From 18 to 27 June 2014 the other classes of Ley 116/2013 have the answers they have after. -/
+theorem classes_of_ley_116_before_ley_118 :
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2014, month := 6, day := 27 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- The month of leave does not change on 28 June 2014. -/
+theorem standard_worker_on_the_first_day_of_ley_118 :
+    (cell.standard { year := 2014, month := 6, day := 27 }).2 =
+      .determined { leave := { count := 30, unit := .day } } [month2014] ∧
+    (cell.standard { year := 2014, month := 6, day := 28 }).2 =
+      .determined { leave := { count := 30, unit := .day } } [month2014] := by
+  and_intros <;> rfl
+
 end OWL.World.CU.Cells.LaborAnnualLeave
