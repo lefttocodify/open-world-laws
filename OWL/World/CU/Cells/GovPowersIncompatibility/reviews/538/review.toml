@@ -11,7 +11,6 @@ commit = "d3f40e41f849fa27525094608f85256787e40445"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -128,3 +127,101 @@ jurisdiction = "CU"
 provision = "goc-2019-735-o60/disposicion-transitoria-primera"
 version = "2019-07-13"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-10"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "Its letter f) asks that a member of the Consejo de Estado have been elected a deputy; the cell's notes name it and no branch cites it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-8"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It defines the kinds of judge, the non-permanent substitute among them; it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-quinta"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It repeals Ley 70, which is why the judges' part before 1998 is a gap; the cell's gap text names it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-segunda"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It keeps lay judges elected under Ley 70 for the rest of their term; it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "Its letter e) asks a member of the Consejo de Estado to be a deputy and no member of the Consejo de Ministros."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-transitoria-primera"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "On 13 July 2019 the President of both councils still proposes; the notes quote it and no branch cites it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-122"
+version = "2022-01-01"
+found_by = "reviewer"
+why = "Lay judges take part in judging with equal rights and duties; it says nothing of other offices."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-5"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "Judges are under their own laws, which the code does not displace; it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-143"
+version = "1992-11-02"
+found_by = "author"
+why = "The Consejo de Estado is chosen among the deputies, which bears on the double office before 2019."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-124"
+version = "1995-02-24"
+found_by = "author"
+why = "It names one president of both councils, which shows that class before 2010."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-3"
+version = "2010-08-13"
+found_by = "author"
+why = "The Consejo de Ministros is the Government and its highest executive body, which supports the bar on judges."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-133"
+version = "2019-04-10"
+found_by = "author"
+why = "The Consejo de Ministros is the Government under the Constitution, which supports the bar on judges."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-90"
+version = "2022-01-01"
+found_by = "author"
+why = "A judge ceases on passing for good to other functions, one side of the point left to a person from 2026."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-quinta"
+version = "2026-09-25"
+found_by = "author"
+why = "Its letter c) repeals the ban of article 63.1 of Ley 140; the reviewer's search missed it, and two cases fell to it."
