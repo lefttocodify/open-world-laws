@@ -1,0 +1,8 @@
+# Cuba's electoral system cell.
+schema = "cell-toml/1"
+id = "CU:gov.elections.electoral-system"
+topic = "gov.elections.electoral-system"
+topic_version = 1
+covers_from = "1992-11-02"
+languages = ["es"]
+needs = []
