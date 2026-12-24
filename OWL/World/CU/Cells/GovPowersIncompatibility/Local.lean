@@ -1,0 +1,37 @@
+import OWL.Topics.Gov.Powers.Incompatibility.V1
+
+/-!
+# Cuba's incompatible offices: local facts
+
+The members of the Government and the judges to whom the texts give an answer of their own.
+-/
+
+namespace OWL.World.CU.Cells.GovPowersIncompatibility
+
+/-- The person the question is asked about, as the texts tell them apart. -/
+inductive Person where
+  /-- A member of the Consejo de Ministros with no rule of their own, or a professional judge in a
+  permanent post. -/
+  | ordinary
+  /-- Until 9 April 2019, a member of the Consejo de Ministros whose office is also one of the
+  Consejo de Estado: the President of both councils and, from 13 August 2010, the First Vice
+  President of both. -/
+  | bothCouncils
+  /-- The Prime Minister, an office of the Constitution of 2019. -/
+  | primeMinister
+  /-- A lay judge: «juez lego». -/
+  | layJudge
+  /-- A professional judge elected as a «suplente no permanente», under the Ley No. 82 of 1997. -/
+  | substituteJudge
+  /-- Until 31 December 1997, the president of the Tribunal Supremo Popular, whom the Reglamento of
+  the National Assembly of 1996 names. -/
+  | courtHead
+  deriving DecidableEq, Repr
+
+/-- What this jurisdiction's rule turns on, beyond the standard question. -/
+structure Local where
+  /-- The person the question is asked about. -/
+  person : Person
+  deriving DecidableEq, Repr
+
+end OWL.World.CU.Cells.GovPowersIncompatibility
