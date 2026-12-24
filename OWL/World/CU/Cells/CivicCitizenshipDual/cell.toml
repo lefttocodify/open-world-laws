@@ -1,0 +1,9 @@
+# Cuba's dual citizenship cell. Constitution, articles 35, 36 and 38, and Ley 172/2024, articles 14,
+# 17, 36, 38, 52 and 55.
+schema = "cell-toml/1"
+id = "CU:civic.citizenship.dual"
+topic = "civic.citizenship.dual"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
