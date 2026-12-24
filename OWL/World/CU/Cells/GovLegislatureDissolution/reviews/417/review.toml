@@ -11,7 +11,6 @@ commit = "322535527c1115ca157c133e4272153e2d94503c"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -68,3 +67,45 @@ jurisdiction = "CU"
 provision = "goc-2020-49-ex6/articulo-9"
 version = "2020-01-16"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-108"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It lists the Assembly's own powers, none to dissolve itself; the cell's notes say so and the encoding does not cite it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-122"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It has the Council of State call the periodic election, which is no power to end a period; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It lists the President's powers, none to dissolve; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-137"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It lists the Council of Ministers' powers, none to dissolve; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It moves the powers of the organs of the State to the National Defence Council in exceptional situations, and ends no period; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-9"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It repeats article 105; it changes no answer, and the cell's notes leave it uncited as not in the mirror, though the pin this reading used holds it."
