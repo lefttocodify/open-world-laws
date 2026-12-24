@@ -1,0 +1,51 @@
+{
+  "schema": "ledger/1",
+  "cell": "CU:gov.parties.pluralism",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "2c62d6075dddaf0139ee2dca9c03ba61e6ac0010",
+  "last_checked": "2026-12-24T23:42:37Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "92b5ab857436c39e137093da67c08b348efaccc6",
+      "merged_at": "2026-12-24T23:42:37Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-5",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 1,
+      "commit": "92b5ab857436c39e137093da67c08b348efaccc6",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
