@@ -11,7 +11,6 @@ commit = "6c553dfef187546ee5e45496a6c8071c7ecbe565"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -50,3 +49,17 @@ jurisdiction = "CU"
 provision = "goc-2022-919-o99/disposicion-transitoria-tercera"
 version = "2022-09-27"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-final-cuadragesimoquinta"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "It brings the Families Code into force on ratification, behind the cell's first day; the cell's notes quote it and take the mirror's day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-final-vigesimoctava"
+version = "2022-09-27"
+found_by = "author"
+why = "It takes civil incapacity out of two articles on the civil register and bears on whether an earlier declaration still holds, a point both readings leave open."
