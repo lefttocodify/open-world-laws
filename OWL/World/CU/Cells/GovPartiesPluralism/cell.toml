@@ -1,0 +1,8 @@
+# Cuba's party pluralism cell. The Constitution of 2019, article 5.
+schema = "cell-toml/1"
+id = "CU:gov.parties.pluralism"
+topic = "gov.parties.pluralism"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
