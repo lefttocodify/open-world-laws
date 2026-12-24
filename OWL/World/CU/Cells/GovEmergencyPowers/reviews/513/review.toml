@@ -1,0 +1,319 @@
+# Review 513 of Cuba's emergency powers cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.emergency-powers"
+assignment = 513
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "dbafa241c2285c1bc30f4c6373b2110b17da783e"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-9"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-10"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-18"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-19"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-20"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-21"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-22"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-23"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-87"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-121"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-222"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-223"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-224"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-235"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-61"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-3"
+version = "2026-01-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-97"
+version = "2026-01-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-292-o39/articulo-2"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-292-o39/articulo-5"
+version = "2026-11-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-9"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "It names the three exceptional situations; the cell's notes quote it, and no answer rests on it alone."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-22"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "It has the account of the declaration given to the Assembly, which is a communication and no step; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-87"
+version = "1996-12-27"
+found_by = "reviewer"
+why = "It has the Assembly hear the communication and gives no vote of approval; the cell's notes say the same."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-121"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It makes the Assembly's President the President of the Council of State, which is why the extension is open; the cell's blocker names it in words and does not cite it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It has the National Defence Council lead the country during these situations, an effect of one already declared; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-3"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "It says who is a child; Local.lean rests the fact on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-292-o39/articulo-2"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "It says who is treated as a foreigner; Local.lean rests the fact on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-11"
+version = "1995-02-24"
+found_by = "author"
+why = "Its measures on circulation, entry and exit raise the question of movement among the rights; the reading had the article in its search and did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+found_by = "author"
+why = "It makes the President of the Republic the head of state, on which the actor rests; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-18"
+version = "2026-01-28"
+found_by = "author"
+why = "It sets the conditions of a limit on children's rights, the other side of the open point; the reading's search did not reach it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-290-o39/articulo-98"
+version = "2026-11-01"
+found_by = "author"
+why = "It names the state of emergency among the grounds to limit a citizen's entry; the reading saw it and did not list it, and took it for no answer on rights."
+
+[[mismatches]]
+case = "r513_declare_1995"
+statement = "(cell.standard { year := 1995, month := 2, day := 24 }).2.value?.map (·.declare.value?) = some (some [.decision .headOfState])"
+date = "1995-02-24"
+facts = "{}"
+expected = "some (some [.decision .headOfState])"
+answered = "some (some [OWL.Step.decision (OWL.Actor.other \"Presidente del Consejo de Estado\")])"
+ending = "withdrawn"
+reason = "No text that the mirror holds says in terms that the President of the Council of State was the head of state, and Ley 75 names that office. The case brought the step from office to actor from outside the texts; the cell names the office as the law does."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-21"
+version = "1995-02-24"
+language = "es"
+
+[[mismatches]]
+case = "r513_renew_2002"
+statement = "(cell.standard { year := 2002, month := 6, day := 1 }).2.value?.map (·.renew.value?) = some (some [.decision .headOfState])"
+date = "2002-06-01"
+facts = "{}"
+expected = "some (some [.decision .headOfState])"
+answered = "some (some [OWL.Step.decision (OWL.Actor.other \"Presidente del Consejo de Estado\")])"
+ending = "withdrawn"
+reason = "No text that the mirror holds says in terms that the President of the Council of State was the head of state, and Ley 75 names that office. The case brought the step from office to actor from outside the texts; the cell names the office as the law does."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-23"
+version = "1995-02-24"
+language = "es"
+
+[[mismatches]]
+case = "r513_longest_2026"
+statement = "(cell.standard { year := 2026, month := 12, day := 24 }).2.value?.map (·.longest.value?) = some (some none)"
+date = "2026-12-24"
+facts = "{}"
+expected = "some (some none)"
+answered = "some none"
+ending = "withdrawn"
+reason = "Article 61.4 sends the extension to a special law that it does not name. The case took that law to be Ley 75, which has no limit; the text does not say so, and the cell leaves it to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-61"
+version = "2020-12-24"
+language = "es"
+
+[[mismatches]]
+case = "r513_rights_unchanged"
+statement = "(cell.standard { year := 2026, month := 12, day := 24 }).2.value?.map (fun a => (cell.standard { year := 1995, month := 2, day := 24 }).2.value?.map (fun b => Same.same a.rights b.rights)) = some (some true)"
+date = "2026-12-24"
+facts = "{}"
+expected = "some (some true)"
+answered = "some (some false)"
+ending = "withdrawn"
+reason = "From 2019 the law determines the rights regulated differently, and Ley 75 lets movement be regulated, outside the list of article 10, while article 52 of the Constitution now makes movement a freedom. Whether it is one of the rights is open, so the list of 1995 is not settled for 2026."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-224"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r513_disaster_before_constitution"
+statement = "(cell.fire { year := 2019, month := 4, day := 9 } { situation := .disaster, child := false, foreigner := false }).2.value?.map (·.declare.isDetermined) = some false"
+date = "2019-04-09"
+facts = "{ situation := .disaster, child := false, foreigner := false }"
+expected = "some false"
+answered = "some true"
+ending = "withdrawn"
+reason = "Article 20 declares the state of emergency for natural disasters, so before the Constitution of 2019 a disaster has the emergency's answer, not none."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-20"
+version = "1995-02-24"
+language = "es"
+
+[[mismatches]]
+case = "r513_disaster_lasts_2026"
+statement = "(cell.fire { year := 2026, month := 12, day := 24 } { situation := .disaster, child := false, foreigner := false }).2.value?.map (fun a => (a.lasts.isDetermined, a.lasts.stops)) = some (false, [])"
+date = "2026-12-24"
+facts = "{ situation := .disaster, child := false, foreigner := false }"
+expected = "some (false, [])"
+answered = "some (false, [OWL.Blocker.gap \"the law on the situations of disaster that article 223 of the Constitution calls for, so far as it is in force on or after 10 April 2019, and which the text mirror does not hold: how long one declaration of a disaster situation may last, whether and by whom it is extended, and for how long in all\"])"
+ending = "withdrawn"
+reason = "Article 223 leaves the effects and the end of a disaster situation to a law that the mirror does not hold, so its length is a gap and not a silence of the law."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-223"
+version = "2019-04-10"
+language = "es"
