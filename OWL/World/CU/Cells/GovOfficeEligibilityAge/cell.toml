@@ -1,0 +1,9 @@
+# Cuba's eligibility-age cell. The Constitution of 2019, with the reform of article 127 of 2025, the
+# Ley Electoral of 2019 and the Ley No. 136/2020, on the President and the Vice President.
+schema = "cell-toml/1"
+id = "CU:gov.office.eligibility-age"
+topic = "gov.office.eligibility-age"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
