@@ -1,0 +1,491 @@
+# Review 568 of Cuba's ombudsman cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.oversight.ombudsman"
+assignment = 568
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "92b5ab857436c39e137093da67c08b348efaccc6"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-156"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-158"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-160"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-8"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-29"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-35"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-20"
+version = "1998-02-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-24"
+version = "1998-02-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1998-o63-acuerdo-p1045/articulo-46"
+version = "1998-12-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1998-o63-acuerdo-p1045/articulo-47"
+version = "1998-12-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-12"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-22"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-48"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-49"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-54"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-69"
+version = "2023-10-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-96"
+version = "2023-10-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2009-ex29-ley-107/articulo-31"
+version = "2009-08-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-3"
+version = "2023-05-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-15"
+version = "2023-05-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-44"
+version = "2023-05-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-102"
+version = "2023-05-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-2"
+version = "2025-03-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-9"
+version = "2025-03-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-11"
+version = "2025-03-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-12"
+version = "2025-03-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-44"
+version = "2025-03-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-233"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-48-ex5/articulo-145"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-197"
+version = "2021-01-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-118"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/articulo-451"
+version = "2022-09-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-145"
+version = "2026-01-28"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-21"
+version = "1998-01-01"
+found_by = "author"
+why = "It makes the prosecutor's resolution bind the body it is addressed to, which is why the Fiscalia of Ley 83 decides the matter."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2009-ex29-ley-107/articulo-1"
+version = "2009-08-01"
+found_by = "author"
+why = "It states the Contraloria's mission under Ley 107, which bears on whether its complaints are of the administration as a whole."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-1"
+version = "2025-03-13"
+found_by = "author"
+why = "It states the object of the law on complaints, the system that deals with them."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-158"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It says who elects the Fiscal General, which would bear on the answer only if the Fiscalia were the office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-8"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It lists the citizens' claims among the prosecutor's functions, and changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-29"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It chooses the Fiscal General, which would bear on the answer only if the Fiscalia were the office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-35"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It removes the Fiscal General, which would bear on the answer only if the Fiscalia were the office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1998-o63-acuerdo-p1045/articulo-46"
+version = "1998-12-18"
+found_by = "reviewer"
+why = "It has every office of the Fiscalia receive complaints, the same work as article 47."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-22"
+version = "2023-05-10"
+found_by = "reviewer"
+why = "It chooses the Fiscal General, which would bear on the answer only if the Fiscalia were the office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-54"
+version = "2023-05-10"
+found_by = "reviewer"
+why = "It sends a disputed answer to the superior prosecutor, within the same organ."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-69"
+version = "2023-10-19"
+found_by = "reviewer"
+why = "It has every office of the Fiscalia receive complaints, the same work as article 12 of Ley 160."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-96"
+version = "2023-10-19"
+found_by = "reviewer"
+why = "It removes the Fiscal General, which would bear on the answer only if the Fiscalia were the office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-15"
+version = "2023-05-30"
+found_by = "reviewer"
+why = "It names the complaints that the Contraloria answers for, which bears on why it is a field office; the cell's notes read it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-44"
+version = "2023-05-30"
+found_by = "reviewer"
+why = "It chooses the Contralor General, which would bear on the answer only if the Contraloria were the office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-2"
+version = "2025-03-13"
+found_by = "reviewer"
+why = "It defines a complaint and leaves out matters that have a way to the courts."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-685-o123/articulo-11"
+version = "2025-03-13"
+found_by = "reviewer"
+why = "It has the head of each body answer for its own unit, the same point as article 9."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-233"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "The National Assembly deals with complaints sent to it, and no office is set up."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-48-ex5/articulo-145"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It is about a municipality, another tier."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-197"
+version = "2021-01-22"
+found_by = "reviewer"
+why = "The Council of Ministers answers complaints sent to it, a part of the administration."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-118"
+version = "2020-12-24"
+found_by = "reviewer"
+why = "The President answers complaints sent to them, a part of the State's own authorities."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/articulo-451"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The family defender is for one field, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-145"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "The defender of children is for one field, which the topic leaves out."
+
+[[mismatches]]
+case = "r568_first_none"
+statement = "r568_office r568_first = false ∧ r568_open r568_first = false"
+date = "2019-04-10"
+facts = "None beyond the standard question."
+expected = "false"
+answered = "true"
+ending = "withdrawn"
+reason = "The cell leaves every day before 13 March 2025 undetermined with a gap for the rules on how the authorities deal with complaints, which article 61 leaves to the law. Ley 167's transitional provision shows that rules were in force, and the mirror holds none, so no rule would claim that they set up no office without their having been read. The case overlooked that."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r568_family_none"
+statement = "r568_office r568_family = false ∧ r568_open r568_family = false"
+date = "2022-09-27"
+facts = "None beyond the standard question."
+expected = "false"
+answered = "true"
+ending = "withdrawn"
+reason = "The cell leaves every day before 13 March 2025 undetermined with a gap for the rules on how the authorities deal with complaints, which article 61 leaves to the law. Ley 167's transitional provision shows that rules were in force, and the mirror holds none, so no rule would claim that they set up no office without their having been read. The case overlooked that."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r568_prosecutor_none"
+statement = "r568_office r568_prosecutor = false ∧ r568_open r568_prosecutor = false"
+date = "2023-05-09"
+facts = "None beyond the standard question."
+expected = "false"
+answered = "true"
+ending = "withdrawn"
+reason = "The cell leaves every day before 13 March 2025 undetermined with a gap for the rules on how the authorities deal with complaints, which article 61 leaves to the law. Ley 167's transitional provision shows that rules were in force, and the mirror holds none, so no rule would claim that they set up no office without their having been read. The case overlooked that."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r568_newprosecutor_none"
+statement = "r568_office r568_newprosecutor = false ∧ r568_open r568_newprosecutor = false"
+date = "2023-05-10"
+facts = "None beyond the standard question."
+expected = "false"
+answered = "true"
+ending = "withdrawn"
+reason = "The cell leaves every day before 13 March 2025 undetermined with a gap for the rules on how the authorities deal with complaints, which article 61 leaves to the law. Ley 167's transitional provision shows that rules were in force, and the mirror holds none, so no rule would claim that they set up no office without their having been read. The case overlooked that."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r568_comptroller_none"
+statement = "r568_office r568_comptroller = false ∧ r568_open r568_comptroller = false"
+date = "2023-05-29"
+facts = "None beyond the standard question."
+expected = "false"
+answered = "true"
+ending = "withdrawn"
+reason = "The cell leaves every day before 13 March 2025 undetermined with a gap for the rules on how the authorities deal with complaints, which article 61 leaves to the law. Ley 167's transitional provision shows that rules were in force, and the mirror holds none, so no rule would claim that they set up no office without their having been read. The case overlooked that."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r568_newcomptroller_none"
+statement = "r568_office r568_newcomptroller = false ∧ r568_open r568_newcomptroller = false"
+date = "2023-05-30"
+facts = "None beyond the standard question."
+expected = "false"
+answered = "true"
+ending = "withdrawn"
+reason = "The cell leaves every day before 13 March 2025 undetermined with a gap for the rules on how the authorities deal with complaints, which article 61 leaves to the law. Ley 167's transitional provision shows that rules were in force, and the mirror holds none, so no rule would claim that they set up no office without their having been read. The case overlooked that."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r568_unregulated_none"
+statement = "r568_office r568_unregulated = false ∧ r568_open r568_unregulated = false"
+date = "2023-10-18"
+facts = "None beyond the standard question."
+expected = "false"
+answered = "true"
+ending = "withdrawn"
+reason = "The cell leaves every day before 13 March 2025 undetermined with a gap for the rules on how the authorities deal with complaints, which article 61 leaves to the law. Ley 167's transitional provision shows that rules were in force, and the mirror holds none, so no rule would claim that they set up no office without their having been read. The case overlooked that."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-61"
+version = "2019-04-10"
+language = "es"
