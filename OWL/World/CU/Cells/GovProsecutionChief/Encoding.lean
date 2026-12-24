@@ -1,0 +1,815 @@
+import OWL.World.CU.Cells.GovProsecutionChief.Local
+
+/-!
+# Cuba's chief prosecutor: the encoding
+
+The service is the Fiscalía General de la República, and its head the Fiscal General. From 1 January
+1998 the Ley No. 83 of 1997 has the National Assembly elect and revoke the Fiscal General, on the
+proposal of the president of the Consejo de Estado, and has that council give direct instructions.
+From 10 April 2019 the Constitution puts the service under the President of the Republic, who now
+proposes, and gives it functional independence. The Ley No. 131/2019 changes how the Assembly's
+votes are counted, and the Ley No. 136/2020 says how the President deals with the service. From 10
+May 2023 the Ley 160/2022 replaces the law of 1997 and says nothing of instructions from outside.
+Who may instruct the Fiscal General since the Constitution, whether instructions may concern one
+case, and what holds during an exceptional situation, are left to a person.
+-/
+
+namespace OWL.World.CU.Cells.GovProsecutionChief
+
+open OWL OWL.Topics.Gov.Prosecution.Chief.V1
+
+/-- Where the mirror was searched for a term of the Fiscal General's office from the Constitution to
+the Ley 160/2022, and for what. Declared with `abbrev`, so that the proofs that a branch and an
+answer rest on something see through the name to the list. -/
+abbrev termSearches : List String :=
+  ["text mirror, CU at a6b3a63, go-1997-ex8-ley-83, every provision, read in full: término, \
+    período, mandato, años, edad, sin sujeción, reelección, jubilación",
+   "text mirror, CU at a6b3a63, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+    provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
+    consecutivos, each for one that names the Fiscal General"]
+
+/-- The same, since the Ley 160/2022. -/
+abbrev termSearches2023 : List String :=
+  ["text mirror, CU at a6b3a63, goc-2023-56-o5, every provision, read in full: término, período, \
+    mandato, años, edad, sin sujeción, reelección, jubilación",
+   "text mirror, CU at a6b3a63, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+    provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
+    consecutivos, each for one that names the Fiscal General"]
+
+/-- Reglamento of the National Assembly of 1996, article 47: the Assembly sits with more than half
+of all the deputies. -/
+def r47 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-47"
+    version := "1996-12-27", language := "es"
+    quote := "el Presidente declara iniciada la misma si está presente más de la mitad del número \
+      total de diputados que la integran" }
+
+/-- Reglamento of the National Assembly of 1996, article 52: its decisions pass by a simple majority
+of votes. -/
+def r52 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-52"
+    version := "1996-12-27", language := "es"
+    quote := "las leyes y acuerdos de la Asamblea Nacional del Poder Popular, salvo cuando se \
+      refieren a la reforma de la Constitución, se adoptan por mayoría simple de votos" }
+
+/-- Ley No. 83/1997, article 1: the body that brings criminal charges for the State. -/
+def l1 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-1"
+    version := "1998-01-01", language := "es"
+    quote := "la promoción y el ejercicio de la acción penal pública en representación del \
+      Estado" }
+
+/-- Ley No. 83/1997, article 2.2: who instructs the Fiscal General. -/
+def l2 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-2"
+    version := "1998-01-01", language := "es"
+    quote := "El Fiscal General de la República recibe instrucciones directas del Consejo de \
+      Estado." }
+
+/-- Ley No. 83/1997, article 9.5: the body during an exceptional situation. -/
+def l9 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-9"
+    version := "1998-01-01", language := "es"
+    quote := "para su actuación en caso de declararse alguna de las situaciones excepcionales \
+      previstas en la Ley de la Defensa Nacional, se determinan por lo dispuesto en dicha Ley, \
+      sus disposiciones complementarias, las indicaciones que sean emitidas por el Consejo de \
+      Defensa Nacional y las que dicte el Fiscal General de la República en el ámbito de sus \
+      facultades" }
+
+/-- Ley No. 83/1997, article 11: the Fiscal General is the head of the body. -/
+def l11 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-11"
+    version := "1998-01-01", language := "es"
+    quote := "El Fiscal General es la máxima autoridad de la Fiscalía General de la \
+      República" }
+
+/-- Ley No. 83/1997, article 29.1: who elects the Fiscal General, and on whose proposal. -/
+def l29 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-29"
+    version := "1998-01-01", language := "es"
+    quote := "El Fiscal General y los Vicefiscales generales son elegidos por la Asamblea \
+      Nacional del Poder Popular a propuesta del Presidente del Consejo de Estado." }
+
+/-- Ley No. 83/1997, article 34: how prosecutors leave office, with no end of a term among the
+causes. -/
+def l34 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-34"
+    version := "1998-01-01", language := "es"
+    quote := "Los fiscales cesan en el ejercicio de sus funciones por: a) la revocación, en el \
+      caso del Fiscal General y de los vicefiscales generales. b) separación. c) renuncia. d) \
+      fallecimiento. e) concurrir en ellos algunas de las causales previstas en los incisos a) \
+      y b) del Artículo 31 de la presente Ley. f) pasar a desempeñar otras funciones. g) \
+      jubilación." }
+
+/-- Ley No. 83/1997, article 35: who revokes the Fiscal General, when, and on whose proposal. -/
+def l35 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-35"
+    version := "1998-01-01", language := "es"
+    quote := "El Fiscal General y los vicefiscales generales pueden ser revocados en cualquier \
+      momento por la Asamblea Nacional del Poder Popular, a propuesta del Presidente del \
+      Consejo de Estado." }
+
+/-- Ley No. 83/1997, first special provision: the prosecutors in office when it came into force
+stay. -/
+def l1special : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/disposicion-especial-primera"
+    version := "1998-01-01", language := "es"
+    quote := "Los fiscales que, al entrar en vigor la presente Ley, se encuentren en funciones, \
+      continúan en el ejercicio de sus cargos sin necesidad de nueva ratificación." }
+
+/-- Ley No. 75/1994, article 13, second paragraph: the Fiscalía during the exceptional situations.
+-/
+def d13 : Cite :=
+  { source := "CU", provision := "go-1995-o1-ley-75/articulo-13"
+    version := "1995-02-24", language := "es"
+    quote := "Los Tribunales y la Fiscalía se organizan y funcionan conforme a lo establecido \
+      en la referida legislación especial y según las disposiciones complementarias que, con \
+      ese propósitos, adopte el Consejo de Defensa Nacional." }
+
+/-- Constitution, article 109 f): the National Assembly elects the Fiscal General. -/
+def c109 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-109"
+    version := "2019-04-10", language := "es"
+    quote := "elige al Presidente del Tribunal Supremo Popular, al Fiscal General de la República \
+      y al Contralor General de la República" }
+
+/-- Constitution, article 109 j): the National Assembly revokes or replaces those it elected. -/
+def c109revoke : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-109"
+    version := "2019-04-10", language := "es"
+    quote := "revoca o sustituye a las personas elegidas o designadas por ella" }
+
+/-- Constitution, article 110 a): the Assembly's decisions pass by a simple majority of votes. -/
+def c110 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-110"
+    version := "2019-04-10", language := "es"
+    quote := "las leyes y acuerdos que emite, salvo las excepciones previstas en la Constitución, \
+      se adoptan por mayoría simple de votos" }
+
+/-- Constitution, article 110 c): the Assembly sits with more than half of all the deputies. -/
+def c110quorum : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-110"
+    version := "2019-04-10", language := "es"
+    quote := "para celebrar sus sesiones se requiere la presencia de más de la mitad del número \
+      total de los diputados que la integran" }
+
+/-- Constitution, article 122 k): the Consejo de Estado may only suspend the Fiscal General. -/
+def c122 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-122"
+    version := "2019-04-10", language := "es"
+    quote := "Al Presidente del Tribunal Supremo Popular, al Fiscal General de la República, al \
+      Contralor General de la República y al Presidente del Consejo Electoral Nacional, solo los \
+      puede suspender del ejercicio de sus responsabilidades." }
+
+/-- Constitution, article 125: the President of the Republic is the head of state. -/
+def c125 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-125"
+    version := "2019-04-10", language := "es"
+    quote := "El Presidente de la República es el Jefe del Estado." }
+
+/-- Constitution, article 128 f): the President of the Republic proposes the election and the
+revocation of the Fiscal General. -/
+def c128 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-128"
+    version := "2019-04-10", language := "es"
+    quote := "proponer a la Asamblea Nacional del Poder Popular o al Consejo de Estado, según \
+      corresponda, la elección, designación, suspensión, revocación o sustitución en sus \
+      funciones del Primer Ministro, del Presidente del Tribunal Supremo Popular, del Fiscal \
+      General de la República, del Contralor General de la República" }
+
+/-- Constitution, article 156: the body that brings criminal charges for the State. -/
+def c156 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-156"
+    version := "2019-04-10", language := "es"
+    quote := "La Fiscalía General de la República es el órgano del Estado que tiene como misión \
+      fundamental ejercer el control de la investigación penal y el ejercicio de la acción \
+      penal pública en representación del Estado" }
+
+/-- Constitution, article 157: whom the body is subordinate to, and its functional independence. -/
+def c157 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-157"
+    version := "2019-04-10", language := "es"
+    quote := "constituye una unidad orgánica indivisible y con independencia funcional, \
+      subordinada al Presidente de la República" }
+
+/-- Constitution, article 158: who elects and revokes the Fiscal General and the deputies. -/
+def c158 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-158"
+    version := "2019-04-10", language := "es"
+    quote := "El Fiscal General de la República y los vicefiscales generales son elegidos y \
+      pueden ser revocados, según corresponda, por la Asamblea Nacional del Poder Popular, o en \
+      su caso por el Consejo de Estado." }
+
+/-- Constitution, article 218, second paragraph: the Consejo de Defensa Nacional takes on the powers
+of the organs of the State. -/
+def c218 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-218"
+    version := "2019-04-10", language := "es"
+    quote := "Durante las situaciones excepcionales y de desastre dirige al país y asume las \
+      atribuciones que le corresponden a los órganos del Estado, con excepción de la facultad \
+      constituyente." }
+
+/-- Ley No. 131/2019, article 18.1: the Assembly's decisions pass by a simple majority of votes. -/
+def n18 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-18"
+    version := "2020-01-16", language := "es"
+    quote := "que se aprueban por mayoría simple de votos, salvo las excepciones previstas en la \
+      Constitución de la República" }
+
+/-- Ley No. 131/2019, article 20.1 e): the Assembly elects the Fiscal General. -/
+def n20 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-20"
+    version := "2020-01-16", language := "es"
+    quote := "al fiscal general de la República" }
+
+/-- Ley No. 131/2019, article 21: the Assembly revokes or replaces those it elected. -/
+def n21 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-21"
+    version := "2020-01-16", language := "es"
+    quote := "revoca o sustituye a las personas que en su día eligió o designó de conformidad con \
+      lo previsto en el artículo precedente" }
+
+/-- Ley No. 131/2019, article 22: the Assembly elects and revokes by direct and secret vote. -/
+def n22 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-22"
+    version := "2020-01-16", language := "es"
+    quote := "Cuando la Asamblea Nacional del Poder Popular ejerce las atribuciones de elegir o \
+      revocar, lo hace mediante votación directa y secreta de los diputados." }
+
+/-- Ley No. 131/2019, article 108: when the Assembly passes a proposal. -/
+def n108 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-108"
+    version := "2020-01-16", language := "es"
+    quote := "se considera aprobada la propuesta si obtiene el cincuenta (50) por ciento más uno \
+      (1) de los votos válidos emitidos por los diputados presentes" }
+
+/-- Ley No. 131/2019, article 236.1: the Assembly and the Consejo de Estado cease their functions
+and the Consejo de Defensa Nacional takes them on. -/
+def n236 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-236"
+    version := "2020-01-16", language := "es"
+    quote := "La Asamblea Nacional del Poder Popular y el Consejo de Estado cesan en sus \
+      funciones, al decretarse las situaciones excepcionales y de desastres, de conformidad con \
+      lo previsto en la Constitución de la República y asume sus funciones el Consejo de Defensa \
+      Nacional." }
+
+/-- Ley No. 136/2020, article 24 f): the President of the Republic gives instructions. -/
+def p24 : Cite :=
+  { source := "CU", provision := "goc-2020-933-o89/articulo-24"
+    version := "2020-12-24", language := "es"
+    quote := "dictar instrucciones dentro de los límites de sus respectivas atribuciones" }
+
+/-- Ley No. 136/2020, article 105.2: the body is subordinate to the head of state. -/
+def p105 : Cite :=
+  { source := "CU", provision := "goc-2020-933-o89/articulo-105"
+    version := "2020-12-24", language := "es"
+    quote := "La Fiscalía General de la República se subordina al Jefe del Estado." }
+
+/-- Ley No. 136/2020, article 106: what the President of the Republic may ask of the Fiscal General.
+-/
+def p106 : Cite :=
+  { source := "CU", provision := "goc-2020-933-o89/articulo-106"
+    version := "2020-12-24", language := "es"
+    quote := "El Presidente puede interesar del Fiscal General de la República la adopción de \
+      acciones dirigidas a garantizar el estricto cumplimiento de la Constitución, las leyes y \
+      demás disposiciones generales." }
+
+/-- Ley 160/2022, article 2.1: whom the body is subordinate to, and its functional independence. -/
+def f2 : Cite :=
+  { source := "CU", provision := "goc-2023-56-o5/articulo-2"
+    version := "2023-05-10", language := "es"
+    quote := "La Fiscalía General de la República es un órgano del Estado, constituye una \
+      unidad orgánica indivisible y con independencia funcional, subordinada al Presidente de \
+      la República." }
+
+/-- Ley 160/2022, article 10 d): the principle of unity and hierarchy. -/
+def f10 : Cite :=
+  { source := "CU", provision := "goc-2023-56-o5/articulo-10"
+    version := "2023-05-10", language := "es"
+    quote := "actúa con independencia funcional en todo el territorio nacional, con obediencia \
+      a la subordinación establecida en la Constitución" }
+
+/-- Ley 160/2022, article 15: the body during an exceptional or disaster situation. -/
+def f15 : Cite :=
+  { source := "CU", provision := "goc-2023-56-o5/articulo-15"
+    version := "2023-05-10", language := "es"
+    quote := "La Fiscalía General de la República, al decretarse las situaciones excepcionales \
+      o de desastre, actúa en correspondencia con las disposiciones normativas dictadas al \
+      efecto." }
+
+/-- Ley 160/2022, article 21: the Fiscal General is the head of the body. -/
+def f21 : Cite :=
+  { source := "CU", provision := "goc-2023-56-o5/articulo-21"
+    version := "2023-05-10", language := "es"
+    quote := "El Fiscal General de la República es la máxima autoridad de la Fiscalía General \
+      de la República" }
+
+/-- Ley 160/2022, article 22.1: who elects and revokes the Fiscal General, and on whose proposal. -/
+def f22 : Cite :=
+  { source := "CU", provision := "goc-2023-56-o5/articulo-22"
+    version := "2023-05-10", language := "es"
+    quote := "El Fiscal General de la República se elige, revoca o sustituye por la Asamblea \
+      Nacional del Poder Popular, a propuesta del Presidente de la República." }
+
+/-- Ley 160/2022, article 72.1: how prosecutors leave office, with no end of a term among the
+causes. -/
+def f72 : Cite :=
+  { source := "CU", provision := "goc-2023-56-o5/articulo-72"
+    version := "2023-05-10", language := "es"
+    quote := "Los fiscales cesan en el ejercicio de sus funciones por: a) Revocación por la \
+      Asamblea Nacional del Poder Popular, en el caso del Fiscal General de la República y de \
+      los vicefiscales generales; b) aplicación de medidas disciplinarias que implican la \
+      pérdida del cargo de fiscal; c) renuncia; d) pérdida de los requisitos establecidos en el \
+      Artículo 60, incisos c) y d), de esta Ley; e) pérdida de competencias para el desempeño; \
+      f) pasar a desempeñar otras funciones; g) jubilación; y h) fallecimiento." }
+
+/-- The Constitution of 1976, which the mirror does not hold: a term of office. -/
+def constitution1976 : Blocker :=
+  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
+    which the first final provision of the Constitution repeals, so far as it was in force from \
+    1 January 1998 to 9 April 2019: whether it set a term for the office of the Fiscal General, \
+    on which the Ley No. 83 says nothing, and which the text mirror does not hold"
+
+/-- The Constitution of 1976, which the mirror does not hold: instructions in one case. -/
+def constitutionOnCases : Blocker :=
+  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
+    which the first final provision of the Constitution repeals, so far as it was in force from \
+    1 January 1998 to 9 April 2019: whether it said if the instructions that the Consejo de \
+    Estado gives the Fiscal General may concern a particular case, and which the text mirror \
+    does not hold"
+
+/-- The Reglamento of the Ley No. 83, which the mirror does not hold. -/
+def reglamento1998 : Blocker :=
+  .gap "the Reglamento of the Ley No. 83, approved by the Acuerdo of the Consejo de Estado of \
+    30 November 1998 that the third final provision of the Ley 160/2022 repeals, so far as it \
+    was in force until 9 May 2023: whether it says who may instruct the Fiscal General, in \
+    general or in a particular case, and which the text mirror does not hold"
+
+/-- The Reglamento of the Ley 160/2022, which the mirror does not hold. -/
+def reglamento2023 : Blocker :=
+  .gap "the Reglamento de la Ley de la Fiscalía General de la República, which the first final \
+    provision of the Ley 160/2022 has the President of the Republic approve, so far as it is in \
+    force on or after 10 May 2023: whether it says who may instruct the Fiscal General, in \
+    general or in a particular case, and which the text mirror does not hold"
+
+/-- The law under which a holder kept on in 1998 was chosen, which the mirror does not hold. -/
+def law1977 : Blocker :=
+  .gap "Book Two of the Ley No. 4 of 10 August 1977, de Organización del Sistema Judicial, \
+    which the second final provision of the Ley No. 83 repeals, and the Constitution of 24 \
+    February 1976, so far as each was in force on or before 31 December 1997: who proposed, \
+    chose and confirmed a Fiscal General who was in office on 1 January 1998, and which the \
+    text mirror does not hold"
+
+/-- Whether the instructions of the Ley No. 83 reach a particular case. -/
+def singleCase : Blocker :=
+  .human l2 "instrucciones directas"
+    "Whether the direct instructions that the Fiscal General receives from the Consejo de \
+    Estado may concern a particular case. On one reading they may: article 2.2 of the Ley No. \
+    83 sets no limit, while article 19.1 a) of the Ley No. 82, on the courts, published in the \
+    same issue of the Gazette, speaks of instructions of a general character. On the other the \
+    words settle only who instructs, and do not say that a prosecution may be ordered or \
+    stopped."
+
+/-- Who instructs the Fiscal General, from the Constitution to the Ley No. 136/2020. -/
+def instruct2019 : Blocker :=
+  .human c157 "con independencia funcional, subordinada al Presidente de la República"
+    "Who may instruct the Fiscal General. Article 2.2 of the Ley No. 83, which no text held \
+    repeals before 10 May 2023, has the Consejo de Estado do so. But it was written for a body \
+    under that council, and article 157 of the Constitution puts the body under the President \
+    of the Republic. On one reading the council still instructs. On another its power passed, \
+    with the subordination, to the President of the Republic. On a third no one outside the \
+    body instructs, since the article gives it functional independence and names no \
+    instructions."
+
+/-- The same, from the Ley No. 136/2020 to the Ley 160/2022. -/
+def instruct2020 : Blocker :=
+  .human p106 "puede interesar del Fiscal General de la República la adopción de acciones"
+    "Who may instruct the Fiscal General. Article 2.2 of the Ley No. 83, which no text held \
+    repeals before 10 May 2023, has the Consejo de Estado do so, but article 157 of the \
+    Constitution puts the body under the President of the Republic, with functional \
+    independence. On one reading the council still instructs. On another the President of the \
+    Republic does: article 105.2 of the Ley No. 136/2020 repeats the subordination, and article \
+    24 f) lets the President give instructions within the limits of the office's powers. On a \
+    third no one outside the body does, since article 106 lets the President only ask the \
+    Fiscal General for action."
+
+/-- The same, since the Ley 160/2022. -/
+def instruct2023 : Blocker :=
+  .human f10 "con obediencia a la subordinación establecida en la Constitución"
+    "Whether the President of the Republic may instruct the Fiscal General, in general or in a \
+    particular case. On one reading the President may: the body is subordinate to the \
+    President, article 10 d) of the Ley 160 has it obey that subordination, and article 24 f) \
+    of the Ley No. 136/2020 lets the President give instructions within the limits of the \
+    office's powers. On the other the President may not: the same articles give the body \
+    functional independence, article 106 of the Ley No. 136 lets the President only ask for \
+    action, and the Ley 160 names no instructions from outside, while article 9 of the Ley \
+    158/2022 has the Contralor General receive them from the President."
+
+/-- The head and the instructions during an exceptional situation, under the Ley No. 83 alone. -/
+def situation : Blocker :=
+  .human l9 "las indicaciones que sean emitidas por el Consejo de Defensa Nacional"
+    "Who proposes, elects, confirms and removes the Fiscal General during an exceptional \
+    situation, and who gives instructions. The Ley No. 75, the special legislation and the \
+    indications of the Consejo de Defensa Nacional then set the missions, structure, staff, \
+    organisation and functions of the body. The provision does not name the choice of its head: \
+    it can be read as a part of the organisation, set in the same way, or as left with those \
+    whom articles 29.1 and 35 name. Nor does it say whether those indications take the place of \
+    the instructions of the Consejo de Estado or stand beside them, or whether they may concern \
+    a particular case."
+
+/-- The same, under the Constitution. -/
+def situation2019 : Blocker :=
+  .human c218 "asume las atribuciones que le corresponden a los órganos del Estado"
+    "Whether the Consejo de Defensa Nacional elects and removes the Fiscal General during an \
+    exceptional or disaster situation, on whose proposal, and whether it gives instructions. To \
+    elect and revoke the head is a power of the National Assembly, and that council takes on \
+    the powers of the organs of the State, all but the constituent one. But article 158 names \
+    the Assembly and the Consejo de Estado alone, so the election can also be read to wait \
+    until the situation ends. Article 9.5 of the Ley No. 83 has the council's indications set \
+    the functions of the body, and does not say whether they may concern a particular case."
+
+/-- The same, since the Ley No. 131/2019. -/
+def situation2020 : Blocker :=
+  .human n236 "asume sus funciones el Consejo de Defensa Nacional"
+    "Whether the Consejo de Defensa Nacional elects and removes the Fiscal General during an \
+    exceptional or disaster situation, on whose proposal, and whether it gives instructions. \
+    The National Assembly and the Consejo de Estado cease their functions, and that council \
+    takes them on. But article 158 of the Constitution names the Assembly and the Consejo de \
+    Estado alone, so the election can also be read to wait until the situation ends. Article \
+    9.5 of the Ley No. 83 has the council's indications set the functions of the body, and does \
+    not say whether they may concern a particular case."
+
+/-- The same, since the Ley 160/2022. -/
+def situation2023 : Blocker :=
+  .human f15 "actúa en correspondencia con las disposiciones normativas dictadas al efecto"
+    "Whether the Consejo de Defensa Nacional elects and removes the Fiscal General during an \
+    exceptional or disaster situation, on whose proposal, and whether it gives instructions. \
+    The body then acts by the rules issued for the situation, and article 236.1 of the Ley No. \
+    131/2019 has that council take on the functions of the National Assembly and the Consejo de \
+    Estado. But neither names the choice of the Fiscal General or any instructions, and article \
+    22.1 of the Ley 160 names the Assembly alone, so the election can also be read to wait \
+    until the situation ends."
+
+/-- The special legislation that the mirror does not hold, until the Constitution of 2019. -/
+def specialRules : Blocker :=
+  .gap "the Reglamento del Consejo de Defensa Nacional, which article 27 of the Ley No. 75, De \
+    la Defensa Nacional, has the Consejo de Estado approve, and any other special legislation \
+    for exceptional situations that article 13 of that law refers to, so far as each was in \
+    force from 1 January 1998 to 9 April 2019: whether they say who proposes, elects, removes \
+    and instructs the Fiscal General during such a situation, and which the text mirror does \
+    not hold"
+
+/-- The special legislation that the mirror does not hold, since the Constitution of 2019. -/
+def specialRules2019 : Blocker :=
+  .gap "the Reglamento del Consejo de Defensa Nacional, which article 27 of the Ley No. 75, De \
+    la Defensa Nacional, has the Consejo de Estado approve, and the laws on the exceptional \
+    situations and on the situations of disaster that articles 222 and 223 of the Constitution \
+    call for, so far as each is in force on or after 10 April 2019 and is not the Ley No. 75: \
+    whether they say who proposes, elects, removes and instructs the Fiscal General during such \
+    a situation, and which the text mirror does not hold"
+
+/-- More than half of the votes cast: a simple majority of votes. -/
+def halfOfVotes : VoteThreshold :=
+  { share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }
+
+/-- More than half of the valid votes, as the Ley No. 131/2019 counts a majority in the Assembly. -/
+def halfOfValid : VoteThreshold :=
+  { share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }
+
+/-- More than half of all the members. -/
+def halfOfMembers : VoteThreshold :=
+  { share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }
+
+/-- The Assembly votes to revoke, by a simple majority of the votes, with its quorum. -/
+def assemblyVote : Step := .vote .legislature [halfOfVotes] [halfOfMembers]
+
+/-- The Assembly votes to revoke, by the majority of the Ley No. 131/2019 and with its quorum. -/
+def assemblyVoteSince2020 : Step := .vote .legislature [halfOfValid] [halfOfMembers]
+
+/-- The president of the Consejo de Estado puts the matter forward. -/
+def councilPresidentMoves : Step := .initiative [.actor (.other "Presidente del Consejo de Estado")]
+
+/-- The President of the Republic proposes. -/
+def presidentMoves : Step := .initiative [.actor .headOfState]
+
+/-- The Fiscal General elected by the Assembly, under the Ley No. 83 alone. -/
+def elected1998 : Appointment :=
+  { nominate := .determined (.only [.actor (.other "Presidente del Consejo de Estado")]) [l29]
+    appoint := .determined [.elect .legislature] [l29]
+    confirm := .determined [] [l29]
+    term := .undetermined [constitution1976]
+    remove := .determined [.atWill [councilPresidentMoves, assemblyVote]]
+      [l35, l34, r52, r47] }
+
+/-- The Fiscal General under the Constitution, with the Ley No. 83. -/
+def elected2019 : Appointment :=
+  { nominate := .determined (.only [.actor .headOfState]) [c128, c125]
+    appoint := .determined [.elect .legislature] [c109, c158, c122]
+    confirm := .determined [] [c109, c158]
+    term := .noRule termSearches [l34]
+    remove := .determined [.atWill [presidentMoves, assemblyVote]]
+      [c109revoke, c158, c122, c128, c110, c110quorum] }
+
+/-- The Fiscal General since the Ley No. 131/2019 says how the Assembly votes. -/
+def elected2020 : Appointment :=
+  { nominate := .determined (.only [.actor .headOfState]) [c128, c125]
+    appoint := .determined [.elect .legislature] [c109, c158, c122, n20, n22]
+    confirm := .determined [] [c109, c158]
+    term := .noRule termSearches [l34]
+    remove := .determined [.atWill [presidentMoves, assemblyVoteSince2020]]
+      [c109revoke, c158, c122, c128, n21, n22, n18, n108, c110quorum] }
+
+/-- The Fiscal General since the Ley 160/2022. -/
+def elected2023 : Appointment :=
+  { nominate := .determined (.only [.actor .headOfState]) [f22, c128, c125]
+    appoint := .determined [.elect .legislature] [f22, c109, n20, n22]
+    confirm := .determined [] [f22, c109]
+    term := .noRule termSearches2023 [f22, f72]
+    remove := .determined [.atWill [presidentMoves, assemblyVoteSince2020]]
+      [f22, f72, c109revoke, c158, c122, c128, n21, n22, n18, n108, c110quorum] }
+
+/-- A Fiscal General in office on 1 January 1998, under the Ley No. 83 alone. -/
+def kept1998 : Appointment :=
+  { nominate := .undetermined [law1977]
+    appoint := .undetermined [law1977]
+    confirm := .undetermined [law1977]
+    term := .undetermined [constitution1976]
+    remove := .determined [.atWill [councilPresidentMoves, assemblyVote]]
+      [l35, l34, r52, r47] }
+
+/-- A Fiscal General in office since 1 January 1998, under the Constitution. -/
+def kept2019 : Appointment :=
+  { nominate := .undetermined [law1977]
+    appoint := .undetermined [law1977]
+    confirm := .undetermined [law1977]
+    term := .noRule termSearches [l34]
+    remove := .determined [.atWill [presidentMoves, assemblyVote]]
+      [c109revoke, c158, c122, c128, c110, c110quorum] }
+
+/-- A Fiscal General in office since 1 January 1998, since the Ley No. 131/2019. -/
+def kept2020 : Appointment :=
+  { nominate := .undetermined [law1977]
+    appoint := .undetermined [law1977]
+    confirm := .undetermined [law1977]
+    term := .noRule termSearches [l34]
+    remove := .determined [.atWill [presidentMoves, assemblyVoteSince2020]]
+      [c109revoke, c158, c122, c128, n21, n22, n18, n108, c110quorum] }
+
+/-- A holder in office when the Ley No. 83 came into force. -/
+def keptOn1998 : Exception Local Answer :=
+  { name := "kept-on-in-1998"
+    summary := "The holder was in office on 1 January 1998 and stays in it."
+    basis := [l1, l2, l11, l34, l35, r47, r52, l1special]
+    applies := fun _ l => !l.exceptional && l.keptOn
+    outcome := fun _ _ =>
+      .determined
+        { appointment := kept1998
+          inCase := .undetermined [singleCase, constitutionOnCases, reglamento1998]
+          general := .determined [.other "Consejo de Estado"] [l2] }
+        [l1, l2, l11, l34, l35, r47, r52, l1special] }
+
+/-- The same holder, under the Constitution. -/
+def keptOn2019 : Exception Local Answer :=
+  { name := "kept-on-in-1998"
+    summary := "The holder was in office on 1 January 1998 and stays in it."
+    basis := [c109revoke, c110, c110quorum, c122, c125, c128, c156, c157, c158, l2, l34,
+      l1special]
+    searched := termSearches
+    applies := fun _ l => !l.exceptional && l.keptOn
+    outcome := fun _ _ =>
+      .determined
+        { appointment := kept2019
+          inCase := .undetermined [instruct2019, singleCase, reglamento1998]
+          general := .undetermined [instruct2019, reglamento1998] }
+        [c109revoke, c110, c110quorum, c122, c125, c128, c156, c157, c158, l2, l34, l1special] }
+
+/-- The same holder, since the Ley No. 131/2019. -/
+def keptOn2020 : Exception Local Answer :=
+  { name := "kept-on-in-1998"
+    summary := "The holder was in office on 1 January 1998 and stays in it."
+    basis := [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, l2,
+      l34, l1special]
+    searched := termSearches
+    applies := fun _ l => !l.exceptional && l.keptOn
+    outcome := fun _ _ =>
+      .determined
+        { appointment := kept2020
+          inCase := .undetermined [instruct2019, singleCase, reglamento1998]
+          general := .undetermined [instruct2019, reglamento1998] }
+        [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, l2, l34,
+         l1special] }
+
+/-- The same holder, since the Ley No. 136/2020. -/
+def keptOn2021 : Exception Local Answer :=
+  { name := "kept-on-in-1998"
+    summary := "The holder was in office on 1 January 1998 and stays in it."
+    basis := [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108,
+      p24, p105, p106, l2, l34, l1special]
+    searched := termSearches
+    applies := fun _ l => !l.exceptional && l.keptOn
+    outcome := fun _ _ =>
+      .determined
+        { appointment := kept2020
+          inCase := .undetermined [instruct2020, singleCase, reglamento1998]
+          general := .undetermined [instruct2020, reglamento1998] }
+        [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, p24,
+         p105, p106, l2, l34, l1special] }
+
+/-- An exceptional situation, under the Ley No. 83 alone. -/
+def exceptional1998 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional situation of the Ley de la Defensa Nacional has been declared."
+    basis := [l1, l2, l9, l11, l29, l35, d13]
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .undetermined [situation, specialRules]
+              appoint := .undetermined [situation, specialRules]
+              confirm := .undetermined [situation, specialRules]
+              term := .undetermined [constitution1976]
+              remove := .undetermined [situation, specialRules] }
+          inCase := .undetermined [situation, specialRules]
+          general := .undetermined [situation, specialRules] }
+        [l1, l2, l9, l11, l29, l35, d13] }
+
+/-- An exceptional or disaster situation, under the Constitution. -/
+def exceptional2019 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional or disaster situation lasts in the country."
+    basis := [c156, c157, c158, c218, l2, l9, l34, d13]
+    searched := termSearches
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .undetermined [situation2019, specialRules2019]
+              appoint := .undetermined [situation2019, specialRules2019]
+              confirm := .undetermined [situation2019, specialRules2019]
+              term := .noRule termSearches [l34]
+              remove := .undetermined [situation2019, specialRules2019] }
+          inCase := .undetermined [instruct2019, situation2019, specialRules2019]
+          general := .undetermined [instruct2019, situation2019, specialRules2019] }
+        [c156, c157, c158, c218, l2, l9, l34, d13] }
+
+/-- The same, since the Ley No. 131/2019. -/
+def exceptional2020 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional or disaster situation lasts in the country."
+    basis := [c156, c157, c158, c218, n236, l2, l9, l34, d13]
+    searched := termSearches
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .undetermined [situation2020, specialRules2019]
+              appoint := .undetermined [situation2020, specialRules2019]
+              confirm := .undetermined [situation2020, specialRules2019]
+              term := .noRule termSearches [l34]
+              remove := .undetermined [situation2020, specialRules2019] }
+          inCase := .undetermined [instruct2019, situation2020, specialRules2019]
+          general := .undetermined [instruct2019, situation2020, specialRules2019] }
+        [c156, c157, c158, c218, n236, l2, l9, l34, d13] }
+
+/-- The same, since the Ley No. 136/2020. -/
+def exceptional2021 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional or disaster situation lasts in the country."
+    basis := [c156, c157, c158, c218, n236, p24, p105, p106, l2, l9, l34, d13]
+    searched := termSearches
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .undetermined [situation2020, specialRules2019]
+              appoint := .undetermined [situation2020, specialRules2019]
+              confirm := .undetermined [situation2020, specialRules2019]
+              term := .noRule termSearches [l34]
+              remove := .undetermined [situation2020, specialRules2019] }
+          inCase := .undetermined [instruct2020, situation2020, specialRules2019]
+          general := .undetermined [instruct2020, situation2020, specialRules2019] }
+        [c156, c157, c158, c218, n236, p24, p105, p106, l2, l9, l34, d13] }
+
+/-- The same, since the Ley 160/2022. -/
+def exceptional2023 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional or disaster situation lasts in the country."
+    basis := [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, d13]
+    searched := termSearches2023
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { appointment :=
+            { nominate := .undetermined [situation2023, specialRules2019]
+              appoint := .undetermined [situation2023, specialRules2019]
+              confirm := .undetermined [situation2023, specialRules2019]
+              term := .noRule termSearches2023 [f22, f72]
+              remove := .undetermined [situation2023, specialRules2019] }
+          inCase := .undetermined [instruct2023, situation2023, specialRules2019]
+          general := .undetermined [instruct2023, situation2023, specialRules2019] }
+        [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, d13] }
+
+/-- From 1 January 1998 to 9 April 2019: the Ley No. 83 alone. -/
+def underLaw83 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 1998, month := 1, day := 1 }
+        stop := some { year := 2019, month := 4, day := 9 } }
+    general :=
+      { name := "elected-by-assembly"
+        summary := "The National Assembly elects the Fiscal General, on an ordinary day."
+        basis := [l1, l2, l11, l29, l34, l35, r47, r52]
+        outcome := fun _ _ =>
+          .determined
+            { appointment := elected1998
+              inCase := .undetermined [singleCase, constitutionOnCases, reglamento1998]
+              general := .determined [.other "Consejo de Estado"] [l2] }
+            [l1, l2, l11, l29, l34, l35, r47, r52] }
+    exceptions := [exceptional1998, keptOn1998] }
+
+/-- From 10 April 2019 to 15 January 2020: the Constitution, with the Ley No. 83. -/
+def underConstitution : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2019, month := 4, day := 10 }
+        stop := some { year := 2020, month := 1, day := 15 } }
+    general :=
+      { name := "elected-by-assembly"
+        summary := "The National Assembly elects the Fiscal General, on an ordinary day."
+        basis := [c109, c109revoke, c110, c110quorum, c122, c125, c128, c156, c157, c158, l2, l34]
+        searched := termSearches
+        outcome := fun _ _ =>
+          .determined
+            { appointment := elected2019
+              inCase := .undetermined [instruct2019, singleCase, reglamento1998]
+              general := .undetermined [instruct2019, reglamento1998] }
+            [c109, c109revoke, c110, c110quorum, c122, c125, c128, c156, c157, c158, l2, l34] }
+    exceptions := [exceptional2019, keptOn2019] }
+
+/-- From 16 January to 23 December 2020: with the Ley No. 131/2019. -/
+def underLaw131 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2020, month := 1, day := 16 }
+        stop := some { year := 2020, month := 12, day := 23 } }
+    general :=
+      { name := "elected-by-assembly"
+        summary := "The National Assembly elects the Fiscal General, on an ordinary day."
+        basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
+          n22, n108, l2, l34]
+        searched := termSearches
+        outcome := fun _ _ =>
+          .determined
+            { appointment := elected2020
+              inCase := .undetermined [instruct2019, singleCase, reglamento1998]
+              general := .undetermined [instruct2019, reglamento1998] }
+            [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
+             n108, l2, l34] }
+    exceptions := [exceptional2020, keptOn2020] }
+
+/-- From 24 December 2020 to 9 May 2023: with the Ley No. 136/2020. -/
+def underLaw136 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2020, month := 12, day := 24 }
+        stop := some { year := 2023, month := 5, day := 9 } }
+    general :=
+      { name := "elected-by-assembly"
+        summary := "The National Assembly elects the Fiscal General, on an ordinary day."
+        basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
+          n22, n108, p24, p105, p106, l2, l34]
+        searched := termSearches
+        outcome := fun _ _ =>
+          .determined
+            { appointment := elected2020
+              inCase := .undetermined [instruct2020, singleCase, reglamento1998]
+              general := .undetermined [instruct2020, reglamento1998] }
+            [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
+             n108, p24, p105, p106, l2, l34] }
+    exceptions := [exceptional2021, keptOn2021] }
+
+/-- From 10 May 2023: the Ley 160/2022, in place of the Ley No. 83. -/
+def sinceLaw160 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2023, month := 5, day := 10 } }
+    general :=
+      { name := "elected-by-assembly"
+        summary := "The National Assembly elects the Fiscal General, on an ordinary day."
+        basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
+          n22, n108, p24, p105, p106, f2, f10, f21, f22, f72]
+        searched := termSearches2023
+        outcome := fun _ _ =>
+          .determined
+            { appointment := elected2023
+              inCase := .undetermined [instruct2023, reglamento2023]
+              general := .undetermined [instruct2023, reglamento2023] }
+            [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
+             n108, p24, p105, p106, f2, f10, f21, f22, f72] }
+    exceptions := [exceptional2023] }
+
+/-- Cuba's chief prosecutor cell. The standard question is about an ordinary day and a Fiscal
+General elected under the law of that day. -/
+def cell : Cell topic :=
+  { jurisdiction := "CU"
+    covers := { start := { year := 1998, month := 1, day := 1 } }
+    Local := Local
+    fromStandard := fun _ _ => { exceptional := false, keptOn := false }
+    versions := [underLaw83, underConstitution, underLaw131, underLaw136, sinceLaw160] }
+
+end OWL.World.CU.Cells.GovProsecutionChief
