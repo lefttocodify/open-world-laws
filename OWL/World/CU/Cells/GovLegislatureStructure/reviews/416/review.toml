@@ -11,7 +11,6 @@ commit = "324bdb4a7f3a16fa941c2be5ea2fb6b638fec72a"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -146,3 +145,31 @@ jurisdiction = "CU"
 provision = "goc-2020-49-ex6/articulo-55"
 version = "2020-01-16"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-166"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the number of municipalities to a law, which the cell's gap for the seats from 13 July 2019 names; the reading named the inhabitants and not this article."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-102"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It makes the Assembly the supreme organ of power; with articles 103 and 104 it shows one Assembly, and it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-22"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It divides large municipalities into districts to elect their deputies, and states no total; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-235"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It is on a new election for a vacant seat and states no term for the deputy; the encoding does not cite it."

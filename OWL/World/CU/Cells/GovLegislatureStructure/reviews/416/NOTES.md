@@ -103,6 +103,10 @@ judgment in the way of the seats on 12 July 2019, or of those of the IX Legislat
 2019; and no missing text in the way of the term of a vacant seat or of an extended period on 12
 July 2019.
 
+After the amended encoding was read: all twenty-two hold. The default mutation run made eight
+changes, of the 16 places that could change, and the cell's and this review's cases caught all
+eight. The other places were not changed.
+
 ## Classes
 
 The topic's module names no class.
@@ -116,13 +120,34 @@ The topic's module names no class.
   circumstances last.
 - A deputy chosen for a vacant seat: the text states no length of their own.
 
+After reading the amended encoding: the ordinary period is the branch `asamblea-nacional`, and the
+three classes are `ninth-legislature`, from 13 July 2019, `extended-period` and `vacant-seat`, so
+none lacks a branch. Where a deputy is in more than one class, the term lists the blockers of each.
+The cell's notes also take up a deputy whose mandate is revoked, one who is President,
+Vice-President or Prime Minister, one who is a municipal delegate, one elected on another day, one
+in the armed institutions, and the Assembly in an exceptional situation, each with the general
+answer; the reading found no text that answers any of them differently.
+
+Two points change no answer. The cell's notes say that the districts of large municipalities,
+article 15 of the Ley 72 and article 22 of the Ley 127, do not change the number of deputies. A
+ratio with a fraction, applied district by district, could give another total than applied to the
+whole municipality, and no text read says which is done; the number is not settled either way. And
+the seats of the IX Legislatura from 13 July 2019 are left to blockers that name article 14 of the
+Ley 72, which that branch does not cite, the law being repealed; that this law counted them is the
+reading of the dates that the cell's notes state, and the reading agrees with it.
+
 ## Mismatches
 
-To be written after the encoding is read.
+None.
 
 ## Citations
 
-To be written after the encoding is read.
+Every quote the encoding cites was found in its snapshot at
+54cce84bef041aed48dfb07d6bd8fd9a0a020b4d, with runs of white space read as one: 25 quotes in 19
+snapshots. Each supports the part of the rule that cites it. That articles 103 and 104 make a
+single chamber, and that the mandate of the IX Legislatura is of five years by article 3 of the
+regulations of 1996 and then article 9 of the Ley 131, are readings that the cell's notes state as
+such, and the reading agrees with them.
 
 ## Not checked
 
