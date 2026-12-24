@@ -30,3 +30,34 @@ what acquiring another citizenship does and what naturalisation asks on the firs
 on 31 October 2026; that no choice is asked from birth on the first day, pinned only as not
 `false`, since the list of causes of loss of that time is not held; and the three fields on 1
 November and 24 December 2026.
+
+All fourteen hold on the cell as it is. The default mutation run made two changes, one at each
+place that could change, and the cell's and this review's cases caught both. The cases on
+naturalisation on 10 April 2019, in 2020 and on 31 October 2026 rest on Decreto 358 not being held.
+Those on 1 November 2026 turn on the day the mirror counts for Ley 172, which no official text read
+states.
+
+## Mismatches
+
+None.
+
+## Citations
+
+Each quotation of `Encoding.lean` is in its snapshot, as the quote check reads it, and supports the
+part of the rule that rests on it.
+
+## Classes
+
+The topic's module names nationals of the countries a law names; no provision read names one.
+Citizens by naturalisation must ratify abroad every three years, whether or not they hold another
+citizenship, which is loss for another reason and gives no other answer. No class lacks a branch.
+
+A point for the cell's notes that changes no answer. Under "Left to a person" they say that Decreto
+358 has not been asked for in lefttocodify/open-world-texts. It is asked for there, in issue 180,
+"Source: CU Decreto 358/1944", which was open when this review was written.
+
+## Not checked
+
+Decreto 358 of 1944, which the mirror does not hold. Rules below the law. The treaties in force.
+The mirror's copies against the gazette's issues. The mutation run that changes every place was not
+run.
