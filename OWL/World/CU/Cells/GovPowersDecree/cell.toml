@@ -1,0 +1,8 @@
+# Cuba's decree cell.
+schema = "cell-toml/1"
+id = "CU:gov.powers.decree"
+topic = "gov.powers.decree"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
