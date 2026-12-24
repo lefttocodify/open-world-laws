@@ -1,0 +1,130 @@
+# Review 538 of Cuba's incompatible offices cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.powers.incompatibility"
+assignment = 538
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "d3f40e41f849fa27525094608f85256787e40445"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-10"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-45"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-51"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-8"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-62"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-segunda"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-quinta"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-4"
+version = "2010-08-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-107"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-143"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-88"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-62"
+version = "2021-01-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-63"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-122"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-5"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-58"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-transitoria-segunda"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-transitoria-primera"
+version = "2019-07-13"
+language = "es"
