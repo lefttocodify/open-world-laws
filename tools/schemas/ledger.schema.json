@@ -237,6 +237,11 @@
         "raises": {
           "description": "Only on a second-model entry: whether the dual-model reading raises its revision to L2. True when its account was a maintainer, named in .github/CODEOWNERS on main before the reading merged, and the model it records differs from the model of every writer of the cell up to that revision, each recorded. The trusted stage decides it when it records the reading. Absent on every other entry, and on a reading the trusted stage has not decided yet, which raises nothing.",
           "type": "boolean"
+        },
+        "review": {
+          "description": "Only on the entry of a review, as reviewer, expert or second-model: the number of the review's folder under the cell's reviews/ on main, which is that of the issue that assigned it, so that the entry can be read with the review of that number in a cell file's reviews. The trusted stage records it with the review, and gave it once to each entry recorded before the key where main's history gives the folder for certain: the one folder under the cell's reviews/ that the entry's merge changed, named by a number. Absent on every other entry, and on a review's entry whose folder main's history does not give for certain. Two entries name one folder only where a review merged again after a maintainer reverted its first merge: the same account's, in the same role, and at most one of them standing.",
+          "type": "integer",
+          "minimum": 1
         }
       }
     },

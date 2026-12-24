@@ -533,6 +533,70 @@ class TestDualModel(unittest.TestCase):
         self.assertIs(ledger.readings_decided(same, was(True))["contributors"][-1]["raises"], False)
 
 
+class TestReviewFolder(unittest.TestCase):
+    """The folder under the cell's reviews/ that a review's entry names, by its number."""
+
+    def test_a_review_names_its_folder(self) -> None:
+        record = ledger.record(new_cell(), review(Credit("reviewer", READER, review=14)))
+        author, reviewer = record["contributors"]
+        self.assertEqual(reviewer["review"], 14)
+        self.assertNotIn("review", author)
+        read = ledger.record(
+            new_cell(), review(dataclasses.replace(reading(), review=12), commit="b" * 40)
+        )
+        self.assertEqual(
+            (read["contributors"][-1]["raises"], read["contributors"][-1]["review"]), (True, 12)
+        )
+        self.assertEqual(ledger.problems(record), [])
+        self.assertEqual(ledger.unnumbered_reviews(record), [])
+
+    def test_only_a_reviews_entry_names_a_folder_by_a_number_above_zero(self) -> None:
+        with self.assertRaisesRegex(LedgerError, "only a review's entry names"):
+            ledger.record(None, merge("new", Credit("author", AUTHOR, review=3)))
+        named = cross_read()
+        for value in (0, -2, True, "14", 1.5, None):
+            broken = copy.deepcopy(named)
+            broken["contributors"][-1]["review"] = value
+            with self.subTest(value=value):
+                self.assertTrue(ledger.problems(broken))
+                with self.assertRaises(LedgerError):
+                    ledger.read(json.dumps(broken))
+
+    def test_two_entries_name_one_folder_only_after_a_revert(self) -> None:
+        first = ledger.record(new_cell(), review(Credit("reviewer", READER, review=14)))
+        again = review(Credit("reviewer", READER, review=14), at="2027-02-10T09:00:00Z")
+        twice = dataclasses.replace(again, commit="b" * 40)
+        with self.assertRaisesRegex(LedgerError, "2 entries name reviews/14"):
+            ledger.record(first, twice)
+        other = dataclasses.replace(twice, credits=(Credit("reviewer", EXPERT, review=14),))
+        with self.assertRaisesRegex(LedgerError, "2 entries name reviews/14"):
+            ledger.record(first, other)
+        # A maintainer reverted the review's merge, and it merged again: the same review.
+        reverted = ledger.withdrawn(first, REVIEW_COMMIT, REVERT, "2027-02-01", "other")
+        merged_again = ledger.record(reverted, twice)
+        numbers = [entry.get("review") for entry in merged_again["contributors"]]
+        self.assertEqual(numbers, [None, 14, 14])
+        self.assertEqual(merged_again["level"], "L2")
+        # Not in another role, and not by another account, even after the revert.
+        for credit in (Credit("expert", READER, review=14), Credit("reviewer", EXPERT, review=14)):
+            with self.subTest(credit.role, account=credit.account.login):
+                late = dataclasses.replace(twice, credits=(credit,))
+                with self.assertRaisesRegex(LedgerError, "2 entries name reviews/14"):
+                    ledger.record(reverted, late)
+
+    def test_reviews_recorded_without_a_folder_are_given_one_once(self) -> None:
+        old = cross_read()
+        self.assertNotIn("review", old["contributors"][-1])
+        self.assertEqual(ledger.unnumbered_reviews(old), [old["contributors"][-1]])
+        named = ledger.reviews_numbered(old, {REVIEW_COMMIT: 14, NEW_COMMIT: 3})
+        self.assertEqual([entry.get("review") for entry in named["contributors"]], [None, 14])
+        self.assertEqual({**named, "contributors": old["contributors"]}, old)
+        self.assertEqual(ledger.unnumbered_reviews(named), [])
+        # A folder named already stays, and an entry whose folder is not given stays without.
+        self.assertEqual(ledger.reviews_numbered(named, {REVIEW_COMMIT: 9}), named)
+        self.assertEqual(ledger.reviews_numbered(old, {}), old)
+
+
 class TestWithdraw(unittest.TestCase):
     def test_withdrawing_a_cross_read_takes_the_level_back(self) -> None:
         record = ledger.withdrawn(cross_read(), REVIEW_COMMIT, REVERT, "2027-02-01", "other")

@@ -14,12 +14,14 @@ disputes the ledger records, and of the contributors a points file gives. The th
 outcomes with `settlesOutcome`, the fourth reads the day a made-up cell reached its level with
 `sinceOf`, the fifth does so again where a dual-model reading raised it, with what its level rests
 on (`restsOnOf`), and the sixth prints the keys of the revisions a cell file copies from a made-up
-ledger file, which leave out `sources_commit`. The seventh writes the source record of section 1 of
-Zedland's Lighthouses Act, from the text mirror's own invented example, with `sourceRecord`, and
-prints whether it gives `first_published`: only a wording the mirror holds as its gazette first
-published it does. The next checks which entries give a requester's account. The last ones print
-the reviews a cell file lists for made-up records under a cell's `reviews/`, and
-why the export refuses a folder or a kind of reading it does not know.
+ledger file, which leave out `sources_commit`. The seventh prints the folder that each entry of a
+cell file's contributors names (`review`), which the cell file gives only where the ledger's entry
+does. The eighth writes the source record of section 1 of Zedland's Lighthouses Act, from the text
+mirror's own invented example, with `sourceRecord`, and prints whether it gives `first_published`:
+only a wording the mirror holds as its gazette first published it does. The next checks which
+entries give a requester's account. The last ones print the reviews a cell file lists for made-up
+records under a cell's `reviews/`, and why the export refuses a folder or a kind of reading it does
+not know.
 
 The registry has three countries, a place below the first and an invented jurisdiction, each with
 two topics:
@@ -302,6 +304,37 @@ info: merged_at revision settles sources; merged_at revision settles sources
 -/
 #guard_msgs in
 #eval revisionKeys
+
+/-- Log, for each entry of `contributors` in a cell file written from a made-up ledger file, its
+role and the folder it names (`review`), or `absent`: the export copies each entry as the ledger
+holds it, so only the entry that names a folder gives one. -/
+def reviewsNamed : CommandElabM Unit := do
+  let now : Moment :=
+    { day := 20437, year := 2025, month := 12, dayOfMonth := 15, date := "2025-12-15",
+      time := "2025-12-15T00:00:00Z" }
+  let mirror : Mirror := { root := ".", parts := ← IO.mkRef {} }
+  let ctx : Context :=
+    { now, repo := "example/repository", commit := "", pin := .null, ledger := none,
+      ledgerCommit := none, claims := none, places := #[place "AA"], currencies := [], mirror }
+  let named (role : String) (review : Option Nat) : Json :=
+    Json.mkObj ([("role", .str role), ("revision", natJson 1)] ++
+      ((review.map fun n => [("review", natJson n)]).getD []))
+  let entry := Json.mkObj [("revision", natJson 1), ("contributors",
+    .arr #[named "author" none, named "second-model" (some 74), named "reviewer" none])]
+  let m := merged (place "AA") "labor.annual-leave" (some "L2") true (some entry)
+  match cellFile ctx m true true with
+  | .error why => logInfo why
+  | .ok file =>
+    let shown (c : Json) : String := match c.getObjVal? "review" with
+      | .ok number => s!"{text c "role"} {number.compress}"
+      | .error _ => s!"{text c "role"} absent"
+    logInfo (", ".intercalate ((items file "contributors").toList.map shown))
+
+/--
+info: author absent, second-model 74, reviewer absent
+-/
+#guard_msgs in
+#eval reviewsNamed
 
 /-- The manifest entry of section 1 of Zedland's Lighthouses Act, in part, as the text mirror's own
 invented example gives it: a wording that the mirror holds as the gazette first published it. -/
