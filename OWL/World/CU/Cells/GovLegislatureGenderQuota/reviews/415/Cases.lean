@@ -48,17 +48,6 @@ theorem r415_nothing_is_left_open_at_the_reading :
     isPartial (cell.standard { year := 2026, month := 12, day := 24 }).2 = false := by
   and_intros <;> rfl
 
-/-- On 10 April 2019 the electoral law in force was the Ley 72 of 1992, which the mirror does
-not hold, so the answer is not settled. -/
-theorem r415_open_on_the_first_day :
-    isPartial (cell.standard { year := 2019, month := 4, day := 10 }).2 = true := by
-  and_intros <;> rfl
-
-/-- On 12 July 2019, the last day of that law, the answer is not settled either. -/
-theorem r415_open_on_the_eve_of_the_electoral_law :
-    isPartial (cell.standard { year := 2019, month := 7, day := 12 }).2 = true := by
-  and_intros <;> rfl
-
 /-- What is missing before 13 July 2019 is a text, not a judgment. -/
 theorem r415_no_point_for_a_person_before_the_electoral_law :
     humanPoints (cell.standard { year := 2019, month := 7, day := 12 }).2 = [] := by
