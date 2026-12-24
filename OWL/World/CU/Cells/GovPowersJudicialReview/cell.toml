@@ -1,6 +1,7 @@
 # Cuba's judicial-review cell. The Constitution of 2019, articles 108, 150 and 165; Ley 131/2019
-# on the National Assembly, articles 152 and 164; and Ley 140/2021 on the courts, article 13 and
-# the sixth final provision.
+# on the National Assembly, articles 152 and 164; Ley 140/2021 on the courts, article 13 and the
+# sixth final provision; and Ley 153/2022 on the amparo of constitutional rights, articles 6 and 7
+# and the sole final provision.
 schema = "cell-toml/1"
 id = "CU:gov.powers.judicial-review"
 topic = "gov.powers.judicial-review"

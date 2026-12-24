@@ -11,8 +11,10 @@ law unconstitutional and repeals it.
 From 1 January 2022, article 13.1 a) of the Ley 140/2021 has the courts abstain from observing the
 «disposiciones normativas» that are contrary to the Constitution. Whether those words reach a law
 of the Assembly is left to a person: if they do, each court sets a law aside in its case, and if
-they do not, the topic still does not apply. From 15 July 2022 the law on the amparo of
-constitutional rights bears on the same point, and the mirror does not hold it.
+they do not, the topic still does not apply. From 15 July 2022 the Ley 153/2022, on the amparo of
+constitutional rights, bears on the same point and does not settle it: its article 6 b) keeps the
+declaration that a law is unconstitutional out of the amparo, and its article 7 has courts decide a
+case even where they see a norm contrary to the Constitution, without saying whether they apply it.
 -/
 
 namespace OWL.World.CU.Cells.GovPowersJudicialReview
@@ -84,13 +86,46 @@ def jstart : Cite :=
     version := "2022-01-01", language := "es"
     quote := "Esta Ley entra en vigor el primero de enero de 2022." }
 
+/-- Ley 153/2022, on the amparo of constitutional rights, article 6, opening words: what is kept out
+of that jurisdiction. -/
+def p6 : Cite :=
+  { source := "CU", provision := "goc-2022-734-o74/articulo-6", version := "2022-07-15"
+    language := "es"
+    quote := "Se excluyen de esta jurisdicción:" }
+
+/-- Ley 153/2022, article 6 b): the declaration that laws are unconstitutional is kept out. -/
+def p6declaration : Cite :=
+  { source := "CU", provision := "goc-2022-734-o74/articulo-6", version := "2022-07-15"
+    language := "es"
+    quote := "b) la declaración de inconstitucionalidad de las leyes y otros actos normativos;" }
+
+/-- Ley 153/2022, article 7: courts decide the case even where they see a norm contrary to the
+Constitution. -/
+def p7 : Cite :=
+  { source := "CU", provision := "goc-2022-734-o74/articulo-7", version := "2022-07-15"
+    language := "es"
+    quote := "Los tribunales están obligados a resolver, inexorablemente, los asuntos que se les \
+      presenten, aun cuando en ellos aprecien la existencia de una disposición normativa que se \
+      contraponga a la Constitución de la República, de forma total o parcial, sin perjuicio de \
+      comunicarlo al Consejo de Gobierno del Tribunal Supremo Popular al efecto de que este, de \
+      estimarlo pertinente, promueva, ante el órgano correspondiente, la suspensión, revocación, \
+      modificación o declaración de inconstitucionalidad de aquella, conforme a lo establecido en \
+      la ley." }
+
+/-- Ley 153/2022, sole final provision: the law came into force from its publication. -/
+def pstart : Cite :=
+  { source := "CU", provision := "goc-2022-734-o74/disposicion-final-unica"
+    version := "2022-07-15", language := "es"
+    quote := "La presente Ley entra en vigor a partir de su publicación en la Gaceta Oficial de \
+      la República de Cuba." }
+
 /-- Where a power of a court to review laws was searched for, and for what. -/
 abbrev searches : List String :=
-  ["text mirror, CU at c1094e4, every provision of the 32 norms: constitucionalidad, \
+  ["text mirror, CU at a4f30a4, every provision of the 41 norms: constitucionalidad, \
     inconstitucional, control constitucional, norma suprema, norma jurídica suprema, supremacía \
     constitucional, se abstien, se le opongan, que se opong, se contrapon, directamente por los \
     tribunales, aplicación directa, disposición normativa",
-   "text mirror, CU at c1094e4, every provision of the 32 norms: tribunal, juez or jueces in one \
+   "text mirror, CU at a4f30a4, every provision of the 41 norms: tribunal, juez or jueces in one \
     sentence with Constitución or constitucional"]
 
 /-- Whether the courts' duty to abstain from norms contrary to the Constitution reaches laws. -/
@@ -104,13 +139,22 @@ def reachesLaws : Blocker :=
     control of laws to the Assembly, article 150 has judges obey only the law, and for laws this \
     paragraph has the Consejo de Gobierno promote the declaration of unconstitutionality."
 
-/-- Ley 153/2022, on the amparo of constitutional rights, which the text mirror does not hold. -/
-def amparo : Blocker :=
-  .gap "the Ley 153/2022, Del Proceso de Amparo de los Derechos Constitucionales, to which \
-    article 99 of the Constitution leaves the claim before the courts for a violated \
-    constitutional right and to which article 98.3 of the Ley 171/2024 refers, so far as it says \
-    what a court does with a law contrary to the Constitution, from 15 July 2022, and which the \
-    text mirror does not hold"
+/-- The same point since the law on the amparo, whose articles 6 b) and 7 bear on it and leave it
+open. -/
+def stillOpen : Blocker :=
+  .human j13 "se abstienen de observar las disposiciones normativas que se le opongan"
+    "Whether the «disposiciones normativas» that the courts abstain from observing include a law \
+    of the National Assembly. If they do, every court sets a law contrary to the Constitution \
+    aside in the case before it, beside the Assembly's control. If they do not, a court applies \
+    the law until the Assembly declares it unconstitutional, and no court reviews laws. Article 7 \
+    of the Ley 153/2022 has courts decide the case even where they see a «disposición normativa» \
+    contrary to the Constitution, and lets them report it to the Consejo de Gobierno, but does \
+    not say whether they apply it or set it aside. Article 6 b) keeps the declaration that a law \
+    is unconstitutional out of the amparo, and does not say what a court does with the law in its \
+    case. Article 165 of the Constitution calls a law a «disposición normativa»; article 108 e) \
+    gives the control of laws to the Assembly, article 150 has judges obey only the law, and for \
+    laws article 13.1 a) has the Consejo de Gobierno promote the declaration of \
+    unconstitutionality."
 
 /-- The rule under the Constitution alone: the National Assembly, not a court, reviews laws. -/
 def underConstitution : Rule Local Answer :=
@@ -158,17 +202,18 @@ def underLey140 : Rule Local Answer :=
         searched := searches
         outcome := fun _ _ => .undetermined [reachesLaws] } }
 
-/-- The rule since the law on the amparo: the same point is left to a person, and that law, which
-bears on it, is missing from the mirror. -/
+/-- The rule since the law on the amparo of constitutional rights, which leaves the same point to a
+person. -/
 def sinceAmparo : Rule Local Answer :=
   { inForce := { start := { year := 2022, month := 7, day := 15 } }
     general :=
       { name := "courts-and-laws-since-amparo"
         summary := "Any law of the National Assembly, since the law on the amparo of \
           constitutional rights."
-        basis := [a108, a108control, a150, a165, n152, n164, j13]
+        basis :=
+          [a108, a108control, a150, a165, n152, n164, j13, p6, p6declaration, p7, pstart]
         searched := searches
-        outcome := fun _ _ => .undetermined [reachesLaws, amparo] } }
+        outcome := fun _ _ => .undetermined [stillOpen] } }
 
 /-- Cuba's judicial-review cell. -/
 def cell : Cell topic :=
