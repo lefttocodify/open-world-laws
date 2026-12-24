@@ -1,0 +1,10 @@
+# Cuba's age-of-majority cell. The Civil Code, articles 29 and 31 and the second special provision, as
+# the Código de las Familias of 2022 words them, that Code's twenty-third final and first and third
+# transitional provisions, and article 100 of the Constitution.
+schema = "cell-toml/1"
+id = "CU:civic.age-of-majority"
+topic = "civic.age-of-majority"
+topic_version = 1
+covers_from = "2022-09-27"
+languages = ["es"]
+needs = []
