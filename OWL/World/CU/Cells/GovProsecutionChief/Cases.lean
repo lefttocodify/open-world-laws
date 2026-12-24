@@ -305,7 +305,8 @@ the Fiscal General is left to a person, with a gap, also for a holder kept on si
 theorem an_exceptional_situation_until_2019 :
     (cell.fire firstOf83 { exceptional := true, keptOn := false }).1 = "exceptional-situation" ∧
     (cell.fire firstOf83 { exceptional := true, keptOn := false }).2.value?.map (·.general) =
-      some (.undetermined [assembly1998, situation, specialRules]) ∧
+      some (.undetermined
+        [assembly1998, situation, constitutionInstructions, reglamento1978, specialRules]) ∧
     (cell.fire lastOf83Alone { exceptional := true, keptOn := false }).1 = "exceptional-situation" ∧
     (cell.fire lastOf83Alone { exceptional := true, keptOn := false }).2.value?.map
         (·.appointment.appoint) =
@@ -314,7 +315,7 @@ theorem an_exceptional_situation_until_2019 :
         (·.appointment.remove) =
       some (.undetermined [situation, specialRules]) ∧
     (cell.fire lastOf83Alone { exceptional := true, keptOn := false }).2.value?.map (·.general) =
-      some (.undetermined [assemblySince1998, situation, specialRules]) ∧
+      some (.undetermined [assemblySince1998, situation, constitutionInstructions, specialRules]) ∧
     (cell.fire lastOf83Alone { exceptional := true, keptOn := true }).1 =
       "exceptional-situation" := by
   and_intros <;> rfl
@@ -347,7 +348,7 @@ theorem an_exceptional_situation_today :
         (·.appointment.remove) =
       some (.undetermined [situation2023, specialRules2019]) ∧
     (cell.fire day2026 { exceptional := true, keptOn := false }).2.value?.map (·.inCase) =
-      some (.undetermined [instruct2023, situation2023, specialRules2019]) ∧
+      some (.undetermined [instruct2023, situation2023, reglamento2023, specialRules2019]) ∧
     (cell.fire day2026 { exceptional := true, keptOn := false }).2.value?.map (·.appointment.term) =
       some (.noRule termSearches2023 [f22, f72]) := by
   and_intros <;> rfl
