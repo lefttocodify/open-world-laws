@@ -1,0 +1,8 @@
+# Cuba's election management body cell.
+schema = "cell-toml/1"
+id = "CU:gov.elections.management-body"
+topic = "gov.elections.management-body"
+topic_version = 1
+covers_from = "1992-11-02"
+languages = ["es"]
+needs = []
