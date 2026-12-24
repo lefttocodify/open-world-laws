@@ -584,4 +584,56 @@ theorem adult_arrangements_from_seventeen_then_eighteen :
     (cell.fire december2026 (person 18 .partTime)).1 = "part-time" := by
   and_intros <;> rfl
 
+/-- On 24 September 2026 no norm read gives a whole answer for a foreigner who is not a permanent
+resident: the Constitution states the day of eight hours, and nothing gives the week, the overtime
+or the most. -/
+theorem not_permanent_resident_on_the_last_day_of_the_ley_116 :
+    cell.fire { year := 2026, month := 9, day := 24 } (person 30 .notPermanentResident) =
+      ("not-permanent-resident", .undetermined [residentGap19]) := by
+  and_intros <;> rfl
+
+/-- On 25 September 2026 a foreigner under one of the five classifications of the code has the
+answer of every worker. -/
+theorem not_permanent_resident_on_the_first_day_of_the_ley_189 :
+    (cell.fire { year := 2026, month := 9, day := 25 } (person 30 .notPermanentResident)).1 =
+      "code-hours" ∧
+    cell.fire { year := 2026, month := 9, day := 25 } (person 30 .notPermanentResident) =
+      cell.standard december2026 := by
+  and_intros <;> rfl
+
+/-- Before the Constitution of 2019 no norm read gives any hours to a foreigner who is not a
+permanent resident. -/
+theorem not_permanent_resident_on_each_side_of_the_constitution :
+    cell.fire { year := 2019, month := 4, day := 9 } (person 30 .notPermanentResident) =
+      ("not-permanent-resident", .undetermined [residentGap]) ∧
+    cell.fire { year := 2019, month := 4, day := 10 } (person 30 .notPermanentResident) =
+      ("not-permanent-resident", .undetermined [residentGap19]) := by
+  and_intros <;> rfl
+
+/-- Until 24 September 2026 the ages of the code do not reach a foreigner who is not a permanent
+resident; from the next day they reach one under the five classifications. -/
+theorem not_permanent_resident_at_each_age :
+    (cell.fire y2016 (person 14 .notPermanentResident)).1 = "not-permanent-resident" ∧
+    (cell.fire y2022 (person 16 .notPermanentResident)).1 = "not-permanent-resident" ∧
+    (cell.fire december2026 (person 14 .notPermanentResident)).1 = "under-fifteen" ∧
+    (cell.fire december2026 (person 16 .notPermanentResident)).1 = "fifteen-to-seventeen" := by
+  and_intros <;> rfl
+
+/-- A foreigner under none of the five classifications is outside the code of 2014 on its last day
+and outside the one of 2026 from its first. -/
+theorem unlisted_foreigner_on_each_side_of_the_new_code :
+    cell.fire { year := 2026, month := 9, day := 24 } (person 30 .unlistedForeigner) =
+      ("not-permanent-resident", .undetermined [residentGap19]) ∧
+    cell.fire { year := 2026, month := 9, day := 25 } (person 30 .unlistedForeigner) =
+      ("unlisted-foreigner", .undetermined [unlistedGap]) := by
+  and_intros <;> rfl
+
+/-- No other exception of the code of 2026 reaches that foreigner, and no answer is a conflict. -/
+theorem unlisted_foreigner_comes_first :
+    cell.fire december2026 (person 14 .unlistedForeigner) =
+      ("unlisted-foreigner", .undetermined [unlistedGap]) ∧
+    cell.fire december2026 (person 16 .unlistedForeigner) =
+      ("unlisted-foreigner", .undetermined [unlistedGap]) := by
+  and_intros <;> rfl
+
 end OWL.World.CU.Cells.LaborWorkingHours
