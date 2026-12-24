@@ -1,0 +1,217 @@
+# Review 422 of Cuba's state religion cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.state-religion"
+assignment = 422
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "d0c5a3a719b804f0c709cf2c2a369bfc95f031da"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-15"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-32"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-57"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-80"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-59"
+version = "2022-01-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-32"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Teaching is lay: it is about teaching and no office, as the cell notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-25"
+version = "2019-07-13"
+found_by = "author"
+why = "The requirements of electoral authorities name no belief; the reader read it, and no rule turns on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-48-ex5/articulo-14"
+version = "2020-01-16"
+found_by = "author"
+why = "It sends the officers of a municipal assembly to the electoral law and states no belief; it decides which gap ends on 16 January 2020."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-60"
+version = "2022-01-01"
+found_by = "author"
+why = "Years of practice for judges; it names no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-124"
+version = "2022-01-01"
+found_by = "author"
+why = "The requirements of lay judges name no belief; the reader did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/disposicion-final-sexta"
+version = "2022-01-01"
+found_by = "author"
+why = "It gives the day of the courts law, which the reader took from the source guide."
+
+[[mismatches]]
+case = "r422_first_day_no_test"
+statement = "r422_noTest (cell.standard r422_first).2 = true"
+date = "2019-04-10"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case read article 42 of the Constitution as forbidding an office to require a belief and pinned an empty list. No article says so in those words, and a person can hold that general rights of equality do not speak of requirements for office, which the topic answers noRule. The cell's human blocker stands. On that day the earlier laws on offices are not all in the mirror either, which the cell names as gaps."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r422_electoral_law"
+statement = "r422_secular (cell.standard r422_electoral).2 = true ∧ r422_noTest (cell.standard r422_electoral).2 = true"
+date = "2019-07-13"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case read article 42 of the Constitution as forbidding an office to require a belief and pinned an empty list. No article says so in those words, and a person can hold that general rights of equality do not speak of requirements for office, which the topic answers noRule. The cell's human blocker stands. On that day the earlier laws on offices are not all in the mirror either, which the cell names as gaps."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r422_assemblies_law"
+statement = "r422_secular (cell.standard r422_assemblies).2 = true ∧ r422_noTest (cell.standard r422_assemblies).2 = true"
+date = "2020-01-16"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case read article 42 of the Constitution as forbidding an office to require a belief and pinned an empty list. No article says so in those words, and a person can hold that general rights of equality do not speak of requirements for office, which the topic answers noRule. The cell's human blocker stands. On that day the earlier laws on offices are not all in the mirror either, which the cell names as gaps."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r422_courts_law"
+statement = "r422_secular (cell.standard r422_courts).2 = true ∧ r422_noTest (cell.standard r422_courts).2 = true"
+date = "2022-01-01"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case read article 42 of the Constitution as forbidding an office to require a belief and pinned an empty list. No article says so in those words, and a person can hold that general rights of equality do not speak of requirements for office, which the topic answers noRule. The cell's human blocker stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r422_after_the_reform"
+statement = "r422_secular (cell.standard r422_reform).2 = true ∧ r422_noTest (cell.standard r422_reform).2 = true"
+date = "2025-07-18"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case read article 42 of the Constitution as forbidding an office to require a belief and pinned an empty list. No article says so in those words, and a person can hold that general rights of equality do not speak of requirements for office, which the topic answers noRule. The cell's human blocker stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r422_a_day_in_2026"
+statement = "r422_secular (cell.standard r422_today).2 = true ∧ r422_noTest (cell.standard r422_today).2 = true"
+date = "2026-12-24"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case read article 42 of the Constitution as forbidding an office to require a belief and pinned an empty list. No article says so in those words, and a person can hold that general rights of equality do not speak of requirements for office, which the topic answers noRule. The cell's human blocker stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r422_nothing_left_open"
+statement = "isPartial (cell.standard r422_today).2 = false ∧ humanPoints (cell.standard r422_today).2 = []"
+date = "2026-12-24"
+facts = "none: the topic asks no facts and the cell has none"
+expected = "[]"
+answered = "one human blocker, on article 42"
+ending = "withdrawn"
+reason = "The case read article 42 of the Constitution as forbidding an office to require a belief and pinned an empty list. No article says so in those words, and a person can hold that general rights of equality do not speak of requirements for office, which the topic answers noRule. The cell's human blocker stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
