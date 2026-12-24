@@ -1,0 +1,203 @@
+# Review 500 of Cuba's constitutional amendment cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.constitution.amendment"
+assignment = 500
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "c7dc6635a787d739252cde877ff264e3ba5bea49"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-226"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-228"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-229"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-162"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-80"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-256"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-248"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-249"
+version = "2020-01-16"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-222"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the effects of the exceptional situations to the law, which bears on whether a reform can go on during one before 16 January 2020."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-223"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the effects of the disaster situations to the law, which bears on the same point."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-13"
+version = "1995-02-24"
+found_by = "author"
+why = "It applies special legislation during the exceptional situations, which the gap of the class before 16 January 2020 names."
+
+[[mismatches]]
+case = "r500_first_day_protected_cannot_pass"
+statement = "r500_cannotPass (cell.fire r500_first r500_protected).2 = true"
+date = "2019-04-10"
+facts = "unamendable true; the other facts false"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took an amendment that the text bars as not applicable. docs/cells.md has a human blocker where the text gives an answer that the topic's answer, a list of steps, has no form for, so the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-229"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r500_a_day_in_2026_protected_cannot_pass"
+statement = "r500_cannotPass (cell.fire r500_today r500_protected).2 = true"
+date = "2026-12-24"
+facts = "unamendable true; the other facts false"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took an amendment that the text bars as not applicable. docs/cells.md has a human blocker where the text gives an answer that the topic's answer, a list of steps, has no form for, so the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-229"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r500_protected_wins_over_referendum"
+statement = "r500_cannotPass (cell.fire r500_today r500_protectedRights).2 = true"
+date = "2026-12-24"
+facts = "unamendable and referendumMatter true; the other facts false"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took an amendment that the text bars as not applicable. docs/cells.md has a human blocker where the text gives an answer that the topic's answer, a list of steps, has no form for, so the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-229"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r500_law_131_no_reform_in_a_situation"
+statement = "r500_cannotPass (cell.fire r500_assemblyLaw r500_situation).2 = true"
+date = "2020-01-16"
+facts = "exceptional true; the other facts false"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took an amendment that the text bars as not applicable. docs/cells.md has a human blocker where the text gives an answer that the topic's answer, a list of steps, has no form for, so the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[mismatches]]
+case = "r500_a_day_in_2026_no_reform_in_a_situation"
+statement = "r500_cannotPass (cell.fire r500_today r500_situation).2 = true"
+date = "2026-12-24"
+facts = "exceptional true; the other facts false"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took an amendment that the text bars as not applicable. docs/cells.md has a human blocker where the text gives an answer that the topic's answer, a list of steps, has no form for, so the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[mismatches]]
+case = "r500_law_131_rejected_not_taken_up_again"
+statement = "r500_cannotPass (cell.fire r500_assemblyLaw r500_rejected).2 = true"
+date = "2020-01-16"
+facts = "rejectedBefore true; the other facts false"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case took an amendment that the text bars as not applicable. docs/cells.md has a human blocker where the text gives an answer that the topic's answer, a list of steps, has no form for, so the cell's answer stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-248"
+version = "2020-01-16"
+language = "es"
