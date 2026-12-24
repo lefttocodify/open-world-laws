@@ -60,20 +60,52 @@ has filled, on four days and for the IX Legislatura.
 
 ## Mismatches
 
-To be written after the cases are run.
+None. `owl review --score` on the seventeen blind cases: all held.
 
 ## Citations
 
-To be written after the encoding is read.
+The cell's 17 quotes were compared, each with its snapshot at the mirror's pinned commit
+`a36f6f92da52`, with runs of white space taken as one space: all are there, and each supports the
+part of the rule that rests on it.
+
+The cell cites no snapshot that my blind list lacks. My list has four that the cell does not cite,
+each in `review.toml`. None changes an answer.
 
 ## Classes
 
-To be written after the encoding is read.
+- An Assembly elected under the electoral law in force: the general branch, in each of the four
+  versions.
+- The deputies in office on 2 November 1992 (Ley 72, second transitory provision):
+  `deputies-in-office`, until 9 April 2019, left undetermined for want of the earlier law.
+- The IX Legislatura (Constitution, first special provision): `ninth-legislature`, from 13 July
+  2019. From 10 April to 12 July 2019 the general branch gives it the same answer, since Ley 72
+  still counts the seats.
+- A seat that a municipal electoral college has filled (Ley 72, articles 125 b) and 153; Ley 127,
+  articles 211.1 b) and 232): `vacant-seat`, in each version, and inside `ninth-legislature`.
+
+The cell's notes list further classes to which the text gives no different answer. I found no class
+with a different answer and no branch.
 
 ## Mutants
 
-To be written after the run.
+`owl review --mutants` made 8 changes, and all 8 were caught.
+
+## After reading the encoding
+
+No fault found.
+
+The gaps `divisions` and `municipalities` say that the mirror does not hold the law that fixes the
+number, limits and names of the municipalities. At the pin the mirror now holds part of it: Ley
+110/2010 (`go-2010-ex23-ley-110`), article 1, which rewrites articles of Ley 1304 of 1976 to say
+that there are fifteen provinces and 168 municipalities, and lists those of some provinces. Its
+first transitory provision puts the new division fully in force on a day that it does not name,
+and Ley 1304 itself is not held. It closes neither gap whole, and the number of seats would still
+turn on the inhabitants of each municipality, so no answer changes.
 
 ## Not checked
 
-To be written after the encoding is read.
+- The quotes were compared with the mirror's text, not with the Gazette's files or their scans.
+- The Constitution of 1976 and Ley 37 of 1982, which the cell's gaps name, are not in the mirror at
+  the pin, so what they say was not checked.
+- The cell's searches were not run again in full.
+- The cases pin no number of seats.
