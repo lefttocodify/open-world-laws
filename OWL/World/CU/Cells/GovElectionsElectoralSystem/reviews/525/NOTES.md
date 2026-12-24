@@ -57,20 +57,48 @@ the text rules out, so each holds where the cell leaves the point undetermined.
 
 ## Mismatches
 
-To be written after the cases are run.
+None. `owl review --score` on the sixteen blind cases: all held.
 
 ## Citations
 
-To be written after the encoding is read.
+The cell's 17 quotes were compared, each with its snapshot at the mirror's pinned commit
+`a36f6f92da52`, with runs of white space taken as one space: all are there, and each supports the
+part of the rule that rests on it.
+
+The cell cites two snapshots that my blind list does not have, and my list has seven that the cell
+does not cite. Each is in `review.toml`. None changes an answer.
 
 ## Classes
 
-To be written after the encoding is read.
+- The seats that the voters fill: the general branch, in each of the three versions.
+- A seat left unfilled, before the Council of State has chosen (Ley 72, article 125; Ley 127,
+  article 211.1): `vacant-seat`.
+- A seat left unfilled that the college fills (Ley 72, article 125 b); Ley 127, article 211.1 b)):
+  `college-after-vote`.
+- A seat vacant during the mandate that the college fills (Ley 72, articles 153 and 154; Ley 127,
+  articles 232 and 235): `college-in-mandate`.
+
+The cell's notes list further classes to which the text gives no different answer. I found no class
+with a different answer and no branch.
 
 ## Mutants
 
-To be written after the run.
+`owl review --mutants` made 8 changes, and all 8 were caught.
+
+## After reading the encoding
+
+No fault found. The cell determines `parts` in no version and for no filling: each is left
+undetermined with a `human` blocker. So my cases, which only rule answers out, all hold without
+testing a determined value, and they would test the cell only if a later amendment or a new topic
+version determined the parts.
+
+That article 204 of Ley 127 does not bring the second round of the municipal delegates into the
+election of deputies is a reading, which the cell's notes name as such. The blocker `majority2019`
+states it. It changes no answer today, since `parts` is undetermined on either reading.
 
 ## Not checked
 
-To be written after the encoding is read.
+- The quotes were compared with the mirror's text, not with the Gazette's files or their scans.
+- The issue that the cell's notes name for the maintainer's agreement was not opened.
+- The cell's searches were not run again in full.
+- The cases pin no formula, no number of seats and no district's magnitude.

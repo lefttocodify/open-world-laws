@@ -11,7 +11,6 @@ commit = "9d90cbd3fa33ba264ecd61e7428230ce56984a06"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -122,3 +121,66 @@ jurisdiction = "CU"
 provision = "goc-2019-735-o60/disposicion-final-tercera"
 version = "2019-07-13"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-154"
+version = "1992-11-02"
+found_by = "author"
+why = "It sends the election for a seat vacant during the mandate to article 96, which bears on the majority the college needs."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-192"
+version = "2019-07-13"
+found_by = "author"
+why = "It has as many candidates nominated as seats, which bears on why no formula of the topic fits."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-110"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "It lets the elector vote for as many candidates as the ballot lists, which is the ballot and changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-15"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "It allows districts in large municipalities, which bears only on how many seats a district elects."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/disposicion-final-unica"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "It puts Ley 72 in force from its publication, which bears on the cell's first day; the cell takes that day and says so in its notes."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-104"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It has the voters elect the deputies as the law sets, and names no formula."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-209"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It leaves the proportion and the procedure to the law, and names no formula."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-22"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It allows districts in large municipalities, which bears only on how many seats a district elects."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-tercera"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It puts Ley 127 in force from its approval, which bears on the first day of the third version; the cell takes that day and says so in its notes."
