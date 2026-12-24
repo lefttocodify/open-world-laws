@@ -1,0 +1,264 @@
+# Review 409 of Cuba's minimum wage cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:labor.minimum-wage"
+assignment = 409
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "4fa0aa3f81b2436e0b54060e10423e35c83d8a77"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-74"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-110"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-113"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/disposicion-final-cuarta"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-14"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-126"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-794-ex69/primero"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-794-ex69/segundo"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-393-o60/primero"
+version = "2026-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-393-o60/segundo"
+version = "2026-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-393-o60/disposicion-final-segunda"
+version = "2026-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-35"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-55"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-248"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-425"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-430"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-446"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-447"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-449"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-especial-decima"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-4"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-9"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-79"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-107"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-224"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-3"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-628-ex13/primero"
+version = "2019-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-628-ex13/segundo"
+version = "2019-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-628-ex13/decimoseptimo"
+version = "2019-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-628-ex13/decimoctavo"
+version = "2019-07-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-28"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-segunda"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-tercera"
+version = "2014-06-28"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-74"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It holds a natural person who employs to the same minimum, so no exception is needed; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-425"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It does the same for a natural person who employs under the Code of 2026; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-87"
+version = "2014-06-18"
+found_by = "author"
+why = "It sets the week between 40 and 44 hours, on which the 40-hour branch rests; the reader did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-220"
+version = "2026-09-25"
+found_by = "author"
+why = "It says the same under the Code of 2026; the reader did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-794-ex69/disposicion-final-segunda"
+version = "2021-01-01"
+found_by = "author"
+why = "It applies Resolution 29 from 1 December 2020; the reader read it and left December 2020 open."
+
+[[mismatches]]
+case = "r409_forty_hours_new"
+statement = "(cell.fire r409_dec2026 { week := .forty, hourly := false, regime := .ordinary }).2.value? = some { rate := { amount := { minor := 321000, currency := \"CUP\" }, per := .month } }"
+date = "2026-12-01"
+facts = "{ week := .forty, hourly := false, regime := .ordinary }"
+expected = "some { rate := { amount := { minor := 321000, currency := \"CUP\" }, per := .month } }"
+answered = "none"
+ending = "withdrawn"
+reason = "The case pinned one reading of an open point. Article 248.2 of Law 189 keeps a full-time wage from falling below the country's minimum, but item Primero of Resolution 14 of 2026 speaks of the minimum of the scale, and the scale has had its own column for 40 hours, with a lower first group. The reader had held the same point open for the days before, and the cell leaves it to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-248"
+version = "2026-09-25"
+language = "es"
