@@ -1,0 +1,267 @@
+# Review 408 of Cuba's annual leave cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:labor.annual-leave"
+assignment = 408
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "4fa0aa3f81b2436e0b54060e10423e35c83d8a77"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-67"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-4"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-74"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-101"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-107"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/disposicion-final-cuarta"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/disposicion-final-sexta"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-3"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-55"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-238"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-243"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-425"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-444"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-446"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-449"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-especial-decima"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-quinta"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-septima"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-9"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-79"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-107"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-224"
+version = "2014-06-18"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-67"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It gives the right to paid annual leave and no length; the cell's notes name it and no branch rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/disposicion-final-sexta"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It dates the Code's coming into force, behind the cell's first day; the cell's notes quote it and take the mirror's day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-425"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It has a natural person who employs apply the Code on leave, so no exception is needed; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-quinta"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It repeals Law 116, behind the change of version; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-septima"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It dates the Code's coming into force, behind the second version's first day; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-72"
+version = "2014-06-18"
+found_by = "author"
+why = "It says who the natural-person employer of article 74 is; the reader read it and listed article 74 alone."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/disposicion-especial-primera"
+version = "2014-06-18"
+found_by = "author"
+why = "It makes the Code's periods calendar days, on which the unit of the seven days rests; the reader took the unit without listing it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-decreto-326/articulo-143"
+version = "2014-06-18"
+found_by = "author"
+why = "It has the two ministries grant reservists their leave, and changes no answer of the fourth final provision."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-108"
+version = "2026-09-25"
+found_by = "author"
+why = "It repeats the rule on reservists, and changes no answer of the tenth special provision."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-447"
+version = "2026-09-25"
+found_by = "author"
+why = "It leaves prisoners' work to a specific rule; the reader read it and listed article 446."
+
+[[mismatches]]
+case = "r408_short_year_old"
+statement = "isPartial (cell.fire r408_in2020 { underElevenMonths := true, partTime := false, keptAtWork := false, regime := .ordinary }).2 = true"
+date = "2020-06-01"
+facts = "{ underElevenMonths := true, partTime := false, keptAtWork := false, regime := .ordinary }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case asked for isPartial, which holds only where a value has a gap. The cell answers undetermined with a human blocker that says the text gives a proportion of the month that no length can be written for, so it states no figure, as the reader's notes held. The fault is the case's."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-101"
+version = "2014-06-18"
+language = "es"
+
+[[mismatches]]
+case = "r408_short_year_new"
+statement = "isPartial (cell.fire r408_dec2026 { underElevenMonths := true, partTime := false, keptAtWork := false, regime := .ordinary }).2 = true"
+date = "2026-12-01"
+facts = "{ underElevenMonths := true, partTime := false, keptAtWork := false, regime := .ordinary }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case asked for isPartial, which holds only where a value has a gap. The cell answers undetermined with a human blocker that says the text gives a proportion of the month that no length can be written for, so it states no figure, as the reader's notes held. The fault is the case's."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-238"
+version = "2026-09-25"
+language = "es"
+
+[[mismatches]]
+case = "r408_part_time_new"
+statement = "isPartial (cell.fire r408_dec2026 { underElevenMonths := false, partTime := true, keptAtWork := false, regime := .ordinary }).2 = true"
+date = "2026-12-01"
+facts = "{ underElevenMonths := false, partTime := true, keptAtWork := false, regime := .ordinary }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case asked for isPartial, which holds only where a value has a gap. The cell answers undetermined with a human blocker that says the text gives a proportion of the month that no length can be written for, so it states no figure, as the reader's notes held. The fault is the case's."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-55"
+version = "2026-09-25"
+language = "es"
