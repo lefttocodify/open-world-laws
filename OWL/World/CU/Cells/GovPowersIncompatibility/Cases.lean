@@ -31,6 +31,9 @@ def lastBefore2019 : Date := { year := 2019, month := 4, day := 9 }
 /-- The first day of the Constitution of 2019. -/
 def firstOf2019 : Date := { year := 2019, month := 4, day := 10 }
 
+/-- A day in August 2019, after the Ley No. 127 and before its bodies are elected. -/
+def august2019 : Date := { year := 2019, month := 8, day := 1 }
+
 /-- The day before the Ley No. 131. -/
 def lastBefore131 : Date := { year := 2020, month := 1, day := 15 }
 
@@ -254,11 +257,49 @@ theorem both_councils_wait_for_the_constitution_of_1976 :
       some (.undetermined [constitution1976]) := by
   and_intros <;> rfl
 
-/-- No office is one of both councils from 10 April 2019, so no branch is left for it. -/
-theorem both_councils_end_with_the_constitution :
-    (cell.fire firstOf2019 { person := .bothCouncils }).1 = "ministers-and-judges" ∧
+/-- Whether those who stayed in both offices after the Constitution of 2019 had to be deputies is
+left to a person, with a gap. -/
+theorem both_councils_go_on_after_the_constitution :
+    (cell.fire firstOf2019 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire firstOf2019 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.determined .allowed [r51, r45]) := by
+      some (.undetermined [held, elected1976]) ∧
+    (cell.fire firstOf2019 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
+      some (.determined .allowed [j62two]) ∧
+    (cell.fire firstOf2019 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
+      some (.determined .barred [j62one, c133]) ∧
+    (cell.fire august2019 { person := .bothCouncils }).1 = "both-councils" ∧
+    (cell.fire august2019 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
+      some (.undetermined [held, elected1976]) ∧
+    (cell.fire august2019 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
+      some (.determined .allowed [j62two]) ∧
+    (cell.fire august2019 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
+      some (.determined .barred [j62one, c133]) ∧
+    (cell.fire lastBefore131 { person := .bothCouncils }).1 = "both-councils" ∧
+    (cell.fire lastBefore131 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
+      some (.undetermined [held, elected1976]) := by
+  and_intros <;> rfl
+
+/-- From 16 January 2020, when the terms for the new bodies had run out, no branch is left for both
+councils. -/
+theorem both_councils_end_with_131 :
+    (cell.fire firstOf131 { person := .bothCouncils }).1 = "ministers-and-judges" ∧
+    (cell.fire firstOf131 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
+      some (.determined .allowed [n88]) ∧
+    (cell.fire firstOf131 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
+      some (.determined .allowed [j62two]) ∧
+    (cell.fire firstOf131 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
+      some (.determined .barred [j62one, c133]) := by
+  and_intros <;> rfl
+
+/-- Any other member of the Government may be a deputy while the old bodies stay. -/
+theorem ordinary_minister_in_august_2019 :
+    (cell.standard august2019).1 = "ministers-and-judges" ∧
+    (cell.standard august2019).2.value?.map (·.ministerInLegislature) =
+      some (.determined .allowed [r51, r45]) ∧
+    (cell.standard august2019).2.value?.map (·.judgeInLegislature) =
+      some (.determined .allowed [j62two]) ∧
+    (cell.standard august2019).2.value?.map (·.judgeInGovernment) =
+      some (.determined .barred [j62one, c133]) := by
   and_intros <;> rfl
 
 /-- The president of the Tribunal Supremo Popular might already be a deputy before the Ley No. 82.

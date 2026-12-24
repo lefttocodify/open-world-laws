@@ -17,7 +17,9 @@ judge's seat in the Assembly is a gap, and a judge's place in the Government is 
 A lay judge is under no ban in any text read. Before 1998 the judges' part waits for the Ley No. 70
 of 1990, but for the president of the Tribunal Supremo Popular, whom the rules of the Assembly name
 among those who may be deputies. Before 10 April 2019 the part of the President of the two councils
-waits for the Constitution of 1976. The mirror holds neither of those two laws.
+waits for the Constitution of 1976. The mirror holds neither of those two laws. Those who stayed in
+both offices after that day, until the bodies of the new Constitution took their place, are left to
+a person, with the same gap.
 -/
 
 namespace OWL.World.CU.Cells.GovPowersIncompatibility
@@ -99,6 +101,24 @@ def m4 : Cite :=
       su Presidente, el Primer Vicepresidente, quien es a la vez el Primer Vicepresidente del \
       Consejo de Estado, los vicepresidentes, los ministros, el Secretario" }
 
+/-- Constitution, article 107: the Consejo de Estado is elected from among the deputies. -/
+def c107 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-107", version := "2019-04-10"
+    language := "es"
+    quote := "La Asamblea Nacional del Poder Popular elige, de entre sus diputados, al Consejo de \
+      Estado" }
+
+/-- Constitution, second transitional provision: the new Consejo de Estado and the first President
+of the Republic are elected after the electoral law. -/
+def c2 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/disposicion-transitoria-segunda"
+    version := "2019-04-10"
+    language := "es"
+    quote := "Luego de aprobada la Ley Electoral, la Asamblea Nacional del Poder Popular, en el \
+      plazo de tres meses, elige de entre sus diputados, a su Presidente, Vicepresidente y \
+      Secretario, a los demás miembros del Consejo de Estado, y al Presidente y Vicepresidente de \
+      la República." }
+
 /-- Constitution, article 133: the Consejo de Ministros is the Government. -/
 def c133 : Cite :=
   { source := "CU", provision := "goc-2019-406-ex5/articulo-133", version := "2019-04-10"
@@ -177,6 +197,14 @@ def constitution1976 : Blocker :=
     the President and the First Vice President of the Consejo de Estado hold the same offices in \
     the Consejo de Ministros, and whether each has to be a deputy while in office"
 
+/-- The Constitution of 1976, under which the holders of both offices in April 2019 had taken them.
+-/
+def elected1976 : Blocker :=
+  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, in \
+    force until 9 April 2019, under which those who still held both offices from 10 April 2019 had \
+    taken them, and which the text mirror does not hold: whether each had to be a deputy to take \
+    the offices, and to keep them"
+
 /-- The law on the courts before the Ley No. 82, which the mirror does not hold. -/
 def law70 : Blocker :=
   .gap "the Ley No. 70 of 12 July 1990, Ley de los Tribunales Populares, which the fifth final \
@@ -191,6 +219,17 @@ def article63 : Blocker :=
     September 2026, when the fifth final provision of the Ley 189/2026 repealed its apartado 1, \
     and which the text mirror records as not held: whether it still lets a magistrate or \
     professional judge be elected a deputy"
+
+/-- Whether those who stayed in both offices after the Constitution of 2019 had to be deputies. -/
+def held : Blocker :=
+  .human c107 "elige, de entre sus diputados, al Consejo de Estado"
+    "Whether the President or the First Vice President of both councils, while still in office \
+    after 10 April 2019, had to be a deputy. On one reading each had to be: the members of the \
+    Consejo de Estado come from among the deputies, by this article and by the electoral laws, \
+    article 10 f) of the Ley No. 72 and then article 11 e) of the Ley No. 127. On the other the \
+    article is about the council that the second transitional provision has the Assembly elect, no \
+    text says what those kept in the old offices had to be, and each might be a deputy as any \
+    member of the Consejo de Ministros."
 
 /-- What a substitute judge may hold between the periods of service. -/
 def sittings : Blocker :=
@@ -216,7 +255,7 @@ def leave : Blocker :=
 /-- Where the law was searched for a rule on a lay judge, and for what. Declared with `abbrev`, so
 that the proofs that an answer rests on something see through the name to the list. -/
 abbrev searches : List String :=
-  ["text mirror, CU at a36f6f9, all 52 norms, every provision and wording: incompatib, simultáne, \
+  ["text mirror, CU at 4946b5e, all 57 norms, every provision and wording: incompatib, simultáne, \
     otro cargo, otros cargos, otro empleo, más de un cargo, dos cargos, doble condición, cargo \
     ejecutivo, cargos administrativos, cargo profesional, pluriempleo, juez, jueces, juez lego, \
     jueces legos, magistrad, diputad, ministr, Primer Ministro, miembros del Consejo de Ministros, \
@@ -371,6 +410,22 @@ def prime2019 : Exception Local Answer :=
           judgeInGovernment := .determined .barred [j62one, c133] }
         [c143, j62two, j62one, c133] }
 
+/-- The President and the First Vice President of the two councils, for as long as they stayed in
+office after the Constitution of 2019 came into force. -/
+def bothCouncils2019 : Exception Local Answer :=
+  { name := "both-councils"
+    summary := "A member of the Government who still holds an office that is also one of the \
+      Consejo de Estado, until the bodies of the Constitution of 2019 take their place: the \
+      President or the First Vice President of both councils."
+    basis := [j62two, j62one, c133, c107, c2, d124, m4]
+    applies := fun _ l => l.person == .bothCouncils
+    outcome := fun _ _ =>
+      .determined
+        { ministerInLegislature := .undetermined [held, elected1976]
+          judgeInLegislature := .determined .allowed [j62two]
+          judgeInGovernment := .determined .barred [j62one, c133] }
+        [j62two, j62one, c133, c107, c2, d124, m4] }
+
 /-- From the Constitution of 2019 until the Ley No. 131. -/
 def since2019 : Rule Local Answer :=
   { inForce :=
@@ -387,7 +442,7 @@ def since2019 : Rule Local Answer :=
               judgeInLegislature := .determined .allowed [j62two]
               judgeInGovernment := .determined .barred [j62one, c133] }
             [r51, r45, j62two, j62one, c133] }
-    exceptions := [prime2019, lay1998, substitute1998] }
+    exceptions := [bothCouncils2019, prime2019, lay1998, substitute1998] }
 
 /-- A lay judge, under the Ley No. 82 and the Ley No. 131. -/
 def lay2020 : Exception Local Answer :=

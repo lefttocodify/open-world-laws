@@ -13,9 +13,10 @@ inductive Person where
   /-- A member of the Consejo de Ministros with no rule of their own, or a professional judge in a
   permanent post. -/
   | ordinary
-  /-- Until 9 April 2019, a member of the Consejo de Ministros whose office is also one of the
-  Consejo de Estado: the President of both councils and, from 13 August 2010, the First Vice
-  President of both. -/
+  /-- A member of the Consejo de Ministros whose office is also one of the Consejo de Estado: the
+  President of both councils and, from 13 August 2010, the First Vice President of both. From 10
+  April 2019 it is one who still holds both offices, until the bodies of the Constitution of 2019
+  take their place. -/
   | bothCouncils
   /-- The Prime Minister, an office of the Constitution of 2019. -/
   | primeMinister
