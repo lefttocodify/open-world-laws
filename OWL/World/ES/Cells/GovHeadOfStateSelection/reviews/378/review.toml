@@ -11,7 +11,6 @@ commit = "1ea86b8ba008354b42af7d74e19ec403f3a15d72"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -62,3 +61,52 @@ jurisdiction = "ES"
 provision = "boe-a-1978-31229/disposicion-final"
 version = "1978-12-29"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-1"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 1.3 makes the parliamentary Monarchy the political form of the State and does not say how the King comes to the Crown, so the rule does not rest on it."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-59"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 59 sets up the Regency, which paragraph 5 has exercised in the King's name, so it chooses no head of state and does not bear on the rule."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-61"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 61.1 has the King proclaimed before the Cortes Generales and gives them no approval of the successor, so it changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-66"
+version = "1978-12-29"
+found_by = "author"
+why = "The cell cites article 66.2 to show that the Cortes Generales are the legislature it delegates to. It bears on naming that body; this reading had set article 66 aside as saying nothing on how the King is chosen."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/articulo-74"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "Article 74.1 has the Chambers sit jointly for the powers Title II gives the Cortes Generales, which bears on how they would act under article 57.3 and not on the answer, which leaves the matter to them."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-derogatoria"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It repeals the 1947 law on the succession to the headship of the State, so no earlier rule stands beside article 57; it sets no rule of its own."
+
+[[unmatched]]
+jurisdiction = "ES"
+provision = "boe-a-1978-31229/disposicion-final"
+version = "1978-12-29"
+found_by = "reviewer"
+why = "It brings the Constitution into force on the day of its publication, which is the cell's first day; the cell takes that day from the snapshots' version and cites no text for it."

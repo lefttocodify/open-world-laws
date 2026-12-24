@@ -88,3 +88,67 @@ for the standard question and for the extinct lines.
 
 The consolidated text is for information and is not the authentic text. Ley Orgánica 3/2014 and
 any other organic law under article 57.5 were not read.
+
+## After reading the encoding
+
+Everything above was written and committed with the provisions and the nine cases before the
+cell's `Encoding.lean`, `Cases.lean` and `NOTES.md`, or the earlier review, were opened. What
+follows was written after. All nine cases held on their first run. Where every case holds the
+skill asks for two commits, so the blind commit stays in the history.
+
+## Mismatches
+
+None.
+
+## Citations
+
+The cell has five citations, `a56`, `a57`, `a57order`, `a57extinct` and `a66`. Each quote occurs
+once, word for word, in its snapshot at the pinned commit, each snapshot is `in-force`, and each
+is the only wording the mirror holds of its article.
+
+- `a56` (56.1) shows that the King is the head of state, which the general branch rests on.
+- `a57` (57.1, first sentence) supports `hereditary`, and with it nomination and vetting not
+  applicable.
+- `a57order` (57.1, second sentence) supports that the order of succession settles who reigns.
+- `a57extinct` (57.3, whole) supports the exception `lines-extinct` and its delegation.
+- `a66` (66.2) supports naming the Cortes Generales as the legislature.
+
+## Classes and their branches
+
+- Every line called by law extinct (57.3): the exception `lines-extinct`, on `extinct`. It
+  delegates the whole answer to the legislature, which is this reading of the text too.
+- An abdication, a renunciation or a doubt in the order of succession (57.5): the text gives the
+  class no different answer to how the holder is chosen. The general branch, `hereditary-crown`.
+- A person excluded for a forbidden marriage (57.4), and a Regency (59): the text gives no
+  different answer. The general branch, `hereditary-crown`.
+
+The searches over the whole of `ES` at the current pin found no further class.
+
+## The cell's notes
+
+These change no answer, so this reading asks for no amendment for them.
+
+- The notes have no "Classes" section, which the form in `docs/cells.md` now asks for. The one
+  exception, `lines-extinct`, would be its line for article 57.3.
+- "Searches" records one search, of the Constitution alone at `f0969ee`, and "Left to a person"
+  says that the mirror holds only the Constitution for Spain. The mirror at the current pin holds
+  many other Spanish norms. The searches above covered them and found none that says how the King
+  comes to the Crown.
+
+## The earlier review
+
+Review 64, a dual-model reading, was opened only after the cases had been scored. It reads the
+same articles the same way, and lists the same provisions as this reading does plus article 66.
+
+## The mutation check
+
+`owl review --mutants` made two changes, and the cases caught both: the condition of
+`lines-extinct` negated (article 57.3 speaks only once every line is extinct), and the cell's
+first day moved a day later (the final provision puts it on the day of publication).
+
+## Not checked, added after reading
+
+- The day of publication itself: the final provision gives no date, and 29 December 1978 is the
+  mirror's.
+- The reading was done with Claude Sonnet 5.6, and review 64 says the cell was written with
+  Claude Opus 5.5: agreement between models of one family is weaker than between two families.
