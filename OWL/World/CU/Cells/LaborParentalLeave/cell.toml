@@ -1,0 +1,9 @@
+# Cuba's parental-leave cell. Decreto-Ley 56/2021, as Decretos-Leyes 71/2023 and 84/2024 change
+# it, and the Código de Trabajo of 2026. It takes the minimum wage from Cuba's cell as a fact.
+schema = "cell-toml/1"
+id = "CU:labor.parental-leave"
+topic = "labor.parental-leave"
+topic_version = 1
+covers_from = "2021-12-14"
+languages = ["es"]
+needs = ["cell:CU:labor.minimum-wage"]
