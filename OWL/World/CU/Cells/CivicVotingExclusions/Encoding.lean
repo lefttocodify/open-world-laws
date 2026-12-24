@@ -15,8 +15,10 @@ hold the Penal Code of 1987. From 13 July 2019 the Ley 127/2019 repeats the thre
 Constitution and names no prisoner, so until 28 November 2022 the whole answer waits for that Code.
 
 From 29 November 2022 the Penal Code, Ley 151/2022, attaches the loss of the vote to every sentence
-of imprisonment, for the same time, and lets a court add it to some other sentences. For an offence
-committed before, the earlier Code can still apply, and that class stays a gap.
+of imprisonment, for the same time, and lets a court add it to some other sentences. So a person
+sentenced to imprisonment who is out of prison is left out too, unless a court suspends the loss:
+the cell lists them as a group of their own, in both determined versions. For an offence committed
+before, the earlier Code can still apply, and that class stays a gap.
 
 A citizen without two years of effective residence before the election has no vote. Whether a
 citizen who lives abroad still has that residence turns on presence or on acts that show a will to
@@ -243,6 +245,17 @@ def nonresident : Group :=
 def subsidiary : Group :=
   .other "los que se encuentren cumpliendo una sanción subsidiaria de la privación de libertad"
 
+/-- Those whom article 7 b) of the Ley No. 72 leaves out though they are out of prison. -/
+def released2019 : Group :=
+  .other "los sancionados a privación de libertad que se encuentren disfrutando de libertad \
+    condicional, licencia extrapenal o gozando de pase"
+
+/-- Those to whose sentence article 42.3 of the Ley 151/2022 always joins the loss of the vote, and
+who are at liberty, as article 42.4 says. -/
+def released2022 : Group :=
+  .other "los sancionados a privación de libertad o trabajo correccional con internamiento que \
+    estén en libertad"
+
 /-- Every kind on the checklist until 12 July 2019. -/
 def conditions2019 : Kind → Accounted
   | .prisoners => .found .narrows [l7b]
@@ -284,6 +297,8 @@ def fromConstitution : Rule Local Answer :=
                 .determined
                   { groups :=
                       [{ group := .prisoners, condition := .undetermined [disqualified, code1987] },
+                       { group := released2019,
+                         condition := .undetermined [disqualified, code1987] },
                        { group := subsidiary, condition := .undetermined [disqualified, code1987] },
                        { group := .convicted, condition := .determined .byCourt [c205b, l7ch] },
                        { group := .underGuardianship,
@@ -332,10 +347,12 @@ def fromPenalCode : Rule Local Answer :=
                       [{ group := .prisoners,
                          condition :=
                            .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
+                       { group := released2022,
+                         condition :=
+                           .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
                        { group := .convicted,
                          condition :=
-                           .determined .byCourt
-                             [c205b, e8b, p42loss, p42may, p42always, p42lift] },
+                           .determined .byCourt [c205b, e8b, p42loss, p42may, p42lift] },
                        { group := .underGuardianship,
                          condition := .determined .all [c205a, e8a] },
                        { group := .abroad, condition := .undetermined [residence] },

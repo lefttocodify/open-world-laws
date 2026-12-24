@@ -24,15 +24,18 @@ theorem the_vote_is_qualified_from_10_april_2019 :
   and_intros <;> rfl
 
 /-- Until 12 July 2019 the groups left out are those of article 7 of the Ley No. 72, with those who
-lack the residence. Whether everyone sentenced to imprisonment, or to a sentence in its place, is
-"judicially disqualified" is left open, and so is who lives abroad and is still a permanent
-resident. -/
-theorem six_groups_until_12_july_2019 :
+lack the residence. Whether everyone sentenced to imprisonment, in prison or out of it, or to a
+sentence in its place, is "judicially disqualified" is left open, and so is who lives abroad and is
+still a permanent resident. -/
+theorem seven_groups_until_12_july_2019 :
     (cell.standard { year := 2019, month := 7, day := 12 }).1 = "citizens-over-sixteen" ∧
     (cell.standard { year := 2019, month := 7, day := 12 }).2.value?.map (·.effective.value?) =
       some (some
         { groups :=
             [{ group := .prisoners, condition := .undetermined [disqualified, code1987] },
+             { group := .other "los sancionados a privación de libertad que se encuentren \
+                 disfrutando de libertad condicional, licencia extrapenal o gozando de pase",
+               condition := .undetermined [disqualified, code1987] },
              { group := .other "los que se encuentren cumpliendo una sanción subsidiaria de la \
                  privación de libertad",
                condition := .undetermined [disqualified, code1987] },
@@ -53,10 +56,11 @@ theorem the_code_of_1987_is_a_gap_until_28_november_2022 :
       ("citizens-over-sixteen", .undetermined [code1987]) := by
   and_intros <;> rfl
 
-/-- From 29 November 2022 every prisoner is left out, the other convicted only by a court, everyone
+/-- From 29 November 2022 every prisoner is left out, and everyone sentenced to imprisonment who is
+at liberty, since the loss comes with the sentence; the other convicted only by a court, everyone
 whose capacity a court restricted, and everyone without the residence. A citizen who lives abroad is
 left out unless a person finds effective residence. -/
-theorem five_groups_from_29_november_2022 :
+theorem six_groups_from_29_november_2022 :
     (cell.standard { year := 2022, month := 11, day := 29 }).1 = "citizens-over-sixteen" ∧
     (cell.standard { year := 2022, month := 11, day := 29 }).2.value?.map (·.headline) =
       some (.determined .qualified [c205]) ∧
@@ -67,9 +71,11 @@ theorem five_groups_from_29_november_2022 :
         { groups :=
             [{ group := .prisoners,
                condition := .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
+             { group := .other "los sancionados a privación de libertad o trabajo correccional con \
+                 internamiento que estén en libertad",
+               condition := .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
              { group := .convicted,
-               condition :=
-                 .determined .byCourt [c205b, e8b, p42loss, p42may, p42always, p42lift] },
+               condition := .determined .byCourt [c205b, e8b, p42loss, p42may, p42lift] },
              { group := .underGuardianship, condition := .determined .all [c205a, e8a] },
              { group := .abroad, condition := .undetermined [residence] },
              { group := .other "los que no cumplan con los requisitos de residencia en el país \
