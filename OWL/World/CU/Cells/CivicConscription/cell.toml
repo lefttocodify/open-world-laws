@@ -1,0 +1,8 @@
+# Cuba's conscription cell. Ley 75/1994, articles 65 and 67, and Decreto-Ley 224/2001.
+schema = "cell-toml/1"
+id = "CU:civic.conscription"
+topic = "civic.conscription"
+topic_version = 1
+covers_from = "1995-02-24"
+languages = ["es"]
+needs = []
