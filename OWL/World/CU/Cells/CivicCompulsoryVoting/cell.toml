@@ -1,0 +1,8 @@
+# Cuba's compulsory voting cell. The Constitution of 2019, articles 204 and 205.
+schema = "cell-toml/1"
+id = "CU:civic.compulsory-voting"
+topic = "civic.compulsory-voting"
+topic_version = 1
+covers_from = "2019-04-10"
+languages = ["es"]
+needs = []
