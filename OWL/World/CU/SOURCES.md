@@ -50,7 +50,7 @@ The pinned mirror accepts the licence id `cu-ley-154-2022-art-9` for this reuse 
 
 ## Instruments the cells rely on
 
-The pinned mirror holds forty-eight Cuban instruments. The issue references above document the publisher’s formats for future imports. [Pinned manifest](https://github.com/lefttocodify/open-world-texts/blob/a6b3a6371a1742780aa24cda945015898a2bb490/manifest.json)
+The pinned mirror holds fifty Cuban instruments. The issue references above document the publisher’s formats for future imports. [Pinned manifest](https://github.com/lefttocodify/open-world-texts/blob/4c36870364f669df022fbe1927048ae0d182fcb3/manifest.json)
 
 | Instrument | Id in the mirror | Rank | In force from |
 | --- | --- | --- | --- |
@@ -59,12 +59,14 @@ The pinned mirror holds forty-eight Cuban instruments. The issue references abov
 | Reglamento de la Asamblea Nacional del Poder Popular of 1996; repealed from 16 January 2020 | `go-1996-o48-reglamento-p758` | regulation | 27 December 1996 |
 | Ley 82/1997, De los Tribunales Populares; repealed from 1 January 2022 | `go-1997-ex8-ley-82` | statute | 1 January 1998 |
 | Ley 83/1997, De la Fiscalía General de la República; repealed from 10 May 2023 | `go-1997-ex8-ley-83` | statute | 1 January 1998 |
+| Ley 89/1999, on the recall of those elected to the people’s power; repealed from 23 December 2020 | `go-1999-o62-ley-89` | statute | 23 September 1999 |
 | Decreto-Ley 195/1999, on the choice and election of lay judges; repealed from 1 January 2022 | `go-1999-o52-decreto-ley-195` | decree | 25 December 1999 |
 | Decreto-Ley 224/2001, Del Servicio Militar | `go-2001-o75-decreto-ley-224` | decree | 25 October 2001 |
 | Decreto-Ley 248/2007, on identity papers and the register of electors | `go-2007-ex32-decreto-ley-248` | decree | 2 July 2007, its publication; it states no day |
 | Ley 105/2008, de Seguridad Social | `go-2009-ex4-ley-105` | statute | 22 January 2009 |
 | Decreto 283/2009, Reglamento de la Ley de Seguridad Social | `go-2009-ex13-decreto-283` | regulation | 24 April 2009, its publication; it states no day |
 | Ley 107/2009, De la Contraloría General de la República; repealed from 30 May 2023 | `go-2009-ex29-ley-107` | statute | 1 August 2009 |
+| Decreto-Ley 272/2010, on the Council of Ministers; repealed from 22 January 2021 | `go-2010-o33-decreto-ley-272` | decree | 13 August 2010 |
 | Ley 113/2012, Del Sistema Tributario | `go-2012-o53-ley-113` | statute | 1 January 2013 |
 | Ley 116/2013, Código de Trabajo; repealed from 25 September 2026 | `go-2014-ex29-ley-116` | statute | 18 June 2014 |
 | Decreto 326/2014, Reglamento del Código de Trabajo; repealed from 25 September 2026 | `go-2014-ex29-decreto-326` | regulation | 18 June 2014 |
@@ -107,14 +109,14 @@ The mirror holds the Constitution as the Gazette first published it on 10 April 
 
 Article 127, on the requirements to be President of the Republic, is held in two wordings: that of the 2019 issue, from 10 April 2019, and the one that the reform law prints, from 18 July 2025. That law, `GOC-2025-418-EX56`, in the Gaceta Oficial No. 56 Extraordinaria of 16 September 2025, took out the article’s second paragraph, which set an age limit of sixty years to be elected for a first term. Its first final provision puts it in force from its approval, on 18 July 2025. The mirror holds the law’s one article and its two final provisions, taken by hand from Common Crawl’s capture of the issue’s PDF. [Article 127 from 18 July 2025 in the mirror](https://github.com/lefttocodify/open-world-texts/blob/73bd99dad123dbd89fe7a1c2d86afb477cf11186/CU/goc-2019-406-ex5/articulo-127%402025-07-18.es.md), [Reform law in the mirror](https://github.com/lefttocodify/open-world-texts/tree/73bd99dad123dbd89fe7a1c2d86afb477cf11186/CU/goc-2025-418-ex56), [Archived page of issue 56](https://web.archive.org/web/20250917162613/https://www.gacetaoficial.gob.cu/es/gaceta-oficial-no-56-extraordinaria-de-2025)
 
-The mirror holds the other forty-six whole, as the Gazette first published them, each taken by hand from a web archive’s capture of the issue’s file. The wordings that Decreto-Ley 140 gives Ley 105 and Decreto 186 gives Decreto 283, described below, are the exceptions. The description of each import says how its day in force was settled, which later changes were looked for, and what was not checked. Where a later norm prints a provision’s new wording whole, the mirror holds that wording too, from its own day: in Decreto-Ley 56, by Decretos-Leyes 71 and 84; in Decreto-Ley 21, by Decreto-Ley 107/2025; in Ley 134, by Ley 186/2026; in Decreto 326, article 78, by Decreto 50/2021 and Decreto 149/2026; in Ley 118, articles 29, 30 and 31, by Decreto-Ley 128/2026; and in Ley 105, by Decreto-Ley 36/2021, articles 18 and 32, and by Decreto-Ley 140/2026, articles 3, 4, 5, 7, 8, 11 and 93. Decreto 283 and Ley 113 have the most, by the norms listed here:
+The mirror holds the other forty-eight whole, as the Gazette first published them, each taken by hand from a web archive’s capture of the issue’s file. The wordings that Decreto-Ley 140 gives Ley 105 and Decreto 186 gives Decreto 283, described below, are the exceptions. The description of each import says how its day in force was settled, which later changes were looked for, and what was not checked. Where a later norm prints a provision’s new wording whole, the mirror holds that wording too, from its own day: in Decreto-Ley 56, by Decretos-Leyes 71 and 84; in Decreto-Ley 21, by Decreto-Ley 107/2025; in Ley 134, by Ley 186/2026; in Decreto 326, article 78, by Decreto 50/2021 and Decreto 149/2026; in Ley 118, articles 29, 30 and 31, by Decreto-Ley 128/2026; and in Ley 105, by Decreto-Ley 36/2021, articles 18 and 32, and by Decreto-Ley 140/2026, articles 3, 4, 5, 7, 8, 11 and 93. Decreto 283 and Ley 113 have the most, by the norms listed here:
 
 - **Decreto 283**: by Decreto 25/2020, article 3 and Title III, from 1 January 2021; by Decreto 39/2021, articles 33 and 40; by Decreto 99/2023, article 195; and by Decreto 186/2026, articles 195, 216 and 217 and two new special provisions.
 - **Ley 113**: by Decretos-Leyes 333/2015, 343/2016, 354/2018, 385/2019, 21/2020, 49/2021, 93/2024 and 107/2025, and by Leyes 181/2025 and 187/2026. The import’s description gives the articles and the first day of each. The first final provision of Decreto-Ley 93 also repeals Decretos-Leyes 354 and 49 whole, which changes no text or marker, because Decreto-Ley 93 itself replaces or ends every wording of theirs that still stood, and articles 66 and 235 stay repealed. [Import of Ley 113](https://github.com/lefttocodify/open-world-texts/pull/177)
 
-[Cuba’s norms in the mirror](https://github.com/lefttocodify/open-world-texts/tree/a6b3a6371a1742780aa24cda945015898a2bb490/CU)
+[Cuba’s norms in the mirror](https://github.com/lefttocodify/open-world-texts/tree/4c36870364f669df022fbe1927048ae0d182fcb3/CU)
 
-The issues that published Ley 72, Ley 75, the Reglamento of 1996, Ley 82, Ley 83, Decreto-Ley 195 and Decreto-Ley 224 are scans, and the text layer of such a file is not the text. The mirror’s texts of these seven were read twice from the page images, by agents only, and their `tier` is `official-transcribed`. The snapshots of Ley 72, the Reglamento of 1996, Ley 82, Ley 83 and Decreto-Ley 195 say `in-force`, but the norm entries give the true state, `repealed`. [Import of Ley 75](https://github.com/lefttocodify/open-world-texts/pull/179), [Import of Ley 72 and Decreto-Ley 248](https://github.com/lefttocodify/open-world-texts/pull/182), [Import of the Reglamento of 1996](https://github.com/lefttocodify/open-world-texts/pull/183), [Import of Ley 82 and Ley 83](https://github.com/lefttocodify/open-world-texts/pull/195), [Import of Decreto-Ley 195](https://github.com/lefttocodify/open-world-texts/pull/196)
+The issues that published Ley 72, Ley 75, the Reglamento of 1996, Ley 82, Ley 83, Ley 89, Decreto-Ley 195 and Decreto-Ley 224 are scans, and the text layer of such a file is not the text. The mirror’s texts of these eight were read twice from the page images, by agents only, and their `tier` is `official-transcribed`. The snapshots of Ley 72, the Reglamento of 1996, Ley 82, Ley 83 and Decreto-Ley 195 say `in-force`, but the norm entries give the true state, `repealed`. [Import of Ley 75](https://github.com/lefttocodify/open-world-texts/pull/179), [Import of Ley 72 and Decreto-Ley 248](https://github.com/lefttocodify/open-world-texts/pull/182), [Import of the Reglamento of 1996](https://github.com/lefttocodify/open-world-texts/pull/183), [Import of Ley 82 and Ley 83](https://github.com/lefttocodify/open-world-texts/pull/195), [Import of Decreto-Ley 195](https://github.com/lefttocodify/open-world-texts/pull/196), [Import of Ley 89](https://github.com/lefttocodify/open-world-texts/pull/198)
 
 A correction of errors in the Gaceta Oficial No. 10 Ordinaria of 16 February 1998 corrects articles 20, 24 and 45 and the first final provision of Ley 83. The mirror holds these four from that day, as the first print with the correction’s replacements put in. The Gazette printed no such text in one piece. From 1 January 1998 to 15 February 1998 they have a marker and no wording. [Import of Ley 82 and Ley 83](https://github.com/lefttocodify/open-world-texts/pull/195)
 
@@ -131,6 +133,7 @@ Where a later norm changes or ends a provision and prints no whole wording of it
 | Ley 82 | All | 1 January 2022 | Ley 140, which repeals it |
 | Ley 83 | Articles 20, 24 and 45, and the first final provision, until their wording of 16 February 1998 | 1 January 1998 | The correction of errors of 1998 |
 | Ley 83 | All | 10 May 2023 | Ley 160, which repeals it |
+| Ley 89 | All | 23 December 2020 | Ley 135, which repeals it |
 | Decreto-Ley 195 | All | 1 January 2022 | Ley 140, which repeals it |
 | Decreto-Ley 248 | Articles 10 to 20 | 13 July 2019 | Ley 127, which repeals them |
 | Ley 105 | Article 7 | 18 June 2014 | Ley 116, the Labour Code of 2013 |
@@ -143,6 +146,7 @@ Where a later norm changes or ends a provision and prints no whole wording of it
 | Decreto 283 | Articles 45 to 53 | 7 May 2021 | Decreto 39/2021, which repeals them |
 | Decreto 283 | Article 193 | 4 January 2024 | Decreto 99/2023 |
 | Ley 107 | All | 30 May 2023 | Ley 158, which repeals it |
+| Decreto-Ley 272 | All | 22 January 2021 | Ley 134, which repeals it |
 | Ley 113 | Annex 4, until its wording of 1 January 2021 | 16 October 2014 | Resolución 424/2014 |
 | Ley 113 | Articles 329 and 331 | 3 November 2015 | Decreto-Ley 333/2015 |
 | Ley 113 | Article 235 | 7 December 2018 | Decreto-Ley 354/2018, which repeals it |
