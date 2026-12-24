@@ -5,7 +5,7 @@ cell = "CU:labor.annual-leave"
 assignment = 408
 kind = "cross-read"
 model = "Claude Code (Claude Sonnet 5.6)"
-commit = "4fa0aa3f81b2436e0b54060e10423e35c83d8a77"
+commit = "324bdb4a7f3a16fa941c2be5ea2fb6b638fec72a"
 # The three lists start empty. To fill one, delete its line below and write a table for
 # each item at the end of the file, as tools/schemas/examples/review.toml does: each
 # provision your own search found, written before you open the cell's Encoding.lean,
@@ -145,6 +145,48 @@ provision = "go-2014-ex29-decreto-326/articulo-224"
 version = "2014-06-18"
 language = "es"
 
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-28"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-32"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-segunda"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-tercera"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-8"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-7"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-429"
+version = "2026-09-25"
+language = "es"
+
 [[unmatched]]
 jurisdiction = "CU"
 provision = "goc-2019-406-ex5/articulo-67"
@@ -214,6 +256,48 @@ provision = "goc-2026-540-o78/articulo-447"
 version = "2026-09-25"
 found_by = "author"
 why = "It leaves prisoners' work to a specific rule; the reader read it and listed article 446."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-32"
+version = "2014-06-28"
+found_by = "reviewer"
+why = "It lets an Authorisation set special labour rules by exception and states no leave; the cell's notes say the same and make no class."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-segunda"
+version = "2014-06-28"
+found_by = "reviewer"
+why = "It repeals Law 77, the law of investment before the first version's end; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-tercera"
+version = "2014-06-28"
+found_by = "reviewer"
+why = "It dates Law 118 from its approval, behind the version that starts on 28 June; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-8"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It applies the Code to foreign investment with adaptations and states no leave; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-7"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It keeps the workers' rights against the adaptations of foreign investment; the cell's notes rest the month of the posts on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-429"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "It leaves the adaptations of foreign investment to specific rules and states no leave; the cell's notes say so."
 
 [[mismatches]]
 case = "r408_short_year_old"
