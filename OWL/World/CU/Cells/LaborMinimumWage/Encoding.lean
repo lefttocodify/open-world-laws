@@ -11,7 +11,7 @@ pesos where the wage is earned by an hourly rate. From 18 June 2014 to 30 Novemb
 is a gap.
 
 The classes are part-time work, a week of 40 hours, pay by an hourly rate and the workers of the two
-armed ministries; until 24 September 2026, temporary residents; and, from Ley 189/2026, graduates of
+armed ministries; the foreigners whom each code leaves out; and, from Ley 189/2026, graduates of
 special education on a shorter day, foreign investment, prisoners and seafarers with foreign
 shipowners.
 -/
@@ -85,7 +85,14 @@ def permit2014 : Cite :=
       obligados a obtener el permiso de trabajo para realizar cualquier labor, en cumplimiento \
       de las disposiciones contenidas al respecto en el Reglamento de este Código." }
 
-/-- Decreto 326/2014, article 107: who may employ them, with that permit. -/
+/-- Decreto 326/2014, article 224 a): the foreigners who need it are all but permanent residents. -/
+def unpermitted2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-decreto-326/articulo-224"
+    version := "2014-06-18", language := "es"
+    quote := "a extranjeros no residentes permanentes en Cuba sin poseer el Permiso de Trabajo o \
+      la autorización excepcional prevista en la ley a esos efectos" }
+
+/-- Decreto 326/2014, article 107: who may employ temporary residents, with the permit. -/
 def employ2014 : Cite :=
   { source := "CU", provision := "go-2014-ex29-decreto-326/articulo-107"
     version := "2014-06-18", language := "es"
@@ -151,6 +158,21 @@ def effect2026 : Cite :=
     language := "es"
     quote := "La presente Resolución surte efectos a partir del primero de julio de 2026 con \
       los pagos de salarios que se efectúan en el mes de agosto de 2026." }
+
+/-- Ley 189/2026, article 3.1: the Code applies to Cuban workers. -/
+def scope2026 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-3"
+    version := "2026-09-25", language := "es"
+    quote := "Este Código se aplica a las relaciones de trabajo individuales que se establecen \
+      entre empleadores radicados en el territorio nacional y trabajadoras cubanas" }
+
+/-- Ley 189/2026, article 3.2: the foreigners to whom it applies, by five classifications. -/
+def listed2026 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-3"
+    version := "2026-09-25", language := "es"
+    quote := "Es aplicable a los extranjeros bajo la clasificación migratoria de residente \
+      permanente, provisional, temporal, de inmobiliaria y humanitario, según lo previsto en la \
+      legislación migratoria." }
 
 /-- Ley 189/2026, article 248.1: the Council of Ministers fixes the minimum wage each year. -/
 def fixes2026 : Cite :=
@@ -272,17 +294,18 @@ def scaleGap2026 : Blocker :=
     sector, which the text mirror does not hold, and the wording from that day of item Segundo of \
     Resolución 29/2020 (GOC-2020-794-EX69), for the other employers, which it records as not held"
 
-/-- Until 24 September 2026: whether the minimum reaches temporary residents. -/
+/-- Until 24 September 2026: whether the minimum reaches those who are not permanent residents. -/
 def residentScope : Blocker :=
   .human worker2014
     "persona natural cubana o extranjera residente permanente en el territorio nacional"
-    "Whether the minimum wage reaches a foreigner or stateless person who is a temporary resident \
-    and works with a permit. On one reading it does: article 113 of Ley 116/2013 and item Primero \
-    of Resolución 29/2020 speak of the minimum wage of the country, and Resolución 14/2026 of the \
-    minimum of the country's scale, with no word on residence, so it is owed to everyone who works \
-    there. On the other it does not: the right to the minimum is the one that article 110 gives to \
-    the workers, whom article 9 a) defines as Cubans and permanent residents, and article 4 limits \
-    the Code to them, so no text read gives it to a temporary resident."
+    "Whether the minimum wage reaches a foreigner or stateless person who is not a permanent \
+    resident in Cuba, with or without a work permit. On one reading it does: article 113 of \
+    Ley 116/2013 and item Primero of Resolución 29/2020 speak of the minimum wage of the \
+    country, and Resolución 14/2026 of the minimum of the country's scale, with no word on \
+    residence, so it is owed to everyone who works there. On the other it does not: the right \
+    to the minimum is the one that article 110 gives to the workers, whom article 9 a) defines \
+    as Cubans and permanent residents, and article 4 limits the Code to them, so no text read \
+    gives it to these persons."
 
 /-- The two ministries' rules on wages, under Ley 116/2013. -/
 def armedGap2014 : Blocker :=
@@ -290,6 +313,18 @@ def armedGap2014 : Blocker :=
     Ministerio del Interior approve for the military and for their civilian workers, under the \
     fourth final provision of Ley 116/2013, which the text mirror does not hold: whether they set \
     a minimum wage other than the country's"
+
+/-- From 25 September 2026: whether the minimum reaches foreigners whom the Code does not list. -/
+def unlistedScope : Blocker :=
+  .human listed2026
+    "extranjeros bajo la clasificación migratoria de residente permanente, provisional, temporal, \
+    de inmobiliaria y humanitario"
+    "Whether the minimum wage reaches a foreigner or stateless person whose migratory \
+    classification is none of the five that article 3.2 of Ley 189/2026 lists. On one reading it \
+    does: Resolución 14/2026 sets the minimum of the country's scale, with no word on residence, \
+    so it is owed to everyone who works there. On the other it does not: the right to the minimum \
+    is the one that article 248.2 gives to the working person, and article 3 applies the Code to \
+    Cubans and to foreigners under those five, so no text read gives it to the others."
 
 /-- The two ministries' rules on wages, under Ley 189/2026. -/
 def armedGap2026 : Blocker :=
@@ -361,7 +396,7 @@ def partTime2014 : Exception Local Answer :=
     basis := [partial2014, assessed2014]
     applies := fun _ l =>
       (l.week == .partTime || l.week == .assessed) && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .temporaryResident)
+        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner)
     outcome := fun _ _ => .undetermined [share2014, earlier] }
 
 /-- Part-time work at 2100 pesos a month for the whole time. -/
@@ -372,7 +407,7 @@ def partTime2020 : Exception Local Answer :=
     basis := [partial2014, assessed2014, rate2020]
     applies := fun _ l =>
       (l.week == .partTime || l.week == .assessed) && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .temporaryResident)
+        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner)
     outcome := fun _ _ => .undetermined [share2014] }
 
 /-- Part-time work at 3210 pesos a month for the whole time, under Ley 116/2013. -/
@@ -383,7 +418,7 @@ def partTime2026 : Exception Local Answer :=
     basis := [partial2014, assessed2014, rate2026]
     applies := fun _ l =>
       (l.week == .partTime || l.week == .assessed) && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .temporaryResident)
+        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner)
     outcome := fun _ _ => .undetermined [share2014] }
 
 /-- Part-time work under Ley 189/2026. -/
@@ -392,7 +427,7 @@ def partTimeNow : Exception Local Answer :=
     summary := "The agreed day and week are shorter than the full ones."
     basis := [partial2026, hours2026, rate2026]
     applies := fun _ l =>
-      l.week == .partTime && (l.regime == .ordinary || l.regime == .temporaryResident)
+      l.week == .partTime && (l.regime == .ordinary || l.regime == .notPermanentResident)
     outcome := fun _ _ => .undetermined [share2026] }
 
 /-- A week of 40 hours while the mirror holds the scale. -/
@@ -401,7 +436,8 @@ def fortyHours2020 : Exception Local Answer :=
     summary := "The full working week is 40 hours."
     basis := [rate2020, scale2020, group2014, full2014, week2014]
     applies := fun _ l =>
-      l.week == .forty && !(l.regime == .armedInstitutions) && !(l.regime == .temporaryResident)
+      l.week == .forty && !(l.regime == .armedInstitutions) &&
+        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner)
     outcome := fun _ _ => .undetermined [forty2020] }
 
 /-- A week of 40 hours from 16 September 2021 to 30 June 2026. -/
@@ -410,7 +446,8 @@ def fortyHours2021 : Exception Local Answer :=
     summary := "The full working week is 40 hours."
     basis := [rate2020, group2014, full2014, week2014]
     applies := fun _ l =>
-      l.week == .forty && !(l.regime == .armedInstitutions) && !(l.regime == .temporaryResident)
+      l.week == .forty && !(l.regime == .armedInstitutions) &&
+        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner)
     outcome := fun _ _ => .undetermined [forty2021, scaleGap2021] }
 
 /-- A week of 40 hours from 1 July to 24 September 2026. -/
@@ -419,7 +456,8 @@ def fortyHours2026 : Exception Local Answer :=
     summary := "The full working week is 40 hours."
     basis := [rate2026, group2014, full2014, week2014]
     applies := fun _ l =>
-      l.week == .forty && !(l.regime == .armedInstitutions) && !(l.regime == .temporaryResident)
+      l.week == .forty && !(l.regime == .armedInstitutions) &&
+        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner)
     outcome := fun _ _ => .undetermined [forty2021, scaleGap2026] }
 
 /-- A week of 40 hours under Ley 189/2026. -/
@@ -428,7 +466,7 @@ def fortyHoursNow : Exception Local Answer :=
     summary := "The full working week is 40 hours."
     basis := [rate2026, full2026, week2026]
     applies := fun _ l =>
-      l.week == .forty && (l.regime == .ordinary || l.regime == .temporaryResident)
+      l.week == .forty && (l.regime == .ordinary || l.regime == .notPermanentResident)
     outcome := fun _ _ => .undetermined [fortyNow, scaleGap2026] }
 
 /-- Pay by an hourly rate, from 1 July to 24 September 2026: 16.84 pesos an hour. -/
@@ -437,7 +475,8 @@ def hourlyRate2026 : Exception Local Answer :=
     summary := "The wage is earned by an hourly rate."
     basis := [hourly2026, effect2026]
     applies := fun _ l =>
-      l.hourly && !(l.regime == .armedInstitutions) && !(l.regime == .temporaryResident)
+      l.hourly && !(l.regime == .armedInstitutions) &&
+        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner)
     outcome := fun _ _ =>
       .determined { rate := { amount := { minor := 1684, currency := "CUP" }, per := .hour } }
         [hourly2026] }
@@ -448,7 +487,7 @@ def hourlyRateNow : Exception Local Answer :=
     summary := "The wage is earned by an hourly rate."
     basis := [hourly2026]
     applies := fun _ l =>
-      l.hourly && (l.regime == .ordinary || l.regime == .temporaryResident)
+      l.hourly && (l.regime == .ordinary || l.regime == .notPermanentResident)
     outcome := fun _ _ =>
       .determined { rate := { amount := { minor := 1684, currency := "CUP" }, per := .hour } }
         [hourly2026] }
@@ -459,7 +498,7 @@ def specialEducation : Exception Local Answer :=
     summary := "A graduate of special education for whom a medical commission orders a shorter day."
     basis := [special2026, rate2026]
     applies := fun _ l =>
-      l.week == .assessed && (l.regime == .ordinary || l.regime == .temporaryResident)
+      l.week == .assessed && (l.regime == .ordinary || l.regime == .notPermanentResident)
     outcome := fun _ _ =>
       .determined { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
         [special2026, rate2026] }
@@ -512,23 +551,34 @@ def armedInstitutionsNow : Exception Local Answer :=
     applies := fun _ l => l.regime == .armedInstitutions
     outcome := fun _ _ => .undetermined [armedGap2026] }
 
-/-- Temporary residents before Resolución 29/2020. -/
+/-- Foreigners who are not permanent residents, before Resolución 29/2020. -/
 def resident2014 : Exception Local Answer :=
-  { name := "temporary-resident"
-    summary := "A foreigner or stateless person who is a temporary resident in Cuba and works \
-      with a permit."
-    basis := [scope2014, worker2014, permit2014, employ2014]
-    applies := fun _ l => l.regime == .temporaryResident
+  { name := "not-permanent-resident"
+    summary := "A foreigner or stateless person who is not a permanent resident in Cuba, with or \
+      without a work permit."
+    basis := [scope2014, worker2014, permit2014, employ2014, unpermitted2014]
+    applies := fun _ l =>
+      l.regime == .notPermanentResident || l.regime == .unlistedForeigner
     outcome := fun _ _ => .undetermined [residentScope, earlier] }
 
-/-- Temporary residents from 1 December 2020 to 24 September 2026. -/
+/-- Foreigners who are not permanent residents, from 1 December 2020 to 24 September 2026. -/
 def resident2020 : Exception Local Answer :=
-  { name := "temporary-resident"
-    summary := "A foreigner or stateless person who is a temporary resident in Cuba and works \
-      with a permit."
-    basis := [scope2014, worker2014, permit2014, employ2014]
-    applies := fun _ l => l.regime == .temporaryResident
+  { name := "not-permanent-resident"
+    summary := "A foreigner or stateless person who is not a permanent resident in Cuba, with or \
+      without a work permit."
+    basis := [scope2014, worker2014, permit2014, employ2014, unpermitted2014]
+    applies := fun _ l =>
+      l.regime == .notPermanentResident || l.regime == .unlistedForeigner
     outcome := fun _ _ => .undetermined [residentScope] }
+
+/-- From 25 September 2026: foreigners under none of the classifications that the code lists. -/
+def unlisted2026 : Exception Local Answer :=
+  { name := "unlisted-foreigner"
+    summary := "A foreigner or stateless person whose migratory classification is none of the five \
+      that the labour code lists."
+    basis := [scope2026, listed2026, rate2026]
+    applies := fun _ l => l.regime == .unlistedForeigner
+    outcome := fun _ _ => .undetermined [unlistedScope] }
 
 /-- Item Segundo of Resolución 14/2026 fixes the hourly minimum with no condition on the hours
 worked, so it prevails over the proportion of the monthly one. -/
@@ -616,7 +666,7 @@ def fromCode2026 : Rule Local Answer :=
             [rate2026, full2026] }
     exceptions :=
       [hourlyRateNow, partTimeNow, specialEducation, fortyHoursNow, foreignInvestment, prisoner,
-        seafarer, armedInstitutionsNow]
+        seafarer, armedInstitutionsNow, unlisted2026]
     precedence := [hourlyOverPartTime, hourlyOverForty, specialOverHourly] }
 
 /-- Cuba's minimum wage cell. The standard worker has a full week of 44 hours, is not paid by an
