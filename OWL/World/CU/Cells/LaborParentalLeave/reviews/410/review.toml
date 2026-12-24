@@ -1,0 +1,227 @@
+# Review 410 of Cuba's parental leave cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:labor.parental-leave"
+assignment = 410
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "b4ceebc09f9db78745c55925168ab523f7e43a6d"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-2"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-3"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-5"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-6"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-8"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-9"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-10"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-11"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-15"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-19"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-21"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-22"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-23"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-30"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-35"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-36"
+version = "2021-12-14"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-2"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-8"
+version = "2024-05-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-63"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-178"
+version = "2026-09-25"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-63"
+version = "2014-06-18"
+found_by = "reviewer"
+why = "It leaves the form and amount of the leave to the maternity law and adds no length; the cell's notes name it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-7"
+version = "2021-12-14"
+found_by = "author"
+why = "It defines the economic benefit, on which the pay of six weeks after a child's death rests; the reader did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-25"
+version = "2021-12-14"
+found_by = "author"
+why = "It counts the father's benefit after the mother's death on his own pay; it changes no case."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-26"
+version = "2021-12-14"
+found_by = "author"
+why = "It counts that benefit on a contribution base for a father outside the state sector; it changes no case."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-31"
+version = "2021-12-14"
+found_by = "author"
+why = "It gives a grandparent the social benefit where the mother is a student; the reader left that class open."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/disposicion-transitoria-primera"
+version = "2021-12-14"
+found_by = "author"
+why = "It puts the minimum wage floor under the special schemes, as article 9 does; it changes no case."
+
+[[mismatches]]
+case = "r410_week_late"
+statement = "(cell.fire r410_in2022 { work := .employee, multiple := false, birth := .weekLate, child := .lives, mother := .survives, unfit := false, otherContributes := false, earns := .above, minimum := r410_wage }).2.value?.bind (fun a => a.mother.value?) = some [r410_weeks7, r410_weeks12]"
+date = "2022-06-01"
+facts = "{ work := .employee, multiple := false, birth := .weekLate, child := .lives, mother := .survives, unfit := false, otherContributes := false, earns := .above, minimum := r410_wage }"
+expected = "some [r410_weeks7, r410_weeks12]"
+answered = "some [6 weeks, 1 week, 12 weeks]"
+ending = "withdrawn"
+reason = "The case gave one part before the birth. The cell gives six weeks and then the further paid time as a part of its own, which article 19.2 supports with its words «el nuevo plazo». The weeks and the pay are the same, so the fault is the case's."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-19"
+version = "2021-12-14"
+language = "es"
+
+[[mismatches]]
+case = "r410_two_weeks_late"
+statement = "(cell.fire r410_in2022 { work := .employee, multiple := false, birth := .later, child := .lives, mother := .survives, unfit := false, otherContributes := false, earns := .above, minimum := r410_wage }).2.value?.bind (fun a => a.mother.value?) = some [r410_weeks8, r410_weeks12]"
+date = "2022-06-01"
+facts = "{ work := .employee, multiple := false, birth := .later, child := .lives, mother := .survives, unfit := false, otherContributes := false, earns := .above, minimum := r410_wage }"
+expected = "some [r410_weeks8, r410_weeks12]"
+answered = "some [6 weeks, 2 weeks, 12 weeks]"
+ending = "withdrawn"
+reason = "The case gave one part before the birth. The cell gives six weeks and then the further paid time as a part of its own, which article 19.2 supports with its words «el nuevo plazo». The weeks and the pay are the same, so the fault is the case's."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-19"
+version = "2021-12-14"
+language = "es"
+
+[[mismatches]]
+case = "r410_contributor"
+statement = "(cell.fire r410_in2022 { work := .contributor, multiple := false, birth := .inTime, child := .lives, mother := .survives, unfit := false, otherContributes := false, earns := .above, minimum := r410_wage }).2.value?.bind (fun a => a.mother.value?) = some [r410_weeks6, r410_weeks12]"
+date = "2022-06-01"
+facts = "{ work := .contributor, multiple := false, birth := .inTime, child := .lives, mother := .survives, unfit := false, otherContributes := false, earns := .above, minimum := r410_wage }"
+expected = "some [r410_weeks6, r410_weeks12]"
+answered = "none"
+ending = "withdrawn"
+reason = "The case took the contribution base for the parent's pay. The topic's pay is a share of the parent's own pay or a flat amount, and article 36.1 gives a share of a base, so the cell has no part it can write and leaves a human blocker that says so. The fault is the case's."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2021-1134-o145/articulo-36"
+version = "2021-12-14"
+language = "es"
