@@ -1,0 +1,67 @@
+{
+  "schema": "ledger/1",
+  "cell": "CU:civic.age-of-criminal-responsibility",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "2477e0fabeca69d7f32df663bd3ef98b161dd0b0",
+  "last_checked": "2026-12-24T17:34:06Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "173d67a8645bb76bb3b28f0b95f9fa93e50387b8",
+      "merged_at": "2026-12-24T17:34:06Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-861-o93/articulo-18",
+          "version": "2022-11-29",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-29T19:11:48Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-128-o11/articulo-95",
+          "version": "2026-01-28",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-21T04:50:48Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 1,
+      "commit": "173d67a8645bb76bb3b28f0b95f9fa93e50387b8",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
