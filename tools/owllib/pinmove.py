@@ -18,12 +18,17 @@ must keep all that a cell, a review or a registry entry could read at the old on
   entry gives the hash of its file, which whoever reads the file checks, as the quote
   check does for every citation at the new pin.
 
-The one change allowed is a takedown that the new commit's takedowns.json adds. The
+Two changes are allowed. One is a takedown that the new commit's takedowns.json adds. The
 snapshot's file keeps its front matter byte for byte and loses its text; its entry
 changes in the hash of that file and in the day, which is the one the list gives; and
 the notes of its provision may lose their words, and nothing else. A takedown that
 the list adds for a snapshot the old commit held, and that was not carried out so,
 fails as well.
+
+The other is a wording that takes the place of a marker. A marker holds no text and no
+cell can quote it, so the wording breaks no citation. The old entry says not-held, with
+the hash of no bytes, and the new one gives a wording of the same path, jurisdiction,
+provision, version and language, whose file matches it.
 
 The rule is the one the mirror's own append-only check applies to each of its commits
 (its README, "Only added, never changed"), applied here from the old commit to the new
@@ -241,6 +246,31 @@ def taken_down(old: Mirror, new: Mirror, path: str, day: str) -> bool:
     return bool(text) and after == before[: len(before) - len(text)]
 
 
+def filled(old: Mirror, new: Mirror, path: str) -> bool:
+    """Say whether the new pin holds a wording where the old one holds a marker.
+
+    Both are of one path, jurisdiction, provision, version and language, and each file
+    matches its entry, so the marker holds no text and its hash is that of no bytes.
+
+    Raises:
+        MirrorError: an entry or a file cannot be read.
+    """
+    entry, later = old.snapshot_entry(path), new.snapshot_entry(path)
+    if entry is None or later is None or not entry.marker or later.marker:
+        return False
+    if any(
+        entry.fields.get(field) != later.fields.get(field)
+        for field in ("path", "jurisdiction", "provision", "version", "language")
+    ):
+        return False
+    before, after = old.source.read(path), new.source.read(path)
+    if before is None or after is None:
+        return False
+    if entry.text_sha256 != mirror.sha256(b"") or mirror.entry_problems(entry, before):
+        return False
+    return bool(mirror.split(after).text) and not mirror.entry_problems(later, after)
+
+
 def without_words(entry: Entry) -> Entry:
     """Return a note entry with the words of each of its notes set to null."""
     notes = entry[NOTES]
@@ -266,7 +296,7 @@ def growth_problems(old: Mirror, new: Mirror) -> list[str]:
     for entry in compared(old, new, SNAPSHOTS):
         path, held, found = entry.label, entry.held, entry.found
         if path not in recorded:
-            if found != held:
+            if found != held and not (len(held) == len(found) == 1 and filled(old, new, path)):
                 problems.append(fault(entry))
         elif len(held) == len(found) == 1 and taken_down(old, new, path, recorded[path]):
             withdrawn.add((held[0]["jurisdiction"], held[0]["provision"]))
