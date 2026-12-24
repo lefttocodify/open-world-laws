@@ -11,7 +11,6 @@ commit = "dbafa241c2285c1bc30f4c6373b2110b17da783e"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -92,3 +91,38 @@ jurisdiction = "CU"
 provision = "goc-2019-406-ex5/articulo-90"
 version = "2019-04-10"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-7"
+version = "1995-02-24"
+found_by = "author"
+why = "It puts on all citizens the duty to join when called, which bears on women in an exceptional call-up; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-64"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "It says that the service is one way for citizens of both sexes to serve, and puts no duty on women by itself."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-77"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "It asks men to register at sixteen, a duty only to register, which the topic leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2001-o75-decreto-ley-224/articulo-44"
+version = "2001-10-25"
+found_by = "author"
+why = "It provides the voluntary service of women, on which their answer rests with article 71 of Ley 75; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-220"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves military service to the law, as article 90 f) does, which the reading listed."

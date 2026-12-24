@@ -32,3 +32,42 @@ day; the Youth Labour Army and an exceptional call-up differing from the general
 duty of those who left a career or were deferred. The length and the excused groups are not pinned:
 the name a cell gives a group cannot be known from the text, and a case cannot read one part of a
 duty alone.
+
+All sixteen hold on the cell as it is. The default mutation run made eight changes, of twenty-nine
+places that could change, and the cell's and this review's cases caught all eight. Two cases turn
+on 25 October 2001: Decreto-Ley 224 is in force from its publication, and the day is the mirror's.
+
+## Mismatches
+
+None.
+
+## Citations
+
+Each quotation of `Encoding.lean` is in its snapshot, as the quote check reads it, and supports the
+part of the rule that rests on it. The 26 months of the Youth Labour Army are the two years and the
+two months of article 67 of Ley 75 in one unit.
+
+## Classes
+
+- Women: no duty, joining by choice.
+- The unfit in body or mind: excused.
+- The Youth Labour Army: two months more. `youth-labour-army`.
+- A deferred recruitment: the same two years, the age left as a fact. `deferred` and
+  `deferred-youth-labour-army`.
+- Those who leave a course or break a contract as professional soldiers: `left-military-career`,
+  the length and age left as facts for men, the duty of women to a person.
+- A call-up in an exceptional situation: `exceptional-call-up`.
+
+No class that a provision read answers differently lacks a branch.
+
+A reading for the person who reads this, which no case of the review pins. For one who leaves a
+course early, article 45 of Decreto-Ley 224 asks for the two years and says that the time in the
+course "puede" be recognised; the cell leaves the length to that fact, as it does for article 46,
+where the total may not pass three years. A reader could give article 45 as two years, with the
+recognition a favour.
+
+## Not checked
+
+The regulations kept in force by the transitional provision of Ley 75, which the mirror does not
+hold, and rules below the decree-law. The mirror's copies, transcribed from scans by agents,
+against the gazette's pages. The mutation run that changes every place was not run.
