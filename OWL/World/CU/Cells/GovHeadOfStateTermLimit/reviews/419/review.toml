@@ -1,0 +1,154 @@
+# Review 419 of Cuba's head of state term limit cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.head-of-state.term-limit"
+assignment = 419
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "cbecba3fa2dad1bc43d349c3753e4561397b776a"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-126"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-131"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-132"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-transitoria-segunda"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-2"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-238"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-transitoria-tercera"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-8"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-10"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-11"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-13"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-14"
+version = "2020-12-24"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-2"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It holds the national elections, which elect the President, every five years; it sets no term of its own, and the cell reads it in its notes without citing it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+found_by = "author"
+why = "It makes the President the head of state, which the topic asks about; it sets no term and no limit."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-especial-primera"
+version = "2019-04-10"
+found_by = "author"
+why = "It keeps the deputies of the ninth legislature until their mandate ends, which the cell reads as the mandate the first President serves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-13"
+version = "2019-07-13"
+found_by = "author"
+why = "It gives the offices of direction the period of the mandate of their members, one of the two readings of how long a replacement serves, which the reader left open."
+
+[[mismatches]]
+case = "r419_broken_service"
+statement = "(cell.fire r419_autumn r419_broken).2.value?.map (fun a => a.limit.value?) = some (some (.total 2))"
+date = "2019-10-10"
+facts = "holding elected, brokenService true"
+expected = "some (some (.total 2))"
+answered = "some none"
+ending = "withdrawn"
+reason = "Art. 126 permits up to two consecutive periods, which can be read to allow a second period only where it follows the first; art. 11 g) of Ley 127/2019, a condition of election in a lower norm, does not settle that, so the limit is left to a person, as the maintainer's coordinator decided."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-126"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r419_broken_service_today"
+statement = "(cell.fire r419_today r419_broken).2.value?.map (fun a => a.limit.value?) = some (some (.total 2))"
+date = "2026-12-24"
+facts = "holding elected, brokenService true"
+expected = "some (some (.total 2))"
+answered = "some none"
+ending = "withdrawn"
+reason = "Art. 126 permits up to two consecutive periods, which can be read to allow a second period only where it follows the first; art. 11 g) of Ley 127/2019, a condition of election in a lower norm, does not settle that, so the limit is left to a person, as the maintainer's coordinator decided."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-126"
+version = "2019-04-10"
+language = "es"
