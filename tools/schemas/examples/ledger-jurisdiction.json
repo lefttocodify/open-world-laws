@@ -1,6 +1,6 @@
 {
   "schema": "ledger-jurisdiction/1",
-  "fixture": "Made up. ZZ, the accounts and the commits are invented. Zedland's source guide, its interaction record and the importer of its Office of Legislation's texts, the last merged in the text mirror; the interaction record's merge was reverted.",
+  "fixture": "Made up. ZZ, the accounts and the commits are invented. Zedland's source guide, its interaction record and the importer of its Office of Legislation's texts, the last merged in the text mirror; the interaction record's merge was reverted. Last, a batch of findings checked, merged in the audits' repository.",
   "jurisdiction": "ZZ",
   "work": [
     {
@@ -45,6 +45,25 @@
         "commit": "f0e1d2c3b4a5968778695a4b3c2d1e0f9a8b7c6d",
         "reason": "other"
       }
+    },
+    {
+      "kind": "finding-check",
+      "publisher": null,
+      "account": {
+        "account_id": 9000000002,
+        "login": "zz-reviewer"
+      },
+      "commit": "a9b8c7d6e5f4031221304f5e6d7c8b9a0f1e2d3c",
+      "merged_at": "2027-02-15T09:30:00Z",
+      "agent": "example-agent",
+      "model": "example-model-c",
+      "batch": {
+        "claim": 7,
+        "confirmed": 18,
+        "withdrawn": 1,
+        "unsure": 1
+      },
+      "withdrawn": null
     }
   ]
 }

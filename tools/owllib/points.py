@@ -35,7 +35,11 @@ raises it, when the ledger says that it settles some answer.
   merged;
 - importer: to the writer of a publisher's first importer that stands, once for each
   publisher of a jurisdiction, when the first revision that cites a text of that
-  publisher fetched after the importer merged is settled at L2.
+  publisher fetched after the importer merged is settled at L2;
+- finding_check: to the account that checked a batch of findings of the audits, for each
+  batch that stands, when it merged there;
+- misreading: with finding_check, once for a batch in which the account withdrew at least
+  one finding.
 
 An entry that was withdrawn counts for nothing, and so does every cell, snapshot and
 file of a jurisdiction whose law is invented, such as Zedland's. An expert's review, a
@@ -64,6 +68,7 @@ FORMULA_NAME = "points-formula/1"
 CELL, CROSS_READ, REFRESH, AMENDMENT = "cell", "cross_read", "refresh", "amendment"
 SCAN, FIRST_DONE, PROVISION, DISPUTE = "scan", "first_done", "provision", "dispute"
 SOURCE_GUIDE, INTERACTION, IMPORTER = "source_guide", "interaction_record", "importer"
+FINDING_CHECK, MISREADING = "finding_check", "misreading"
 RULES = (
     CELL,
     CROSS_READ,
@@ -76,6 +81,8 @@ RULES = (
     SOURCE_GUIDE,
     INTERACTION,
     IMPORTER,
+    FINDING_CHECK,
+    MISREADING,
 )
 SCANNED = "official-transcribed"
 # After every day, for sorting: an account none of whose points are paid comes last.
@@ -328,6 +335,15 @@ def _work_items(
             subject = f"wrote an interaction record of {place}, merged as {entry['commit'][:12]}"
             who = account_of(entry["account"])
             found.append(Item(who, INTERACTION, formula[INTERACTION], day, subject, day))
+        if entry["kind"] == ledger.FINDING_CHECK:
+            day, batch = entry["merged_at"][:10], entry[ledger.BATCH]
+            who, subject = account_of(entry["account"]), f"batch {batch['claim']} of {place}"
+            count = batch["confirmed"] + batch["withdrawn"] + batch["unsure"]
+            checked = f"checked {count} findings, {subject}"
+            found.append(Item(who, FINDING_CHECK, formula[FINDING_CHECK], day, checked, day))
+            if batch["withdrawn"]:
+                misread = f"withdrew {batch['withdrawn']} findings, {subject}"
+                found.append(Item(who, MISREADING, formula[MISREADING], day, misread, day))
     first: dict[str, Mapping[str, Any]] = {}
     for entry in work:
         known = first.get(entry["publisher"])
@@ -558,6 +574,8 @@ WAITS = {
     SOURCE_GUIDE: "is paid when it merges",
     INTERACTION: "is paid when it merges",
     IMPORTER: "waits for a revision citing a text it fetched to be settled at L2",
+    FINDING_CHECK: "is paid when it merges",
+    MISREADING: "is paid with the batch",
 }
 
 

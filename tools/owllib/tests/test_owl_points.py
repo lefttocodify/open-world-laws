@@ -16,7 +16,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from owllib import cli, ledger, points
-from owllib.ledger import Account, Cited, Credit, Dispute, First, LedgerError, Merge, Work
+from owllib.ledger import Account, Answers, Cited, Credit, Dispute, First, LedgerError, Merge, Work
 from owllib.tests.owl_testing import TOOLS, commit, git, init
 
 EXAMPLES = TOOLS / "schemas" / "examples"
@@ -460,6 +460,19 @@ class TestJurisdictions(unittest.TestCase):
         place.work("interaction-record", WRITER, "2027-01-07")
         place.withdraw(reverted, "2027-01-08")
         self.assertEqual(board(place), {"writer": (10, 0)})
+
+    def test_a_batch_of_findings_is_paid_when_it_merged_and_once_more_for_a_misreading(
+        self,
+    ) -> None:
+        place = Place()
+        place.work("finding-check", READER, "2027-02-01", batch=Answers(7, 19, 0, 1))
+        self.assertEqual(rules(computed(place), "reader"), {"finding_check": (1, 0)})
+        merged = place.work("finding-check", READER, "2027-02-03", batch=Answers(8, 17, 3, 0))
+        paid = computed(place)
+        self.assertEqual(rules(paid, "reader"), {"finding_check": (2, 0), "misreading": (3, 0)})
+        self.assertEqual(last_paid(paid, "reader"), "2027-02-03")
+        place.withdraw(merged, "2027-02-04")
+        self.assertEqual(rules(computed(place), "reader"), {"finding_check": (1, 0)})
 
     def test_an_importer_is_paid_once_per_publisher_when_a_cell_citing_its_texts_settles(
         self,
