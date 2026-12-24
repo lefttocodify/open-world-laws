@@ -11,7 +11,9 @@ President refuse a law or return it, so there is no veto and nothing to override
 The time is thirty working days: from 16 January 2020 by article 151.1 of Ley 131/2019, and from 24
 December 2020 by article 46 of Ley 136/2020 too, which counts them from the day the President
 receives the law. No text says which days are working days for this period, so the time is left to a
-person. Before 16 January 2020 it waits for the Assembly's rules of 1996.
+person. Before 16 January 2020 no text sets a time: the Constitution leaves it to the law, and the
+Assembly's rules of 1996, then in force, have the Assembly's own President sign the laws and order
+their publication, and say nothing of the President of the Republic.
 -/
 
 namespace OWL.World.CU.Cells.GovPowersVeto
@@ -30,6 +32,14 @@ def c128 : Cite :=
     language := "es"
     quote := "refrendar las leyes que emita la Asamblea Nacional del Poder Popular y disponer su \
       publicación en la Gaceta Oficial de la República, de conformidad con lo previsto en la ley" }
+
+/-- Reglamento of the Assembly of 1996, article 5 d), in force until 15 January 2020: the President
+of the Assembly signs the laws and orders their publication. It sets no time. -/
+def r5 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-5", version := "1996-12-27"
+    language := "es"
+    quote := "firmar y disponer la publicación en la Gaceta Oficial de la República de las leyes y \
+      acuerdos adoptados por la Asamblea Nacional." }
 
 /-- Ley 131/2019, article 150: the signed law goes to the President of the Republic. -/
 def l150 : Cite :=
@@ -59,12 +69,6 @@ def p46from : Cite :=
     language := "es"
     quote := "El plazo se computa a partir de la recepción de las leyes por el Presidente." }
 
-/-- The Assembly's rules of 1996, which the mirror does not hold. -/
-def rules1996 : Blocker :=
-  .gap "the Reglamento de la Asamblea Nacional del Poder Popular of 25 December 1996, which the \
-    second final provision of Ley 131/2019 repealed, so far as it sets a time for the President of \
-    the Republic to endorse a law, before 16 January 2020, and which the text mirror does not hold"
-
 /-- Which days are working days for article 151.1 of Ley 131/2019. -/
 def workingDays131 : Blocker :=
   .human l151 "treinta (30) días hábiles"
@@ -80,20 +84,14 @@ def workingDays136 : Blocker :=
     working day only with the number of them in the week: six if Saturdays count, five if they do \
     not."
 
-/-- Where the law was searched on the days before Ley 131/2019, for a power to refuse or return a
-law and for a time, and for what. -/
-abbrev searchesConstitution : List String :=
-  ["text mirror, CU at 3885d11, the Constitution of 2019 and Ley 127/2019, every provision: \
+/-- Where the law was searched for a power to refuse or return a law, for a time to endorse one and
+for what a working day is, and for what words. -/
+abbrev searches : List String :=
+  ["text mirror, CU at 4946b5e, all 57 norms, every provision and wording: \
     veto, vetar, promulg, refrend, objeci, objeta, reconsider, \
-    devol, devuel, rechaz, opon, firma, publica, hábil, sábado, laborables, comput, \
-    vicepresidente, Consejo de Defensa Nacional"]
-
-/-- Where the law was searched from Ley 131/2019 on, and for what. -/
-abbrev searchesLaws : List String :=
-  ["text mirror, CU at 3885d11, all 36 norms, every provision and wording: \
-    veto, vetar, promulg, refrend, objeci, objeta, reconsider, \
-    devol, devuel, rechaz, opon, firma, publica, hábil, sábado, laborables, comput, \
-    vicepresidente, Consejo de Defensa Nacional"]
+    devol, devuel, rechaz, opon, firma, publica, plazo, término, hábil, sábado, laborables, \
+    comput, vicepresidente, Consejo de Defensa Nacional; and the Reglamento de la Asamblea \
+    Nacional del Poder Popular of 1996, read whole"]
 
 /-- The rule from 10 April 2019, when the Constitution came into force. -/
 def since2019 : Rule Local Answer :=
@@ -103,16 +101,16 @@ def since2019 : Rule Local Answer :=
     general :=
       { name := "presidential-endorsement"
         summary := "A law the Assembly has passed, before Ley 131/2019."
-        basis := [c125, c128]
-        searched := searchesConstitution
+        basis := [c125, c128, r5]
+        searched := searches
         outcome := fun _ _ =>
           .determined
             { kinds := .determined [] [c128]
               override := .notApplicable
                 "The President endorses every law the Assembly passes, so there is no veto to \
                   override." [c128]
-              time := .undetermined [rules1996] }
-            [c125, c128] } }
+              time := .noRule searches [c128, r5] }
+            [c125, c128, r5] } }
 
 /-- The rule from 16 January 2020, when Ley 131/2019 came into force. -/
 def sinceLaw131 : Rule Local Answer :=
@@ -123,7 +121,7 @@ def sinceLaw131 : Rule Local Answer :=
       { name := "presidential-endorsement"
         summary := "A law the Assembly has passed, under Ley 131/2019."
         basis := [c125, c128, l150, l151]
-        searched := searchesLaws
+        searched := searches
         outcome := fun _ _ =>
           .determined
             { kinds := .determined [] [c128, l151]
@@ -140,7 +138,7 @@ def sinceLaw136 : Rule Local Answer :=
       { name := "presidential-endorsement"
         summary := "A law the Assembly has passed, under Ley 131/2019 and Ley 136/2020."
         basis := [c125, c128, l150, l151, p46, p46from]
-        searched := searchesLaws
+        searched := searches
         outcome := fun _ _ =>
           .determined
             { kinds := .determined [] [c128, l151, p46]
