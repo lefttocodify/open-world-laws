@@ -1,0 +1,8 @@
+# Cuba's emergency powers cell.
+schema = "cell-toml/1"
+id = "CU:gov.emergency-powers"
+topic = "gov.emergency-powers"
+topic_version = 1
+covers_from = "1995-02-24"
+languages = ["es"]
+needs = []
