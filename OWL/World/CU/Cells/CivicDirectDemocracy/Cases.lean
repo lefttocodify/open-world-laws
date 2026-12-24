@@ -73,76 +73,104 @@ def four : List Matter :=
       (.part "los derechos, deberes y garantías consagrados en la Constitución"),
     .other "el proyecto de Código de Familia"]
 
+/-- What goes to the voters under article 80 of the Reglamento of 1996 too: a total reform, the
+reforms of article 228 and the project of a family code. -/
+def five : List Matter :=
+  [.constitution .whole,
+    .constitution
+      (.part "la integración y funciones de la Asamblea Nacional del Poder Popular o del Consejo \
+        de Estado"),
+    .constitution
+      (.part "las atribuciones o el período de mandato del Presidente de la República"),
+    .constitution
+      (.part "los derechos, deberes y garantías consagrados en la Constitución"),
+    .other "el proyecto de Código de Familia"]
+
 /-- The day before the Constitution is outside the cell. -/
 theorem day_before_the_constitution_is_outside :
     (cell.standard { year := 2019, month := 4, day := 9 }).1 = "outside-coverage" ∧
     isPartial (cell.standard { year := 2019, month := 4, day := 9 }).2 = true := by
   and_intros <;> rfl
 
-/-- From the Constitution's first day at least ten thousand voters may propose a law, and until Ley
-131/2019 the rest of the device waits for the Assembly's rules. -/
-theorem ten_thousand_voters_and_a_gap_until_2020 :
+/-- From the Constitution's first day at least ten thousand voters may propose a law, with no time
+to gather the signatures, on any matter but a reform of the Constitution. Until Ley 131/2019
+whether the Assembly must vote on it is left to a person, with a gap for the rules of its
+sessions. -/
+theorem ten_thousand_voters_until_2020 :
     (cell.standard firstDay).1 = "bill" ∧
     ((cell.standard firstDay).2.map (·.agenda)).value? =
       some
         (.determined
-          { signatures := .determined (.number 10000) [c164]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c164, c164law]) ∧
+          { signatures := .determined (.number 10000) [c164, r62]
+            period := .noRule searches [c164, r62]
+            steps := .undetermined [inclusion, sessions]
+            excluded := .determined [.constitution .anyPart] [c164, r62, c226, c227] }
+          [c164, c164law, r62, r71, r77]) ∧
     (cell.standard lastBeforeElectoral).1 = "bill" ∧
     ((cell.standard lastBeforeElectoral).2.map (·.agenda)).value? =
       some
         (.determined
-          { signatures := .determined (.number 10000) [c164]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c164, c164law]) ∧
+          { signatures := .determined (.number 10000) [c164, r62]
+            period := .noRule searches [c164, r62]
+            steps := .undetermined [inclusion, sessions]
+            excluded := .determined [.constitution .anyPart] [c164, r62, c226, c227] }
+          [c164, c164law, r62, r71, r77]) ∧
     (cell.standard electoralLaw).1 = "bill" ∧
     ((cell.standard electoralLaw).2.map (·.agenda)).value? =
       some
         (.determined
-          { signatures := .determined (.number 10000) [c164]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c164, c164law]) ∧
+          { signatures := .determined (.number 10000) [c164, r62]
+            period := .noRule searches [c164, r62]
+            steps := .undetermined [inclusion, sessions]
+            excluded := .determined [.constitution .anyPart] [c164, r62, c226, c227] }
+          [c164, c164law, r62, r71, r77]) ∧
     (cell.standard lastBeforeAssembly).1 = "bill" ∧
     ((cell.standard lastBeforeAssembly).2.map (·.agenda)).value? =
       some
         (.determined
-          { signatures := .determined (.number 10000) [c164]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c164, c164law]) := by
+          { signatures := .determined (.number 10000) [c164, r62]
+            period := .noRule searches [c164, r62]
+            steps := .undetermined [inclusion, sessions]
+            excluded := .determined [.constitution .anyPart] [c164, r62, c226, c227] }
+          [c164, c164law, r62, r71, r77]) := by
   and_intros <;> rfl
 
-/-- Until Ley 127/2019 two texts may let voters force a vote of the voters: the electoral law of
-1992 and the Assembly's rules. -/
-theorem two_gaps_on_a_vote_of_the_voters_until_july_2019 :
+/-- Until 12 July 2019 no rule lets voters force a vote of the voters: under the electoral law of
+1992 and the Assembly's rules of 1996 the Assembly decides what goes to a referendum. -/
+theorem no_vote_of_the_voters_until_july_2019 :
     ((cell.standard firstDay).2.map (·.initiative)).value? =
-      some (.undetermined [law1992, rulesVote]) ∧
+      some (.noRule searches [c108, e162, r110]) ∧
     ((cell.standard firstDay).2.map (·.referendum)).value? =
-      some (.undetermined [law1992, rulesVote]) ∧
+      some (.noRule searches [c108, e162, r110]) ∧
     ((cell.standard lastBeforeElectoral).2.map (·.initiative)).value? =
-      some (.undetermined [law1992, rulesVote]) ∧
+      some (.noRule searches [c108, e162, r110]) ∧
     ((cell.standard lastBeforeElectoral).2.map (·.referendum)).value? =
-      some (.undetermined [law1992, rulesVote]) := by
+      some (.noRule searches [c108, e162, r110]) ∧
+    ((cell.fire lastBeforeElectoral reformers).2.map (·.initiative)).value? =
+      some (.noRule searches [c108, e162, r110]) ∧
+    ((cell.fire lastBeforeElectoral lawInEmergency).2.map (·.initiative)).value? =
+      some (.noRule searches [c108, e162, r110]) ∧
+    ((cell.fire lastBeforeElectoral reformInEmergency).2.map (·.initiative)).value? =
+      some (.noRule searches [c108, e162, r110]) := by
   and_intros <;> rfl
 
-/-- From 13 July 2019 only the Assembly's rules may, until Ley 131/2019. -/
-theorem one_gap_on_a_vote_of_the_voters_until_2020 :
+/-- From 13 July 2019 to 15 January 2020 no rule does either, under Ley 127/2019 and the same rules
+of the Assembly. -/
+theorem no_vote_of_the_voters_until_2020 :
     ((cell.standard electoralLaw).2.map (·.initiative)).value? =
-      some (.undetermined [rulesVote]) ∧
+      some (.noRule searches [c108, l256, r110]) ∧
     ((cell.standard electoralLaw).2.map (·.referendum)).value? =
-      some (.undetermined [rulesVote]) ∧
+      some (.noRule searches [c108, l256, r110]) ∧
     ((cell.standard lastBeforeAssembly).2.map (·.initiative)).value? =
-      some (.undetermined [rulesVote]) ∧
+      some (.noRule searches [c108, l256, r110]) ∧
     ((cell.standard lastBeforeAssembly).2.map (·.referendum)).value? =
-      some (.undetermined [rulesVote]) := by
+      some (.noRule searches [c108, l256, r110]) ∧
+    ((cell.fire lastBeforeAssembly reformers).2.map (·.initiative)).value? =
+      some (.noRule searches [c108, l256, r110]) ∧
+    ((cell.fire lastBeforeAssembly lawInEmergency).2.map (·.initiative)).value? =
+      some (.noRule searches [c108, l256, r110]) ∧
+    ((cell.fire lastBeforeAssembly reformInEmergency).2.map (·.initiative)).value? =
+      some (.noRule searches [c108, l256, r110]) := by
   and_intros <;> rfl
 
 /-- From 16 January 2020 no rule lets voters force a vote of the voters: the Assembly calls a
@@ -217,45 +245,78 @@ theorem the_steps_of_a_bill_are_left_to_a_person :
     blockersOf (cell.standard day2026).2 = [relevance, suitability] := by
   and_intros <;> rfl
 
-/-- Until Ley 131/2019 at least fifty thousand voters may propose a reform of the Constitution, and
-the rest of the device waits for the Assembly's rules. -/
+/-- Until Ley 131/2019 at least fifty thousand voters may propose a reform of the Constitution, on
+anything but the two pronouncements of article 229. Whether the Assembly must vote on it is left to
+a person, with a gap for the rules of its sessions. -/
 theorem fifty_thousand_for_a_reform_until_2020 :
     (cell.fire firstDay reformers).1 = "constitutional-reform" ∧
     ((cell.fire firstDay reformers).2.map (·.agenda)).value? =
       some
         (.determined
           { signatures := .determined (.number 50000) [c227]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c227, c227law]) ∧
+            period := .noRule searches [c227, c227law]
+            steps := .undetermined [possible, sessions]
+            excluded :=
+              .determined
+                [.constitution
+                    (.part "la irrevocabilidad del sistema socialista establecido en el Artículo \
+                      4"),
+                  .constitution
+                    (.part "la prohibición de negociar bajo las circunstancias previstas en el \
+                      inciso a) del Artículo 16")]
+                [c229] }
+          [c227, c227law, r80order, r80]) ∧
     (cell.fire lastBeforeElectoral reformers).1 = "constitutional-reform" ∧
     ((cell.fire lastBeforeElectoral reformers).2.map (·.agenda)).value? =
       some
         (.determined
           { signatures := .determined (.number 50000) [c227]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c227, c227law]) ∧
+            period := .noRule searches [c227, c227law]
+            steps := .undetermined [possible, sessions]
+            excluded :=
+              .determined
+                [.constitution
+                    (.part "la irrevocabilidad del sistema socialista establecido en el Artículo \
+                      4"),
+                  .constitution
+                    (.part "la prohibición de negociar bajo las circunstancias previstas en el \
+                      inciso a) del Artículo 16")]
+                [c229] }
+          [c227, c227law, r80order, r80]) ∧
     (cell.fire electoralLaw reformers).1 = "constitutional-reform" ∧
     ((cell.fire electoralLaw reformers).2.map (·.agenda)).value? =
       some
         (.determined
           { signatures := .determined (.number 50000) [c227]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c227, c227law]) ∧
+            period := .noRule searches [c227, c227law]
+            steps := .undetermined [possible, sessions]
+            excluded :=
+              .determined
+                [.constitution
+                    (.part "la irrevocabilidad del sistema socialista establecido en el Artículo \
+                      4"),
+                  .constitution
+                    (.part "la prohibición de negociar bajo las circunstancias previstas en el \
+                      inciso a) del Artículo 16")]
+                [c229] }
+          [c227, c227law, r80order, r80]) ∧
     (cell.fire lastBeforeAssembly reformers).1 = "constitutional-reform" ∧
     ((cell.fire lastBeforeAssembly reformers).2.map (·.agenda)).value? =
       some
         (.determined
           { signatures := .determined (.number 50000) [c227]
-            period := .undetermined [rules]
-            steps := .undetermined [rules]
-            excluded := .undetermined [rules] }
-          [c227, c227law]) := by
+            period := .noRule searches [c227, c227law]
+            steps := .undetermined [possible, sessions]
+            excluded :=
+              .determined
+                [.constitution
+                    (.part "la irrevocabilidad del sistema socialista establecido en el Artículo \
+                      4"),
+                  .constitution
+                    (.part "la prohibición de negociar bajo las circunstancias previstas en el \
+                      inciso a) del Artículo 16")]
+                [c229] }
+          [c227, c227law, r80order, r80]) := by
   and_intros <;> rfl
 
 /-- From 16 January 2020 at least fifty thousand voters may propose a reform of the Constitution, on
@@ -357,33 +418,33 @@ theorem a_rejected_reform_does_not_bar_a_bill :
       some (some (.determined (.number 10000) [c164, l117])) := by
   and_intros <;> rfl
 
-/-- Until Ley 131/2019 the effect of an exceptional or disaster situation is a gap, for a bill and
-for a reform. -/
-theorem an_exceptional_situation_is_a_gap_until_2020 :
+/-- Until Ley 131/2019 the effect of an exceptional or disaster situation is left to a person, on
+one point for a bill and on another for a reform, with a gap for the laws that the mirror lacks. -/
+theorem an_exceptional_situation_until_2020 :
     (cell.fire firstDay lawInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire firstDay lawInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) ∧
+      some (.undetermined [assumed, situations]) ∧
     (cell.fire firstDay reformInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire firstDay reformInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) ∧
+      some (.undetermined [meanwhile, situations]) ∧
     (cell.fire lastBeforeElectoral lawInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire lastBeforeElectoral lawInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) ∧
+      some (.undetermined [assumed, situations]) ∧
     (cell.fire lastBeforeElectoral reformInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire lastBeforeElectoral reformInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) ∧
+      some (.undetermined [meanwhile, situations]) ∧
     (cell.fire electoralLaw lawInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire electoralLaw lawInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) ∧
+      some (.undetermined [assumed, situations]) ∧
     (cell.fire electoralLaw reformInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire electoralLaw reformInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) ∧
+      some (.undetermined [meanwhile, situations]) ∧
     (cell.fire lastBeforeAssembly lawInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire lastBeforeAssembly lawInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) ∧
+      some (.undetermined [assumed, situations]) ∧
     (cell.fire lastBeforeAssembly reformInEmergency).1 = "exceptional-situation" ∧
     ((cell.fire lastBeforeAssembly reformInEmergency).2.map (·.agenda)).value? =
-      some (.undetermined [situations, rules]) := by
+      some (.undetermined [meanwhile, situations]) := by
   and_intros <;> rfl
 
 /-- From 16 January 2020 the Assembly ceases in its functions during such a situation, and whether a
@@ -432,15 +493,15 @@ theorem a_reform_during_an_exceptional_situation :
       some (.undetermined [suspended]) := by
   and_intros <;> rfl
 
-/-- The reforms of article 228, and the project of a family code until the voters ratified it, go to
-the voters whoever proposes them. -/
+/-- The reforms of article 228, a total reform until Ley 131/2019, and the project of a family code
+until the voters ratified it, go to the voters whoever proposes them. -/
 theorem what_goes_to_the_voters :
     ((cell.standard firstDay).2.map (·.mandatory)).value? =
-      some (.determined four [c228, cfamily]) ∧
+      some (.determined five [c228, r80, cfamily]) ∧
     ((cell.standard electoralLaw).2.map (·.mandatory)).value? =
-      some (.determined four [c228, cfamily]) ∧
+      some (.determined five [c228, r80, cfamily]) ∧
     ((cell.standard lastBeforeAssembly).2.map (·.mandatory)).value? =
-      some (.determined four [c228, cfamily]) ∧
+      some (.determined five [c228, r80, cfamily]) ∧
     ((cell.standard assemblyLaw).2.map (·.mandatory)).value? =
       some (.determined four [c228, l249, cfamily]) ∧
     ((cell.standard lastBeforeFamily).2.map (·.mandatory)).value? =
@@ -453,6 +514,12 @@ theorem what_goes_to_the_voters :
 
 /-- What goes to the voters does not turn on what the voters who act propose, or on when. -/
 theorem what_goes_to_the_voters_is_the_same_in_every_branch :
+    ((cell.fire firstDay reformers).2.map (·.mandatory)).value? =
+      some (.determined five [c228, r80, cfamily]) ∧
+    ((cell.fire lastBeforeAssembly reformers).2.map (·.mandatory)).value? =
+      some (.determined five [c228, r80, cfamily]) ∧
+    ((cell.fire lastBeforeAssembly lawInEmergency).2.map (·.mandatory)).value? =
+      some (.determined five [c228, r80, cfamily]) ∧
     ((cell.fire lastBeforeFamily reformers).2.map (·.mandatory)).value? =
       some (.determined four [c228, l249, cfamily]) ∧
     ((cell.fire lastBeforeFamily again).2.map (·.mandatory)).value? =

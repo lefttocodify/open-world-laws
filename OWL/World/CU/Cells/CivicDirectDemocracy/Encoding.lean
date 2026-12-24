@@ -5,14 +5,13 @@ import OWL.World.CU.Cells.CivicDirectDemocracy.Local
 
 Article 164 k) of the Constitution of 2019 gives the initiative of the laws to the citizens, where
 at least ten thousand voters use it, and article 227 f) gives them the initiative to reform the
-Constitution, with at least fifty thousand. Both go to the Asamblea Nacional del Poder Popular. From
-16 January 2020 Ley 131/2019 gives the steps that follow, and does not say whether the Assembly must
-vote. No provision held lets voters call a vote of the voters: the Assembly calls a referendum, and
-article 214 of Ley 131/2019 does not name the citizens among those who may ask for one. Until that
-law, the Assembly's rules of 1996, which the mirror does not hold, are a gap, and so is the
-electoral law of 1992 until 12 July 2019. Article 228 of the Constitution sends the reforms it names
-to the voters, and its eleventh transitional provision sent them the project of a family code, which
-they ratified in 2022.
+Constitution, with at least fifty thousand. Both go to the Asamblea Nacional del Poder Popular. The
+Assembly's rules of 1996, until 15 January 2020, and then Ley 131/2019 give the steps that follow,
+and neither says whether the Assembly must vote. No provision held lets voters call a vote of the
+voters: the Assembly calls a referendum, under Ley 72/1992, then Ley 127/2019, and the Assembly's
+own rules. Article 228 of the Constitution sends the reforms it names to the voters, article 80 of
+the rules of 1996 added a total reform until 15 January 2020, and the eleventh transitional
+provision of the Constitution sent them the project of a family code, which they ratified in 2022.
 -/
 
 namespace OWL.World.CU.Cells.CivicDirectDemocracy
@@ -117,6 +116,81 @@ def cfamily : Cite :=
     quote := "la Asamblea Nacional del Poder Popular dispondrá, en el plazo de dos años de \
       vigencia de la Constitución, iniciar el proceso de consulta popular y referendo del \
       proyecto de Código de Familia" }
+
+/-- Ley 72/1992, article 162: the Assembly calls the referendum, on the reforms that the
+Constitution sends to it and on what the Assembly itself decides. -/
+def e162 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-162", version := "1992-11-02"
+    language := "es"
+    quote := "Por medio del referendo que convoca la Asamblea Nacional del Poder Popular, los \
+      ciudadanos con derecho electoral, expresan si ratifican o no los proyectos de leyes de \
+      Reforma Constitucional que según la Constitución requieren ser sometidos a ese proceso y \
+      otros proyectos de disposiciones jurídicas que acuerde la propia Asamblea." }
+
+/-- Ley 75/1994, article 13: special legislation applies during the exceptional situations. -/
+def d13 : Cite :=
+  { source := "CU", provision := "go-1995-o1-ley-75/articulo-13", version := "1995-02-24"
+    language := "es"
+    quote := "Durante las situaciones excepcionales, se aplica la legislación especial \
+      establecida" }
+
+/-- Ley 75/1994, article 25: the Consejo de Defensa Nacional is the highest organ during them. -/
+def d25 : Cite :=
+  { source := "CU", provision := "go-1995-o1-ley-75/articulo-25", version := "1995-02-24"
+    language := "es"
+    quote := "El Consejo de Defensa Nacional durante las situaciones excepcionales es el máximo \
+      órgano de poder estatal y político" }
+
+/-- Reglamento of 1996, article 62 h): ten thousand citizens who are voters may propose a law. -/
+def r62 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-62"
+    version := "1996-12-27", language := "es"
+    quote := "a los ciudadanos. En este caso será requisito indispensable que ejerciten la \
+      iniciativa diez mil ciudadanos, por lo menos, que tengan la condición de electores." }
+
+/-- Reglamento of 1996, article 71: the President of the Assembly decides whether a bill goes on the
+draft order of the day. -/
+def r71 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-71"
+    version := "1996-12-27", language := "es"
+    quote := "Recibido el proyecto por el Presidente de la Asamblea Nacional después de analizado \
+      por las Comisiones pertinentes éste determina sobre su inclusión en el proyecto del orden \
+      del día." }
+
+/-- Reglamento of 1996, article 77: the deputies vote on the bill once it has been debated. -/
+def r77 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-77"
+    version := "1996-12-27", language := "es"
+    quote := "Terminado el debate de un proyecto, se somete a votación en su conjunto, y resulta \
+      aprobado si a su favor vota la mayoría simple de los diputados presentes." }
+
+/-- Reglamento of 1996, article 80, first paragraph: the President of the Assembly decides whether a
+project of reform goes on the order of the day. -/
+def r80order : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-80"
+    version := "1996-12-27", language := "es"
+    quote := "Emitido el dictamen, se traslada conjuntamente con el proyecto al Presidente de la \
+      Asamblea Nacional que decidirá su posible inclusión en el orden del día de la sesión \
+      correspondiente." }
+
+/-- Reglamento of 1996, article 80, second paragraph: the reforms that the voters ratify, a total
+one among them. -/
+def r80 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-80"
+    version := "1996-12-27", language := "es"
+    quote := "Si la reforma es total, o se refiere a la integración y facultades de la Asamblea \
+      Nacional o de su Consejo de Estado, o a derechos y deberes consagrados en la Constitución, \
+      requiere además, su ratificación por el voto favorable de la mayoría de los ciudadanos con \
+      derecho electoral, en referendo convocado al efecto por la propia Asamblea." }
+
+/-- Reglamento of 1996, article 110: the Assembly decides what goes to a referendum. -/
+def r110 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-110"
+    version := "1996-12-27", language := "es"
+    quote := "Tomado el acuerdo por la Asamblea Nacional de someter a referendo los casos \
+      previstos en la Constitución de la República y los que la propia Asamblea considere \
+      procedente, se envía copia certificada del mismo al Consejo de Estado, para que disponga la \
+      tramitación correspondiente." }
 
 /-- Ley 127/2019, article 256: the Assembly calls the referendum. -/
 def l256 : Cite :=
@@ -262,44 +336,69 @@ def f45 : Cite :=
 /-- Where the law was searched for a way for voters to force a vote, and for a time to gather
 signatures. -/
 abbrev searches : List String :=
-  ["text mirror, CU at 3885d11, the 36 norms, every provision and wording: referendo, referéndum, \
+  ["text mirror, CU at 4946b5e, the 57 norms, every provision and wording: referendo, referéndum, \
     plebiscito, consulta popular, consultas populares",
-   "text mirror, CU at 3885d11, the 36 norms, every provision and wording: iniciativa, diez mil, \
-    10 000, cincuenta mil, 50 000, firmas, recogida de, recolección; and the Constitution, Ley \
-    131/2019, Ley 132/2019, Ley 134/2020, Ley 135/2020 and Ley 136/2020: electores"]
+   "text mirror, CU at 4946b5e, the 57 norms, every provision and wording: iniciativa, diez mil, \
+    10 000, cincuenta mil, 50 000, firmas, recogida de, recolección, electores"]
 
-/-- Until Ley 127/2019: the electoral law then in force, which the mirror does not hold. -/
-def law1992 : Blocker :=
-  .gap "the Ley No. 72, 'Ley Electoral', of 29 October 1992, which the first final provision of \
-    Ley 127/2019 repeals, so far as it was in force from 10 April to 12 July 2019, and which \
-    the text mirror does not hold: whether it lets voters force a referendum, on a proposal of \
-    their own or on a law"
+/-- Until Ley 131/2019: the rules of the Assembly's sessions, which the mirror does not hold. -/
+def sessions : Blocker :=
+  .gap "the Reglamento de Sesiones de la Asamblea Nacional del Poder Popular of 3 January 1983, to \
+    which article 76 of the Reglamento of 1996 leaves the debate and which the second final \
+    provision of Ley 131/2019 repeals, so far as it was in force from 10 April 2019 to 15 January \
+    2020, and which the text mirror does not hold: whether it has the Assembly take up and vote \
+    on a proposal that voters make"
 
-/-- Until Ley 131/2019: the Assembly's rules, on a referendum at the voters' request. -/
-def rulesVote : Blocker :=
-  .gap "the Reglamento de la Asamblea Nacional del Poder Popular of 25 December 1996 and the \
-    Reglamento de Sesiones of 3 January 1983, which the second final provision of Ley 131/2019 \
-    repeals, so far as they were in force from 10 April 2019 to 15 January 2020, and which the \
-    text mirror does not hold: whether they let voters force a referendum, on a proposal of \
-    their own or on a law"
-
-/-- Until Ley 131/2019: the Assembly's rules, on a proposal that the voters make. -/
-def rules : Blocker :=
-  .gap "the Reglamento de la Asamblea Nacional del Poder Popular of 25 December 1996 and the \
-    Reglamento de Sesiones of 3 January 1983, which the second final provision of Ley 131/2019 \
-    repeals, so far as they were in force from 10 April 2019 to 15 January 2020, and which the \
-    text mirror does not hold: the time to gather the signatures of a proposal that voters make \
-    to the Assembly, the steps that follow, and the matters it may not touch beyond those the \
-    Constitution takes out of it"
-
-/-- Until Ley 131/2019: the law on the exceptional and disaster situations, which the mirror does
-not hold. -/
+/-- Until Ley 131/2019: the laws on the exceptional and disaster situations that Ley 75/1994 is not,
+and that the mirror does not hold. -/
 def situations : Blocker :=
-  .gap "the law that regulates the exceptional and disaster situations and their effects, under \
-    articles 222 and 223 of the Constitution, as in force from 10 April 2019 to 15 January 2020, \
-    with the Ley No. 75, de la Defensa Nacional, which Decreto-Ley 224/2001 names, so far as it \
-    regulates them, and which the text mirror does not hold: what becomes of a proposal that \
-    voters make to the Assembly while one of those situations lasts"
+  .gap "the special legislation that article 13 of Ley 75/1994 applies during the exceptional \
+    situations, and the law that regulates the disaster situations under article 223 of the \
+    Constitution, as in force from 10 April 2019 to 15 January 2020, which the text mirror does \
+    not hold: what becomes of a proposal that voters make to the Assembly while one of those \
+    situations lasts"
+
+/-- Until Ley 131/2019: whether the President of the Assembly may keep a bill of the voters off the
+order of the day. -/
+def inclusion : Blocker :=
+  .human r71 "éste determina sobre su inclusión en el proyecto del orden del día"
+    "Whether the President of the Assembly must put a bill of the voters that meets the \
+      requirements on the draft order of the day, or may leave it out. Article 68 lets a \
+      committee recommend that a bill be rejected, and article 48 has the Assembly approve the \
+      order of the day. No text read says that the Assembly must take up and vote on a bill of \
+      the voters. What follows a debate is settled: article 77 puts the bill to the vote, and a \
+      simple majority of the deputies present passes it."
+
+/-- Until Ley 131/2019: whether the President of the Assembly may keep a reform that voters propose
+off the order of the day. -/
+def possible : Blocker :=
+  .human r80order "decidirá su posible inclusión en el orden del día"
+    "Whether the President of the Assembly may keep a reform that at least fifty thousand voters \
+      propose off the order of the day, or decides only on which session takes it up. No text \
+      read says that the Assembly must vote on it. What adopts the reform is settled: a named \
+      vote of at least two thirds of all the deputies, under article 226 of the Constitution, \
+      and then a referendum where the reform is total or on a matter of article 228 of the \
+      Constitution or article 80 of the Reglamento of 1996."
+
+/-- Until Ley 131/2019: whether a bill of the voters goes to the Consejo de Defensa Nacional, goes
+on in the Assembly or waits, while an exceptional or disaster situation lasts. -/
+def assumed : Blocker :=
+  .human c218 "asume las atribuciones que le corresponden a los órganos del Estado"
+    "Whether, while an exceptional or disaster situation lasts, before Ley 131/2019, a bill of at \
+      least ten thousand voters goes to the Consejo de Defensa Nacional, which takes on the \
+      powers of the State's organs, goes on in the Assembly, or waits until the situation ends. \
+      Ley 75/1994, de la Defensa Nacional, makes that council the highest organ of the State \
+      then, and still has the Assembly act on the situation itself. No text read speaks of a bill."
+
+/-- Until Ley 131/2019: whether the Assembly can use the constituent power, which the Consejo de
+Defensa Nacional does not take, while an exceptional or disaster situation lasts. -/
+def meanwhile : Blocker :=
+  .human c218 "con excepción de la facultad constituyente"
+    "Whether the Assembly can vote on a reform that voters propose while an exceptional or \
+      disaster situation lasts, before Ley 131/2019. Article 218 keeps the constituent power from \
+      the Consejo de Defensa Nacional, which can mean that the Assembly goes on using it, or that \
+      no one does until the situation ends. Ley 75/1994, de la Defensa Nacional, makes that \
+      council the highest organ of the State then, and does not speak of a reform."
 
 /-- Whether the President of the Assembly may stop a bill of the voters by its «pertinencia». -/
 def relevance : Blocker :=
@@ -380,8 +479,21 @@ def reformsAndFamily : List Matter :=
       (.part "los derechos, deberes y garantías consagrados en la Constitución"),
     .other "el proyecto de Código de Familia"]
 
+/-- The reforms of article 228, a total reform, which article 80 of the Reglamento of 1996 adds, and
+the project of a family code. -/
+def totalToo : List Matter :=
+  [.constitution .whole,
+    .constitution
+      (.part "la integración y funciones de la Asamblea Nacional del Poder Popular o del Consejo \
+        de Estado"),
+    .constitution
+      (.part "las atribuciones o el período de mandato del Presidente de la República"),
+    .constitution
+      (.part "los derechos, deberes y garantías consagrados en la Constitución"),
+    .other "el proyecto de Código de Familia"]
+
 /-- What goes to the voters until Ley 131/2019. -/
-def mandatory2019 : Outcome (List Matter) := .determined reformsAndFamily [c228, cfamily]
+def mandatory2019 : Outcome (List Matter) := .determined totalToo [c228, r80, cfamily]
 
 /-- What goes to the voters under Ley 131/2019, until the family code was ratified. -/
 def mandatory2020 : Outcome (List Matter) := .determined reformsAndFamily [c228, l249, cfamily]
@@ -389,25 +501,30 @@ def mandatory2020 : Outcome (List Matter) := .determined reformsAndFamily [c228,
 /-- What goes to the voters once the family code was ratified. -/
 def mandatory2022 : Outcome (List Matter) := .determined reforms [c228, l249]
 
-/-- A bill of the voters until Ley 131/2019: ten thousand, and the rest waits for the Assembly's
-rules. -/
-def billUnread : Outcome Device :=
+/-- A bill of the voters under the Reglamento of 1996. -/
+def bill1996 : Outcome Device :=
   .determined
-    { signatures := .determined (.number 10000) [c164]
-      period := .undetermined [rules]
-      steps := .undetermined [rules]
-      excluded := .undetermined [rules] }
-    [c164, c164law]
+    { signatures := .determined (.number 10000) [c164, r62]
+      period := .noRule searches [c164, r62]
+      steps := .undetermined [inclusion, sessions]
+      excluded := .determined [.constitution .anyPart] [c164, r62, c226, c227] }
+    [c164, c164law, r62, r71, r77]
 
-/-- A reform that voters propose until Ley 131/2019: fifty thousand, and the rest waits for the
-Assembly's rules. -/
-def reformUnread : Outcome Device :=
+/-- A reform that voters propose under the Reglamento of 1996. -/
+def proposal1996 : Outcome Device :=
   .determined
     { signatures := .determined (.number 50000) [c227]
-      period := .undetermined [rules]
-      steps := .undetermined [rules]
-      excluded := .undetermined [rules] }
-    [c227, c227law]
+      period := .noRule searches [c227, c227law]
+      steps := .undetermined [possible, sessions]
+      excluded :=
+        .determined
+          [.constitution
+              (.part "la irrevocabilidad del sistema socialista establecido en el Artículo 4"),
+            .constitution
+              (.part "la prohibición de negociar bajo las circunstancias previstas en el inciso \
+                a) del Artículo 16")]
+          [c229] }
+    [c227, c227law, r80order, r80]
 
 /-- A bill of the voters under Ley 131/2019. -/
 def bill : Outcome Device :=
@@ -438,6 +555,14 @@ def proposal : Outcome Device :=
 /-- Under Ley 131/2019, no way for voters to force a vote of the voters. -/
 def noVote : Outcome Device := .noRule searches [c108, l256, l213, l214]
 
+/-- Under Ley 72/1992 and the Reglamento of 1996, no way for voters to force a vote of the
+voters. -/
+def noVote1992 : Outcome Device := .noRule searches [c108, e162, r110]
+
+/-- Under Ley 127/2019 and the Reglamento of 1996, no way for voters to force a vote of the
+voters. -/
+def noVote2019 : Outcome Device := .noRule searches [c108, l256, r110]
+
 /-- The rule from 10 April 2019, when the Constitution came into force. -/
 def since2019 : Rule Local Answer :=
   { inForce :=
@@ -445,40 +570,47 @@ def since2019 : Rule Local Answer :=
         stop := some { year := 2019, month := 7, day := 12 } }
     general :=
       { name := "bill"
-        summary := "Voters acting by themselves, who propose a law, before Ley 127/2019."
-        basis := [c108, c164, c164law, c204, c228, cfamily]
+        summary := "Voters acting by themselves, who propose a law, under Ley 72/1992 and the \
+          Reglamento of 1996."
+        basis := [c108, c204, e162, r110, c164, c164law, r62, r71, r77, c226, c227, c228, r80,
+          cfamily]
+        searched := searches
         outcome := fun _ _ =>
           .determined
-            { initiative := .undetermined [law1992, rulesVote]
-              referendum := .undetermined [law1992, rulesVote]
-              agenda := billUnread
+            { initiative := noVote1992
+              referendum := noVote1992
+              agenda := bill1996
               mandatory := mandatory2019 }
-            [c164, c228, cfamily] }
+            [c164, r62, c228, r80, cfamily] }
     exceptions :=
       [{ name := "constitutional-reform"
          summary := "Voters acting by themselves, who propose a reform of the Constitution, \
-           before Ley 127/2019."
-         basis := [c108, c204, c227, c227law, c228, cfamily]
+           under Ley 72/1992 and the Reglamento of 1996."
+         basis := [c108, c204, e162, r110, c227, c227law, r80order, c229, c228, r80, cfamily]
+         searched := searches
          applies := fun _ l => l.reform && !l.exceptional
          outcome := fun _ _ =>
            .determined
-             { initiative := .undetermined [law1992, rulesVote]
-               referendum := .undetermined [law1992, rulesVote]
-               agenda := reformUnread
+             { initiative := noVote1992
+               referendum := noVote1992
+               agenda := proposal1996
                mandatory := mandatory2019 }
-             [c227, c228, cfamily] },
+             [c227, c228, r80, cfamily] },
        { name := "exceptional-situation"
          summary := "Voters acting by themselves during an exceptional situation or a disaster \
-           situation, before Ley 127/2019."
-         basis := [c108, c204, c218, c222, c223, c228, cfamily]
+           situation, under Ley 72/1992 and the Reglamento of 1996."
+         basis := [c108, c204, e162, r110, c218, c222, c223, d13, d25, c228, r80, cfamily]
+         searched := searches
          applies := fun _ l => l.exceptional
-         outcome := fun _ _ =>
+         outcome := fun _ l =>
            .determined
-             { initiative := .undetermined [law1992, rulesVote]
-               referendum := .undetermined [law1992, rulesVote]
-               agenda := .undetermined [situations, rules]
+             { initiative := noVote1992
+               referendum := noVote1992
+               agenda :=
+                 if l.reform then .undetermined [meanwhile, situations]
+                 else .undetermined [assumed, situations]
                mandatory := mandatory2019 }
-             [c218, c222, c223, c228, cfamily] }] }
+             [c218, c222, c223, d13, d25, c228, r80, cfamily] }] }
 
 /-- The rule from 13 July 2019, when Ley 127/2019 came into force. -/
 def sinceElectoralLaw : Rule Local Answer :=
@@ -487,40 +619,47 @@ def sinceElectoralLaw : Rule Local Answer :=
         stop := some { year := 2020, month := 1, day := 15 } }
     general :=
       { name := "bill"
-        summary := "Voters acting by themselves, who propose a law, under Ley 127/2019."
-        basis := [c108, c164, c164law, c204, l256, c228, cfamily]
+        summary := "Voters acting by themselves, who propose a law, under Ley 127/2019 and \
+          the Reglamento of 1996."
+        basis := [c108, c204, l256, r110, c164, c164law, r62, r71, r77, c226, c227, c228, r80,
+          cfamily]
+        searched := searches
         outcome := fun _ _ =>
           .determined
-            { initiative := .undetermined [rulesVote]
-              referendum := .undetermined [rulesVote]
-              agenda := billUnread
+            { initiative := noVote2019
+              referendum := noVote2019
+              agenda := bill1996
               mandatory := mandatory2019 }
-            [c164, c228, cfamily] }
+            [c164, r62, c228, r80, cfamily] }
     exceptions :=
       [{ name := "constitutional-reform"
          summary := "Voters acting by themselves, who propose a reform of the Constitution, under \
-           Ley 127/2019."
-         basis := [c108, c204, l256, c227, c227law, c228, cfamily]
+           Ley 127/2019 and the Reglamento of 1996."
+         basis := [c108, c204, l256, r110, c227, c227law, r80order, c229, c228, r80, cfamily]
+         searched := searches
          applies := fun _ l => l.reform && !l.exceptional
          outcome := fun _ _ =>
            .determined
-             { initiative := .undetermined [rulesVote]
-               referendum := .undetermined [rulesVote]
-               agenda := reformUnread
+             { initiative := noVote2019
+               referendum := noVote2019
+               agenda := proposal1996
                mandatory := mandatory2019 }
-             [c227, c228, cfamily] },
+             [c227, c228, r80, cfamily] },
        { name := "exceptional-situation"
          summary := "Voters acting by themselves during an exceptional situation or a disaster \
-           situation, under Ley 127/2019."
-         basis := [c108, c204, l256, c218, c222, c223, c228, cfamily]
+           situation, under Ley 127/2019 and the Reglamento of 1996."
+         basis := [c108, c204, l256, r110, c218, c222, c223, d13, d25, c228, r80, cfamily]
+         searched := searches
          applies := fun _ l => l.exceptional
-         outcome := fun _ _ =>
+         outcome := fun _ l =>
            .determined
-             { initiative := .undetermined [rulesVote]
-               referendum := .undetermined [rulesVote]
-               agenda := .undetermined [situations, rules]
+             { initiative := noVote2019
+               referendum := noVote2019
+               agenda :=
+                 if l.reform then .undetermined [meanwhile, situations]
+                 else .undetermined [assumed, situations]
                mandatory := mandatory2019 }
-             [c218, c222, c223, c228, cfamily] }] }
+             [c218, c222, c223, d13, d25, c228, r80, cfamily] }] }
 
 /-- The rule from 16 January 2020, when Ley 131/2019 came into force. -/
 def sinceAssemblyLaw : Rule Local Answer :=
