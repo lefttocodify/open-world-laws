@@ -1,0 +1,363 @@
+# Review 488 of Cuba's decree cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.powers.decree"
+assignment = 488
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "a5113c7b44bfdc1231201c2e443890639816c2bf"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-103"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-107"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-108"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-120"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-122"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-123"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-133"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-137"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-82"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-12"
+version = "2010-08-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-274"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-280"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-26"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-33"
+version = "2020-12-24"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-121"
+version = "2019-04-10"
+found_by = "author"
+why = "It bars the Council of Ministers from the Council of State, which bears on whether the Council of State is the executive."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-219"
+version = "2019-04-10"
+found_by = "author"
+why = "It has the President of the Republic chair the National Defence Council, which bears on whether the Council is the executive during a situation."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-12"
+version = "1995-02-24"
+found_by = "author"
+why = "It has some measures of an exceptional situation ratified to outlast it, which bears on the approval in the class."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-252"
+version = "2020-01-16"
+found_by = "author"
+why = "It says that the Council of State is the Assembly's organ, as article 107 of the Constitution does."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-263"
+version = "2020-01-16"
+found_by = "author"
+why = "It lets decree-laws change laws with two exceptions, which bears on the matters on the reading that the Council of State is the executive."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-82"
+version = "1996-12-27"
+found_by = "reviewer"
+why = "It has the Assembly revoke decree-laws by a simple majority, a control after the fact, which changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-12"
+version = "2010-08-13"
+found_by = "reviewer"
+why = "Items j) and k) have the Council of Ministers make regulations and decrees on the basis of the laws until 21 January 2021, which supports the standard answer and changes none."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "It makes the National Defence Council the highest organ during exceptional situations, which the class rests on article 218 for."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-274"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It lists who may propose a decree-law, an organ of the Assembly's act, which changes no answer on the cell's reading."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-280"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It bars a rejected draft decree-law from coming back, which changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-26"
+version = "2020-12-24"
+found_by = "reviewer"
+why = "It has the President act by presidential decree, without the force of a law, which supports the standard answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-33"
+version = "2020-12-24"
+found_by = "reviewer"
+why = "It has the President issue normative provisions by presidential decree, which changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-108"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Items f) and g) have the Assembly ratify and revoke, a control after the fact, which changes no answer on the cell's reading."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-120"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Its second paragraph has decree-laws ratified, which changes no answer on the cell's reading that they are not the executive's."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-123"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It sets the Council of State's majority, which changes no answer on the cell's reading."
+
+[[mismatches]]
+case = "r488_first_day_no_government_decree"
+statement = "(cell.fire r488_first r488_plain).2.value?.map r488_notByExecutiveAct = some true"
+date = "2019-04-10"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-137"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r488_law_131_no_government_decree"
+statement = "(cell.fire r488_assemblyLaw r488_plain).2.value?.map r488_notByExecutiveAct = some true"
+date = "2020-01-16"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-137"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r488_president_law_no_government_decree"
+statement = "(cell.fire r488_presidentLaw r488_plain).2.value?.map r488_notByExecutiveAct = some true"
+date = "2020-12-24"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r488_a_day_in_2026_no_government_decree"
+statement = "(cell.fire r488_today r488_plain).2.value?.map r488_notByExecutiveAct = some true"
+date = "2026-12-24"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-137"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r488_first_day_no_matter_excluded"
+statement = "(cell.fire r488_first r488_plain).2.value?.map r488_excludesNothing = some true"
+date = "2019-04-10"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-122"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r488_a_day_in_2026_no_matter_excluded"
+statement = "(cell.fire r488_today r488_plain).2.value?.map r488_excludesNothing = some true"
+date = "2026-12-24"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-122"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r488_first_day_never_without_approval"
+statement = "(cell.fire r488_first r488_plain).2.value?.map r488_needsApprovalOrSaysNothing = some true"
+date = "2019-04-10"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-120"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r488_a_day_in_2026_never_without_approval"
+statement = "(cell.fire r488_today r488_plain).2.value?.map r488_needsApprovalOrSaysNothing = some true"
+date = "2026-12-24"
+facts = "exceptional false"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The case reads a part of a determined answer, so it fails on an answer that is noRule as a whole. The reader's notes left open whether the Council of State is the executive, so the case states more than they settle."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-120"
+version = "2019-04-10"
+language = "es"
