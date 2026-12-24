@@ -8,14 +8,13 @@ the Constitution of 2019 has the authorities themselves deal with complaints, by
 the law sets. From 13 March 2025 that law is Ley 167/2023: a unit inside each body, under the body's
 own head, deals with them. Two organs of the State also take complaints, and neither is an office
 of this kind. The Fiscalía, the prosecution service, decides by resolutions that bind (Ley
-160/2022), and the Contraloría, the comptroller, investigates those that concern its own mission,
-the control of public funds and of how they are managed (Ley 158/2022). So the answer is "no rule"
-from that day, resting on the searches.
+160/2022, and Ley 83 of 1997 before it), and the Contraloría, the comptroller, investigates those
+that concern its own mission, the control of public funds and of how they are managed (Ley 158/2022,
+and Ley 107 of 2009 before it). So the answer is "no rule" from that day, resting on the searches.
 
-Before it, laws in force that could have set up the office, or made one of the two organs into one,
-are not in the mirror: Ley 83 of 1997 on the Fiscalía until 9 May 2023, Ley 107 of 2009 on the
-Contraloría until 29 May 2023, and the earlier rules on complaints until 12 March 2025. The answer
-for those days is a gap that names them.
+Before it, from 10 April 2019 to 12 March 2025, neither organ is such an office either, but the
+earlier rules on complaints, which could have set one up, are not in the mirror, and no text read
+names them. The answer for those days is a gap for those rules.
 -/
 
 namespace OWL.World.CU.Cells.GovOversightOmbudsman
@@ -42,14 +41,6 @@ def a156 : Cite :=
       Constitución, las leyes y demás disposiciones legales por los órganos del Estado, las \
       entidades y por los ciudadanos." }
 
-/-- Constitution, article 156, second paragraph: the law sets the other functions of the Fiscalía.
--/
-def a156law : Cite :=
-  { source := "CU", provision := "goc-2019-406-ex5/articulo-156", version := "2019-04-10"
-    language := "es"
-    quote := "La ley determina los demás objetivos y funciones, así como la forma, extensión y \
-      oportunidad en que la Fiscalía ejerce sus facultades." }
-
 /-- Constitution, article 160, first paragraph: the mission of the Contraloría, the comptroller. -/
 def a160 : Cite :=
   { source := "CU", provision := "goc-2019-406-ex5/articulo-160", version := "2019-04-10"
@@ -58,12 +49,66 @@ def a160 : Cite :=
       fundamental velar por la correcta y transparente administración de los fondos públicos y el \
       control superior sobre la gestión administrativa." }
 
-/-- Constitution, article 160, second paragraph: the law sets the other functions of the
-Contraloría. -/
-def a160law : Cite :=
-  { source := "CU", provision := "goc-2019-406-ex5/articulo-160", version := "2019-04-10"
+/-- Ley 83/1997, on the Fiscalía, article 20, as the correction of errors of 16 February 1998 has
+it: the prosecutor's resolution orders that legality be restored. -/
+def p20 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-20", version := "1998-02-16"
     language := "es"
-    quote := "La ley regula las demás funciones y aspectos relativos a su actuación." }
+    quote := "—Resolución.—Cuando en la misma se disponga que se restablezca la legalidad \
+      quebrantada." }
+
+/-- Ley 83/1997, article 21.1: the prosecutor's resolution binds. -/
+def p21 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-21", version := "1998-01-01"
+    language := "es"
+    quote := "La resolución que emite el Fiscal para que se restablezca la legalidad no puede \
+      interferir en la esfera de atribuciones exclusivas de los órganos y organismos del Estado, \
+      siendo de obligatorio cumplimiento, por parte del órgano, autoridad o funcionario al cual se \
+      dirige" }
+
+/-- Ley 83/1997, article 24.1, as the correction of errors has it: the Fiscalía deals with the
+complaints of citizens. -/
+def p24 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-24", version := "1998-02-16"
+    language := "es"
+    quote := "La Fiscalía General de la República a través del Fiscal designado, atiende, \
+      investiga y responde en el plazo de sesenta días, las denuncias, quejas y reclamaciones que \
+      en el orden legal formulen los ciudadanos." }
+
+/-- Ley 83/1997, article 24.2: a complaint that is borne out ends in such a resolution. -/
+def p24order : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-83/articulo-24", version := "1998-02-16"
+    language := "es"
+    quote := "Si en las investigaciones a que se refiere el párrafo anterior se aprecia que han \
+      sido violados los derechos de algún ciudadano, el Fiscal actuante dispondrá mediante \
+      resolución que se restablezca la legalidad." }
+
+/-- The regulation of Ley 83/1997, article 47: the prosecutor who finds a violation issues the
+resolution of article 21 of the law. -/
+def r47 : Cite :=
+  { source := "CU", provision := "go-1998-o63-acuerdo-p1045/articulo-47", version := "1998-12-18"
+    language := "es"
+    quote := "El Fiscal, cuando comprueba la existencia de violaciones emite una Resolución \
+      conforme a lo establecido en el Artículo 21 de la Ley de la Fiscalía General de la \
+      República." }
+
+/-- Ley 107/2009, on the Contraloría, article 1.3: its mission is to help the National Assembly and
+the Consejo de Estado in the highest control of the organs of the State. -/
+def k1 : Cite :=
+  { source := "CU", provision := "go-2009-ex29-ley-107/articulo-1", version := "2009-08-01"
+    language := "es"
+    quote := "El objetivo y misión fundamental de la Contraloría General de la República es \
+      auxiliar a la Asamblea Nacional del Poder Popular y al Consejo de Estado, en la ejecución de \
+      la más alta fiscalización sobre los órganos del Estado y del Gobierno" }
+
+/-- Ley 107/2009, article 31 f): the Contraloría investigates the complaints about the State's
+resources and corruption. -/
+def k31 : Cite :=
+  { source := "CU", provision := "go-2009-ex29-ley-107/articulo-31", version := "2009-08-01"
+    language := "es"
+    quote := "f) evaluar, atender, investigar y responder las quejas y denuncias de la población \
+      que reciba vinculadas con el descontrol y mala utilización de los recursos del Estado, así \
+      como de posibles actos de corrupción administrativa;" }
 
 /-- Ley 160/2022, on the Fiscalía, article 12 g): it deals with complaints of violated rights. -/
 def f12 : Cite :=
@@ -152,28 +197,17 @@ def q44 : Cite :=
 
 /-- Where an ombudsman, or an office like one, was searched for, and for what. -/
 abbrev searches : List String :=
-  ["text mirror, CU at 2477e0f, all 34 norms, every provision: ombudsman, defensor, comisionad, \
+  ["text mirror, CU at 2ec1fe8, all 58 norms, every provision: ombudsman, defensor, comisionad, \
     procurador, personero, veedor",
-   "text mirror, CU at 2477e0f, all 34 norms, every provision: queja, petición de las personas, \
-    petición de la población, atención a la población, derechos ciudadanos",
-   "text mirror, CU at 2477e0f, goc-2024-685-o123 and goc-2023-56-o5, every provision, read in \
-    full for an office that receives complaints about the administration",
-   "text mirror, CU at 2477e0f, the titles of the norms in the manifest: queja, defensor",
+   "text mirror, CU at 2ec1fe8, all 58 norms, every provision: queja, planteamiento, petición de \
+    las personas, petición de la población, reclamación de los ciudadanos, reclamación de la \
+    población, atención a la población, derechos ciudadanos",
+   "text mirror, CU at 2ec1fe8, goc-2024-685-o123, goc-2023-56-o5, go-1997-ex8-ley-83, \
+    go-1998-o63-acuerdo-p1045 and go-2009-ex29-ley-107, every provision, read in full for an \
+    office that receives complaints about the administration",
+   "text mirror, CU at 2ec1fe8, the titles of the norms in the manifest: queja, defensor",
    "www.gacetaoficial.gob.cu, the site's keyword pages as a web archive holds them, addresses \
     with: queja, defensor, poblacion, peticion"]
-
-/-- The law on the Fiscalía in force until 9 May 2023, which the text mirror does not hold. -/
-def fiscalia1997 : Blocker :=
-  .gap "the Ley No. 83 of 11 July 1997, De la Fiscalía General de la República, with its \
-    regulation, the Acuerdo of the Consejo de Estado of 30 November 1998, which set the functions \
-    that article 156 of the Constitution leaves to the law until the third final provision of the \
-    Ley 160/2022 repealed them, and which the text mirror does not hold"
-
-/-- The law on the Contraloría in force until 29 May 2023, which the text mirror does not hold. -/
-def contraloria2009 : Blocker :=
-  .gap "the Ley No. 107 of 1 August 2009, De la Contraloría General de la República de Cuba, which \
-    set the functions that article 160 of the Constitution leaves to the law until the third final \
-    provision of the Ley 158/2022 repealed it, and which the text mirror does not hold"
 
 /-- The rules on complaints in force until 12 March 2025, which no text read names and the text
 mirror does not hold. -/
@@ -183,35 +217,36 @@ def complaints : Blocker :=
     the Ley 167/2023 came into force: its transitional provision keeps them for the matters then \
     pending, no text read names them, and the text mirror does not hold them"
 
-/-- Until 9 May 2023: the laws on the Fiscalía and on the Contraloría and the rules on complaints
-are all missing. -/
+/-- Until 9 May 2023: under the earlier laws on the Fiscalía and on the Contraloría, the rules on
+complaints are missing. -/
 def underLey83 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2019, month := 4, day := 10 }
         stop := some { year := 2023, month := 5, day := 9 } }
     general :=
-      { name := "earlier-laws-missing"
+      { name := "complaints-rules-missing-before-ley-160"
         summary := "The State's administration, under the earlier laws on the Fiscalía and the \
           Contraloría."
-        basis := [a61, a156, a156law, a160, a160law]
+        basis := [a61, a156, a160, p20, p21, p24, p24order, r47, k1, k31]
         searched := searches
-        outcome := fun _ _ => .undetermined [fiscalia1997, contraloria2009, complaints] } }
+        outcome := fun _ _ => .undetermined [complaints] } }
 
 /-- From 10 to 29 May 2023: the new law on the Fiscalía is in force, and the new one on the
-Contraloría is not yet. -/
+Contraloría is not yet. The rules on complaints are missing. -/
 def underLey160 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2023, month := 5, day := 10 }
         stop := some { year := 2023, month := 5, day := 29 } }
     general :=
-      { name := "comptroller-law-missing"
+      { name := "complaints-rules-missing-before-ley-158"
         summary := "The State's administration, from the law on the Fiscalía of 2022 until the law \
           on the Contraloría of 2022."
-        basis := [a61, a156, a160, a160law, f12, f48, f49]
+        basis := [a61, a156, a160, f12, f48, f49, k1, k31]
         searched := searches
-        outcome := fun _ _ => .undetermined [contraloria2009, complaints] } }
+        outcome := fun _ _ => .undetermined [complaints] } }
 
-/-- From 30 May 2023 to 12 March 2025: only the earlier rules on complaints are missing. -/
+/-- From 30 May 2023 to 12 March 2025: under the new laws on both organs, the rules on complaints
+are still missing. -/
 def underLey158 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2023, month := 5, day := 30 }
