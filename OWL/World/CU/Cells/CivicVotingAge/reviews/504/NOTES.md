@@ -36,3 +36,40 @@ Fifteen, written from the text before the amended encoding was read: the day bef
 the age and the day of reckoning on the first day, in June 2019, on the last day of Ley 72, on the
 first day of Ley 127 and in December 2026; and no vote for the head of state or an upper chamber
 under each of the two laws.
+
+All fifteen hold on the cell as it is. The default mutation run made six changes at four places
+that could change, and the cell's and this review's cases caught all six. Two cases turn on the
+days the mirror gives: 10 April 2019 for the Constitution and 13 July 2019 for Ley 127, neither of
+which its final provisions name.
+
+## Mismatches
+
+None.
+
+## Citations
+
+Each quotation of `Encoding.lean` is in its snapshot, as the quote check reads it, and supports the
+part of the rule that rests on it. Until 12 July 2019 the day of reckoning rests on article 6 of
+Ley 72 and on articles 10, 16 and 18 of Decreto-Ley 248; the age rests on the Constitution and
+articles 5 and 6 of Ley 72.
+
+The blind notes named article 18 of Decreto-Ley 248, which the list in `review.toml` did not take
+up, so it stands there as found by the author only.
+
+## Classes
+
+- Members of the armed institutions: the same age, by article 208 of the Constitution and article 5
+  of Ley 72.
+- A minor who has reached sixteen and has no identity card: the same age, another document.
+- Those article 205 of the Constitution leaves out of the vote: they have no vote at any age, and
+  belong to `civic.voting-exclusions`.
+
+No provision read gives a class another age or another day, and the general branch of each version
+answers for all.
+
+## Not checked
+
+The wording of article 109 of Ley 72 from 2 July 2007, which the mirror does not hold. The rules
+under Decreto-Ley 248 and the electoral laws, such as the decree-law's Reglamento. The mirror's
+copies, that of Ley 72 transcribed from a scan by agents, against the gazette's pages. The mutation
+run that changes every place was not run.
