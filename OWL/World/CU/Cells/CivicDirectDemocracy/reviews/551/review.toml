@@ -11,7 +11,6 @@ commit = "d3f40e41f849fa27525094608f85256787e40445"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -152,3 +151,136 @@ jurisdiction = "CU"
 provision = "goc-2020-49-ex6/articulo-249"
 version = "2020-01-16"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-80"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It gives the citizens' rights to vote and to start laws and reforms, and sets no way of its own, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-118"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It asks the voters for a certificate that they are voters; the topic leaves out who checks the signatures, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-135"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It has requests of consultation and referendum on a bill go to the Assembly, which decides; the cell's notes say why it changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-245"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It asks the same certificate of voters who propose a reform."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+found_by = "author"
+why = "It has the National Defence Council take on the powers of the organs of the State in exceptional situations; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-222"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the effects of the exceptional situations to the law; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-223"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the effects of the disaster situations to the law; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-162"
+version = "1992-11-02"
+found_by = "author"
+why = "It has the Assembly call the referendum until 12 July 2019; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-13"
+version = "1995-02-24"
+found_by = "author"
+why = "It applies special legislation during the exceptional situations; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+found_by = "author"
+why = "It makes the National Defence Council the highest organ then; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-71"
+version = "1996-12-27"
+found_by = "author"
+why = "It has the President of the Assembly decide whether a bill goes on the order of the day; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-77"
+version = "1996-12-27"
+found_by = "author"
+why = "It puts a debated bill to the vote; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-80"
+version = "1996-12-27"
+found_by = "author"
+why = "It adds a total reform to those that the voters ratify and lets the President of the Assembly decide on a reform's inclusion; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-134"
+version = "2020-01-16"
+found_by = "author"
+why = "It lets the Council of State keep a bill from the plenary or return it; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-146"
+version = "2020-01-16"
+found_by = "author"
+why = "It puts a debated bill to the vote; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-213"
+version = "2020-01-16"
+found_by = "author"
+why = "It has the Assembly decide on a referendum; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-239"
+version = "2020-01-16"
+found_by = "author"
+why = "It has an amnesty granted by a law; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-241"
+version = "2020-01-16"
+found_by = "author"
+why = "It names who may ask for an amnesty, without the citizens; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-final-cuadragesimoquinta"
+version = "2022-09-27"
+found_by = "author"
+why = "It puts the family code in force once ratified, which ends the transitional provision's referendum; the reading did not list it."
