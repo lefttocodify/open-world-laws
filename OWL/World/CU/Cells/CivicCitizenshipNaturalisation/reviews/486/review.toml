@@ -11,7 +11,6 @@ commit = "f92eefd881e04d1a245165ab2ab997acf92fb385"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -50,3 +49,24 @@ jurisdiction = "CU"
 provision = "goc-2022-919-o99/articulo-318"
 version = "2022-09-27"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/articulo-306"
+version = "2022-09-27"
+found_by = "author"
+why = "It has the union instrumented or recognised and registered, on which the partner's fact rests; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/articulo-318"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "It says that registering a union makes no marital status, which the thirty-sixth final provision answers for norms that name the spouse."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-final-trigesimosexta"
+version = "2022-09-27"
+found_by = "author"
+why = "It includes the partner in every norm that names the spouse, on which the partner's two years rest; the reading missed it."
