@@ -38,18 +38,32 @@ rejected request and an exceptional situation change. The cases that need the As
 duty to take up a citizens' bill read article 124 of Ley 131 as letting its President return or
 reject a bill only for its defects.
 
+## After reading the encoding
+
+All seventeen cases hold. The two on what must go to the voters only check that the list is not
+empty, so they would not notice a matter missing from it.
+
+The default mutation run made eight changes, of 18 places that could change, and the cell's and
+this review's cases together caught all eight.
+
 ## Mismatches
 
-To be written once the encoding is read.
+None.
 
 ## Citations
 
-To be written once the encoding is read.
+Each quotation of `Encoding.lean` is in its snapshot, as the quote check reads it, and supports the
+part of the rule that rests on it.
 
 ## Classes
 
-To be written once the encoding is read.
+The topic's module names no class. A reform that voters propose has its own branch, and so has, from
+16 January 2020, a reform that was rejected before, and an exceptional or disaster situation in
+every version. A total reform until 15 January 2020 changes only what goes to the voters, which
+every branch of those versions lists. No class lacks a branch.
 
 ## Not checked
 
-To be written once the encoding is read.
+The Reglamento de Sesiones of 1983, the special legislation on exceptional and disaster situations
+and the rules of the National Electoral Council, which the mirror does not hold. The mirror's
+copies against the gazette's issues. The mutation run that changes every place was not run.
