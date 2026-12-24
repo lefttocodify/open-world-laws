@@ -1,0 +1,149 @@
+# Review 418 of Cuba's constitutional amendment cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.constitution.amendment"
+assignment = 418
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "6c553dfef187546ee5e45496a6c8071c7ecbe565"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-226"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-228"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-229"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-4"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-16"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-110"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-256"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-248"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-249"
+version = "2020-01-16"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-4"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It makes the socialist system irrevocable, which article 229 names; the cell quotes article 229 and reads article 4 in its notes, and the rule rests on article 229."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-16"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Its letter a) holds the ban on negotiating under aggression, which article 229 names; the rule rests on article 229."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-110"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Letter c) asks more than half of the deputies for a session, which a vote of two thirds of all members already meets, so it changes no answer, as the cell notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-222"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the effects of the exceptional situations to the law, on which the cell rests its gap until 15 January 2020; the reader read it and left the class open on those days."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-223"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the effects of the disaster situations to the law, on which the cell rests its gap until 15 January 2020; the reader read it and left the class open on those days."
+
+[[mismatches]]
+case = "r418_first_day_referendum_matter"
+statement = "(cell.fire r418_first r418_referendumMatter).2.value?.map (fun a => a.steps.any r418_assembly) = some true ∧ (cell.fire r418_first r418_referendumMatter).2.value?.map (fun a => a.steps.any r418_referendum) = some true"
+date = "2019-04-10"
+facts = "referendumMatter true; unamendable, exceptional and rejectedBefore false"
+expected = "some true ∧ some true"
+answered = "none ∧ none"
+ending = "withdrawn"
+reason = "The case took art. 228's majority of the electors as one of registered voters, a point the reader's own notes listed as open: the text does not say of whom the majority is counted, so the cell's undetermined answer with a human blocker stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-228"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r418_today_referendum_matter"
+statement = "(cell.fire r418_today r418_referendumMatter).2.value?.map (fun a => a.steps.any r418_assembly) = some true ∧ (cell.fire r418_today r418_referendumMatter).2.value?.map (fun a => a.steps.any r418_referendum) = some true"
+date = "2026-12-24"
+facts = "referendumMatter true; unamendable, exceptional and rejectedBefore false"
+expected = "some true ∧ some true"
+answered = "none ∧ none"
+ending = "withdrawn"
+reason = "The case took art. 228's majority of the electors as one of registered voters, a point the reader's own notes listed as open: the text does not say of whom the majority is counted, so the cell's undetermined answer with a human blocker stands."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-228"
+version = "2019-04-10"
+language = "es"
