@@ -1,0 +1,123 @@
+{
+  "schema": "ledger/1",
+  "cell": "CU:gov.powers.judicial-review",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "c1094e4b848b6814d4aca3a97ff79b9c6ad5d795",
+  "last_checked": "2026-12-24T16:39:37Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "7066e25dd9f6dfc92aaaf39a5e4644fa5616212d",
+      "merged_at": "2026-12-24T16:39:37Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-108",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-150",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-165",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-49-ex6/articulo-152",
+          "version": "2020-01-16",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-22T10:06:25Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-49-ex6/articulo-164",
+          "version": "2020-01-16",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-22T10:06:25Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-1070-o137/articulo-13",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-04-07T02:47:19Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-1070-o137/disposicion-final-sexta",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-04-07T02:47:19Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 1,
+      "commit": "7066e25dd9f6dfc92aaaf39a5e4644fa5616212d",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
