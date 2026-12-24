@@ -50,7 +50,7 @@ The pinned mirror accepts the licence id `cu-ley-154-2022-art-9` for this reuse 
 
 ## Instruments the cells rely on
 
-The pinned mirror holds forty-two Cuban instruments. The issue references above document the publisher’s formats for future imports. [Pinned manifest](https://github.com/lefttocodify/open-world-texts/blob/6cd8f3617015da26ec2e6c8c02da042572a6b3b3/manifest.json)
+The pinned mirror holds forty-three Cuban instruments. The issue references above document the publisher’s formats for future imports. [Pinned manifest](https://github.com/lefttocodify/open-world-texts/blob/13c0e87fc3cf2351199990b623f7e633bd7f7d0e/manifest.json)
 
 | Instrument | Id in the mirror | Rank | In force from |
 | --- | --- | --- | --- |
@@ -84,6 +84,7 @@ The pinned mirror holds forty-two Cuban instruments. The issue references above 
 | Ley 160/2022, De la Fiscalía General de la República | `goc-2023-56-o5` | statute | 10 May 2023 |
 | Decreto-Ley 71/2023, which amends Decreto-Ley 56 | `goc-2023-411-o41` | decree | 10 May 2023 |
 | Ley 158/2022, De la Contraloría General de la República | `goc-2023-181-o21` | statute | 30 May 2023 |
+| Ley 164/2023, the State’s budget for 2024; its effect ended with that year | `goc-2023-1056-o126` | statute | 1 January 2024 |
 | Decreto-Ley 84/2024, which amends Decreto-Ley 56 | `goc-2024-329-ex36` | decree | 28 May 2024 |
 | Ley 174/2024, the State’s budget for 2025; its effect ended with that year | `goc-2024-713-o127` | statute | 1 January 2025 |
 | Ley 167/2023, on complaints and petitions | `goc-2024-685-o123` | statute | 13 March 2025 |
@@ -101,12 +102,12 @@ The mirror holds the Constitution as the Gazette first published it on 10 April 
 
 Article 127, on the requirements to be President of the Republic, is held in two wordings: that of the 2019 issue, from 10 April 2019, and the one that the reform law prints, from 18 July 2025. That law, `GOC-2025-418-EX56`, in the Gaceta Oficial No. 56 Extraordinaria of 16 September 2025, took out the article’s second paragraph, which set an age limit of sixty years to be elected for a first term. Its first final provision puts it in force from its approval, on 18 July 2025. The mirror holds the law’s one article and its two final provisions, taken by hand from Common Crawl’s capture of the issue’s PDF. [Article 127 from 18 July 2025 in the mirror](https://github.com/lefttocodify/open-world-texts/blob/73bd99dad123dbd89fe7a1c2d86afb477cf11186/CU/goc-2019-406-ex5/articulo-127%402025-07-18.es.md), [Reform law in the mirror](https://github.com/lefttocodify/open-world-texts/tree/73bd99dad123dbd89fe7a1c2d86afb477cf11186/CU/goc-2025-418-ex56), [Archived page of issue 56](https://web.archive.org/web/20250917162613/https://www.gacetaoficial.gob.cu/es/gaceta-oficial-no-56-extraordinaria-de-2025)
 
-The mirror holds the other forty whole, as the Gazette first published them, each taken by hand from a web archive’s capture of the issue’s file. The wordings that Decreto-Ley 140 gives Ley 105 and Decreto 186 gives Decreto 283, described below, are the exceptions. The description of each import says how its day in force was settled, which later changes were looked for, and what was not checked. Where a later norm prints a provision’s new wording whole, the mirror holds that wording too, from its own day: in Decreto-Ley 56, by Decretos-Leyes 71 and 84; in Decreto-Ley 21, by Decreto-Ley 107/2025; in Ley 134, by Ley 186/2026; in Decreto 326, article 78, by Decreto 50/2021 and Decreto 149/2026; in Ley 118, articles 29, 30 and 31, by Decreto-Ley 128/2026; and in Ley 105, by Decreto-Ley 36/2021, articles 18 and 32, and by Decreto-Ley 140/2026, articles 3, 4, 5, 7, 8, 11 and 93. Decreto 283 and Ley 113 have the most, by the norms listed here:
+The mirror holds the other forty-one whole, as the Gazette first published them, each taken by hand from a web archive’s capture of the issue’s file. The wordings that Decreto-Ley 140 gives Ley 105 and Decreto 186 gives Decreto 283, described below, are the exceptions. The description of each import says how its day in force was settled, which later changes were looked for, and what was not checked. Where a later norm prints a provision’s new wording whole, the mirror holds that wording too, from its own day: in Decreto-Ley 56, by Decretos-Leyes 71 and 84; in Decreto-Ley 21, by Decreto-Ley 107/2025; in Ley 134, by Ley 186/2026; in Decreto 326, article 78, by Decreto 50/2021 and Decreto 149/2026; in Ley 118, articles 29, 30 and 31, by Decreto-Ley 128/2026; and in Ley 105, by Decreto-Ley 36/2021, articles 18 and 32, and by Decreto-Ley 140/2026, articles 3, 4, 5, 7, 8, 11 and 93. Decreto 283 and Ley 113 have the most, by the norms listed here:
 
 - **Decreto 283**: by Decreto 25/2020, article 3 and Title III, from 1 January 2021; by Decreto 39/2021, articles 33 and 40; by Decreto 99/2023, article 195; and by Decreto 186/2026, articles 195, 216 and 217 and two new special provisions.
 - **Ley 113**: by Decretos-Leyes 333/2015, 343/2016, 354/2018, 385/2019, 21/2020, 49/2021, 93/2024 and 107/2025, and by Leyes 181/2025 and 187/2026. The import’s description gives the articles and the first day of each. The first final provision of Decreto-Ley 93 also repeals Decretos-Leyes 354 and 49 whole, which changes no text or marker, because Decreto-Ley 93 itself replaces or ends every wording of theirs that still stood, and articles 66 and 235 stay repealed. [Import of Ley 113](https://github.com/lefttocodify/open-world-texts/pull/177)
 
-[Cuba’s norms in the mirror](https://github.com/lefttocodify/open-world-texts/tree/6cd8f3617015da26ec2e6c8c02da042572a6b3b3/CU)
+[Cuba’s norms in the mirror](https://github.com/lefttocodify/open-world-texts/tree/13c0e87fc3cf2351199990b623f7e633bd7f7d0e/CU)
 
 The issues that published Ley 72, Ley 75, the Reglamento of 1996 and Decreto-Ley 224 are scans, and the text layer of such a file is not the text. The mirror’s texts of these four were read twice from the page images, by agents only, and their `tier` is `official-transcribed`. [Import of Ley 75](https://github.com/lefttocodify/open-world-texts/pull/179), [Import of Ley 72 and Decreto-Ley 248](https://github.com/lefttocodify/open-world-texts/pull/182), [Import of the Reglamento of 1996](https://github.com/lefttocodify/open-world-texts/pull/183)
 
@@ -153,7 +154,9 @@ Where a later norm changes or ends a provision and prints no whole wording of it
 | Resolución 29 | Item Primero | 1 July 2026 | Resolución 14/2026 |
 | Resolución 29 | Items Cuarto and Sexto | 1 July 2026 | Resolución 15/2026 |
 | Decreto-Ley 352 | All | 1 November 2026 | Ley 172, which repeals it |
+| Ley 164 | All | 1 January 2025 | Its own term, the year 2024 |
 | Ley 174 | All | 1 January 2026 | Its own term, the year 2025 |
+| Ley 181 | Articles 3 and 41 | 24 November 2026 | Decreto-Ley 142/2026 |
 
 Articles 26, 30, 105, 106, 109, 110 and 150 of Ley 72 stayed in force as changed until 12 July 2019, but the mirror holds no wording of them after 1 July 2007. Decreto-Ley 248, which it holds, says what was repealed or replaced in each, and a cell can cite those words. [Import of Ley 72 and Decreto-Ley 248](https://github.com/lefttocodify/open-world-texts/pull/182)
 
@@ -167,6 +170,8 @@ Decreto-Ley 128/2026, `GOC-2026-484-O73`, changes Ley 118 from 3 September 2026.
 - **Article 30** is held as the decree-law prints it. The Gazette’s annotated edition of Ley 118, `GOC-2026-494-ES11`, contradicts that wording: it also keeps older paragraphs of the article. That edition was read in a news site’s copy only, because no official copy was found. A cell that rests on article 30 from 3 September 2026 should say so in its notes.
 
 The National Assembly approved a new foreign investment law on 18 December 2026. Its bill repeals Ley 118 and takes effect seven days after its publication. No publication of the law was found by 24 December 2026, so the mirror marks nothing from it, and a cell that cites Ley 118 should look for it again. [Import of Ley 118](https://github.com/lefttocodify/open-world-texts/pull/189), [Report of the ministry](https://www.mincex.gob.cu/cuba-aprueba-una-nueva-ley-de-inversion-extranjera-con-incentivos-fiscales-mayores-garantias-y-nuevas-oportunidades-de-negocios/), [Bill](https://www.parlamentocubano.gob.cu/sites/default/files/documento/2026-12/proyecto-ley-inversion-extranjera.pdf)
+
+Decreto-Ley 142/2026 raises the ceilings of the deficit and of the public debt that articles 3.1 and 41 of Ley 181 set, from 24 November 2026. **This rests on press reports and on a news site’s copy of the issue**, No. 98 Ordinaria, because no official copy was found. So the mirror holds no wording of the two articles from that day, and takes none from that copy. [Markers on Ley 181](https://github.com/lefttocodify/open-world-texts/pull/192), [Press report of 26 November 2026](https://www.infobae.com/cuba/2026/11/26/el-regimen-cubano-amplia-su-endeudamiento-sube-un-852-el-limite-del-deficit-fiscal-previsto-para-2026/)
 
 Decreto-Ley 140, `GOC-2026-655-O97`, prints articles 3, 4, 5, 7, 8, 11 and 93 of Ley 105 anew, in force from 25 November 2026. In the same issue and from the same day Decreto 186, `GOC-2026-656-O97`, prints articles 195, 216 and 217 of Decreto 283 anew and adds its second and third special provisions. The Gazette’s own PDF of that issue could not be had, live or in an archive’s capture, so the mirror takes these twelve texts from Legalis’s copy, and their `tier` is `secondary`. They are its only Cuban texts with that tier. No archive’s capture of Legalis’s copy was found either, so the wordings link none. [Import of Decreto-Ley 140’s wordings](https://github.com/lefttocodify/open-world-texts/pull/152), [Import of Decreto 283](https://github.com/lefttocodify/open-world-texts/pull/163), [Article 3 from 25 November 2026](https://github.com/lefttocodify/open-world-texts/blob/c1094e4b848b6814d4aca3a97ff79b9c6ad5d795/CU/go-2009-ex4-ley-105/articulo-3%402026-11-25.es.md), [Legalis’s page of the decree-law](https://legaliscuba.org/normativa/decreto-ley-140-de-2026-de-consejo-de-estado)
 
