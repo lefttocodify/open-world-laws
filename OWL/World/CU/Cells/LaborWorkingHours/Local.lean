@@ -58,6 +58,14 @@ inductive Arrangement where
   /-- Work in another country under a cooperation agreement, a contract for the export of services
   or the like (Ley 189, articles 441, 444 and 445). -/
   | workingAbroad
+  /-- Work of a foreigner or stateless person who is not a permanent resident in Cuba, with or
+  without a work permit and whatever the employer. It is set apart until 24 September 2026; from the
+  next day the cell answers for it as for an ordinary arrangement, since the person is in one of the
+  classifications that article 3.2 of the Ley 189 lists. -/
+  | notPermanentResident
+  /-- Work of the same person, where the migratory classification is none of those that article 3.2
+  of the Ley 189 lists. It is set apart on every day. -/
+  | unlistedForeigner
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/

@@ -9,11 +9,11 @@ September 2026 the Ley 189, article 220. The Constitution of 2019, article 67, s
 eight-hour day too. Overtime is the work beyond the working time approved at the workplace. The
 codes say how much overtime a worker can be made to work, and state no most that a worker may work.
 
-Other answers go to those under fifteen, who may not work; to young workers; to exceptional
-regimes; to reduced, part-time and shortened hours; to professional drivers; until 24
-September 2026, to the workers of an employer who is a natural person; to the armed forces and the
-Ministry of the Interior; and, from 25 September 2026, to shifts, to seafarers on foreign ships and
-to work in another country.
+Other answers go to those under fifteen, who may not work; to young workers; to exceptional regimes;
+to reduced, part-time and shortened hours; to professional drivers; until 24 September 2026, to the
+workers of an employer who is a natural person; to the armed forces and the Ministry of the
+Interior; to the foreigners whom each code leaves out; and, from 25 September 2026, to shifts, to
+seafarers on foreign ships and to work in another country.
 -/
 
 namespace OWL.World.CU.Cells.LaborWorkingHours
@@ -234,6 +234,60 @@ def constitution : Cite :=
     language := "es"
     quote := "La persona que trabaja tiene derecho al descanso, que se garantiza por la jornada \
       de trabajo de ocho horas, el descanso semanal y las vacaciones anuales pagadas." }
+
+/-- Ley 116, article 4, first paragraph: whose work the Code governs. -/
+def scope2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-4"
+    version := "2014-06-18", language := "es"
+    quote := "Este Código regula las relaciones de trabajo que se establecen entre empleadores \
+      radicados en el territorio nacional y las personas nacionales o extranjeras con residencia \
+      permanente en el país, para el cumplimiento de los derechos y deberes recíprocos de las \
+      partes." }
+
+/-- Ley 116, article 9 a): who is a worker. -/
+def worker2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-9"
+    version := "2014-06-18", language := "es"
+    quote := "trabajador: persona natural cubana o extranjera residente permanente en el \
+      territorio nacional con capacidad jurídica, que labora con subordinación a una persona \
+      jurídica o natural y percibe por ello una remuneración" }
+
+/-- Ley 116, article 79: temporary residents need a permit to work. -/
+def permit2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-79"
+    version := "2014-06-18", language := "es"
+    quote := "Los extranjeros y las personas sin ciudadanía residentes temporales en Cuba, están \
+      obligados a obtener el permiso de trabajo para realizar cualquier labor, en cumplimiento \
+      de las disposiciones contenidas al respecto en el Reglamento de este Código." }
+
+/-- Decreto 326, article 224 a): the foreigners who need it are all but permanent residents. -/
+def unpermitted2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-decreto-326/articulo-224"
+    version := "2014-06-18", language := "es"
+    quote := "a extranjeros no residentes permanentes en Cuba sin poseer el Permiso de Trabajo o \
+      la autorización excepcional prevista en la ley a esos efectos" }
+
+/-- Decreto 326, article 107: who may employ temporary residents, with the permit. -/
+def employ2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-decreto-326/articulo-107"
+    version := "2014-06-18", language := "es"
+    quote := "pueden emplear extranjeros y personas sin ciudadanía residentes temporales en Cuba \
+      solo cuando posean el Permiso de Trabajo actualizado" }
+
+/-- Ley 189, article 3.1: the code applies to Cuban workers. -/
+def scope2026 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-3"
+    version := "2026-09-25", language := "es"
+    quote := "Este Código se aplica a las relaciones de trabajo individuales que se establecen \
+      entre empleadores radicados en el territorio nacional y trabajadoras cubanas" }
+
+/-- Ley 189, article 3.2: the foreigners to whom it applies, by five classifications. -/
+def listed2026 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-3"
+    version := "2026-09-25", language := "es"
+    quote := "Es aplicable a los extranjeros bajo la clasificación migratoria de residente \
+      permanente, provisional, temporal, de inmobiliaria y humanitario, según lo previsto en la \
+      legislación migratoria." }
 
 /-- Ley 189, article 220.3: eight hours a day, an hour more on some days, within 44 a week. -/
 def hours26 : Cite :=
@@ -578,6 +632,36 @@ def armedGap : Blocker :=
     and which the text mirror does not hold: what working time, start of overtime and maximum \
     they set"
 
+/-- From 18 June 2014 to 9 April 2019: the hours of foreigners who are not permanent residents. -/
+def residentGap : Blocker :=
+  .gap "the written law on the working time of a foreigner or stateless person who is not a \
+    permanent resident in Cuba, with or without a work permit. Articles 4 and 9 a) of the Ley 116 \
+    limit the code to Cubans and permanent residents. Its article 79 and articles 107 and 224 a) \
+    of the Decreto 326 speak of the work permit of these persons, and state no hours. The norms on \
+    foreign investment, on migration and on foreigners of those days are not in the text mirror: \
+    what working time, start of overtime and maximum they set"
+
+/-- From 10 April 2019 to 24 September 2026: the same, beside the Constitution's eight hours. -/
+def residentGap19 : Blocker :=
+  .gap "the written law on the working time of a foreigner or stateless person who is not a \
+    permanent resident in Cuba, with or without a work permit. Article 67 of the Constitution \
+    states a working day of eight hours for the person who works, and no week, no start of \
+    overtime and no maximum. Articles 4 and 9 a) of the Ley 116 limit the code to Cubans and \
+    permanent residents. Its article 79 and articles 107 and 224 a) of the Decreto 326 speak of \
+    the work permit of these persons, and state no hours. The norms on foreign investment, on \
+    migration and on foreigners of those days are not in the text mirror: what working time, start \
+    of overtime and maximum they set"
+
+/-- From 25 September 2026: the hours of foreigners whom the code does not list. -/
+def unlistedGap : Blocker :=
+  .gap "the written law on the working time of a foreigner or stateless person whose migratory \
+    classification is none of the five that article 3.2 of the Ley 189 lists. Article 3 applies \
+    the code to Cubans and to foreigners under those five, and names no others. Article 67 of the \
+    Constitution states a working day of eight hours for the person who works, and no week, no \
+    start of overtime and no maximum. The norms on foreign investment, and those on migration and \
+    on foreigners before 1 November 2026, are not in the text mirror: what working time, start of \
+    overtime and maximum they set"
+
 /-- From 25 September 2026: the labour rules of the two ministries. -/
 def armedGap26 : Blocker :=
   .gap "the labour rules that the ministries of the armed forces and of the Interior approve for \
@@ -590,7 +674,8 @@ def child : Exception Local Answer :=
   { name := "under-fifteen"
     summary := "A person under fifteen, who may not work."
     basis := [childhood, capacity]
-    applies := fun _ l => l.age < 15
+    applies := fun _ l =>
+      l.age < 15 && l.arrangement != .notPermanentResident && l.arrangement != .unlistedForeigner
     outcome := fun _ _ =>
       .notApplicable "A person under fifteen may not work, so the law sets no working time for \
         them." [childhood, capacity] }
@@ -611,7 +696,9 @@ def minor14 : Exception Local Answer :=
   { name := "fifteen-or-sixteen"
     summary := "A worker of fifteen or sixteen."
     basis := [youths, extra, approval, agreement, clauses, fixed, parties]
-    applies := fun _ l => !(l.age < 15) && l.age < 17 && l.arrangement != .armed
+    applies := fun _ l =>
+      !(l.age < 15) && l.age < 17 && l.arrangement != .armed &&
+        l.arrangement != .notPermanentResident && l.arrangement != .unlistedForeigner
     outcome := fun _ l =>
       .determined
         { normal :=
@@ -742,12 +829,34 @@ def person14 : Exception Local Answer :=
           maximum := .noRule searches [demand, least] }
         [least, clauses, fixed, parties, extra, demand] }
 
+/-- From 18 June 2014 to 9 April 2019: foreigners who are not permanent residents. -/
+def resident14 : Exception Local Answer :=
+  { name := "not-permanent-resident"
+    summary := "A foreigner or stateless person who is not a permanent resident in Cuba, with or \
+      without a work permit."
+    basis := [scope2014, worker2014, permit2014, employ2014, unpermitted2014]
+    applies := fun _ l =>
+      l.arrangement == .notPermanentResident || l.arrangement == .unlistedForeigner
+    outcome := fun _ _ =>
+      .undetermined [residentGap] }
+
+/-- From 10 April 2019 to 24 September 2026: the same persons, under the Constitution of 2019. -/
+def resident19 : Exception Local Answer :=
+  { name := "not-permanent-resident"
+    summary := "A foreigner or stateless person who is not a permanent resident in Cuba, with or \
+      without a work permit."
+    basis := [constitution, scope2014, worker2014, permit2014, employ2014, unpermitted2014]
+    applies := fun _ l =>
+      l.arrangement == .notPermanentResident || l.arrangement == .unlistedForeigner
+    outcome := fun _ _ =>
+      .undetermined [residentGap19] }
+
 /-- From 25 September 2026: a person under fifteen, who may not work. -/
 def child26 : Exception Local Answer :=
   { name := "under-fifteen"
     summary := "A person under fifteen, who may not work."
     basis := [childhood26, capacity26]
-    applies := fun _ l => l.age < 15
+    applies := fun _ l => l.age < 15 && l.arrangement != .unlistedForeigner
     outcome := fun _ _ =>
       .notApplicable "A person under fifteen may not work, so the law sets no working time for \
         them." [childhood26, capacity26] }
@@ -788,7 +897,7 @@ def minor26 : Exception Local Answer :=
     basis := [youths26, extra26, approval26, clauses26, regime483]
     applies := fun _ l =>
       !(l.age < 15) && l.age < 18 && l.arrangement != .armed && l.arrangement != .seafarer &&
-        l.arrangement != .workingAbroad
+        l.arrangement != .workingAbroad && l.arrangement != .unlistedForeigner
     outcome := fun _ _ =>
       .determined
         { normal :=
@@ -967,6 +1076,15 @@ def driver26 : Exception Local Answer :=
           maximum := .undetermined [driverMost26] }
         [hours26, week26, extra26, approval26, clauses26, regime483, driving26] }
 
+/-- From 25 September 2026: foreigners under none of the classifications that the code lists. -/
+def unlisted2026 : Exception Local Answer :=
+  { name := "unlisted-foreigner"
+    summary := "A foreigner or stateless person whose migratory classification is none of the five \
+      that the labour code lists."
+    basis := [constitution, scope2026, listed2026]
+    applies := fun _ l => l.arrangement == .unlistedForeigner
+    outcome := fun _ _ => .undetermined [unlistedGap] }
+
 /-- The labour code of 2014, before the Constitution of 2019. -/
 def since2014 : Rule Local Answer :=
   { inForce :=
@@ -989,7 +1107,7 @@ def since2014 : Rule Local Answer :=
               maximum := .noRule searches [demand] }
             [hours, week, extra, approval, agreement, demand] }
     exceptions := [child, armed14, minor14, regime14, exposure14, part14, ruled14, invalid14,
-      driver14, person14] }
+      driver14, person14, resident14] }
 
 /-- The labour code of 2014 under the Constitution of 2019, which states the eight-hour day. -/
 def since2019 : Rule Local Answer :=
@@ -1013,7 +1131,7 @@ def since2019 : Rule Local Answer :=
               maximum := .noRule searches [demand] }
             [constitution, hours, week, extra, approval, agreement, demand] }
     exceptions := [child, armed14, minor14, regime14, exposure14, part14, ruled14, invalid14,
-      driver14, person14] }
+      driver14, person14, resident19] }
 
 /-- The labour code of 2026. -/
 def since2026 : Rule Local Answer :=
@@ -1037,7 +1155,7 @@ def since2026 : Rule Local Answer :=
             [constitution, hours26, week26, extra26, approval26, clauses26, regime483,
               demand26, yearly26] }
     exceptions := [child26, armed26, seafarer26, abroad26, minor26, regime26, shift26,
-      exposure26, skilled, part26, cut26, ruled26, lessened26, driver26] }
+      exposure26, skilled, part26, cut26, ruled26, lessened26, driver26, unlisted2026] }
 
 /-- Cuba's working hours cell. -/
 def cell : Cell topic :=
