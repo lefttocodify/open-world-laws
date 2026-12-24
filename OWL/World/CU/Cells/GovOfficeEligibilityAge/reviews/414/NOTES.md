@@ -82,6 +82,10 @@ Fourteen, written from the text alone before the encoding was read: thirty-five 
 five days, eighteen for a deputy on three days, no upper chamber on two, a second period on two
 days, a deputy past sixty, and 9 April 2019 as outside what the cell covers.
 
+After reading the encoding: all fourteen hold. The default mutation run made eight changes, of the
+28 places that could change, and the cell's and this review's cases caught all eight. The other
+places were not changed.
+
 ## Classes
 
 The topic's module names no class.
@@ -95,13 +99,32 @@ The topic's module names no class.
   article 131 of the Constitution; the age is open, as above.
 - Members of the armed forces: the same ages, by article 208.
 
+After reading the encoding: every class above has its branch. `president-and-deputies`, the general
+branch of each of the four versions, answers a deputy, a first period at sixty or less, a second
+period and the armed forces; `past-sixty-first-period` in each version answers a person past sixty
+who would have a first period, with a `human` blocker; and `interim-president` in each version
+answers the interim holder, with a `human` blocker. No class lacks a branch.
+
+On the person past sixty before 18 July 2025, there is a reading the cell's notes do not give: the
+topic asks for a minimum age, which stays thirty-five, and the limit of sixty is a maximum that the
+question does not reach. The cell instead says that the answer has no form for the bar, as
+`docs/cells.md` allows for an answer the text gives and a cell cannot write. The reader left the
+point out of its cases and finds no fault in the cell's choice.
+
 ## Mismatches
 
-To be written after the encoding is read.
+None.
 
 ## Citations
 
-To be written after the encoding is read.
+The cell's nineteen citations, of thirteen snapshots, each quote words that are in the snapshot,
+compared with runs of white space taken as one. Each supports what rests on it: article 125 and
+article 127, in both wordings, the President's thirty-five; the second paragraph of article 127,
+article 11 g) of the Ley 127 and article 7 of the Ley 136 the limit of sixty; article 207 and
+article 11 c) the deputy's eighteen; articles 103 and 104 the one chamber, a reading of the two
+together; articles 131 and 106, article 11 d) and article 14.2 of the Ley 136 the two readings of
+the interim holder's age; and article 7 of the Constitution and article 1 of the reform the two
+readings of the limit after 18 July 2025.
 
 ## Not checked
 
