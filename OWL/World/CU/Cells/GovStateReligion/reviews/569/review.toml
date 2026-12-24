@@ -1,0 +1,356 @@
+# Review 569 of Cuba's state religion cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.state-religion"
+assignment = 569
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "22d2969b234a905eaf66ca963556a8c4b9b7cf00"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-15"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-32"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-57"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-80"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-127"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-2"
+version = "1986-06-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-59"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-60"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-45"
+version = "2023-05-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-2"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-11"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-316"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-388"
+version = "2022-11-29"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/disposicion-final-sexta"
+version = "2022-01-01"
+found_by = "author"
+why = "It names the day Ley 140 comes into force, which starts a version and bears on no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-10"
+version = "1992-11-02"
+found_by = "author"
+why = "It says who may be elected under Ley 72, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-32"
+version = "1992-11-02"
+found_by = "author"
+why = "It says who may sit on an electoral commission, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-42"
+version = "1998-01-01"
+found_by = "author"
+why = "It says who may be a professional judge under Ley 82, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-43"
+version = "1998-01-01"
+found_by = "author"
+why = "It says who may be a lay judge under Ley 82, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1999-o52-decreto-ley-195/articulo-6"
+version = "1999-12-25"
+found_by = "author"
+why = "It says who may be a lay judge, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-5"
+version = "2014-06-18"
+found_by = "author"
+why = "It applies the Labour Code to designated and elected posts only where their own law is not opposed, which bears on whether the Code settles any office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-25"
+version = "2019-07-13"
+found_by = "author"
+why = "It says who may sit on an electoral body, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-48-ex5/articulo-14"
+version = "2020-01-16"
+found_by = "author"
+why = "It says how the officers of a municipal assembly are chosen, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-60"
+version = "2022-01-01"
+found_by = "author"
+why = "It asks years of practice of a judge, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-124"
+version = "2022-01-01"
+found_by = "author"
+why = "It says who may be a lay judge under Ley 140, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-5"
+version = "2026-09-25"
+found_by = "author"
+why = "It applies the Labour Code of 2026 to designated and elected posts only where their own law is not opposed, which bears on whether the Code settles any office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-13"
+version = "2026-09-25"
+found_by = "author"
+why = "It makes void a rule against equality in employment, which bears on whether the Code forbids a requirement of belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-32"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It makes teaching lay, which names no office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-127"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It says what the President must be, with no belief among it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-2"
+version = "1986-06-01"
+found_by = "reviewer"
+why = "It leaves religious associations out of the law on associations, and names no office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-60"
+version = "2023-05-10"
+found_by = "reviewer"
+why = "It says who may be a prosecutor, with no belief among the conditions; the cell's notes read it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-181-o21/articulo-45"
+version = "2023-05-30"
+found_by = "reviewer"
+why = "It says who may be a contralor, with no belief among the conditions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-388"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "It makes it an offence to obstruct equal rights for religious belief, a general rule that names no office."
+
+[[mismatches]]
+case = "r569_first_tests_answer"
+statement = "r569_tests r569_first = some []"
+date = "2019-04-10"
+facts = "None beyond the standard question."
+expected = "some []"
+answered = "none"
+ending = "withdrawn"
+reason = "The cell leaves the requirements of belief undetermined, with a human blocker on article 42 and one on the Labour Code. Article 42 forbids discrimination for religious belief, but no article speaks of a belief as a requirement for an office, and articles 57 and 80 are exercised as the law says, so the words allow two readings, and the case picked one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r569_electoral_before_answer"
+statement = "r569_tests r569_electoral_before = some []"
+date = "2019-07-12"
+facts = "None beyond the standard question."
+expected = "some []"
+answered = "none"
+ending = "withdrawn"
+reason = "The cell leaves the requirements of belief undetermined, with a human blocker on article 42 and one on the Labour Code. Article 42 forbids discrimination for religious belief, but no article speaks of a belief as a requirement for an office, and articles 57 and 80 are exercised as the law says, so the words allow two readings, and the case picked one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r569_electoral_after_answer"
+statement = "r569_tests r569_electoral_after = some []"
+date = "2019-07-13"
+facts = "None beyond the standard question."
+expected = "some []"
+answered = "none"
+ending = "withdrawn"
+reason = "The cell leaves the requirements of belief undetermined, with a human blocker on article 42 and one on the Labour Code. Article 42 forbids discrimination for religious belief, but no article speaks of a belief as a requirement for an office, and articles 57 and 80 are exercised as the law says, so the words allow two readings, and the case picked one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r569_courts_answer"
+statement = "r569_tests r569_courts = some []"
+date = "2022-01-01"
+facts = "None beyond the standard question."
+expected = "some []"
+answered = "none"
+ending = "withdrawn"
+reason = "The cell leaves the requirements of belief undetermined, with a human blocker on article 42 and one on the Labour Code. Article 42 forbids discrimination for religious belief, but no article speaks of a belief as a requirement for an office, and articles 57 and 80 are exercised as the law says, so the words allow two readings, and the case picked one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r569_prosecutor_answer"
+statement = "r569_tests r569_prosecutor = some []"
+date = "2023-05-10"
+facts = "None beyond the standard question."
+expected = "some []"
+answered = "none"
+ending = "withdrawn"
+reason = "The cell leaves the requirements of belief undetermined, with a human blocker on article 42 and one on the Labour Code. Article 42 forbids discrimination for religious belief, but no article speaks of a belief as a requirement for an office, and articles 57 and 80 are exercised as the law says, so the words allow two readings, and the case picked one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r569_labour_answer"
+statement = "r569_tests r569_labour = some []"
+date = "2026-09-25"
+facts = "None beyond the standard question."
+expected = "some []"
+answered = "none"
+ending = "withdrawn"
+reason = "The cell leaves the requirements of belief undetermined, with a human blocker on article 42 and one on the Labour Code. Article 42 forbids discrimination for religious belief, but no article speaks of a belief as a requirement for an office, and articles 57 and 80 are exercised as the law says, so the words allow two readings, and the case picked one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r569_today_tests_answer"
+statement = "r569_tests r569_today = some []"
+date = "2026-12-24"
+facts = "None beyond the standard question."
+expected = "some []"
+answered = "none"
+ending = "withdrawn"
+reason = "The cell leaves the requirements of belief undetermined, with a human blocker on article 42 and one on the Labour Code. Article 42 forbids discrimination for religious belief, but no article speaks of a belief as a requirement for an office, and articles 57 and 80 are exercised as the law says, so the words allow two readings, and the case picked one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
