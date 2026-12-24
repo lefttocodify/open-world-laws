@@ -1,0 +1,129 @@
+{
+  "schema": "ledger/1",
+  "cell": "CU:civic.citizenship.naturalisation",
+  "level": "L1",
+  "revision": 1,
+  "texts_commit": "2477e0fabeca69d7f32df663bd3ef98b161dd0b0",
+  "last_checked": "2026-12-24T18:14:55Z",
+  "review_due": null,
+  "revisions": [
+    {
+      "revision": 1,
+      "commit": "8721f7f8cb6f647e9d68ed1e3ea9f5daf9ecf8fb",
+      "merged_at": "2026-12-24T18:14:55Z",
+      "change": "new",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-35",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/articulo-306",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/disposicion-final-trigesimosexta",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-36",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-37",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-38",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-40",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    }
+  ],
+  "contributors": [
+    {
+      "role": "author",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 1,
+      "commit": "8721f7f8cb6f647e9d68ed1e3ea9f5daf9ecf8fb",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    }
+  ],
+  "disputes": [],
+  "firsts": []
+}
