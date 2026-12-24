@@ -70,6 +70,9 @@ Eleven, written from the text alone before the encoding was read: no rule on fiv
 13 July 2019; no blocker at the reading; not settled on 10 April and 12 July 2019, with no point
 for a person; the first day inside what the cell covers; and 9 April 2019 outside it.
 
+After reading the encoding: all eleven hold. The default mutation run found two places to change,
+the first days of the two versions, and both changes were caught.
+
 ## Classes
 
 The topic's module names no class.
@@ -77,13 +80,22 @@ The topic's module names no class.
 - In each version, every list and every candidate: no provision read gives a class a different
   answer.
 
+After reading the encoding: the branch `candidature`, the general branch of both versions, answers
+every list. The cell's notes consider the candidacy of an electoral district, the one for a vacant
+seat, candidates who are municipal delegates and members of the armed institutions, and give none a
+different answer; the reader agrees. No class lacks a branch.
+
 ## Mismatches
 
-To be written after the encoding is read.
+None.
 
 ## Citations
 
-To be written after the encoding is read.
+The cell's three citations, article 104 of the Constitution and articles 173 and 177 of the Ley 127,
+each quote words that are in the snapshot, compared with runs of white space taken as one. Article
+104 supports that the law sets the procedure, so that the days under the unheld Ley 72 are a gap.
+Articles 173 and 177 are kept as evidence that the law asks for a suitable social composition with
+no share and no word on sex.
 
 ## Not checked
 
