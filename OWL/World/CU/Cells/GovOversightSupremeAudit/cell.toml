@@ -1,0 +1,8 @@
+# Cuba's supreme audit body cell.
+schema = "cell-toml/1"
+id = "CU:gov.oversight.supreme-audit"
+topic = "gov.oversight.supreme-audit"
+topic_version = 1
+covers_from = "2009-08-01"
+languages = ["es"]
+needs = []
