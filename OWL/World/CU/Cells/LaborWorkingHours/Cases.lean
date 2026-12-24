@@ -10,6 +10,12 @@ namespace OWL.World.CU.Cells.LaborWorkingHours
 
 open OWL OWL.Topics.Labor.WorkingHours.V1
 
+/-- The last day before the Ley 118, on foreign investment. -/
+def beforeLey118 : Date := { year := 2014, month := 6, day := 27 }
+
+/-- The first day of the Ley 118. -/
+def firstLey118 : Date := { year := 2014, month := 6, day := 28 }
+
 /-- A day in June 2016, under the Ley 116. -/
 def y2016 : Date := { year := 2016, month := 6, day := 1 }
 
@@ -634,6 +640,108 @@ theorem unlisted_foreigner_comes_first :
       ("unlisted-foreigner", .undetermined [unlistedGap]) ∧
     cell.fire december2026 (person 16 .unlistedForeigner) =
       ("unlisted-foreigner", .undetermined [unlistedGap]) := by
+  and_intros <;> rfl
+
+/-- From 28 June 2014 the Ley 118 leaves the labour rules of these posts to the company. The day
+before, the person is one of those whom the code leaves out. -/
+theorem foreign_investment_post_from_the_first_day_of_the_ley_118 :
+    cell.fire beforeLey118 (person 30 .foreignInvestmentPost) =
+      ("not-permanent-resident",
+        .undetermined [firstDaysGap]) ∧
+    cell.fire firstLey118 (person 30 .foreignInvestmentPost) =
+      ("foreign-investment-post",
+        .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+            o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+            asociación económica internacional"))
+          [posts2014]) := by
+  and_intros <;> rfl
+
+/-- The Constitution of 2019 does not change who sets those rules. -/
+theorem foreign_investment_post_on_each_side_of_the_constitution :
+    cell.fire { year := 2019, month := 4, day := 9 } (person 30 .foreignInvestmentPost) =
+      ("foreign-investment-post",
+        .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+            o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+            asociación económica internacional"))
+          [posts2014]) ∧
+    cell.fire { year := 2019, month := 4, day := 10 } (person 30 .foreignInvestmentPost) =
+      ("foreign-investment-post",
+        .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+            o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+            asociación económica internacional"))
+          [posts2014]) := by
+  and_intros <;> rfl
+
+/-- On 24 September 2026 the company still sets them. From the next day the code applies to the
+person, who is under one of its five classifications. -/
+theorem foreign_investment_post_on_each_side_of_the_new_code :
+    cell.fire { year := 2026, month := 9, day := 24 } (person 30 .foreignInvestmentPost) =
+      ("foreign-investment-post",
+        .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
+            o de las empresas de capital totalmente extranjero o las partes en los contratos de \
+            asociación económica internacional"))
+          [posts2014]) ∧
+    (cell.fire { year := 2026, month := 9, day := 25 } (person 30 .foreignInvestmentPost)).1 =
+      "code-hours" ∧
+    cell.fire { year := 2026, month := 9, day := 25 } (person 30 .foreignInvestmentPost) =
+      cell.standard december2026 := by
+  and_intros <;> rfl
+
+/-- The company sets those rules at every age until 24 September 2026, and the ages of the code
+reach the person from the next day. -/
+theorem foreign_investment_post_at_each_age :
+    (cell.fire y2016 (person 14 .foreignInvestmentPost)).1 =
+      "foreign-investment-post" ∧
+    (cell.fire y2022 (person 16 .foreignInvestmentPost)).1 =
+      "foreign-investment-post" ∧
+    (cell.fire december2026 (person 14 .foreignInvestmentPost)).1 =
+      "under-fifteen" ∧
+    (cell.fire december2026 (person 17 .foreignInvestmentPost)).1 =
+      "fifteen-to-seventeen" := by
+  and_intros <;> rfl
+
+/-- On each side of 28 June 2014 the other foreigners who are not permanent residents wait for norms
+that the mirror does not hold, which are not the same ones. -/
+theorem not_permanent_resident_on_each_side_of_the_ley_118 :
+    cell.fire beforeLey118 (person 30 .notPermanentResident) =
+      ("not-permanent-resident",
+        .undetermined [firstDaysGap]) ∧
+    cell.fire firstLey118 (person 30 .notPermanentResident) =
+      ("not-permanent-resident",
+        .undetermined [residentGap]) := by
+  and_intros <;> rfl
+
+/-- The hours of the standard worker do not change on 28 June 2014. -/
+theorem standard_on_each_side_of_the_ley_118 :
+    (cell.fire beforeLey118 (person 30 .ordinary)).1 =
+      "code-hours" ∧
+    cell.standard beforeLey118 = cell.standard firstLey118 ∧
+    cell.standard firstLey118 = cell.standard y2016 := by
+  and_intros <;> rfl
+
+/-- From 18 to 27 June 2014 each other class of the Ley 116 has the answer it has after. -/
+theorem classes_of_the_ley_116_before_the_ley_118 :
+    (cell.fire beforeLey118 (person 14 .ordinary)).1 = "under-fifteen" ∧
+    cell.fire beforeLey118 (person 14 .ordinary) = cell.fire y2016 (person 14 .ordinary) ∧
+    (cell.fire beforeLey118 (person 30 .armed)).1 = "armed-institutions" ∧
+    cell.fire beforeLey118 (person 30 .armed) = cell.fire y2016 (person 30 .armed) ∧
+    (cell.fire beforeLey118 (person 16 .ordinary)).1 = "fifteen-or-sixteen" ∧
+    cell.fire beforeLey118 (person 16 .ordinary) = cell.fire y2016 (person 16 .ordinary) ∧
+    (cell.fire beforeLey118 (person 30 .exceptional)).1 = "exceptional-regime" ∧
+    cell.fire beforeLey118 (person 30 .exceptional) = cell.fire y2016 (person 30 .exceptional) ∧
+    (cell.fire beforeLey118 (person 30 .exposure)).1 = "health-exposure" ∧
+    cell.fire beforeLey118 (person 30 .exposure) = cell.fire y2016 (person 30 .exposure) ∧
+    (cell.fire beforeLey118 (person 30 .partTime)).1 = "part-time" ∧
+    cell.fire beforeLey118 (person 30 .partTime) = cell.fire y2016 (person 30 .partTime) ∧
+    (cell.fire beforeLey118 (person 30 .graduate)).1 = "medical-ruling" ∧
+    cell.fire beforeLey118 (person 30 .graduate) = cell.fire y2016 (person 30 .graduate) ∧
+    (cell.fire beforeLey118 (person 30 .invalidity)).1 = "partial-invalidity" ∧
+    cell.fire beforeLey118 (person 30 .invalidity) = cell.fire y2016 (person 30 .invalidity) ∧
+    (cell.fire beforeLey118 (person 30 .driver)).1 = "professional-driver" ∧
+    cell.fire beforeLey118 (person 30 .driver) = cell.fire y2016 (person 30 .driver) ∧
+    (cell.fire beforeLey118 (person 30 .naturalPerson)).1 = "natural-person-employer" ∧
+    cell.fire beforeLey118 (person 30 .naturalPerson) =
+      cell.fire y2016 (person 30 .naturalPerson) := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.LaborWorkingHours
