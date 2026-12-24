@@ -11,7 +11,6 @@ commit = "92b5ab857436c39e137093da67c08b348efaccc6"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -176,3 +175,94 @@ jurisdiction = "CU"
 provision = "goc-2026-128-o11/articulo-3"
 version = "2026-01-28"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-28"
+version = "1988-04-12"
+found_by = "reviewer"
+why = "It leaves the exercise of capacity to the Code and states no age. The cell's notes list it as near the topic."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-29"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The Code's own article, as worded since 27 September 2022. The cell cites the same words from the first final provision of the Código de las Familias."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-30"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The supports that a person chooses. They limit none of the person's acts, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-31"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The Code's own article on the supports a court designates. The cell cites the same words from the first final provision of the Código de las Familias."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-32"
+version = "1988-04-12"
+found_by = "reviewer"
+why = "It says how the incapacity of articles 30 and 31 is made good, that is, who acts for the person, and sets no age."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-32"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "It sends the supports to the Code, the Código de Procesos and the rules on notaries, and sets no age."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/disposicion-final-tercera"
+version = "1988-04-12"
+found_by = "reviewer"
+why = "The clause on the Code's first day. The cell's notes quote it and no rule of theirs rests on its words."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/articulo-204"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "No one under eighteen may marry. From 27 September 2022 a marriage gives no class a different answer, so the cell's notes use it and no branch cites it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/articulo-205"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The bar on marriage under eighteen, as for article 204."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-14"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "Cuban citizens in the national territory are governed as Cubans, the rule of article 36 of the Constitution, which the cell cites."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-3"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "Childhood and adolescence end at eighteen, for that Code. It states no capacity and agrees with the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-19"
+version = "1988-04-12"
+found_by = "author"
+why = "A foreign law that refers back to Cuban law. My list missed it. It bears on what a foreigner's answer waits for and changes no case."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-final-vigesimoctava"
+version = "2022-09-27"
+found_by = "author"
+why = "It takes civil incapacity out of two articles of the law on the civil register. My list missed it. It bears on an earlier declaration of incapacity, which my cases left unpinned."
