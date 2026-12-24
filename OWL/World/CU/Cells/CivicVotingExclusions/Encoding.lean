@@ -8,18 +8,21 @@ those whose legal capacity a court has restricted by reason of disability, those
 disqualified, and those who do not meet the requirements of residence that the law sets. So the
 headline is a qualified vote.
 
-Until 12 July 2019 the electoral law is the Ley No. 72 of 1992, whose article 7 leaves out everyone
-sentenced to imprisonment, and those serving a sentence in place of it. Whether they are all among
-those a court has disqualified is left open: the Constitution does not say, and the mirror does not
-hold the Penal Code of 1987. From 13 July 2019 the Ley 127/2019 repeats the three groups of the
-Constitution and names no prisoner, so until 28 November 2022 the whole answer waits for that Code.
+Until 28 November 2022 the Penal Code is the Ley No. 62 of 1987. Its article 37 makes the loss of
+the vote an accessory penalty that goes with every sentence of imprisonment, for the same time, and
+lets a court extend it afterwards. So everyone sentenced to imprisonment is among those a court has
+disqualified, in prison or out of it. Whether that reaches the penalties applied in place of
+imprisonment is left open. The electoral law is the Ley No. 72 of 1992 until 12 July 2019 and the
+Ley 127/2019 from the day after.
 
 From 29 November 2022 the Penal Code, Ley 151/2022, attaches the loss of the vote to every sentence
 of imprisonment, for the same time, and lets a court add it to some other sentences. So a person
 sentenced to imprisonment who is out of prison is left out too, unless a court suspends the loss:
-the cell lists them as a group of their own, in both determined versions. The Ley 152/2022, on the
-execution of sentences, has the loss begin with the sentence and says how a court suspends it. For
-an offence committed before, the earlier Code can still apply, and that class stays a gap.
+the cell lists them as a group of their own, in every version. The Ley 152/2022, on the execution of
+sentences, has the loss begin with the sentence and says how a court suspends it. For an offence
+committed before, the code of 1987 can still apply, and that class has an answer of its own. For an
+offence committed before 30 April 1988 the code of 1979 can, and that class is a gap in every
+version, since the mirror does not hold it.
 
 A citizen without two years of effective residence before the election has no vote. Whether a
 citizen who lives abroad still has that residence turns on presence or on acts that show a will to
@@ -199,18 +202,49 @@ def x161 : Cite :=
       el tribunal valora la índole del delito, su repercusión social y las características \
       personales del sancionado." }
 
-/-- The Penal Code of 1987, in force until 28 November 2022, which the mirror does not hold. -/
-def code1987 : Blocker :=
-  .gap "the Ley No. 62 of 29 December 1987, «Código Penal», so far as it was in force until 28 \
-    November 2022, which the first final provision of the Ley 151/2022 repealed, and which the \
-    text mirror does not hold: which of its sentences took the vote"
+/-- Ley 62/1987, article 3.1: the penal law of the day of the offence applies. Article 3.2 adds that
+a later one applies if it is more favourable. -/
+def k3 : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-3", version := "1988-04-30"
+    language := "es"
+    quote := "La ley penal aplicable es la vigente en el momento de la comisión del acto punible." }
 
-/-- The Penal Code of 1987, as it goes on being applied to an offence committed while it was in
+/-- Ley 62/1987, article 32.1: correctional work with internment stands in place of imprisonment, as
+articles 33.1 and 34.1 say of correctional work without internment and of limited liberty. -/
+def k32 : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-32", version := "1997-08-25"
+    language := "es"
+    quote := "La sanción de trabajo correccional con internamiento es subsidiaria de la de \
+      privación de libertad que no exceda de cinco años" }
+
+/-- Ley 62/1987, article 37.1: the loss of rights takes the vote. -/
+def k37loss : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-37", version := "1988-04-30"
+    language := "es"
+    quote := "La Sanción de privación de derechos comprende la pérdida del derecho al sufragio \
+      activo y pasivo" }
+
+/-- Ley 62/1987, article 37.2: it goes with every sentence of imprisonment, for the same time. -/
+def k37always : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-37", version := "1988-04-30"
+    language := "es"
+    quote := "La sanción de privación de derechos se aplica en todos aquellos casos en que se \
+      impone la de privación de libertad, y su duración es por término igual que el de ésta." }
+
+/-- Ley 62/1987, article 37.3: a court may extend it once the imprisonment is served. -/
+def k37extend : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-37", version := "1988-04-30"
+    language := "es"
+    quote := "El tribunal puede extender la sanción de privación de derechos por un período igual \
+      al de privación de libertad a partir del cumplimiento de ésta, sin exceder de cinco años." }
+
+/-- The Penal Code of 1979, as it goes on being applied to an offence committed while it was in
 force, which the mirror does not hold. -/
-def code1987later : Blocker :=
-  .gap "the Ley No. 62 of 29 December 1987, «Código Penal», which article 3.1 of the Ley 151/2022 \
-    keeps for the offences committed while it was in force, unless the Ley 151/2022 is more \
-    favourable, and which the text mirror does not hold: which of its sentences took the vote"
+def code1979 : Blocker :=
+  .gap "the Ley No. 21 of 15 February 1979, «Código Penal», with the Decreto-Ley No. 28 of 27 \
+    November 1979, which article 3 of the Ley No. 62 of 1987 keeps for the offences committed \
+    while it was in force, unless a later law is more favourable, and which the text mirror does \
+    not hold: which of its sentences took the vote"
 
 /-- The migration law, in force until 31 October 2026, which the mirror does not hold. -/
 def migration : Blocker :=
@@ -219,17 +253,26 @@ def migration : Blocker :=
     171/2024 repealed, and which the text mirror does not hold: when a citizen who lives abroad is \
     still a permanent resident of the country, as article 6 b) of the Ley No. 72 of 1992 asks"
 
-/-- Until 12 July 2019, whether article 205 b) covers everyone whom article 7 b) and c) of the Ley
-No. 72 leaves out. -/
+/-- Until 12 July 2019, whether article 205 b) covers those whom article 7 c) of the Ley No. 72
+leaves out. -/
 def disqualified : Blocker :=
   .human c205b "inhabilitados judicialmente"
-    "Article 7 b) and c) of the Ley No. 72 of 1992 takes the vote from everyone sentenced to \
-    imprisonment, and from everyone serving a sentence in place of it. Article 205 of the \
-    Constitution leaves out, among those sentenced, only the judicially disqualified. It does not \
-    say whether a court's sentence is enough for that, or whether the court must itself impose the \
-    loss of the vote."
+    "Article 7 c) of the Ley No. 72 of 1992 takes the vote from everyone serving a sentence in \
+    place of imprisonment. Article 205 of the Constitution leaves out, among those sentenced, only \
+    the judicially disqualified. It does not say whether a court's sentence is enough for that, or \
+    whether the sentence must carry the loss of the vote."
 
-/-- From 29 November 2022, whether a citizen who lives abroad has effective residence in Cuba. -/
+/-- Until 28 November 2022, and later for an offence judged under the code of 1987, whether a
+penalty in place of imprisonment carries the loss of the vote. -/
+def replaced : Blocker :=
+  .human k37always "en todos aquellos casos en que se impone la de privación de libertad"
+    "Article 37.2 of the Ley No. 62 of 1987 joins the loss of the vote to a sentence of \
+    imprisonment. Under its articles 32 to 34 a court first fixes a prison sentence and then \
+    applies in its place correctional work, with or without internment, or limited liberty, for \
+    the same time. The code does not say whether imprisonment is then imposed, in the sense of \
+    article 37.2, or only the penalty that stands in its place."
+
+/-- From 13 July 2019, whether a citizen who lives abroad has effective residence in Cuba. -/
 def residence : Blocker :=
   .human e9 "los actos que evidencien su voluntad de permanecer en el mismo como su domicilio \
     permanente"
@@ -241,26 +284,26 @@ def residence : Blocker :=
 /-- Where the law was searched for a provision that leaves the armed forces or the police out of
 the vote, and for what. -/
 abbrev forcesSearches : List String :=
-  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 22fbaa7, the 63 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: instituciones \
     armadas, institutos armados, Fuerzas Armadas, militar, policía, Ministerio del Interior"]
 
 /-- Where the law was searched for a provision that leaves naturalised citizens out of the vote,
 and for what. -/
 abbrev naturalisedSearches : List String :=
-  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording: naturaliza"]
+  ["text mirror, CU at 22fbaa7, the 63 norms, every provision and wording: naturaliza"]
 
 /-- Where the law was searched for a provision that leaves ministers of religion out of the vote,
 and for what. -/
 abbrev clergySearches : List String :=
-  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 22fbaa7, the 63 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: religi, culto, \
     sacerdo, iglesia, clérig"]
 
 /-- Where the law was searched for a provision that leaves those who cannot read and write out of
 the vote, and for what. -/
 abbrev readSearches : List String :=
-  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 22fbaa7, the 63 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: analfabet, \
     alfabetiz, leer, escribir, nivel de instrucción"]
 
@@ -272,10 +315,17 @@ def nonresident : Group :=
 def subsidiary : Group :=
   .other "los que se encuentren cumpliendo una sanción subsidiaria de la privación de libertad"
 
-/-- Those whom article 7 b) of the Ley No. 72 leaves out though they are out of prison. -/
-def released2019 : Group :=
-  .other "los sancionados a privación de libertad que se encuentren disfrutando de libertad \
-    condicional, licencia extrapenal o gozando de pase"
+/-- Those whom article 37.2 of the Ley No. 62 of 1987 reaches though they are out of prison: on
+conditional release, on leave, or with the sentence conditionally suspended. -/
+def outside : Group :=
+  .other "los sancionados a privación de libertad que no estén recluidos en establecimientos \
+    penitenciarios"
+
+/-- Those sentenced to one of the penalties that articles 32 to 34 of the Ley No. 62 of 1987 put in
+place of imprisonment. -/
+def corrected : Group :=
+  .other "los sancionados a trabajo correccional con internamiento, a trabajo correccional sin \
+    internamiento o a limitación de libertad"
 
 /-- Those to whose sentence article 42.3 of the Ley 151/2022 always joins the loss of the vote, and
 who are at liberty, as article 42.4 says. -/
@@ -285,10 +335,22 @@ def released2022 : Group :=
 
 /-- Every kind on the checklist until 12 July 2019. -/
 def conditions2019 : Kind → Accounted
-  | .prisoners => .found .narrows [l7b]
-  | .convicted => .found .narrows [c205b, l7b, l7c, l7ch]
+  | .prisoners => .found .narrows [c205b, l7b, k37loss, k37always]
+  | .convicted => .found .narrows [c205b, l7b, l7c, l7ch, k37loss, k37always, k37extend]
   | .underGuardianship => .found .narrows [c205a, l7a]
   | .abroad => .found .narrows [c205c, l6b]
+  | .military => .searched forcesSearches
+  | .police => .searched forcesSearches
+  | .naturalised => .searched naturalisedSearches
+  | .clergy => .searched clergySearches
+  | .illiterate => .searched readSearches
+
+/-- Every kind on the checklist under the electoral law of 2019 and the Penal Code of 1987. -/
+def conditions1987 : Kind → Accounted
+  | .prisoners => .found .narrows [c205b, e8b, k37loss, k37always]
+  | .convicted => .found .narrows [c205b, e8b, k37loss, k37always, k37extend]
+  | .underGuardianship => .found .narrows [c205a, e8a]
+  | .abroad => .found .narrows [c205c, e7c, e8c]
   | .military => .searched forcesSearches
   | .police => .searched forcesSearches
   | .naturalised => .searched naturalisedSearches
@@ -307,15 +369,24 @@ def conditions2022 : Kind → Accounted
   | .clergy => .searched clergySearches
   | .illiterate => .searched readSearches
 
-/-- The Constitution, with the electoral law of 1992. -/
+/-- Those sentenced for an offence to which the Penal Code of 1979 still applies, under the
+electoral law of 1992: whether their sentence takes the vote is for that code. -/
+def oldest1992 : Exception Local Answer :=
+  { name := "code-of-1979"
+    summary := "A citizen sentenced for an offence to which the Penal Code of 1979 still applies."
+    basis := [c205b, l7b, k3]
+    applies := fun _ l => l.code == .of1979
+    outcome := fun _ _ => .undetermined [code1979] }
+
+/-- The Constitution, with the electoral law of 1992 and the Penal Code of 1987. -/
 def fromConstitution : Rule Local Answer :=
   { inForce := { start := { year := 2019, month := 4, day := 10 },
                  stop := some { year := 2019, month := 7, day := 12 } }
     general :=
       { name := "citizens-over-sixteen"
-        summary := "Any citizen of voting age, under the Constitution and the electoral law of \
-          1992."
-        basis := [c205, l6b, l7a, l7b, l7c, l7ch]
+        summary := "Any citizen of voting age, under the Constitution, the electoral law of 1992 \
+          and the Penal Code of 1987."
+        basis := [c205, l6b, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend]
         outcome := fun _ _ =>
           .determined
             { headline := .determined .qualified [c205]
@@ -323,20 +394,31 @@ def fromConstitution : Rule Local Answer :=
               effective :=
                 .determined
                   { groups :=
-                      [{ group := .prisoners, condition := .undetermined [disqualified, code1987] },
-                       { group := released2019,
-                         condition := .undetermined [disqualified, code1987] },
-                       { group := subsidiary, condition := .undetermined [disqualified, code1987] },
-                       { group := .convicted, condition := .determined .byCourt [c205b, l7ch] },
+                      [{ group := .prisoners,
+                         condition := .determined .all [c205b, l7b, k37loss, k37always] },
+                       { group := outside,
+                         condition := .determined .all [c205b, l7b, k37loss, k37always] },
+                       { group := subsidiary, condition := .undetermined [disqualified, replaced] },
+                       { group := .convicted,
+                         condition := .determined .byCourt [c205b, l7ch, k37loss, k37extend] },
                        { group := .underGuardianship,
                          condition := .determined .all [c205a, l7a] },
                        { group := .abroad, condition := .undetermined [migration] },
                        { group := nonresident, condition := .determined .all [c205c, l6b] }] }
-                  [c205, l6b, l7a, l7b, l7c, l7ch] }
-            [c205, l6b, l7a, l7b, l7c, l7ch] } }
+                  [c205, l6b, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend] }
+            [c205, l6b, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend] }
+    exceptions := [oldest1992] }
 
-/-- The electoral law of 2019, while the Penal Code of 1987, which the mirror does not hold, said
-which sentences took the vote. -/
+/-- Those sentenced for an offence to which the Penal Code of 1979 still applies, under the
+electoral law of 2019: whether their sentence takes the vote is for that code. -/
+def oldest2019 : Exception Local Answer :=
+  { name := "code-of-1979"
+    summary := "A citizen sentenced for an offence to which the Penal Code of 1979 still applies."
+    basis := [c205b, e8b, k3]
+    applies := fun _ l => l.code == .of1979
+    outcome := fun _ _ => .undetermined [code1979] }
+
+/-- The electoral law of 2019, under the Penal Code of 1987. -/
 def fromElectoralLaw : Rule Local Answer :=
   { inForce := { start := { year := 2019, month := 7, day := 13 },
                  stop := some { year := 2022, month := 11, day := 28 } }
@@ -344,17 +426,71 @@ def fromElectoralLaw : Rule Local Answer :=
       { name := "citizens-over-sixteen"
         summary := "Any citizen of voting age, under the electoral law of 2019 and the Penal Code \
           of 1987."
-        basis := [c205, e7c, e8a, e8b, e8c, e9]
-        outcome := fun _ _ => .undetermined [code1987] } }
+        basis := [c205, e7c, e8a, e8b, e8c, e9, k32, k37loss, k37always, k37extend]
+        outcome := fun _ _ =>
+          .determined
+            { headline := .determined .qualified [c205]
+              conditions := conditions1987
+              effective :=
+                .determined
+                  { groups :=
+                      [{ group := .prisoners,
+                         condition := .determined .all [c205b, e8b, k37loss, k37always] },
+                       { group := outside,
+                         condition := .determined .all [c205b, e8b, k37loss, k37always] },
+                       { group := corrected, condition := .undetermined [replaced] },
+                       { group := .convicted,
+                         condition := .determined .byCourt [c205b, e8b, k37loss, k37extend] },
+                       { group := .underGuardianship,
+                         condition := .determined .all [c205a, e8a] },
+                       { group := .abroad, condition := .undetermined [residence] },
+                       { group := nonresident,
+                         condition := .determined .all [c205c, e7c, e8c] }] }
+                  [c205, e7c, e8a, e8b, e8c, e9, k32, k37loss, k37always, k37extend] }
+            [c205, e7c, e8a, e8b, e8c, e9, k32, k37loss, k37always, k37extend] }
+    exceptions := [oldest2019] }
 
 /-- From 29 November 2022, those sentenced for an offence to which the Penal Code of 1987 still
-applies: whether their sentence takes the vote is for that Code. -/
+applies. That code joins the loss of the vote to every prison sentence, suspended ones too, and the
+Ley 152/2022 lets a court suspend that loss. -/
 def earlier : Exception Local Answer :=
   { name := "code-of-1987"
     summary := "A citizen sentenced for an offence to which the Penal Code of 1987 still applies."
+    basis :=
+      [c205, e7c, e8a, e8b, e8c, e9, p3, k32, k37loss, k37always, k37extend, x64, x160, x161]
+    applies := fun _ l => l.code == .of1987
+    outcome := fun _ _ =>
+      .determined
+        { headline := .determined .qualified [c205]
+          conditions := conditions1987
+          effective :=
+            .determined
+              { groups :=
+                  [{ group := .prisoners,
+                     condition := .determined .all [c205b, e8b, p3, k37loss, k37always, x64] },
+                   { group := outside,
+                     condition :=
+                       .determined .all
+                         [c205b, e8b, p3, k37loss, k37always, x64, x160, x161] },
+                   { group := corrected, condition := .undetermined [replaced] },
+                   { group := .convicted,
+                     condition :=
+                       .determined .byCourt [c205b, e8b, p3, k37loss, k37extend, x160, x161] },
+                   { group := .underGuardianship, condition := .determined .all [c205a, e8a] },
+                   { group := .abroad, condition := .undetermined [residence] },
+                   { group := nonresident, condition := .determined .all [c205c, e7c, e8c] }] }
+              [c205, e7c, e8a, e8b, e8c, e9, p3, k32, k37loss, k37always, k37extend, x64, x160,
+                x161] }
+        [c205, e7c, e8a, e8b, e8c, e9, p3, k32, k37loss, k37always, k37extend, x64, x160, x161] }
+
+/-- From 29 November 2022, those sentenced for an offence to which the Penal Code of 1979 still
+applies: whether their sentence takes the vote is for that code. -/
+def oldest2022 : Exception Local Answer :=
+  { name := "code-of-1979"
+    summary := "A citizen sentenced for an offence to which the Penal Code of 1979 still applies."
     basis := [c205b, e8b, p3]
-    applies := fun _ l => l.earlierCode
-    outcome := fun _ _ => .undetermined [code1987later] }
+    applies := fun _ l => l.code == .of1979
+    outcome := fun _ _ => .undetermined [code1979] }
 
 /-- The electoral law of 2019, under the Penal Code of 2022. -/
 def fromPenalCode : Rule Local Answer :=
@@ -391,14 +527,14 @@ def fromPenalCode : Rule Local Answer :=
                   [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift, x64, x160,
                     x161] }
             [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift, x64, x160, x161] }
-    exceptions := [earlier] }
+    exceptions := [earlier, oldest2022] }
 
 /-- Cuba's exclusion from voting cell. -/
 def cell : Cell topic :=
   { jurisdiction := "CU"
     covers := { start := { year := 2019, month := 4, day := 10 } }
     Local := Local
-    fromStandard := fun _ _ => { earlierCode := false }
+    fromStandard := fun _ _ => { code := .current }
     versions := [fromConstitution, fromElectoralLaw, fromPenalCode] }
 
 end OWL.World.CU.Cells.CivicVotingExclusions

@@ -23,23 +23,24 @@ theorem the_vote_is_qualified_from_10_april_2019 :
       some [.prisoners, .convicted, .underGuardianship, .abroad] := by
   and_intros <;> rfl
 
-/-- Until 12 July 2019 the groups left out are those of article 7 of the Ley No. 72, with those who
-lack the residence. Whether everyone sentenced to imprisonment, in prison or out of it, or to a
-sentence in its place, is "judicially disqualified" is left open, and so is who lives abroad and is
-still a permanent resident. -/
+/-- Until 12 July 2019 everyone sentenced to imprisonment is left out, in prison or out of it, since
+the Penal Code of 1987 joins the loss of the vote to the sentence. Whether a sentence in its place
+does the same is left open, and so is who lives abroad and is still a permanent resident. -/
 theorem seven_groups_until_12_july_2019 :
     (cell.standard { year := 2019, month := 7, day := 12 }).1 = "citizens-over-sixteen" ∧
     (cell.standard { year := 2019, month := 7, day := 12 }).2.value?.map (·.effective.value?) =
       some (some
         { groups :=
-            [{ group := .prisoners, condition := .undetermined [disqualified, code1987] },
-             { group := .other "los sancionados a privación de libertad que se encuentren \
-                 disfrutando de libertad condicional, licencia extrapenal o gozando de pase",
-               condition := .undetermined [disqualified, code1987] },
+            [{ group := .prisoners,
+               condition := .determined .all [c205b, l7b, k37loss, k37always] },
+             { group := .other "los sancionados a privación de libertad que no estén recluidos en \
+                 establecimientos penitenciarios",
+               condition := .determined .all [c205b, l7b, k37loss, k37always] },
              { group := .other "los que se encuentren cumpliendo una sanción subsidiaria de la \
                  privación de libertad",
-               condition := .undetermined [disqualified, code1987] },
-             { group := .convicted, condition := .determined .byCourt [c205b, l7ch] },
+               condition := .undetermined [disqualified, replaced] },
+             { group := .convicted,
+               condition := .determined .byCourt [c205b, l7ch, k37loss, k37extend] },
              { group := .underGuardianship, condition := .determined .all [c205a, l7a] },
              { group := .abroad, condition := .undetermined [migration] },
              { group := .other "los que no cumplan con los requisitos de residencia en el país \
@@ -47,13 +48,41 @@ theorem seven_groups_until_12_july_2019 :
                condition := .determined .all [c205c, l6b] }] }) := by
   and_intros <;> rfl
 
-/-- From 13 July 2019 to 28 November 2022 the electoral law names no prisoner, and which sentences
-took the vote was for the Penal Code of 1987, so the whole answer waits for it. -/
-theorem the_code_of_1987_is_a_gap_until_28_november_2022 :
-    (cell.standard { year := 2019, month := 7, day := 13 }) =
-      ("citizens-over-sixteen", .undetermined [code1987]) ∧
-    (cell.standard { year := 2022, month := 11, day := 28 }) =
-      ("citizens-over-sixteen", .undetermined [code1987]) := by
+/-- From 13 July 2019, under the electoral law of 2019 and the Penal Code of 1987, the groups are
+the same, with the residence told by article 9.2 of the new law. -/
+theorem seven_groups_from_13_july_2019 :
+    (cell.standard { year := 2019, month := 7, day := 13 }).1 = "citizens-over-sixteen" ∧
+    (cell.standard { year := 2019, month := 7, day := 13 }).2.value?.map (·.headline) =
+      some (.determined .qualified [c205]) ∧
+    (cell.standard { year := 2019, month := 7, day := 13 }).2.value?.map (·.found) =
+      some [.prisoners, .convicted, .underGuardianship, .abroad] ∧
+    (cell.standard { year := 2019, month := 7, day := 13 }).2.value?.map (·.effective.value?) =
+      some (some
+        { groups :=
+            [{ group := .prisoners,
+               condition := .determined .all [c205b, e8b, k37loss, k37always] },
+             { group := .other "los sancionados a privación de libertad que no estén recluidos en \
+                 establecimientos penitenciarios",
+               condition := .determined .all [c205b, e8b, k37loss, k37always] },
+             { group := .other "los sancionados a trabajo correccional con internamiento, a \
+                 trabajo correccional sin internamiento o a limitación de libertad",
+               condition := .undetermined [replaced] },
+             { group := .convicted,
+               condition := .determined .byCourt [c205b, e8b, k37loss, k37extend] },
+             { group := .underGuardianship, condition := .determined .all [c205a, e8a] },
+             { group := .abroad, condition := .undetermined [residence] },
+             { group := .other "los que no cumplan con los requisitos de residencia en el país \
+                 previstos en la ley",
+               condition := .determined .all [c205c, e7c, e8c] }] }) := by
+  and_intros <;> rfl
+
+/-- That answer holds until 28 November 2022, the last day of the Penal Code of 1987. -/
+theorem the_same_answer_until_28_november_2022 :
+    (cell.standard { year := 2022, month := 11, day := 28 }).1 = "citizens-over-sixteen" ∧
+    (cell.standard { year := 2022, month := 11, day := 28 }).2 =
+      (cell.standard { year := 2019, month := 7, day := 13 }).2 ∧
+    (cell.standard { year := 2022, month := 11, day := 28 }).2.value?.map blockersOf =
+      some [replaced, residence] := by
   and_intros <;> rfl
 
 /-- From 29 November 2022 every prisoner is left out, and everyone sentenced to imprisonment who is
@@ -102,21 +131,52 @@ theorem only_residence_abroad_is_open_today :
     (cell.standard day2026).2.value?.map blockersOf = some [residence] := by
   and_intros <;> rfl
 
-/-- A sentence for an offence to which the Penal Code of 1987 still applies is a gap for that Code,
-from the first day of the Code of 2022 and today. -/
-theorem a_sentence_under_the_code_of_1987_is_a_gap_after_2022 :
-    cell.fire { year := 2022, month := 11, day := 29 } { earlierCode := true } =
-      ("code-of-1987", .undetermined [code1987later]) ∧
-    cell.fire day2026 { earlierCode := true } =
-      ("code-of-1987", .undetermined [code1987later]) := by
+/-- From 29 November 2022 a sentence for an offence to which the Penal Code of 1987 still applies
+takes the vote by that code: with every prison sentence, in prison or out of it, a suspended one
+too. -/
+theorem the_code_of_1987_still_takes_the_vote_after_2022 :
+    (cell.fire { year := 2022, month := 11, day := 29 } { code := .of1987 }).1 = "code-of-1987" ∧
+    (cell.fire day2026 { code := .of1987 }).1 = "code-of-1987" ∧
+    (cell.fire day2026 { code := .of1987 }).2.value?.map (·.found) =
+      some [.prisoners, .convicted, .underGuardianship, .abroad] ∧
+    (cell.fire day2026 { code := .of1987 }).2.value?.map (·.effective.value?) =
+      some (some
+        { groups :=
+            [{ group := .prisoners,
+               condition := .determined .all [c205b, e8b, p3, k37loss, k37always, x64] },
+             { group := .other "los sancionados a privación de libertad que no estén recluidos en \
+                 establecimientos penitenciarios",
+               condition :=
+                 .determined .all [c205b, e8b, p3, k37loss, k37always, x64, x160, x161] },
+             { group := .other "los sancionados a trabajo correccional con internamiento, a \
+                 trabajo correccional sin internamiento o a limitación de libertad",
+               condition := .undetermined [replaced] },
+             { group := .convicted,
+               condition :=
+                 .determined .byCourt [c205b, e8b, p3, k37loss, k37extend, x160, x161] },
+             { group := .underGuardianship, condition := .determined .all [c205a, e8a] },
+             { group := .abroad, condition := .undetermined [residence] },
+             { group := .other "los que no cumplan con los requisitos de residencia en el país \
+                 previstos en la ley",
+               condition := .determined .all [c205c, e7c, e8c] }] }) := by
   and_intros <;> rfl
 
-/-- While that Code was in force, whoever was sentenced under it has the general answer. -/
+/-- While that code was in force, whoever was sentenced under it has the general answer. -/
 theorem a_sentence_under_the_code_of_1987_has_the_general_answer_before :
-    cell.fire { year := 2022, month := 11, day := 28 } { earlierCode := true } =
-      ("citizens-over-sixteen", .undetermined [code1987]) ∧
-    (cell.fire { year := 2019, month := 7, day := 12 } { earlierCode := true }).1 =
-      "citizens-over-sixteen" := by
+    cell.fire { year := 2022, month := 11, day := 28 } { code := .of1987 } =
+      cell.standard { year := 2022, month := 11, day := 28 } ∧
+    cell.fire { year := 2019, month := 7, day := 12 } { code := .of1987 } =
+      cell.standard { year := 2019, month := 7, day := 12 } := by
+  and_intros <;> rfl
+
+/-- A sentence for an offence to which the Penal Code of 1979 still applies is a gap for that code,
+in every version. -/
+theorem a_sentence_under_the_code_of_1979_is_a_gap :
+    cell.fire { year := 2019, month := 4, day := 10 } { code := .of1979 } =
+      ("code-of-1979", .undetermined [code1979]) ∧
+    cell.fire { year := 2019, month := 7, day := 13 } { code := .of1979 } =
+      ("code-of-1979", .undetermined [code1979]) ∧
+    cell.fire day2026 { code := .of1979 } = ("code-of-1979", .undetermined [code1979]) := by
   and_intros <;> rfl
 
 /-- What each kind found rests on, today. -/
