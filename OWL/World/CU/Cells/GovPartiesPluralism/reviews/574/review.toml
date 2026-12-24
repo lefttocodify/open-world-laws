@@ -11,7 +11,6 @@ commit = "22d2969b234a905eaf66ca963556a8c4b9b7cf00"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -110,3 +109,108 @@ jurisdiction = "CU"
 provision = "go-1995-o1-ley-75/articulo-10"
 version = "1995-02-24"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-2"
+version = "1986-06-01"
+found_by = "reviewer"
+why = "The associations the law governs. The cell's notes read it as not reaching a political party and cite it in no branch."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-3"
+version = "1986-06-01"
+found_by = "reviewer"
+why = "The authorisation an association needs. It bears on a party only if the law reaches one, which the cell's notes read it not to."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-5"
+version = "1986-06-01"
+found_by = "reviewer"
+why = "Thirty members for an association. The cell's notes read it as no threshold for a party."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-8"
+version = "1986-06-01"
+found_by = "reviewer"
+why = "The grounds on which an application for an association is refused. It names no party."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1985-ex19-ley-54/articulo-19"
+version = "1986-06-01"
+found_by = "reviewer"
+why = "Administrative sanctions on associations. It names no party and no ground for dissolution."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/articulo-208"
+version = "1988-04-30"
+found_by = "reviewer"
+why = "The offence of belonging to an association that is not registered. The cell's notes read it as no kind on the checklist."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-274"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "The offence of belonging to an association that is not authorised, treated as article 208 of the code of 1987."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-120"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "The arbitrary use of a right to change the constitutional order. It punishes a person and says nothing of what a party may be."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-2"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "National defence under the party's direction. It sets no limit on a party."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-10"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "The right of association regulated differently during a state of exception. The cell's notes read it as not suspending a party."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-4"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "The socialist system is irrevocable. It says nothing of parties."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-14"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Mass and social organisations, which the text does not call parties."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-56"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Assembly, demonstration and association. It names no party."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-222"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "The states of exception. It names no party."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-224"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "The law says which rights are regulated differently during them. It names no party."
