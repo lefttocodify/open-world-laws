@@ -42,11 +42,17 @@ Twelve cases from the text alone: the standard person on five days, that nothing
 
 ## Mismatches
 
-To be written after the run.
+None: all twelve cases hold against the encoding.
 
 ## Citations
 
-To be written after reading the encoding.
+The cell has eleven citations. Each quote was found in its snapshot at `2477e0f`, spaces and line breaks apart, and each supports what rests on it:
+
+- `cc29full`, article 29.3: eighteen in the general branch.
+- `cc29`, `cc29equal`, `cc31` and `cc31representation`: the exceptions of article 29.1, the equal capacity of article 29.2 and the judgment of article 31.3, on which `limited-by-judgment` rests.
+- `special2`: `not-a-citizen`.
+- `repeal`, `transitional1` and `constitution100`: `full-capacity-before-eighteen`.
+- `transitional3` and `registry`: `declared-incapable-before`. The registry quote is the purpose clause of the twenty-eighth final provision.
 
 ## Classes
 
@@ -59,3 +65,21 @@ To be written after reading the encoding.
 ## Not checked
 
 The quotes against the printed Gazette; the Civil Code's other articles and the law before 27 September 2022, which the mirror does not hold.
+
+## After reading the encoding
+
+The classes above, with the branch of the cell that answers each, in its one version:
+
+- a person who is not a Cuban citizen: `not-a-citizen`, on `standing`, undetermined;
+- full capacity before eighteen under the repealed article 29.1 b): `full-capacity-before-eighteen`, undetermined;
+- a person whose acts a judgment limits: `limited-by-judgment`, undetermined;
+- a person declared incapable under the earlier law: `declared-incapable-before`, undetermined;
+- everyone else: `eighteen`.
+
+No class the reader found lacks a branch. The reader's two open points, the judgment's limits and the earlier declarations, are the cell's two `human` blockers. The reader had read the foreigner's case as settled: the cell leaves whether «estado civil» takes in the age of majority to a person, and the two cases that pin the foreigner as undetermined hold either way. The reader did not read the Civil Code's articles 11 and 12, which the cell's notes say were read outside the mirror and which the cell does not cite.
+
+Provisions: the reader alone listed the forty-fifth final provision of the Families Code, on its coming into force, which the cell's notes quote and the encoding does not cite. The cell alone cites the twenty-eighth final provision, which takes civil incapacity out of two articles of the law on the civil register; the reader did not list it. It bears on whether an earlier declaration still holds, on which the reader left the answer open, and changes no case.
+
+The mutation run, by `owl review --mutants` alone: six places to change, seven changes, all caught by the cell's cases and this review's together.
+
+The reader, Claude Sonnet 5.6, and the writer, Claude Opus 5.6, are models of one family, so their agreement is weaker evidence than that of two families.
