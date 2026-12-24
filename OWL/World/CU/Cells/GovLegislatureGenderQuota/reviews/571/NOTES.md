@@ -35,16 +35,33 @@ no rule for the whole answer, as the topic's module has it, on the first day, th
 
 ## Mismatches
 
-To be written once the encoding is read.
+None. All eight blind cases hold. The cell answers as the reading does: no quota and no reserved
+seats, under Ley 72/1992 and under Ley 127/2019.
 
 ## Citations
 
-To be written once the encoding is read.
+The cell cites article 104 of the Constitution, articles 87 and 92 of Ley 72/1992 and articles 173
+and 177 of Ley 127/2019, all in the reading's list. The quotes are of the words its notes say they
+are. The provisions in `unmatched` are ones the reading listed and the cell quotes no words of; its
+notes give each of them, and none changes an answer.
 
 ## Classes
 
-To be written once the encoding is read.
+No list and no candidate gets another answer, so the cell has no exception and the reading found
+none. The cap of half on municipal delegates, the seat of the Federation of Cuban Women on the
+commissions and the record of each person's sex set no share by sex.
 
 ## Not checked
 
-To be written once the encoding is read.
+- The blind provisions and cases were written before the review job assigned the issue.
+- The cell's searches were made at commit 2ec1fe8 of the mirror, with 58 norms. The pin now holds
+  64. The six added since are Ley 54, Ley 59, Ley 62, `goc-2023-871-o100`, `goc-2024-341-o49` and
+  `goc-2026-394-o60`; I searched them for women, sex, gender, parity, quota and composition and
+  read a provision of each of the last three to see what it regulates. None bears on a candidature, so the answer stands,
+  and the notes' count of norms is of the earlier commit.
+- Of the cell's word searches I ran again those for women and sex, for quota, balance and
+  composition and for shares, in the electoral norms. The first also matched "motivaron" in three
+  provisions, which is not the word "varón". I did not run the cell's searches across all norms in
+  its own form.
+- Treaties and rules below the law were not read.
+- Mutants: the default run makes two changes, to the first day of each version; both are caught.
