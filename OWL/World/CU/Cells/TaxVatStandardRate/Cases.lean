@@ -19,6 +19,9 @@ def june2021 : Date := { year := 2021, month := 6, day := 1 }
 /-- A day in June 2023. -/
 def june2023 : Date := { year := 2023, month := 6, day := 1 }
 
+/-- A day in June 2024. -/
+def june2024 : Date := { year := 2024, month := 6, day := 1 }
+
 /-- A day in November 2024. -/
 def november2024 : Date := { year := 2024, month := 11, day := 1 }
 
@@ -131,6 +134,19 @@ def foreignProject : Local :=
   { seller := .project, supply := .goods, money := .foreign, wholesale := false,
     simplified := false }
 
+/-- The standard sale in 2024: 10 per cent, by the budget law of that year. -/
+theorem standard_sale_in_2024 :
+    (cell.standard june2024).1 = "general-rate" ∧
+    (cell.answer june2024 {}).value? = some { rate := { num := 10, den := 100 } } ∧
+    (cell.standard june2024).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] ∧
+    (cell.standard november2024).1 = "general-rate" ∧
+    (cell.standard november2024).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
 /-- The standard sale in 2025: 10 per cent, by the budget law of that year. -/
 theorem standard_sale_in_2025 :
     (cell.standard june2025).1 = "general-rate" ∧
@@ -161,9 +177,6 @@ theorem years_without_a_budget_law :
     (cell.standard june2023).1 = "year-without-budget-law" ∧
     (cell.standard june2023).2 =
       .undetermined [budgets2021] ∧
-    (cell.standard november2024).1 = "year-without-budget-law" ∧
-    (cell.standard november2024).2 =
-      .undetermined [budgets2021] ∧
     (cell.standard june2027).1 = "year-without-budget-law" ∧
     (cell.standard june2027).2 =
       .undetermined [budgets2027] := by
@@ -184,10 +197,25 @@ theorem first_day_of_2021 :
       .undetermined [budgets2021] := by
   and_intros <;> rfl
 
-/-- 10 per cent starts on 1 January 2025, and the budget law cited changes on 1 January 2026. -/
+/-- 10 per cent starts on 1 January 2024. -/
+theorem first_day_of_2024 :
+    (cell.standard { year := 2023, month := 12, day := 31 }).1 = "year-without-budget-law" ∧
+    (cell.standard { year := 2023, month := 12, day := 31 }).2 =
+      .undetermined [budgets2021] ∧
+    (cell.standard { year := 2024, month := 1, day := 1 }).1 = "general-rate" ∧
+    (cell.standard { year := 2024, month := 1, day := 1 }).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- The budget law cited changes on 1 January 2025 and on 1 January 2026. -/
 theorem first_and_last_day_of_2025 :
-    (cell.standard { year := 2024, month := 12, day := 31 }).1 = "year-without-budget-law" ∧
-    (cell.standard { year := 2025, month := 1, day := 1 }).1 = "general-rate" ∧
+    (cell.standard { year := 2024, month := 12, day := 31 }).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] ∧
+    (cell.standard { year := 2025, month := 1, day := 1 }).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2025, term2025, salesTax, servicesTax, salesBase, servicesBase] ∧
     (cell.standard { year := 2025, month := 12, day := 31 }).2 =
       .determined { rate := { num := 10, den := 100 } }
         [general2025, term2025, salesTax, servicesTax, salesBase, servicesBase] ∧
@@ -212,7 +240,18 @@ theorem simplified_regime :
       .undetermined [budgets2021, quotaForm] ∧
     (cell.fire june2023 quotaWorker).1 = "simplified-regime" ∧
     (cell.fire june2023 quotaWorker).2 =
-      .undetermined [budgets2021, quotaForm2021] := by
+      .undetermined [budgets2021, quotaForm2021] ∧
+    (cell.fire june2024 quotaWorker).1 = "simplified-regime" ∧
+    (cell.fire june2024 quotaWorker).2 =
+      .undetermined [quotaForm2021] := by
+  and_intros <;> rfl
+
+/-- From 1 January 2024 the quota no longer waits for a budget law. -/
+theorem quota_and_the_budget_law_of_2024 :
+    (cell.fire { year := 2023, month := 12, day := 31 } quotaWorker).2 =
+      .undetermined [budgets2021, quotaForm2021] ∧
+    (cell.fire { year := 2024, month := 1, day := 1 } quotaWorker).2 =
+      .undetermined [quotaForm2021] := by
   and_intros <;> rfl
 
 /-- Article 60 changes its words on 18 September 2021. -/
@@ -226,7 +265,9 @@ theorem new_words_of_the_quota :
 /-- From 18 September 2024 the self-employed have no simplified regime. -/
 theorem end_of_the_quota :
     (cell.fire { year := 2024, month := 9, day := 17 } quotaWorker).1 = "simplified-regime" ∧
-    (cell.fire { year := 2024, month := 9, day := 18 } quotaWorker).1 = "rate-in-ley-113" ∧
+    (cell.fire { year := 2024, month := 9, day := 18 } quotaWorker).1 = "general-rate" ∧
+    (cell.fire { year := 2024, month := 9, day := 18 } quotaWorker).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
     (cell.fire june2025 quotaWorker).2.value? =
       some { rate := { num := 10, den := 100 } } := by
   and_intros <;> rfl
@@ -283,20 +324,6 @@ theorem ten_per_cent_of_ley_113_in_2023 :
 
 /-- Ley 113/2012 itself gives 10 per cent to natural persons and to services to the population,
 which waits for the budget law. -/
-theorem ten_per_cent_of_ley_113_in_late_2024 :
-    (cell.fire november2024 personShop).1 = "rate-in-ley-113" ∧
-    (cell.fire november2024 personWork).1 = "rate-in-ley-113" ∧
-    (cell.fire november2024 service).1 = "rate-in-ley-113" ∧
-    (cell.fire november2024 catering).1 = "rate-in-ley-113" ∧
-    (cell.fire november2024 service).2 =
-      .undetermined [budgets2021] ∧
-    (cell.fire november2024 serviceBulk).1 = "year-without-budget-law" ∧
-    (cell.fire november2024 personBulk).1 = "year-without-budget-law" ∧
-    (cell.fire november2024 assocShop).1 = "year-without-budget-law" := by
-  and_intros <;> rfl
-
-/-- Ley 113/2012 itself gives 10 per cent to natural persons and to services to the population,
-which waits for the budget law. -/
 theorem ten_per_cent_of_ley_113_in_2027 :
     (cell.fire june2027 personShop).1 = "rate-in-ley-113" ∧
     (cell.fire june2027 personWork).1 = "rate-in-ley-113" ∧
@@ -307,6 +334,88 @@ theorem ten_per_cent_of_ley_113_in_2027 :
     (cell.fire june2027 serviceBulk).1 = "year-without-budget-law" ∧
     (cell.fire june2027 personBulk).1 = "year-without-budget-law" ∧
     (cell.fire june2027 assocShop).1 = "year-without-budget-law" := by
+  and_intros <;> rfl
+
+/-- Until 17 September 2024, these sellers and sales have the same 10 per cent. -/
+theorem ten_per_cent_for_the_others_in_early_2024 :
+    (cell.fire june2024 service).1 = "general-rate" ∧
+    (cell.fire june2024 catering).1 = "general-rate" ∧
+    (cell.fire june2024 personShop).1 = "general-rate" ∧
+    (cell.fire june2024 personBulk).1 = "general-rate" ∧
+    (cell.fire june2024 assocShop).1 = "general-rate" ∧
+    (cell.fire june2024 coopBulk).1 = "general-rate" ∧
+    (cell.fire june2024 service).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2024 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2024 assocShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2024 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Until 17 September 2024, no article sets sales in freely convertible currency apart. -/
+theorem foreign_currency_in_early_2024 :
+    (cell.fire june2024 foreignShop).1 = "general-rate" ∧
+    (cell.fire june2024 foreignCoop).1 = "general-rate" ∧
+    (cell.fire june2024 foreignPerson).1 = "general-rate" ∧
+    (cell.fire june2024 foreignAssoc).1 = "general-rate" ∧
+    (cell.fire june2024 foreignProject).1 = "general-rate" ∧
+    (cell.fire june2024 foreignShop).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Until 17 September 2024, wholesale by legal persons whose whole sales are not taxed. -/
+theorem not_to_the_population_in_early_2024 :
+    (cell.fire june2024 bulk).1 = "not-to-the-population" ∧
+    (cell.fire june2024 bulkForeign).1 = "not-to-the-population" ∧
+    (cell.fire june2024 assocBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2024 projectBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2024 serviceBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2024 foreignService).1 = "not-to-the-population" ∧
+    (cell.fire june2024 bulk).2 =
+      .undetermined [beyondPublic, beyondRules] := by
+  and_intros <;> rfl
+
+/-- From 18 September 2024, these sellers and sales have the same 10 per cent. -/
+theorem ten_per_cent_for_the_others_in_late_2024 :
+    (cell.fire november2024 service).1 = "general-rate" ∧
+    (cell.fire november2024 catering).1 = "general-rate" ∧
+    (cell.fire november2024 personShop).1 = "general-rate" ∧
+    (cell.fire november2024 personBulk).1 = "general-rate" ∧
+    (cell.fire november2024 assocShop).1 = "general-rate" ∧
+    (cell.fire november2024 coopBulk).1 = "general-rate" ∧
+    (cell.fire november2024 service).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire november2024 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire november2024 assocShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire november2024 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- From 18 September 2024, no article sets sales in freely convertible currency apart. -/
+theorem foreign_currency_in_late_2024 :
+    (cell.fire november2024 foreignShop).1 = "general-rate" ∧
+    (cell.fire november2024 foreignCoop).1 = "general-rate" ∧
+    (cell.fire november2024 foreignPerson).1 = "general-rate" ∧
+    (cell.fire november2024 foreignAssoc).1 = "general-rate" ∧
+    (cell.fire november2024 foreignProject).1 = "general-rate" ∧
+    (cell.fire november2024 foreignShop).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- From 18 September 2024, wholesale by legal persons whose whole sales are not taxed. -/
+theorem not_to_the_population_in_late_2024 :
+    (cell.fire november2024 bulk).1 = "not-to-the-population" ∧
+    (cell.fire november2024 bulkForeign).1 = "not-to-the-population" ∧
+    (cell.fire november2024 assocBulk).1 = "not-to-the-population" ∧
+    (cell.fire november2024 projectBulk).1 = "not-to-the-population" ∧
+    (cell.fire november2024 serviceBulk).1 = "not-to-the-population" ∧
+    (cell.fire november2024 foreignService).1 = "not-to-the-population" ∧
+    (cell.fire november2024 bulk).2 =
+      .undetermined [beyondPublic, beyondRules] := by
   and_intros <;> rfl
 
 /-- In 2025 these sellers and sales have the same 10 per cent. -/
@@ -393,7 +502,7 @@ theorem not_to_the_population_in_2026 :
       .undetermined [beyondPublic, beyondRules] := by
   and_intros <;> rfl
 
-/-- The budget law for 2026 is the first of the two to tax all the sales of local development
+/-- The budget law for 2026 is the first of the three to tax all the sales of local development
 projects. -/
 theorem local_development_projects :
     (cell.fire june2025 projectBulk).1 = "not-to-the-population" ∧

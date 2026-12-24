@@ -5,14 +5,15 @@ import OWL.World.CU.Cells.TaxVatStandardRate.Local
 
 Ley 113/2012, on the tax system, in force from 1 January 2013, charges a tax on sales and a tax on
 services. Its first final provision lets only the budget law of the year change the rates, the
-bases and the payers. The budget laws for 2025 and 2026 charge both taxes at 10 per cent on retail
-goods and on services to the population. The text mirror holds no other budget law, so the rate of
-every other year is a gap.
+bases and the payers. The budget laws for 2024, 2025 and 2026 charge both taxes at 10 per cent on
+retail goods and on services to the population. The text mirror holds no other budget law, so the
+rate of every other year is a gap.
 
-The exceptions are the sales in foreign currency, those not made to the population, those to which
-Ley 113/2012 itself gives a rate in the years with no budget law held, and the self-employed under
-the simplified regime. Reduced rates and exemptions are left out by the topic. The cell's date is
-the day of the sale.
+The exceptions are the sales in foreign currency in 2025 and 2026, those not made to the
+population, those to which Ley 113/2012 itself gives a rate in the years with no budget law held,
+and the self-employed under the simplified regime. Reduced rates and exemptions are left out by
+the topic, those of Ley 118/2014, on foreign investment, among them. The cell's date is the day of
+the sale.
 -/
 
 namespace OWL.World.CU.Cells.TaxVatStandardRate
@@ -284,6 +285,47 @@ def term2026 : Cite :=
     version := "2026-01-01", language := "es"
     quote := "La presente Ley rige a partir del 1ro. de enero y hasta el 31 de diciembre de 2026." }
 
+/-- Ley 164/2023, the budget law for 2024, article 76: 10 per cent on legal persons, for retail
+goods and for services to the population. -/
+def general2024 : Cite :=
+  { source := "CU", provision := "goc-2023-1056-o126/articulo-76"
+    version := "2024-01-01", language := "es"
+    quote := "Gravar en el año 2024 con los impuestos sobre las Ventas y sobre los Servicios a \
+      las personas jurídicas, por la comercialización minorista de bienes y la prestación de \
+      servicios a la población, aplicando un tipo impositivo del diez por ciento (10 %), salvo \
+      las excepciones establecidas en la legislación vigente." }
+
+/-- Ley 164/2023, the budget law for 2024, article 77: 10 per cent on all the sales of cooperatives
+and small companies. -/
+def total2024 : Cite :=
+  { source := "CU", provision := "goc-2023-1056-o126/articulo-77"
+    version := "2024-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias y las micro, pequeñas y medianas empresas pagan \
+      en el año 2024 los impuestos sobre las Ventas y los Servicios, con un tipo impositivo del \
+      diez por ciento (10 %), por el total de sus ventas y servicios." }
+
+/-- Ley 164/2023, the budget law for 2024, article 78: 10 per cent for natural persons. -/
+def person2024 : Cite :=
+  { source := "CU", provision := "goc-2023-1056-o126/articulo-78"
+    version := "2024-01-01", language := "es"
+    quote := "Las personas naturales gravadas con los impuestos sobre las Ventas y los Servicios, \
+      aplican durante el año 2024 un tipo impositivo del diez por ciento (10 %), para su pago." }
+
+/-- Ley 164/2023, the budget law for 2024, article 79: 10 per cent for associations, on what they
+sell to the population. -/
+def associative2024 : Cite :=
+  { source := "CU", provision := "goc-2023-1056-o126/articulo-79"
+    version := "2024-01-01", language := "es"
+    quote := "Aplicar los impuestos sobre las Ventas y los Servicios que se comercialicen y \
+      presten a la población, con un tipo impositivo del diez por ciento (10 %), a las \
+      asociaciones, fundaciones y otras formas asociativas." }
+
+/-- Ley 164/2023, its first and last day. -/
+def term2024 : Cite :=
+  { source := "CU", provision := "goc-2023-1056-o126/disposicion-final-septima"
+    version := "2024-01-01", language := "es"
+    quote := "La presente Ley rige a partir del 1ro. de enero y hasta el 31 de diciembre de 2024." }
+
 /-- The budget laws of 2013 to 2020. -/
 def budgets2013 : Blocker :=
   .gap "the annual budget law of the year, which the text mirror does not hold: Ley 114/2012 for \
@@ -300,10 +342,10 @@ def ministerial : Blocker :=
     the ones on products sold in Cuban pesos in the state retail network, and those that its \
     third transitional provision has the minister make"
 
-/-- The budget laws of 2021 to 2024. -/
+/-- The budget laws of 2021 to 2023. -/
 def budgets2021 : Blocker :=
   .gap "the annual budget law of the year, which the text mirror does not hold: Ley 137/2020 for \
-    2021, Ley 144/2021 for 2022, Ley 157/2022 for 2023 and Ley 164/2023 for 2024, asked for in \
+    2021, Ley 144/2021 for 2022 and Ley 157/2022 for 2023, asked for in \
     lefttocodify/open-world-texts#185. By the first final provision of Ley 113/2012 only that law \
     may change the rates, the bases and the payers of the taxes on sales and on services"
 
@@ -316,8 +358,9 @@ def budgets2027 : Blocker :=
 /-- What the minister may have set for sales other than to the population. -/
 def beyondRules : Blocker :=
   .gap "the rules of the Ministro de Finanzas y Precios that set, if any does, a rate for goods \
-    sold wholesale and for services not provided to the population, in 2025 and 2026, by legal \
-    persons whose whole sales the budget law does not tax, which the text mirror does not hold"
+    sold wholesale and for services not provided to the population, in 2024, 2025 and 2026, by \
+    legal persons whose whole sales the budget law does not tax, which the text mirror does not \
+    hold"
 
 /-- One quota, which the cell cannot write as a rate. -/
 def quotaForm : Blocker :=
@@ -380,7 +423,7 @@ def quotaIn2021 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [budgets2021, quotaForm] }
 
-/-- From 18 September 2021 to 17 September 2024, the simplified regime. -/
+/-- From 18 September 2021 to 31 December 2023, the simplified regime. -/
 def quotaLate : Exception Local Answer :=
   { name := "simplified-regime"
     summary := "A self-employed worker under the simplified regime, who pays one quota in place of \
@@ -390,6 +433,17 @@ def quotaLate : Exception Local Answer :=
       l.simplified
     outcome := fun _ _ =>
       .undetermined [budgets2021, quotaForm2021] }
+
+/-- From 1 January to 17 September 2024, the simplified regime. -/
+def quota2024 : Exception Local Answer :=
+  { name := "simplified-regime"
+    summary := "A self-employed worker under the simplified regime, who pays one quota in place of \
+      the taxes on sales or services and on personal income."
+    basis := [quota2021, onlyBudget]
+    applies := fun _ l =>
+      l.simplified
+    outcome := fun _ _ =>
+      .undetermined [quotaForm2021] }
 
 /-- From 2013 to 2020, goods sold wholesale by legal persons: 2 per cent in Ley 113/2012, but the
 budget law of the year is not held. -/
@@ -418,7 +472,7 @@ def tenEarly : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [budgets2013, ministerial] }
 
-/-- From 1 January 2021 to 17 September 2024, the sales to which Ley 113/2012 itself gives 10 per
+/-- From 1 January 2021 to 31 December 2023, the sales to which Ley 113/2012 itself gives 10 per
 cent; the budget law of the year is not held. -/
 def tenRegime : Exception Local Answer :=
   { name := "rate-in-ley-113"
@@ -428,19 +482,6 @@ def tenRegime : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified &&
         ((l.seller == .person && (!(l.supply == .goods) || !l.wholesale)) ||
-          (!(l.seller == .person) && !(l.supply == .goods) && !l.wholesale))
-    outcome := fun _ _ =>
-      .undetermined [budgets2021] }
-
-/-- From 18 September to 31 December 2024, the sales to which Ley 113/2012 itself gives 10 per
-cent, with the simplified regime over. -/
-def tenLate : Exception Local Answer :=
-  { name := "rate-in-ley-113"
-    summary := "A sale to which Ley 113/2012 itself gives a rate of 10 per cent: by a natural \
-      person, or of a service by an entity to the population."
-    basis := [personGoods2021, personServices2021, entityServices2021, onlyBudget]
-    applies := fun _ l =>
-      ((l.seller == .person && (!(l.supply == .goods) || !l.wholesale)) ||
           (!(l.seller == .person) && !(l.supply == .goods) && !l.wholesale))
     outcome := fun _ _ =>
       .undetermined [budgets2021] }
@@ -457,6 +498,32 @@ def tenAfter : Exception Local Answer :=
           (!(l.seller == .person) && !(l.supply == .goods) && !l.wholesale))
     outcome := fun _ _ =>
       .undetermined [budgets2027] }
+
+/-- From 1 January to 17 September 2024, sales that are neither retail nor to the population, by
+legal persons whose whole sales are not taxed. -/
+def beyondEarly2024 : Exception Local Answer :=
+  { name := "not-to-the-population"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a legal \
+      person whose whole sales the budget law does not tax."
+    basis := [scope2021, servicesTax, general2024, associative2024, term2024]
+    applies := fun _ l =>
+      !l.simplified && l.wholesale &&
+        (l.seller == .company || l.seller == .association || l.seller == .project)
+    outcome := fun _ _ =>
+      .undetermined [beyondPublic, beyondRules] }
+
+/-- From 18 September to 31 December 2024, sales that are neither retail nor to the population, by
+legal persons whose whole sales are not taxed. -/
+def beyondLate2024 : Exception Local Answer :=
+  { name := "not-to-the-population"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a legal \
+      person whose whole sales the budget law does not tax."
+    basis := [scope2021, servicesTax, general2024, associative2024, term2024]
+    applies := fun _ l =>
+      l.wholesale &&
+        (l.seller == .company || l.seller == .association || l.seller == .project)
+    outcome := fun _ _ =>
+      .undetermined [beyondPublic, beyondRules] }
 
 /-- In 2025, retail goods and services in freely convertible currency: the budget law leaves the
 rate to the minister. -/
@@ -568,11 +635,11 @@ def in2021 : Rule Local Answer :=
           .undetermined [budgets2021] }
     exceptions := [quotaIn2021, tenRegime] }
 
-/-- From 18 September 2021 to 17 September 2024: article 60 in its second wording, and no budget
-law held. -/
-def to2024 : Rule Local Answer :=
+/-- From 18 September 2021 to 31 December 2023: article 60 in its second wording, and no budget law
+held. -/
+def to2023 : Rule Local Answer :=
   { inForce := { start := { year := 2021, month := 9, day := 18 },
-                 stop := some { year := 2024, month := 9, day := 17 } }
+                 stop := some { year := 2023, month := 12, day := 31 } }
     general :=
       { name := "year-without-budget-law"
         summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
@@ -582,19 +649,37 @@ def to2024 : Rule Local Answer :=
           .undetermined [budgets2021] }
     exceptions := [quotaLate, tenRegime] }
 
-/-- From 18 September to 31 December 2024: the simplified regime is over, and no budget law is
-held. -/
+/-- From 1 January to 17 September 2024, in the year of its budget law: 10 per cent, with the
+simplified regime still in force. -/
+def early2024 : Rule Local Answer :=
+  { inForce := { start := { year := 2024, month := 1, day := 1 },
+                 stop := some { year := 2024, month := 9, day := 17 } }
+    general :=
+      { name := "general-rate"
+        summary := "Retail goods, or a service to the population, by a legal person, whatever \
+          the currency; and every sale to which the budget law gives the same rate."
+        basis := [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase, total2024,
+          person2024, associative2024]
+        outcome := fun _ _ =>
+          .determined { rate := { num := 10, den := 100 } }
+            [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] }
+    exceptions := [quota2024, beyondEarly2024] }
+
+/-- From 18 September to 31 December 2024, in the year of its budget law: 10 per cent, with the
+simplified regime over. -/
 def late2024 : Rule Local Answer :=
   { inForce := { start := { year := 2024, month := 9, day := 18 },
                  stop := some { year := 2024, month := 12, day := 31 } }
     general :=
-      { name := "year-without-budget-law"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which Ley 113/2012 gives no rate, in a year whose budget law is not held."
-        basis := [salesTax, servicesTax, scope2021, onlyBudget]
+      { name := "general-rate"
+        summary := "Retail goods, or a service to the population, by a legal person, whatever \
+          the currency; and every sale to which the budget law gives the same rate."
+        basis := [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase, total2024,
+          person2024, associative2024]
         outcome := fun _ _ =>
-          .undetermined [budgets2021] }
-    exceptions := [tenLate] }
+          .determined { rate := { num := 10, den := 100 } }
+            [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] }
+    exceptions := [beyondLate2024] }
 
 /-- In 2025, the year of its budget law: 10 per cent. -/
 def in2025 : Rule Local Answer :=
@@ -647,6 +732,6 @@ def cell : Cell topic :=
     fromStandard := fun _ _ =>
       { seller := .company, supply := .goods, money := .pesos, wholesale := false,
         simplified := false }
-    versions := [to2020, in2021, to2024, late2024, in2025, in2026, from2027] }
+    versions := [to2020, in2021, to2023, early2024, late2024, in2025, in2026, from2027] }
 
 end OWL.World.CU.Cells.TaxVatStandardRate
