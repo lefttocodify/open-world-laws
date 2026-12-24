@@ -1,0 +1,364 @@
+# Review 541 of Cuba's confidence cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.powers.confidence"
+assignment = 541
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "3a5a457c48303195e6abccfd54a471d94df349c6"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-4"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-98"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1999-o62-ley-89/articulo-6"
+version = "1999-09-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-19"
+version = "2010-08-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-36"
+version = "2010-08-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-109"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-133"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-136"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-142"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-21"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-182"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-189"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-190"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-6"
+version = "2021-01-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-60"
+version = "2021-01-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-65"
+version = "2021-01-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-78"
+version = "2021-01-22"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1999-o62-ley-89/articulo-6"
+version = "1999-09-23"
+found_by = "reviewer"
+why = "It says who revokes under the recall law, which does not reach the Council of Ministers, as the cell's notes say of the recall laws."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-19"
+version = "2010-08-13"
+found_by = "reviewer"
+why = "It lets the President of the Council of Ministers propose a member's replacement; the cell's notes say why it changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-36"
+version = "2010-08-13"
+found_by = "reviewer"
+why = "It subordinates the Council of Ministers to the Assembly and the Council of State, and sets no vote; the cell's notes name the decree's articles that they read."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-142"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It makes the Prime Minister answer to the Assembly and the President; the cell's notes say that it does not say what a loss of support does."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-182"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It has the Assembly judge the accounts it is given, with no vote on the Government's removal, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-189"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It has the Council of Ministers give account to the Assembly, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-190"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It has the Prime Minister give account to the Assembly, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-6"
+version = "2021-01-22"
+found_by = "reviewer"
+why = "It makes the Council of Ministers answer to the Assembly, which the cell rests on the Constitution's article 136."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-60"
+version = "2021-01-22"
+found_by = "reviewer"
+why = "It makes the Prime Minister answer to the Assembly and the President; the cell's notes say that it does not say what a loss of support does."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-110"
+version = "2019-04-10"
+found_by = "author"
+why = "It gives the simple majority and the quorum of the vote; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+found_by = "author"
+why = "It makes the President of the Republic the head of state; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-18"
+version = "2020-01-16"
+found_by = "author"
+why = "It repeats the simple majority; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-22"
+version = "2020-01-16"
+found_by = "author"
+why = "It has the Assembly revoke by direct and secret vote; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-108"
+version = "2020-01-16"
+found_by = "author"
+why = "It counts the ordinary vote over the valid votes, which the cell applies to the secret vote to revoke; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-64"
+version = "2021-01-22"
+found_by = "author"
+why = "It says who stands in for a revoked Prime Minister; the reading did not list it."
+
+[[mismatches]]
+case = "r541_no_motion_1996"
+statement = "(cell.standard { year := 1996, month := 12, day := 27 }).2.value?.map (fun a => (a.motion.isDetermined, a.motion.stops)) = some (false, [])"
+date = "1996-12-27"
+facts = "{}"
+expected = "some (false, [])"
+answered = "some (false, [OWL.Blocker.gap \"the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, which the first final provision of the Constitution repeals, so far as it was in force from 27 December 1996 to 9 April 2019, and which the text mirror does not hold: whether it lets the National Assembly remove the Government as a whole, who may propose that, and what follows\", OWL.Blocker.gap \"the Reglamento de Sesiones of the National Assembly of 3 January 1983, which article 76 of the Reglamento of 1996 names and the second final provision of the Ley No. 131/2019 repeals, so far as it was in force from 27 December 1996 to 9 April 2019, and which the text mirror does not hold: whether it says who may propose to revoke the members of the Consejo de Ministros\"])"
+ending = "withdrawn"
+reason = "The Constitution of 1976, which the mirror does not hold, may say who removes the Government and what follows, so the answer is open for want of a text, as the cell has it, and not the absence of a rule that the case took it for."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-4"
+version = "1996-12-27"
+language = "es"
+
+[[mismatches]]
+case = "r541_nothing_follows_1996"
+statement = "(cell.standard { year := 1996, month := 12, day := 27 }).2.value?.map (fun a => (a.follows.isDetermined, a.follows.stops)) = some (false, [])"
+date = "1996-12-27"
+facts = "{}"
+expected = "some (false, [])"
+answered = "some (false, [OWL.Blocker.gap \"the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, which the first final provision of the Constitution repeals, so far as it was in force from 27 December 1996 to 9 April 2019, and which the text mirror does not hold: whether it lets the National Assembly remove the Government as a whole, who may propose that, and what follows\"])"
+ending = "withdrawn"
+reason = "The Constitution of 1976, which the mirror does not hold, may say who removes the Government and what follows, so the answer is open for want of a text, as the cell has it, and not the absence of a rule that the case took it for."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-4"
+version = "1996-12-27"
+language = "es"
+
+[[mismatches]]
+case = "r541_no_motion_2005"
+statement = "(cell.standard { year := 2005, month := 6, day := 1 }).2.value?.map (fun a => (a.motion.isDetermined, a.motion.stops)) = some (false, [])"
+date = "2005-06-01"
+facts = "{}"
+expected = "some (false, [])"
+answered = "some (false, [OWL.Blocker.gap \"the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, which the first final provision of the Constitution repeals, so far as it was in force from 27 December 1996 to 9 April 2019, and which the text mirror does not hold: whether it lets the National Assembly remove the Government as a whole, who may propose that, and what follows\", OWL.Blocker.gap \"the Reglamento de Sesiones of the National Assembly of 3 January 1983, which article 76 of the Reglamento of 1996 names and the second final provision of the Ley No. 131/2019 repeals, so far as it was in force from 27 December 1996 to 9 April 2019, and which the text mirror does not hold: whether it says who may propose to revoke the members of the Consejo de Ministros\"])"
+ending = "withdrawn"
+reason = "The Constitution of 1976, which the mirror does not hold, may say who removes the Government and what follows, so the answer is open for want of a text, as the cell has it, and not the absence of a rule that the case took it for."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-4"
+version = "1996-12-27"
+language = "es"
+
+[[mismatches]]
+case = "r541_no_motion_2019"
+statement = "(cell.standard { year := 2019, month := 4, day := 10 }).2.value?.map (fun a => (a.motion.isDetermined, a.motion.stops)) = some (false, [])"
+date = "2019-04-10"
+facts = "{}"
+expected = "some (false, [])"
+answered = "some (true, [])"
+ending = "withdrawn"
+reason = "The topic's module answers a national congress's removal of the premier and the ministers, on its presidium's motion, with an initiative, a vote and resign, with no motion that the text names as one of censure or confidence. The cell reads the Assembly's revocation the same way, and the case that asked for no rule rested on wanting those words. Here only the President of the Republic may propose, which is a point for the maintainer."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-109"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r541_no_motion_2021"
+statement = "(cell.standard { year := 2021, month := 1, day := 22 }).2.value?.map (fun a => (a.motion.isDetermined, a.motion.stops)) = some (false, [])"
+date = "2021-01-22"
+facts = "{}"
+expected = "some (false, [])"
+answered = "some (true, [])"
+ending = "withdrawn"
+reason = "The topic's module answers a national congress's removal of the premier and the ministers, on its presidium's motion, with an initiative, a vote and resign, with no motion that the text names as one of censure or confidence. The cell reads the Assembly's revocation the same way, and the case that asked for no rule rested on wanting those words. Here only the President of the Republic may propose, which is a point for the maintainer."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-65"
+version = "2021-01-22"
+language = "es"
+
+[[mismatches]]
+case = "r541_no_motion_2026"
+statement = "(cell.standard { year := 2026, month := 12, day := 24 }).2.value?.map (fun a => (a.motion.isDetermined, a.motion.stops)) = some (false, [])"
+date = "2026-12-24"
+facts = "{}"
+expected = "some (false, [])"
+answered = "some (true, [])"
+ending = "withdrawn"
+reason = "The topic's module answers a national congress's removal of the premier and the ministers, on its presidium's motion, with an initiative, a vote and resign, with no motion that the text names as one of censure or confidence. The cell reads the Assembly's revocation the same way, and the case that asked for no rule rested on wanting those words. Here only the President of the Republic may propose, which is a point for the maintainer."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-65"
+version = "2021-01-22"
+language = "es"
+
+[[mismatches]]
+case = "r541_nothing_follows_2026"
+statement = "(cell.standard { year := 2026, month := 12, day := 24 }).2.value?.map (fun a => (a.follows.isDetermined, a.follows.stops)) = some (false, [])"
+date = "2026-12-24"
+facts = "{}"
+expected = "some (false, [])"
+answered = "some (true, [])"
+ending = "withdrawn"
+reason = "The topic's module answers a national congress's removal of the premier and the ministers, on its presidium's motion, with an initiative, a vote and resign, with no motion that the text names as one of censure or confidence. The cell reads the Assembly's revocation the same way, and the case that asked for no rule rested on wanting those words. Here only the President of the Republic may propose, which is a point for the maintainer."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-65"
+version = "2021-01-22"
+language = "es"
