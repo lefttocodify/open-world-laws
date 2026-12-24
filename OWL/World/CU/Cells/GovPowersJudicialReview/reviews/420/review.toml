@@ -11,7 +11,6 @@ commit = "f91c5441ec30d20411f0641fad67dc3e40746bb1"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -104,3 +103,52 @@ jurisdiction = "CU"
 provision = "goc-2022-734-o74/disposicion-final-unica"
 version = "2022-07-15"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-7"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It makes the Constitution supreme and gives no court a review of laws, as the cell notes say; no rule rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-99"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "A claim before the courts for a violated right, by reason of acts and omissions; it names no review of a law, and no rule rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-4"
+version = "1996-12-27"
+found_by = "reviewer"
+why = "Its letter c) has the Assembly decide on the constitutionality of laws until 15 January 2020; the cell reads it in its notes and rests those days on article 108 e) of the Constitution."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-156"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It names who may ask the Assembly, which is no court, so the answer has no place for them, as the cell notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-29"
+version = "2022-01-01"
+found_by = "reviewer"
+why = "The Governing Council brings requests to the Assembly; it is no court's ruling on a law, as the cell notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-31"
+version = "2022-01-01"
+found_by = "reviewer"
+why = "The Plenary gives an opinion when asked, which is no ruling; the cell reads it so and says so as its own reading."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-165"
+version = "2019-04-10"
+found_by = "author"
+why = "It calls a law a «disposición normativa», on which one reading of article 13.1 a) rests; the reader read it for the first reading and did not list it."
