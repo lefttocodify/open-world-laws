@@ -8,7 +8,9 @@ and leave its amount to a decision of the Government. The mirror holds two resol
 Ministerio de Trabajo y Seguridad Social that set it: Resolución 29/2020, at 2100 pesos a month from
 1 December 2020, and Resolución 14/2026, at 3210 pesos a month from 1 July 2026, with 16.84 pesos
 where the wage is earned by an hourly rate. From 18 June 2014 to 30 November 2020 the amount is a
-gap, save in the budgeted units from 1 July 2019, whose scale Resolución 25/2019 sets.
+gap, save in the budgeted units from 1 July 2019, whose scale Resolución 25/2019 sets. Resolución
+15/2026 sets another scale for the budgeted sector from 1 July 2026, whose figures the mirror holds
+from 28 July 2026.
 
 The classes are part-time work, a week of 40 hours, pay by an hourly rate and the workers of the two
 armed ministries; the foreigners whom each code leaves out; those who hold the posts of foreign
@@ -196,6 +198,40 @@ def effect2026 : Cite :=
     quote := "La presente Resolución surte efectos a partir del primero de julio de 2026 con \
       los pagos de salarios que se efectúan en el mes de agosto de 2026." }
 
+/-- Resolución 15/2026, item Primero, in the corrected copy: the scale's first group in the budgeted
+sector, at 44 and 40 hours a week. -/
+def scale2026 : Cite :=
+  { source := "CU", provision := "goc-2026-394-o60/primero", version := "2026-07-28"
+    language := "es"
+    quote := "Aprobar la escala y tarifas salariales de aplicación a los trabajadores de todas \
+      las categorías ocupacionales que laboran en sector presupuestado: Grupo de complejidad \
+      Salario escala (pesos) según régimen de trabajo y descanso 44 horas semanales 40 horas \
+      semanales I 3 210 2 920" }
+
+/-- Resolución 15/2026, first final provision, in the corrected copy: Resolución 29/2020 has no
+effect in the budgeted sector. -/
+def void2026 : Cite :=
+  { source := "CU", provision := "goc-2026-394-o60/disposicion-final-primera"
+    version := "2026-07-28"
+    language := "es"
+    quote := "Dejar sin efecto la Resolución 29, de 25 de noviembre de 2020, del titular de \
+      trabajo y Seguridad Social para el sector presupuestado." }
+
+/-- Resolución 15/2026, second final provision: it takes effect from 1 July 2026. -/
+def effectScale2026 : Cite :=
+  { source := "CU", provision := "goc-2026-394-o60/disposicion-final-segunda"
+    version := "2026-07-01"
+    language := "es"
+    quote := "La presente Resolución surte efectos a partir del primero de julio de 2026 con \
+      los pagos de salarios que se efectúan en el mes de agosto de 2026." }
+
+/-- Ley 152/2022, article 109 b): prisoners who work are paid by the country's rules on wages. -/
+def prisonPay2022 : Cite :=
+  { source := "CU", provision := "goc-2022-862-o94/articulo-109", version := "2022-11-29"
+    language := "es"
+    quote := "la remuneración de conformidad con las disposiciones salariales vigentes en el \
+      país" }
+
 /-- Ley 189/2026, article 3.1: the Code applies to Cuban workers. -/
 def scope2026 : Cite :=
   { source := "CU", provision := "goc-2026-540-o78/articulo-3"
@@ -326,11 +362,18 @@ def scaleGap2021 : Blocker :=
     (GOC-2020-794-EX69), the wage scale with its column for a week of 40 hours, which the text \
     mirror records as not held"
 
-/-- The scale from 1 July 2026, which the mirror does not hold. -/
+/-- The budgeted sector's scale from 1 to 27 July 2026, which the mirror records as not held. -/
+def scaleGapJuly2026 : Blocker :=
+  .gap "the wording, from 1 to 27 July 2026, of item Primero of Resolución 15/2026 \
+    (GOC-2026-394-O60), the wage scale of the budgeted sector with its column for a week of 40 \
+    hours, which the text mirror records as not held: the Gazette corrected it on 28 July 2026, \
+    and the mirror holds the corrected wording from that day"
+
+/-- The scale of the other employers from 1 July 2026, which the mirror records as not held. -/
 def scaleGap2026 : Blocker :=
-  .gap "the wage scale from 1 July 2026: Resolución 15/2026 (GOC-2026-394-O60), for the budgeted \
-    sector, which the text mirror does not hold, and the wording from that day of item Segundo of \
-    Resolución 29/2020 (GOC-2020-794-EX69), for the other employers, which it records as not held"
+  .gap "the wording, from 1 July 2026, of item Segundo of Resolución 29/2020 (GOC-2020-794-EX69), \
+    the wage scale of the employers outside the budgeted sector, which the text mirror records as \
+    not held"
 
 /-- Until 24 September 2026: whether the minimum reaches those who are not permanent residents. -/
 def residentScope : Blocker :=
@@ -425,6 +468,24 @@ def fortyNow : Blocker :=
     full time may be paid less than the country's minimum, or the salary that the wage scale \
     gives its first group for 40 hours, if it has a lower one, since item Primero speaks of the \
     minimum of the scale."
+
+/-- The two readings in the budgeted sector, from 28 July to 24 September 2026. -/
+def fortyBudgeted2026 : Blocker :=
+  .human scale2026 "según régimen de trabajo y descanso"
+    "Whether the minimum for a week of 40 hours in the budgeted sector is 3210 pesos a month or \
+    2920. Item Primero of Resolución 14/2026 sets one minimum, and by articles 87 and 110 of Ley \
+    116/2013 a week of 40 hours is a full one: 3210. Article 126 c) of Decreto 326/2014 makes the \
+    minimum the salary of the first group of the scale, which item Primero of Resolución 15/2026 \
+    puts at 2920 for 40 hours."
+
+/-- The two readings in the budgeted sector under Ley 189/2026. -/
+def fortyBudgetedNow : Blocker :=
+  .human scale2026 "según régimen de trabajo y descanso"
+    "Whether the minimum for a week of 40 hours in the budgeted sector is 3210 pesos a month or \
+    2920. By articles 220.1 and 248.2 of Ley 189/2026 a week of 40 hours is a full one, and no one \
+    who works full time may be paid less than the country's minimum, whatever the sector: 3210. \
+    Item Primero of Resolución 14/2026 speaks of the minimum of the scale, and item Primero of \
+    Resolución 15/2026 gives the first group of the sector's scale 2920 for 40 hours."
 
 /-- Part-time work from 1 July 2019 to 30 November 2020: a proportion of the scale's first group in
 the budgeted units, and of an amount that is a gap elsewhere. -/
@@ -529,26 +590,49 @@ def fortyHours2021 : Exception Local Answer :=
         !(l.regime == .foreignInvestmentPost)
     outcome := fun _ _ => .undetermined [forty2021, scaleGap2021] }
 
-/-- A week of 40 hours from 1 July to 24 September 2026. -/
+/-- A week of 40 hours from 1 July to 24 September 2026, outside the budgeted sector. -/
 def fortyHours2026 : Exception Local Answer :=
   { name := "forty-hours"
-    summary := "The full working week is 40 hours."
+    summary := "The full working week is 40 hours, outside the budgeted sector."
     basis := [rate2026, group2014, full2014, week2014]
     applies := fun _ l =>
       l.week == .forty && !(l.regime == .armedInstitutions) &&
         !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+        !(l.regime == .foreignInvestmentPost) && !(l.regime == .budgetedUnit)
     outcome := fun _ _ => .undetermined [forty2021, scaleGap2026] }
 
-/-- A week of 40 hours under Ley 189/2026. -/
+/-- A week of 40 hours under Ley 189/2026, outside the budgeted sector. -/
 def fortyHoursNow : Exception Local Answer :=
   { name := "forty-hours"
-    summary := "The full working week is 40 hours."
+    summary := "The full working week is 40 hours, outside the budgeted sector."
     basis := [rate2026, full2026, week2026]
     applies := fun _ l =>
-      l.week == .forty && (l.regime == .ordinary || l.regime == .notPermanentResident ||
-        l.regime == .budgetedUnit)
+      l.week == .forty && (l.regime == .ordinary || l.regime == .notPermanentResident)
     outcome := fun _ _ => .undetermined [fortyNow, scaleGap2026] }
+
+/-- The budgeted sector at 40 hours a week, from 1 to 27 July 2026: the scale is a gap. -/
+def budgetedFortyJuly2026 : Exception Local Answer :=
+  { name := "budgeted-unit-forty-hours"
+    summary := "A worker of the budgeted sector with a full week of 40 hours."
+    basis := [rate2026, effectScale2026, group2014, full2014, week2014]
+    applies := fun _ l => l.regime == .budgetedUnit && l.week == .forty
+    outcome := fun _ _ => .undetermined [forty2021, scaleGapJuly2026] }
+
+/-- The same from 28 July to 24 September 2026, with the scale. -/
+def budgetedForty2026 : Exception Local Answer :=
+  { name := "budgeted-unit-forty-hours"
+    summary := "A worker of the budgeted sector with a full week of 40 hours."
+    basis := [rate2026, scale2026, void2026, effectScale2026, group2014, full2014, week2014]
+    applies := fun _ l => l.regime == .budgetedUnit && l.week == .forty
+    outcome := fun _ _ => .undetermined [fortyBudgeted2026] }
+
+/-- The same under Ley 189/2026. -/
+def budgetedFortyNow : Exception Local Answer :=
+  { name := "budgeted-unit-forty-hours"
+    summary := "A worker of the budgeted sector with a full week of 40 hours."
+    basis := [rate2026, scale2026, void2026, full2026, week2026]
+    applies := fun _ l => l.regime == .budgetedUnit && l.week == .forty
+    outcome := fun _ _ => .undetermined [fortyBudgetedNow] }
 
 /-- Pay by an hourly rate, from 1 July to 24 September 2026: 16.84 pesos an hour. -/
 def hourlyRate2026 : Exception Local Answer :=
@@ -601,7 +685,7 @@ def foreignInvestment : Exception Local Answer :=
 def prisoner : Exception Local Answer :=
   { name := "prisoner"
     summary := "A person deprived of liberty who works in or outside the prison."
-    basis := [prison2026, prisonPay2026]
+    basis := [prison2026, prisonPay2026, prisonPay2022]
     applies := fun _ l => l.regime == .prisoner
     outcome := fun _ _ => .undetermined [prisonGap] }
 
@@ -701,6 +785,10 @@ def hourlyOverPartTime : Precedence :=
 def hourlyOverForty : Precedence :=
   { prevails := "hourly-rate", over := "forty-hours", basis := [hourly2026] }
 
+/-- And where that week is in the budgeted sector. -/
+def hourlyOverBudgetedForty : Precedence :=
+  { prevails := "hourly-rate", over := "budgeted-unit-forty-hours", basis := [hourly2026] }
+
 /-- Article 35.2 pays the hours worked and then makes up the whole minimum, so it prevails over the
 hourly one. -/
 def specialOverHourly : Precedence :=
@@ -776,10 +864,28 @@ def since2021 : Rule Local Answer :=
     exceptions := [partTime2020, fortyHours2021, armedInstitutions2020, resident2020,
       investmentPost] }
 
-/-- Resolución 14/2026, under Ley 116/2013. -/
+/-- Resolución 14/2026, under Ley 116/2013, before the scale of Resolución 15/2026 is held. -/
 def fromJuly2026 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2026, month := 7, day := 1 }
+        stop := some { year := 2026, month := 7, day := 27 } }
+    general :=
+      { name := "monthly-minimum"
+        summary := "Any worker with a full week of 44 hours who is not paid by an hourly rate."
+        basis := [rate2026, effect2026, full2014, fixes2014]
+        outcome := fun _ _ =>
+          .determined
+            { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
+            [rate2026, full2014] }
+    exceptions :=
+      [hourlyRate2026, partTime2026, fortyHours2026, budgetedFortyJuly2026, armedInstitutions2020,
+        resident2020, investmentPost]
+    precedence := [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty] }
+
+/-- The same with the scale of Resolución 15/2026, in its corrected wording. -/
+def fromScale2026 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2026, month := 7, day := 28 }
         stop := some { year := 2026, month := 9, day := 24 } }
     general :=
       { name := "monthly-minimum"
@@ -790,9 +896,9 @@ def fromJuly2026 : Rule Local Answer :=
             { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
             [rate2026, full2014] }
     exceptions :=
-      [hourlyRate2026, partTime2026, fortyHours2026, armedInstitutions2020, resident2020,
-        investmentPost]
-    precedence := [hourlyOverPartTime, hourlyOverForty] }
+      [hourlyRate2026, partTime2026, fortyHours2026, budgetedForty2026, armedInstitutions2020,
+        resident2020, investmentPost]
+    precedence := [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty] }
 
 /-- Resolución 14/2026, under Ley 189/2026. -/
 def fromCode2026 : Rule Local Answer :=
@@ -806,9 +912,10 @@ def fromCode2026 : Rule Local Answer :=
             { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
             [rate2026, full2026] }
     exceptions :=
-      [hourlyRateNow, partTimeNow, specialEducation, fortyHoursNow, foreignInvestment, prisoner,
-        seafarer, armedInstitutionsNow, unlisted2026]
-    precedence := [hourlyOverPartTime, hourlyOverForty, specialOverHourly] }
+      [hourlyRateNow, partTimeNow, specialEducation, fortyHoursNow, budgetedFortyNow,
+        foreignInvestment, prisoner, seafarer, armedInstitutionsNow, unlisted2026]
+    precedence :=
+      [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty, specialOverHourly] }
 
 /-- Cuba's minimum wage cell. The standard worker has a full week of 44 hours, is not paid by an
 hourly rate and is under no special regime. -/
@@ -818,6 +925,7 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ => { week := .fortyFour, hourly := false, regime := .ordinary }
     versions :=
-      [firstDays, since2014, since2019, since2020, since2021, fromJuly2026, fromCode2026] }
+      [firstDays, since2014, since2019, since2020, since2021, fromJuly2026, fromScale2026,
+        fromCode2026] }
 
 end OWL.World.CU.Cells.LaborMinimumWage

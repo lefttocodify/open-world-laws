@@ -44,6 +44,12 @@ def june2026 : Date := { year := 2026, month := 6, day := 30 }
 /-- The first day Resolución 14/2026 has effect. -/
 def july2026 : Date := { year := 2026, month := 7, day := 1 }
 
+/-- The last day for which the mirror holds no wage scale of Resolución 15/2026. -/
+def beforeScale2026 : Date := { year := 2026, month := 7, day := 27 }
+
+/-- The first day for which it does. -/
+def firstScale2026 : Date := { year := 2026, month := 7, day := 28 }
+
 /-- The last day of Ley 116/2013. -/
 def lastOldCode : Date := { year := 2026, month := 9, day := 24 }
 
@@ -516,10 +522,91 @@ theorem budgeted_unit_in_the_exceptions_of_ley_189 :
       "part-time" ∧
     (cell.fire newCode
       { week := .forty, hourly := false, regime := .budgetedUnit }).1 =
-      "forty-hours" ∧
+      "budgeted-unit-forty-hours" ∧
     (cell.fire newCode
       { week := .assessed, hourly := false, regime := .budgetedUnit }).1 =
       "special-education" := by
+  and_intros <;> rfl
+
+/-- In the budgeted sector at 40 hours a week the scale is a gap from 1 to 27 July 2026. On 30 June
+the worker is in the class of every employer. -/
+theorem budgeted_forty_hours_in_july_2026 :
+    cell.fire june2026 { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("forty-hours", .undetermined [forty2021, scaleGap2021]) ∧
+    cell.fire july2026 { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("budgeted-unit-forty-hours", .undetermined [forty2021, scaleGapJuly2026]) ∧
+    cell.fire beforeScale2026 { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("budgeted-unit-forty-hours", .undetermined [forty2021, scaleGapJuly2026]) := by
+  and_intros <;> rfl
+
+/-- From 28 July 2026 the scale is held, and only the two readings are left, under both codes. -/
+theorem budgeted_forty_hours_with_the_scale :
+    cell.fire firstScale2026 { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("budgeted-unit-forty-hours", .undetermined [fortyBudgeted2026]) ∧
+    cell.fire lastOldCode { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("budgeted-unit-forty-hours", .undetermined [fortyBudgeted2026]) ∧
+    cell.fire newCode { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("budgeted-unit-forty-hours", .undetermined [fortyBudgetedNow]) ∧
+    cell.fire december2026 { week := .forty, hourly := false, regime := .budgetedUnit } =
+      ("budgeted-unit-forty-hours", .undetermined [fortyBudgetedNow]) := by
+  and_intros <;> rfl
+
+/-- For the other employers the gap stays on each side of 28 July 2026. -/
+theorem other_employers_around_the_scale_of_2026 :
+    cell.fire beforeScale2026 { week := .forty, hourly := false, regime := .ordinary } =
+      ("forty-hours", .undetermined [forty2021, scaleGap2026]) ∧
+    cell.fire firstScale2026 { week := .forty, hourly := false, regime := .ordinary } =
+      ("forty-hours", .undetermined [forty2021, scaleGap2026]) ∧
+    cell.fire december2026 { week := .forty, hourly := false, regime := .ordinary } =
+      ("forty-hours", .undetermined [fortyNow, scaleGap2026]) := by
+  and_intros <;> rfl
+
+/-- At 44 hours a week the budgeted sector has the country's 3210 pesos on each side of that day,
+which is also what the scale gives its first group. -/
+theorem budgeted_unit_around_the_scale_of_2026 :
+    (cell.fire beforeScale2026
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).1 =
+      "monthly-minimum" ∧
+    (cell.fire beforeScale2026
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } } ∧
+    (cell.fire firstScale2026
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).1 =
+      "monthly-minimum" ∧
+    (cell.fire firstScale2026
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } } := by
+  and_intros <;> rfl
+
+/-- Paid by an hourly rate, a worker of the budgeted sector at 40 hours a week has the hourly
+minimum, in each version. -/
+theorem hourly_prevails_in_the_budgeted_sector :
+    (cell.fire july2026 { week := .forty, hourly := true, regime := .budgetedUnit }).1 =
+      "hourly-rate" ∧
+    (cell.fire firstScale2026 { week := .forty, hourly := true, regime := .budgetedUnit }).1 =
+      "hourly-rate" ∧
+    (cell.fire firstScale2026
+      { week := .forty, hourly := true, regime := .budgetedUnit }).2.value? =
+      some { rate := { amount := { minor := 1684, currency := "CUP" }, per := .hour } } ∧
+    (cell.fire newCode { week := .forty, hourly := true, regime := .budgetedUnit }).1 =
+      "hourly-rate" := by
+  and_intros <;> rfl
+
+/-- The other exceptions of the version from 28 July 2026 answer as they did the day before. -/
+theorem the_other_exceptions_from_28_july_2026 :
+    cell.fire firstScale2026 { week := .partTime, hourly := false, regime := .ordinary } =
+      ("part-time", .undetermined [share2014]) ∧
+    cell.fire firstScale2026 { week := .partTime, hourly := false, regime := .budgetedUnit } =
+      ("part-time", .undetermined [share2014]) ∧
+    cell.fire firstScale2026
+      { week := .fortyFour, hourly := false, regime := .armedInstitutions } =
+      ("armed-institutions", .undetermined [armedGap2014]) ∧
+    cell.fire firstScale2026
+      { week := .forty, hourly := false, regime := .notPermanentResident } =
+      ("not-permanent-resident", .undetermined [residentScope]) ∧
+    (cell.fire firstScale2026
+      { week := .partTime, hourly := true, regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.LaborMinimumWage
