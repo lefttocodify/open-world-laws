@@ -23,10 +23,12 @@ Each merge gives a new cell file from the old one:
   a need another cell fills can change that;
 - a check against a newer mirror commit moves only the freshness fields.
 
-A merged source guide or interaction record adds an entry to its jurisdiction's file,
-and so does the importer of a publisher's texts, which is merged in the text mirror and
-entered by a maintainer. A person decides three more changes, each made with a
-maintainer's command (owllib.ledgerjob):
+A merged source guide or interaction record adds an entry to its jurisdiction's file.
+So does a batch of findings checked, which is merged in the audits' repository and read
+there (owllib.batches), with what it answered, and the entry is withdrawn once the batch
+is reverted there. So does the importer of a publisher's texts, which is merged in the
+text mirror and entered by a maintainer. A person decides three more changes, each made
+with a maintainer's command (owllib.ledgerjob):
 
 - after a revert, every entry the reverted merge made is withdrawn, and each revision's
   level is worked out again from the reviews that still stand;
@@ -51,7 +53,7 @@ import re
 import subprocess
 import tempfile
 from collections.abc import Callable, Iterable, Mapping, Sequence
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
@@ -101,7 +103,12 @@ FIRST_DONE, COMPLETES_COUNTRY, COMPLETES_TOPIC = (
 )
 FIRSTS = (FIRST_DONE, COMPLETES_COUNTRY, COMPLETES_TOPIC)
 SOURCE_GUIDE, INTERACTION_RECORD, IMPORTER = "source-guide", "interaction-record", "importer"
-WORK_KINDS = (SOURCE_GUIDE, INTERACTION_RECORD, IMPORTER)
+FINDING_CHECK = "finding-check"
+# The kinds a maintainer's command may enter, and every kind.
+ENTERED_KINDS = (SOURCE_GUIDE, INTERACTION_RECORD, IMPORTER)
+WORK_KINDS = (*ENTERED_KINDS, FINDING_CHECK)
+BATCH = "batch"
+"""The key of a finding-check entry, and of no other, that says what the batch answered."""
 # The board's kind of a country's id.
 COUNTRY = "iso-3166-1"
 FILE_MODE = "100644"
@@ -212,12 +219,23 @@ class Merge:
 
 
 @dataclass(frozen=True)
+class Answers:
+    """What a batch of findings checked answered: its claim, and how many of each answer."""
+
+    claim: int
+    confirmed: int
+    withdrawn: int
+    unsure: int
+
+
+@dataclass(frozen=True)
 class Work:
     """One merged piece of work for a jurisdiction, outside its cells.
 
-    `kind` is source-guide, interaction-record or importer. An importer names the
-    publisher it imports from, as the jurisdiction's list of approved publishers gives
-    it, and its commit is the text mirror's.
+    `kind` is source-guide, interaction-record, importer or finding-check. An importer
+    names the publisher it imports from, as the jurisdiction's list of approved publishers
+    gives it, and its commit is the text mirror's. A finding-check has the batch's answers,
+    and its commit is the audits'.
     """
 
     kind: str
@@ -227,6 +245,7 @@ class Work:
     publisher: str | None = None
     agent: str | None = None
     model: str | None = None
+    batch: Answers | None = None
 
 
 @dataclass(frozen=True)
@@ -538,7 +557,14 @@ def jurisdiction_problems(record: Mapping[str, Any]) -> list[str]:
     if found:
         return found
     seen: set[tuple[str, str, str | None]] = set()
+    claims: set[int] = set()
     for entry in record["work"]:
+        if (entry["kind"] == FINDING_CHECK) != (BATCH in entry):
+            found.append(f"the {entry['kind']} entry of {entry['commit']} gives a batch wrongly")
+        elif BATCH in entry and entry["withdrawn"] is None:
+            if entry[BATCH]["claim"] in claims:
+                found.append(f"the batch of claim {entry[BATCH]['claim']} stands twice")
+            claims.add(entry[BATCH]["claim"])
         key = (entry["kind"], entry["commit"], entry["publisher"])
         if key in seen:
             found.append(f"the {entry['kind']} entry of {entry['commit']} is recorded twice")
@@ -922,18 +948,19 @@ def worked(previous: Mapping[str, Any] | None, jurisdiction: str, work: Work) ->
         after = checked_jurisdiction(copy.deepcopy(dict(previous)))
         if after["jurisdiction"] != jurisdiction:
             raise LedgerError(f"the file is about {after['jurisdiction']}, not {jurisdiction}")
-    after["work"].append(
-        {
-            "kind": work.kind,
-            "publisher": work.publisher,
-            "account": work.account.record(),
-            "commit": work.commit,
-            "merged_at": work.merged_at,
-            "agent": work.agent,
-            "model": work.model,
-            "withdrawn": None,
-        }
-    )
+    entry: Record = {
+        "kind": work.kind,
+        "publisher": work.publisher,
+        "account": work.account.record(),
+        "commit": work.commit,
+        "merged_at": work.merged_at,
+        "agent": work.agent,
+        "model": work.model,
+        "withdrawn": None,
+    }
+    if work.batch is not None:
+        entry[BATCH] = asdict(work.batch)
+    after["work"].append(entry)
     return checked_jurisdiction(after)
 
 

@@ -2017,6 +2017,70 @@ class Credit(Runner):
         self.assertEqual(self.outputs(), [])
 
 
+class Batches(Runner):
+    """The batches job, on a ledger branch and a made-up main of the audits' repository."""
+
+    def setUp(self) -> None:
+        super().setUp()
+        self.root = owl_testing.init(self.place / "laws")
+        owl_testing.commit(self.root, {"README.md": "laws\n"}, "chore: start")
+        owl_testing.git(self.root, "branch", "ledger")
+        self.start = ledger.tip(self.root)
+        self.audits = owl_testing.init(self.place / "audits")
+        self.merge({"README.md": "audits\n"})
+
+    def merge(self, files: Mapping[str, str]) -> None:
+        """Merge a pull request into the audits' main."""
+        sha = owl_testing.commit(self.audits, files, "a merge")
+        number = len(self.github.listed_pulls) + 1
+        user = {"login": "zz-reader", "id": 9000000002}
+        merged = {"merge_commit_sha": sha, "merged_at": f"2027-01-0{number}T10:00:00Z"}
+        self.github.listed_pulls.append({"number": number, "user": user, **merged})
+
+    def batches(self, *, dry_run: bool = False) -> tuple[int, str]:
+        """Run the batches job."""
+        arguments = argparse.Namespace(root=self.root, no_fetch=True, dry_run=dry_run)
+        environ = {**self.environ(), "OWL_AUDITS_URL": str(self.audits)}
+        return quietly(jobs.command_batches, arguments, environ, github=self.github.github())
+
+    def test_with_no_batch_merged_a_run_writes_nothing(self) -> None:
+        status, printed = self.batches()
+        self.assertEqual((status, ledger.tip(self.root)), (0, self.start), printed)
+        self.assertEqual(self.outputs(), [f"tip={self.start}"])
+
+    def test_a_bad_batch_is_a_warning_and_the_good_one_is_committed(self) -> None:
+        data = {
+            "schema": "finding-batch/1",
+            "claim": 7,
+            "jurisdiction": "ZZ",
+            "release": "ZZ-2026-12-07-1",
+            "account": {"account_id": 9000000002, "login": "zz-reader"},
+            "agent": None,
+            "model": None,
+            "read_at": "2026-12-08T15:20:00Z",
+            "findings": [
+                {"id": f"ZZ:reference-to-repealed:{7:016x}", "answer": "unsure", "quote": None}
+                | {"note": "Section 2 may name another act."}
+            ],
+        }
+        self.merge({"reviews/ZZ/6.json": "{}"})
+        self.merge({"reviews/ZZ/7.json": json.dumps(data)})
+        self.assertEqual(self.batches(dry_run=True)[0], 0)
+        self.assertEqual(ledger.tip(self.root), self.start)
+        (self.place / "output").unlink()
+        status, printed = self.batches()
+        self.assertEqual(status, 0, printed)
+        self.assertIn("::warning::1 batches were refused", printed)
+        self.assertEqual(self.outputs(), [f"tip={ledger.tip(self.root)}"])
+        files = ledger.read_branch(self.root) or {}
+        self.assertEqual(files["jurisdictions/ZZ.json"]["work"][0]["batch"]["claim"], 7)
+
+    def test_a_repository_that_cannot_be_read_fails_the_step_and_writes_nothing(self) -> None:
+        self.audits = self.place / "missing"
+        status, printed = self.batches()
+        self.assertEqual((status, ledger.tip(self.root)), (jobs.FAILED, self.start), printed)
+
+
 class LedgerPush(Runner):
     def test_the_branch_is_pushed_to_the_repository_on_github(self) -> None:
         seen: list[tuple[object, ...]] = []

@@ -140,7 +140,12 @@ class Place:
         self.file: dict[str, Any] | None = None
 
     def work(
-        self, kind: str, account: Account, day: str, publisher: str | None = None, **named: str
+        self,
+        kind: str,
+        account: Account,
+        day: str,
+        publisher: str | None = None,
+        **named: Any,  # noqa: ANN401  (each is a field of Work)
     ) -> str:
         """Record a merged piece of work, and return its commit."""
         commit = f"{next(COMMITS):040x}"
