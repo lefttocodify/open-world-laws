@@ -64,6 +64,9 @@ Nine, written from the text alone before the encoding was read: voluntary on 10 
 July 2019, 29 November 2022, 18 July 2025 and 24 December 2026; no blocker on the first day or at
 the reading; and 9 April 2019 as outside what the cell covers.
 
+After reading the encoding: all nine hold. The default mutation run found one place to change, the
+cell's first day, and the one change was caught.
+
 ## Classes
 
 The topic's module names no class.
@@ -72,13 +75,26 @@ The topic's module names no class.
 - Members of the armed forces: article 208 of the Constitution gives them the vote as other
   citizens have it, so voting is voluntary for them too.
 
+After reading the encoding: the branch `voluntary-vote`, the general branch of the one version,
+answers every class above, and the persons whom article 205 a), b) and c) of the Constitution leaves
+out of the vote, whom no text makes vote. No class lacks a branch.
+
 ## Mismatches
 
-To be written after the encoding is read.
+None.
+
+One correction to what the reader wrote before reading the encoding, which changes no answer and no
+case. Article 431 of the Penal Code also punishes, in paragraph 2 a) an official of an election and
+in paragraph 3 h) anyone, who promotes or induces abstention among those with the right to vote.
+The reader's search output was cut short and the reader did not see those items. The offence is of
+the person who induces others, and reaches no voter for not voting, as the cell's notes say.
 
 ## Citations
 
-To be written after the encoding is read.
+The cell's two citations, article 205 and article 204 of the Constitution, each quote words that are
+in the snapshot, compared with runs of white space taken as one. Article 205 supports the answer in
+terms: the vote is exercised voluntarily. Article 204 supports that the vote is free. The cell has
+one version and both wordings are the only ones the mirror holds.
 
 ## Not checked
 

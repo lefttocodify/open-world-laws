@@ -11,7 +11,6 @@ commit = "cbecba3fa2dad1bc43d349c3753e4561397b776a"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -68,3 +67,52 @@ jurisdiction = "CU"
 provision = "goc-2019-735-o60/articulo-6"
 version = "2019-07-13"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-80"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It lists taking part in elections among what citizens may do; it gives a right and changes no part of the answer, and the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-90"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It lists the duties of citizens and voting is not one; it confirms the answer, which rests on the words of article 205, and the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-208"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It gives members of the armed institutions the same vote as other citizens, so voting is voluntary for them too; the cell's notes say so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-final-segunda"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It brings the Constitution into force on publication, the cell's first day; the cell's notes quote it and the encoding does not cite it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-4"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It makes the vote free, equal, direct and secret, and neither repeats nor changes that it is voluntary."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-5"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It gives citizens the right to elect, and sets no duty."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-6"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It gives citizens of sixteen the right to take part as electors, and sets no duty."
