@@ -17,8 +17,9 @@ Constitution and names no prisoner, so until 28 November 2022 the whole answer w
 From 29 November 2022 the Penal Code, Ley 151/2022, attaches the loss of the vote to every sentence
 of imprisonment, for the same time, and lets a court add it to some other sentences. So a person
 sentenced to imprisonment who is out of prison is left out too, unless a court suspends the loss:
-the cell lists them as a group of their own, in both determined versions. For an offence committed
-before, the earlier Code can still apply, and that class stays a gap.
+the cell lists them as a group of their own, in both determined versions. The Ley 152/2022, on the
+execution of sentences, has the loss begin with the sentence and says how a court suspends it. For
+an offence committed before, the earlier Code can still apply, and that class stays a gap.
 
 A citizen without two years of effective residence before the election has no vote. Whether a
 citizen who lives abroad still has that residence turns on presence or on acts that show a will to
@@ -172,6 +173,32 @@ def p42lift : Cite :=
       del derecho a ocupar cargo de dirección, siempre que el sancionado esté en libertad y la \
       naturaleza del hecho por el que fue condenado lo haga razonable." }
 
+/-- Ley 152/2022, article 64: the loss of rights begins with the main sentence. -/
+def x64 : Cite :=
+  { source := "CU", provision := "goc-2022-862-o94/articulo-64", version := "2022-11-29"
+    language := "es"
+    quote := "La sanción accesoria de privación de derechos comienza a cumplirse conjuntamente \
+      con la sanción principal." }
+
+/-- Ley 152/2022, article 160: a court may suspend the loss of the vote on request, and when it
+grants early release. -/
+def x160 : Cite :=
+  { source := "CU", provision := "goc-2022-862-o94/articulo-160", version := "2022-11-29"
+    language := "es"
+    quote := "El tribunal competente, previa solicitud, puede suspender la aplicación de la \
+      sanción accesoria de privación de derechos en lo relativo al ejercicio del sufragio activo, \
+      o a ocupar cargos de dirección; asimismo, al resolver las solicitudes de otorgamiento de \
+      los beneficios de excarcelación anticipada, puede disponerlo en la resolución que dicte." }
+
+/-- Ley 152/2022, article 161: what the court weighs before it suspends the loss. -/
+def x161 : Cite :=
+  { source := "CU", provision := "goc-2022-862-o94/articulo-161", version := "2022-11-29"
+    language := "es"
+    quote := "Para conceder la suspensión de la aplicación de la sanción accesoria de privación \
+      de derechos en lo relativo al ejercicio del sufragio activo o a ocupar cargos de dirección, \
+      el tribunal valora la índole del delito, su repercusión social y las características \
+      personales del sancionado." }
+
 /-- The Penal Code of 1987, in force until 28 November 2022, which the mirror does not hold. -/
 def code1987 : Blocker :=
   .gap "the Ley No. 62 of 29 December 1987, «Código Penal», so far as it was in force until 28 \
@@ -214,26 +241,26 @@ def residence : Blocker :=
 /-- Where the law was searched for a provision that leaves the armed forces or the police out of
 the vote, and for what. -/
 abbrev forcesSearches : List String :=
-  ["text mirror, CU at 4946b5e, the 57 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: instituciones \
     armadas, institutos armados, Fuerzas Armadas, militar, policía, Ministerio del Interior"]
 
 /-- Where the law was searched for a provision that leaves naturalised citizens out of the vote,
 and for what. -/
 abbrev naturalisedSearches : List String :=
-  ["text mirror, CU at 4946b5e, the 57 norms, every provision and wording: naturaliza"]
+  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording: naturaliza"]
 
 /-- Where the law was searched for a provision that leaves ministers of religion out of the vote,
 and for what. -/
 abbrev clergySearches : List String :=
-  ["text mirror, CU at 4946b5e, the 57 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: religi, culto, \
     sacerdo, iglesia, clérig"]
 
 /-- Where the law was searched for a provision that leaves those who cannot read and write out of
 the vote, and for what. -/
 abbrev readSearches : List String :=
-  ["text mirror, CU at 4946b5e, the 57 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 2ec1fe8, the 58 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: analfabet, \
     alfabetiz, leer, escribir, nivel de instrucción"]
 
@@ -336,7 +363,8 @@ def fromPenalCode : Rule Local Answer :=
       { name := "citizens-over-sixteen"
         summary := "Any citizen of voting age, under the electoral law of 2019 and the Penal Code \
           of 2022."
-        basis := [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift]
+        basis :=
+          [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift, x64, x160, x161]
         outcome := fun _ _ =>
           .determined
             { headline := .determined .qualified [c205]
@@ -346,20 +374,23 @@ def fromPenalCode : Rule Local Answer :=
                   { groups :=
                       [{ group := .prisoners,
                          condition :=
-                           .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
+                           .determined .all [c205b, e8b, p42loss, p42always, p42lift, x64] },
                        { group := released2022,
                          condition :=
-                           .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
+                           .determined .all
+                             [c205b, e8b, p42loss, p42always, p42lift, x64, x160, x161] },
                        { group := .convicted,
                          condition :=
-                           .determined .byCourt [c205b, e8b, p42loss, p42may, p42lift] },
+                           .determined .byCourt
+                             [c205b, e8b, p42loss, p42may, p42lift, x160, x161] },
                        { group := .underGuardianship,
                          condition := .determined .all [c205a, e8a] },
                        { group := .abroad, condition := .undetermined [residence] },
                        { group := nonresident,
                          condition := .determined .all [c205c, e7c, e8c] }] }
-                  [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift] }
-            [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift] }
+                  [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift, x64, x160,
+                    x161] }
+            [c205, e7c, e8a, e8b, e8c, e9, p42loss, p42may, p42always, p42lift, x64, x160, x161] }
     exceptions := [earlier] }
 
 /-- Cuba's exclusion from voting cell. -/

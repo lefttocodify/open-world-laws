@@ -70,12 +70,15 @@ theorem six_groups_from_29_november_2022 :
       some (some
         { groups :=
             [{ group := .prisoners,
-               condition := .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
+               condition := .determined .all [c205b, e8b, p42loss, p42always, p42lift, x64] },
              { group := .other "los sancionados a privación de libertad o trabajo correccional con \
                  internamiento que estén en libertad",
-               condition := .determined .all [c205b, e8b, p42loss, p42always, p42lift] },
+               condition :=
+                 .determined .all
+                   [c205b, e8b, p42loss, p42always, p42lift, x64, x160, x161] },
              { group := .convicted,
-               condition := .determined .byCourt [c205b, e8b, p42loss, p42may, p42lift] },
+               condition :=
+                 .determined .byCourt [c205b, e8b, p42loss, p42may, p42lift, x160, x161] },
              { group := .underGuardianship, condition := .determined .all [c205a, e8a] },
              { group := .abroad, condition := .undetermined [residence] },
              { group := .other "los que no cumplan con los requisitos de residencia en el país \
