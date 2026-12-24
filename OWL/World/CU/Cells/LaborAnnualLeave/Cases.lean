@@ -431,69 +431,105 @@ theorem working_abroad_comes_first :
       .undetermined [abroadGap] := by
   and_intros <;> rfl
 
-/-- On 24 September 2026 no norm read gives a temporary resident a leave, and nothing is assumed. -/
-theorem temporary_resident_on_the_last_day_of_ley_116 :
+/-- On 24 September 2026 no norm read gives a leave to a foreigner who is not a permanent
+resident, and nothing is assumed. -/
+theorem not_permanent_resident_on_the_last_day_of_ley_116 :
     (cell.fire { year := 2026, month := 9, day := 24 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
-        regime := .temporaryResident }).1 =
-      "temporary-resident" ∧
+        regime := .notPermanentResident }).1 =
+      "not-permanent-resident" ∧
     (cell.fire { year := 2026, month := 9, day := 24 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
-        regime := .temporaryResident }).2 =
+        regime := .notPermanentResident }).2 =
       .undetermined [residentGap] := by
   and_intros <;> rfl
 
-/-- On 25 September 2026 the temporary resident has the month, by the Code of 2026. -/
-theorem temporary_resident_on_the_first_day_of_ley_189 :
+/-- On 25 September 2026 a foreigner under one of the five classifications of the Code has the
+month. -/
+theorem not_permanent_resident_on_the_first_day_of_ley_189 :
     (cell.fire { year := 2026, month := 9, day := 25 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
-        regime := .temporaryResident }).1 =
+        regime := .notPermanentResident }).1 =
       "month-of-leave" ∧
     (cell.fire { year := 2026, month := 9, day := 25 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
-        regime := .temporaryResident }).2.value? =
+        regime := .notPermanentResident }).2.value? =
       some { leave := { count := 30, unit := .day } } := by
   and_intros <;> rfl
 
-/-- Until 24 September 2026 a temporary resident is outside the Code whatever the hours, the months
-worked or the agreement to stay at work. -/
-theorem temporary_resident_comes_first_under_ley_116 :
+/-- Until 24 September 2026 a foreigner who is not a permanent resident is outside the Code whatever
+the hours, the months worked or the agreement to stay at work. -/
+theorem not_permanent_resident_comes_first_under_ley_116 :
     (cell.fire june2020
       { underElevenMonths := true, partTime := true, keptAtWork := true
-        regime := .temporaryResident }).1 =
-      "temporary-resident" ∧
+        regime := .notPermanentResident }).1 =
+      "not-permanent-resident" ∧
     (cell.fire june2020
       { underElevenMonths := true, partTime := true, keptAtWork := true
-        regime := .temporaryResident }).2 =
+        regime := .notPermanentResident }).2 =
       .undetermined [residentGap] := by
   and_intros <;> rfl
 
-/-- Under Ley 189/2026 the other exceptions reach a temporary resident as they reach any worker. -/
-theorem temporary_resident_in_the_exceptions_of_ley_189 :
+/-- Under Ley 189/2026 the other exceptions reach a foreigner under one of the five classifications
+as they reach any worker. -/
+theorem not_permanent_resident_in_the_exceptions_of_ley_189 :
     (cell.fire december2026
       { underElevenMonths := true, partTime := false, keptAtWork := false
-        regime := .temporaryResident }).1 =
+        regime := .notPermanentResident }).1 =
       "under-eleven-months" ∧
     (cell.fire december2026
       { underElevenMonths := true, partTime := false, keptAtWork := false
-        regime := .temporaryResident }).2 =
+        regime := .notPermanentResident }).2 =
       .undetermined [part2026] ∧
     (cell.fire december2026
       { underElevenMonths := false, partTime := true, keptAtWork := false
-        regime := .temporaryResident }).1 =
+        regime := .notPermanentResident }).1 =
       "part-time" ∧
     (cell.fire december2026
       { underElevenMonths := false, partTime := true, keptAtWork := false
-        regime := .temporaryResident }).2 =
+        regime := .notPermanentResident }).2 =
       .undetermined [hours2026] ∧
     (cell.fire december2026
       { underElevenMonths := false, partTime := false, keptAtWork := true
-        regime := .temporaryResident }).1 =
+        regime := .notPermanentResident }).1 =
       "kept-at-work" ∧
     (cell.fire december2026
       { underElevenMonths := false, partTime := false, keptAtWork := true
-        regime := .temporaryResident }).2.value? =
+        regime := .notPermanentResident }).2.value? =
       some { leave := { count := 15, unit := .day } } := by
+  and_intros <;> rfl
+
+/-- A foreigner under none of the five classifications is outside the Code of 2014 on its last day
+and outside the one of 2026 from its first. -/
+theorem unlisted_foreigner_on_each_side_of_the_new_code :
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .unlistedForeigner }).1 =
+      "not-permanent-resident" ∧
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .unlistedForeigner }).2 =
+      .undetermined [residentGap] ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .unlistedForeigner }).1 =
+      "unlisted-foreigner" ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .unlistedForeigner }).2 =
+      .undetermined [unlistedGap] := by
+  and_intros <;> rfl
+
+/-- No other exception of the Code of 2026 reaches that foreigner, and no answer is a conflict. -/
+theorem unlisted_foreigner_comes_first :
+    (cell.fire december2026
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .unlistedForeigner }).1 =
+      "unlisted-foreigner" ∧
+    (cell.fire december2026
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .unlistedForeigner }).2 =
+      .undetermined [unlistedGap] := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.LaborAnnualLeave
