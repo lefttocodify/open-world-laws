@@ -5,7 +5,7 @@ cell = "CU:labor.minimum-wage"
 assignment = 409
 kind = "cross-read"
 model = "Claude Code (Claude Sonnet 5.6)"
-commit = "4fa0aa3f81b2436e0b54060e10423e35c83d8a77"
+commit = "7831b9c5b429b96136480bbfd64eee924eabd806"
 # The three lists start empty. To fill one, delete its line below and write a table for
 # each item at the end of the file, as tools/schemas/examples/review.toml does: each
 # provision your own search found, written before you open the cell's Encoding.lean,
@@ -245,6 +245,27 @@ provision = "goc-2020-794-ex69/disposicion-final-segunda"
 version = "2021-01-01"
 found_by = "author"
 why = "It applies Resolution 29 from 1 December 2020; the reader read it and left December 2020 open."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-segunda"
+version = "2014-06-28"
+found_by = "reviewer"
+why = "It repeals Law 77, the law of investment before Law 118; the cell's notes name the law and not the provision."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-tercera"
+version = "2014-06-28"
+found_by = "reviewer"
+why = "It dates Law 118 from its approval, behind the version that starts on 28 June; the cell's notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-628-ex13/segundo"
+version = "2019-07-01"
+found_by = "reviewer"
+why = "It puts service workers from the first group of the scale, behind the 400 pesos; the cell's notes quote it."
 
 [[mismatches]]
 case = "r409_forty_hours_new"
