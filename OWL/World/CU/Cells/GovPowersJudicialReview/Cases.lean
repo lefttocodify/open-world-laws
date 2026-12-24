@@ -13,27 +13,31 @@ open OWL OWL.Topics.Gov.Powers.JudicialReview.V1
 /-- A day in 2026, after the newest wording of each text that the mirror holds. -/
 def day2026 : Date := { year := 2026, month := 12, day := 1 }
 
-/-- Today the answer is open: whether the courts' duty reaches laws is a person's to settle, and
-the law on the amparo is missing. -/
+/-- Today the answer is open: whether the courts' duty reaches laws is a person's to settle. No text
+is missing. -/
 theorem open_today :
     (cell.standard day2026).1 = "courts-and-laws-since-amparo" ∧
-    (cell.standard day2026).2 = .undetermined [reachesLaws, amparo] ∧
-    isPartial (cell.standard day2026).2 = true := by
+    (cell.standard day2026).2 = .undetermined [stillOpen] ∧
+    isPartial (cell.standard day2026).2 = false := by
   and_intros <;> rfl
 
 /-- The one point left to a person is whether the words of article 13.1 a) of the law on the
-courts reach a law. -/
+courts reach a law, and the law on the amparo does not settle it. -/
 theorem the_point_is_the_courts_duty_to_abstain :
     humanPoints (cell.standard day2026).2 =
       [.human j13 "se abstienen de observar las disposiciones normativas que se le opongan"
         "Whether the «disposiciones normativas» that the courts abstain from observing include a \
         law of the National Assembly. If they do, every court sets a law contrary to the \
-        Constitution aside in the case before it, beside the Assembly's control. If they do not, a \
-        court applies the law until the Assembly declares it unconstitutional, and no court \
-        reviews laws. Article 165 of the Constitution calls a law a «disposición normativa»; \
-        article 108 e) gives the control of laws to the Assembly, article 150 has judges obey only \
-        the law, and for laws this paragraph has the Consejo de Gobierno promote the declaration \
-        of unconstitutionality."] := by
+        Constitution aside in the case before it, beside the Assembly's control. If they do not, \
+        a court applies the law until the Assembly declares it unconstitutional, and no court \
+        reviews laws. Article 7 of the Ley 153/2022 has courts decide the case even where they \
+        see a «disposición normativa» contrary to the Constitution, and lets them report it to \
+        the Consejo de Gobierno, but does not say whether they apply it or set it aside. Article \
+        6 b) keeps the declaration that a law is unconstitutional out of the amparo, and does \
+        not say what a court does with the law in its case. Article 165 of the Constitution \
+        calls a law a «disposición normativa»; article 108 e) gives the control of laws to the \
+        Assembly, article 150 has judges obey only the law, and for laws article 13.1 a) has the \
+        Consejo de Gobierno promote the declaration of unconstitutionality."] := by
   and_intros <;> rfl
 
 /-- In 2019 no court reviews laws: the Constitution gives their control to the Assembly. -/
@@ -84,13 +88,14 @@ theorem the_law_on_the_courts_opens_the_question :
     isPartial (cell.standard { year := 2022, month := 1, day := 1 }).2 = false := by
   and_intros <;> rfl
 
-/-- The law on the amparo is missing from 15 July 2022, and not a day before. -/
-theorem the_law_on_the_amparo_is_missing_from_its_first_day :
+/-- The law on the amparo starts the fourth version on 15 July 2022, and not a day before. The point
+stays open, and no text is missing on either day. -/
+theorem the_law_on_the_amparo_leaves_the_point_open :
     (cell.standard { year := 2022, month := 7, day := 14 }).1 = "courts-and-laws-since-ley-140" ∧
     (cell.standard { year := 2022, month := 7, day := 14 }).2 = .undetermined [reachesLaws] ∧
     (cell.standard { year := 2022, month := 7, day := 15 }).1 = "courts-and-laws-since-amparo" ∧
-    (cell.standard { year := 2022, month := 7, day := 15 }).2 =
-      .undetermined [reachesLaws, amparo] := by
+    (cell.standard { year := 2022, month := 7, day := 15 }).2 = .undetermined [stillOpen] ∧
+    isPartial (cell.standard { year := 2022, month := 7, day := 15 }).2 = false := by
   and_intros <;> rfl
 
 /-- The reform of article 127, from 18 July 2025, changes nothing here. -/
