@@ -26,7 +26,7 @@
       "description": "How many points each rule gives. The points of a rule are pending from the day the ledger records the work, and paid from the day its condition is met.",
       "type": "object",
       "additionalProperties": false,
-      "required": ["cell", "cross_read", "refresh", "amendment", "scan", "first_done", "provision", "dispute", "source_guide", "interaction_record", "importer"],
+      "required": ["cell", "cross_read", "refresh", "amendment", "scan", "first_done", "provision", "dispute", "source_guide", "interaction_record", "importer", "finding_check", "misreading"],
       "properties": {
         "cell": {
           "description": "Writing a cell: to the author of its first revision, paid when that revision, or a later one, reaches L2 or L3 and settles some answer.",
@@ -80,6 +80,16 @@
         },
         "importer": {
           "description": "A publisher's importer: once for each publisher of a jurisdiction, to its writer, paid when the first revision that cites a text of that publisher fetched after the importer merged reaches L2 or L3 and settles some answer.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "finding_check": {
+          "description": "A batch of findings of the audits checked: to the account that checked it, paid on the day it merged in the audits' repository.",
+          "type": "integer",
+          "minimum": 0
+        },
+        "misreading": {
+          "description": "Extra, once for a batch of findings checked in which at least one finding was withdrawn: to the account that checked it, paid with the batch.",
           "type": "integer",
           "minimum": 0
         }

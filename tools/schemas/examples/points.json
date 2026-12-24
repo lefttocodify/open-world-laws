@@ -13,7 +13,9 @@
     "dispute": 10,
     "source_guide": 15,
     "interaction_record": 5,
-    "importer": 30
+    "importer": 30,
+    "finding_check": 1,
+    "misreading": 3
   },
   "accounts": [
     {
@@ -81,18 +83,34 @@
         "login": "zz-reviewer"
       },
       "rank": 3,
-      "paid": 15,
+      "paid": 19,
       "pending": 0,
-      "last_paid": "2027-01-20",
+      "last_paid": "2027-02-15",
       "rules": [
         {
           "rule": "cross_read",
           "paid": 15,
           "pending": 0
+        },
+        {
+          "rule": "finding_check",
+          "paid": 1,
+          "pending": 0
+        },
+        {
+          "rule": "misreading",
+          "paid": 3,
+          "pending": 0
         }
       ],
       "firsts": [],
-      "models": []
+      "models": [
+        {
+          "agent": "example-agent",
+          "model": "example-model-c",
+          "entries": 1
+        }
+      ]
     }
   ]
 }

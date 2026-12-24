@@ -642,7 +642,7 @@ One merged piece of work for the jurisdiction, and the account that answers for 
 | `batch` | `batch` | Only on a `finding-check`, and on each: what the batch answered. |
 | `withdrawn` | `withdrawal` or null | Null, or the withdrawal of the entry after a maintainer reverted the merge that made it. For a `finding-check`, `commit` is the audits' commit that took the batch's file out, and the reason is `other`. |
 
-A revert withdraws the entries of its merge here as in `ledger/1`. The writer refuses the same entry twice, which is the same kind, commit and publisher, an importer without its publisher, a finding-check without its batch, either key on another kind, and a second batch of one claim while the first stands. `examples/ledger-jurisdiction.json` holds a made-up file for Zedland: its source guide, the importer of one publisher's texts, and an interaction record whose merge was reverted.
+A revert withdraws the entries of its merge here as in `ledger/1`. The writer refuses the same entry twice, which is the same kind, commit and publisher, an importer without its publisher, a finding-check without its batch, either key on another kind, and a second batch of one claim while the first stands. `examples/ledger-jurisdiction.json` holds a made-up file for Zedland: its source guide, the importer of one publisher's texts, an interaction record whose merge was reverted, and a batch of findings checked, with one withdrawn.
 
 ### `batch`
 
@@ -708,6 +708,8 @@ Most rules are paid when a revision is **settled at L2**: when a review that sta
 | `source_guide` | The account of a jurisdiction's first `source-guide` work entry that stands | On its `merged_at` day | `work` in `ledger-jurisdiction/1` |
 | `interaction_record` | The account of each `interaction-record` work entry that stands | On its `merged_at` day | `work` in `ledger-jurisdiction/1` |
 | `importer` | Once for each publisher of a jurisdiction, the account of its first `importer` work entry that stands, by `merged_at` | The first revision that cites a snapshot of the jurisdiction from that `publisher`, with a `fetched_at` no earlier than the importer's `merged_at`, is settled at L2 | `work` entries of kind `importer`, entered by a maintainer's command, and the `publisher` and `fetched_at` of each snapshot in `sources` |
+| `finding_check` | The account of each `finding-check` work entry that stands | On its `merged_at` day | `work` in `ledger-jurisdiction/1` |
+| `misreading` | The same account, once, where the entry's `batch` has a `withdrawn` above 0 | With `finding_check` | The entry's `batch` |
 
 Nothing pays for an entry that is `withdrawn`, which takes back what it paid, even once paid; for a cell, a snapshot or a work entry of an invented jurisdiction; for an `expert`'s review, a `second-model` reading, even one that raises its revision, a `migration`, or the `importer` and `transcriber` credits on a cell; or for a review by a writer of the revision. The snapshot data cannot say which importer brought a snapshot in, so `importer` rests on the publisher's name and the fetch time, and a snapshot typed in by hand, with no `fetched_at`, pays no importer.
 

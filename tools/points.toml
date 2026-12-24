@@ -17,3 +17,5 @@ dispute = 10
 source_guide = 15
 interaction_record = 5
 importer = 30
+finding_check = 1
+misreading = 3

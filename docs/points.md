@@ -19,6 +19,8 @@ Points go to the GitHub account that submitted the work. The ledger names it by 
 | `source_guide` | 15 | A jurisdiction's first source guide: to its writer | It merges, after a person reviewed it |
 | `interaction_record` | 5 | An interaction record: to its writer | It merges |
 | `importer` | 30 | A publisher's importer in the text mirror: once for each publisher of a jurisdiction, to its writer | The first revision that cites a text of that publisher, fetched after the importer merged, is settled at L2 |
+| `finding_check` | 1 | A batch of findings of the [audits](https://github.com/lefttocodify/open-world-audits), checked: to the account that checked it | It merges there, after a maintainer had some of its answers read again |
+| `misreading` | 3 | Extra, once for a batch, where at least one of its findings is withdrawn because the parser misread the text | With the batch: each withdrawal was read again before the merge |
 
 A revision is settled at L2 when a cross-read by someone who did not write it takes it to L2, a maintainer's dual-model reading takes it to L2, or an expert's review takes it to L3, and some answer it gives, on some day, is settled: determined, not applicable, no rule or delegated. A dual-model reading takes a revision to L2 only when it came from a maintainer's account, named in `.github/CODEOWNERS`, with a model other than that of every writer of the cell, each model recorded ([GOVERNANCE.md](../GOVERNANCE.md#cross-reads)). The day is that of the first review that took the revision to its level. A cell with gaps for some days or some parts counts in full. A revision whose every answer is undetermined is not settled, and its work waits until a later revision is settled at L2.
 
@@ -37,7 +39,7 @@ A revision is settled at L2 when a cross-read by someone who did not write it ta
 - A migration, and the credit of importers and transcribers on a cell.
 - A dispute rejected, or a dispute of a revision that its opener wrote.
 - Anything about Zedland and Harbour City, whose law is invented.
-- Work whose merge was reverted. A maintainer withdraws its ledger entries, and its points go, even once paid. A cell reverted for an invented source loses its points this way, and so does the cross-read of the revision withdrawn.
+- Work whose merge was reverted. A maintainer withdraws its ledger entries, and its points go, even once paid. A cell reverted for an invented source loses its points this way, and so does the cross-read of the revision withdrawn. The ledger job itself withdraws the entry of a batch of findings that was taken out of the audits' repository.
 
 ## Firsts
 
