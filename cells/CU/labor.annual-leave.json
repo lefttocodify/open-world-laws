@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:labor.annual-leave",
-  "level": "L1",
+  "level": "L2",
   "revision": 3,
-  "texts_commit": "54cce84bef041aed48dfb07d6bd8fd9a0a020b4d",
-  "last_checked": "2026-12-24T20:24:00Z",
+  "texts_commit": "4c36870364f669df022fbe1927048ae0d182fcb3",
+  "last_checked": "2026-12-24T20:50:20Z",
   "review_due": null,
   "revisions": [
     {
@@ -532,7 +532,7 @@
       "commit": "324bdb4a7f3a16fa941c2be5ea2fb6b638fec72a",
       "merged_at": "2026-12-24T20:24:00Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": null,
       "sources": [
         {
@@ -877,6 +877,19 @@
       "commit": "324bdb4a7f3a16fa941c2be5ea2fb6b638fec72a",
       "agent": null,
       "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "84c5dc04678eb6fd8bf458c48a3250172b47d183",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
       "date": "2026-12-24",
       "withdrawn": null
     }
