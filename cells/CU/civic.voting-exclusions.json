@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "CU:civic.voting-exclusions",
   "level": "L1",
-  "revision": 1,
-  "texts_commit": "a77d86f4af9ee76382c99eda4865acb3ce894016",
-  "last_checked": "2026-12-24T22:59:31Z",
+  "revision": 2,
+  "texts_commit": "2c62d6075dddaf0139ee2dca9c03ba61e6ac0010",
+  "last_checked": "2026-12-24T23:49:28Z",
   "review_due": null,
   "revisions": [
     {
@@ -15,6 +15,198 @@
       "level": "L1",
       "correction": null,
       "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1992-ex9-ley-72/articulo-6",
+          "version": "1992-11-02",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-27T23:44:25Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1992-ex9-ley-72/articulo-7",
+          "version": "1992-11-02",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-27T23:44:25Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-205",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-735-o60/articulo-7",
+          "version": "2019-07-13",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-04-22T13:32:15Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-735-o60/articulo-8",
+          "version": "2019-07-13",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-04-22T13:32:15Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-735-o60/articulo-9",
+          "version": "2019-07-13",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-04-22T13:32:15Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-861-o93/articulo-3",
+          "version": "2022-11-29",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-29T19:11:48Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-861-o93/articulo-42",
+          "version": "2022-11-29",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-29T19:11:48Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-862-o94/articulo-160",
+          "version": "2022-11-29",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-06-02T17:47:12Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-862-o94/articulo-161",
+          "version": "2022-11-29",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-06-02T17:47:12Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-862-o94/articulo-64",
+          "version": "2022-11-29",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-06-02T17:47:12Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "22d2969b234a905eaf66ca963556a8c4b9b7cf00",
+      "merged_at": "2026-12-24T23:49:28Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "The Penal Code of 1987, now in the mirror, joins the loss of the vote to every prison sentence (article 37). These answers change:\n\n- **From 10 April to 12 July 2019**, general answer:\n  - prisoners: from undetermined to all of them;\n  - people sentenced to imprisonment who are out of prison: from undetermined to all of them. The group now also takes in those whose sentence is conditionally suspended;\n  - people serving a sentence in place of imprisonment: still undetermined, now for a person only, with no gap;\n  - others convicted: still only where a court says so, now resting on article 37.3 as well.\n- **From 13 July 2019 to 28 November 2022**, general answer: from wholly undetermined to determined. The vote is qualified. Left out are prisoners and everyone else sentenced to imprisonment; people whose loss of rights a court extends after the sentence; people whose capacity a court restricted; and people without two years of effective residence. Two groups stay undetermined: people given correctional work or limited liberty in place of imprisonment, and citizens abroad.\n- **From 29 November 2022**, only for a citizen sentenced for an offence to which the code of 1987 still applies: from wholly undetermined to determined, with the same groups and the same two left open.\n- **On every day**, only for a citizen sentenced for an offence to which the code of 1979 still applies: a new exception, wholly undetermined. The general answer covered them before, except from 13 July 2019 to 28 November 2022, when it was undetermined too.\n\nThe general answer from 29 November 2022 does not change.",
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-es3-ley-62/articulo-3",
+          "version": "1988-04-30",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-02-25T04:19:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-es3-ley-62/articulo-32",
+          "version": "1997-08-25",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-02-25T04:19:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-es3-ley-62/articulo-37",
+          "version": "1988-04-30",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-02-25T04:19:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
         {
           "jurisdiction": "CU",
           "provision": "go-1992-ex9-ley-72/articulo-6",
@@ -170,6 +362,19 @@
       },
       "revision": 1,
       "commit": "5e2b36df6206110c28d429a6e6982965f8321cea",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 2,
+      "commit": "22d2969b234a905eaf66ca963556a8c4b9b7cf00",
       "agent": null,
       "model": "Claude Opus 5.6",
       "date": "2026-12-24",
