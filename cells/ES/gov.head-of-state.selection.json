@@ -3,8 +3,8 @@
   "cell": "ES:gov.head-of-state.selection",
   "level": "L2",
   "revision": 1,
-  "texts_commit": "f0969ee5be892783924d99e083a30c14e62a50da",
-  "last_checked": "2026-12-11T08:14:16Z",
+  "texts_commit": "c1094e4b848b6814d4aca3a97ff79b9c6ad5d795",
+  "last_checked": "2026-12-24T16:40:55Z",
   "review_due": null,
   "revisions": [
     {
@@ -78,6 +78,19 @@
       "date": "2026-12-11",
       "withdrawn": null,
       "raises": true
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 1,
+      "commit": "1e3b1099a106165c91a34f195a7dcf37e725592c",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
+      "date": "2026-12-24",
+      "withdrawn": null
     }
   ],
   "disputes": [],
