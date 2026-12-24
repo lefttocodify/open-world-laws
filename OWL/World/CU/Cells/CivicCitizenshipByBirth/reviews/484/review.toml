@@ -11,7 +11,6 @@ commit = "c7dc6635a787d739252cde877ff264e3ba5bea49"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -68,3 +67,45 @@ jurisdiction = "CU"
 provision = "goc-2026-291-o39/disposicion-final-tercera"
 version = "2026-11-01"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-4"
+version = "2018-01-01"
+found_by = "author"
+why = "It has the parents apply for a child under age, on which the registration that counts rests; the blind notes named it and the list did not."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-6"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "It lists the documents of the application, a matter of procedure that changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-11"
+version = "2026-11-01"
+found_by = "author"
+why = "It says who is in a foreign government's service; the blind notes named it and the list did not."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-12"
+version = "2026-11-01"
+found_by = "author"
+why = "It says who is in an international body's service; the blind notes named it and the list did not."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-33"
+version = "2026-11-01"
+found_by = "author"
+why = "It has the parents apply for their child born abroad, on which the registration that counts rests; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "It repeals Decreto-Ley 352, and with it the bar on those who acted against the State."

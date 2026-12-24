@@ -40,3 +40,53 @@ answer for a child born abroad whose Cuban parent has lost the citizenship: the 
 Ley 172 count such a child among the citizens by birth once claimed, and article 34 of Ley 172
 asks for majority and three years' residence, so whether the topic's `true` covers it is left to
 the reading of the encoding.
+
+All twenty hold on the cell as it is. Two cases turn on 1 November 2026, the first day of Ley 172
+and the day Decreto-Ley 352 goes: it is the day the mirror counts from the publication, 180 days
+on, and no official text read states it. The default mutation run made eight changes of eleven
+places that could change, and the cell's and this review's cases caught all eight.
+
+## Mismatches
+
+None.
+
+## Citations
+
+The sixteen quotations of `Encoding.lean` are in their ten snapshots, and each supports the part of
+the rule that rests on it.
+
+The blind notes named articles 4 of Decreto-Ley 352 and 11 and 12 of Ley 172, which the list in
+`review.toml` did not take up, so they stand there as found by the author only. Article 33 of Ley
+172, on the parents' application, was read and not listed.
+
+## Classes
+
+- A child born in Cuba to foreigners in their government's or an international body's service:
+  birth gives nothing. `foreign-service`, from 10 April 2019.
+- A child born in Cuba to foreigners not permanently resident: a gap until 31 October 2026, the
+  requirements being left to a law that is not held, `non-permanent-residents`; from 1 November
+  2026 the condition of article 28.2, the general branch.
+- A child born abroad whose only parent ever Cuban has lost the citizenship: a gap until 31 October
+  2026, and from 1 November 2026 no citizenship by birth, the claim being the person's own once of
+  age. `former-citizen-parent`.
+- A child born abroad where the child, the Cuban parent or the representative acted against the
+  foundations of the State: no citizenship by descent until 31 October 2026,
+  `archived-application`; from 1 November 2026 the general answer.
+- A child born abroad to a parent on official mission: a citizen like any child of a Cuban, by
+  another procedure. No branch is needed.
+- Grandchildren of a citizen born in Cuba, adopted children and the next generation born abroad:
+  left out by the topic's version 1.
+
+No class that a provision read answers differently lacks a branch.
+
+For the person who reads this. From 1 November 2026 article 2.2 e) of Ley 172 calls the children
+of those who lost the citizenship citizens by birth, "siempre que la reclamen", and the cell
+answers `false` for them, because article 34 opens the claim only once of age and after three
+years of residence. The topic counts a registration that the parents make and that makes the child
+a citizen from birth, so the reviewer accepts the reading and the cell's notes record the other one.
+
+## Not checked
+
+The Constitution of 1976 and Decreto 358 of 1944, which the mirror does not hold at the pin. Rules
+below a decree-law. The mirror's copies against the gazette's issues. The mutation run that changes
+every place was not run.
