@@ -34,6 +34,7 @@ OPTIONAL = {
     "#/$defs/trust": {"settles", "rests_on"},
     "#/$defs/source": {"first_published", "requested_by"},
     "#/$defs/contributor": {"raises"},
+    "ledger-jurisdiction:#/$defs/work": {"batch"},
 }
 
 # Keywords whose values are schemas that declare data. The conditional keywords (if, then,

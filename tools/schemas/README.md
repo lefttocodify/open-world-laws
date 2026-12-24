@@ -617,7 +617,7 @@ The writer refuses a change that does not fit the history: a second `new`, a rev
 
 ## `ledger-jurisdiction/1`: the work done for a jurisdiction outside its cells
 
-The ledger's file for one jurisdiction, at `jurisdictions/<jurisdiction id>.json` on the `ledger` branch, such as `jurisdictions/US-WA/seattle.json`. It holds the work merged for the jurisdiction outside its cells: its source guide, its interaction records and the importers of its publishers' texts. The trusted stage writes it as it writes `ledger/1`: after the merge of a source guide or an interaction record, and by a maintainer's command for an importer, which is merged in the text mirror, since the ledger does not read the mirror's history. The file exists from its first entry.
+The ledger's file for one jurisdiction, at `jurisdictions/<jurisdiction id>.json` on the `ledger` branch, such as `jurisdictions/US-WA/seattle.json`. It holds the work merged for the jurisdiction outside its cells: its source guide, its interaction records, the importers of its publishers' texts and the batches of findings of its audit that accounts checked. The trusted stage writes it as it writes `ledger/1`: after the merge of a source guide or an interaction record; from the history of the audits' repository, for a batch; and by a maintainer's command for an importer, which is merged in the text mirror, since the ledger does not read the mirror's history. The file exists from its first entry.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
@@ -632,16 +632,30 @@ One merged piece of work for the jurisdiction, and the account that answers for 
 
 | Field | Type | Meaning |
 | --- | --- | --- |
-| `kind` | one of `source-guide`, `interaction-record`, `importer` | What the work is: source-guide, the jurisdiction's `SOURCES.md`, added or changed; interaction-record, a change to its `Interactions.lean`; importer, the code in the text mirror that imports from one of its approved publishers. |
+| `kind` | one of `source-guide`, `interaction-record`, `importer`, `finding-check` | What the work is: source-guide, the jurisdiction's `SOURCES.md`, added or changed; interaction-record, a change to its `Interactions.lean`; importer, the code in the text mirror that imports from one of its approved publishers; finding-check, a batch of findings of its audit that an account checked, merged in [open-world-audits](https://github.com/lefttocodify/open-world-audits). |
 | `publisher` | string or null | For an importer, the publisher it imports from, by name, as the jurisdiction's list of approved publishers gives it; null for any other kind. |
 | `account` | `account` | The account that answers for the work. |
-| `commit` | commit | The commit that merged it: on main, or for an importer, in the text mirror. |
+| `commit` | commit | The commit that merged it: on main, for an importer, in the text mirror, or for a finding-check, in the audits' repository. |
 | `merged_at` | time | When it was merged. |
 | `agent` | string or null | The agent used, as the account stated it, or null. |
 | `model` | string or null | The model used, as the account stated it, or null. |
-| `withdrawn` | `withdrawal` or null | Null, or the withdrawal of the entry after a maintainer reverted the merge that made it. |
+| `batch` | `batch` | Only on a `finding-check`, and on each: what the batch answered. |
+| `withdrawn` | `withdrawal` or null | Null, or the withdrawal of the entry after a maintainer reverted the merge that made it. For a `finding-check`, `commit` is the audits' commit that took the batch's file out, and the reason is `other`. |
 
-A revert withdraws the entries of its merge here as in `ledger/1`. The writer refuses the same entry twice, which is the same kind, commit and publisher, an importer without its publisher, and another kind with one. `examples/ledger-jurisdiction.json` holds a made-up file for Zedland: its source guide, the importer of one publisher's texts, and an interaction record whose merge was reverted.
+A revert withdraws the entries of its merge here as in `ledger/1`. The writer refuses the same entry twice, which is the same kind, commit and publisher, an importer without its publisher, a finding-check without its batch, either key on another kind, and a second batch of one claim while the first stands. `examples/ledger-jurisdiction.json` holds a made-up file for Zedland: its source guide, the importer of one publisher's texts, and an interaction record whose merge was reverted.
+
+### `batch`
+
+What a batch of findings checked answered, counted from its file as it merged. A later change to the file changes no entry.
+
+| Field | Type | Meaning |
+| --- | --- | --- |
+| `claim` | integer | The number of the issue in the audits' repository that granted the batch, which names its file. |
+| `confirmed` | integer | How many findings the account confirmed. |
+| `withdrawn` | integer | How many it withdrew, each read again before the merge. |
+| `unsure` | integer | How many it left to a maintainer. |
+
+The file is `reviews/<jurisdiction>/<claim>.json` of lefttocodify/open-world-audits, contract `finding-batch/1`, which that repository defines and its `schemas/README.md` explains. `copies/finding-batch.schema.json` is a copy of its schema, at its commit `9bafd63e4cf0b7424bfe790dbcd67a8cc1c2f41d`. The writer holds each file to the copy, so a change there never changes what the ledger accepts, and refuses a file whose `schema` is any other.
 
 ## `claims/1`: the granted claims
 

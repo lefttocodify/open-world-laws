@@ -14,8 +14,10 @@
 #   that the ledger does not hold yet, and the firsts the board shows, and pushes
 #   the ledger branch. It downloads the data files alone, never the compiled
 #   library, checks each against its contract before it reads it, and runs nothing
-#   of them. Only its last step, the push, holds the App's client id and private
-#   key: after every check, it mints the App's token, pushes and revokes it. It
+#   of them. Then it records each batch of findings checked that merged in
+#   lefttocodify/open-world-audits, which it reads as data; whatever that step
+#   does, what main merged is pushed. Only its last step, the push, holds the
+#   App's client id and private key: after every check, it mints the App's token, pushes and revokes it. It
 #   runs for main alone, and without a ledger branch it writes nothing and says so.
 # - data runs the export again with what the build job compiled, with no build and
 #   no network, so that the files hold the ledger as the ledger job left it. It
@@ -31,6 +33,10 @@ name: Publish
 on:
   push:
     branches: [main]
+  # Once a day too, for the batches merged in the audits' repository, which start
+  # nothing here.
+  schedule:
+    - cron: "17 4 * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -106,12 +112,22 @@ jobs:
         run: >-
           python3 tools/ci/jobs.py credit --export "$RUNNER_TEMP/export"
           --cache "$RUNNER_TEMP/cache"
+      # They come from another repository, so nothing that goes wrong with them stops
+      # what main merged from being pushed.
+      - name: Record every batch of findings checked, and withdraw those taken out
+        id: batches
+        if: ${{ !cancelled() && steps.credit.outputs.base != '' }}
+        continue-on-error: true
+        timeout-minutes: 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/ci/jobs.py batches --no-fetch
       # What was recorded is pushed even when another merge could not be, which
-      # fails the step above. No other step sees the App's key.
+      # fails the credit step. No other step sees the App's key.
       - name: Check the branch again, and push it with a token of the App minted here
         if: >-
           ${{ !cancelled() && steps.credit.outputs.base != ''
-          && steps.credit.outputs.tip != steps.credit.outputs.base }}
+          && (steps.batches.outputs.tip || steps.credit.outputs.tip) != steps.credit.outputs.base }}
         env:
           APP_CLIENT_ID: ${{ secrets.APP_CLIENT_ID }}
           APP_PRIVATE_KEY: ${{ secrets.APP_PRIVATE_KEY }}

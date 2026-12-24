@@ -162,6 +162,16 @@
         not be recorded, after it recorded the others. --dry-run commits
         nothing.
 
+    python3 tools/ci/jobs.py batches [--no-fetch] [--dry-run]
+        Record on the local ledger branch each batch of findings checked that merged in
+        the audits' repository, one commit each, and withdraw the entry of each batch
+        taken out there (owllib.batches). It fetches that repository's main with no
+        credential, and lists its pull requests with the token in GH_TOKEN. The credit
+        job runs before it, so the workflow keeps the local branch with --no-fetch. A
+        batch that breaks a rule is a warning, and the others are recorded. It writes
+        the step output tip, the branch's commit after, and a summary. --dry-run
+        commits nothing.
+
     python3 tools/ci/jobs.py ledger-push --base SHA
         Push the local ledger branch to GitHub, where it must stand at SHA, with
         a token of the App that this step mints from APP_CLIENT_ID and
@@ -237,6 +247,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from owllib import (
     assignjob,
     assignments,
+    batches,
     buildplan,
     claimjob,
     compiled,
@@ -2230,6 +2241,57 @@ def command_credit(
     return 0
 
 
+def fetch_audits(environ: Mapping[str, str], into: Path) -> Repository:
+    """Fetch the main of the audits' repository, with its history, into a bare one at `into`.
+
+    OWL_AUDITS_URL gives another address, for the tests.
+
+    Raises:
+        GitError: git could not.
+    """
+    address = environ.get("OWL_AUDITS_URL") or f"https://github.com/{batches.AUDITS}.git"
+    repository = Repository(into)
+    repository.git("init", "--quiet", "--bare")
+    quiet = ("-c", "maintenance.auto=false", "-c", "gc.auto=0")
+    repository.git(*quiet, "fetch", "--quiet", "--no-tags", address, "+main:refs/heads/main")
+    return repository
+
+
+def command_batches(
+    arguments: argparse.Namespace, environ: Mapping[str, str], github: GitHub | None = None
+) -> int:
+    """Record each batch of findings checked that merged in the audits' repository."""
+    root = arguments.root
+    try:
+        if not arguments.no_fetch:
+            fetch_ledger_branch(root)
+        files = ledger.read_branch(root)
+        if files is None:
+            print(ledgerjob.NO_BRANCH)
+            return 0
+        calls = github or GitHub(batches.AUDITS)
+        with tempfile.TemporaryDirectory() as scratch:
+            audits = fetch_audits(environ, Path(scratch))
+            head = audits.resolve("main")
+            listed = calls.get_all(calls.path("pulls"), {"state": "closed", "base": "main"})
+            merges = credit.placed(credit.pulls(listed), credit.history(audits, head))
+            result = batches.record(files, audits, batches.stays(audits, head, merges))
+        if not arguments.dry_run:
+            for path, record, message in result.changed:
+                ledger.commit(root, {path: record}, message)
+    except (credit.CreditError, InputError, ledger.LedgerError, GitError, GitHubError) as error:
+        print(f"::error::the batches of findings checked could not be read: {error}")
+        return FAILED
+    text = f"The audits' main stands at `{head[:12]}`.\n\n{batches.summary(result)}"
+    with commands_stopped():
+        print(text)
+    append(environ, "GITHUB_STEP_SUMMARY", text)
+    append(environ, "GITHUB_OUTPUT", f"tip={ledger.tip(root)}\n")
+    if result.refused:
+        print(f"::warning::{len(result.refused)} batches were refused; the summary says why.")
+    return 0
+
+
 def command_ledger_push(arguments: argparse.Namespace, environ: Mapping[str, str]) -> int:
     """Check the local ledger branch again, and push it with a token of the App minted here."""
     server = environ.get("GITHUB_SERVER_URL") or "https://github.com"
@@ -2269,7 +2331,9 @@ def add_ledger_jobs(jobs: Any) -> None:  # noqa: ANN401  (argparse's subparsers 
     decide.set_defaults(handler=command_ledger_decide)
     work = jobs.add_parser("ledger-work", help="record work merged for a jurisdiction")
     work.add_argument("jurisdiction", help="the jurisdiction")
-    work.add_argument("--kind", required=True, choices=ledger.WORK_KINDS, help="what the work is")
+    work.add_argument(
+        "--kind", required=True, choices=ledger.ENTERED_KINDS, help="what the work is"
+    )
     work.add_argument("--account", type=int, required=True, help="the account's numeric id")
     work.add_argument("--login", required=True, help="the account's login")
     work.add_argument(
@@ -2291,6 +2355,10 @@ def add_ledger_jobs(jobs: Any) -> None:  # noqa: ANN401  (argparse's subparsers 
     record.add_argument("--no-fetch", action="store_true", help="keep the local ledger branch")
     record.add_argument("--dry-run", action="store_true", help="say what it would record, only")
     record.set_defaults(handler=command_credit)
+    checked = jobs.add_parser("batches", help="record each batch of findings checked")
+    checked.add_argument("--no-fetch", action="store_true", help="keep the local ledger branch")
+    checked.add_argument("--dry-run", action="store_true", help="say what it would record, only")
+    checked.set_defaults(handler=command_batches)
     push = jobs.add_parser("ledger-push", help="push the ledger branch with the App's token")
     push.add_argument("--base", required=True, help="where the branch stands on GitHub")
     push.set_defaults(handler=command_ledger_push)

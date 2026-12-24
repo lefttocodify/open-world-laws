@@ -346,11 +346,22 @@ class Workflow(unittest.TestCase):
         self.assertNotIn("toJSON(", self.text)
 
     def test_the_ledger_job_runs_for_main_alone_with_a_read_only_token(self) -> None:
-        self.assertIn("\non:\n  push:\n    branches: [main]\n  workflow_dispatch:\n", self.top)
+        # A schedule runs on the default branch alone, with its own files.
+        daily = '  schedule:\n    - cron: "17 4 * * *"\n'
+        starts = f"\non:\n  push:\n    branches: [main]\n{daily}  workflow_dispatch:\n\n"
+        self.assertIn(starts, self.top)
         self.assertIn("\npermissions: {}\n", self.top)
         self.assertIn("if: github.ref == 'refs/heads/main' && ", self.settings)
         self.assertIn("\n    environment: trusted\n", self.settings)
         self.assertNotIn("write", self.text)
+
+    def test_the_batches_step_cannot_stop_the_push_of_what_main_merged(self) -> None:
+        *_, credit, batches, push = self.steps
+        self.assertIn("jobs.py credit ", credit)
+        self.assertIn("jobs.py batches --no-fetch", batches)
+        self.assertIn("\n        continue-on-error: true\n", batches)
+        self.assertIn("!cancelled()", push)
+        self.assertIn("steps.batches.outputs.tip || steps.credit.outputs.tip", push)
 
     def test_the_ledger_job_downloads_the_data_files_and_nothing_compiled(self) -> None:
         given = "".join(self.steps)
