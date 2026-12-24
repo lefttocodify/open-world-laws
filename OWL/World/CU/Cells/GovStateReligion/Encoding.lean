@@ -9,9 +9,12 @@ holds requires a belief for any office, and none forbids such a requirement in s
 whether articles 42, 57 and 80 h) forbid it is left to a person.
 
 Articles 147, 188, 207 and 214 leave requirements for offices to the law, so the versions follow
-those laws: Ley 127/2019 on elections from 13 July 2019, Ley 132/2019 on the municipal assemblies
-from 16 January 2020, and Ley 140/2021 on the courts from 1 January 2022. None requires a belief.
-The laws they repealed are not in the mirror, and are a gap for the days before each.
+those laws: Ley 72/1992 and then, from 13 July 2019, Ley 127/2019 on elections; Ley 82/1997 with
+Decreto-Ley 195/1999 and then, from 1 January 2022, Ley 140/2021 on the courts; and, from 16 January
+2020, Ley 132/2019 on the municipal assemblies. None requires a belief. The Labour Codes, Ley
+116/2013 and, from 25 September 2026, Ley 189/2026, bar discrimination for religious belief in
+employment, and whether they reach every public office is left to a person too. The earlier rules on
+the municipal assemblies and the specific legislation on designated officials are not in the mirror.
 -/
 
 namespace OWL.World.CU.Cells.GovStateReligion
@@ -122,33 +125,137 @@ def jstart : Cite :=
     version := "2022-01-01", language := "es"
     quote := "Esta Ley entra en vigor el primero de enero de 2022." }
 
+/-- Ley 72/1992, the electoral law until 12 July 2019, article 10, opening words: who may be
+elected. Its items a) to f) give the requirements of each elected office. -/
+def o10 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-10", version := "1992-11-02"
+    language := "es"
+    quote := "Todo cubano que esté en pleno goce de sus derechos políticos, posea un nivel de \
+      instrucción adecuado y reúna, en cada caso, las condiciones que se especifican en los \
+      párrafos siguientes, será elegible:" }
+
+/-- Ley 72/1992, article 32: the requirement for a member of an electoral commission. -/
+def o32 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-32", version := "1992-11-02"
+    language := "es"
+    quote := "Para ser miembro de una Comisión Electoral se requiere estar en el pleno goce de \
+      sus derechos electorales, según lo establecido en esta Ley." }
+
+/-- Ley 82/1997, on the courts until 31 December 2021, article 42.1, opening words: the
+requirements for a professional judge. -/
+def k42 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/articulo-42", version := "1998-01-01"
+    language := "es"
+    quote := "Para ser elegido juez profesional de los Tribunales Populares, se exigen los \
+      requisitos siguientes:" }
+
+/-- Ley 82/1997, article 43.1, opening words: the requirements for a lay judge. -/
+def k43 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/articulo-43", version := "1998-01-01"
+    language := "es"
+    quote := "Para desempeñar la función de juez lego de cualquier tribunal, se exigen los \
+      requisitos siguientes:" }
+
+/-- Decreto-Ley 195/1999, on the choice of lay judges, article 6.1, opening words: the same
+requirements, with Cuban citizenship. -/
+def y6 : Cite :=
+  { source := "CU", provision := "go-1999-o52-decreto-ley-195/articulo-6", version := "1999-12-25"
+    language := "es"
+    quote := "Para desempeñar la función de juez lego de los tribunales populares se exigen los \
+      requisitos siguientes:" }
+
+/-- Ley 116/2013, the Labour Code until 24 September 2026, article 2 b): the right to obtain a job
+with no discrimination for religious beliefs. -/
+def w2 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-2", version := "2014-06-18"
+    language := "es"
+    quote := "sin discriminación por el color de la piel, género, creencias religiosas, \
+      orientación sexual, origen territorial, discapacidad y cualquier otra distinción lesiva a \
+      la dignidad humana." }
+
+/-- Ley 116/2013, article 5, second paragraph: the Code applies to designated and elected posts only
+where their specific legislation does not say otherwise. -/
+def w5 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-5", version := "2014-06-18"
+    language := "es"
+    quote := "Las regulaciones de este Código y sus disposiciones complementarias son de \
+      aplicación a los sujetos del párrafo anterior, en lo que no se opongan a lo establecido \
+      en su legislación específica." }
+
+/-- Ley 189/2026, the Labour Code from 25 September 2026, article 5.3: the same limit as article 5
+of the earlier Code. -/
+def n5 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-5", version := "2026-09-25"
+    language := "es"
+    quote := "Las regulaciones de este Código y sus disposiciones normativas complementarias \
+      son de aplicación a los sujetos relacionados en los apartados 1 y 2 de este artículo, en \
+      lo que no se opongan a lo establecido en su legislación específica." }
+
+/-- Ley 189/2026, article 11 g): equal opportunities at work, with no discrimination for religious
+belief. -/
+def n11 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-11", version := "2026-09-25"
+    language := "es"
+    quote := "La persona trabajadora disfruta de igualdad de oportunidades laborales y un trato \
+      justo en el trabajo, sin discriminación por razones de sexo, género, orientación sexual, \
+      identidad de género, edad, origen étnico, color de la piel, creencia religiosa," }
+
+/-- Ley 189/2026, article 13.2: a rule that breaches equality in employment is void. -/
+def n13 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-13", version := "2026-09-25"
+    language := "es"
+    quote := "Es nula cualquier cláusula, disposición normativa, práctica del empleador o de \
+      actuación de la persona trabajadora, que sea incompatible o vulnere los principios de \
+      igualdad y no discriminación en el empleo," }
+
+/-- Ley 189/2026, article 316 a): discriminatory requirements in a call for a vacant post count as
+discrimination. -/
+def n316 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-316", version := "2026-09-25"
+    language := "es"
+    quote := "Establecer requisitos con aspectos discriminatorios en las convocatorias a cargos \
+      vacantes;" }
+
 /-- Where a requirement of a belief for an office was searched for, and for what. -/
 abbrev searches : List String :=
-  ["text mirror, CU at fe9b810, goc-2019-406-ex5, goc-2019-735-o60, goc-2020-48-ex5, \
-    goc-2020-933-o89, goc-2021-1070-o137 and goc-2025-418-ex56, every provision: relig, \
-    creencia, confesi, iglesia, católic, culto, laic, Dios, fe, profes, juram, jura, promet",
-   "text mirror, CU at fe9b810, the same six norms, every provision: cargo, requisit, se \
-    requiere, discrimina, ideolog, conciencia"]
+  ["text mirror, CU at a77d86f, every provision of its sixty-one norms: relig, creencia, confesi, \
+    iglesia, católic, culto, laic, Dios, fe, profes, juram, jura, promet",
+   "text mirror, CU at a77d86f, every provision of the twenty-four norms on public offices, the \
+    courts and defence that the notes list, and of Ley 116/2013 and Ley 189/2026: cargo, requisit, \
+    se requiere, discrimina, ideolog, conciencia"]
 
 /-- Whether the Constitution forbids an office to require a belief. -/
 def forbidden : Blocker :=
   .human a42 "sin ninguna discriminación por razones de"
     "Whether article 42, with articles 57 and 80 h), forbids an office to require its holder to \
-      profess a religion: no article requires a belief for any office, and none forbids such a \
-      requirement in so many words."
+      profess a religion: no article of the Constitution requires a belief for any office, and \
+      none forbids such a requirement in so many words."
 
-/-- The electoral law in force until 12 July 2019, which the text mirror does not hold. -/
-def electoral1992 : Blocker :=
-  .gap "the Ley No. 72, Ley Electoral, of 29 October 1992, which was in force until the first \
-    final provision of the Ley 127/2019 repealed it, and which the text mirror does not hold"
+/-- Whether the Labour Code of 2013 forbids a public office to require a belief. -/
+def labour2013 : Blocker :=
+  .human w5 "en lo que no se opongan a lo establecido en su legislación específica"
+    "Whether the principle of article 2 b) of the Labour Code of 2013, Ley 116/2013, that a job is \
+      obtained with no discrimination for religious beliefs, forbids every public office to \
+      require a belief: article 5 leaves how designated and elected posts are taken up to their \
+      specific legislation, and applies the Code to them only where it is not opposed to that."
 
-/-- The laws on the courts in force until 31 December 2021, which the text mirror does not hold. -/
-def courts1997 : Blocker :=
-  .gap "the requirements for the magistrates and judges, which article 147 of the Constitution \
-    leaves to the law, before 1 January 2022: the Ley No. 82 of 11 July 1997, De los Tribunales \
-    Populares, and the Decreto-Ley No. 195 of 23 August 1999, on the selection and election of \
-    lay judges, which the fifth final provision of the Ley 140/2021 repealed, and which the text \
-    mirror does not hold"
+/-- Whether the Labour Code of 2026 forbids a public office to require a belief. -/
+def labour2026 : Blocker :=
+  .human n5 "en lo que no se opongan a lo establecido en su legislación específica"
+    "Whether articles 11 g), 13 and 316 a) of the Labour Code of 2026, Ley 189/2026, which bar \
+      discrimination for religious belief in employment and count discriminatory requirements in \
+      a call for a vacant post as such, reach every public office: article 5 leaves how \
+      designated and elected posts are taken up to their specific legislation, and applies the \
+      Code to them only where it is not opposed to that."
+
+/-- The specific legislation on designated officials, which the text mirror does not hold. -/
+def officials : Blocker :=
+  .gap "the specific legislation to which article 5 of each Labour Code, Ley 116/2013 and Ley \
+    189/2026, leaves how designated officials take up their posts, for each day from 10 April \
+    2019: among it the general requirements for cuadros that article 45.2 of the Ley 158/2022 \
+    names, and the Decreto-Ley 67 of 22 November 2022, on the employment of \
+    officials and other designated workers, that the fifth final provision of the Ley 189/2026 \
+    names, and which the text mirror does not hold"
 
 /-- The rules on the municipal assemblies in force until 15 January 2020, which the text mirror does
 not hold. -/
@@ -159,8 +266,8 @@ def assemblies1995 : Blocker :=
     October 2013, and the Ley No. 91 of 13 July 2000, De los Consejos Populares, which the first \
     final provision of the Ley 132/2019 repealed, and which the text mirror does not hold"
 
-/-- The rule under the Constitution until the electoral law of 2019: a secular State, and whether an
-office may require a belief left to a person, with the laws on offices missing from the mirror. -/
+/-- The rule under the Constitution until the electoral law of 2019: a secular State, and laws on
+elections and on the courts whose requirements name no belief. -/
 def underOldElectoralLaw : Rule Local Answer :=
   { inForce :=
       { start := { year := 2019, month := 4, day := 10 }
@@ -168,17 +275,16 @@ def underOldElectoralLaw : Rule Local Answer :=
     general :=
       { name := "secular-state"
         summary := "Cuba, whose State is secular, until the electoral law of 2019."
-        basis := [a15, a42, a57, a80, a80offices]
+        basis := [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, electoral1992, assemblies1995, courts1997] }
-            [a15, a42, a57, a80, a80offices] } }
+              tests := .undetermined [forbidden, labour2013, assemblies1995, officials] }
+            [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, w2, w5] } }
 
 /-- The rule from the electoral law of 2019, whose requirements for offices name no belief, until
-the law on the municipal assemblies: what is missing is the earlier rules on those assemblies and
-the earlier law on the courts. -/
+the law on the municipal assemblies. -/
 def underLey127 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2019, month := 7, day := 13 }
@@ -187,16 +293,16 @@ def underLey127 : Rule Local Answer :=
       { name := "secular-state-since-ley-127"
         summary := "Cuba, whose State is secular, from the electoral law of 2019 until the law on \
           the municipal assemblies."
-        basis := [a15, a42, a57, a80, a80offices, e11, e25]
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, assemblies1995, courts1997] }
-            [a15, a42, a57, a80, a80offices, e11, e25] } }
+              tests := .undetermined [forbidden, labour2013, assemblies1995, officials] }
+            [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, w2, w5] } }
 
 /-- The rule from the law on the municipal assemblies, which states no requirement of its own for
-their officers, until the law on the courts: what is missing is the earlier law on the courts. -/
+their officers, until the law on the courts of 2021. -/
 def underLey132 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2020, month := 1, day := 16 }
@@ -205,31 +311,51 @@ def underLey132 : Rule Local Answer :=
       { name := "secular-state-since-ley-132"
         summary := "Cuba, whose State is secular, from the law on the municipal assemblies until \
           the law on the courts of 2021."
-        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary]
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, w2,
+          w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, courts1997] }
-            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary] } }
+              tests := .undetermined [forbidden, labour2013, officials] }
+            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, w2, w5] } }
 
-/-- The rule since the law on the courts of 2021, whose requirements for judges name no belief: no
-law that the Constitution leaves these requirements to is missing, and whether an office may require
-a belief is left to a person. -/
+/-- The rule from the law on the courts of 2021, whose requirements for judges name no belief, until
+the Labour Code of 2026. -/
 def underLey140 : Rule Local Answer :=
-  { inForce := { start := { year := 2022, month := 1, day := 1 } }
+  { inForce :=
+      { start := { year := 2022, month := 1, day := 1 }
+        stop := some { year := 2026, month := 9, day := 24 } }
     general :=
       { name := "secular-state-since-ley-140"
-        summary := "Cuba, whose State is secular, since the law on the courts of 2021."
-        basis :=
-          [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124, jstart]
+        summary := "Cuba, whose State is secular, from the law on the courts of 2021 until the \
+          Labour Code of 2026."
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124,
+          jstart, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden] }
-            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124,
-              jstart] } }
+              tests := .undetermined [forbidden, labour2013, officials] }
+            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124, jstart,
+              w2, w5] } }
+
+/-- The rule since the Labour Code of 2026, which bars discriminatory requirements in calls for
+vacant posts: whether it reaches every public office is left to a person. -/
+def underLey189 : Rule Local Answer :=
+  { inForce := { start := { year := 2026, month := 9, day := 25 } }
+    general :=
+      { name := "secular-state-since-ley-189"
+        summary := "Cuba, whose State is secular, since the Labour Code of 2026."
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124,
+          jstart, n5, n11, n13, n316]
+        searched := searches
+        outcome := fun _ _ =>
+          .determined
+            { religion := .determined none [a15]
+              tests := .undetermined [forbidden, labour2026, officials] }
+            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124, jstart,
+              n5, n11, n13, n316] } }
 
 /-- Cuba's state-religion cell. -/
 def cell : Cell topic :=
@@ -237,6 +363,6 @@ def cell : Cell topic :=
     covers := { start := { year := 2019, month := 4, day := 10 } }
     Local := Local
     fromStandard := fun _ _ => {}
-    versions := [underOldElectoralLaw, underLey127, underLey132, underLey140] }
+    versions := [underOldElectoralLaw, underLey127, underLey132, underLey140, underLey189] }
 
 end OWL.World.CU.Cells.GovStateReligion
