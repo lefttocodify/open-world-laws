@@ -1,0 +1,139 @@
+# Review 412 of Cuba's voting age cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.voting-age"
+assignment = 412
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "6c553dfef187546ee5e45496a6c8071c7ecbe565"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-103"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-104"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-126"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-205"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-208"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-final-segunda"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-6"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-7"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-103"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-104"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-tercera"
+version = "2019-07-13"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+found_by = "author"
+why = "It names the President as head of state, which the cell cites beside article 126 for no direct election of one; it bears on that part and changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-206"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the register of electors to the law, which is why the day of reckoning is a gap until 12 July 2019; the reading had read it and did not see that it bears."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-78"
+version = "2019-07-13"
+found_by = "author"
+why = "It has the register enter at once all who meet the requirements, which supports reckoning on the day of the vote; it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-208"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It gives members of the armed institutions the same vote as other citizens, a class the topic names; the cell's notes quote it and the encoding does not cite it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-final-segunda"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It brings the Constitution into force on publication, the cell's first day; the cell's notes quote it and the encoding does not cite it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-tercera"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It brings the electoral law into force on its approval, the second version's first day; the cell's notes quote it and the encoding does not cite it."
+
+[[mismatches]]
+case = "r412_reckoned_on_the_day_before_the_electoral_law"
+statement = "(cell.standard { year := 2019, month := 4, day := 10 }).2.value?.map (·.reckoned.value?) = some (some .onTheDay)"
+date = "2019-04-10"
+facts = "{}"
+expected = "some (some .onTheDay)"
+answered = "some none"
+ending = "withdrawn"
+reason = "Article 205 names no day, but article 206 leaves the register of electors to the law, and until 12 July 2019 that law was the Ley 72 of 1992 with Title II of the Decreto-Ley 248 of 2007, which Ley 127's first final provision repeals and the mirror does not hold. Either could have fixed an earlier day, so the day of reckoning is a gap, as the cell answers."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-205"
+version = "2019-04-10"
+language = "es"
