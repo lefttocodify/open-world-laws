@@ -1,5 +1,6 @@
 # Cuba's constitutional amendment cell. The Constitution of 2019, articles 218, 222, 223, 226, 228 and
-# 229; Ley 127/2019, article 256; and Ley 131/2019, articles 236, 248 and 249.
+# 229; Ley 72/1992, article 162; Ley 75/1994, articles 13 and 25; the Reglamento of the Assembly of
+# 1996, article 80; Ley 127/2019, article 256; and Ley 131/2019, articles 236, 248 and 249.
 schema = "cell-toml/1"
 id = "CU:gov.constitution.amendment"
 topic = "gov.constitution.amendment"

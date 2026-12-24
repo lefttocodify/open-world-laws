@@ -43,32 +43,32 @@ def r418_today : Date := { year := 2026, month := 12, day := 24 }
 /-- A reform with these facts and no other: unamendable. -/
 def r418_unamendable : Local :=
   { referendumMatter := false, unamendable := true,
-    exceptional := false, rejectedBefore := false }
+    exceptional := false, rejectedBefore := false, rulesOf1996 := false }
 
 /-- A reform with these facts and no other: referendumMatter, unamendable. -/
 def r418_referendumMatter_unamendable : Local :=
   { referendumMatter := true, unamendable := true,
-    exceptional := false, rejectedBefore := false }
+    exceptional := false, rejectedBefore := false, rulesOf1996 := false }
 
 /-- A reform with these facts and no other: exceptional. -/
 def r418_exceptional : Local :=
   { referendumMatter := false, unamendable := false,
-    exceptional := true, rejectedBefore := false }
+    exceptional := true, rejectedBefore := false, rulesOf1996 := false }
 
 /-- A reform with these facts and no other: referendumMatter, exceptional. -/
 def r418_referendumMatter_exceptional : Local :=
   { referendumMatter := true, unamendable := false,
-    exceptional := true, rejectedBefore := false }
+    exceptional := true, rejectedBefore := false, rulesOf1996 := false }
 
 /-- A reform with these facts and no other: rejectedBefore. -/
 def r418_rejectedBefore : Local :=
   { referendumMatter := false, unamendable := false,
-    exceptional := false, rejectedBefore := true }
+    exceptional := false, rejectedBefore := true, rulesOf1996 := false }
 
 /-- A reform with these facts and no other: referendumMatter, rejectedBefore. -/
 def r418_referendumMatter_rejectedBefore : Local :=
   { referendumMatter := true, unamendable := false,
-    exceptional := false, rejectedBefore := true }
+    exceptional := false, rejectedBefore := true, rulesOf1996 := false }
 
 /-- The day before the Constitution came into force is outside the cell. -/
 theorem r418_day_before_is_outside :
