@@ -11,7 +11,6 @@ commit = "a5113c7b44bfdc1231201c2e443890639816c2bf"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -74,3 +73,59 @@ jurisdiction = "CU"
 provision = "goc-2019-735-o60/articulo-103"
 version = "2019-07-13"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-103"
+version = "2019-04-10"
+found_by = "author"
+why = "It makes the Assembly the only legislature, on which the absence of an upper chamber rests; the reading rested on article 104."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+found_by = "author"
+why = "It makes the President the head of state, on which that field rests; the reading cited article 126 and not this one."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-206"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the register of electors to the law, which bears on the day of reckoning; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2007-ex32-decreto-ley-248/articulo-16"
+version = "2007-07-02"
+found_by = "author"
+why = "It keeps the register up to date at all times, which bears on the day of reckoning; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2007-ex32-decreto-ley-248/articulo-18"
+version = "2007-07-02"
+found_by = "author"
+why = "It takes requests to be entered until the day of the vote, which bears on the day of reckoning; the blind notes named it and the list did not."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2007-ex32-decreto-ley-248/disposicion-especial-unica"
+version = "2007-07-02"
+found_by = "reviewer"
+why = "It only changes the name of the register in article 109 of Ley 72 and others, and sets no age."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-78"
+version = "2019-07-13"
+found_by = "author"
+why = "It has the register enter at once whoever meets the requirements, which bears on the day of reckoning; the reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-104"
+version = "2019-07-13"
+found_by = "author"
+why = "It has an elector missing from the list checked at the polling station, which bears on the day of reckoning; the reading did not list it."
