@@ -59,23 +59,25 @@ theorem first_day_of_the_electoral_law :
       some (.determined { years := 16 } [c205, c104, e6, e7]) := by
   and_intros <;> rfl
 
-/-- The day before, the age is sixteen by the Constitution alone, and the day by which it must be
-reached waits for the rules on the register that the mirror does not hold. -/
+/-- The day before, the age is sixteen by the Constitution and the electoral law of 1992, and the
+voter must have reached it by the day of the vote too. -/
 theorem day_before_the_electoral_law :
     (cell.standard lastDayBefore).1 = "sixteen-for-deputies" ∧
     ((cell.standard lastDayBefore).2.map (·.lowerChamber)).value? =
-      some (.determined { years := 16 } [c205, c104]) ∧
+      some (.determined { years := 16 } [c205, c104, l5, l6]) ∧
     ((cell.standard lastDayBefore).2.map (·.reckoned)).value? =
-      some (.undetermined [register]) := by
+      some (.determined .onTheDay [l6, d10, d16, d18]) := by
   and_intros <;> rfl
 
-/-- The Constitution's first day is inside the cell: sixteen for the deputies, with one gap and no
-point left to a person. -/
+/-- The Constitution's first day is inside the cell: sixteen for the deputies, reached by the day of
+the vote, with nothing left open or to a person. -/
 theorem first_day_of_the_constitution :
     (cell.standard firstDay).1 = "sixteen-for-deputies" ∧
     ((cell.standard firstDay).2.map (·.lowerChamber)).value? =
-      some (.determined { years := 16 } [c205, c104]) ∧
-    blockersOf (cell.standard firstDay).2 = [register] ∧
+      some (.determined { years := 16 } [c205, c104, l5, l6]) ∧
+    ((cell.standard firstDay).2.map (·.reckoned)).value? =
+      some (.determined .onTheDay [l6, d10, d16, d18]) ∧
+    blockersOf (cell.standard firstDay).2 = [] ∧
     humanPoints (cell.standard firstDay).2 = [] := by
   and_intros <;> rfl
 
