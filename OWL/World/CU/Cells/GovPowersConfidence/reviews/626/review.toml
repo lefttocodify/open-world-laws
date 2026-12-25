@@ -281,4 +281,4 @@ language = "es"
 case = "r626_day_before_coverage"
 statement = "(cell.standard { year := 1992, month := 7, day := 12 }).1 = \"outside-coverage\""
 reason = "The mirror now holds the Decreto-Ley No. 67 of 1983, so the cell starts on 19 April 1983, and 12 July 1992 is inside it."
-pull_request = 0
+pull_request = 694
