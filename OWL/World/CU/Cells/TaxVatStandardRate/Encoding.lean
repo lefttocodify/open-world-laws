@@ -12,11 +12,11 @@ finance, whose rules the mirror does not hold, so the standard rate of those yea
 2027 no budget law is held.
 
 The exceptions are the sales to which the budget law of the year or Ley 113/2012 itself gives a
-rate, those on which the tax is not applied in 2013 or 2014, those through digital channels in
-2022 and 2023, those in foreign currency in 2025 and 2026, those not made to the population, and
-the self-employed under the simplified regime. Reduced rates and exemptions are left out by the
-topic, those of Ley 118/2014, on foreign investment, among them. The cell's date is the day of the
-sale.
+rate, those until 2020 to which no text gives one, those on which the tax is not applied in 2013 or
+2014, those through digital channels in 2022 and 2023, those in foreign currency in 2025 and 2026,
+those not made to the population, and the self-employed under the simplified regime. Reduced rates
+and exemptions are left out by the topic, those of Ley 118/2014, on foreign investment, among them.
+The cell's date is the day of the sale.
 -/
 
 namespace OWL.World.CU.Cells.TaxVatStandardRate
@@ -1038,6 +1038,14 @@ def regime2023 : Cite :=
       conformidad con lo establecido en la Ley 113 “Del Sistema Tributario” y lo que a tales \
       efectos se emita por el Ministro de Finanzas y Precios." }
 
+/-- Ley 113/2012, article 133, until 2020: the tax on sales reaches wholesale and retail. -/
+def scope2013 : Cite :=
+  { source := "CU", provision := "go-2012-o53-ley-113/articulo-133"
+    version := "2013-01-01", language := "es"
+    quote := "Se aplica a los bienes que se comercialicen en la red mayorista y minorista, sin \
+      perjuicio de la moneda en que se opere, en los términos y condiciones que en esta Ley y \
+      demás disposiciones complementarias se establezcan." }
+
 /-- Ley 113/2012, first transitional provision: the taxes on retail in convertible pesos and on
 wholesale apply gradually over five years. -/
 def stages : Cite :=
@@ -1087,6 +1095,26 @@ def coopTwo2015 : Blocker :=
     wholesale and names no kind of seller. By one reading the cooperative pays the 10 per cent \
     that the law gives it in an article of its own; by the other, it pays 2 per cent on \
     wholesale."
+
+/-- Until 2020, whether sales to which no text gives a rate are taxed, and at what rate. -/
+def unrated : Blocker :=
+  .human scope2013 "en los términos y condiciones que en esta Ley y demás disposiciones \
+    complementarias se establezcan"
+    "Ley 113/2012 has the tax on sales reach wholesale and retail in any money, and in article \
+    146 has the tax on services reach other services in the country, but neither it nor the \
+    budget law of the year gives a rate for these sales. Either they bear no tax in the year, or \
+    they are taxed and their rate is not stated."
+
+/-- What the minister may have set for those sales, until 2020. -/
+def unratedRules : Blocker :=
+  .gap "the rules of the Ministro de Finanzas y Precios that set, if any does, a rate for sales \
+    to which neither Ley 113/2012 nor the budget law of the year gives one, which the text mirror \
+    does not hold: for each day from 1 January 2013 to 31 December 2016, services in Cuban pesos \
+    by entities, among them those on which the budget laws keep earlier rules in force; for each \
+    day from 1 January 2013 to 31 December 2020, services in convertible pesos not provided to \
+    the population, and retail goods and services in freely convertible currency, by entities; \
+    and for each day from 1 January 2015 to 31 December 2020, goods sold wholesale by natural \
+    persons"
 
 /-- In 2014, sales in convertible pesos by an entity of none of the four bodies. -/
 def otherSeller2014 : Blocker :=
@@ -1423,7 +1451,7 @@ def coopTen2020 : Exception Local Answer :=
 bodies. -/
 def convertible2014 : Exception Local Answer :=
   { name := "convertible-pesos"
-    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
       of the ministry of tourism, of the office of the historian of Havana, of the business group \
       of the armed forces or of the PALCO group."
     basis := [group2014, term2014, convertibleGoods, convertibleServices, cateringRate]
@@ -1451,10 +1479,11 @@ def convertible2015 : Exception Local Answer :=
   { name := "convertible-pesos"
     summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
       of the ministry of tourism, of the office of the historian of Havana, of the business group \
-      of the armed forces or of the PALCO group."
+      of the armed forces or of the PALCO group, or by one that they attend to."
     basis := [group2015, term2015, convertibleGoods, convertibleServices, cateringRate]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+      !l.simplified && l.money == .convertible && !l.wholesale && (l.seller == .tourism ||
+        l.seller == .attended)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
         [group2015, term2015] }
@@ -1466,8 +1495,8 @@ def convertibleOther2015 : Exception Local Answer :=
       that is of none of the four bodies the budget law names."
     basis := [group2015, term2015, convertibleGoods, convertibleServices, cateringRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
-        !(l.seller == .person) && !(l.seller == .cooperative)
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism ||
+        l.seller == .attended) && !(l.seller == .person) && !(l.seller == .cooperative)
     outcome := fun _ _ =>
       .undetermined [otherSeller2015] }
 
@@ -1477,10 +1506,11 @@ def convertible2016 : Exception Local Answer :=
   { name := "convertible-pesos"
     summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
       of the ministry of tourism, of the office of the historian of Havana, of the business group \
-      of the armed forces or of the PALCO group."
+      of the armed forces or of the PALCO group, or by one that they attend to."
     basis := [group2016, term2016, convertibleGoods, convertibleServices, cateringRate]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+      !l.simplified && l.money == .convertible && !l.wholesale && (l.seller == .tourism ||
+        l.seller == .attended)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
         [group2016, term2016] }
@@ -1492,8 +1522,8 @@ def convertibleOther2016 : Exception Local Answer :=
       that is of none of the four bodies the budget law names."
     basis := [group2016, term2016, convertibleGoods, convertibleServices, cateringRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
-        !(l.seller == .person) && !(l.seller == .cooperative)
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism ||
+        l.seller == .attended) && !(l.seller == .person) && !(l.seller == .cooperative)
     outcome := fun _ _ =>
       .undetermined [otherSeller2016] }
 
@@ -1503,10 +1533,11 @@ def convertible2017 : Exception Local Answer :=
   { name := "convertible-pesos"
     summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
       of the ministry of tourism, of the office of the historian of Havana, of the business group \
-      of the armed forces or of the PALCO group."
+      of the armed forces or of the PALCO group, or by one that they attend to."
     basis := [group2017, term2017, convertibleGoods, convertibleServices, cateringRate]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+      !l.simplified && l.money == .convertible && !l.wholesale && (l.seller == .tourism ||
+        l.seller == .attended)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
         [group2017, term2017] }
@@ -1519,9 +1550,9 @@ def convertibleOther2017 : Exception Local Answer :=
       commerce and catering groups."
     basis := [group2017, term2017, convertibleGoods, convertibleServices, cateringRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
-        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
-        l.supply == .catering)
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism ||
+        l.seller == .attended) && !(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce && l.supply == .catering)
     outcome := fun _ _ =>
       .undetermined [otherSeller2017] }
 
@@ -1531,10 +1562,11 @@ def convertible2018 : Exception Local Answer :=
   { name := "convertible-pesos"
     summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
       of the ministry of tourism, of the office of the historian of Havana, of the business group \
-      of the armed forces or of the PALCO group."
+      of the armed forces or of the PALCO group, or by one that they attend to."
     basis := [group2018, term2018, convertibleGoods, convertibleServices, cateringRate]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+      !l.simplified && l.money == .convertible && !l.wholesale && (l.seller == .tourism ||
+        l.seller == .attended)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
         [group2018, term2018] }
@@ -1547,9 +1579,9 @@ def convertibleOther2018 : Exception Local Answer :=
       commerce and catering groups."
     basis := [group2018, term2018, convertibleGoods, convertibleServices, cateringRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
-        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
-        l.supply == .catering)
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism ||
+        l.seller == .attended) && !(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce && l.supply == .catering)
     outcome := fun _ _ =>
       .undetermined [otherSeller2018] }
 
@@ -1559,10 +1591,11 @@ def convertible2019 : Exception Local Answer :=
   { name := "convertible-pesos"
     summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
       of the ministry of tourism, of the office of the historian of Havana, of the business group \
-      of the armed forces or of the PALCO group."
+      of the armed forces or of the PALCO group, or by one that they attend to."
     basis := [group2019, term2019, convertibleGoods, convertibleServices, cateringRate]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+      !l.simplified && l.money == .convertible && !l.wholesale && (l.seller == .tourism ||
+        l.seller == .attended)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
         [group2019, term2019] }
@@ -1575,9 +1608,9 @@ def convertibleOther2019 : Exception Local Answer :=
       commerce and catering groups."
     basis := [group2019, term2019, convertibleGoods, convertibleServices, cateringRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
-        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
-        l.supply == .catering)
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism ||
+        l.seller == .attended) && !(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce && l.supply == .catering)
     outcome := fun _ _ =>
       .undetermined [otherSeller2019] }
 
@@ -1587,10 +1620,11 @@ def convertible2020 : Exception Local Answer :=
   { name := "convertible-pesos"
     summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
       of the ministry of tourism, of the office of the historian of Havana, of the business group \
-      of the armed forces or of the PALCO group."
+      of the armed forces or of the PALCO group, or by one that they attend to."
     basis := [group2020, term2020, convertibleGoods, convertibleServices, cateringRate]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+      !l.simplified && l.money == .convertible && !l.wholesale && (l.seller == .tourism ||
+        l.seller == .attended)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
         [group2020, term2020] }
@@ -1603,9 +1637,9 @@ def convertibleOther2020 : Exception Local Answer :=
       commerce and catering groups."
     basis := [group2020, term2020, convertibleGoods, convertibleServices, cateringRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
-        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
-        l.supply == .catering)
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism ||
+        l.seller == .attended) && !(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce && l.supply == .catering)
     outcome := fun _ _ =>
       .undetermined [otherSeller2020] }
 
@@ -1629,7 +1663,8 @@ def wholesale2016 : Exception Local Answer :=
     basis := [bulk2016, term2016, wholesaleRate, salesTax]
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
-        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+        l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
+        l.seller == .small)
     outcome := fun _ _ =>
       .determined { rate := { num := 2, den := 100 } }
         [bulk2016, term2016, wholesaleRate] }
@@ -1643,7 +1678,7 @@ def wholesaleOther2016 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
-        || l.seller == .commerce || l.seller == .small))
+        || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
       .undetermined [otherBulk2016] }
 
@@ -1654,7 +1689,8 @@ def wholesale2017 : Exception Local Answer :=
     basis := [bulk2017, term2017, wholesaleRate, salesTax]
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
-        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+        l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
+        l.seller == .small)
     outcome := fun _ _ =>
       .determined { rate := { num := 2, den := 100 } }
         [bulk2017, term2017, wholesaleRate] }
@@ -1668,7 +1704,7 @@ def wholesaleOther2017 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
-        || l.seller == .commerce || l.seller == .small))
+        || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
       .undetermined [otherBulk2017] }
 
@@ -1679,7 +1715,8 @@ def wholesale2018 : Exception Local Answer :=
     basis := [bulk2018, term2018, wholesaleRate, salesTax]
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
-        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+        l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
+        l.seller == .small)
     outcome := fun _ _ =>
       .determined { rate := { num := 2, den := 100 } }
         [bulk2018, term2018, wholesaleRate] }
@@ -1693,7 +1730,7 @@ def wholesaleOther2018 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
-        || l.seller == .commerce || l.seller == .small))
+        || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
       .undetermined [otherBulk2018] }
 
@@ -1704,7 +1741,8 @@ def wholesale2019 : Exception Local Answer :=
     basis := [bulk2019, term2019, wholesaleRate, salesTax]
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
-        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+        l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
+        l.seller == .small)
     outcome := fun _ _ =>
       .determined { rate := { num := 2, den := 100 } }
         [bulk2019, term2019, wholesaleRate] }
@@ -1718,7 +1756,7 @@ def wholesaleOther2019 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
-        || l.seller == .commerce || l.seller == .small))
+        || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
       .undetermined [otherBulk2019] }
 
@@ -1729,7 +1767,8 @@ def wholesale2020 : Exception Local Answer :=
     basis := [bulk2020, term2020, wholesaleRate, salesTax]
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
-        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+        l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
+        l.seller == .small)
     outcome := fun _ _ =>
       .determined { rate := { num := 2, den := 100 } }
         [bulk2020, term2020, wholesaleRate] }
@@ -1743,7 +1782,7 @@ def wholesaleOther2020 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
-        || l.seller == .commerce || l.seller == .small))
+        || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
       .undetermined [otherBulk2020] }
 
@@ -2011,6 +2050,127 @@ def lawOrMinister2020 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [overTen] }
 
+/-- In 2013, the sales to which no text gives a rate. -/
+def noRate2013 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in Cuban pesos by an entity, or one in convertible pesos not \
+      provided to the population; a service in freely convertible currency by an entity; or \
+      retail in that currency by an entity other than a cooperative."
+    basis := [scope2013, salesTax, servicesTax, minrules2013, term2013, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && (!(l.seller == .person) && ((l.supply == .service &&
+        !(l.money == .convertible && !l.wholesale)) || (l.supply == .goods && !l.wholesale &&
+        l.money == .foreign && !(l.seller == .cooperative))))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
+/-- In 2014, the sales to which no text gives a rate. -/
+def noRate2014 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in Cuban pesos by an entity, or one in convertible pesos not \
+      provided to the population; a sale in freely convertible currency by an entity."
+    basis := [scope2013, salesTax, servicesTax, minrules2014, term2014, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        ((l.supply == .service && !(l.money == .convertible && !l.wholesale)) ||
+        (l.supply == .goods && !l.wholesale && l.money == .foreign)))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
+/-- In 2015, the sales to which no text gives a rate. -/
+def noRate2015 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in Cuban pesos by an entity, or one in convertible pesos not \
+      provided to the population; a sale in freely convertible currency by an entity; or \
+      wholesale by a natural person."
+    basis := [scope2013, salesTax, servicesTax, minrules2015, term2015, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
+        ((l.supply == .service && !(l.money == .convertible && !l.wholesale)) ||
+        (l.supply == .goods && !l.wholesale && l.money == .foreign))) || (l.seller == .person &&
+        l.supply == .goods && l.wholesale))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
+/-- In 2016, the sales to which no text gives a rate. -/
+def noRate2016 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in Cuban pesos by an entity, or one in convertible pesos not \
+      provided to the population; a sale in freely convertible currency by an entity; or \
+      wholesale by a natural person."
+    basis := [scope2013, salesTax, servicesTax, minrules2016, term2016, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
+        ((l.supply == .service && !(l.money == .convertible && !l.wholesale)) ||
+        (l.supply == .goods && !l.wholesale && l.money == .foreign))) || (l.seller == .person &&
+        l.supply == .goods && l.wholesale))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
+/-- In 2017, the sales to which no text gives a rate. -/
+def noRate2017 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in convertible pesos by an entity, not provided to the population; \
+      a sale in freely convertible currency by an entity; or wholesale by a natural person."
+    basis := [scope2013, salesTax, servicesTax, minrules2017, term2017, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
+        ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
+        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && l.supply == .goods && l.wholesale))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
+/-- In 2018, the sales to which no text gives a rate. -/
+def noRate2018 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in convertible pesos by an entity, not provided to the population; \
+      a sale in freely convertible currency by an entity; or wholesale by a natural person."
+    basis := [scope2013, salesTax, servicesTax, minrules2018, term2018, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
+        ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
+        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && l.supply == .goods && l.wholesale))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
+/-- In 2019, the sales to which no text gives a rate. -/
+def noRate2019 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in convertible pesos by an entity, not provided to the population; \
+      a sale in freely convertible currency by an entity; or wholesale by a natural person."
+    basis := [scope2013, salesTax, servicesTax, minrules2019, term2019, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
+        ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
+        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && l.supply == .goods && l.wholesale))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
+/-- In 2020, the sales to which no text gives a rate. -/
+def noRate2020 : Exception Local Answer :=
+  { name := "no-rate-in-the-text"
+    summary := "A sale to which neither the budget law nor Ley 113/2012 gives a rate, or sends to \
+      the minister: a service in convertible pesos by an entity, not provided to the population; \
+      a sale in freely convertible currency by an entity; or wholesale by a natural person."
+    basis := [scope2013, salesTax, servicesTax, minrules2020, term2020, gradual, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
+        ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
+        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && l.supply == .goods && l.wholesale))
+    outcome := fun _ _ =>
+      .undetermined [unrated, unratedRules] }
+
 /-- In 2022, sales through digital channels: the budget law leaves the rate to the minister, up to
 10 per cent. -/
 def digitalIn2022 : Exception Local Answer :=
@@ -2215,13 +2375,12 @@ def in2013 : Rule Local Answer :=
                  stop := some { year := 2013, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person."
         basis := [salesTax, servicesTax, force2013, kept, sold2013, minister2013,
             minrules2013, term2013, gradual, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
-    exceptions := [quotaEarly, suspend2013, coopTwoRules2013, coopTen2013, lawTen2013] }
+    exceptions := [quotaEarly, suspend2013, coopTwoRules2013, coopTen2013, lawTen2013, noRate2013] }
 
 /-- In 2014, the year of Ley 117/2013: the rates in Cuban pesos are the minister's. -/
 def in2014 : Rule Local Answer :=
@@ -2229,14 +2388,13 @@ def in2014 : Rule Local Answer :=
                  stop := some { year := 2014, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person."
         basis := [salesTax, servicesTax, minister2014, minrules2014, term2014, gradual,
             onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
     exceptions := [quotaEarly, suspend2014, coopTwoRules2014, coopTen2014, convertible2014,
-      convertibleOther2014, lawTen2014] }
+      convertibleOther2014, lawTen2014, noRate2014] }
 
 /-- In 2015, the year of Ley 119/2014: the rates in Cuban pesos are the minister's. -/
 def in2015 : Rule Local Answer :=
@@ -2244,14 +2402,13 @@ def in2015 : Rule Local Answer :=
                  stop := some { year := 2015, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person."
         basis := [salesTax, servicesTax, sold2015, minister2015, minrules2015, term2015,
             gradual, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
     exceptions := [quotaEarly, coopTwoRules2015, coopTen2015, convertible2015, convertibleOther2015,
-      wholesale2015, lawTen2015, lawOrMinister2015] }
+      wholesale2015, lawTen2015, lawOrMinister2015, noRate2015] }
 
 /-- In 2016, the year of Ley 120/2015: the rates in Cuban pesos are the minister's. -/
 def in2016 : Rule Local Answer :=
@@ -2259,14 +2416,13 @@ def in2016 : Rule Local Answer :=
                  stop := some { year := 2016, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person."
         basis := [salesTax, servicesTax, sold2016, minister2016, minrules2016, term2016,
             gradual, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
     exceptions := [quotaEarly, coopTen2016, convertible2016, convertibleOther2016, wholesale2016,
-      wholesaleOther2016, lawTen2016, lawOrMinister2016] }
+      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016] }
 
 /-- In 2017, the year of Ley 122/2016: the rates in Cuban pesos are the minister's. -/
 def in2017 : Rule Local Answer :=
@@ -2274,14 +2430,14 @@ def in2017 : Rule Local Answer :=
                  stop := some { year := 2017, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
+          Cuban pesos."
         basis := [salesTax, servicesTax, sold2017, minister2017, minrules2017, term2017,
             gradual, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
     exceptions := [quotaEarly, coopTen2017, convertible2017, convertibleOther2017, wholesale2017,
-      wholesaleOther2017, gastronomic2017, lawTen2017, lawOrMinister2017] }
+      wholesaleOther2017, gastronomic2017, lawTen2017, lawOrMinister2017, noRate2017] }
 
 /-- In 2018, the year of Ley 125/2017: the rates in Cuban pesos are the minister's. -/
 def in2018 : Rule Local Answer :=
@@ -2289,14 +2445,14 @@ def in2018 : Rule Local Answer :=
                  stop := some { year := 2018, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
+          Cuban pesos."
         basis := [salesTax, servicesTax, sold2018, minister2018, minrules2018, term2018,
             gradual, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
     exceptions := [quotaEarly, coopTen2018, convertible2018, convertibleOther2018, wholesale2018,
-      wholesaleOther2018, gastronomic2018, lawTen2018, lawOrMinister2018] }
+      wholesaleOther2018, gastronomic2018, lawTen2018, lawOrMinister2018, noRate2018] }
 
 /-- In 2019, the year of Ley 126/2018: the rates in Cuban pesos are the minister's. -/
 def in2019 : Rule Local Answer :=
@@ -2304,14 +2460,14 @@ def in2019 : Rule Local Answer :=
                  stop := some { year := 2019, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
+          Cuban pesos."
         basis := [salesTax, servicesTax, sold2019, minister2019, minrules2019, term2019,
             gradual, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
     exceptions := [quotaEarly, coopTen2019, convertible2019, convertibleOther2019, wholesale2019,
-      wholesaleOther2019, gastronomic2019, lawTen2019, lawOrMinister2019] }
+      wholesaleOther2019, gastronomic2019, lawTen2019, lawOrMinister2019, noRate2019] }
 
 /-- In 2020, the year of Ley 130/2019: the rates in Cuban pesos are the minister's. -/
 def in2020 : Rule Local Answer :=
@@ -2319,14 +2475,14 @@ def in2020 : Rule Local Answer :=
                  stop := some { year := 2020, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which neither the budget law nor Ley 113/2012 gives a rate."
+        summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
+          Cuban pesos."
         basis := [salesTax, servicesTax, sold2020, minister2020, minrules2020, term2020,
             gradual, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [ministerial] }
     exceptions := [quotaEarly, coopTen2020, convertible2020, convertibleOther2020, wholesale2020,
-      wholesaleOther2020, gastronomic2020, lawTen2020, lawOrMinister2020] }
+      wholesaleOther2020, gastronomic2020, lawTen2020, lawOrMinister2020, noRate2020] }
 
 /-- From 1 January to 17 September 2021, in the year of Ley 137/2020: 10 per cent. -/
 def early2021 : Rule Local Answer :=

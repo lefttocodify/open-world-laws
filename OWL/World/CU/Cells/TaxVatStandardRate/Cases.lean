@@ -196,6 +196,16 @@ def tourismShop : Local :=
   { seller := .tourism, supply := .goods, money := .convertible, wholesale := false,
     direct := false, digital := false, simplified := false }
 
+/-- Goods sold retail in convertible pesos by a company that the four bodies only attend to. -/
+def attendedShop : Local :=
+  { seller := .attended, supply := .goods, money := .convertible, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- A service of a company in convertible pesos, not provided to the population. -/
+def convertibleBulk : Local :=
+  { seller := .company, supply := .service, money := .convertible, wholesale := true,
+    direct := false, digital := false, simplified := false }
+
 /-- Catering in convertible pesos by a company of the four bodies. -/
 def tourismCatering : Local :=
   { seller := .tourism, supply := .catering, money := .convertible, wholesale := false,
@@ -287,7 +297,7 @@ theorem standard_sale_in_2013 :
     (cell.standard june2013).1 = "rate-of-the-minister" ∧
     (cell.standard june2013).2 =
       .undetermined [ministerial] ∧
-    (cell.fire june2013 service).1 = "rate-of-the-minister" := by
+    (cell.fire june2013 service).1 = "no-rate-in-the-text" := by
   and_intros <;> rfl
 
 /-- The standard sale in 2014: the rates of retail in Cuban pesos are the minister's. -/
@@ -295,7 +305,7 @@ theorem standard_sale_in_2014 :
     (cell.standard june2014).1 = "rate-of-the-minister" ∧
     (cell.standard june2014).2 =
       .undetermined [ministerial] ∧
-    (cell.fire june2014 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2014 service).1 = "no-rate-in-the-text" ∧
     (cell.fire june2014 tourismPesos).1 = "rate-of-the-minister" := by
   and_intros <;> rfl
 
@@ -304,7 +314,7 @@ theorem standard_sale_in_2015 :
     (cell.standard june2015).1 = "rate-of-the-minister" ∧
     (cell.standard june2015).2 =
       .undetermined [ministerial] ∧
-    (cell.fire june2015 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2015 service).1 = "no-rate-in-the-text" ∧
     (cell.fire june2015 tourismPesos).1 = "rate-of-the-minister" := by
   and_intros <;> rfl
 
@@ -313,7 +323,7 @@ theorem standard_sale_in_2016 :
     (cell.standard june2016).1 = "rate-of-the-minister" ∧
     (cell.standard june2016).2 =
       .undetermined [ministerial] ∧
-    (cell.fire june2016 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2016 service).1 = "no-rate-in-the-text" ∧
     (cell.fire june2016 tourismPesos).1 = "rate-of-the-minister" := by
   and_intros <;> rfl
 
@@ -572,7 +582,7 @@ theorem cooperatives_in_2013 :
     (cell.fire june2013 coopShop).1 = "cooperative" ∧
     (cell.fire june2013 coopShop).2.value? =
       some { rate := { num := 10, den := 100 } } ∧
-    (cell.fire june2013 coopWork).1 = "rate-of-the-minister" ∧
+    (cell.fire june2013 coopWork).1 = "no-rate-in-the-text" ∧
     (cell.fire june2013 coopCatering).1 = "rate-in-ley-113" := by
   and_intros <;> rfl
 
@@ -664,7 +674,8 @@ theorem convertible_pesos_in_2014 :
     (cell.fire june2014 convertibleShop).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2014 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2014 convertibleShop).2 =
-      .undetermined [otherSeller2014] := by
+      .undetermined [otherSeller2014] ∧
+    (cell.fire june2014 attendedShop).1 = "convertible-pesos-other-seller" := by
   and_intros <;> rfl
 
 /-- Convertible pesos in 2015: 10 per cent for the companies of four bodies, and an open point for
@@ -677,7 +688,8 @@ theorem convertible_pesos_in_2015 :
     (cell.fire june2015 convertibleShop).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2015 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2015 convertibleShop).2 =
-      .undetermined [otherSeller2015] := by
+      .undetermined [otherSeller2015] ∧
+    (cell.fire june2015 attendedShop).1 = "convertible-pesos" := by
   and_intros <;> rfl
 
 /-- Convertible pesos in 2016: 10 per cent for the companies of four bodies, and an open point for
@@ -690,7 +702,8 @@ theorem convertible_pesos_in_2016 :
     (cell.fire june2016 convertibleShop).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2016 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2016 convertibleShop).2 =
-      .undetermined [otherSeller2016] := by
+      .undetermined [otherSeller2016] ∧
+    (cell.fire june2016 attendedShop).1 = "convertible-pesos" := by
   and_intros <;> rfl
 
 /-- Convertible pesos in 2017: 10 per cent for the companies of four bodies, and an open point for
@@ -703,7 +716,8 @@ theorem convertible_pesos_in_2017 :
     (cell.fire june2017 convertibleShop).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2017 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2017 convertibleShop).2 =
-      .undetermined [otherSeller2017] := by
+      .undetermined [otherSeller2017] ∧
+    (cell.fire june2017 attendedShop).1 = "convertible-pesos" := by
   and_intros <;> rfl
 
 /-- Convertible pesos in 2018: 10 per cent for the companies of four bodies, and an open point for
@@ -716,7 +730,8 @@ theorem convertible_pesos_in_2018 :
     (cell.fire june2018 convertibleShop).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2018 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2018 convertibleShop).2 =
-      .undetermined [otherSeller2018] := by
+      .undetermined [otherSeller2018] ∧
+    (cell.fire june2018 attendedShop).1 = "convertible-pesos" := by
   and_intros <;> rfl
 
 /-- Convertible pesos in 2019: 10 per cent for the companies of four bodies, and an open point for
@@ -729,7 +744,8 @@ theorem convertible_pesos_in_2019 :
     (cell.fire june2019 convertibleShop).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2019 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2019 convertibleShop).2 =
-      .undetermined [otherSeller2019] := by
+      .undetermined [otherSeller2019] ∧
+    (cell.fire june2019 attendedShop).1 = "convertible-pesos" := by
   and_intros <;> rfl
 
 /-- Convertible pesos in 2020: 10 per cent for the companies of four bodies, and an open point for
@@ -742,7 +758,8 @@ theorem convertible_pesos_in_2020 :
     (cell.fire june2020 convertibleShop).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2020 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2020 convertibleShop).2 =
-      .undetermined [otherSeller2020] := by
+      .undetermined [otherSeller2020] ∧
+    (cell.fire june2020 attendedShop).1 = "convertible-pesos" := by
   and_intros <;> rfl
 
 /-- Wholesale in 2015: 2 per cent. -/
@@ -754,7 +771,7 @@ theorem wholesale_in_2015 :
     (cell.fire june2015 assocBulk).1 = "wholesale" ∧
     (cell.fire june2015 assocBulk).2.value? =
       some { rate := { num := 2, den := 100 } } ∧
-    (cell.fire june2015 personBulk).1 = "rate-of-the-minister" := by
+    (cell.fire june2015 personBulk).1 = "no-rate-in-the-text" := by
   and_intros <;> rfl
 
 /-- Wholesale in 2016: 2 per cent where a company sells for immediate final consumption. -/
@@ -766,7 +783,7 @@ theorem wholesale_in_2016 :
     (cell.fire june2016 assocBulk).1 = "wholesale-other-sale" ∧
     (cell.fire june2016 bulk).2 =
       .undetermined [otherBulk2016] ∧
-    (cell.fire june2016 personBulk).1 = "rate-of-the-minister" := by
+    (cell.fire june2016 personBulk).1 = "no-rate-in-the-text" := by
   and_intros <;> rfl
 
 /-- Wholesale in 2017: 2 per cent where a company sells for immediate final consumption. -/
@@ -778,7 +795,7 @@ theorem wholesale_in_2017 :
     (cell.fire june2017 assocBulk).1 = "wholesale-other-sale" ∧
     (cell.fire june2017 bulk).2 =
       .undetermined [otherBulk2017] ∧
-    (cell.fire june2017 personBulk).1 = "rate-of-the-minister" := by
+    (cell.fire june2017 personBulk).1 = "no-rate-in-the-text" := by
   and_intros <;> rfl
 
 /-- Wholesale in 2018: 2 per cent where a company sells for immediate final consumption. -/
@@ -790,7 +807,7 @@ theorem wholesale_in_2018 :
     (cell.fire june2018 assocBulk).1 = "wholesale-other-sale" ∧
     (cell.fire june2018 bulk).2 =
       .undetermined [otherBulk2018] ∧
-    (cell.fire june2018 personBulk).1 = "rate-of-the-minister" := by
+    (cell.fire june2018 personBulk).1 = "no-rate-in-the-text" := by
   and_intros <;> rfl
 
 /-- Wholesale in 2019: 2 per cent where a company sells for immediate final consumption. -/
@@ -802,7 +819,7 @@ theorem wholesale_in_2019 :
     (cell.fire june2019 assocBulk).1 = "wholesale-other-sale" ∧
     (cell.fire june2019 bulk).2 =
       .undetermined [otherBulk2019] ∧
-    (cell.fire june2019 personBulk).1 = "rate-of-the-minister" := by
+    (cell.fire june2019 personBulk).1 = "no-rate-in-the-text" := by
   and_intros <;> rfl
 
 /-- Wholesale in 2020: 2 per cent where a company sells for immediate final consumption. -/
@@ -814,7 +831,7 @@ theorem wholesale_in_2020 :
     (cell.fire june2020 assocBulk).1 = "wholesale-other-sale" ∧
     (cell.fire june2020 bulk).2 =
       .undetermined [otherBulk2020] ∧
-    (cell.fire june2020 personBulk).1 = "rate-of-the-minister" := by
+    (cell.fire june2020 personBulk).1 = "no-rate-in-the-text" := by
   and_intros <;> rfl
 
 /-- The 10 per cent of Ley 113/2012 in 2013. -/
@@ -949,6 +966,93 @@ theorem rates_of_ley_113_in_2020 :
       some { rate := { num := 25, den := 100 } } ∧
     (cell.fire june2020 groupConvertible).1 = "catering-of-commerce-groups" ∧
     (cell.fire june2020 groupShop).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- In 2013 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2013 :
+    (cell.fire june2013 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2013 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2013 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2013 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- In 2014 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2014 :
+    (cell.fire june2014 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2014 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2014 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2014 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- In 2015 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2015 :
+    (cell.fire june2015 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2015 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2015 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2015 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- In 2016 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2016 :
+    (cell.fire june2016 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2016 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2016 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2016 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- In 2017 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2017 :
+    (cell.fire june2017 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2017 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2017 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2017 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- In 2018 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2018 :
+    (cell.fire june2018 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2018 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2018 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2018 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- In 2019 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2019 :
+    (cell.fire june2019 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2019 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2019 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2019 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- In 2020 no text gives these sales a rate. -/
+theorem sales_with_no_rate_in_2020 :
+    (cell.fire june2020 convertibleBulk).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2020 foreignShop).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2020 foreignService).1 = "no-rate-in-the-text" ∧
+    (cell.fire june2020 foreignShop).2 =
+      .undetermined [unrated, unratedRules] := by
+  and_intros <;> rfl
+
+/-- From 1 January 2017 the budget law sends services in Cuban pesos to the minister. -/
+theorem services_in_pesos_from_2017 :
+    (cell.fire { year := 2016, month := 12, day := 31 } service).1 =
+      "no-rate-in-the-text" ∧
+    (cell.fire { year := 2017, month := 1, day := 1 } service).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- From 1 January 2015 the 10 per cent reaches the companies that the four bodies attend to. -/
+theorem companies_attended_to_from_2015 :
+    (cell.fire { year := 2014, month := 12, day := 31 } attendedShop).1 =
+      "convertible-pesos-other-seller" ∧
+    (cell.fire { year := 2015, month := 1, day := 1 } attendedShop).1 =
+      "convertible-pesos" := by
   and_intros <;> rfl
 
 /-- On a day of 2021, these sellers and sales have the same 10 per cent. -/
