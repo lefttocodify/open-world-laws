@@ -61,7 +61,8 @@ structure Local where
   42.6 and 48; Ley No. 140/2021, article 68.2). -/
   direct : Bool
   /-- Whether the choice falls between two sessions of the National Assembly, so that the Consejo de
-  Estado makes it (Constitution, article 122 k). -/
+  Estado makes it (Constitution, article 122 k). Until 9 April 2019 whether that council may make it
+  is left to a person (Constitution of 1976, articles 89 and 90). -/
   recess : Bool
   /-- Whether an exceptional situation, or from 10 April 2019 one of disaster too, lasts in the
   country (Ley No. 75/1994, article 13; Constitution, article 218). -/
