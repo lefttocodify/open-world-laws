@@ -1,7 +1,8 @@
-# Cuba's selection of the legislature cell. Ley 72/1992, the Ley Electoral, articles 14, 125 and 153
-# and two of its closing provisions; the Reglamento of the National Assembly of 1996, article 2; the
-# Constitution of 2019, articles 103, 104, 209 and 210 and its first special provision; and Ley
-# 127/2019, the Ley Electoral, articles 21, 211 and 232.
+# Cuba's selection of the legislature cell. The Constitution of 1976, articles 70, 71 and 136 as
+# printed since 1992; Ley 72/1992, the Ley Electoral, articles 14, 125 and 153 and two of its closing
+# provisions; Ley 110/2010, article 1 and its first transitional provision; the Constitution of 2019,
+# articles 103, 104, 209 and 210 and its first special provision; and Ley 127/2019, the Ley
+# Electoral, articles 21, 211 and 232.
 schema = "cell-toml/1"
 id = "CU:gov.legislature.selection"
 topic = "gov.legislature.selection"

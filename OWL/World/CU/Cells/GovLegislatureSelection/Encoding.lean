@@ -6,12 +6,12 @@ import OWL.World.CU.Cells.GovLegislatureSelection.Local
 The voters of each municipality elect the deputies of the Asamblea Nacional del Poder Popular, by
 article 14 of Ley 72/1992 from 2 November 1992 and by article 21 of Ley 127/2019 from 13 July 2019.
 Article 104 of the Constitution of 2019 says so too. Both laws count the deputies by the inhabitants
-of each municipality, and no text in the mirror gives which municipalities there are, or their
-inhabitants, so the number of seats is undetermined.
+of each municipality. Ley 110/2010, from 2 September 2010, gives their number and lists those of
+five provinces. No text in the mirror gives the others, or the inhabitants of any, so the number of
+seats is undetermined.
 
-There is no upper chamber. Article 2 of the Assembly's rules of 1996 and article 103 of the
-Constitution of 2019 make the Assembly the only body that makes laws. Before those rules the point
-waits for the Constitution of 1976, which the text mirror does not hold.
+There is no upper chamber. Article 70 of the Constitution of 1976, as printed since 1992, and
+article 103 of the Constitution of 2019 make the Assembly the only body that makes laws.
 
 Three classes have branches of their own: an Assembly in which the municipal delegates have filled
 a vacant seat, the Assembly that was in office when Ley 72/1992 came into force, and the IX
@@ -71,14 +71,46 @@ def efinal : Cite :=
     quote := "Se deroga la Ley No. 37 de 15 de agosto de 1982, con excepción de los Capítulos I, \
       II, III, IV, V, VI y VII del Título VII" }
 
-/-- The Assembly's rules of 1996, article 2: the Assembly alone makes laws, and is made up of
-deputies whom the voters elect. -/
-def r2 : Cite :=
-  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-2", version := "1996-12-27"
-    language := "es"
-    quote := "es el único órgano con potestad constituyente y legislativa en la República. Se \
-      compone de diputados elegidos por el voto libre, directo y secreto de los electores, en la \
-      proporción y según el procedimiento que determina la Ley." }
+/-- Constitution of 1976, article 70 of the print since 1992: the Assembly alone has the power to
+make laws. -/
+def k70 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-68"
+    version := "1992-07-13", language := "es"
+    quote := "La Asamblea Nacional del Poder Popular es el único órgano con potestad \
+      constituyente y legislativa en la República." }
+
+/-- Constitution of 1976, article 71 of the print since 1992: the voters elect the deputies who make
+up the Assembly. -/
+def k71 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-69"
+    version := "1992-07-13", language := "es"
+    quote := "La Asamblea Nacional del Poder Popular se compone de diputados elegidos por el voto \
+      libre, directo y secreto de los electores, en la proporción y según el procedimiento que \
+      determina la ley." }
+
+/-- Constitution of 1976, article 136 of the print since 1992, second paragraph: the law says how a
+vacant seat is filled. -/
+def k136 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-140"
+    version := "1992-07-13", language := "es"
+    quote := "De no concurrir esta circunstancia, o en los demás casos de plazas vacantes, la ley \
+      regula la forma en que se procederá." }
+
+/-- Ley 110/2010, article 1, which rewrites article 1 of Ley 1304/1976: how many municipalities
+there are. -/
+def n1 : Cite :=
+  { source := "CU", provision := "go-2010-ex23-ley-110/articulo-1"
+    version := "2010-09-02", language := "es"
+    quote := "se divide en quince provincias y en ciento sesenta y ocho municipios, incluyendo el \
+      municipio especial Isla de la Juventud" }
+
+/-- Ley 110/2010, first transitional provision: the new division is fully in force only later. -/
+def nt1 : Cite :=
+  { source := "CU", provision := "go-2010-ex23-ley-110/disposicion-transitoria-primera"
+    version := "2010-09-02", language := "es"
+    quote := "La división político-administrativa que se establece por la presente Ley entra \
+      plenamente en vigor una vez que queden instaurados los órganos provinciales del Poder \
+      Popular en el caso de las provincias de Mayabeque y Artemisa que se constituyen" }
 
 /-- Constitution, article 103: the Assembly alone has the power to make laws. -/
 def c103 : Cite :=
@@ -158,26 +190,38 @@ def l232 : Cite :=
       correspondiente, constituidos en Colegio Electoral, elijan a otro diputado para cubrir el \
       cargo" }
 
-/-- Until the rules of 1996: whether there was a second chamber. -/
-def former : Blocker :=
-  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
-    which the first final provision of the Constitution repeals, so far as it was in force from 2 \
-    November 1992 to 26 December 1996, and which the text mirror does not hold: whether the \
-    legislature had a chamber besides the Asamblea Nacional del Poder Popular, and how its members \
-    were chosen"
-
 /-- The law under which the deputies in office on 2 November 1992 were elected. -/
 def earlier : Blocker :=
   .gap "the Ley No. 37 of 15 August 1982, 'Ley Electoral', which the sole final provision of Ley \
-    72/1992 repeals but for seven chapters of its Title VII, and the Constitution of 24 February \
-    1976, so far as each was in force when the deputies in office on 2 November 1992 were elected, \
-    and which the text mirror does not hold: who elected those deputies, and how many they were"
+    72/1992 repeals but for seven chapters of its Title VII, and the wording before 13 July 1992 \
+    of the article of the Constitution of 24 February 1976 on who makes up the Asamblea Nacional \
+    del Poder Popular, article 71 as printed since that day, so far as each was in force when the \
+    deputies in office on 2 November 1992 were elected, and which the text mirror does not hold: \
+    who elected those deputies, and how many they were"
 
-/-- Under Ley 72/1992: which municipalities there were. -/
+/-- Under Ley 72/1992, before Ley 110/2010: which municipalities there were. -/
 def divisions : Blocker :=
-  .gap "the law that fixes the number, limits and names of the municipalities, so far as it was in \
-    force on each day from 2 November 1992 to 12 July 2019, and which the text mirror does not \
-    hold: article 14 of Ley 72/1992 counts the deputies municipality by municipality"
+  .gap "the Ley No. 1304 of 3 July 1976, on the political and administrative division, so far as \
+    it was in force on each day from 2 November 1992 to 1 September 2010, and which the text \
+    mirror does not hold: which municipalities there were, since article 14 of Ley 72/1992 counts \
+    the deputies municipality by municipality"
+
+/-- Under Ley 72/1992, since Ley 110/2010: which municipalities there were in the other provinces.
+-/
+def divisions2010 : Blocker :=
+  .gap "the articles of the Ley No. 1304 of 3 July 1976 that list the municipalities of the \
+    provinces other than Pinar del Río, La Habana, Artemisa, Mayabeque and Matanzas, so far as \
+    they were in force on each day from 2 September 2010 to 12 July 2019, and those that list the \
+    municipalities before Ley 110/2010, so far as they still applied, which the text mirror does \
+    not hold: Ley 110/2010 lists the municipalities of those five provinces alone, and article 14 \
+    of Ley 72/1992 counts the deputies municipality by municipality"
+
+/-- Since Ley 110/2010: whether its division was already fully in force. -/
+def fullEffect : Blocker :=
+  .fact "whether the division into 168 municipalities of Ley 110/2010 is already fully in force on \
+    the day, since its first transitional provision puts that off until the provincial bodies of \
+    Artemisa and Mayabeque are set up and the territories that it moves are reordered, on a day \
+    that no text read names"
 
 /-- Under Ley 72/1992: the population of each municipality. -/
 def population : Blocker :=
@@ -185,11 +229,14 @@ def population : Blocker :=
     it one deputy for each 20,000 and one for a fraction above 10,000, and two where it has \
     30,000 or fewer"
 
-/-- From Ley 127/2019: which municipalities there are. -/
+/-- From Ley 127/2019: which municipalities there are in the other provinces. -/
 def municipalities : Blocker :=
-  .gap "the law that fixes the number, limits and names of the municipalities, under article 166 \
-    of the Constitution, for each day from 13 July 2019, and which the text mirror does not \
-    hold: article 21 of Ley 127/2019 counts the deputies municipality by municipality"
+  .gap "the articles of the Ley No. 1304 of 3 July 1976 that list the municipalities of the \
+    provinces other than Pinar del Río, La Habana, Artemisa, Mayabeque and Matanzas, or of the law \
+    that took its place under article 166 of the Constitution, for each day from 13 July 2019, \
+    which the text mirror does not hold: Ley 110/2010 lists the municipalities of those five \
+    provinces alone, and article 21 of Ley 127/2019 counts the deputies municipality by \
+    municipality"
 
 /-- From Ley 127/2019: the population of each municipality. -/
 def inhabitants : Blocker :=
@@ -203,101 +250,113 @@ def filled : Blocker :=
     the municipal delegates, constituted as an electoral college, fill, which are then not seats \
     that the voters filled"
 
-/-- No text in the mirror says whether there was a second chamber before the rules of 1996. -/
-def unread : Outcome (List Seats) :=
-  .undetermined [former]
-
-/-- No second chamber, under the Assembly's rules of 1996. -/
-def single1996 : Outcome (List Seats) :=
+/-- No second chamber, under the Constitution of 1976. -/
+def single1992 : Outcome (List Seats) :=
   .notApplicable "The Asamblea Nacional del Poder Popular is the only body with legislative power, \
-    and has a single chamber, made up of deputies." [r2]
+    and has a single chamber, made up of deputies." [k70, k71]
 
 /-- No second chamber, under the Constitution of 2019. -/
 def single : Outcome (List Seats) :=
   .notApplicable "The Asamblea Nacional del Poder Popular is the only body with legislative power, \
     and has a single chamber, made up of deputies." [c103, c104]
 
-/-- Every deputy elected by the voters, counted by Ley 72/1992. -/
+/-- Every deputy elected by the voters, counted by Ley 72/1992 before Ley 110/2010. -/
 def voters1992 : List Seats :=
   [{ seats := .undetermined [divisions, population], selection := .direct }]
 
-/-- The deputies counted by Ley 72/1992, some of them elected by the municipal delegates. -/
+/-- The deputies counted by Ley 72/1992 before Ley 110/2010, some of them elected by the municipal
+delegates. -/
 def mixed1992 : List Seats :=
   [{ seats := .undetermined [divisions, population, filled], selection := .direct },
     { seats := .undetermined [filled], selection := .indirect .electoralCollege }]
 
+/-- Every deputy elected by the voters, counted by Ley 72/1992 since Ley 110/2010. -/
+def voters2010 : List Seats :=
+  [{ seats := .undetermined [divisions2010, fullEffect, population], selection := .direct }]
+
+/-- The deputies counted by Ley 72/1992 since Ley 110/2010, some of them elected by the municipal
+delegates. -/
+def mixed2010 : List Seats :=
+  [{ seats := .undetermined [divisions2010, fullEffect, population, filled], selection := .direct },
+    { seats := .undetermined [filled], selection := .indirect .electoralCollege }]
+
 /-- Every deputy elected by the voters, counted by Ley 127/2019. -/
 def voters2019 : List Seats :=
-  [{ seats := .undetermined [municipalities, inhabitants], selection := .direct }]
+  [{ seats := .undetermined [municipalities, fullEffect, inhabitants], selection := .direct }]
 
-/-- The deputies counted by Ley 127/2019, some of them elected by the municipal delegates. -/
+/-- The deputies counted by Ley 127/2019, some of them elected by the municipal
+delegates. -/
 def mixed2019 : List Seats :=
-  [{ seats := .undetermined [municipalities, inhabitants, filled], selection := .direct },
+  [{ seats := .undetermined [municipalities, fullEffect, inhabitants, filled]
+     selection := .direct },
     { seats := .undetermined [filled], selection := .indirect .electoralCollege }]
 
 /-- The rule from 2 November 1992, when Ley 72/1992 came into force. -/
 def since1992 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1992, month := 11, day := 2 }
-        stop := some { year := 1996, month := 12, day := 26 } }
+        stop := some { year := 2010, month := 9, day := 1 } }
     general :=
       { name := "asamblea-nacional"
-        summary := "The Asamblea Nacional del Poder Popular as the voters elect it under Ley \
-          72/1992."
-        basis := [e14, e14voters]
+        summary := "The Asamblea Nacional del Poder Popular as the voters elect it under the \
+          Constitution of 1976 and Ley 72/1992."
+        basis := [k70, k71, e14, e14voters]
         outcome := fun _ _ =>
           .determined
-            { lower := .determined voters1992 [e14, e14voters], upper := unread }
-            [e14, e14voters] }
+            { lower := .determined voters1992 [k71, e14, e14voters], upper := single1992 }
+            [k70, k71, e14, e14voters] }
     exceptions :=
       [{ name := "deputies-in-office"
          summary := "The Assembly whose deputies were in office when Ley 72/1992 came into force."
-         basis := [et2, efinal]
+         basis := [et2, efinal, k70, k71]
          applies := fun _ l => l.assembly == .sitting
          outcome := fun _ _ =>
-           .determined { lower := .undetermined [earlier], upper := unread } [et2, efinal] },
+           .determined { lower := .undetermined [earlier], upper := single1992 }
+             [et2, efinal, k70, k71] },
         { name := "vacant-seat"
           summary := "An Assembly in which the municipal assembly, constituted as an electoral \
             college, has filled a vacant seat."
-          basis := [e14, e14voters, e125, e153]
+          basis := [k70, k71, k136, e14, e14voters, e125, e153]
           applies := fun _ l => l.college && l.assembly != .sitting
           outcome := fun _ _ =>
             .determined
-              { lower := .determined mixed1992 [e14, e14voters, e125, e153], upper := unread }
-              [e14, e14voters, e125, e153] }] }
+              { lower := .determined mixed1992 [k71, k136, e14, e14voters, e125, e153]
+                upper := single1992 }
+              [k70, k71, k136, e14, e14voters, e125, e153] }] }
 
-/-- The rule from 27 December 1996, when the Assembly's rules came into force. -/
-def since1996 : Rule Local Answer :=
+/-- The rule from 2 September 2010, when Ley 110/2010 came into force. That law changes only which
+municipalities the seats are counted by. -/
+def since2010 : Rule Local Answer :=
   { inForce :=
-      { start := { year := 1996, month := 12, day := 27 }
+      { start := { year := 2010, month := 9, day := 2 }
         stop := some { year := 2019, month := 4, day := 9 } }
     general :=
       { name := "asamblea-nacional"
-        summary := "The Asamblea Nacional del Poder Popular as the voters elect it under Ley \
-          72/1992 and the Assembly's rules of 1996."
-        basis := [e14, e14voters, r2]
+        summary := "The Asamblea Nacional del Poder Popular as the voters elect it under the \
+          Constitution of 1976 and Ley 72/1992, with the municipalities of Ley 110/2010."
+        basis := [k70, k71, e14, e14voters, n1, nt1]
         outcome := fun _ _ =>
           .determined
-            { lower := .determined voters1992 [e14, e14voters, r2], upper := single1996 }
-            [e14, e14voters, r2] }
+            { lower := .determined voters2010 [k71, e14, e14voters, n1, nt1], upper := single1992 }
+            [k70, k71, e14, e14voters, n1, nt1] }
     exceptions :=
       [{ name := "deputies-in-office"
          summary := "The Assembly whose deputies were in office when Ley 72/1992 came into force."
-         basis := [et2, efinal, r2]
+         basis := [et2, efinal, k70, k71]
          applies := fun _ l => l.assembly == .sitting
          outcome := fun _ _ =>
-           .determined { lower := .undetermined [earlier], upper := single1996 }
-             [et2, efinal, r2] },
+           .determined { lower := .undetermined [earlier], upper := single1992 }
+             [et2, efinal, k70, k71] },
         { name := "vacant-seat"
           summary := "An Assembly in which the municipal assembly, constituted as an electoral \
             college, has filled a vacant seat."
-          basis := [e14, e14voters, r2, e125, e153]
+          basis := [k70, k71, k136, e14, e14voters, n1, nt1, e125, e153]
           applies := fun _ l => l.college && l.assembly != .sitting
           outcome := fun _ _ =>
             .determined
-              { lower := .determined mixed1992 [e14, e14voters, r2, e125, e153]
-                upper := single1996 }
-              [e14, e14voters, r2, e125, e153] }] }
+              { lower := .determined mixed2010 [k71, k136, e14, e14voters, n1, nt1, e125, e153]
+                upper := single1992 }
+              [k70, k71, k136, e14, e14voters, n1, nt1, e125, e153] }] }
 
 /-- The rule from 10 April 2019, when the Constitution came into force. -/
 def since2019 : Rule Local Answer :=
@@ -308,23 +367,24 @@ def since2019 : Rule Local Answer :=
       { name := "asamblea-nacional"
         summary := "The Asamblea Nacional del Poder Popular as the voters elect it under the \
           Constitution of 2019 and Ley 72/1992."
-        basis := [c103, c104, c209, e14, e14voters]
+        basis := [c103, c104, c209, e14, e14voters, n1, nt1]
         outcome := fun _ _ =>
           .determined
-            { lower := .determined voters1992 [c104, c209, e14, e14voters], upper := single }
-            [c103, c104, c209, e14, e14voters] }
+            { lower := .determined voters2010 [c104, c209, e14, e14voters, n1, nt1]
+              upper := single }
+            [c103, c104, c209, e14, e14voters, n1, nt1] }
     exceptions :=
       [{ name := "vacant-seat"
          summary := "An Assembly in which the municipal assembly, constituted as an electoral \
            college, has filled a vacant seat."
-         basis := [c103, c104, c209, c210, e14, e14voters, e125, e153]
+         basis := [c103, c104, c209, c210, e14, e14voters, e125, e153, n1, nt1]
          applies := fun _ l => l.college
          outcome := fun _ _ =>
            .determined
              { lower :=
-                 .determined mixed1992 [c104, c209, c210, e14, e14voters, e125, e153]
+                 .determined mixed2010 [c104, c209, c210, e14, e14voters, e125, e153, n1, nt1]
                upper := single }
-             [c103, c104, c209, c210, e14, e14voters, e125, e153] }] }
+             [c103, c104, c209, c210, e14, e14voters, e125, e153, n1, nt1] }] }
 
 /-- The rule from 13 July 2019, when Ley 127/2019 came into force. -/
 def sinceLaw : Rule Local Answer :=
@@ -333,37 +393,37 @@ def sinceLaw : Rule Local Answer :=
       { name := "asamblea-nacional"
         summary := "The Asamblea Nacional del Poder Popular as the voters elect it under Ley \
           127/2019."
-        basis := [c103, c104, c209, l21, l21two, l21voters]
+        basis := [c103, c104, c209, l21, l21two, l21voters, n1, nt1]
         outcome := fun _ _ =>
           .determined
-            { lower := .determined voters2019 [c104, c209, l21, l21two, l21voters]
+            { lower := .determined voters2019 [c104, c209, l21, l21two, l21voters, n1, nt1]
               upper := single }
-            [c103, c104, c209, l21, l21two, l21voters] }
+            [c103, c104, c209, l21, l21two, l21voters, n1, nt1] }
     exceptions :=
       [{ name := "ninth-legislature"
          summary := "The IX Legislatura, whose deputies were elected before Ley 127/2019 and \
            counted by the law before it."
-         basis := [c103, c104, special, c210, l232]
+         basis := [c103, c104, special, c210, l232, n1, nt1]
          applies := fun _ l => l.assembly == .ninth
          outcome := fun _ l =>
            .determined
              { lower :=
-                 if l.college then .determined mixed1992 [c104, special, c210, l232]
-                 else .determined voters1992 [c104, special]
+                 if l.college then .determined mixed2010 [c104, special, c210, l232, n1, nt1]
+                 else .determined voters2010 [c104, special, n1, nt1]
                upper := single }
-             [c103, c104, special, c210, l232] },
+             [c103, c104, special, c210, l232, n1, nt1] },
         { name := "vacant-seat"
           summary := "An Assembly in which the municipal delegates, constituted as an electoral \
             college, have filled a vacant seat."
-          basis := [c103, c104, c209, c210, l21, l21two, l21voters, l211, l232]
+          basis := [c103, c104, c209, c210, l21, l21two, l21voters, l211, l232, n1, nt1]
           applies := fun _ l => l.college && l.assembly != .ninth
           outcome := fun _ _ =>
             .determined
               { lower :=
                   .determined mixed2019
-                    [c104, c209, c210, l21, l21two, l21voters, l211, l232]
+                    [c104, c209, c210, l21, l21two, l21voters, l211, l232, n1, nt1]
                 upper := single }
-              [c103, c104, c209, c210, l21, l21two, l21voters, l211, l232] }] }
+              [c103, c104, c209, c210, l21, l21two, l21voters, l211, l232, n1, nt1] }] }
 
 /-- Cuba's selection of the legislature cell. The standard question is in no exception. -/
 def cell : Cell topic :=
@@ -371,6 +431,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1992, month := 11, day := 2 } }
     Local := Local
     fromStandard := fun _ _ => { assembly := .ordinary, college := false }
-    versions := [since1992, since1996, since2019, sinceLaw] }
+    versions := [since1992, since2010, since2019, sinceLaw] }
 
 end OWL.World.CU.Cells.GovLegislatureSelection
