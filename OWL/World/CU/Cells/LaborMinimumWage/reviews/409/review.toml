@@ -288,22 +288,22 @@ language = "es"
 case = "r409_rate_before_2021_is_not_held"
 statement = "isPartial (cell.standard r409_in2020).2 = true"
 reason = "The mirror now holds Resolution 11 of 2005, whose item Primero sets 225 pesos a month, so the cell gives an amount in 2020 too."
-pull_request = 0
+pull_request = 695
 
 [[superseded]]
 case = "r409_post_first_day"
 statement = "(cell.fire r409_firstDay { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost }).2.value? = none ∧ isPartial (cell.fire r409_firstDay { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost }).2 = true"
 reason = "The mirror now holds Law 77 of 1995, whose article 31.2 leaves the labour regime of these posts to the bodies of the company or the parties, as Law 118 does from 28 June 2014. So the answer is delegated, and not open."
-pull_request = 0
+pull_request = 695
 
 [[superseded]]
 case = "r409_post_before_law_118"
 statement = "(cell.fire r409_beforeInvest { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost }).2.value? = none ∧ isPartial (cell.fire r409_beforeInvest { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost }).2 = true"
 reason = "The mirror now holds Law 77 of 1995, whose article 31.2 leaves the labour regime of these posts to the bodies of the company or the parties, as Law 118 does from 28 June 2014. So the answer is delegated, and not open."
-pull_request = 0
+pull_request = 695
 
 [[superseded]]
 case = "r409_budgeted_before_the_scale"
 statement = "(cell.fire r409_beforeScale { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2.value? = none ∧ isPartial (cell.fire r409_beforeScale { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2 = true"
 reason = "The mirror now holds Resolution 11 of 2005, whose item Primero sets 225 pesos a month, so the cell gives an amount for the budgeted units before Resolution 25 of 2019."
-pull_request = 0
+pull_request = 695
