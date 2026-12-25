@@ -11,7 +11,6 @@ commit = "2b27c30847ffeddcc97dfb31192d93f7ada7b49f"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -80,3 +79,59 @@ jurisdiction = "CU"
 provision = "goc-2026-128-o11/articulo-170"
 version = "2026-01-28"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/articulo-17"
+version = "1988-04-30"
+found_by = "reviewer"
+why = "Lower penalties for persons of sixteen to eighteen. It is about the penalty once a person is responsible, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/disposicion-final-tercera"
+version = "1988-04-30"
+found_by = "reviewer"
+why = "The Code of 1987 in force from 30 April 1988. The cell's notes quote it and no branch rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-17"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "Natural and legal persons answer criminally. It states no age."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/disposicion-final-primera"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "The repeal of the Code of 1987. The cell's notes use it for the change of version."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/disposicion-final-segunda"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "The day in force of the Code of 2022. The cell's notes use it for the second version's first day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-93"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "Programmes for those under sixteen. The topic leaves out measures other than penalties, and article 95.3, which the cell cites, states the bar."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-94"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "The rights of accused persons of sixteen to eighteen. It sets no age of responsibility."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-170"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "The justice system for those of sixteen to eighteen. It sets no age of responsibility."
