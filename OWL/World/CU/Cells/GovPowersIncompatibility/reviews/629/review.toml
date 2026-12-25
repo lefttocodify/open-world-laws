@@ -1,0 +1,288 @@
+# Review 629 of Cuba's incompatible offices cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.powers.incompatibility"
+assignment = 629
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "a9107dd5215749453aa4ae5861d1f3a4d74a10a7"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-72"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-94"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-45"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-51"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-8"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-62"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-66"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-segunda"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-quinta"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-4"
+version = "2010-08-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-121"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-143"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-transitoria-segunda"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-88"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-931-o88/articulo-62"
+version = "2021-01-22"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-63"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-90"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-146"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/disposicion-final-segunda"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-58"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/disposicion-final-quinta"
+version = "2026-09-25"
+language = "es"
+
+[[mismatches]]
+case = "r629_both_first"
+statement = "r629is r629_day1996 r629both (fun a => a.ministerInLegislature) .required = true"
+date = "1996-12-27"
+facts = "A holder of an office in both councils."
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case required the seat to be kept while in office. Article 74 of the Constitution of 1976 as printed since 1992, and article 10 f) of Ley 72, ask for the seat at the election, and no provision the reader found ends the office of a holder who stops being a deputy. The words allow both readings, and the cell leaves the point to a person. The case pinned the likelier one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-72"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r629_both_vice"
+statement = "r629is r629_day2010 r629both (fun a => a.ministerInLegislature) .required = true"
+date = "2010-08-13"
+facts = "A holder of an office in both councils, the First Vice President among them."
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case required the seat to be kept while in office. Article 74 of the Constitution of 1976 as printed since 1992, and article 10 f) of Ley 72, ask for the seat at the election, and no provision the reader found ends the office of a holder who stops being a deputy. The words allow both readings, and the cell leaves the point to a person. The case pinned the likelier one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-72"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r629_both_last"
+statement = "r629is r629_eve2019 r629both (fun a => a.ministerInLegislature) .required = true"
+date = "2019-04-09"
+facts = "A holder of an office in both councils."
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case required the seat to be kept while in office. Article 74 of the Constitution of 1976 as printed since 1992, and article 10 f) of Ley 72, ask for the seat at the election, and no provision the reader found ends the office of a holder who stops being a deputy. The words allow both readings, and the cell leaves the point to a person. The case pinned the likelier one."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-72"
+version = "1992-07-13"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-8"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It names the classes of judge; the cell describes them from articles 62 and 66 and its notes cite article 8.1, so no answer turns on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-segunda"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It keeps substitutes and lay judges elected under Ley 70 in office for their terms; it gives them no other answer on a second office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/disposicion-final-quinta"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "It repeals Ley 70, which shows that the earlier law on the courts was in force until 1998; the cell names that in its gap."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-121"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It bars members of the Council of Ministers from the Council of State, which is not a seat in the Assembly."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "Its item e) asks a member of the Council of State to have been elected a deputy; the cell names it in the blocker for those who stayed in both offices and cites article 107."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/disposicion-final-segunda"
+version = "2022-01-01"
+found_by = "reviewer"
+why = "It keeps the substitutes elected under Ley 82 for the rest of their terms; it states no other answer on a second office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-143"
+version = "1992-11-02"
+found_by = "author"
+why = "It chooses the Council of State from among the deputies, a second text for the point the cell leaves open on both offices."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-124"
+version = "1995-02-24"
+found_by = "author"
+why = "It speaks of one President of the two councils, which bears on the class of both offices."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-53"
+version = "1998-01-01"
+found_by = "author"
+why = "It says how long a lay judge serves each year, which one reading of the lay judge's second office rests on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-o33-decreto-ley-272/articulo-3"
+version = "2010-08-13"
+found_by = "author"
+why = "It calls the Council of Ministers the highest executive body, which supports the bar on a judge in the Government."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-107"
+version = "2019-04-10"
+found_by = "author"
+why = "It elects the Council of State from among the deputies, which the blocker for those who stayed in both offices rests on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-133"
+version = "2019-04-10"
+found_by = "author"
+why = "It calls the Council of Ministers the Government, which supports the bar on a judge in it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-134"
+version = "2022-01-01"
+found_by = "author"
+why = "It limits a lay judge's service to thirty days a year, which one reading of the lay judge's second office rests on."
