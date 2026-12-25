@@ -9,9 +9,10 @@ candidature commission of six mass organisations chooses whom to propose, the na
 body checks that they meet the requirements, and the municipal assemblies nominate the candidates.
 No text sets a deposit.
 
-The voters elect no head of state from 10 April 2019: the National Assembly elects the President of
-the Republic. Before that day the point waits for the Constitution of 1976, which the text mirror
-does not hold, and so does whether there was an upper chamber until 26 December 1996.
+The voters elect no head of state: the National Assembly elects the President of the Republic and,
+until 9 April 2019, the President of the Consejo de Estado, who held that office under the
+Constitution of 1976. There is no upper chamber on any day, since both Constitutions give the
+Assembly alone the power to make laws.
 
 One class has a branch of its own: a vacant seat that the municipal delegates fill, for which the
 voters do not vote.
@@ -135,14 +136,53 @@ def e153 : Cite :=
       Poder Popular, constituida en Colegio Electoral, elija al Diputado para cubrir el \
       cargo." }
 
-/-- The Assembly's rules of 1996, article 2: the Assembly alone makes laws, and is made up of
-deputies whom the voters elect. -/
-def r2 : Cite :=
-  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-2", version := "1996-12-27"
-    language := "es"
-    quote := "es el único órgano con potestad constituyente y legislativa en la República. Se \
-      compone de diputados elegidos por el voto libre, directo y secreto de los electores, en \
-      la proporción y según el procedimiento que determina la Ley." }
+/-- Constitution of 1976, article 70 of the print since 1992: the Assembly alone has the power to
+make laws. -/
+def k70 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-68"
+    version := "1992-07-13", language := "es"
+    quote := "La Asamblea Nacional del Poder Popular es el único órgano con potestad \
+      constituyente y legislativa en la República." }
+
+/-- Constitution of 1976, article 71 of the print since 1992: the voters elect the deputies who make
+up the Assembly. -/
+def k71 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-69"
+    version := "1992-07-13", language := "es"
+    quote := "La Asamblea Nacional del Poder Popular se compone de diputados elegidos por el voto \
+      libre, directo y secreto de los electores, en la proporción y según el procedimiento que \
+      determina la ley." }
+
+/-- Constitution of 1976, article 74 of the print since 1992, first paragraph: the Assembly elects
+the Consejo de Estado, with its President. -/
+def k74 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1992-07-13", language := "es"
+    quote := "La Asamblea Nacional del Poder Popular elige, de entre sus diputados, al Consejo de \
+      Estado, integrado por un Presidente" }
+
+/-- The same article, second paragraph: the President of the Consejo de Estado is the head of
+state. -/
+def k74head : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1992-07-13", language := "es"
+    quote := "El Presidente del Consejo de Estado es jefe de Estado y jefe de Gobierno." }
+
+/-- Constitution of 1976, article 133 of the print since 1992, first paragraph: who has the right to
+be elected. -/
+def k133 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-136"
+    version := "1992-07-13", language := "es"
+    quote := "Tienen derecho a ser elegidos los ciudadanos cubanos, hombres o mujeres, que se \
+      hallen en el pleno goce de sus derechos políticos." }
+
+/-- Constitution of 1976, article 136 of the print since 1992, second paragraph: the law says how a
+vacant seat is filled. -/
+def k136 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-140"
+    version := "1992-07-13", language := "es"
+    quote := "De no concurrir esta circunstancia, o en los demás casos de plazas vacantes, la ley \
+      regula la forma en que se procederá." }
 
 /-- Constitution, article 103: the Assembly alone has the power to make laws. -/
 def c103 : Cite :=
@@ -265,6 +305,15 @@ def l185 : Cite :=
       diputado, la remite al Consejo Electoral Nacional para que compruebe si esas personas \
       reúnen los requisitos exigidos por la ley para ocupar ese cargo." }
 
+/-- Ley 127/2019, article 186: the commission hands over its list once that council has found no
+legal objection. -/
+def l186 : Cite :=
+  { source := "CU", provision := "goc-2019-735-o60/articulo-186", version := "2019-07-13"
+    language := "es"
+    quote := "Verificado por el Consejo Electoral Nacional que no existen objeciones legales al \
+      respecto, la Comisión de Candidaturas Nacional entrega a cada Comisión de Candidaturas \
+      Municipal la propuesta de candidatura" }
+
 /-- Ley 127/2019, article 191: the municipal delegates may turn a proposal down. -/
 def l191 : Cite :=
   { source := "CU", provision := "goc-2019-735-o60/articulo-191", version := "2019-07-13"
@@ -296,48 +345,30 @@ def l232 : Cite :=
       Popular correspondiente, constituidos en Colegio Electoral, elijan a otro diputado para \
       cubrir el cargo" }
 
-/-- Until the Constitution of 2019: who was the head of state, and who elected them. -/
-def formerHead : Blocker :=
-  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
-    which the first final provision of the Constitution repeals, so far as it was in force from 2 \
-    November 1992 to 9 April 2019, and which the text mirror does not hold: which office was that \
-    of the head of state, and whether the voters elected its holder"
-
-/-- Until the rules of 1996: whether there was a second chamber. -/
-def former : Blocker :=
-  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
-    which the first final provision of the Constitution repeals, so far as it was in force from 2 \
-    November 1992 to 26 December 1996, and which the text mirror does not hold: whether the \
-    legislature had a chamber besides the Asamblea Nacional del Poder Popular, and how its members \
-    were chosen"
-
 /-- Where the texts were searched for a deposit, and for what. Declared with `abbrev`, so that the
 proofs that an answer rests on something see through the name to the list. -/
 abbrev depositSearches : List String :=
-  ["text mirror, CU at 13c0e87, go-1992-ex9-ley-72, go-1996-o48-reglamento-p758, \
-    go-2007-ex32-decreto-ley-248, goc-2019-406-ex5, goc-2019-735-o60, goc-2020-48-ex5 and \
-    goc-2020-49-ex6, every provision in every wording: depósit, deposit, fianza, caución, \
-    consign, tasa, arancel",
-   "text mirror, CU at 13c0e87, every norm, every provision in every wording: candidat in the \
+  ["text mirror, CU at 1ce210c, go-1976-es2-constitucion-p3, go-1992-ex9-ley-72, \
+    go-1996-o48-reglamento-p758, go-2007-ex32-decreto-ley-248, goc-2019-406-ex5, goc-2019-735-o60, \
+    goc-2020-48-ex5 and goc-2020-49-ex6, every provision in every wording: depósit, \
+    deposit, fianza, caución, consign, tasa, arancel",
+   "text mirror, CU at 1ce210c, every norm, every provision in every wording: candidat in the \
     same paragraph as depósit, deposit, fianza, caución or consign"]
 
-/-- No text in the mirror says who was the head of state before the Constitution of 2019. -/
-def headUnread : Outcome Standing :=
-  .undetermined [formerHead]
+/-- The voters elect no head of state, under the Constitution of 1976. -/
+def headByAssembly1992 : Outcome Standing :=
+  .notApplicable "The head of state is the President of the Consejo de Estado, whom the Asamblea \
+    Nacional del Poder Popular elects from among its deputies." [k74, k74head]
 
 /-- The voters elect no head of state, under the Constitution of 2019. -/
 def headByAssembly : Outcome Standing :=
   .notApplicable "The head of state is the President of the Republic, whom the Asamblea Nacional \
     del Poder Popular elects from among its deputies." [c125, c126]
 
-/-- No text in the mirror says whether there was a second chamber before the rules of 1996. -/
-def upperUnread : Outcome Standing :=
-  .undetermined [former]
-
-/-- No second chamber, under the Assembly's rules of 1996. -/
-def single1996 : Outcome Standing :=
+/-- No second chamber, under the Constitution of 1976. -/
+def single1992 : Outcome Standing :=
   .notApplicable "The Asamblea Nacional del Poder Popular is the only body with legislative power, \
-    and has a single chamber, made up of deputies." [r2]
+    and has a single chamber, made up of deputies." [k70, k71]
 
 /-- No second chamber, under the Constitution of 2019. -/
 def single : Outcome Standing :=
@@ -362,70 +393,40 @@ def standing2019 : Standing :=
     (.noRule depositSearches [l196])
     (.determined
       [.judgment (.other "Comisión de Candidaturas Nacional"), .formal .electionBody]
-      [l153, l177, l180, l183, l185, l35])
+      [l153, l177, l180, l183, l185, l186, l35])
 
 /-- The rule from 2 November 1992, when Ley 72/1992 came into force. -/
 def since1992 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1992, month := 11, day := 2 }
-        stop := some { year := 1996, month := 12, day := 26 } }
-    general :=
-      { name := "municipal-nomination"
-        summary := "A citizen who belongs to no party and stands for deputy under Ley 72/1992."
-        basis := [e8, e10, e14, e22, e68, e86, e87, e88, e91, e92, e92refuse]
-        searched := depositSearches
-        outcome := fun _ _ =>
-          .determined
-            { headOfState := headUnread
-              lowerChamber := .determined standing1992 [e14, e8, e10, e92, e86]
-              upperChamber := upperUnread }
-            [e14, e8, e10, e92, e86] }
-    exceptions :=
-      [{ name := "vacant-seat"
-         summary := "A vacant seat that the municipal assembly, constituted as an electoral \
-           college, fills."
-         basis := [e125, e153]
-         applies := fun _ l => l.college
-         outcome := fun _ _ =>
-           .determined
-             { headOfState := headUnread
-               lowerChamber :=
-                 .notApplicable "The municipal assembly, constituted as an electoral college, \
-                   elects the deputy to this seat, and the voters do not." [e125, e153]
-               upperChamber := upperUnread }
-             [e125, e153] }] }
-
-/-- The rule from 27 December 1996, when the Assembly's rules came into force. -/
-def since1996 : Rule Local Answer :=
-  { inForce :=
-      { start := { year := 1996, month := 12, day := 27 }
         stop := some { year := 2019, month := 4, day := 9 } }
     general :=
       { name := "municipal-nomination"
-        summary := "A citizen who belongs to no party and stands for deputy under Ley 72/1992, \
-          with the Assembly's rules of 1996 in force."
-        basis := [e8, e10, e14, r2, e22, e68, e86, e87, e88, e91, e92, e92refuse]
+        summary := "A citizen who belongs to no party and stands for deputy under the Constitution \
+          of 1976 and Ley 72/1992."
+        basis := [k74, k74head, k70, k71, k133, e8, e10, e14, e22, e68, e86, e87, e88, e91, e92,
+          e92refuse]
         searched := depositSearches
         outcome := fun _ _ =>
           .determined
-            { headOfState := headUnread
-              lowerChamber := .determined standing1992 [e14, r2, e8, e10, e92, e86]
-              upperChamber := single1996 }
-            [e14, r2, e8, e10, e92, e86] }
+            { headOfState := headByAssembly1992
+              lowerChamber := .determined standing1992 [k71, k133, e14, e8, e10, e92, e86]
+              upperChamber := single1992 }
+            [k74, k74head, k70, k71, k133, e14, e8, e10, e92, e86] }
     exceptions :=
       [{ name := "vacant-seat"
          summary := "A vacant seat that the municipal assembly, constituted as an electoral \
            college, fills."
-         basis := [r2, e125, e153]
+         basis := [k74, k74head, k70, k71, k136, e125, e153]
          applies := fun _ l => l.college
          outcome := fun _ _ =>
            .determined
-             { headOfState := headUnread
+             { headOfState := headByAssembly1992
                lowerChamber :=
                  .notApplicable "The municipal assembly, constituted as an electoral college, \
-                   elects the deputy to this seat, and the voters do not." [e125, e153]
-               upperChamber := single1996 }
-             [r2, e125, e153] }] }
+                   elects the deputy to this seat, and the voters do not." [k136, e125, e153]
+               upperChamber := single1992 }
+             [k74, k74head, k70, k71, k136, e125, e153] }] }
 
 /-- The rule from 10 April 2019, when the Constitution came into force. -/
 def since2019 : Rule Local Answer :=
@@ -467,7 +468,7 @@ def sinceLaw : Rule Local Answer :=
       { name := "municipal-nomination"
         summary := "A citizen who belongs to no party and stands for deputy under Ley 127/2019."
         basis := [c125, c126, c103, c104, c207, l11, l21, l35, l153, l166, l177, l180, l183, l185,
-          l191, l196]
+          l186, l191, l196]
         searched := depositSearches
         outcome := fun _ _ =>
           .determined
@@ -496,6 +497,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1992, month := 11, day := 2 } }
     Local := Local
     fromStandard := fun _ _ => { college := false }
-    versions := [since1992, since1996, since2019, sinceLaw] }
+    versions := [since1992, since2019, sinceLaw] }
 
 end OWL.World.CU.Cells.CivicCandidacyIndependent

@@ -4,9 +4,9 @@ import OWL.World.CU.Cells.CivicCandidacyIndependent.Encoding
 # Cuba's independent candidacy: cases
 
 Each case is a theorem that the kernel checks. They pin, in each version, who nominates a candidate
-for the National Assembly, that no text sets a deposit, and which bodies check the nominations; what
-stands in the way of the answer for the head of state and the upper chamber; and the seat that the
-municipal delegates fill.
+for the National Assembly, that no text sets a deposit, and which bodies check the nominations;
+that the voters elect no head of state and no upper chamber; and the seat that the municipal
+delegates fill.
 -/
 
 namespace OWL.World.CU.Cells.CivicCandidacyIndependent
@@ -15,9 +15,6 @@ open OWL OWL.Topics.Civic.Candidacy.Independent.V1
 
 /-- The first day of the cell, when Ley 72/1992 came into force. -/
 def first : Date := { year := 1992, month := 11, day := 2 }
-
-/-- The last day before the Assembly's rules of 1996. -/
-def before1996 : Date := { year := 1996, month := 12, day := 26 }
 
 /-- The first day of the Assembly's rules of 1996. -/
 def rules : Date := { year := 1996, month := 12, day := 27 }
@@ -51,24 +48,14 @@ theorem without_a_party_under_ley_72 :
           (.determined
             [.judgment (.other "Comisión de Candidaturas Nacional"), .formal .electionBody]
             [e68, e86, e87, e91, e88, e22]))
-        [e14, e8, e10, e92, e86]) := by
+        [k71, k133, e14, e8, e10, e92, e86]) := by
   and_intros <;> rfl
 
-/-- The same standing holds, citing the Assembly's rules from 27 December 1996 and the Constitution
-from 10 April 2019, until the last day of Ley 72/1992. -/
+/-- The same standing holds, with the Assembly's rules of 1996 in force too and, from 10 April 2019,
+citing the Constitution of that year, until the last day of Ley 72/1992. -/
 theorem the_same_standing_until_12_july_2019 :
-    (cell.standard before1996).2 = (cell.standard first).2 ∧
     (cell.standard rules).1 = "municipal-nomination" ∧
-    (cell.standard rules).2.value?.map (·.lowerChamber) =
-      some (.determined
-        (.independent
-          (.determined [.actor (.other "Asamblea Municipal del Poder Popular")]
-            [e10, e92, e92refuse])
-          (.noRule depositSearches [e92])
-          (.determined
-            [.judgment (.other "Comisión de Candidaturas Nacional"), .formal .electionBody]
-            [e68, e86, e87, e91, e88, e22]))
-        [e14, r2, e8, e10, e92, e86]) ∧
+    (cell.standard rules).2 = (cell.standard first).2 ∧
     (cell.standard before2019).2 = (cell.standard rules).2 ∧
     (cell.standard constitution).1 = "municipal-nomination" ∧
     (cell.standard constitution).2.value?.map (·.lowerChamber) =
@@ -96,17 +83,20 @@ theorem without_a_party_under_ley_127 :
           (.noRule depositSearches [l196])
           (.determined
             [.judgment (.other "Comisión de Candidaturas Nacional"), .formal .electionBody]
-            [l153, l177, l180, l183, l185, l35]))
+            [l153, l177, l180, l183, l185, l186, l35]))
         [c104, c207, l21, l11, l166, l180]) ∧
     (cell.standard day2026).2 = (cell.standard law).2 := by
   and_intros <;> rfl
 
-/-- Until 9 April 2019 the head of state waits for the Constitution of 1976. From the Constitution
-of 2019 the National Assembly elects the President, and the voters do not. -/
+/-- The voters elect no head of state. Until 9 April 2019 the National Assembly elects the President
+of the Consejo de Estado, who is the head of state, and from 10 April 2019 the President of the
+Republic. -/
 theorem the_head_of_state :
-    (cell.standard first).2.value?.map (·.headOfState) = some (.undetermined [formerHead]) ∧
+    (cell.standard first).2.value?.map (·.headOfState) =
+      some (.notApplicable "The head of state is the President of the Consejo de Estado, whom the \
+        Asamblea Nacional del Poder Popular elects from among its deputies." [k74, k74head]) ∧
     (cell.standard before2019).2.value?.map (·.headOfState) =
-      some (.undetermined [formerHead]) ∧
+      (cell.standard first).2.value?.map (·.headOfState) ∧
     (cell.standard constitution).2.value?.map (·.headOfState) =
       some (.notApplicable "The head of state is the President of the Republic, whom the Asamblea \
         Nacional del Poder Popular elects from among its deputies." [c125, c126]) ∧
@@ -114,14 +104,14 @@ theorem the_head_of_state :
       (cell.standard constitution).2.value?.map (·.headOfState) := by
   and_intros <;> rfl
 
-/-- Until 26 December 1996 whether there was an upper chamber waits for the Constitution of 1976.
-From the Assembly's rules on there is none. -/
+/-- No day has an upper chamber: the Constitution of 1976 and the one of 2019 both give the Assembly
+alone the power to make laws. -/
 theorem the_upper_chamber :
-    (cell.standard before1996).2.value?.map (·.upperChamber) =
-      some (.undetermined [former]) ∧
-    (cell.standard rules).2.value?.map (·.upperChamber) =
+    (cell.standard first).2.value?.map (·.upperChamber) =
       some (.notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
-        legislative power, and has a single chamber, made up of deputies." [r2]) ∧
+        legislative power, and has a single chamber, made up of deputies." [k70, k71]) ∧
+    (cell.standard before2019).2.value?.map (·.upperChamber) =
+      (cell.standard first).2.value?.map (·.upperChamber) ∧
     (cell.standard constitution).2.value?.map (·.upperChamber) =
       some (.notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
         legislative power, and has a single chamber, made up of deputies." [c103, c104]) ∧
@@ -129,14 +119,13 @@ theorem the_upper_chamber :
       (cell.standard constitution).2.value?.map (·.upperChamber) := by
   and_intros <;> rfl
 
-/-- What stands in the way of the standard answer in each version: two gaps, then one, then none. No
-point is left to a person. -/
-theorem the_blockers_of_the_standard_answer :
-    blockersOf (cell.standard first).2 = [formerHead, former] ∧
-    blockersOf (cell.standard rules).2 = [formerHead] ∧
+/-- Nothing stands in the way of the standard answer in any version, and no point is left to a
+person. -/
+theorem nothing_is_open_in_the_standard_answer :
+    blockersOf (cell.standard first).2 = [] ∧
+    blockersOf (cell.standard before2019).2 = [] ∧
     blockersOf (cell.standard constitution).2 = [] ∧
-    blockersOf (cell.standard law).2 = [] ∧
-    humanPoints (cell.standard first).2 = [] := by
+    blockersOf (cell.standard law).2 = [] := by
   and_intros <;> rfl
 
 /-- Under Ley 72/1992 the voters do not vote for a vacant seat that the municipal assembly fills as
@@ -145,12 +134,8 @@ theorem a_vacant_seat_under_ley_72 :
     (cell.fire first { college := true }).1 = "vacant-seat" ∧
     (cell.fire first { college := true }).2.value?.map (·.lowerChamber) =
       some (.notApplicable "The municipal assembly, constituted as an electoral college, elects \
-        the deputy to this seat, and the voters do not." [e125, e153]) ∧
-    (cell.fire before1996 { college := true }).2 = (cell.fire first { college := true }).2 ∧
-    (cell.fire rules { college := true }).1 = "vacant-seat" ∧
-    (cell.fire rules { college := true }).2.value?.map (·.lowerChamber) =
-      (cell.fire first { college := true }).2.value?.map (·.lowerChamber) ∧
-    (cell.fire before2019 { college := true }).2 = (cell.fire rules { college := true }).2 ∧
+        the deputy to this seat, and the voters do not." [k136, e125, e153]) ∧
+    (cell.fire before2019 { college := true }).2 = (cell.fire first { college := true }).2 ∧
     (cell.fire constitution { college := true }).1 = "vacant-seat" ∧
     (cell.fire eve { college := true }).2.value?.map (·.lowerChamber) =
       some (.notApplicable "The municipal assembly, constituted as an electoral college, elects \
@@ -168,8 +153,10 @@ theorem a_vacant_seat_under_ley_127 :
 
 /-- For a vacant seat the other two offices are answered as in the standard question. -/
 theorem the_other_offices_for_a_vacant_seat :
-    blockersOf (cell.fire first { college := true }).2 = [formerHead, former] ∧
-    blockersOf (cell.fire rules { college := true }).2 = [formerHead] ∧
+    (cell.fire first { college := true }).2.value?.map (·.headOfState) =
+      (cell.standard first).2.value?.map (·.headOfState) ∧
+    (cell.fire first { college := true }).2.value?.map (·.upperChamber) =
+      (cell.standard first).2.value?.map (·.upperChamber) ∧
     (cell.fire law { college := true }).2.value?.map (·.headOfState) =
       (cell.standard law).2.value?.map (·.headOfState) ∧
     (cell.fire law { college := true }).2.value?.map (·.upperChamber) =
