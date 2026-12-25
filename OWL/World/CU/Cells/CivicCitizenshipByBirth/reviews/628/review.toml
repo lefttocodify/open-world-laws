@@ -1,0 +1,242 @@
+# Review 628 of Cuba's citizenship by birth cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.citizenship.by-birth"
+assignment = 628
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "4fe8edcb16604bcf28230e73fbe6d73ce1a255bd"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-29"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-5"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-6"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-1"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-6"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-especial-segunda"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-especial-tercera"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-final-cuarta"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-34"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-2"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-11"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-12"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-28"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-30"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-31"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-34"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-5"
+version = "1944-03-03"
+found_by = "reviewer"
+why = "The papers of a child born abroad. The cell cites article 6 for them."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-6"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "The papers under the decree-law."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-especial-tercera"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "A limit for the children of those born abroad, which the topic leaves out. The cell discusses it in its notes."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-final-cuarta"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "The first day of the decree-law."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-31"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "The children of a Cuban on an official mission. The cell discusses it in its notes."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "Repeals the decree and the decree-law."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "The first day of Ley 172."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-4"
+version = "2018-01-01"
+found_by = "author"
+why = "The parents apply for a child under age."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-33"
+version = "2026-11-01"
+found_by = "author"
+why = "The parents apply for their child born abroad."
+
+[[mismatches]]
+case = "r628_descent_first"
+statement = "r628_mother r628_first .ordinary = some true ∧ r628_father r628_first .ordinary = some true"
+date = "1992-07-13"
+facts = "family := .ordinary"
+expected = "true through each parent"
+answered = "undetermined through each parent"
+ending = "withdrawn"
+reason = "Article 3 b) of the Decreto 358 makes the child born abroad a Cuban by settling in Cuba. The reader listed it and pinned true all the same. It can be read as one of the formalities that article 29 c) leaves to the law, so the point is open, as the cell has it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[mismatches]]
+case = "r628_descent_predecree"
+statement = "r628_mother r628_predecree .ordinary = some true ∧ r628_father r628_predecree .ordinary = some true"
+date = "2017-12-31"
+facts = "family := .ordinary"
+expected = "true through each parent"
+answered = "undetermined through each parent"
+ending = "withdrawn"
+reason = "Article 3 b) of the Decreto 358 makes the child born abroad a Cuban by settling in Cuba. The reader listed it and pinned true all the same. It can be read as one of the formalities that article 29 c) leaves to the law, so the point is open, as the cell has it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[mismatches]]
+case = "r628_opposed_predecree"
+statement = "r628_mother r628_predecree .opposed = some true ∧ r628_father r628_predecree .opposed = some true"
+date = "2017-12-31"
+facts = "family := .opposed"
+expected = "true through each parent"
+answered = "undetermined through each parent"
+ending = "withdrawn"
+reason = "Before the decree-law such a child has the general answer, which is open for the reason given for the other two cases."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
