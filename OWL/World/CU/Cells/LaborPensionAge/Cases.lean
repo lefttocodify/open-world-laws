@@ -28,8 +28,11 @@ def june2013 : Date := { year := 2013, month := 6, day := 1 }
 /-- A day under Decreto-Ley 312/2013, before Ley 116/2013. -/
 def march2014 : Date := { year := 2014, month := 3, day := 1 }
 
-/-- A day under Ley 116/2013, before Decreto-Ley 351/2017. -/
+/-- A day under Ley 116/2013, before Decreto-Ley 344/2016. -/
 def march2016 : Date := { year := 2016, month := 3, day := 1 }
+
+/-- A day under Decreto-Ley 344/2016, before Decreto-Ley 351/2017. -/
+def june2017 : Date := { year := 2017, month := 6, day := 1 }
 
 /-- A day under Decreto-Ley 351/2017, before Decreto-Ley 382/2019. -/
 def june2020 : Date := { year := 2020, month := 6, day := 1 }
@@ -37,8 +40,14 @@ def june2020 : Date := { year := 2020, month := 6, day := 1 }
 /-- A day under Decreto-Ley 382/2019, before Decreto-Ley 5/2020. -/
 def december2020 : Date := { year := 2020, month := 12, day := 1 }
 
+/-- A day under Decreto-Ley 27/2020, before Decreto-Ley 5/2020. -/
+def april2021 : Date := { year := 2021, month := 4, day := 1 }
+
 /-- A day under Decreto-Ley 5/2020, before Decreto-Ley 48/2021. -/
 def june2021 : Date := { year := 2021, month := 6, day := 1 }
+
+/-- A day under Decreto-Ley 40/2021, before Decreto-Ley 48/2021. -/
+def september2021 : Date := { year := 2021, month := 9, day := 1 }
 
 /-- A day under Decreto-Ley 48/2021, before Decreto-Ley 57/2021. -/
 def november2021 : Date := { year := 2021, month := 11, day := 1 }
@@ -57,6 +66,9 @@ def october2024 : Date := { year := 2024, month := 10, day := 1 }
 
 /-- A day under Decreto-Ley 80/2023, before Decreto-Ley 85/2024. -/
 def june2025 : Date := { year := 2025, month := 6, day := 1 }
+
+/-- A day under Decreto-Ley 105/2025, before Decreto-Ley 85/2024. -/
+def october2025 : Date := { year := 2025, month := 10, day := 1 }
 
 /-- A day under Decreto-Ley 85/2024 and Ley 116/2013. -/
 def june2026 : Date := { year := 2026, month := 6, day := 1 }
@@ -150,11 +162,17 @@ theorem standard_person_from_the_regulation :
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard march2016).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard june2017).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2020).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard december2020).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard april2021).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2021).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard september2021).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard november2021).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
@@ -167,6 +185,8 @@ theorem standard_person_from_the_regulation :
     ages (cell.standard october2024).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2025).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard october2025).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2026).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
@@ -181,15 +201,19 @@ theorem standard_person_from_the_regulation :
     (cell.standard june2013).1 = "old-age-pension" ∧
     (cell.standard march2014).1 = "old-age-pension" ∧
     (cell.standard march2016).1 = "old-age-pension" ∧
+    (cell.standard june2017).1 = "old-age-pension" ∧
     (cell.standard june2020).1 = "old-age-pension" ∧
     (cell.standard december2020).1 = "old-age-pension" ∧
+    (cell.standard april2021).1 = "old-age-pension" ∧
     (cell.standard june2021).1 = "old-age-pension" ∧
+    (cell.standard september2021).1 = "old-age-pension" ∧
     (cell.standard november2021).1 = "old-age-pension" ∧
     (cell.standard june2022).1 = "old-age-pension" ∧
     (cell.standard june2023).1 = "old-age-pension" ∧
     (cell.standard june2024).1 = "old-age-pension" ∧
     (cell.standard october2024).1 = "old-age-pension" ∧
     (cell.standard june2025).1 = "old-age-pension" ∧
+    (cell.standard october2025).1 = "old-age-pension" ∧
     (cell.standard june2026).1 = "old-age-pension" ∧
     (cell.standard october2026).1 = "old-age-pension" ∧
     (cell.standard december2026).1 = "old-age-pension" := by
@@ -958,13 +982,22 @@ theorem short_careers_in_each_version :
     ages (cell.answer march2016
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer june2017
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer june2020
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer december2020
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer april2021
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer june2021
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer september2021
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer november2021
@@ -983,6 +1016,9 @@ theorem short_careers_in_each_version :
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer june2025
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer october2025
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer june2026
@@ -1369,11 +1405,17 @@ theorem heavy_work_of_the_standard_person :
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire march2016 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire june2017 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2020 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire december2020 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire april2021 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2021 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire september2021 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire november2021 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
@@ -1386,6 +1428,8 @@ theorem heavy_work_of_the_standard_person :
     ages (cell.fire october2024 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2025 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire october2025 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2026 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
@@ -1750,11 +1794,17 @@ theorem heavy_work_with_a_late_start_in_each_version :
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire march2016 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire june2017 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2020 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire december2020 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire april2021 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2021 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire september2021 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire november2021 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
@@ -1767,6 +1817,8 @@ theorem heavy_work_with_a_late_start_in_each_version :
     ages (cell.fire october2024 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2025 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire october2025 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2026 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
@@ -1786,11 +1838,17 @@ theorem heavy_work_with_a_late_start_in_each_version :
       some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire march2016 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire june2017 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire june2020 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire december2020 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire april2021 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire june2021 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire september2021 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire november2021 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
@@ -1803,6 +1861,8 @@ theorem heavy_work_with_a_late_start_in_each_version :
     ages (cell.fire october2024 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire june2025 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire october2025 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire june2026 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
@@ -5394,6 +5454,98 @@ theorem branches_march2016_3 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_june2017_1 :
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2017_2 :
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "cooperative-member" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "basic-unit-member" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farm-producer" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "self-employed" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "non-farm-cooperative" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "company-partner" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2017_3 :
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmFile, fieldwork := false }).1 =
+      "farm-file" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_june2020_1 :
     (cell.fire june2020
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -5578,6 +5730,98 @@ theorem branches_december2020_3 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_april2021_1 :
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_april2021_2 :
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "cooperative-member" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "basic-unit-member" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farm-producer" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "self-employed" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "non-farm-cooperative" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "company-partner" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_april2021_3 :
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmFile, fieldwork := false }).1 =
+      "farm-file" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_june2021_1 :
     (cell.fire june2021
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -5664,6 +5908,98 @@ theorem branches_june2021_3 :
         work := .normal, standing := .contractor, fieldwork := false }).1 =
       "work-abroad" ∧
     (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmFile, fieldwork := false }).1 =
+      "farm-file" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_september2021_1 :
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_september2021_2 :
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "cooperative-member" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "basic-unit-member" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farm-producer" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "self-employed" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "non-farm-cooperative" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "company-partner" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_september2021_3 :
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    (cell.fire september2021
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .farmFile, fieldwork := false }).1 =
       "farm-file" := by
@@ -6222,6 +6558,98 @@ theorem branches_june2025_3 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_october2025_1 :
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_october2025_2 :
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "private-sector" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_october2025_3 :
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmFile, fieldwork := false }).1 =
+      "farm-file" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_june2026_1 :
     (cell.fire june2026
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -6693,11 +7121,17 @@ theorem special_scheme_is_undetermined :
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire march2016 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire june2017 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2020 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire december2020 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire april2021 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2021 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire september2021 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire november2021 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
@@ -6710,6 +7144,8 @@ theorem special_scheme_is_undetermined :
     cell.fire october2024 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2025 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire october2025 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2026 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
@@ -6735,11 +7171,17 @@ theorem insured_professional_is_undetermined :
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire march2016 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire june2017 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2020 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire december2020 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire april2021 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2021 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire september2021 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire november2021 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
@@ -6752,6 +7194,8 @@ theorem insured_professional_is_undetermined :
     cell.fire october2024 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2025 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire october2025 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2026 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
@@ -6777,11 +7221,17 @@ theorem pending_file_is_undetermined :
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire march2016 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire june2017 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2020 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire december2020 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire april2021 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2021 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire september2021 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire november2021 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
@@ -6794,6 +7244,8 @@ theorem pending_file_is_undetermined :
     cell.fire october2024 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2025 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire october2025 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2026 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
@@ -6819,11 +7271,17 @@ theorem foreigner_in_mission_is_undetermined :
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire march2016 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire june2017 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2020 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire december2020 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire april2021 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2021 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire september2021 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire november2021 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
@@ -6836,6 +7294,8 @@ theorem foreigner_in_mission_is_undetermined :
     cell.fire october2024 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2025 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire october2025 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2026 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
@@ -6885,6 +7345,1870 @@ theorem not_permanent_resident_with_another_branch :
     (cell.fire march2009 foreign41).1 = "short-career" ∧
     (cell.fire march2009 foreignHeavy).1 = "category-ii" ∧
     (cell.fire march2009 foreignHeavy26).1 = "category-ii-late-start" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_march2009 :
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2010 :
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2011 :
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_november2012 :
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2013 :
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_march2014 :
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_march2016 :
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2017 :
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2017
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2020 :
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_december2020 :
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_april2021 :
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire april2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2021 :
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_september2021 :
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire september2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_november2021 :
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2022 :
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2023 :
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2024 :
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_october2024 :
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2025 :
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_october2025 :
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire october2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_june2026 :
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_october2026 :
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- The branch of the military, the Interior, athletes and old combatants on this day. -/
+theorem service_branches_december2026 :
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false }).1 =
+      "war-combatant" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the days of Decretos-Leyes 344/2016 and 105/2025. -/
+theorem military_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    ages (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 46, months := 6 }, some { years := 46, months := 6 }] ∧
+    (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 46, months := 6 }, some { years := 46, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 46, months := 6 }, some { years := 46, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 46, months := 6 }, some { years := 46, months := 6 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .military, fieldwork := false }).1 =
+      "military" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the days of Decretos-Leyes 344/2016 and 105/2025. -/
+theorem military_discharged_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military" ∧
+    ages (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).1 =
+      "military-discharged" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the days of Decretos-Leyes 344/2016 and 105/2025. -/
+theorem military_pilot_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military" ∧
+    ages (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).1 =
+      "military-pilot" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the days of Decretos-Leyes 344/2016 and 105/2025. -/
+theorem military_with_civilian_years_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      .undetermined [militaryBefore] ∧
+    (cell.fire { year := 2017, month := 1, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military" ∧
+    ages (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 51, months := 6 }, some { years := 51, months := 6 }] ∧
+    (cell.fire { year := 2017, month := 1, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 51, months := 6 }, some { years := 51, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 30 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    ages (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 51, months := 6 }, some { years := 51, months := 6 }] ∧
+    (cell.fire { year := 2025, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 51, months := 6 }, some { years := 51, months := 6 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryCombined, fieldwork := false }).1 =
+      "military-with-civilian-years" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the first day of Decreto-Ley 40/2021. -/
+theorem interior_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      .undetermined [interiorBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire { year := 2021, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      .undetermined [interiorBefore] ∧
+    (cell.fire { year := 2021, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    ages (cell.fire { year := 2021, month := 8, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [some { years := 46, months := 6 }, some { years := 46, months := 6 }] ∧
+    (cell.fire { year := 2021, month := 8, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [some { years := 46, months := 6 }, some { years := 46, months := 6 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interior, fieldwork := false }).1 =
+      "interior" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the first day of Decreto-Ley 40/2021. -/
+theorem interior_discharged_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      .undetermined [interiorBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire { year := 2021, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      .undetermined [interiorBefore] ∧
+    (cell.fire { year := 2021, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior" ∧
+    ages (cell.fire { year := 2021, month := 8, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 45 }, some { years := 45 }] ∧
+    (cell.fire { year := 2021, month := 8, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 45 }, some { years := 45 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).1 =
+      "interior-discharged" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the first day of Decreto-Ley 40/2021. -/
+theorem interior_with_civilian_years_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      .undetermined [interiorBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    (cell.fire { year := 2021, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      .undetermined [interiorBefore] ∧
+    (cell.fire { year := 2021, month := 7, day := 31 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior" ∧
+    ages (cell.fire { year := 2021, month := 8, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 51, months := 6 }, some { years := 51, months := 6 }] ∧
+    (cell.fire { year := 2021, month := 8, day := 1 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 51, months := 6 }, some { years := 51, months := 6 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .interiorCombined, fieldwork := false }).1 =
+      "interior-with-civilian-years" := by
+  and_intros <;> rfl
+
+/-- A career from 22, on both sides of the first day of Decreto-Ley 27/2020. -/
+theorem athletes_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      .undetermined [athletesBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    (cell.fire { year := 2021, month := 3, day := 9 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      .undetermined [athletesBefore] ∧
+    (cell.fire { year := 2021, month := 3, day := 9 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    ages (cell.fire { year := 2021, month := 3, day := 10 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2021, month := 3, day := 10 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 52 }, some { years := 52 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .athlete, fieldwork := false }).1 =
+      "athlete" := by
+  and_intros <;> rfl
+
+/-- The combatants of the war and of the underground wait for the Decreto-Ley 91 of 1985. -/
+theorem war_combatants_are_undetermined :
+    cell.fire march2009
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2010
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2011
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire november2012
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2013
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire march2014
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire march2016
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2017
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2020
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire december2020
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire april2021
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2021
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire september2021
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire november2021
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2022
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2023
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2024
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire october2024
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2025
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire october2025
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire june2026
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire october2026
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) ∧
+    cell.fire december2026
+      { born := { year := 1938, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .warCombatant, fieldwork := false } =
+      ("war-combatant", .undetermined [veteranLaw]) := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem military_by_career_1 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 1
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 25, months := 6 }, some { years := 25, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 64, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 42
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 62 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 75 }, some { years := 75 }] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem military_by_career_2 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [none, none] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem military_by_birth :
+    ages (cell.fire october2025
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 41
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 41
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 1, day := 1 }, careerStart := 46
+        work := .normal, standing := .military, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 61 }] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem military_discharged_by_career :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 15
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 39, months := 6 }, some { years := 39, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 16
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 40 }, some { years := 40 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 20
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 40 }, some { years := 40 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 21
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 40, months := 6 }, some { years := 40, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 65, months := 6 }, some { years := 65, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 74, months := 6 }, some { years := 74, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [none, none] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem military_discharged_by_birth :
+    ages (cell.fire october2025
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 41
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 41
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 1, day := 1 }, careerStart := 46
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      some [some { years := 65, months := 6 }, some { years := 61 }] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem military_pilot_by_career :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 6
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 25, months := 6 }, some { years := 25, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 37, months := 6 }, some { years := 37, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 41, months := 6 }, some { years := 41, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 65, months := 6 }, some { years := 65, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 74, months := 6 }, some { years := 74, months := 6 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem military_pilot_by_birth :
+    ages (cell.fire october2025
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 41
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 41
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 1, day := 1 }, careerStart := 46
+        work := .normal, standing := .militaryPilot, fieldwork := false }).2 =
+      some [some { years := 65, months := 6 }, some { years := 61 }] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem military_with_civilian_years_by_career :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 47, months := 6 }, some { years := 47, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 64, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem military_with_civilian_years_by_birth_1 :
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 12, day := 31 }, careerStart := 26
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 55, months := 6 }, some { years := 55, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 26
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 55, months := 6 }, some { years := 55, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1956, month := 12, day := 31 }, careerStart := 27
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 56, months := 6 }, some { years := 56, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1957, month := 1, day := 1 }, careerStart := 27
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 56, months := 6 }, some { years := 56, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1959, month := 12, day := 31 }, careerStart := 30
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 30
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 12, day := 31 }, careerStart := 31
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 56 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1950, month := 1, day := 1 }, careerStart := 31
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 56 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem military_with_civilian_years_by_birth_2 :
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 12, day := 31 }, careerStart := 35
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 35
+        work := .normal, standing := .militaryCombined, fieldwork := false }).2 =
+      some [some { years := 64, months := 6 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem interior_by_career :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [some { years := 42, months := 6 }, some { years := 42, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem interior_by_birth :
+    ages (cell.fire october2025
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 41
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 1, day := 1 }, careerStart := 41
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      some [some { years := 65 }, none] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem interior_discharged_by_career :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 20
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 44, months := 6 }, some { years := 44, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 21
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 45 }, some { years := 45 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 25
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 45 }, some { years := 45 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 26
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 45, months := 6 }, some { years := 45, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 65, months := 6 }, some { years := 65, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 74, months := 6 }, some { years := 74, months := 6 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem interior_discharged_by_birth :
+    ages (cell.fire october2025
+      { born := { year := 1953, month := 12, day := 31 }, careerStart := 41
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 1, day := 1 }, careerStart := 41
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 60, months := 6 }, some { years := 60, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 1, day := 1 }, careerStart := 46
+        work := .normal, standing := .interiorDischarged, fieldwork := false }).2 =
+      some [some { years := 65, months := 6 }, some { years := 61 }] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem interior_with_civilian_years_by_career :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 47, months := 6 }, some { years := 47, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [none, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem interior_with_civilian_years_by_birth :
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 12, day := 31 }, careerStart := 26
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 55, months := 6 }, some { years := 55, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 26
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 55, months := 6 }, some { years := 55, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1959, month := 12, day := 31 }, careerStart := 30
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 30
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 59, months := 6 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 1, day := 22 }, careerStart := 31
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 56 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1949, month := 1, day := 23 }, careerStart := 31
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      some [none, some { years := 56 }] := by
+  and_intros <;> rfl
+
+/-- The ages by the start of the career, on both sides of each edge. -/
+theorem athlete_by_career :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 18
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 48 }, some { years := 48 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 29
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 34
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 64 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem athlete_by_birth_1 :
+    ages (cell.fire october2025
+      { born := { year := 1955, month := 12, day := 31 }, careerStart := 26
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 56 }, some { years := 56 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 26
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 56 }, some { years := 56 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1957, month := 12, day := 31 }, careerStart := 27
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 57 }, some { years := 57 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1958, month := 1, day := 1 }, careerStart := 27
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 57 }, some { years := 57 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1959, month := 12, day := 31 }, careerStart := 29
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1960, month := 1, day := 1 }, careerStart := 29
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 59 }, some { years := 59 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1950, month := 12, day := 31 }, careerStart := 31
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 61 }, some { years := 56 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1951, month := 1, day := 1 }, careerStart := 31
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 61 }, some { years := 56 }] := by
+  and_intros <;> rfl
+
+/-- Where the pension by age of the general law may come first, on both sides of each edge. -/
+theorem athlete_by_birth_2 :
+    ages (cell.fire october2025
+      { born := { year := 1954, month := 12, day := 31 }, careerStart := 34
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 64 }, some { years := 59, months := 6 }] ∧
+    ages (cell.fire october2025
+      { born := { year := 1955, month := 1, day := 1 }, careerStart := 34
+        work := .normal, standing := .athlete, fieldwork := false }).2 =
+      some [some { years := 64 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- What each open answer waits for. -/
+theorem service_careers_left_open :
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      [naturalYears, naturalYears] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      [interiorActive] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 44
+        work := .normal, standing := .interiorCombined, fieldwork := false }).2 =
+      [interiorActive] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .militaryDischarged, fieldwork := false }).2 =
+      [unwritten, unwritten] ∧
+    blockersOf (cell.fire october2025
+      { born := { year := 1948, month := 12, day := 31 }, careerStart := 46
+        work := .normal, standing := .interior, fieldwork := false }).2 =
+      [earlierYears] := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.LaborPensionAge

@@ -18,6 +18,8 @@ all three in one scheme of the farming sector from 3 December 2024; artists from
 creators in social communication by the same rules from 10 December 2021; seafarers from 9 July
 2020; holders of local development projects from 11 November 2022; those who represent foreign
 commercial offices from 17 August 2023; and those who contract to work abroad from 16 December 2025.
+The military from 17 January 2017, the athletes from 10 March 2021 and the Ministry of the Interior
+from 1 August 2021 have a pension by years of service at any age.
 Other norms, which the text mirror does not hold, govern the other
 special schemes, the insurance of professionals, the files open in 2009 and the earlier ages of
 heavy work.
@@ -733,6 +735,158 @@ def farmFiles : Cite :=
       entrar en vigor el presente Decreto-Ley, se rigen por las disposiciones normativas por las \
       que se iniciaron." }
 
+/-- Decreto-Ley 344/2016, article 21: the pensions by seniority of the military. -/
+def militaryTypes : Cite :=
+  { source := "CU", provision := "goc-2017-20-ex3/articulo-21"
+    version := "2017-01-17", language := "es"
+    quote := "ARTÍCULO 21. Los tipos de pensiones por antigüedad, son: a) De veinticinco (25) \
+      años o más de Servicio Militar Activo, a la que tienen derecho los militares \
+      independientemente de su edad; b) de veinte (20) a veinticuatro (24) años de Servicio \
+      Militar Activo, a la que tienen derecho los militares de cuarenta (40) o más años de edad en \
+      el momento de exclusión del registro militar y los que, independientemente de su edad, al \
+      licenciarse se encuentren prestando servicio en cargos de pilotos aviadores o de las \
+      tripulaciones de submarinos, o hubieran acumulado veinte (20) o más años en estos cargos y \
+      fueran trasladados de ellos por edad o por limitaciones de su salud; y c) de treinta (30) o \
+      más años de servicio militar y laboral, tomando en cuenta el tiempo trabajado como civil, a \
+      la que tienen derecho los militares que hayan cumplido no menos de quince (15) años de \
+      Servicio Militar Activo." }
+
+/-- Decreto-Ley 344/2016, article 17: six months count as a year in the total of the service. -/
+def militaryFraction : Cite :=
+  { source := "CU", provision := "goc-2017-20-ex3/articulo-17"
+    version := "2017-01-17", language := "es"
+    quote := "ARTÍCULO 17. El tiempo total del servicio militar o laboral de los militares, se \
+      computa por años completos. No obstante, en ambos casos, si al momento del licenciamiento, \
+      al hacer el cómputo total de años de servicios se presentara una fracción de seis meses o \
+      más, se considera como año completo." }
+
+/-- Decreto-Ley 344/2016, article 22: the amount with twenty-five years. -/
+def militaryAmount : Cite :=
+  { source := "CU", provision := "goc-2017-20-ex3/articulo-22"
+    version := "2017-01-17", language := "es"
+    quote := "ARTÍCULO 22. La cuantía de las pensiones por antigüedad de veinticinco (25) años o \
+      más de Servicio Militar Activo se determina de acuerdo con la regla siguiente: a) Para los \
+      militares que se licencian, por los primeros veinticinco (25) años de servicio, el sesenta \
+      por ciento (60 %) de la base de cálculo y por cada año de servicio en exceso de veinticinco \
+      (25), el tres por ciento (3 %), sin que el total de la pensión pueda exceder el noventa por \
+      ciento (90 %) de dicha base." }
+
+/-- The same, in its wording from 31 July 2025. -/
+def militaryAmount2025 : Cite :=
+  { source := "CU", provision := "goc-2017-20-ex3/articulo-22"
+    version := "2025-07-31", language := "es"
+    quote := "Artículo 22. La cuantía de las pensiones por antigüedad de veinticinco (25) años o \
+      más de Servicio Militar Activo se determina de acuerdo con la regla siguiente: a) Para los \
+      militares que se licencian, por los primeros veinticinco (25) años de servicio, el sesenta \
+      por ciento (60 %) de la base de cálculo y por cada año de servicio en exceso de veinticinco \
+      (25), el tres por ciento (3 %), sin que el total de la pensión pueda exceder el noventa por \
+      ciento (90 %) de dicha base, excepto las excepciones establecidas en el Artículo 10, \
+      apartado 2, del presente Decreto-Ley." }
+
+/-- Decreto-Ley 344/2016, article 23: the amount with twenty to twenty-four years of service. -/
+def militaryShorter : Cite :=
+  { source := "CU", provision := "goc-2017-20-ex3/articulo-23"
+    version := "2017-01-17", language := "es"
+    quote := "ARTÍCULO 23. La cuantía de las pensiones por antigüedad de veinte (20) a \
+      veinticuatro (24) años de Servicio Militar Activo, se determina de acuerdo con las reglas \
+      siguientes: a) Los militares que se licencian por causas ajenas a su voluntad, según lo \
+      establecido en el Reglamento sobre la Prestación del Servicio Militar, por los primeros \
+      veinte (20) años de servicio, el cuarenta por ciento (40 %) de la base de cálculo, y por \
+      cada año de servicio en exceso de veinte (20) y hasta veinticuatro (24) años, el dos por \
+      ciento (2 %); b) los militares que se licencian por solicitud propia y por transgresión de \
+      las normas de servicio por los primeros veinte (20) años de servicios, el treinta por ciento \
+      (30 %) de la base de cálculo, y por cada año de servicio en exceso de veinte (20) y hasta \
+      veinticuatro (24) años, el dos por ciento (2 %)." }
+
+/-- Decreto-Ley 344/2016, sixth special provision: the pension by age of civilians instead. -/
+def militaryCivil : Cite :=
+  { source := "CU", provision := "goc-2017-20-ex3/disposicion-especial-sexta"
+    version := "2017-01-17", language := "es"
+    quote := "Los militares que en la fecha de su licenciamiento del Servicio Militar Activo \
+      reúnan los requisitos para que se les otorgue una pensión por edad o invalidez a tenor de la \
+      legislación que rige la Seguridad Social de los trabajadores civiles del país, pueden optar \
+      por acogerse a sus regulaciones." }
+
+/-- Decreto-Ley 344/2016, twelfth special provision: combatants of the war and the underground. -/
+def militaryVeterans : Cite :=
+  { source := "CU", provision := "goc-2017-20-ex3/disposicion-especial-decimosegunda"
+    version := "2017-01-17", language := "es"
+    quote := "DUODÉCIMA: Los combatientes de la Guerra de Liberación y de la Lucha Clandestina, \
+      así como sus familiares, pueden optar por los derechos establecidos en el presente o en el \
+      Decreto Ley No. 91, de fecha 2 de diciembre de 1985, según les sean más beneficiosos." }
+
+/-- Decreto-Ley 40/2021, article 16: the pensions by seniority of the Ministry of the Interior. -/
+def interiorTypes : Cite :=
+  { source := "CU", provision := "goc-2021-635-o74/articulo-16"
+    version := "2021-08-01", language := "es"
+    quote := "Artículo 16. Constituyen requisitos para obtener el derecho a una pensión por \
+      antigüedad los siguientes: 1. Haber prestado veinticinco (25) o más años de servicio activo, \
+      independientemente de su edad. 2. Haber prestado de veinte (20) a veinticuatro (24) años de \
+      servicio activo, y tener cuarenta y cinco (45) o más años de edad, si su licenciamiento se \
+      produce por: a) Problemas de salud que limite su capacidad para cumplir las funciones y \
+      tareas como combatiente, sin llegar a constituir una invalidez; b) reducción de plantillas \
+      como resultado del proceso de perfeccionamiento de la institución o falta de cargos vacantes \
+      ajustados a su capacidad y condiciones físicas; c) falta de capacidad e idoneidad para el \
+      cumplimiento del servicio; o d) necesidades especiales del servicio. 3. Los combatientes que \
+      acrediten tiempo laborado como civil, siempre que acumulen treinta (30) o más años de \
+      servicio, de ellos quince (15) o más años en servicio activo. 4. Los combatientes de sesenta \
+      (60) o más años de edad que han prestado no menos de veinte (20) años naturales de servicio \
+      activo, tienen derecho a una pensión extraordinaria." }
+
+/-- Decreto-Ley 40/2021, article 14: six months count as a year in the total of the service. -/
+def interiorFraction : Cite :=
+  { source := "CU", provision := "goc-2021-635-o74/articulo-14"
+    version := "2021-08-01", language := "es"
+    quote := "Artículo 14. El tiempo total del servicio activo o el laborado como civil de los \
+      combatientes se computa por años completos; no obstante, en ambos casos, si al hacer el \
+      cómputo total de años de servicio se presenta una fracción de seis (6) meses o más, se \
+      considera como año completo." }
+
+/-- Decreto-Ley 40/2021, fifth special provision: the pension by age of the general law instead. -/
+def interiorCivil : Cite :=
+  { source := "CU", provision := "goc-2021-635-o74/disposicion-especial-quinta"
+    version := "2021-08-01", language := "es"
+    quote := "QUINTA: Los combatientes que en la fecha de su licenciamiento del organismo no \
+      reúnan los requisitos para el otorgamiento de las prestaciones establecidas por este \
+      Decreto-Ley, pueden acogerse a los beneficios de la Ley de Seguridad Social del país, \
+      siempre que acrediten la edad y el tiempo de servicio requerido por dicha Ley para la \
+      pensión correspondiente y se otorga por el órgano de Seguridad Social del Ministerio del \
+      Interior. Por igual beneficio pueden optar los combatientes del Ministerio del Interior \
+      cuando dicha legislación les resulte más favorable que el presente Decreto-Ley." }
+
+/-- Decreto-Ley 27/2020, article 2: the athletes it protects. -/
+def athleteWho : Cite :=
+  { source := "CU", provision := "goc-2021-218-o26/articulo-2"
+    version := "2021-03-10", language := "es"
+    quote := "Artículo 2. Son sujetos de la aplicación del presente Decreto-Ley, los atletas de \
+      alto rendimiento miembros de las preselecciones nacionales y los de la Serie Nacional de \
+      Béisbol, contratados según la categoría deportiva establecida por el Instituto Nacional de \
+      Deportes, Educación Física y Recreación, considerados “atletas activos categorizados”, así \
+      como los exatletas de alto rendimiento, retirados del deporte activo, que son medallistas en \
+      Juegos Olímpicos, Campeonatos Mundiales o Juegos Multidisciplinarios Panamericanos o Campeón \
+      en Juegos Multidisciplinarios Centroamericanos y del Caribe, y los participantes en quince \
+      (15) o más ediciones de la Serie Nacional de Béisbol identificados a los efectos de esta \
+      norma jurídica como “glorias deportivas”." }
+
+/-- Decreto-Ley 27/2020, article 5, items 1 and 2: the pension by seniority of athletes. -/
+def athleteYears : Cite :=
+  { source := "CU", provision := "goc-2021-218-o26/articulo-5"
+    version := "2021-03-10", language := "es"
+    quote := "Para obtener la pensión por antigüedad, sin tener en cuenta la edad, el atleta debe \
+      acreditar no menos de treinta (30) años de servicios, como atleta de alto rendimiento y \
+      trabajador. 2. Del referido período, se requiere acreditar un tiempo mínimo como atleta \
+      activo categorizado, según la actividad deportiva y conforme a las escalas siguientes" }
+
+/-- Decreto-Ley 27/2020, first final provision: the general law for the rest. -/
+def athleteGeneral : Cite :=
+  { source := "CU", provision := "goc-2021-218-o26/disposicion-final-primera"
+    version := "2021-03-10", language := "es"
+    quote := "PRIMERA: Los derechos de seguridad social, dirigidos a la protección de los atletas \
+      activos categorizados, por enfermedad y accidente de origen común o profesional, maternidad, \
+      invalidez y vejez y, en caso de muerte, a la familia, se rigen por la Ley No. 105, “De \
+      Seguridad Social”, de 27 de diciembre de 2008, y su Reglamento y disposiciones \
+      complementarias, en todo lo que no se oponga a lo regulado por el presente Decreto-Ley." }
+
 /-- Women in Category I with a career from 30 or before, by date of birth. -/
 def women : Cohorts :=
   { rows :=
@@ -1132,8 +1286,9 @@ def unwritten : Blocker :=
   .human extraordinary "haber prestado no menos de 20 años de servicios"
     "The text gives the answer: the age at which the career starts plus the years of service \
     asked. The cell writes the ages from 25 to 75, and this one is outside them: the career starts \
-    after 55, or an artist started as a small child. A cell writes an age only as a literal. Core \
-    has no kind for an answer the text gives and a cell cannot write, so `human` stands in for it."
+    after 55, or that of an artist, a soldier or a combatant started in childhood. A cell writes \
+    an age only as a literal. Core has no kind for an answer the text gives and a cell cannot \
+    write, so `human` stands in for it."
 
 /-- The years of the extraordinary pension for those the scale does not name. -/
 def earlierYears : Blocker :=
@@ -1178,12 +1333,55 @@ def insurance : Blocker :=
     provision of Ley 105/2008 keeps in force, and which the text mirror does not hold: the age of \
     the old-age pension of the professionals and others they insure"
 
-/-- The legislation of the special schemes that the mirror does not hold. -/
+/-- The legislation of any other special scheme. -/
 def ownSchemes : Blocker :=
-  .gap "the specific legislation of these special schemes of social security under Ley 105/2008, \
-    which the text mirror does not hold: that of the military and of the combatants of the \
-    Ministry of the Interior, on every day; and that of athletes, whom article 3.3 names from 25 \
-    November 2026. The age of the pension in each"
+  .gap "the specific legislation of any special scheme of social security besides those that have \
+    a branch here, which article 5, item g), of Ley 105/2008, and from 25 November 2026 article \
+    3.3, item k), leave room for, which the text mirror does not hold: the age of the pension in \
+    it"
+
+/-- The military before Decreto-Ley 344/2016. -/
+def militaryBefore : Blocker :=
+  .gap "the Decreto-Ley 101 of 24 February 1988, on the social security of the Fuerzas Armadas \
+    Revolucionarias, as the Decreto-Ley 222 of 14 August 2001 changed it, which the fourth final \
+    provision of Decreto-Ley 344/2016 repealed, and which the text mirror does not hold: the years \
+    and the ages of the pension of the military until 16 January 2017"
+
+/-- The Ministry of the Interior before Decreto-Ley 40/2021. -/
+def interiorBefore : Blocker :=
+  .gap "the Decreto-Ley 102 of 24 February 1988, on the social security of the Ministry of the \
+    Interior, which the fourth final provision of Decreto-Ley 40/2021 repealed, and which the text \
+    mirror does not hold: the years and the ages of the pension of its combatants until 31 July \
+    2021"
+
+/-- The athletes before Decreto-Ley 27/2020. -/
+def athletesBefore : Blocker :=
+  .gap "the norms on the social security of athletes before Decreto-Ley 27/2020, if there were \
+    any, which the text mirror does not hold: the years and the ages of the pension until 9 March \
+    2021"
+
+/-- The combatants of the war of liberation and of the underground. -/
+def veteranLaw : Blocker :=
+  .gap "the Decreto-Ley 91 of 2 December 1985, on the social security of the combatants of the \
+    Guerra de Liberación and of the Lucha Clandestina, whose rights the Decretos-Leyes 344/2016 \
+    and 40/2021 let them choose, and which the text mirror does not hold: whether it gives them a \
+    pension by age earlier than the other schemes"
+
+/-- Whether six months count as a year among the twenty natural years. -/
+def naturalYears : Blocker :=
+  .human interiorTypes "no menos de veinte (20) años naturales de servicio activo"
+    "Article 14 of Decreto-Ley 40/2021 counts a last part of six months or more as a whole year \
+    in the total of the service. Article 16, item 4, asks twenty natural years at 60. Either the \
+    rule of article 14 reaches them, and nineteen years and six months are enough, or natural \
+    years are those of the calendar, and all twenty are needed. The answer is given where both \
+    readings agree."
+
+/-- The active service of a man with civilian years at 60. -/
+def interiorActive : Blocker :=
+  .fact "how many natural years of active service in the Ministry of the Interior the person has \
+    from the age of 60: with twenty, article 16, item 4, of Decreto-Ley 40/2021 gives the pension \
+    then, and with fewer it waits for thirty years in all, or for the pension by age of the \
+    general law"
 
 /-- The creators in social communication before Decreto-Ley 57/2021. -/
 def creatorBefore : Blocker :=
@@ -2211,6 +2409,300 @@ def menFile2021 : Local → Outcome Age :=
         [coopOrdinary, coopRise, menScale, landOrdinary, unit2021Ordinary, unit2021Twenty]
     else .undetermined [fileScheme]
 
+/-- The military: the age and six months at which the last part of a year counts as a whole one. -/
+def reachMilitary : Nat → Outcome Age :=
+  fun n =>
+    if n == 25 then .determined { years := 25, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 26 then .determined { years := 26, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 27 then .determined { years := 27, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 28 then .determined { years := 28, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 29 then .determined { years := 29, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 30 then .determined { years := 30, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 31 then .determined { years := 31, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 32 then .determined { years := 32, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 33 then .determined { years := 33, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 34 then .determined { years := 34, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 35 then .determined { years := 35, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 36 then .determined { years := 36, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 37 then .determined { years := 37, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 38 then .determined { years := 38, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 39 then .determined { years := 39, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 40 then .determined { years := 40, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 41 then .determined { years := 41, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 42 then .determined { years := 42, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 43 then .determined { years := 43, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 44 then .determined { years := 44, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 45 then .determined { years := 45, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 46 then .determined { years := 46, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 47 then .determined { years := 47, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 48 then .determined { years := 48, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 49 then .determined { years := 49, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 50 then .determined { years := 50, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 51 then .determined { years := 51, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 52 then .determined { years := 52, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 53 then .determined { years := 53, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 54 then .determined { years := 54, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 55 then .determined { years := 55, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 56 then .determined { years := 56, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 57 then .determined { years := 57, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 58 then .determined { years := 58, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 59 then .determined { years := 59, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 60 then .determined { years := 60, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 61 then .determined { years := 61, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 62 then .determined { years := 62, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 63 then .determined { years := 63, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 64 then .determined { years := 64, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 65 then .determined { years := 65, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 66 then .determined { years := 66, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 67 then .determined { years := 67, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 68 then .determined { years := 68, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 69 then .determined { years := 69, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 70 then .determined { years := 70, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 71 then .determined { years := 71, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 72 then .determined { years := 72, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 73 then .determined { years := 73, months := 6 } [militaryTypes, militaryFraction]
+    else if n == 74 then .determined { years := 74, months := 6 } [militaryTypes, militaryFraction]
+    else .undetermined [unwritten]
+
+/-- The same for the Ministry of the Interior. -/
+def reachInterior : Nat → Outcome Age :=
+  fun n =>
+    if n == 25 then .determined { years := 25, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 26 then .determined { years := 26, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 27 then .determined { years := 27, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 28 then .determined { years := 28, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 29 then .determined { years := 29, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 30 then .determined { years := 30, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 31 then .determined { years := 31, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 32 then .determined { years := 32, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 33 then .determined { years := 33, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 34 then .determined { years := 34, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 35 then .determined { years := 35, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 36 then .determined { years := 36, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 37 then .determined { years := 37, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 38 then .determined { years := 38, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 39 then .determined { years := 39, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 40 then .determined { years := 40, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 41 then .determined { years := 41, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 42 then .determined { years := 42, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 43 then .determined { years := 43, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 44 then .determined { years := 44, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 45 then .determined { years := 45, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 46 then .determined { years := 46, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 47 then .determined { years := 47, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 48 then .determined { years := 48, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 49 then .determined { years := 49, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 50 then .determined { years := 50, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 51 then .determined { years := 51, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 52 then .determined { years := 52, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 53 then .determined { years := 53, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 54 then .determined { years := 54, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 55 then .determined { years := 55, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 56 then .determined { years := 56, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 57 then .determined { years := 57, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 58 then .determined { years := 58, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 59 then .determined { years := 59, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 60 then .determined { years := 60, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 61 then .determined { years := 61, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 62 then .determined { years := 62, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 63 then .determined { years := 63, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 64 then .determined { years := 64, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 65 then .determined { years := 65, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 66 then .determined { years := 66, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 67 then .determined { years := 67, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 68 then .determined { years := 68, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 69 then .determined { years := 69, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 70 then .determined { years := 70, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 71 then .determined { years := 71, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 72 then .determined { years := 72, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 73 then .determined { years := 73, months := 6 } [interiorTypes, interiorFraction]
+    else if n == 74 then .determined { years := 74, months := 6 } [interiorTypes, interiorFraction]
+    else .undetermined [unwritten]
+
+/-- The age at which an athlete has thirty years of service. -/
+def reachAthlete : Nat → Outcome Age :=
+  fun n =>
+    if n == 25 then .determined { years := 25 } [athleteYears]
+    else if n == 26 then .determined { years := 26 } [athleteYears]
+    else if n == 27 then .determined { years := 27 } [athleteYears]
+    else if n == 28 then .determined { years := 28 } [athleteYears]
+    else if n == 29 then .determined { years := 29 } [athleteYears]
+    else if n == 30 then .determined { years := 30 } [athleteYears]
+    else if n == 31 then .determined { years := 31 } [athleteYears]
+    else if n == 32 then .determined { years := 32 } [athleteYears]
+    else if n == 33 then .determined { years := 33 } [athleteYears]
+    else if n == 34 then .determined { years := 34 } [athleteYears]
+    else if n == 35 then .determined { years := 35 } [athleteYears]
+    else if n == 36 then .determined { years := 36 } [athleteYears]
+    else if n == 37 then .determined { years := 37 } [athleteYears]
+    else if n == 38 then .determined { years := 38 } [athleteYears]
+    else if n == 39 then .determined { years := 39 } [athleteYears]
+    else if n == 40 then .determined { years := 40 } [athleteYears]
+    else if n == 41 then .determined { years := 41 } [athleteYears]
+    else if n == 42 then .determined { years := 42 } [athleteYears]
+    else if n == 43 then .determined { years := 43 } [athleteYears]
+    else if n == 44 then .determined { years := 44 } [athleteYears]
+    else if n == 45 then .determined { years := 45 } [athleteYears]
+    else if n == 46 then .determined { years := 46 } [athleteYears]
+    else if n == 47 then .determined { years := 47 } [athleteYears]
+    else if n == 48 then .determined { years := 48 } [athleteYears]
+    else if n == 49 then .determined { years := 49 } [athleteYears]
+    else if n == 50 then .determined { years := 50 } [athleteYears]
+    else if n == 51 then .determined { years := 51 } [athleteYears]
+    else if n == 52 then .determined { years := 52 } [athleteYears]
+    else if n == 53 then .determined { years := 53 } [athleteYears]
+    else if n == 54 then .determined { years := 54 } [athleteYears]
+    else if n == 55 then .determined { years := 55 } [athleteYears]
+    else if n == 56 then .determined { years := 56 } [athleteYears]
+    else if n == 57 then .determined { years := 57 } [athleteYears]
+    else if n == 58 then .determined { years := 58 } [athleteYears]
+    else if n == 59 then .determined { years := 59 } [athleteYears]
+    else if n == 60 then .determined { years := 60 } [athleteYears]
+    else if n == 61 then .determined { years := 61 } [athleteYears]
+    else if n == 62 then .determined { years := 62 } [athleteYears]
+    else if n == 63 then .determined { years := 63 } [athleteYears]
+    else if n == 64 then .determined { years := 64 } [athleteYears]
+    else .undetermined [unwritten]
+
+/-- The woman's age in the military: twenty-five years of active service at any age, or the
+pension by age of civilian workers if it comes first. -/
+def womenMilitary : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then reachMilitary (l.careerStart + 24)
+    else womenAge l
+
+/-- The woman's age when discharged from the military against their will: twenty years of active
+service from 40, or twenty-five. -/
+def womenDischarged : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 16 then reachMilitary (l.careerStart + 24)
+    else if l.careerStart < 21 then .determined { years := 40 } [militaryTypes, militaryFraction]
+    else if 40 < l.careerStart && l.born.year < 1954 then womenAge l
+    else reachMilitary (l.careerStart + 19)
+
+/-- The woman's age as a pilot or in the crew of a submarine, when discharged against their will:
+twenty years of active service at any age. -/
+def womenPilot : Local → Outcome Age :=
+  fun l =>
+    if 40 < l.careerStart && l.born.year < 1954 then womenAge l
+    else reachMilitary (l.careerStart + 19)
+
+/-- The woman's age in the military with civilian years: thirty years in all, or the pension
+by age of civilian workers if it comes first. -/
+def womenCombined : Local → Outcome Age :=
+  fun l =>
+    if 30 < l.careerStart || l.careerStart == 26 && l.born.year < 1955 ||
+        26 < l.careerStart && l.born.year < 1930 + l.careerStart then
+      womenAge l
+    else reachMilitary (l.careerStart + 29)
+
+/-- The woman's age in the Ministry of the Interior: twenty-five years of active service at any
+age, or twenty natural years from 60. -/
+def womenInterior : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then reachInterior (l.careerStart + 24)
+    else if l.careerStart < 41 then .determined { years := 60 } [interiorTypes]
+    else if 40 < l.careerStart && l.born.year < 1954 then womenAge l
+    else .undetermined [naturalYears]
+
+/-- The woman's age when the Ministry of the Interior ends the service for a cause of article 16,
+item 2: twenty years from 45, or twenty-five. -/
+def womenRemoved : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 21 then reachInterior (l.careerStart + 24)
+    else if l.careerStart < 26 then .determined { years := 45 } [interiorTypes, interiorFraction]
+    else if 40 < l.careerStart && l.born.year < 1954 then womenAge l
+    else reachInterior (l.careerStart + 19)
+
+/-- The woman's age in the Ministry of the Interior with civilian years: thirty years in all, or the
+pension by age of the general law if it comes first. -/
+def womenJoined : Local → Outcome Age :=
+  fun l =>
+    if 30 < l.careerStart || l.careerStart == 26 && l.born.year < 1955 ||
+        26 < l.careerStart && l.born.year < 1930 + l.careerStart then
+      womenAge l
+    else reachInterior (l.careerStart + 29)
+
+/-- The woman's age as an athlete: thirty years of service at any age, or the pension by age of the
+general law if it comes first. -/
+def womenAthlete : Local → Outcome Age :=
+  fun l =>
+    if 29 < l.careerStart ||
+        l.careerStart == 26 && l.born.year < 1956 ||
+        26 < l.careerStart && l.born.year < 1931 + l.careerStart then
+      womenAge l
+    else reachAthlete (l.careerStart + 30)
+
+/-- The man's age in the military: twenty-five years of active service at any age, or the
+pension by age of civilian workers if it comes first. -/
+def menMilitary : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 41 then reachMilitary (l.careerStart + 24)
+    else menAge l
+
+/-- The man's age when discharged from the military against their will: twenty years of active
+service from 40, or twenty-five. -/
+def menDischarged : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 16 then reachMilitary (l.careerStart + 24)
+    else if l.careerStart < 21 then .determined { years := 40 } [militaryTypes, militaryFraction]
+    else if 45 < l.careerStart && l.born.year < 1949 then menAge l
+    else reachMilitary (l.careerStart + 19)
+
+/-- The man's age as a pilot or in the crew of a submarine, when discharged against their will:
+twenty years of active service at any age. -/
+def menPilot : Local → Outcome Age :=
+  fun l =>
+    if 45 < l.careerStart && l.born.year < 1949 then menAge l
+    else reachMilitary (l.careerStart + 19)
+
+/-- The man's age in the military with civilian years: thirty years in all, or the pension
+by age of civilian workers if it comes first. -/
+def menCombined : Local → Outcome Age :=
+  fun l =>
+    if 35 < l.careerStart || l.careerStart == 31 && l.born.year < 1950 ||
+        31 < l.careerStart && l.born.year < 1920 + l.careerStart then
+      menAge l
+    else reachMilitary (l.careerStart + 29)
+
+/-- The man's age in the Ministry of the Interior: twenty-five years of active service at any
+age, or twenty natural years from 60. -/
+def menInterior : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then reachInterior (l.careerStart + 24)
+    else if l.careerStart < 41 then .determined { years := 60 } [interiorTypes]
+    else if 45 < l.careerStart && l.born.year < 1949 then menAge l
+    else .undetermined [naturalYears]
+
+/-- The man's age when the Ministry of the Interior ends the service for a cause of article 16,
+item 2: twenty years from 45, or twenty-five. -/
+def menRemoved : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 21 then reachInterior (l.careerStart + 24)
+    else if l.careerStart < 26 then .determined { years := 45 } [interiorTypes, interiorFraction]
+    else if 45 < l.careerStart && l.born.year < 1949 then menAge l
+    else reachInterior (l.careerStart + 19)
+
+/-- The man's age in the Ministry of the Interior with civilian years: thirty years in all, or the
+pension by age of the general law if it comes first. -/
+def menJoined : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then reachInterior (l.careerStart + 29)
+    else if 44 < l.careerStart ||
+        l.careerStart < 36 && l.born.le { year := 1949, month := 1, day := 22 } then
+      menAge l
+    else .undetermined [interiorActive]
+
+/-- The man's age as an athlete: thirty years of service at any age, or the pension by age of the
+general law if it comes first. -/
+def menAthlete : Local → Outcome Age :=
+  fun l =>
+    if 34 < l.careerStart ||
+        l.careerStart == 31 && l.born.year < 1951 ||
+        31 < l.careerStart && l.born.year < 1921 + l.careerStart then
+      menAge l
+    else reachAthlete (l.careerStart + 30)
+
 /-- From the regulation: a career from 31 to 40, too late for the years of the ordinary pension at
 the scale's age for a woman, and from 36 for a man. -/
 def lateStart : Exception Local Answer :=
@@ -2370,8 +2862,8 @@ def heavyLate2009 : Exception Local Answer :=
 /-- Until 24 November 2026: the special schemes. -/
 def special2009 : Exception Local Answer :=
   { name := "special-scheme"
-    summary := "A person whom a special scheme protects whose legislation the text mirror does \
-      not hold, such as the military or athletes."
+    summary := "A person whom a special scheme protects that has no branch of its own here and \
+      whose legislation the text mirror does not hold."
     basis := [schemes2009]
     applies := fun _ l => l.standing == .specialScheme
     outcome := fun _ _ => .undetermined [ownSchemes] }
@@ -2379,8 +2871,8 @@ def special2009 : Exception Local Answer :=
 /-- From 25 November 2026: the special schemes. -/
 def special2026 : Exception Local Answer :=
   { name := "special-scheme"
-    summary := "A person whom a special scheme protects whose legislation the text mirror does \
-      not hold, such as the military or athletes."
+    summary := "A person whom a special scheme protects that has no branch of its own here and \
+      whose legislation the text mirror does not hold."
     basis := [schemes2026]
     applies := fun _ l => l.standing == .specialScheme
     outcome := fun _ _ => .undetermined [ownSchemes] }
@@ -2843,6 +3335,193 @@ def farmSector : Exception Local Answer :=
       .determined { women := womenFarm l, men := menFarm l }
         [farmWho, farmOrdinary, farmTwenty, farmMonths] }
 
+/-- Until 16 January 2017: the military. -/
+def militaryFirst : Exception Local Answer :=
+  { name := "military"
+    summary := "A member of the military, a militar of the Fuerzas Armadas Revolucionarias."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      (l.standing == .military ||
+        l.standing == .militaryDischarged ||
+        l.standing == .militaryPilot ||
+        l.standing == .militaryCombined)
+    outcome := fun _ _ => .undetermined [militaryBefore] }
+
+/-- From 17 January 2017 to 30 July 2025: the military. -/
+def militaryScheme : Exception Local Answer :=
+  { name := "military"
+    summary := "A member of the military whose career is active service, and who leaves it by \
+      choice or with twenty-five years of it."
+    basis :=
+      [militaryTypes, militaryFraction, militaryAmount, militaryShorter, militaryCivil, ordinary,
+       womenScale, menScale, acquired, extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .military
+    outcome := fun _ l =>
+      .determined { women := womenMilitary l, men := menMilitary l }
+        [militaryTypes, militaryFraction, militaryAmount, militaryShorter, militaryCivil,
+         ordinary, womenScale, menScale, acquired, extraordinary, yearsScale] }
+
+/-- From 31 July 2025: the military, with the new wording of the amount. -/
+def militaryScheme2025 : Exception Local Answer :=
+  { name := "military"
+    summary := "A member of the military whose career is active service, and who leaves it by \
+      choice or with twenty-five years of it."
+    basis :=
+      [militaryTypes, militaryFraction, militaryAmount2025, militaryShorter, militaryCivil,
+       ordinary, womenScale, menScale, acquired, extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .military
+    outcome := fun _ l =>
+      .determined { women := womenMilitary l, men := menMilitary l }
+        [militaryTypes, militaryFraction, militaryAmount2025, militaryShorter, militaryCivil,
+         ordinary, womenScale, menScale, acquired, extraordinary, yearsScale] }
+
+/-- From 17 January 2017: the military discharged against their will. -/
+def militaryLeavers : Exception Local Answer :=
+  { name := "military-discharged"
+    summary := "A member of the military who leaves active service for reasons beyond their will, \
+      such as with twenty to twenty-four years of it."
+    basis :=
+      [militaryTypes, militaryFraction, militaryShorter, militaryCivil, ordinary, womenScale,
+       menScale, acquired, extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .militaryDischarged
+    outcome := fun _ l =>
+      .determined { women := womenDischarged l, men := menDischarged l }
+        [militaryTypes, militaryFraction, militaryShorter, militaryCivil, ordinary, womenScale,
+         menScale, acquired, extraordinary, yearsScale] }
+
+/-- From 17 January 2017: pilots and crews of submarines discharged against their will. -/
+def militaryPilots : Exception Local Answer :=
+  { name := "military-pilot"
+    summary := "The same for a pilot or a member of the crew of a submarine, or who had twenty \
+      years as one and was moved for age or health."
+    basis :=
+      [militaryTypes, militaryFraction, militaryShorter, militaryCivil, ordinary, womenScale,
+       menScale, acquired, extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .militaryPilot
+    outcome := fun _ l =>
+      .determined { women := womenPilot l, men := menPilot l }
+        [militaryTypes, militaryFraction, militaryShorter, militaryCivil, ordinary, womenScale,
+         menScale, acquired, extraordinary, yearsScale] }
+
+/-- From 17 January 2017: the military with civilian years. -/
+def militaryMixed : Exception Local Answer :=
+  { name := "military-with-civilian-years"
+    summary := "A member of the military with civilian years in the career and from fifteen to \
+      twenty-four years of active service."
+    basis :=
+      [militaryTypes, militaryFraction, militaryCivil, ordinary, womenScale, menScale, acquired,
+       extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .militaryCombined
+    outcome := fun _ l =>
+      .determined { women := womenCombined l, men := menCombined l }
+        [militaryTypes, militaryFraction, militaryCivil, ordinary, womenScale, menScale,
+         acquired, extraordinary, yearsScale] }
+
+/-- Until 31 July 2021: the Ministry of the Interior. -/
+def interiorFirst : Exception Local Answer :=
+  { name := "interior"
+    summary := "A combatant of the Ministry of the Interior."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      (l.standing == .interior ||
+        l.standing == .interiorDischarged ||
+        l.standing == .interiorCombined)
+    outcome := fun _ _ => .undetermined [interiorBefore] }
+
+/-- From 1 August 2021: the Ministry of the Interior. -/
+def interiorScheme : Exception Local Answer :=
+  { name := "interior"
+    summary := "A combatant of the Ministry of the Interior whose career is active service."
+    basis :=
+      [interiorTypes, interiorFraction, interiorCivil, ordinary, womenScale, menScale, acquired,
+       extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .interior
+    outcome := fun _ l =>
+      .determined { women := womenInterior l, men := menInterior l }
+        [interiorTypes, interiorFraction, interiorCivil, ordinary, womenScale, menScale,
+         acquired, extraordinary, yearsScale] }
+
+/-- From 1 August 2021: who the Ministry of the Interior discharges for a cause in the law. -/
+def interiorLeavers : Exception Local Answer :=
+  { name := "interior-discharged"
+    summary := "A combatant whose active service the Ministry of the Interior ends for health, \
+      fewer posts, lack of ability or the needs of the service."
+    basis :=
+      [interiorTypes, interiorFraction, interiorCivil, ordinary, womenScale, menScale, acquired,
+       extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .interiorDischarged
+    outcome := fun _ l =>
+      .determined { women := womenRemoved l, men := menRemoved l }
+        [interiorTypes, interiorFraction, interiorCivil, ordinary, womenScale, menScale,
+         acquired, extraordinary, yearsScale] }
+
+/-- From 1 August 2021: the Ministry of the Interior, with civilian years. -/
+def interiorMixed : Exception Local Answer :=
+  { name := "interior-with-civilian-years"
+    summary := "A combatant of the Ministry of the Interior with civilian years in the career and \
+      from fifteen to twenty-four years of active service."
+    basis :=
+      [interiorTypes, interiorFraction, interiorCivil, ordinary, womenScale, menScale, acquired,
+       extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .interiorCombined
+    outcome := fun _ l =>
+      .determined { women := womenJoined l, men := menJoined l }
+        [interiorTypes, interiorFraction, interiorCivil, ordinary, womenScale, menScale,
+         acquired, extraordinary, yearsScale] }
+
+/-- Until 9 March 2021: athletes. -/
+def athleteFirst : Exception Local Answer :=
+  { name := "athlete"
+    summary := "An athlete, an atleta activo categorizado, of a sport that Decreto-Ley 27/2020 \
+      names."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .athlete
+    outcome := fun _ _ => .undetermined [athletesBefore] }
+
+/-- From 10 March 2021: athletes. -/
+def athleteScheme : Exception Local Answer :=
+  { name := "athlete"
+    summary := "An athlete, an atleta activo categorizado, of a sport that Decreto-Ley 27/2020 \
+      names."
+    basis :=
+      [athleteWho, athleteYears, athleteGeneral, ordinary, womenScale, menScale, acquired,
+       extraordinary, yearsScale]
+    applies := fun _ l =>
+      l.standing == .athlete
+    outcome := fun _ l =>
+      .determined { women := womenAthlete l, men := menAthlete l }
+        [athleteWho, athleteYears, athleteGeneral, ordinary, womenScale, menScale, acquired,
+         extraordinary, yearsScale] }
+
+/-- Until 16 January 2017: the combatants of the war and of the underground. -/
+def veteranFirst : Exception Local Answer :=
+  { name := "war-combatant"
+    summary := "A combatant of the war of liberation or of the underground, the Guerra de \
+      Liberación or the Lucha Clandestina."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .warCombatant
+    outcome := fun _ _ => .undetermined [veteranLaw] }
+
+/-- From 17 January 2017: the combatants of the war and of the underground. -/
+def veteran : Exception Local Answer :=
+  { name := "war-combatant"
+    summary := "A combatant of the war of liberation or of the underground, the Guerra de \
+      Liberación or the Lucha Clandestina."
+    basis := [militaryVeterans]
+    applies := fun _ l =>
+      l.standing == .warCombatant
+    outcome := fun _ _ => .undetermined [veteranLaw] }
+
 /-- The professionals insured under the Ley No. 1165 of 1964. -/
 def professional : Exception Local Answer :=
   { name := "insured-professional"
@@ -2928,7 +3607,8 @@ def beforeRegulation : Rule Local Answer :=
       [lateStart2009, shortCareer2009, heavyCareer2009, heavyLate2009, special2009, coopFirst,
        landFirst, artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner] }
+       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
+       veteranFirst, professional, openFile, foreigner] }
 
 /-- From 24 April 2009 to 30 September 2010: with Decreto 283/2009. -/
 def withRegulation : Rule Local Answer :=
@@ -2946,7 +3626,8 @@ def withRegulation : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
        artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst, projectFirst,
        seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst, officeFirst,
-       abroadFirst, professional, openFile, foreigner] }
+       abroadFirst, militaryFirst, interiorFirst, athleteFirst, veteranFirst,
+       professional, openFile, foreigner] }
 
 /-- From 1 October 2010 to 30 September 2012: with Decreto-Ley 278/2010. -/
 def withSelfEmployed : Rule Local Answer :=
@@ -2964,7 +3645,8 @@ def withSelfEmployed : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
        artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner] }
+       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
+       veteranFirst, professional, openFile, foreigner] }
 
 /-- From 1 October to 10 December 2012: with Decretos-Leyes 297 and 298 of 2012. -/
 def withFarmSchemes : Rule Local Answer :=
@@ -2982,7 +3664,8 @@ def withFarmSchemes : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner] }
+       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
+       veteranFirst, professional, openFile, foreigner] }
 
 /-- From 11 December 2012 to 6 October 2013: with Decreto-Ley 306/2012. -/
 def withPartners : Rule Local Answer :=
@@ -3000,7 +3683,8 @@ def withPartners : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistFirst, seniorityFirst, selfScheme, partnerScheme, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner] }
+       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
+       veteranFirst, professional, openFile, foreigner] }
 
 /-- From 7 October 2013 to 17 June 2014: with Decreto-Ley 312/2013. -/
 def withArtists : Rule Local Answer :=
@@ -3018,12 +3702,35 @@ def withArtists : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner] }
+       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
+       veteranFirst, professional, openFile, foreigner] }
 
-/-- From 18 June 2014 to 5 February 2018: with the definition of worker of Ley 116/2013. -/
+/-- From 18 June 2014 to 16 January 2017: with the definition of worker of Ley 116/2013. -/
 def underLey116 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2014, month := 6, day := 18 }
+        stop := some { year := 2017, month := 1, day := 16 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
+       veteranFirst, professional, openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 17 January 2017 to 5 February 2018: with Decreto-Ley 344/2016. -/
+def withMilitary : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2017, month := 1, day := 17 }
         stop := some { year := 2018, month := 2, day := 5 } }
     general :=
       { name := "old-age-pension"
@@ -3036,7 +3743,9 @@ def underLey116 : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
+       officeFirst, abroadFirst, militaryScheme, interiorFirst, athleteFirst, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, professional, openFile,
+       foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3057,15 +3766,40 @@ def withUnits : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
        projectFirst, seaFirst, unitScheme, producerFirst, fileUnits, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
+       officeFirst, abroadFirst, militaryScheme, interiorFirst, athleteFirst, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, professional, openFile,
+       foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
 
-/-- From 9 July 2020 to 24 April 2021: with Decreto-Ley 382/2019. -/
+/-- From 9 July 2020 to 9 March 2021: with Decreto-Ley 382/2019. -/
 def withSeafarers : Rule Local Answer :=
   { inForce :=
       { start := { year := 2020, month := 7, day := 9 }
+        stop := some { year := 2021, month := 3, day := 9 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaScheme, unitScheme, producerFirst, fileUnits, creatorFirst,
+       officeFirst, abroadFirst, militaryScheme, interiorFirst, athleteFirst, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, professional, openFile,
+       foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 10 March to 24 April 2021: with Decreto-Ley 27/2020. -/
+def withAthletes : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 3, day := 10 }
         stop := some { year := 2021, month := 4, day := 24 } }
     general :=
       { name := "old-age-pension"
@@ -3078,15 +3812,40 @@ def withSeafarers : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
        projectFirst, seaScheme, unitScheme, producerFirst, fileUnits, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
+       officeFirst, abroadFirst, militaryScheme, interiorFirst, athleteScheme, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, professional, openFile,
+       foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
 
-/-- From 25 April to 17 September 2021: with Decreto-Ley 5/2020. -/
+/-- From 25 April to 31 July 2021: with Decreto-Ley 5/2020. -/
 def withNewUnits : Rule Local Answer :=
   { inForce :=
       { start := { year := 2021, month := 4, day := 25 }
+        stop := some { year := 2021, month := 7, day := 31 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaScheme, unitScheme2021, producerFirst, fileUnits2021,
+       creatorFirst, officeFirst, abroadFirst, militaryScheme, interiorFirst,
+       athleteScheme, veteran, militaryLeavers, militaryPilots, militaryMixed,
+       professional, openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 1 August to 17 September 2021: with Decreto-Ley 40/2021. -/
+def withInterior : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 8, day := 1 }
         stop := some { year := 2021, month := 9, day := 17 } }
     general :=
       { name := "old-age-pension"
@@ -3099,8 +3858,9 @@ def withNewUnits : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
        projectFirst, seaScheme, unitScheme2021, producerFirst, fileUnits2021,
-       creatorFirst, officeFirst, abroadFirst, professional, openFile, foreigner,
-       resident]
+       creatorFirst, officeFirst, abroadFirst, militaryScheme, interiorScheme,
+       athleteScheme, veteran, militaryLeavers, militaryPilots, militaryMixed,
+       interiorLeavers, interiorMixed, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3121,7 +3881,9 @@ def withPrivateSector : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectFirst, seaScheme,
        unitScheme2021, producerFirst, fileUnits2021, creatorFirst, officeFirst,
-       abroadFirst, professional, openFile, foreigner, resident]
+       abroadFirst, militaryScheme, interiorScheme, athleteScheme, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, interiorLeavers, interiorMixed,
+       professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3142,7 +3904,9 @@ def withCreators : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectFirst, seaScheme,
        unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeFirst,
-       abroadFirst, professional, openFile, foreigner, resident]
+       abroadFirst, militaryScheme, interiorScheme, athleteScheme, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, interiorLeavers, interiorMixed,
+       professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3163,7 +3927,9 @@ def withProjects : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectScheme, seaScheme,
        unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeFirst,
-       abroadFirst, professional, openFile, foreigner, resident]
+       abroadFirst, militaryScheme, interiorScheme, athleteScheme, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, interiorLeavers, interiorMixed,
+       professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3184,7 +3950,9 @@ def withOffices : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectScheme, seaScheme,
        unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeScheme,
-       abroadFirst, professional, openFile, foreigner, resident]
+       abroadFirst, militaryScheme, interiorScheme, athleteScheme, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, interiorLeavers, interiorMixed,
+       professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3205,15 +3973,39 @@ def withNewPrivateSector : Rule Local Answer :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2024, largeFirst, seaScheme,
        unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeScheme,
-       abroadFirst, professional, openFile, foreigner, resident]
+       abroadFirst, militaryScheme, interiorScheme, athleteScheme, veteran,
+       militaryLeavers, militaryPilots, militaryMixed, interiorLeavers, interiorMixed,
+       professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
 
-/-- From 3 December 2024 to 15 December 2025: with Decreto-Ley 80/2023. -/
+/-- From 3 December 2024 to 30 July 2025: with Decreto-Ley 80/2023. -/
 def withFarmSector : Rule Local Answer :=
   { inForce :=
       { start := { year := 2024, month := 12, day := 3 }
+        stop := some { year := 2025, month := 7, day := 30 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
+       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, creatorScheme,
+       officeScheme, abroadFirst, militaryScheme, interiorScheme, athleteScheme,
+       veteran, militaryLeavers, militaryPilots, militaryMixed, interiorLeavers,
+       interiorMixed, professional, openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 31 July to 15 December 2025: with Decreto-Ley 105/2025. -/
+def withMilitary2025 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2025, month := 7, day := 31 }
         stop := some { year := 2025, month := 12, day := 15 } }
     general :=
       { name := "old-age-pension"
@@ -3225,7 +4017,9 @@ def withFarmSector : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
        artistSeniority, private2024, largeFirst, seaScheme, fileOpen, creatorScheme,
-       officeScheme, abroadFirst, professional, openFile, foreigner, resident]
+       officeScheme, abroadFirst, militaryScheme2025, interiorScheme, athleteScheme,
+       veteran, militaryLeavers, militaryPilots, militaryMixed, interiorLeavers,
+       interiorMixed, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3245,7 +4039,9 @@ def withWorkAbroad : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
        artistSeniority, private2024, largeFirst, seaScheme, fileOpen, creatorScheme,
-       officeScheme, abroadScheme, professional, openFile, foreigner, resident]
+       officeScheme, abroadScheme, militaryScheme2025, interiorScheme, athleteScheme,
+       veteran, militaryLeavers, militaryPilots, militaryMixed, interiorLeavers,
+       interiorMixed, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3265,7 +4061,9 @@ def underLey189 : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
        artistSeniority, private2024, largeFirst, seaScheme, fileOpen, creatorScheme,
-       officeScheme, abroadScheme, professional, openFile, foreigner] }
+       officeScheme, abroadScheme, militaryScheme2025, interiorScheme, athleteScheme,
+       veteran, militaryLeavers, militaryPilots, militaryMixed, interiorLeavers,
+       interiorMixed, professional, openFile, foreigner] }
 
 /-- From 25 November 2026: with the new lists of the special schemes. -/
 def sinceNovember2026 : Rule Local Answer :=
@@ -3280,7 +4078,9 @@ def sinceNovember2026 : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2026, farmSector, artistScheme,
        artistSeniority, private2026, seaScheme, fileOpen, creatorScheme,
-       officeScheme2026, abroadScheme2026, professional, openFile, foreigner] }
+       officeScheme2026, abroadScheme2026, militaryScheme2025, interiorScheme,
+       athleteScheme, veteran, militaryLeavers, militaryPilots, militaryMixed,
+       interiorLeavers, interiorMixed, professional, openFile, foreigner] }
 
 /-- Cuba's pension-age cell. The standard person is in no exception. -/
 def cell : Cell topic :=
@@ -3292,8 +4092,9 @@ def cell : Cell topic :=
         fieldwork := false }
     versions :=
       [beforeRegulation, withRegulation, withSelfEmployed, withFarmSchemes, withPartners,
-       withArtists, underLey116, withUnits, withSeafarers, withNewUnits, withPrivateSector,
-       withCreators, withProjects, withOffices, withNewPrivateSector, withFarmSector,
-       withWorkAbroad, underLey189, sinceNovember2026] }
+       withArtists, underLey116, withMilitary, withUnits, withSeafarers, withAthletes,
+       withNewUnits, withInterior, withPrivateSector, withCreators, withProjects, withOffices,
+       withNewPrivateSector, withFarmSector, withMilitary2025, withWorkAbroad, underLey189,
+       sinceNovember2026] }
 
 end OWL.World.CU.Cells.LaborPensionAge
