@@ -3,6 +3,6 @@ schema = "cell-toml/1"
 id = "CU:gov.powers.confidence"
 topic = "gov.powers.confidence"
 topic_version = 1
-covers_from = "1983-04-19"
+covers_from = "1976-12-03"
 languages = ["es"]
 needs = []
