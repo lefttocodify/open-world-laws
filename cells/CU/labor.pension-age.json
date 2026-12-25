@@ -2,9 +2,9 @@
   "schema": "ledger/1",
   "cell": "CU:labor.pension-age",
   "level": "L1",
-  "revision": 5,
-  "texts_commit": "41303571cead3fe098a55b82ed5168987cc4c111",
-  "last_checked": "2026-12-25T03:57:02Z",
+  "revision": 6,
+  "texts_commit": "1ce210c26b544b0ff2639213c1130153c4553120",
+  "last_checked": "2026-12-25T06:43:04Z",
   "review_due": null,
   "revisions": [
     {
@@ -3129,6 +3129,1060 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 6,
+      "commit": "03f3dab38e0e78ff602fd7f77347d0cece2f743d",
+      "merged_at": "2026-12-25T06:43:04Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "This is a correction. No answer for the standard person changes on any day. The answers below change because the mirror now holds the decree-law of each class.\n\nFrom a gap to an age, by the start of the career. In the first two, six months of service count as a year:\n\n- the military, from 17 January 2017: the start plus 24 years and 6 months; plus 19 years and 6 months, and at least 40 years of age save for pilots and crews of submarines, if discharged against their will; plus 29 years and 6 months with civilian years;\n- the Ministry of the Interior, from 1 August 2021: the start plus 24 years and 6 months, or 60 with twenty natural years; plus 19 years and 6 months, and at least 45 years of age, if the service ends for a cause that the law names; plus 29 years and 6 months with civilian years;\n- athletes, from 10 March 2021: the start plus 30 years.\n\nWhere the pension by age of the general law comes first, the age is that one. Two points stay open in the Ministry of the Interior: a career from 41, `human`, and a man with civilian years and a career from 31 to 44, a `fact`.\n\nBefore those days the three classes stay a gap, with a branch and a text of their own in place of `special-scheme`. The combatants of the war of liberation and of the underground are a gap on every day, in a branch of their own. No determined answer becomes another answer.",
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex13-decreto-283/articulo-26",
+          "version": "2009-04-24",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-17T10:07:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex13-decreto-283/articulo-29",
+          "version": "2009-04-24",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-17T10:07:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/articulo-12",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/articulo-19",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/articulo-22",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/articulo-23",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/articulo-3",
+          "version": "2026-11-25",
+          "language": "es",
+          "publisher": "elTOQUE, Legalis",
+          "tier": "secondary",
+          "fetched_at": "2026-12-24T05:22:17Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/articulo-5",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/disposicion-especial-cuarta",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/disposicion-final-cuarta",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/disposicion-final-segunda",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/disposicion-transitoria-cuarta",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/disposicion-transitoria-decimoprimera",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/disposicion-transitoria-primera",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2009-ex4-ley-105/disposicion-transitoria-tercera",
+          "version": "2009-01-22",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-04T16:30:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2010-exe11-decreto-ley-278/articulo-1",
+          "version": "2010-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T19:22:25Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2010-exe11-decreto-ley-278/articulo-50",
+          "version": "2010-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T19:22:25Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2010-exe11-decreto-ley-278/articulo-52",
+          "version": "2010-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T19:22:25Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-297/articulo-6",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-297/articulo-7",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-297/disposicion-transitoria-cuarta",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-297/disposicion-transitoria-primera",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-297/disposicion-transitoria-quinta",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-297/disposicion-transitoria-tercera",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-298/articulo-59",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex43-decreto-ley-298/articulo-61",
+          "version": "2012-10-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official-transcribed",
+          "fetched_at": "2021-08-17T09:50:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex53-decreto-ley-306/articulo-1",
+          "version": "2012-12-11",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-25T09:17:44Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex53-decreto-ley-306/articulo-40",
+          "version": "2012-12-11",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-25T09:17:44Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2012-ex53-decreto-ley-306/articulo-41",
+          "version": "2012-12-11",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-25T09:17:44Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2013-ex28-decreto-ley-312/articulo-22",
+          "version": "2013-10-07",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T20:18:54Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2013-ex28-decreto-ley-312/articulo-24",
+          "version": "2013-10-07",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T20:18:54Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2013-ex28-decreto-ley-312/articulo-77",
+          "version": "2013-10-07",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T20:18:54Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2013-ex28-decreto-ley-312/articulo-78",
+          "version": "2013-10-07",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T20:18:54Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2014-ex29-ley-116/articulo-7",
+          "version": "2014-06-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T20:20:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2014-ex29-ley-116/articulo-9",
+          "version": "2014-06-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T20:20:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2017-20-ex3/articulo-17",
+          "version": "2017-01-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T04:14:13Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2017-20-ex3/articulo-21",
+          "version": "2017-01-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T04:14:13Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2017-20-ex3/articulo-22",
+          "version": "2017-01-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T04:14:13Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2017-20-ex3/articulo-22",
+          "version": "2025-07-31",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2025-08-15T10:54:19Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2017-20-ex3/articulo-23",
+          "version": "2017-01-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T04:14:13Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2017-20-ex3/disposicion-especial-decimosegunda",
+          "version": "2017-01-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T04:14:13Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2017-20-ex3/disposicion-especial-sexta",
+          "version": "2017-01-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T04:14:13Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2018-54-ex12/articulo-1",
+          "version": "2018-02-06",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T10:36:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2018-54-ex12/articulo-37",
+          "version": "2018-02-06",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T10:36:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2018-54-ex12/articulo-38",
+          "version": "2018-02-06",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-26T10:36:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-480-o48/articulo-1",
+          "version": "2020-07-09",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-23T06:24:34Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-480-o48/articulo-50",
+          "version": "2020-07-09",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-23T06:24:34Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-480-o48/articulo-51",
+          "version": "2020-07-09",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-23T06:24:34Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-672-o74/articulo-1",
+          "version": "2021-04-25",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2020-11-01T01:16:10Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-672-o74/articulo-37",
+          "version": "2021-04-25",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2020-11-01T01:16:10Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2020-672-o74/articulo-38",
+          "version": "2021-04-25",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2020-11-01T01:16:10Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-1123-ex103/articulo-2",
+          "version": "2021-12-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-07-10T13:22:24Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-1123-ex103/articulo-4",
+          "version": "2021-12-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-07-10T13:22:24Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-218-o26/articulo-2",
+          "version": "2021-03-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-07-03T13:19:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-218-o26/articulo-5",
+          "version": "2021-03-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-07-03T13:19:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-218-o26/disposicion-final-primera",
+          "version": "2021-03-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-07-03T13:19:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-635-o74/articulo-14",
+          "version": "2021-08-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-01-20T14:30:09Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-635-o74/articulo-16",
+          "version": "2021-08-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-01-20T14:30:09Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-635-o74/disposicion-especial-quinta",
+          "version": "2021-08-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-01-20T14:30:09Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-779-o94/articulo-1",
+          "version": "2021-09-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T10:33:10Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-779-o94/articulo-31",
+          "version": "2021-09-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T10:33:10Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-779-o94/articulo-34",
+          "version": "2021-09-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-21T10:33:10Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-961-o103/articulo-1",
+          "version": "2022-11-11",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-10-12T16:55:49Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2023-733-o79/articulo-1",
+          "version": "2023-08-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2023-08-18T10:23:09Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2023-733-o79/articulo-1",
+          "version": "2026-11-25",
+          "language": "es",
+          "publisher": "elTOQUE, Legalis",
+          "tier": "secondary",
+          "fetched_at": "2026-12-24T05:22:17Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2023-733-o79/articulo-28",
+          "version": "2023-08-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2023-08-18T10:23:09Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2023-733-o79/articulo-29",
+          "version": "2023-08-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2023-08-18T10:23:09Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2023-733-o79/disposicion-transitoria-unica",
+          "version": "2023-08-17",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2023-08-18T10:23:09Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-341-o49/articulo-1",
+          "version": "2024-12-03",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-07-16T19:33:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-341-o49/articulo-14",
+          "version": "2024-12-03",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-07-16T19:33:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-341-o49/articulo-34",
+          "version": "2024-12-03",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-07-16T19:33:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-341-o49/articulo-35",
+          "version": "2024-12-03",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-07-16T19:33:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-341-o49/disposicion-transitoria-tercera",
+          "version": "2024-12-03",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2024-07-16T19:33:14Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-444-o78/articulo-1",
+          "version": "2024-09-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2025-05-23T18:00:02Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-444-o78/articulo-1",
+          "version": "2026-11-25",
+          "language": "es",
+          "publisher": "elTOQUE, Legalis",
+          "tier": "secondary",
+          "fetched_at": "2026-12-24T05:22:17Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-444-o78/articulo-29",
+          "version": "2024-09-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2025-05-23T18:00:02Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2024-444-o78/articulo-31",
+          "version": "2024-09-18",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2025-05-23T18:00:02Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2025-569-ex89/articulo-1",
+          "version": "2025-12-16",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-06T11:52:02Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2025-569-ex89/articulo-1",
+          "version": "2026-11-25",
+          "language": "es",
+          "publisher": "elTOQUE, Legalis",
+          "tier": "secondary",
+          "fetched_at": "2026-12-24T05:22:17Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2025-569-ex89/articulo-32",
+          "version": "2025-12-16",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-06T11:52:02Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2025-569-ex89/articulo-33",
+          "version": "2025-12-16",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-06T11:52:02Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -3192,6 +4246,19 @@
       },
       "revision": 5,
       "commit": "fcfae0a997e6769e371d0455f7f10506e6a7c8ab",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-25",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 6,
+      "commit": "03f3dab38e0e78ff602fd7f77347d0cece2f743d",
       "agent": null,
       "model": "Claude Opus 5.6",
       "date": "2026-12-25",
