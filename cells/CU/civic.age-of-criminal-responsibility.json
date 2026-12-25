@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:civic.age-of-criminal-responsibility",
-  "level": "L2",
-  "revision": 1,
-  "texts_commit": "3885d116a8c01992bc873217d3c8d33c68847449",
-  "last_checked": "2026-12-24T18:24:50Z",
+  "level": "L1",
+  "revision": 2,
+  "texts_commit": "99c5e1ad62969368fd1937a6aa279d5df4532f3d",
+  "last_checked": "2026-12-25T00:04:29Z",
   "review_due": null,
   "revisions": [
     {
@@ -15,6 +15,58 @@
       "level": "L2",
       "correction": null,
       "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-861-o93/articulo-18",
+          "version": "2022-11-29",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-29T19:11:48Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-128-o11/articulo-95",
+          "version": "2026-01-28",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-21T04:50:48Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "de58ac0277b6acbd10624d8e3b6189c2fd4bf82d",
+      "merged_at": "2026-12-25T00:04:29Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "From 25 August 1997 to 28 November 2022 the cell gave no answer, as those days were outside it. It now answers, for everyone: `minimum` sixteen, `general` sixteen, and `presumption` no rule. The reason is that the mirror now holds article 16 of the Penal Code of 1987 for those days. No age changes from 29 November 2022 on, and the days before 25 August 1997 stay outside the cell.",
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-es3-ley-62/articulo-16",
+          "version": "1997-08-25",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2022-02-25T04:19:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
         {
           "jurisdiction": "CU",
           "provision": "goc-2022-861-o93/articulo-18",
@@ -72,6 +124,19 @@
       "agent": "Claude Code",
       "model": "Claude Sonnet 5.6",
       "date": "2026-12-24",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 2,
+      "commit": "de58ac0277b6acbd10624d8e3b6189c2fd4bf82d",
+      "agent": null,
+      "model": "Claude Opus 5.6",
+      "date": "2026-12-25",
       "withdrawn": null
     }
   ],
