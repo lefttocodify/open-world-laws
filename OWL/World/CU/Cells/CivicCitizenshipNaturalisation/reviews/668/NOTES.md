@@ -59,16 +59,64 @@ the day its article began.
 
 ## Mismatches
 
-To be written after the cases are committed.
+None. I wrote 27 cases from the text alone and committed them before I opened the cell's files, as
+commit 27cf2670. I checked that they build against a stand-in for the cell that always answers that
+a fact is missing: the only errors were the cases that expect a period. All 27 hold against the
+cell, and `Cases.lean` is as committed.
+
+The mutation check, run as it is by default, made 8 changes of the 23 places it found, and the
+cell's cases and the reviews' caught all 8. The other places were not changed.
 
 ## Citations
 
-To be written.
+The encoding's 20 citations each quote words that are in their snapshots, compared by script, and I
+read each and found none that does not support what rests on it.
 
 ## Classes
 
-To be written.
+The classes that my own searches and the cell's found, with the answer and the cell's branch:
+
+- Any other applicant: five years, `continuous-residence` until 31 October 2026 and
+  `permanent-residence` from then.
+- The husband or wife of a Cuban, with no child, until 31 October 2026: two years,
+  `spouse-of-a-cuban`.
+- With a child of the marriage, until then: no written period, `child-of-the-marriage`.
+- The spouse, mother or father of a Cuban by birth, from 1 November 2026: two years,
+  `spouse-or-parent`.
+- The partner of a Cuban: left to a person from 27 September 2022 to 31 October 2026, and two years
+  from then for a Cuban by birth, `registered-partner`.
+- A woman married to a Cuban before 10 October 1940, until 31 October 2026: a gap,
+  `married-before-october-1940`.
+- The child of a parent naturalised during the child's minority, until then: a gap,
+  `child-of-a-naturalised-parent`.
+- Those whose citizenship an organ of the State grants or whose service or merit the texts
+  recognise, until then: no written period, `state-decides`.
+- A minor adopted abroad, from 1 November 2026: left to a person, `adopted-minor`.
+- A minor child of a citizen by naturalisation, from 1 November 2026: left to a person,
+  `minor-child`.
+- The President's cases, from 1 November 2026: no written period, `president-decides`.
+- Article 8 c) 1, d), e) and f) of Decreto 358, the Liberation Army, those settled or resident in
+  Cuba in 1899 and those who had been slaves: not encoded. The cell's notes say that none could be
+  met by a new applicant on the days covered. For c) 1 and d) the claim had a term that ran out,
+  and f) is a state of the nineteenth century. Item e), the Spaniards of 11 April 1899, states no
+  term for the claim: a person born before 1900 could in theory have met it in 1992. I hold this of
+  no practical weight and do not dispute it.
+
+## Points for a person
+
+- Until 26 September 2022 the cell gives the partner five years. Its `partner` is the union of the
+  Code of 2022. An earlier union that a court recognised is another thing: article 58 b) of Ley 51
+  has it entered as a marriage, article 72 has it proved as one, and its sixth special provision,
+  which rewrites article 2 of the Código de Familia, Ley 1289, speaks of the marriage that is
+  formalised or recognised. A person in one should be read as `spouse`, or as `married` in
+  `earlier`, and the cell's notes and facts do not say so. No answer changes. Ley 1289 itself is
+  not in the mirror, so its article on the effects of a recognised union was not read.
 
 ## Not checked
 
-To be written.
+- Ley 1289/1975, the Código de Familia, and Resolución 157 of 1985, the regulation of the civil
+  registry, neither of which the mirror holds.
+- The words of Decretos 1815 and 3214 of 1944, and changes to Decreto 358 that `SOURCES.md` says
+  were not searched for in every year.
+- The quotes against the Gazette's PDFs and the scans; I compared them with the mirror's text.
+- The mutation check's places beyond the 8 it changed by default.

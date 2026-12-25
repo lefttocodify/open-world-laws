@@ -11,7 +11,6 @@ commit = "f6b3e05d4fd69da6fb8e0a1ecf694a5e600a29ff"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -98,3 +97,52 @@ jurisdiction = "CU"
 provision = "goc-2026-291-o39/disposicion-final-cuarta"
 version = "2026-11-01"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-9"
+version = "1944-03-03"
+found_by = "reviewer"
+why = "The formalities of article 8 a): the applicant swears to the period the Constitution fixed. The cell reads it in its notes and cites article 8 a) for the five years."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-11"
+version = "1944-03-03"
+found_by = "reviewer"
+why = "The files of the husband or wife go ahead with two years of residence or a child, however recent the citizenship of the Cuban. It changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-final-primera"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It repeals the Constitution of 1976, which dates the second version. The cell takes the day from the mirror and its notes quote the second final provision."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "It repeals Decreto 358, which ends the earlier answers. The cell quotes it in its notes."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "The commencement of Ley 172. The cell quotes it in its notes and cites no date from it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-final-trigesimosexta"
+version = "2022-09-27"
+found_by = "author"
+why = "A norm that names the spouse includes the registered partner. My search of the final provisions looked for the words «unión de hecho» and this one says «pareja de hecho afectiva». It bears on article 36.1 c) of Ley 172 and is rightly cited."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/articulo-306"
+version = "2022-09-27"
+found_by = "author"
+why = "The union needs an instrument or a judgment, and registration, for its protection. It supports the fact the cell asks about the partner."
