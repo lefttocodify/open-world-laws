@@ -1,0 +1,494 @@
+# Review 518 of Cuba's chief prosecutor cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.prosecution.chief"
+assignment = 518
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "4ee424a91ded27871a705e927a9138eefe4763d0"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-66"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-72"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-73"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-88"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-101-de-1992"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-130"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-131"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-132"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-133"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-10"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-13"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-100"
+version = "1996-12-27"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-2"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-3"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-9"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-29"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-34"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-35"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/disposicion-especial-primera"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-109"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-122"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-157"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-158"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-transitoria-segunda"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-226"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-227"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-308"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-312"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-23"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-105"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-106"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-2"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-22"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-72"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-115"
+version = "2023-05-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-3"
+version = "2023-10-19"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-96"
+version = "2023-10-19"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-66"
+version = "1992-07-13"
+found_by = "reviewer"
+why = "The rules of the State's organs: those elected may be revoked at any time. The cell's notes name it and cite no words; it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-130"
+version = "1992-07-13"
+found_by = "reviewer"
+why = "The aims of the Fiscalía. The cell cites article 1 of Ley No. 83 for the same words."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-133"
+version = "1992-07-13"
+found_by = "reviewer"
+why = "The Fiscal General accounts to the Assembly: no instruction and no step of appointment."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-10"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "The Defence Council adopts binding dispositions in an exceptional situation. The cell leaves that situation open without it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "The Defence Council is the highest organ of state and political power in an exceptional situation. The cell leaves that situation open without it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-3"
+version = "1998-01-01"
+found_by = "reviewer"
+why = "The account to the Assembly and its requests for information, which are not instructions."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-transitoria-segunda"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "A President of the Republic is elected after the new electoral law: until then the office that proposes is empty."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-308"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "Between sessions the Council of State only suspends the Fiscal General. The cell's notes name it and cite article 122 k) of the Constitution."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-23"
+version = "2020-12-24"
+found_by = "reviewer"
+why = "The President proposes the Fiscal General. The cell cites article 128 f) of the Constitution, with the same words."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-47"
+version = "1996-12-27"
+found_by = "author"
+why = "The Assembly's quorum, on a step of the removal."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1996-o48-reglamento-p758/articulo-52"
+version = "1996-12-27"
+found_by = "author"
+why = "The Assembly's majority, on a step of the removal."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-1"
+version = "1998-01-01"
+found_by = "author"
+why = "The body that brings criminal charges: which service the topic means."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-11"
+version = "1998-01-01"
+found_by = "author"
+why = "The Fiscal General heads the body."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1998-o63-acuerdo-p1045/articulo-17"
+version = "1998-12-18"
+found_by = "author"
+why = "Work goals follow the instructions of the Council of State."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1998-o63-acuerdo-p1045/articulo-22"
+version = "1998-12-18"
+found_by = "author"
+why = "Criminal work follows the instructions of the Council of State."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1998-o63-acuerdo-p1045/articulo-51"
+version = "1998-12-18"
+found_by = "author"
+why = "Checks on central bodies on the indication of the Council of State or of Ministers."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-110"
+version = "2019-04-10"
+found_by = "author"
+why = "The Assembly's majority and quorum, on a step of the removal."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+found_by = "author"
+why = "The President of the Republic is the head of state."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-156"
+version = "2019-04-10"
+found_by = "author"
+why = "The body that brings criminal charges."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-18"
+version = "2020-01-16"
+found_by = "author"
+why = "The Assembly decides by a simple majority."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-20"
+version = "2020-01-16"
+found_by = "author"
+why = "The Assembly elects the Fiscal General, as article 109 f) of the Constitution says."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-21"
+version = "2020-01-16"
+found_by = "author"
+why = "The Assembly revokes those it elected, as article 109 j) of the Constitution says."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-22"
+version = "2020-01-16"
+found_by = "author"
+why = "Election and revocation are by direct and secret vote, on the base of the vote: see the notes."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-108"
+version = "2020-01-16"
+found_by = "author"
+why = "How the ordinary vote passes. The cell counts the secret vote to revoke by it too, a point the notes leave to a person."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-205"
+version = "2020-01-16"
+found_by = "author"
+why = "The Assembly's control of indications from higher organs, on who else may instruct."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-24"
+version = "2020-12-24"
+found_by = "author"
+why = "The President's instructions and binding considerations, on who may instruct."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-10"
+version = "2023-05-10"
+found_by = "author"
+why = "Functional independence and obedience to the subordination."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-15"
+version = "2023-05-10"
+found_by = "author"
+why = "The body in an exceptional or disaster situation."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-56-o5/articulo-21"
+version = "2023-05-10"
+found_by = "author"
+why = "The Fiscal General heads the body."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-27"
+version = "2023-10-19"
+found_by = "author"
+why = "Work goals follow the President's indications."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-871-o100/articulo-208"
+version = "2023-10-19"
+found_by = "author"
+why = "The Assembly's recommendations beside the President's indications."
+
+[[mismatches]]
+case = "r518e_removal_unchanged"
+statement = "(r518e_remove r518e_d2024 r518e_normal).map (fun o => o.value?) = (r518e_remove r518e_d1998 r518e_normal).map (fun o => o.value?)"
+date = "2024-03-01"
+facts = "r518e_normal"
+expected = "(r518e_remove r518e_d1998 r518e_normal).map (fun o => o.value?)"
+answered = "some (some [OWL.Removal.atWill [OWL.Step.initiative [OWL.Mover.actor (OWL.Actor.headOfState)] _, OWL.Step.vote (OWL.Actor.legislature) [{ share := { num := 1, den := 2, positive := _ }, base := OWL.VoteBase.validVotes, bound := OWL.Bound.moreThan, valid := _ }] [{ share := { num := 1, den := 2, positive := _ }, base := OWL.VoteBase.allMembers, bound := OWL.Bound.moreThan, valid := _ }] _] _])"
+ending = "withdrawn"
+reason = "Article 18.1 of Ley No. 131 asks a simple majority of votes for every decision, and no text says on what base a secret vote is counted: article 110 gives only its form. Counting it on the votes cast would be a choice too. Article 108 is the only rule in that law on how the Assembly's votes are counted, and the cell says under Choices that it reads the secret vote by it, and lists the base among its own readings left to a person. The maintainer judged it no fault."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-83/articulo-35"
+version = "1998-01-01"
+language = "es"
