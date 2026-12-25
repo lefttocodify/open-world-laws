@@ -22,11 +22,21 @@ inductive Standing where
   | cooperativeMember
   /-- Such a member who brought land to the cooperative and joined it before 1 August 1988. -/
   | cooperativeFounder
-  /-- A holder of land in usufruct, or a relative who works it and is entered with the holder. -/
+  /-- Such a member who brought no land, joined the cooperative before 1 August 1988 at 45 years of
+  age or more, a woman, or 50 or more, a man, and was then fit to work. -/
+  | cooperativeElder
+  /-- A holder of land in usufruct to grow tobacco, coffee or cocoa, or a relative who works it and
+  is entered with the holder. Until 30 September 2012 the age that the cell gives is for a person
+  who has contributed to the scheme for the least time that it asks. -/
+  | tobaccoHolder
+  /-- The same for land in usufruct for other crops or activities. -/
   | landHolder
-  /-- A creator, an artist or a member of their support staff who is in the special scheme of
-  artists. A salaried artist of the general scheme is `common`. -/
+  /-- A creator of plastic or applied arts, music, literature or audiovisual works who is in the
+  special scheme of creators and artists. A salaried artist of the general scheme is `common`. -/
   | artist
+  /-- An artist or a member of the support staff who is not a creator nor a salaried worker, and
+  whom an authorised entity represents, as article 1 b) of Decreto-Ley 312/2013 says. -/
+  | performer
   /-- A self-employed worker, a «trabajador por cuenta propia» who is in the special scheme. -/
   | selfEmployed
   /-- A member of a non-agricultural cooperative. -/
@@ -107,8 +117,8 @@ inductive Standing where
   deriving DecidableEq, Repr
 
 /-- The kind of work of the whole career, as the law's requirements sort it. The last four are the
-activities for which article 77 of Decreto-Ley 312/2013 gives a pension by seniority, grouped as
-article 78 groups them by years of service. -/
+activities for which article 71 of Decreto-Ley 270/2010, and then article 77 of Decreto-Ley
+312/2013, give a pension by years of service, grouped as articles 72 and 78 group them. -/
 inductive Work where
   /-- Category I, work in normal conditions, and any work the others do not name. -/
   | normal
