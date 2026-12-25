@@ -46,8 +46,8 @@ theorem standard_child_on_the_first_day :
     (cell.standard start).2 =
       .determined
         { soil := .determined .conditional [c29a]
-          throughMother := .undetermined [settling]
-          throughFather := .undetermined [settling] }
+          throughMother := .undetermined [settling, entry]
+          throughFather := .undetermined [settling, entry] }
         [c29a, c29c, r3b] := by
   and_intros <;> rfl
 
@@ -130,8 +130,8 @@ theorem service_child_under_the_constitution_of_1976 :
     (cell.fire start { family := .service }).2 =
       .determined
         { soil := .determined .none [c29a]
-          throughMother := .undetermined [settling]
-          throughFather := .undetermined [settling] }
+          throughMother := .undetermined [settling, entry]
+          throughFather := .undetermined [settling, entry] }
         [c29a, c29c, r3b] ∧
     (cell.fire eve { family := .service }).1 = "foreign-service" ∧
     (cell.fire eve { family := .service }).2 =
@@ -148,14 +148,14 @@ theorem nonresident_child_under_the_constitution_of_1976 :
     (cell.fire start { family := .nonresident }).1 = "non-permanent-residents" ∧
     (cell.fire start { family := .nonresident }).2 =
       .determined
-        { soil := .undetermined [stay1976]
-          throughMother := .undetermined [settling]
-          throughFather := .undetermined [settling] }
+        { soil := .undetermined [stay1976, births]
+          throughMother := .undetermined [settling, entry]
+          throughFather := .undetermined [settling, entry] }
         [c29a, r3a, c29c, r3b] ∧
     (cell.fire eve { family := .nonresident }).1 = "non-permanent-residents" ∧
     (cell.fire eve { family := .nonresident }).2 =
       .determined
-        { soil := .undetermined [stay1976]
+        { soil := .undetermined [stay1976, births]
           throughMother := .determined true [c29c, d1, d4]
           throughFather := .determined true [c29c, d1, d4] }
         [c29a, r3a, c29c, d1, d4] := by
@@ -166,7 +166,7 @@ theorem nonresident_child_until_31_october_2026 :
     (cell.fire reform { family := .nonresident }).1 = "non-permanent-residents" ∧
     (cell.fire reform { family := .nonresident }).2 =
       .determined
-        { soil := .undetermined [stay2019]
+        { soil := .undetermined [stay2019, births]
           throughMother := .determined true [c34c, d1, d4]
           throughFather := .determined true [c34c, d1, d4] }
         [c34a, r3a, c34c, d1, d4] ∧

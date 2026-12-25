@@ -238,11 +238,26 @@ def settling : Blocker :=
   .human r3b "por el solo hecho de avecindarse aquéllos en Cuba"
     "Whether a child born abroad to a Cuban parent had to settle in Cuba to be a citizen by \
     birth, until 31 December 2017. Article 29 c) of the Constitution of 1976 asks only that the \
-    formalities the law sets be met first. The law was the Decreto 358 of 1944, whose article 3 b) \
-    makes the child a Cuban by settling in Cuba. It can be read as one of those formalities, and \
-    then a child who lives abroad is not a citizen. Or it can be read as a condition from before \
-    the Constitution, which article 29 c) does not name, and then the child is a citizen once the \
-    parents have done the paperwork."
+    formalities the law sets be met first. The only law held that speaks of it is the Decreto 358 \
+    of 1944, whose article 3 b) makes the child a Cuban by settling in Cuba. It can be read as one \
+    of those formalities, and then a child who lives abroad is not a citizen. Or it can be read as \
+    a condition from before the Constitution, which article 29 c) does not name, and then the \
+    child is a citizen once the parents have done the paperwork."
+
+/-- The law on the civil registry, for the child born abroad to a Cuban parent. -/
+def entry : Blocker :=
+  .gap "the Ley 51 of 15 July 1985, 'Del Registro del Estado Civil', so far as it was in force \
+    from 13 July 1992 to 31 December 2017, and which the text mirror does not hold: the \
+    formalities for a child born abroad to a Cuban parent to be a citizen by birth, under article \
+    29 c) of the Constitution of 1976, and whether the parents could complete them from abroad"
+
+/-- The same law, for the children of foreigners who are not permanent residents. -/
+def births : Blocker :=
+  .gap "the Ley 51 of 15 July 1985, 'Del Registro del Estado Civil', on the entry of births, so \
+    far as it was in force from 13 July 1992 to 31 October 2026, and which the text mirror does \
+    not hold: the requirements and formalities for a child born in Cuba to foreigners who were not \
+    permanent residents to be a citizen by birth, which article 29 a) of the Constitution of 1976 \
+    and article 34 a) of that of 2019 leave to the law"
 
 /-- What the law asked of the children of foreigners who were not permanent residents, under the
 Constitution of 1976. -/
@@ -287,8 +302,8 @@ def service1992 : Exception Local Answer :=
     outcome := fun _ _ =>
       .determined
         { soil := .determined .none [c29a]
-          throughMother := .undetermined [settling]
-          throughFather := .undetermined [settling] }
+          throughMother := .undetermined [settling, entry]
+          throughFather := .undetermined [settling, entry] }
         [c29a, c29c, r3b] }
 
 /-- Until 31 December 2017, the child of foreigners who are not permanent residents. -/
@@ -301,9 +316,9 @@ def nonresident1992 : Exception Local Answer :=
     applies := fun _ l => l.family == .nonresident
     outcome := fun _ _ =>
       .determined
-        { soil := .undetermined [stay1976]
-          throughMother := .undetermined [settling]
-          throughFather := .undetermined [settling] }
+        { soil := .undetermined [stay1976, births]
+          throughMother := .undetermined [settling, entry]
+          throughFather := .undetermined [settling, entry] }
         [c29a, r3a, c29c, r3b] }
 
 /-- Until 31 December 2017, the child of a Cuban on an official mission is a citizen with no
@@ -348,8 +363,8 @@ def from1992 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined
             { soil := .determined .conditional [c29a]
-              throughMother := .undetermined [settling]
-              throughFather := .undetermined [settling] }
+              throughMother := .undetermined [settling, entry]
+              throughFather := .undetermined [settling, entry] }
             [c29a, c29c, r3b] }
     exceptions := [service1992, nonresident1992, mission1992, former1976] }
 
@@ -379,7 +394,7 @@ def nonresident2018 : Exception Local Answer :=
     applies := fun _ l => l.family == .nonresident
     outcome := fun _ _ =>
       .determined
-        { soil := .undetermined [stay1976]
+        { soil := .undetermined [stay1976, births]
           throughMother := .determined true [c29c, d1, d4]
           throughFather := .determined true [c29c, d1, d4] }
         [c29a, r3a, c29c, d1, d4] }
@@ -442,7 +457,7 @@ def nonresident2019 : Exception Local Answer :=
     applies := fun _ l => l.family == .nonresident
     outcome := fun _ _ =>
       .determined
-        { soil := .undetermined [stay2019]
+        { soil := .undetermined [stay2019, births]
           throughMother := .determined true [c34c, d1, d4]
           throughFather := .determined true [c34c, d1, d4] }
         [c34a, r3a, c34c, d1, d4] }
