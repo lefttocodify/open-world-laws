@@ -69,9 +69,10 @@ theorem a_single_chamber :
       (cell.standard first).2.value?.map (·.upper) := by
   and_intros <;> rfl
 
-/-- The number of deputies turns on which municipalities there are and on their inhabitants, by
-article 14 of Ley 72/1992 until 12 July 2019 and by article 21 of Ley 127/2019 from then on.
-Nothing in the standard answer is left to a person. -/
+/-- The number of deputies turns on which municipalities there are in the ten provinces that Ley
+110/2010 does not list, and on the inhabitants of every one, by article 14 of Ley 72/1992 until 12
+July 2019 and by article 21 of Ley 127/2019 from then on. Nothing in the standard answer is left to
+a person. -/
 theorem the_seats_turn_on_the_municipalities :
     lowerSeats first { ninth := false, extended := false, vacancy := false } =
       some (.undetermined [divisions, population]) ∧
