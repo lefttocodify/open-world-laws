@@ -15,8 +15,9 @@ inductive Elector where
   /-- On an ordinary day, by the National Assembly. -/
   | assembly
   /-- On an ordinary day, by the Consejo de Estado, «entre uno y otro período de sesiones» of the
-  National Assembly (Constitution of 2019, articles 122 k) and 149). Before 10 April 2019 no text
-  read has that body elect, and this value changes nothing. -/
+  National Assembly (Constitution of 2019, articles 122 k) and 149). Until 9 April 2019 the value
+  means an election that falls between two sessions, and whether that body may make it is left to a
+  person (Constitution of 1976, articles 89 and 90). -/
   | council
   /-- While one of the «situaciones excepcionales» lasts (Ley No. 75/1994, article 13), or, under
   the Constitution of 2019, a situation of disaster (article 218). -/

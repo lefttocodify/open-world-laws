@@ -476,31 +476,26 @@ theorem who_elected_on_the_first_day :
       some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) := by
   and_intros <;> rfl
 
-/-- Until 9 April 2019 the Assembly alone removes, by a simple majority of the votes, the court's
-President in the same two ways as the others; for the Sala de lo Militar the way is left to a
-person. -/
-theorem how_judges_were_removed_until_2019 :
-    removalsOn lastBeforeConstitution =
+/-- Until 9 April 2019 whether the Consejo de Estado revokes a judge between the Assembly's sessions
+is left to a person, for every judge and whoever elected them; for the Sala de lo Militar so is the
+part of the Minister. -/
+theorem who_revoked_until_2019_is_left_to_a_person :
+    removesWith firstOf82 ordinaryDay =
       some (some
-        [some removals1998,
-         some removals1998,
-         some removals1998,
-         none,
-         some removals1998,
-         none]) ∧
-    removals1998 =
-      [.forCause
-        [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
-         .vote .legislature
-          [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
-          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
-       .forCause
-        [.consultation (.other "Presidente del Tribunal Supremo Popular"),
-         .vote .legislature
-          [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
-          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]] ∧
-    (military1998 ordinaryDay).appointment.remove =
-      .undetermined [militaryRemoval, militaryLaw] := by
+        [.undetermined [councilRevokes], .undetermined [councilRevokes],
+         .undetermined [councilRevokes],
+         .undetermined [militaryRemoval, militaryLaw, councilRevokes],
+         .undetermined [councilRevokes],
+         .undetermined [militaryRemoval, militaryLaw, councilRevokes]]) ∧
+    removesWith lastBeforeConstitution ordinaryDay =
+      some (some
+        [.undetermined [councilRevokes], .undetermined [councilRevokes],
+         .undetermined [councilRevokes],
+         .undetermined [militaryRemoval2003, militaryRules, councilRevokes],
+         .undetermined [councilRevokes],
+         .undetermined [militaryRemoval2003, militaryRules, councilRevokes]]) ∧
+    removesWith lastBeforeConstitution betweenSessions =
+      removesWith lastBeforeConstitution ordinaryDay := by
   and_intros <;> rfl
 
 /-- Until 24 December 1999 the number of lay judges is left to a person; from the next day the
@@ -526,7 +521,7 @@ theorem the_number_of_lay_judges_changes_hands_on_25_december_1999 :
         (.body (.other "Estado Mayor General de las Fuerzas Armadas Revolucionarias"))
         [m12] ∧
     (military2003 ordinaryDay).appointment.remove =
-      .undetermined [militaryRemoval2003, militaryRules] ∧
+      .undetermined [militaryRemoval2003, militaryRules, councilRevokes] ∧
     seatsOn firstOfMilitaryLaw = some (some [some (.exactly 1), none, none, none, none, none]) ∧
     (cell.fire firstOfMilitaryLaw withoutCompetition).1 = "without-competition" ∧
     (cell.fire firstOfMilitaryLaw toVacancy).1 = "lay-vacancy" ∧
@@ -642,9 +637,9 @@ day who proposes the Vice-Presidents is left to a person. -/
 theorem the_proposal_changes_on_10_april_2019 :
     (cell.standard lastBeforeConstitution).1 = "elected-by-assembly" ∧
     (cell.standard firstOfConstitution).1 = "elected-by-assembly" ∧
-    president1998.appointment.nominate =
+    (president1998 ordinaryDay).appointment.nominate =
       .determined (.only [.actor .headOfState]) [l45heads, k74, l42except] ∧
-    vice1998.appointment.nominate =
+    (vice1998 ordinaryDay).appointment.nominate =
       .determined (.only [.actor .headOfState]) [l45heads, k74, l42except] ∧
     routesOn firstOfConstitution = some (some (bench2019 ordinaryDay)) ∧
     routesOn lastBefore131 = some (some (bench2019 ordinaryDay)) ∧
@@ -653,10 +648,50 @@ theorem the_proposal_changes_on_10_april_2019 :
     vice2019.appointment.nominate = .undetermined [viceProposer] := by
   and_intros <;> rfl
 
-/-- The Consejo de Estado has no election of its own until 9 April 2019; from the next day it elects
-every judge but the court's President between the Assembly's sessions. -/
+/-- Until 9 April 2019 whether the Consejo de Estado elects a judge between the Assembly's sessions
+is left to a person, and so is whether the Assembly had to approve that election. Who proposes does
+not turn on it, and the Assembly had elected the lay judges of the law of 1990. -/
+theorem whether_the_council_elected_until_2019 :
+    (cell.fire firstOf82 betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire lastWithoutRegulation betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire firstOfRegulation betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire firstOf195 betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire firstOfMilitaryLaw betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire lastBeforeConstitution betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire lastBeforeConstitution directBetweenSessions).1 = "elected-by-council" ∧
+    stepsWith firstOf82 betweenSessions = some (some [none, none, none, none, none, none]) ∧
+    stepsWith lastBeforeConstitution betweenSessions =
+      some (some [none, none, none, none, none, none]) ∧
+    (president1998 betweenSessions).appointment.appoint = .undetermined [councilElects] ∧
+    (vice1998 betweenSessions).appointment.appoint = .undetermined [councilElects] ∧
+    (vice1998 betweenSessions).appointment.nominate =
+      .determined (.only [.actor .headOfState]) [l45heads, k74, l42except] ∧
+    (vice1998 betweenSessions).appointment.confirm = .undetermined [councilReports] ∧
+    (judges1998 betweenSessions).appointment.appoint =
+      .undetermined [regulationOf1990, councilElects] ∧
+    (judges1998 directBetweenSessions).appointment.appoint = .undetermined [councilElects] ∧
+    (military1998 fromLowerCourtBetweenSessions).appointment.appoint =
+      .undetermined [sittingJudge, regulationOf1990, councilElects] ∧
+    (judgesRegulated betweenSessions).appointment.appoint = .undetermined [councilElects] ∧
+    (military2003 betweenSessions).appointment.appoint = .undetermined [councilElects] ∧
+    (lay1999 betweenSessions).appointment.appoint = .undetermined [councilElects] ∧
+    (militaryLay2003 betweenSessions).appointment.appoint = .undetermined [councilElects] ∧
+    (lay1999 heldOverBetweenSessions).appointment.appoint =
+      .determined [.elect .legislature] [s44lay] ∧
+    (lay1999 heldOverBetweenSessions).appointment.confirm = .determined [] [s44lay] ∧
+    confirmsWith firstOf82 betweenSessions =
+      some (some [.undetermined [councilReports], .undetermined [councilReports],
+        .undetermined [councilReports], .undetermined [councilReports],
+        .undetermined [councilReports], .undetermined [councilReports]]) ∧
+    confirmsWith lastBeforeConstitution betweenSessions =
+      confirmsWith firstOf82 betweenSessions ∧
+    termsWith lastBeforeConstitution betweenSessions =
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) := by
+  and_intros <;> rfl
+
+/-- From 10 April 2019 the Consejo de Estado elects every judge but the court's President between
+the Assembly's sessions. -/
 theorem the_council_elects_from_10_april_2019 :
-    (cell.fire lastBeforeConstitution betweenSessions).1 = "elected-by-assembly" ∧
     (cell.fire firstOfConstitution betweenSessions).1 = "elected-by-council" ∧
     (cell.fire lastBefore131 betweenSessions).1 = "elected-by-council" ∧
     (cell.fire firstOf131 betweenSessions).1 = "elected-by-council" ∧
@@ -706,8 +741,6 @@ theorem no_ratification_where_the_assembly_elects :
       some (some [.determined [] [l45heads], .determined [] [l45heads],
         .determined [] [l45judges], .determined [] [l45military], .determined [] [l49],
         .determined [] [l45military]]) ∧
-    confirmsWith lastBeforeConstitution betweenSessions =
-      confirmsWith lastBeforeConstitution ordinaryDay ∧
     confirmsWith firstOfConstitution ordinaryDay =
       some (some [.determined [] [c109president], .determined [] [c149],
         .determined [] [c149], .determined [] [c149], .determined [] [c149],
