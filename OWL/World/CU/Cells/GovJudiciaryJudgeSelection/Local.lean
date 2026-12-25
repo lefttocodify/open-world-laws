@@ -31,7 +31,8 @@ inductive Post where
   /-- A vice-president of the Tribunal Supremo Popular, other than the next one. -/
   | supremeVice
   /-- The vice-president of that court who heads the Dirección de Tribunales Militares. It matters
-  only from 1 February 2022 (Ley No. 146/2021, article 62.1). -/
+  from 27 December 2000 to 8 May 2003 (Decreto-Ley No. 215/2000, article 2) and from 1 February 2022
+  (Ley No. 146/2021, article 62.1). -/
   | militaryVice
   /-- The President of the Tribunal Supremo Popular. -/
   | supremePresident
