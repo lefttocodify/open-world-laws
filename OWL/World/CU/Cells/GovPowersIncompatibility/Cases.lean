@@ -228,55 +228,55 @@ theorem prime_minister_has_to_be_a_deputy_since_2022 :
       some (.undetermined [leave]) := by
   and_intros <;> rfl
 
-/-- Whether the President of the two councils had to be a deputy waits for the Constitution of 1976.
--/
-theorem both_councils_wait_for_the_constitution_of_1976 :
+/-- Whether the holder of an office in both councils had to stay a deputy is left to a person until
+9 April 2019. -/
+theorem both_councils_under_the_constitution_of_1976 :
     (cell.fire reglamentoFirst { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire reglamentoFirst { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1976]) ∧
+      some (.undetermined [kept]) ∧
     (cell.fire reglamentoFirst { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
       some (.undetermined [law70]) ∧
     (cell.fire reglamentoFirst { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
       some (.undetermined [law70]) ∧
     (cell.fire firstOf82 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire firstOf82 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1976]) ∧
+      some (.undetermined [kept]) ∧
     (cell.fire firstOf82 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire firstOf82 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
       some (.determined .barred [j62one]) ∧
     (cell.fire firstOf272 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire firstOf272 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1976]) ∧
+      some (.undetermined [kept]) ∧
     (cell.fire firstOf272 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire firstOf272 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
       some (.determined .barred [j62one, m3]) ∧
     (cell.fire lastBefore2019 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire lastBefore2019 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1976]) := by
+      some (.undetermined [kept]) := by
   and_intros <;> rfl
 
 /-- Whether those who stayed in both offices after the Constitution of 2019 had to be deputies is
-left to a person, with a gap. -/
+left to a person. -/
 theorem both_councils_go_on_after_the_constitution :
     (cell.fire firstOf2019 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire firstOf2019 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [held, elected1976]) ∧
+      some (.undetermined [held]) ∧
     (cell.fire firstOf2019 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire firstOf2019 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
       some (.determined .barred [j62one, c133]) ∧
     (cell.fire august2019 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire august2019 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [held, elected1976]) ∧
+      some (.undetermined [held]) ∧
     (cell.fire august2019 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire august2019 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
       some (.determined .barred [j62one, c133]) ∧
     (cell.fire lastBefore131 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire lastBefore131 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [held, elected1976]) := by
+      some (.undetermined [held]) := by
   and_intros <;> rfl
 
 /-- From 16 January 2020, when the terms for the new bodies had run out, no branch is left for both

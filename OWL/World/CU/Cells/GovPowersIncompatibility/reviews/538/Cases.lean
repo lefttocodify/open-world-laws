@@ -213,34 +213,4 @@ theorem r538_cabinet_lay_2023 :
     r538_cabinetUnbarred r538_mid2023 r538_lay = some true := by
   and_intros <;> rfl
 
-/-- Whether a holder of both offices must keep the seat may rest on the Constitution of 1976. -/
-theorem r538_dual_2005 :
-    r538_dualOpen r538_mid2005 = some true := by
-  and_intros <;> rfl
-
-/-- The same holds in 2015, with the First Vice President of both councils. -/
-theorem r538_dual_2015 :
-    r538_dualOpen r538_mid2015 = some true := by
-  and_intros <;> rfl
-
-/-- Both offices go on from the first day of the Constitution of 2019. -/
-theorem r538_dual_charter :
-    r538_dualOpen r538_charter = some true := by
-  and_intros <;> rfl
-
-/-- Both offices are still held in June 2019. -/
-theorem r538_dual_mid2019 :
-    r538_dualOpen r538_mid2019 = some true := by
-  and_intros <;> rfl
-
-/-- The electoral law has the President of both councils still propose, on its first day. -/
-theorem r538_dual_electoral :
-    r538_dualOpen r538_electoral = some true := by
-  and_intros <;> rfl
-
-/-- The new bodies are elected within three months of that law, so the offices can go on. -/
-theorem r538_dual_aug2019 :
-    r538_dualOpen r538_aug2019 = some true := by
-  and_intros <;> rfl
-
 end OWL.World.CU.Cells.GovPowersIncompatibility
