@@ -943,6 +943,15 @@ def land2007Who : Cite :=
       cultivo de tabaco, café y cacao, en lo adelante usufructuarios, que no están amparados en \
       otro Régimen de Seguridad Social." }
 
+/-- Decreto-Ley 247/2007, article 5: from when a holder of land joins. -/
+def land2007Join : Cite :=
+  { source := "CU", provision := "go-2007-ex31-decreto-ley-247/articulo-5"
+    version := "2007-12-29", language := "es"
+    quote := "La afiliación al Régimen se formaliza, para los actuales usufructuarios, a partir \
+      del primer año de la fecha de vigencia de este Decreto-Ley y para los que se inician con \
+      posterioridad, a partir de la fecha en que se les otorgue la condición de usufructuarios de \
+      tierras para el cultivo de tabaco, café y cacao." }
+
 /-- Decreto-Ley 247/2007, article 34: the pension by age of a holder of land. -/
 def land2007Ordinary : Cite :=
   { source := "CU", provision := "go-2007-ex31-decreto-ley-247/articulo-34"
@@ -1626,6 +1635,17 @@ def landYears : Blocker :=
     from 29 December 2007. Article 34 asks for contributions in the three years just before the \
     application, so nobody has them before 29 December 2010, and this person has the age and the \
     twenty-five years of service before that day. The pension waits for the three years"
+
+/-- From when who already held land in 2007 joined the scheme. -/
+def landFirstYear : Blocker :=
+  .human land2007Join "a partir del primer año de la fecha de vigencia de este Decreto-Ley"
+    "The person has the age and the twenty-five years of service from 29 December 2010 to 28 \
+    December 2011, and article 34 asks for contributions in the three years just before the \
+    application. For who already held land, article 5 has the affiliation made from the first year \
+    of the decree-law. Either that year starts on 29 December 2007, and the three years can be \
+    complete at that age, or the affiliation comes once the year has passed, and they cannot be \
+    before 29 December 2011, so the pension waits. For who took up the land later, they run from \
+    that day."
 
 /-- The norms on artists before Decreto-Ley 270/2010. -/
 def artistsBefore : Blocker :=
@@ -2999,11 +3019,20 @@ def womenWaits : Local → Bool :=
     else l.born.year + l.careerStart < 1985 ||
       l.born.year + l.careerStart == 1985 && (l.born.month < 12 || l.born.day < 29)
 
+/-- Whether the woman has them in the year after that, from 29 December 2010 to 28 December 2011, or
+before. -/
+def womenFirstYear : Local → Bool :=
+  fun l =>
+    if l.careerStart < 31 then l.born.le { year := 1956, month := 12, day := 28 }
+    else l.born.year + l.careerStart < 1986 ||
+      l.born.year + l.careerStart == 1986 && (l.born.month < 12 || l.born.day < 29)
+
 /-- The woman's age with land for tobacco, coffee or cocoa under Decreto-Ley 247/2007: twenty-five
 years from 55. -/
 def womenLand2007 : Local → Outcome Age :=
   fun l =>
     if womenWaits l then .undetermined [landYears]
+    else if womenFirstYear l then .undetermined [landFirstYear]
     else if l.careerStart < 31 then
       .determined { years := 55 } [land2007Who, land2007Ordinary]
     else reachLand2007 (l.careerStart + 25)
@@ -3033,11 +3062,20 @@ def menWaits : Local → Bool :=
     else l.born.year + l.careerStart < 1985 ||
       l.born.year + l.careerStart == 1985 && (l.born.month < 12 || l.born.day < 29)
 
+/-- Whether the man has them in the year after that, from 29 December 2010 to 28 December 2011, or
+before. -/
+def menFirstYear : Local → Bool :=
+  fun l =>
+    if l.careerStart < 36 then l.born.le { year := 1951, month := 12, day := 28 }
+    else l.born.year + l.careerStart < 1986 ||
+      l.born.year + l.careerStart == 1986 && (l.born.month < 12 || l.born.day < 29)
+
 /-- The man's age with land for tobacco, coffee or cocoa under Decreto-Ley 247/2007: twenty-five
 years from 60. -/
 def menLand2007 : Local → Outcome Age :=
   fun l =>
     if menWaits l then .undetermined [landYears]
+    else if menFirstYear l then .undetermined [landFirstYear]
     else if l.careerStart < 36 then
       .determined { years := 60 } [land2007Who, land2007Ordinary]
     else reachLand2007 (l.careerStart + 25)
@@ -3275,12 +3313,12 @@ def landFirst : Exception Local Answer :=
     summary := "A holder of land in usufruct for tobacco, coffee or cocoa, or a relative who \
       works it and is entered with the holder."
     basis :=
-      [land2007Who, land2007Ordinary]
+      [land2007Who, land2007Join, land2007Ordinary]
     applies := fun _ l =>
       l.standing == .tobaccoHolder
     outcome := fun _ l =>
       .determined { women := womenLand2007 l, men := menLand2007 l }
-        [land2007Who, land2007Ordinary] }
+        [land2007Who, land2007Join, land2007Ordinary] }
 
 /-- Until 30 September 2012: the holders of land for other crops. -/
 def landOtherCrops : Exception Local Answer :=
