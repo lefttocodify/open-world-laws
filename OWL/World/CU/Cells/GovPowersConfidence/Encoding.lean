@@ -9,12 +9,18 @@ motion of censure or of confidence. The cell takes the revocation of those membe
 the topic asks about, as the topic's module does for a congress that may remove the premier and the
 ministers.
 
+From 19 April 1983 to 12 July 1992 the Decreto-Ley No. 67 makes the Consejo de Ministros the
+Government, answering to the National Assembly. Whether the Assembly could revoke it was for the
+Constitution of 1976 as it stood before the reform of 1992, which the mirror does not hold, so the
+motion and what follows are a gap.
+
 From 13 July 1992 to 9 April 2019 the Constitution of 1976 gives the Assembly that power, and a
 revoked member leaves office. Who may propose it for the Government as a whole is left to a person:
 the president of the Consejo de Estado, who heads the Government, proposes the replacement of the
-members, and no text says who proposes to revoke them all. From 23 September 1999 the Ley No. 89
-says who may start the revocation of that president, as a member of the Consejo de Estado, and no
-text says it for the other members.
+members, by that Constitution, by the Decreto-Ley No. 67 until 12 August 2010 and by the Decreto-Ley
+272 from the next day, and no text says who proposes to revoke them all. The Ley No. 37 until 22
+September 1999, and the Ley No. 89 from the next day, say who may start the revocation of that
+president, as a member of the Consejo de Estado, and no text says it for the other members.
 
 From 10 April 2019 the President of the Republic proposes the revocation and the Assembly votes on
 it by a simple majority. From 16 January 2020 the Ley No. 131/2019 counts that majority in valid
@@ -92,6 +98,102 @@ def e101 : Cite :=
     quote := "se constituye y prepara desde tiempo de paz para dirigir el país en las \
       condiciones de estado de guerra, durante la guerra, la movilización general o el \
       estado de emergencia. La ley regula su organización y funciones." }
+
+/-- Decreto-Ley No. 67, article 4: the Consejo de Ministros is the Government. -/
+def o4 : Cite :=
+  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-4"
+    version := "1983-04-19", language := "es"
+    quote := "El Consejo de Ministros es el máximo órgano ejecutivo y administrativo, constituye \
+      el Gobierno de la República" }
+
+/-- Decreto-Ley No. 67, article 5: the head of state and of Government presides over the Consejo de
+Ministros. -/
+def o5 : Cite :=
+  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-5"
+    version := "1983-04-19", language := "es"
+    quote := "El Consejo de Ministros está integrado por el Jefe de Estado y de Gobierno que es \
+      su Presidente, el Primer Vicepresidente, los Vicepresidentes" }
+
+/-- Decreto-Ley No. 67, article 7: the Assembly elects the president of the Consejo de Estado, who
+is the head of Government. -/
+def o7elect : Cite :=
+  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-7"
+    version := "1983-04-19", language := "es"
+    quote := "La Asamblea Nacional del Poder Popular elige al Presidente del Consejo de Estado; \
+      que es Jefe de Estado y Jefe de Gobierno." }
+
+/-- Decreto-Ley No. 67, article 7: the Assembly designates the other members of the Consejo de
+Ministros. -/
+def o7designate : Cite :=
+  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-7"
+    version := "1983-04-19", language := "es"
+    quote := "El Primer Vicepresidente, los Vicepresidentes y demás miembros del Consejo de \
+      Ministros se designan, a propuesta del Presidente del Consejo de Estado, por la Asamblea \
+      Nacional del Poder Popular." }
+
+/-- Decreto-Ley No. 67, article 8: who replaces a member between the Assembly's sessions, and on
+whose proposal. -/
+def o8 : Cite :=
+  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-8"
+    version := "1983-04-19", language := "es"
+    quote := "los miembros del Consejo de Ministros pueden ser sustituidos por acuerdo del \
+      Consejo de Estado, a propuesta del Presidente del Consejo de Estado" }
+
+/-- Decreto-Ley No. 67, article 9: who proposes to replace a member of the Consejo de Ministros. -/
+def o9 : Cite :=
+  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-9"
+    version := "1983-04-19", language := "es"
+    quote := "proponer a la Asamblea Nacional del Poder Popular o al Consejo de Estado, según \
+      proceda, la sustitución de cualquiera de ellos" }
+
+/-- Decreto-Ley No. 67, article 15: the Consejo de Ministros answers to the Assembly. -/
+def o15 : Cite :=
+  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-15"
+    version := "1983-04-19", language := "es"
+    quote := "El Consejo de Ministros es responsable y rinde cuenta, periódicamente, de todas \
+      sus actividades ante la Asamblea Nacional del Poder Popular." }
+
+/-- Ley No. 37, article 134: only the Assembly revokes the members of the Consejo de Estado. -/
+def l134 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-134"
+    version := "1982-09-18", language := "es"
+    quote := "Los miembros del Consejo de Estado sólo pueden ser revocados por la Asamblea \
+      Nacional del Poder Popular." }
+
+/-- Ley No. 37, article 161: who may start the revocation of a member of the Consejo de Estado. -/
+def l161 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-161"
+    version := "1982-09-18", language := "es"
+    quote := "se inicia a propuesta de: a) el propio Consejo de Estado; b) cualquier Diputado de \
+      la Asamblea Nacional del Poder Popular." }
+
+/-- Ley No. 37, article 162: the vote on a deputy's proposal. -/
+def l162 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-162"
+    version := "1982-09-18", language := "es"
+    quote := "El mandato de un miembro del Consejo de Estado se considera revocado, si a favor \
+      de la proposición votan las dos terceras partes de los Diputados presentes." }
+
+/-- Ley No. 37, article 164: the vote on the proposal of the Consejo de Estado. -/
+def l164 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-164"
+    version := "1982-09-18", language := "es"
+    quote := "se considera revocado el mandato del miembro del Consejo de Estado, si a favor de \
+      la proposición vota la mayoría de los Diputados presentes" }
+
+/-- Reglamento of the National Assembly of 1996, article 4 r): the Assembly revokes those it elected
+or designated. -/
+def r4 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-4"
+    version := "1996-12-27", language := "es"
+    quote := "revocar la elección o designación de las personas elegidas o designadas por ella" }
+
+/-- Decreto-Ley 272, article 19 e): who proposes to replace a member of the Consejo de Ministros. -/
+def p19 : Cite :=
+  { source := "CU", provision := "go-2010-o33-decreto-ley-272/articulo-19"
+    version := "2010-08-13", language := "es"
+    quote := "proponer a la Asamblea Nacional del Poder Popular o al Consejo de Estado, según \
+      proceda, la sustitución de cualquiera de ellos" }
 
 /-- Ley No. 89, article 7.7: who may start the revocation of a member of the Consejo de Estado. -/
 def v7 : Cite :=
@@ -253,45 +355,87 @@ def m78 : Cite :=
       Ministros se revocan o sustituyen por la Asamblea Nacional del Poder Popular o el Consejo \
       de Estado, según corresponda, a propuesta del Presidente de la República." }
 
-/-- Who may propose to revoke the Government, before the Ley No. 89. -/
+/-- The Constitution of 1976 before the reform of 1992. -/
+def constitution1983 : Blocker :=
+  .gap "the Constitution of 24 February 1976 as it stood before the reform of 13 July 1992, so \
+    far as it was in force from 19 April 1983 to 12 July 1992: whether the National Assembly \
+    might revoke the members of the Consejo de Ministros whom it designated, on whose proposal \
+    and by which vote, what followed, and whether this was otherwise in a war or an emergency, \
+    and which the text mirror does not hold"
+
+/-- Who may propose to revoke the Government, from the reform of 1992 to the Ley No. 89. -/
 def movers : Blocker :=
   .human e75revoke
     "revocar la elección o designación de las personas elegidas o designadas por ella"
-    "Who may propose that the National Assembly revoke the Government as a whole. Article 75 \
-    o) of the Constitution of 1976 gives the Assembly the power over those it elected or \
-    designated, and says nothing of a proposal. On one reading the president of the Consejo \
-    de Estado proposes: article 93 e) has that office propose the replacement of any member \
-    of the Consejo de Ministros, as article 75 ll) has it propose their designation. On the \
-    other the Assembly may act on its own: article 93 e) speaks of the replacement of \
-    members, one by one, and not of a revocation, and it cannot be meant for that president, \
-    who heads the Government by article 74 and whom the Assembly elects with no proposal."
+    "Who may propose that the National Assembly revoke the Government as a whole. Article 75 o) \
+    of the Constitution of 1976 gives the Assembly the power over those it elected or designated, \
+    and says nothing of a proposal. On one reading the president of the Consejo de Estado \
+    proposes: article 93 e) has that office propose the replacement of any member of the Consejo \
+    de Ministros, as article 75 ll) has it propose their designation, and articles 7 to 9 of the \
+    Decreto-Ley No. 67 say the same. On the other the Assembly may act on its own: these articles \
+    speak of the replacement of members, one by one, and not of a revocation, and they cannot be \
+    meant for that president, who heads the Government by article 74 and whom the Assembly elects \
+    with no proposal. The Ley No. 37 settles only a part: for a member of the Consejo de Estado, \
+    as that president is, article 161 lets that council or any deputy start the revocation, which \
+    goes on if a fifth of all the deputies vote for it. The Assembly then adopts it by two thirds \
+    of the deputies present where a deputy proposed it, by article 162, and by the majority of \
+    those present where that council did, by article 164. It does not name the Consejo de \
+    Ministros, so it is also open whether its rules reach the Government as a whole, or a part of \
+    it only, with the simple majority of votes of article 76 of the Constitution for the rest."
 
 /-- The same, since the Ley No. 89. -/
 def movers1999 : Blocker :=
   .human e75revoke
     "revocar la elección o designación de las personas elegidas o designadas por ella"
-    "Who may propose that the National Assembly revoke the Government as a whole. Article 75 \
-    o) of the Constitution of 1976 gives the Assembly the power over those it elected or \
-    designated, and says nothing of a proposal. On one reading the president of the Consejo \
-    de Estado proposes: article 93 e) has that office propose the replacement of any member \
-    of the Consejo de Ministros, as article 75 ll) has it propose their designation. On the \
-    other the Assembly may act on its own: article 93 e) speaks of the replacement of \
-    members, one by one, and not of a revocation, and it cannot be meant for that president, \
-    who heads the Government by article 74 and whom the Assembly elects with no proposal. The \
-    Ley No. 89 settles only a part: for a member of the Consejo de Estado, as that president \
-    is, article 7.7 lets that council or a deputy start the revocation, and article 49 has \
-    the Assembly adopt it by the majority of the deputies present. It does not name the \
-    Consejo de Ministros, so it is also open whether its rules reach the Government as a \
+    "Who may propose that the National Assembly revoke the Government as a whole. Article 75 o) \
+    of the Constitution of 1976 gives the Assembly the power over those it elected or designated, \
+    and says nothing of a proposal. On one reading the president of the Consejo de Estado \
+    proposes: article 93 e) has that office propose the replacement of any member of the Consejo \
+    de Ministros, as article 75 ll) has it propose their designation, and articles 7 to 9 of the \
+    Decreto-Ley No. 67 say the same. On the other the Assembly may act on its own: these articles \
+    speak of the replacement of members, one by one, and not of a revocation, and they cannot be \
+    meant for that president, who heads the Government by article 74 and whom the Assembly elects \
+    with no proposal. The Ley No. 89 settles only a part: for a member of the Consejo de Estado, \
+    as that president is, article 7.7 lets that council or a deputy start the revocation, and \
+    article 49 has the Assembly adopt it by the majority of the deputies present. It does not \
+    name the Consejo de Ministros, so it is also open whether its rules reach the Government as a \
     whole, or a part of it only, with the simple majority of votes of article 76 of the \
     Constitution for the rest."
 
+/-- The same, since the Decreto-Ley 272. -/
+def movers2010 : Blocker :=
+  .human e75revoke
+    "revocar la elección o designación de las personas elegidas o designadas por ella"
+    "Who may propose that the National Assembly revoke the Government as a whole. Article 75 o) \
+    of the Constitution of 1976 gives the Assembly the power over those it elected or designated, \
+    and says nothing of a proposal. On one reading the president of the Consejo de Estado \
+    proposes: article 93 e) has that office propose the replacement of any member of the Consejo \
+    de Ministros, as article 75 ll) has it propose their designation, and article 19 e) of the \
+    Decreto-Ley 272 says the same. On the other the Assembly may act on its own: these articles \
+    speak of the replacement of members, one by one, and not of a revocation, and they cannot be \
+    meant for that president, who heads the Government by article 74 and whom the Assembly elects \
+    with no proposal. The Ley No. 89 settles only a part: for a member of the Consejo de Estado, \
+    as that president is, article 7.7 lets that council or a deputy start the revocation, and \
+    article 49 has the Assembly adopt it by the majority of the deputies present. It does not \
+    name the Consejo de Ministros, so it is also open whether its rules reach the Government as a \
+    whole, or a part of it only, with the simple majority of votes of article 76 of the \
+    Constitution for the rest."
+
+/-- The Assembly's rules before those of 1996. -/
+def rules1982 : Blocker :=
+  .gap "the Reglamento of the National Assembly of 5 August 1982 and its agreement III-60 of 22 \
+    December 1988, which the final provision of the Reglamento of 1996 repeals, so far as each \
+    was in force from 19 April 1983 to 26 December 1996: whether they say who may propose to \
+    revoke the members of the Consejo de Ministros, and by which vote, and which the text mirror \
+    does not hold"
+
 /-- The Assembly's rules for its sittings until 9 April 2019, which the mirror does not hold. -/
 def sessions1983 : Blocker :=
-  .gap "the Reglamento de Sesiones of the National Assembly of 3 January 1983, which article \
-    76 of the Reglamento of 1996 names and the second final provision of the Ley No. 131/2019 \
-    repeals, so far as it was in force from 13 July 1992 to 9 April 2019, and which the text \
-    mirror does not hold: whether it says who may propose to revoke the members of the \
-    Consejo de Ministros"
+  .gap "the Reglamento de Sesiones of the National Assembly of 3 January 1983, which article 76 \
+    of the Reglamento of 1996 names and the second final provision of the Ley No. 131/2019 \
+    repeals, so far as it was in force from 19 April 1983 to 9 April 2019, and which the text \
+    mirror does not hold: whether it says who may propose to revoke the members of the Consejo de \
+    Ministros"
 
 /-- Who may remove the Government in a war or an emergency, before the Ley No. 75. -/
 def situation1992 : Blocker :=
@@ -373,37 +517,75 @@ def halfOfMembers : VoteThreshold :=
 def exceptional1992 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "A war, a general mobilisation or a state of emergency lasts."
-    basis := [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101]
+    basis :=
+      [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+       o8, o9, l134, l161, l162, l164]
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
       .determined
-        { motion := .undetermined [situation1992, specialRules1992, movers, sessions1983]
+        { motion := .undetermined [situation1992, specialRules1992, movers, rules1982,
+                                  sessions1983]
           follows := .undetermined [situation1992, specialRules1992] }
-        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101] }
+        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+         o8, o9, l134, l161, l162, l164] }
 
 /-- An exceptional situation, under the Ley No. 75. -/
 def exceptional1995 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional situation of the Ley de la Defensa Nacional has been declared."
-    basis := [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, d25]
+    basis :=
+      [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+       o8, o9, l134, l161, l162, l164, d25]
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { motion := .undetermined [situation, specialRules, movers, rules1982, sessions1983]
+          follows := .undetermined [situation, specialRules] }
+        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+         o8, o9, l134, l161, l162, l164, d25] }
+
+/-- The same, since the Reglamento of 1996. -/
+def exceptional1996 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional situation of the Ley de la Defensa Nacional has been declared."
+    basis :=
+      [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+       o8, o9, l134, l161, l162, l164, r4, d25]
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
       .determined
         { motion := .undetermined [situation, specialRules, movers, sessions1983]
           follows := .undetermined [situation, specialRules] }
-        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, d25] }
+        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+         o8, o9, l134, l161, l162, l164, r4, d25] }
 
 /-- The same, since the Ley No. 89. -/
 def exceptional1999 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional situation of the Ley de la Defensa Nacional has been declared."
-    basis := [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, v7, v49, d25]
+    basis :=
+      [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+       o8, o9, r4, v7, v49, d25]
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
       .determined
         { motion := .undetermined [situation, specialRules, movers1999, sessions1983]
           follows := .undetermined [situation, specialRules] }
-        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, v7, v49, d25] }
+        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, o5, o7elect, o7designate,
+         o8, o9, r4, v7, v49, d25] }
+
+/-- The same, since the Decreto-Ley 272. -/
+def exceptional2010 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional situation of the Ley de la Defensa Nacional has been declared."
+    basis :=
+      [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, r4, v7, v49, p19, d25]
+    applies := fun _ l => l.exceptional
+    outcome := fun _ _ =>
+      .determined
+        { motion := .undetermined [situation, specialRules, movers2010, sessions1983]
+          follows := .undetermined [situation, specialRules] }
+        [e74, e75elect, e75designate, e75revoke, e93, e95, e99, e101, r4, v7, v49, p19, d25] }
 
 /-- An exceptional or disaster situation, under the Constitution of 2019. -/
 def exceptional2019 : Exception Local Answer :=
@@ -441,6 +623,24 @@ def exceptional2021 : Exception Local Answer :=
           follows := .undetermined [situation2020, specialRules2019] }
         [c109revoke, c128, c133, c136, c218, n21, n236, m65, m78] }
 
+/-- From 19 April 1983 to 12 July 1992: the Decreto-Ley No. 67 and the Ley No. 37, with the
+Constitution of 1976 not held as it then stood. -/
+def underDecreeLaw67 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 1983, month := 4, day := 19 }
+        stop := some { year := 1992, month := 7, day := 12 } }
+    general :=
+      { name := "revocation"
+        summary := "The National Assembly removes the Government, before the reform of 1992."
+        basis :=
+          [o4, o15, o5, o7elect, o7designate, o8, o9, l134, l161, l162, l164]
+        outcome := fun _ _ =>
+          .determined
+            { motion := .undetermined [constitution1983, rules1982, sessions1983]
+              follows := .undetermined [constitution1983] }
+            [o4, o15, o5, o7elect, o7designate, o8, o9, l134, l161, l162, l164] }
+    exceptions := [] }
+
 /-- From 13 July 1992 to 23 February 1995: the Constitution of 1976, before the Ley No. 75. -/
 def under1976 : Rule Local Answer :=
   { inForce :=
@@ -449,46 +649,92 @@ def under1976 : Rule Local Answer :=
     general :=
       { name := "revocation"
         summary := "The National Assembly revokes the members of the Government on an ordinary day."
-        basis := [e74, e75elect, e75designate, e75revoke, e93, e95, e99]
+        basis :=
+          [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate, o8,
+           o9, l134, l161, l162, l164]
         outcome := fun _ _ =>
           .determined
-            { motion := .undetermined [movers, sessions1983]
+            { motion := .undetermined [movers, rules1982, sessions1983]
               follows := .determined .resign [e75revoke] }
-            [e74, e75elect, e75designate, e75revoke, e93, e95, e99] }
+            [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate,
+             o8, o9, l134, l161, l162, l164] }
     exceptions := [exceptional1992] }
 
-/-- From 24 February 1995 to 22 September 1999: the Constitution of 1976, with the Ley No. 75 for
-the exceptional situations. -/
+/-- From 24 February 1995 to 26 December 1996: the Constitution of 1976, with the Ley No. 75 for the
+exceptional situations. -/
 def underLaw75 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1995, month := 2, day := 24 }
+        stop := some { year := 1996, month := 12, day := 26 } }
+    general :=
+      { name := "revocation"
+        summary := "The National Assembly revokes the members of the Government on an ordinary day."
+        basis :=
+          [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate, o8,
+           o9, l134, l161, l162, l164]
+        outcome := fun _ _ =>
+          .determined
+            { motion := .undetermined [movers, rules1982, sessions1983]
+              follows := .determined .resign [e75revoke] }
+            [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate,
+             o8, o9, l134, l161, l162, l164] }
+    exceptions := [exceptional1995] }
+
+/-- From 27 December 1996 to 22 September 1999: the Reglamento of the Assembly of 1996 as well. -/
+def underRules1996 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 1996, month := 12, day := 27 }
         stop := some { year := 1999, month := 9, day := 22 } }
     general :=
       { name := "revocation"
         summary := "The National Assembly revokes the members of the Government on an ordinary day."
-        basis := [e74, e75elect, e75designate, e75revoke, e93, e95, e99]
+        basis :=
+          [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate, o8,
+           o9, l134, l161, l162, l164, r4]
         outcome := fun _ _ =>
           .determined
             { motion := .undetermined [movers, sessions1983]
-              follows := .determined .resign [e75revoke] }
-            [e74, e75elect, e75designate, e75revoke, e93, e95, e99] }
-    exceptions := [exceptional1995] }
+              follows := .determined .resign [e75revoke, r4] }
+            [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate,
+             o8, o9, l134, l161, l162, l164, r4] }
+    exceptions := [exceptional1996] }
 
-/-- From 23 September 1999 to 9 April 2019: the Constitution of 1976 and the Ley No. 89. -/
+/-- From 23 September 1999 to 12 August 2010: the Ley No. 89 in the place of the Ley No. 37. -/
 def underLaw89 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1999, month := 9, day := 23 }
+        stop := some { year := 2010, month := 8, day := 12 } }
+    general :=
+      { name := "revocation"
+        summary := "The National Assembly revokes the members of the Government on an ordinary day."
+        basis :=
+          [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate, o8,
+           o9, r4, v7, v49]
+        outcome := fun _ _ =>
+          .determined
+            { motion := .undetermined [movers1999, sessions1983]
+              follows := .determined .resign [e75revoke, r4] }
+            [e74, e75elect, e75designate, e75revoke, e93, e95, e99, o5, o7elect, o7designate,
+             o8, o9, r4, v7, v49] }
+    exceptions := [exceptional1999] }
+
+/-- From 13 August 2010 to 9 April 2019: the Decreto-Ley 272 in the place of the Decreto-Ley No. 67.
+-/
+def underDecreeLaw272 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2010, month := 8, day := 13 }
         stop := some { year := 2019, month := 4, day := 9 } }
     general :=
       { name := "revocation"
         summary := "The National Assembly revokes the members of the Government on an ordinary day."
-        basis := [e74, e75elect, e75designate, e75revoke, e93, e95, e99, v7, v49]
+        basis :=
+          [e74, e75elect, e75designate, e75revoke, e93, e95, e99, r4, v7, v49, p19]
         outcome := fun _ _ =>
           .determined
-            { motion := .undetermined [movers1999, sessions1983]
-              follows := .determined .resign [e75revoke] }
-            [e74, e75elect, e75designate, e75revoke, e93, e95, e99, v7, v49] }
-    exceptions := [exceptional1999] }
+            { motion := .undetermined [movers2010, sessions1983]
+              follows := .determined .resign [e75revoke, r4] }
+            [e74, e75elect, e75designate, e75revoke, e93, e95, e99, r4, v7, v49, p19] }
+    exceptions := [exceptional2010] }
 
 /-- From 10 April 2019 to 15 January 2020: the Constitution of 2019 alone. -/
 def underConstitution : Rule Local Answer :=
@@ -552,10 +798,11 @@ def underLaw134 : Rule Local Answer :=
 /-- Cuba's confidence cell. -/
 def cell : Cell topic :=
   { jurisdiction := "CU"
-    covers := { start := { year := 1992, month := 7, day := 13 } }
+    covers := { start := { year := 1983, month := 4, day := 19 } }
     Local := Local
     fromStandard := fun _ _ => { exceptional := false }
     versions :=
-      [under1976, underLaw75, underLaw89, underConstitution, underLaw131, underLaw134] }
+      [underDecreeLaw67, under1976, underLaw75, underRules1996, underLaw89, underDecreeLaw272,
+        underConstitution, underLaw131, underLaw134] }
 
 end OWL.World.CU.Cells.GovPowersConfidence

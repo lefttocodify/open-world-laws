@@ -12,8 +12,9 @@ namespace OWL.World.CU.Cells.GovPowersConfidence
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
 structure Local where
   /-- Whether one of the «situaciones excepcionales» lasts (Ley No. 75, article 25), or before that
-  law one of the states of article 101 of the Constitution of 1976, or under the Constitution of
-  2019 one of the «situaciones excepcionales y de desastre» (article 218). -/
+  law, from 13 July 1992, one of the states of article 101 of the Constitution of 1976, or under the
+  Constitution of 2019 one of the «situaciones excepcionales y de desastre» (article 218). No text
+  held names such a situation for the days before 13 July 1992, and the answer is then the same. -/
   exceptional : Bool
   deriving DecidableEq, Repr
 
