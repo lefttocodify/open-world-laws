@@ -13,11 +13,14 @@ open OWL OWL.Topics.Gov.Legislature.Selection.V1
 /-- The first day of Ley 72/1992, and of the cell. -/
 def first : Date := { year := 1992, month := 11, day := 2 }
 
-/-- The last day before the Assembly's rules of 1996. -/
-def before1996 : Date := { year := 1996, month := 12, day := 26 }
-
-/-- The first day of the Assembly's rules of 1996. -/
+/-- The first day of the Assembly's rules of 1996, which change nothing. -/
 def rules : Date := { year := 1996, month := 12, day := 27 }
+
+/-- The last day before Ley 110/2010. -/
+def before2010 : Date := { year := 2010, month := 9, day := 1 }
+
+/-- The first day of Ley 110/2010. -/
+def map : Date := { year := 2010, month := 9, day := 2 }
 
 /-- The last day before the Constitution of 2019. -/
 def before2019 : Date := { year := 2019, month := 4, day := 9 }
@@ -39,26 +42,27 @@ def lower : Date → Local → Option (Option (List Seats)) :=
   fun d l => (cell.fire d l).2.value?.map (·.lower.value?)
 
 /-- Under Ley 72/1992 the voters elect every deputy, and the number turns on the municipalities and
-their inhabitants: on the first and the last day of each version that rests on that law. -/
+their inhabitants. From 2 September 2010 Ley 110/2010 gives how many municipalities there are, and
+those of ten provinces are still missing. -/
 theorem the_voters_elect_the_deputies_under_ley_72 :
     (cell.standard first).1 = "asamblea-nacional" ∧
     (cell.standard first).2.value?.map (·.lower) =
       some (.determined
         [{ seats := .undetermined [divisions, population], selection := .direct }]
-        [e14, e14voters]) ∧
-    (cell.standard before1996).2.value?.map (·.lower) =
-      (cell.standard first).2.value?.map (·.lower) ∧
-    (cell.standard rules).1 = "asamblea-nacional" ∧
-    (cell.standard rules).2.value?.map (·.lower) =
+        [k71, e14, e14voters]) ∧
+    (cell.standard rules).2 = (cell.standard first).2 ∧
+    (cell.standard before2010).2 = (cell.standard first).2 ∧
+    (cell.standard map).1 = "asamblea-nacional" ∧
+    (cell.standard map).2.value?.map (·.lower) =
       some (.determined
-        [{ seats := .undetermined [divisions, population], selection := .direct }]
-        [e14, e14voters, r2]) ∧
-    (cell.standard before2019).2 = (cell.standard rules).2 ∧
+        [{ seats := .undetermined [divisions2010, fullEffect, population], selection := .direct }]
+        [k71, e14, e14voters, n1, nt1]) ∧
+    (cell.standard before2019).2 = (cell.standard map).2 ∧
     (cell.standard constitution).1 = "asamblea-nacional" ∧
     (cell.standard constitution).2.value?.map (·.lower) =
       some (.determined
-        [{ seats := .undetermined [divisions, population], selection := .direct }]
-        [c104, c209, e14, e14voters]) ∧
+        [{ seats := .undetermined [divisions2010, fullEffect, population], selection := .direct }]
+        [c104, c209, e14, e14voters, n1, nt1]) ∧
     (cell.standard eve).2 = (cell.standard constitution).2 := by
   and_intros <;> rfl
 
@@ -67,22 +71,21 @@ theorem the_voters_elect_the_deputies_under_ley_127 :
     (cell.standard law).1 = "asamblea-nacional" ∧
     (cell.standard law).2.value?.map (·.lower) =
       some (.determined
-        [{ seats := .undetermined [municipalities, inhabitants], selection := .direct }]
-        [c104, c209, l21, l21two, l21voters]) ∧
+        [{ seats := .undetermined [municipalities, fullEffect, inhabitants], selection := .direct }]
+        [c104, c209, l21, l21two, l21voters, n1, nt1]) ∧
     (cell.standard day2026).2 = (cell.standard law).2 := by
   and_intros <;> rfl
 
-/-- Until 26 December 1996 whether there was an upper chamber waits for the Constitution of 1976.
-From the Assembly's rules on there is none, by article 2 of those rules and then by articles 103 and
-104 of the Constitution of 2019. -/
+/-- No day has an upper chamber: article 70 of the Constitution of 1976, as printed since 1992, and
+then article 103 of the Constitution of 2019 give the Assembly alone the power to make laws. -/
 theorem the_upper_chamber :
-    (cell.standard first).2.value?.map (·.upper) = some (.undetermined [former]) ∧
-    (cell.standard before1996).2.value?.map (·.upper) = some (.undetermined [former]) ∧
-    (cell.standard rules).2.value?.map (·.upper) =
+    (cell.standard first).2.value?.map (·.upper) =
       some (.notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
-        legislative power, and has a single chamber, made up of deputies." [r2]) ∧
+        legislative power, and has a single chamber, made up of deputies." [k70, k71]) ∧
+    (cell.standard map).2.value?.map (·.upper) =
+      (cell.standard first).2.value?.map (·.upper) ∧
     (cell.standard before2019).2.value?.map (·.upper) =
-      (cell.standard rules).2.value?.map (·.upper) ∧
+      (cell.standard first).2.value?.map (·.upper) ∧
     (cell.standard constitution).2.value?.map (·.upper) =
       some (.notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
         legislative power, and has a single chamber, made up of deputies." [c103, c104]) ∧
@@ -92,10 +95,11 @@ theorem the_upper_chamber :
 
 /-- What stands in the way of the standard answer in each version. No point is left to a person. -/
 theorem the_blockers_of_the_standard_answer :
-    blockersOf (cell.standard first).2 = [divisions, population, former] ∧
-    blockersOf (cell.standard rules).2 = [divisions, population] ∧
-    blockersOf (cell.standard eve).2 = [divisions, population] ∧
-    blockersOf (cell.standard law).2 = [municipalities, inhabitants] ∧
+    blockersOf (cell.standard first).2 = [divisions, population] ∧
+    blockersOf (cell.standard before2010).2 = [divisions, population] ∧
+    blockersOf (cell.standard map).2 = [divisions2010, fullEffect, population] ∧
+    blockersOf (cell.standard eve).2 = [divisions2010, fullEffect, population] ∧
+    blockersOf (cell.standard law).2 = [municipalities, fullEffect, inhabitants] ∧
     humanPoints (cell.standard first).2 = [] ∧
     humanPoints (cell.standard day2026).2 = [] := by
   and_intros <;> rfl
@@ -123,15 +127,19 @@ theorem a_vacant_seat_under_ley_72 :
       some (some
         [{ seats := .undetermined [divisions, population, filled], selection := .direct },
           { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) ∧
-    (cell.fire rules { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
-    lower rules { assembly := .ordinary, college := true } =
+    (cell.fire before2010 { assembly := .ordinary, college := true }).2 =
+      (cell.fire first { assembly := .ordinary, college := true }).2 ∧
+    (cell.fire map { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
+    lower map { assembly := .ordinary, college := true } =
       some (some
-        [{ seats := .undetermined [divisions, population, filled], selection := .direct },
+        [{ seats := .undetermined [divisions2010, fullEffect, population, filled]
+           selection := .direct },
           { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) ∧
     (cell.fire eve { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
     lower eve { assembly := .ordinary, college := true } =
       some (some
-        [{ seats := .undetermined [divisions, population, filled], selection := .direct },
+        [{ seats := .undetermined [divisions2010, fullEffect, population, filled]
+           selection := .direct },
           { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) := by
   and_intros <;> rfl
 
@@ -140,25 +148,29 @@ theorem a_vacant_seat_under_ley_127 :
     (cell.fire law { assembly := .ordinary, college := true }).1 = "vacant-seat" ∧
     lower law { assembly := .ordinary, college := true } =
       some (some
-        [{ seats := .undetermined [municipalities, inhabitants, filled], selection := .direct },
+        [{ seats := .undetermined [municipalities, fullEffect, inhabitants, filled]
+           selection := .direct },
           { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) ∧
     (cell.fire day2026 { assembly := .ordinary, college := true }).2 =
       (cell.fire law { assembly := .ordinary, college := true }).2 := by
   and_intros <;> rfl
 
 /-- The deputies in office when Ley 72/1992 came into force: who elected them waits for the law
-before it, whether or not a seat has been filled since. -/
+before it, whether or not a seat has been filled since. There was no other chamber. -/
 theorem the_deputies_in_office_in_1992 :
     cell.fire first { assembly := .sitting, college := false } =
       ("deputies-in-office",
-        .determined { lower := .undetermined [earlier], upper := .undetermined [former] }
-          [et2, efinal]) ∧
-    cell.fire before1996 { assembly := .sitting, college := true } =
+        .determined
+          { lower := .undetermined [earlier]
+            upper := .notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
+              legislative power, and has a single chamber, made up of deputies." [k70, k71] }
+          [et2, efinal, k70, k71]) ∧
+    blockersOf (cell.fire first { assembly := .sitting, college := false }).2 = [earlier] ∧
+    cell.fire before2010 { assembly := .sitting, college := true } =
       cell.fire first { assembly := .sitting, college := false } ∧
-    (cell.fire rules { assembly := .sitting, college := false }).1 = "deputies-in-office" ∧
-    blockersOf (cell.fire rules { assembly := .sitting, college := false }).2 = [earlier] ∧
+    (cell.fire map { assembly := .sitting, college := false }).1 = "deputies-in-office" ∧
     cell.fire before2019 { assembly := .sitting, college := true } =
-      cell.fire rules { assembly := .sitting, college := false } := by
+      cell.fire first { assembly := .sitting, college := false } := by
   and_intros <;> rfl
 
 /-- The IX Legislatura has the standard answer until 12 July 2019. From 13 July 2019 its deputies
@@ -170,8 +182,8 @@ theorem the_ninth_legislature :
     (cell.fire law { assembly := .ninth, college := false }).1 = "ninth-legislature" ∧
     (cell.fire law { assembly := .ninth, college := false }).2.value?.map (·.lower) =
       some (.determined
-        [{ seats := .undetermined [divisions, population], selection := .direct }]
-        [c104, special]) := by
+        [{ seats := .undetermined [divisions2010, fullEffect, population], selection := .direct }]
+        [c104, special, n1, nt1]) := by
   and_intros <;> rfl
 
 /-- A vacant seat of the IX Legislatura that the municipal delegates fill: `vacant-seat` until 12
@@ -181,7 +193,8 @@ theorem a_vacant_seat_in_the_ninth_legislature :
     (cell.fire law { assembly := .ninth, college := true }).1 = "ninth-legislature" ∧
     lower law { assembly := .ninth, college := true } =
       some (some
-        [{ seats := .undetermined [divisions, population, filled], selection := .direct },
+        [{ seats := .undetermined [divisions2010, fullEffect, population, filled]
+           selection := .direct },
           { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) := by
   and_intros <;> rfl
 
