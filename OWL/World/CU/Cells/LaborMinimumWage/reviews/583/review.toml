@@ -308,10 +308,10 @@ language = "es"
 case = "r583_first_day_no_figure"
 statement = "(cell.standard { year := 2014, month := 6, day := 18 }).2.isDetermined = false ∧ (cell.standard { year := 2014, month := 6, day := 18 }).2.stops.any (fun b => b.isOpen) = true"
 reason = "The mirror now holds Resolution 11 of 2005, whose item Primero sets 225 pesos a month, so the cell gives an amount from 18 June 2014."
-pull_request = 0
+pull_request = 695
 
 [[superseded]]
 case = "r583_2019_no_figure"
 statement = "(cell.standard { year := 2019, month := 1, day := 1 }).2.isDetermined = false ∧ (cell.standard { year := 2019, month := 1, day := 1 }).2.stops.any (fun b => b.isOpen) = true"
 reason = "The mirror now holds Resolution 11 of 2005, whose item Primero sets 225 pesos a month, so the cell gives an amount in January 2019."
-pull_request = 0
+pull_request = 695
