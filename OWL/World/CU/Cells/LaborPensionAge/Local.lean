@@ -62,8 +62,35 @@ inductive Standing where
   /-- A worker who lives in Cuba and contracts individually to work abroad, in the special scheme.
   Who the general scheme protects is `common`. -/
   | contractor
-  /-- A person whom a special scheme protects whose legislation the text mirror does not hold: the
-  military, a combatant of the Ministry of the Interior or an athlete. -/
+  /-- A member of the military, a «militar» of the Fuerzas Armadas Revolucionarias, whose career is
+  active service without a break, and who leaves it by choice or with twenty-five years of it. -/
+  | military
+  /-- A member of the military whom the service discharges for reasons beyond their will, by its
+  regulation. `careerStart` is then the age at which the active service started. -/
+  | militaryDischarged
+  /-- Such a person who leaves while serving as a pilot or in the crew of a submarine, or who had
+  twenty years there and was moved for age or health. -/
+  | militaryPilot
+  /-- A member of the military with work as a civilian in the career, who has from fifteen to
+  twenty-four years of active service when the career reaches thirty, and leaves by choice. -/
+  | militaryCombined
+  /-- A «combatiente», who serves in the Ministry of the Interior, whose career is active service
+  without a break. -/
+  | interior
+  /-- Such a person whose service ends for a cause of article 16, item 2, of Decreto-Ley 40/2021:
+  health, fewer posts, lack of ability or the needs of the service. `careerStart` is then the age at
+  which the active service started. -/
+  | interiorDischarged
+  /-- A «combatiente» with work as a civilian in the career, who has from fifteen to twenty-four
+  years of active service when the career reaches thirty, and does not leave for those causes. -/
+  | interiorCombined
+  /-- An athlete, an «atleta activo categorizado», with the years as one that article 5 of
+  Decreto-Ley 27/2020 asks for the sport. An athlete with fewer is `common`. -/
+  | athlete
+  /-- A combatant of the Guerra de Liberación or of the Lucha Clandestina, before 1959. -/
+  | warCombatant
+  /-- A person in a special scheme that has no value here and whose legislation the text mirror
+  does not hold, if there is one. -/
   | specialScheme
   /-- A person insured under the Ley No. 1165 of 1964, on professionals, which the Ley No. 105
   keeps in force. -/
