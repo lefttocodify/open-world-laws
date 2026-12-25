@@ -22,8 +22,9 @@ the steps of a commission and of the council to a proposal to elect or to revoke
 1 February 2022 the Ley No. 146/2021 has the Minister of the armed forces heard before the proposal
 of the Vice-President who heads the military courts and of the magistrates of the Sala de lo
 Militar, and has the court and the ministry set the seats of that chamber together. What part the
-ministry has in a removal is left to a person until 12 June 2022; from the next day the regulation
-of that law makes it a hearing.
+ministry has in a removal is left to a person until 12 June 2022. From the next day the regulation
+of that law makes it a hearing, and leaves open whether these judges may still be revoked for a
+loss of capacity.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryApexCourt
@@ -1030,6 +1031,14 @@ def q65 : Cite :=
     quote := "Todas las propuestas son evaluadas, previamente, por las comisiones de cuadros \
       que corresponda; su tramitación se lleva a cabo por la Dirección de Tribunales Militares." }
 
+/-- Reglamento of the Ley No. 146/2021, article 79: a discharge for a notable loss of capacity. -/
+def q79 : Cite :=
+  { source := "CU", provision := "goc-2022-652-o60/articulo-79"
+    version := "2022-06-13", language := "es"
+    quote := "promueve el licenciamiento, por interés de la institución, de los magistrados y \
+      jueces profesionales que, no obstante su voluntad de permanecer en los tribunales \
+      militares, reflejen una pérdida notable de sus capacidades" }
+
 /-- Reglamento of the Ley No. 146, Acuerdo No. 426/2022, article 128: the body that elects is heard
 before a definitive demotion. -/
 def q128 : Cite :=
@@ -1124,6 +1133,28 @@ def coordination : Blocker :=
     only kept informed, and the steps are those of the Ley No. 140/2021 and its Reglamento, to \
     which article 99.3 sends. The body that elects revokes on every reading, by article 155 of \
     the Constitution."
+
+/-- Whether a loss of capacity is still a ground to revoke the judges of the military chamber. -/
+def capacity : Blocker :=
+  .human q79 "una pérdida notable de sus capacidades"
+    "Whether the Consejo de Gobierno of the Tribunal Supremo Popular may still promote, from 13 \
+    June 2022, the revocation of the vice-president who heads the Dirección de Tribunales \
+    Militares, or of a magistrate of the Sala de lo Militar, for a notable loss of capacity. \
+    Article 77.1 of the Ley No. 140/2021 lets it promote a revocation or a retirement for that \
+    cause, once the trade union is heard, and article 9 of the Ley No. 146/2021 applies that law \
+    in all that is not opposed to its own rules and regulation. Article 79 of the regulation has \
+    the council promote, for the same cause, a discharge from the service. On one reading that \
+    is the rule of these judges for this cause, and it takes the place of article 77. On the \
+    other it takes the place of the retirement alone, as article 107 of the Reglamento of the \
+    Ley No. 140 rules the retirement in almost the same words, beside the revocation that the \
+    law keeps for that cause. The other ways are not in doubt. The body that elects, which is \
+    the National Assembly or the Consejo de Estado, may revoke for a cause of the law by the \
+    vote of more than half: on its own initiative, after hearing the court's President, or at \
+    the request of that President, once the ministry of the armed forces is heard and the \
+    Consejo de Gobierno has voted. That council may also order the definitive demotion of a \
+    magistrate, after hearing the body that elects and the ministry. In a proceeding begun in \
+    January 2022 the demotion follows the Ley No. 140, without the ministry, and in one begun \
+    before that year there is none."
 
 /-- Which law governs a revocation of one of them begun in January 2022. -/
 def januaryRevocation : Blocker :=
@@ -1359,10 +1390,6 @@ def boardExamines : Step := .examination (.other "tribunal examinador")
 def ministerHeard : Step :=
   .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias")
 
-/-- The ministry of the armed forces is heard before the Governing Council decides. -/
-def ministryHeard : Step :=
-  .consultation (.other "Ministerio de las Fuerzas Armadas Revolucionarias")
-
 /-- The commission of the court evaluates or is heard. -/
 def commissionHeard : Step :=
   .consultation (.other "Comisión de Cuadros del Tribunal Supremo Popular")
@@ -1402,41 +1429,6 @@ def viceRemovals2022 : List Removal :=
    .forCause [chiefMoves, councilVote], .forCause [chiefHeard, councilVote],
    .forCause [unionHeard, courtMoves, assemblyVote2020],
    .forCause [unionHeard, courtMoves, councilVote]]
-
-/-- The ways to revoke the vice-president who heads the military courts, or a magistrate of the Sala
-de lo Militar, from 13 June 2022. -/
-def militaryRevocations : List Removal :=
-  [.forCause [chiefHeard, assemblyVote2020],
-   .forCause [ministryHeard, courtVote, chiefMoves, assemblyVote2020],
-   .forCause [unionHeard, ministryHeard, courtVote, chiefMoves, assemblyVote2020],
-   .forCause [chiefHeard, councilVote],
-   .forCause [ministryHeard, courtVote, chiefMoves, councilVote],
-   .forCause [unionHeard, ministryHeard, courtVote, chiefMoves, councilVote]]
-
-/-- The ways to remove a magistrate of that chamber: the same, and the definitive demotion. -/
-def militaryRemovals : List Removal :=
-  [.forCause [chiefHeard, assemblyVote2020],
-   .forCause [ministryHeard, courtVote, chiefMoves, assemblyVote2020],
-   .forCause [unionHeard, ministryHeard, courtVote, chiefMoves, assemblyVote2020],
-   .forCause [chiefHeard, councilVote],
-   .forCause [ministryHeard, courtVote, chiefMoves, councilVote],
-   .forCause [unionHeard, ministryHeard, courtVote, chiefMoves, councilVote],
-   .forCause [chiefMoves, .consultation .legislature, ministryHeard, courtVote],
-   .forCause [chiefMoves, .consultation (.other "Consejo de Estado"), ministryHeard, courtVote]]
-
-/-- The same where a disciplinary proceeding began in January 2022: its demotion follows the Ley
-140, and the commission is heard on the President of the chamber. -/
-def januaryRemovals : List Removal :=
-  [.forCause [chiefHeard, assemblyVote2020],
-   .forCause [ministryHeard, courtVote, chiefMoves, assemblyVote2020],
-   .forCause [unionHeard, ministryHeard, courtVote, chiefMoves, assemblyVote2020],
-   .forCause [chiefHeard, councilVote],
-   .forCause [ministryHeard, courtVote, chiefMoves, councilVote],
-   .forCause [unionHeard, ministryHeard, courtVote, chiefMoves, councilVote],
-   .forCause [commissionHeard, chiefMoves, .consultation .legislature, courtVote],
-   .forCause [commissionHeard, chiefMoves, .consultation (.other "Consejo de Estado"), courtVote],
-   .forCause [chiefMoves, .consultation .legislature, courtVote],
-   .forCause [chiefMoves, .consultation (.other "Consejo de Estado"), courtVote]]
 
 /-- The ways to remove a chamber or section president or another magistrate since the Ley 140/2021:
 those for a Vice-President, and the definitive demotion. -/
@@ -2733,12 +2725,9 @@ def militaryVice426 : Local → Route :=
                 [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, n308, n262, n21,
                  n22, n108, c110quorum, gtrans]
               else if l.began == .januaryRevocation then
-                .undetermined [januaryRevocation]
+                .undetermined [januaryRevocation, capacity]
               else
-                .determined militaryRevocations
-                [c109revoke, c122, c123, c150, c155, t120causes, t120, t120hears, t77, t77hears,
-                 n21, n22, n108, c110quorum, n308, n262, t28, g23, g28, g180, b98, b99, q130,
-                 q130asks, q131] } }
+                .undetermined [capacity] } }
 
 /-- The magistrates of the Sala de lo Militar and its President, since 13 June 2022. -/
 def militaryJudges426 : Local → Route :=
@@ -2766,22 +2755,9 @@ def militaryJudges426 : Local → Route :=
           remove := if l.began == .military then
                 .undetermined [militaryRemoval2003, militaryRules]
               else if l.began == .januaryRevocation then
-                .undetermined [januaryRevocation]
-              else if l.began == .proceeding then
-                .determined militaryRevocations
-                [c109revoke, c122, c123, c150, c155, t120causes, t120, t120hears, t77, t77hears,
-                 n21, n22, n108, c110quorum, n308, n262, t28, g23, g28, g180, b98, b99, q130,
-                 q130asks, q131, btrans, t2transitional, t121, t58, l74, l56, gtrans]
-              else if l.began == .januaryProceeding then
-                .determined januaryRemovals
-                [c109revoke, c122, c123, c150, c155, t120causes, t120, t120hears, t77, t77hears,
-                 n21, n22, n108, c110quorum, n308, n262, t28, g23, g28, g180, b98, b99, q130,
-                 q130asks, q131, btrans, t105, t110, t111, t112, g166, g172, g176]
+                .undetermined [januaryRevocation, capacity]
               else
-                .determined militaryRemovals
-                [c109revoke, c122, c123, c150, c155, t120causes, t120, t120hears, t77, t77hears,
-                 n21, n22, n108, c110quorum, n308, n262, t28, g23, g28, g180, b98, b99, q130,
-                 q130asks, q131, b90, q128] } }
+                .undetermined [capacity] } }
 
 /-- The bench since 13 June 2022. -/
 def bench426 : Local → List Route :=
@@ -3749,7 +3725,7 @@ def council426 : Exception Local Answer :=
        t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142,
        t142own, c120, c122report, n188, n308report, g23, g28, g90, g166, g172, g176, g180, g78,
        b23head, b23, b24, b24seats, b55, b61, b62, b62judges, b104, b105, b106, b110, b110own,
-       btrans, b3trans, b90, b98, b99, q64, q65, q128, q130, q130asks, q131]
+       btrans, b3trans, b90, b98, b99, q64, q65, q79, q128, q130, q130asks, q131]
     applies := fun _ l => l.elector == .council && l.began == .current
     outcome := fun _ l =>
       .determined
@@ -3760,7 +3736,8 @@ def council426 : Exception Local Answer :=
              t78, t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127,
              t128, t142, t142own, c120, c122report, n188, n308report, g23, g28, g90, g166, g172,
              g176, g180, g78, b23head, b23, b24, b24seats, b55, b61, b62, b62judges, b104, b105,
-             b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q128, q130, q130asks,
+             b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79, q128, q130,
+             q130asks,
              q131] }
         [t68direct, t3transitional, c109president, c109judges, c109revoke, c110quorum, c122,
          c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28,
@@ -3768,7 +3745,7 @@ def council426 : Exception Local Answer :=
          t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128,
          t142, t142own, c120, c122report, n188, n308report, g23, g28, g90, g166, g172, g176, g180,
          g78, b23head, b23, b24, b24seats, b55, b61, b62, b62judges, b104, b105, b106, b110,
-         b110own, btrans, b3trans, b90, b98, b99, q64, q65, q128, q130, q130asks, q131] }
+         b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79, q128, q130, q130asks, q131] }
 
 /-- A revocation begun under an earlier law, since 13 June 2022. -/
 def revocation426 : Exception Local Answer :=
@@ -3779,7 +3756,8 @@ def revocation426 : Exception Local Answer :=
        t68, t69, t29approves, t29posts, t32, t35, t78, t79president, t79judges, t79magistrate,
        t126, t127, t128, c120, c122report, n188, n308report, l12, l1special, l67, g90, gtrans,
        l67causes, l67hears, g78, b23head, b23, b24, b24seats, b55, b61, b62, b62judges, b104, b105,
-       b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q128, q130, q130asks, q131]
+       b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79, q128, q130, q130asks,
+       q131]
     applies := fun _ l => (l.began == .revocation || l.began == .military
         || l.began == .januaryRevocation)
       && !(l.elector == .exceptional)
@@ -3792,13 +3770,14 @@ def revocation426 : Exception Local Answer :=
              t79magistrate, t126, t127, t128, c120, c122report, n188, n308report, l12, l1special,
              l67, g90, gtrans, l67causes, l67hears, g78, b23head, b23, b24, b24seats, b55, b61,
              b62, b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64,
-             q65, q128, q130, q130asks, q131] }
+             q65, q79, q128, q130, q130asks, q131] }
         [t68direct, t3transitional, c109president, c109judges, c109revoke, c110quorum, c122,
          c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28,
          t68, t69, t29approves, t29posts, t32, t35, t78, t79president, t79judges, t79magistrate,
          t126, t127, t128, c120, c122report, n188, n308report, l12, l1special, l67, g90, gtrans,
          l67causes, l67hears, g78, b23head, b23, b24, b24seats, b55, b61, b62, b62judges, b104,
-         b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q128, q130, q130asks,
+         b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79, q128, q130,
+         q130asks,
          q131] }
 
 /-- A disciplinary proceeding begun under an earlier law, since 13 June 2022. -/
@@ -3811,7 +3790,8 @@ def proceeding426 : Exception Local Answer :=
        t29approves, t29posts, t32, t35, t78, t79president, t79judges, t79magistrate, t120causes,
        t120, t120hears, t126, t127, t128, t142, t142own, c120, c122report, n188, n308report, g23,
        g28, g90, g166, g172, g176, g180, gtrans, g78, b23head, b23, b24, b24seats, b55, b61, b62,
-       b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q128,
+       b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79,
+       q128,
        q130, q130asks, q131]
     applies := fun _ l => (l.began == .proceeding || l.began == .januaryProceeding)
       && !(l.elector == .exceptional)
@@ -3825,7 +3805,7 @@ def proceeding426 : Exception Local Answer :=
              t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own, c120,
              c122report, n188, n308report, g23, g28, g90, g166, g172, g176, g180, gtrans, g78,
              b23head, b23, b24, b24seats, b55, b61, b62, b62judges, b104, b105, b106, b110,
-             b110own, btrans, b3trans, b90, b98, b99, q64, q65, q128, q130, q130asks, q131] }
+             b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79, q128, q130, q130asks, q131] }
         [t2transitional, t121, t58, l74, l56, t68direct, t3transitional, c109president, c109judges,
          c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, n21,
          n22, n108, n262, n308, t27, t28, t68, t69, t77, t77hears, t105, t110, t111, t112,
@@ -3856,14 +3836,14 @@ def direct426 : Exception Local Answer :=
              t78, t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127,
              t128, t142, t142own, g23, g28, g90, g166, g172, g176, g180, g78, b23head, b23, b24,
              b24seats, b55, b61, b62, b62judges, b104, b105, b106, b110, b110own, btrans, b3trans,
-             b90, b98, b99, q64, q65, q128, q130, q130asks, q131] }
+             b90, b98, b99, q64, q65, q79, q128, q130, q130asks, q131] }
         [t68direct, t3transitional, c109president, c109judges, c109revoke, c110quorum, c122,
          c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28,
          t68, t69, t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78,
          t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128,
          t142, t142own, g23, g28, g90, g166, g172, g176, g180, g78, b23head, b23, b24, b24seats,
          b55, b61, b62, b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99,
-         q64, q65, q128, q130, q130asks, q131] }
+         q64, q65, q79, q128, q130, q130asks, q131] }
 
 /-- A lay judge in office when the law of the day began, since 13 June 2022. -/
 def heldOver426 : Exception Local Answer :=
@@ -3874,7 +3854,8 @@ def heldOver426 : Exception Local Answer :=
        t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78, t79president,
        t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own, g23,
        g28, g90, g166, g172, g176, g180, g78, b23head, b23, b24, b24seats, b55, b61, b62,
-       b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q128,
+       b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79,
+       q128,
        q130, q130asks, q131]
     applies := fun _ l => l.lay == .heldOver && l.elector == .assembly
       && !(l.entry == .direct) && l.began == .current
@@ -3887,7 +3868,7 @@ def heldOver426 : Exception Local Answer :=
              t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128,
              t142, t142own, g23, g28, g90, g166, g172, g176, g180, g78, b23head, b23, b24,
              b24seats, b55, b61, b62, b62judges, b104, b105, b106, b110, b110own, btrans, b3trans,
-             b90, b98, b99, q64, q65, q128, q130, q130asks, q131] }
+             b90, b98, b99, q64, q65, q79, q128, q130, q130asks, q131] }
         [t3transitional, c109president, c109judges, c109revoke, c110quorum, c122, c122only, c123,
          c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28, t68, t69, t77,
          t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78, t79president,
@@ -4151,7 +4132,7 @@ def sinceMilitaryRules : Rule Local Answer :=
                  t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127,
                  t128, t142, t142own, g23, g28, g90, g166, g172, g176, g180, g78, b23head, b23,
                  b24, b24seats, b55, b61, b62, b62judges, b104, b105, b106, b110, b110own, btrans,
-                 b3trans, b90, b98, b99, q64, q65, q128, q130, q130asks, q131] }
+                 b3trans, b90, b98, b99, q64, q65, q79, q128, q130, q130asks, q131] }
             [c109president, c109judges, c109revoke, c110quorum, c122, c122only, c123, c125, c128,
              c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28, t68, t69, t77, t77hears,
              t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78, t79president, t79judges,
