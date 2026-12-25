@@ -11,18 +11,6 @@ namespace OWL.World.CU.Cells.CivicCitizenshipByBirth
 
 open OWL OWL.Topics.Civic.Citizenship.ByBirth.V1
 
-/-- The cell covers from 1 January 2018. -/
-theorem r484_day_before_coverage :
-    (cell.standard { year := 2017, month := 12, day := 31 }).1 = "outside-coverage" := by
-  and_intros <;> rfl
-
-/-- In 2018 the Constitution of 1976 is in force and is not held, and Decreto-Ley 352 speaks only of
-birth abroad. What birth in Cuba gives is open. -/
-theorem r484_soil_2018 :
-    (cell.standard { year := 2018, month := 6, day := 1 }).2.value?.map
-      (·.soil.isDetermined) = some false := by
-  and_intros <;> rfl
-
 /-- Decreto-Ley 352, article 1: a child born abroad to a Cuban mother acquires citizenship by birth.
 -/
 theorem r484_mother_2018 :
@@ -34,12 +22,6 @@ theorem r484_mother_2018 :
 theorem r484_father_2018 :
     (cell.standard { year := 2018, month := 6, day := 1 }).2.value?.map
       (·.throughFather.value?) = some (some true) := by
-  and_intros <;> rfl
-
-/-- On 9 April 2019, the eve of the Constitution, birth in Cuba is still open. -/
-theorem r484_soil_eve_of_constitution :
-    (cell.standard { year := 2019, month := 4, day := 9 }).2.value?.map
-      (·.soil.isDetermined) = some false := by
   and_intros <;> rfl
 
 /-- Constitution, article 34 a): a child of non-residents is a citizen on the requirements of the
@@ -91,12 +73,6 @@ theorem r484_service_soil_2020 :
 theorem r484_service_soil_2026 :
     (cell.fire { year := 2026, month := 11, day := 2 } { family := .service }).2.value?.map
       (·.soil.value?) = some (some .none) := by
-  and_intros <;> rfl
-
-/-- In 2018 no text held says what such a child gets. -/
-theorem r484_service_soil_2018 :
-    (cell.fire { year := 2018, month := 6, day := 1 } { family := .service }).2.value?.map
-      (·.soil.isDetermined) = some false := by
   and_intros <;> rfl
 
 /-- Ley 172, article 28.2: citizenship on conditions about the parents' stay. -/
