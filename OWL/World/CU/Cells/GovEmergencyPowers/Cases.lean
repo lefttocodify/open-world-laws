@@ -96,15 +96,16 @@ theorem day_before_coverage_is_a_gap :
     isPartial (cell.standard { year := 1995, month := 2, day := 23 }).2 = true := by
   and_intros <;> rfl
 
-/-- On the first day of the Ley No. 75, the President of the Consejo de Estado declares the state
-of emergency and extends it, with no longest time and no limit on extensions. -/
+/-- On the first day of the Ley No. 75, the President of the Consejo de Estado, who is the head of
+state by the Constitution of 1976, declares the state of emergency and extends it, with no longest
+time and no limit on extensions. -/
 theorem council_president_declares_from_the_first_day :
     (cell.standard firstDay).1 = "state-of-emergency" ∧
     ((cell.standard firstDay).2.value?.map (·.declare)) =
-      some (.determined [.decision (.other "Presidente del Consejo de Estado")] [l21]) ∧
+      some (.determined [.decision .headOfState] [l21, e67, e74]) ∧
     ((cell.standard firstDay).2.value?.map (·.lasts)) = some (.noRule searches1995 [l21]) ∧
     ((cell.standard firstDay).2.value?.map (·.renew)) =
-      some (.determined [.decision (.other "Presidente del Consejo de Estado")] [l23]) ∧
+      some (.determined [.decision .headOfState] [l23, e74]) ∧
     ((cell.standard firstDay).2.value?.map (·.longest)) = some (.determined none [l23]) := by
   and_intros <;> rfl
 
@@ -112,11 +113,11 @@ theorem council_president_declares_from_the_first_day :
 theorem council_president_declares_until_2019 :
     (cell.standard lastBefore2019).1 = "state-of-emergency" ∧
     ((cell.standard lastBefore2019).2.value?.map (·.declare)) =
-      some (.determined [.decision (.other "Presidente del Consejo de Estado")] [l21]) ∧
+      some (.determined [.decision .headOfState] [l21, e67, e74]) ∧
     ((cell.standard lastBefore2019).2.value?.map (·.lasts)) =
       some (.noRule searches1995 [l21]) ∧
     ((cell.standard lastBefore2019).2.value?.map (·.renew)) =
-      some (.determined [.decision (.other "Presidente del Consejo de Estado")] [l23]) ∧
+      some (.determined [.decision .headOfState] [l23, e74]) ∧
     ((cell.standard lastBefore2019).2.value?.map (·.longest)) = some (.determined none [l23]) := by
   and_intros <;> rfl
 
@@ -135,14 +136,15 @@ theorem six_headings_of_rights_until_2019 :
   and_intros <;> rfl
 
 /-- Until the Constitution of 2019 the Consejo de Estado, and not its President, decrees a general
-mobilisation. No text sets its length or speaks of an extension, and the rights are the same. -/
+mobilisation, by the majority of its members. No text sets its length or speaks of an extension, and
+the rights are the same. -/
 theorem council_of_state_decrees_a_mobilisation_until_2019 :
     (cell.fire firstDay mobilised).1 = "general-mobilisation" ∧
     (cell.fire lastBefore2019 mobilised).1 = "general-mobilisation" ∧
     ((cell.fire firstDay mobilised).2.value?.map (·.declare)) =
-      some (.determined [.decision (.other "Consejo de Estado")] [l18]) ∧
+      some (.determined [.vote (.other "Consejo de Estado") [halfOfMembers]] [l18, e90, e91]) ∧
     ((cell.fire lastBefore2019 mobilised).2.value?.map (·.declare)) =
-      some (.determined [.decision (.other "Consejo de Estado")] [l18]) ∧
+      some (.determined [.vote (.other "Consejo de Estado") [halfOfMembers]] [l18, e90, e91]) ∧
     ((cell.fire lastBefore2019 mobilised).2.value?.map (·.lasts)) =
       some (.noRule searches1995 [l18, l19]) ∧
     ((cell.fire lastBefore2019 mobilised).2.value?.map (·.renew)) =
