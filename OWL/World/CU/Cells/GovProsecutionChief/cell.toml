@@ -3,6 +3,6 @@ schema = "cell-toml/1"
 id = "CU:gov.prosecution.chief"
 topic = "gov.prosecution.chief"
 topic_version = 1
-covers_from = "1998-01-01"
+covers_from = "1977-08-12"
 languages = ["es"]
 needs = []
