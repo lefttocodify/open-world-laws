@@ -13,8 +13,14 @@ those laws: Ley 72/1992 and then, from 13 July 2019, Ley 127/2019 on elections; 
 Decreto-Ley 195/1999 and then, from 1 January 2022, Ley 140/2021 on the courts; and, from 16 January
 2020, Ley 132/2019 on the municipal assemblies. None requires a belief. The Labour Codes, Ley
 116/2013 and, from 25 September 2026, Ley 189/2026, bar discrimination for religious belief in
-employment, and whether they reach every public office is left to a person too. The earlier rules on
-the municipal assemblies and the specific legislation on designated officials are not in the mirror.
+employment, and whether they reach every public office is left to a person too.
+
+The rules on cuadros, who hold the posts of direction, and on designated officials are
+Decretos-Leyes 196 and 197 of 1999, then Decreto-Ley 13/2020 with Decreto Presidencial 208/2021
+from 17 June 2021, and Decreto-Ley 67/2022 from 27 March 2023. None requires a religion. From 2021
+a cuadro has to be identified with the ideology of the Revolution, which the Decreto Presidencial
+explains by political ideas. Those rules let other rules add requirements, and these are not in the
+mirror. Neither are the earlier rules on the municipal assemblies.
 -/
 
 namespace OWL.World.CU.Cells.GovStateReligion
@@ -216,13 +222,76 @@ def n316 : Cite :=
     quote := "Establecer requisitos con aspectos discriminatorios en las convocatorias a cargos \
       vacantes;" }
 
+/-- Decreto-Ley 196/1999, on cuadros until 16 June 2021, article 12, opening words: the general
+requirements for a cuadro, which its items a) to g) give. -/
+def b12 : Cite :=
+  { source := "CU", provision := "go-1999-ex4-decreto-ley-196/articulo-12", version := "2000-04-15"
+    language := "es"
+    quote := "Los requisitos generales que necesitan cumplir los cuadros, para ocupar cualquier \
+      cargo son:" }
+
+/-- Decreto-Ley 197/1999, on designated managers and officials until 26 March 2023, article 7,
+opening words: the least general requirements for their posts, which its items a) to f) give. -/
+def d7 : Cite :=
+  { source := "CU", provision := "go-1999-ex4-decreto-ley-197/articulo-7", version := "2000-04-15"
+    language := "es"
+    quote := "Los requisitos o condiciones generales mínimos para ocupar y permanecer en los \
+      cargos de dirigentes y de funcionarios son:" }
+
+/-- Decreto-Ley 13/2020, on cuadros, article 18, opening words: the general requirements for a
+cuadro, which its items a) to j) give. -/
+def c18 : Cite :=
+  { source := "CU", provision := "goc-2021-279-o30/articulo-18", version := "2021-06-17"
+    language := "es"
+    quote := "Los requisitos generales que necesitan cumplir los cuadros para desempeñar los \
+      cargos son:" }
+
+/-- Decreto-Ley 13/2020, article 18 a): to be identified with the ideology of the Revolution. -/
+def c18ideology : Cite :=
+  { source := "CU", provision := "goc-2021-279-o30/articulo-18", version := "2021-06-17"
+    language := "es"
+    quote := "a) Estar identificado con la ideología y los principios éticos de la Revolución \
+      cubana, y actuar con modestia, sencillez, transparencia, honradez y la debida discreción;" }
+
+/-- Decreto-Ley 13/2020, article 18.1, opening words, in the wording that Decreto-Ley 58/2021 gave
+it: the same requirements. -/
+def c18since2022 : Cite :=
+  { source := "CU", provision := "goc-2021-279-o30/articulo-18", version := "2022-01-22"
+    language := "es"
+    quote := "Los requisitos generales que necesitan cumplir los cuadros para desempeñar los \
+      cargos son:" }
+
+/-- Decreto-Ley 13/2020, article 18.1 a), in the wording that Decreto-Ley 58/2021 gave it: the same
+words on the ideology of the Revolution. -/
+def c18ideologySince2022 : Cite :=
+  { source := "CU", provision := "goc-2021-279-o30/articulo-18", version := "2022-01-22"
+    language := "es"
+    quote := "a) Estar identificado con la ideología y los principios éticos de la Revolución \
+      cubana, y actuar con modestia, sencillez, transparencia, honradez y la debida discreción;" }
+
+/-- Decreto Presidencial 208/2021, the Reglamento of Decreto-Ley 13, article 21 a): what the
+requirement on the ideology of the Revolution covers. -/
+def g21 : Cite :=
+  { source := "CU", provision := "goc-2021-280-o30/articulo-21", version := "2021-06-17"
+    language := "es"
+    quote := "Contempla asumir conductas patrióticas y acorde con el conjunto de ideas políticas \
+      que caracterizan a nuestra Revolución;" }
+
+/-- Decreto-Ley 67/2022, on officials and other designated workers, article 7.1, opening words: what
+they need beyond the fitness that the Labour Code asks for, which its items a) to c) give. -/
+def f7 : Cite :=
+  { source := "CU", provision := "goc-2022-1166-o133/articulo-7", version := "2023-03-27"
+    language := "es"
+    quote := "Los funcionarios y trabajadores designados, en adición a los requisitos de \
+      idoneidad demostrada establecidos en el Código de Trabajo, deben poseer los siguientes:" }
+
 /-- Where a requirement of a belief for an office was searched for, and for what. -/
 abbrev searches : List String :=
-  ["text mirror, CU at a77d86f, every provision of its sixty-one norms: relig, creencia, confesi, \
-    iglesia, católic, culto, laic, Dios, fe, profes, juram, jura, promet",
-   "text mirror, CU at a77d86f, every provision of the twenty-four norms on public offices, the \
+  ["text mirror, CU at 4ed072f, every provision of its eighty-six norms: relig, creencia, \
+    confesi, iglesia, católic, culto, laic, Dios, fe, profes, juram, jura, promet",
+   "text mirror, CU at 4ed072f, every provision of the thirty-one norms on public offices, the \
     courts and defence that the notes list, and of Ley 116/2013 and Ley 189/2026: cargo, requisit, \
-    se requiere, discrimina, ideolog, conciencia"]
+    se requiere, discrimina, ideolog, ideológ, conciencia"]
 
 /-- Whether the Constitution forbids an office to require a belief. -/
 def forbidden : Blocker :=
@@ -248,14 +317,48 @@ def labour2026 : Blocker :=
       designated and elected posts are taken up to their specific legislation, and applies the \
       Code to them only where it is not opposed to that."
 
-/-- The specific legislation on designated officials, which the text mirror does not hold. -/
-def officials : Blocker :=
-  .gap "the specific legislation to which article 5 of each Labour Code, Ley 116/2013 and Ley \
-    189/2026, leaves how designated officials take up their posts, for each day from 10 April \
-    2019: among it the general requirements for cuadros that article 45.2 of the Ley 158/2022 \
-    names, and the Decreto-Ley 67 of 22 November 2022, on the employment of \
-    officials and other designated workers, that the fifth final provision of the Ley 189/2026 \
-    names, and which the text mirror does not hold"
+/-- The rules that could add a requirement for cuadros and designated officials until 16 June 2021,
+which the text mirror does not hold. -/
+def added1999 : Blocker :=
+  .gap "the rules that could add a requirement for a post to those of article 12 of the \
+    Decreto-Ley 196/1999, on cuadros, and article 7 of the Decreto-Ley 197/1999, on designated \
+    officials, until 16 June 2021: the regulations of organs, bodies and national entities to \
+    which both articles leave further requirements; the Acuerdo 3670 of 29 March 2000 and the \
+    Acuerdo of the Consejo de Estado of 22 July 2010, which the fourth final provision of the \
+    Decreto-Ley 13/2020 repealed; the rules of the ministries of the armed forces and the \
+    interior, under the sixth special provision of the 196 and the second of the 197; the \
+    complementary provisions of the Ministry of Labour, under the second final provision of the \
+    197; and the Reglamento of the Ley 107/2009, to which its article 41.1 e) leaves further \
+    requirements for contralores; none of which the text mirror holds"
+
+/-- The rules that could add a requirement for cuadros and designated officials from 17 June 2021 to
+26 March 2023, which the text mirror does not hold. -/
+def added2021 : Blocker :=
+  .gap "the rules that could add a requirement for a post to those of article 18 of the \
+    Decreto-Ley 13/2020, on cuadros, and article 7 of the Decreto-Ley 197/1999, on designated \
+    officials, from 17 June 2021 to 26 March 2023: the internal regulations on cuadros of organs, \
+    national entities and local organs, under article 19 of the 13; the regulations of organs, \
+    bodies and national entities, under article 7 of the 197; the rules of the ministries of the \
+    armed forces and the interior, under the third final provision of the 13 and the second \
+    special provision of the 197; the complementary provisions of the Ministry of Labour, under \
+    the second final provision of the 197; and the Reglamento of the Ley 107/2009, to which its \
+    article 41.1 e) leaves further requirements for contralores; none of which the text mirror \
+    holds"
+
+/-- The rules that could add a requirement for cuadros and designated officials from 27 March 2023,
+which the text mirror does not hold. -/
+def added2023 : Blocker :=
+  .gap "the rules that could add a requirement for a post to those of article 18 of the \
+    Decreto-Ley 13/2020, on cuadros, and article 7 of the Decreto-Ley 67/2022, on officials and \
+    other designated workers, from 27 March 2023: the internal regulations on cuadros of organs, \
+    national entities and local organs, under article 19 of the 13; the resolutions of the heads \
+    of the organs of the State, under article 7.3 of the 67; the specific legislation on \
+    designated posts in the courts, the Fiscalía, the Contraloría, the customs and any other body \
+    that the law sets apart, under the second special provision of the 67, beyond the laws on the \
+    first three that the text mirror holds; the rules of the ministries of the armed forces and \
+    the interior, under the third final provision of the 13 and the first of the 67; and, until 29 \
+    May 2023, the Reglamento of the Ley 107/2009, to which its article 41.1 e) leaves further \
+    requirements for contralores; none of which the text mirror holds"
 
 /-- The rules on the municipal assemblies in force until 15 January 2020, which the text mirror does
 not hold. -/
@@ -275,13 +378,13 @@ def underOldElectoralLaw : Rule Local Answer :=
     general :=
       { name := "secular-state"
         summary := "Cuba, whose State is secular, until the electoral law of 2019."
-        basis := [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, w2, w5]
+        basis := [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, b12, d7, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, labour2013, assemblies1995, officials] }
-            [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, w2, w5] } }
+              tests := .undetermined [forbidden, labour2013, assemblies1995, added1999] }
+            [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, b12, d7, w2, w5] } }
 
 /-- The rule from the electoral law of 2019, whose requirements for offices name no belief, until
 the law on the municipal assemblies. -/
@@ -293,52 +396,113 @@ def underLey127 : Rule Local Answer :=
       { name := "secular-state-since-ley-127"
         summary := "Cuba, whose State is secular, from the electoral law of 2019 until the law on \
           the municipal assemblies."
-        basis := [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, w2, w5]
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, b12, d7, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, labour2013, assemblies1995, officials] }
-            [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, w2, w5] } }
+              tests := .undetermined [forbidden, labour2013, assemblies1995, added1999] }
+            [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, b12, d7, w2, w5] } }
 
 /-- The rule from the law on the municipal assemblies, which states no requirement of its own for
-their officers, until the law on the courts of 2021. -/
+their officers, until the decree-law on cuadros of 2020. -/
 def underLey132 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2020, month := 1, day := 16 }
-        stop := some { year := 2021, month := 12, day := 31 } }
+        stop := some { year := 2021, month := 6, day := 16 } }
     general :=
       { name := "secular-state-since-ley-132"
         summary := "Cuba, whose State is secular, from the law on the municipal assemblies until \
-          the law on the courts of 2021."
-        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, w2,
-          w5]
+          the decree-law on cuadros of 2020."
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, b12,
+          d7, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, labour2013, officials] }
-            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, w2, w5] } }
+              tests := .undetermined [forbidden, labour2013, added1999] }
+            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, b12, d7,
+              w2, w5] } }
+
+/-- The rule from the decree-law on cuadros of 2020, which asks them to be identified with the
+ideology of the Revolution and names no religion, until the law on the courts of 2021. -/
+def underDecree13 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 6, day := 17 }
+        stop := some { year := 2021, month := 12, day := 31 } }
+    general :=
+      { name := "secular-state-since-decreto-ley-13"
+        summary := "Cuba, whose State is secular, from the decree-law on cuadros of 2020 until the \
+          law on the courts of 2021."
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, c18,
+          c18ideology, g21, d7, w2, w5]
+        searched := searches
+        outcome := fun _ _ =>
+          .determined
+            { religion := .determined none [a15]
+              tests := .undetermined [forbidden, labour2013, added2021] }
+            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, k42, k43, y6, c18,
+              c18ideology, g21, d7, w2, w5] } }
 
 /-- The rule from the law on the courts of 2021, whose requirements for judges name no belief, until
-the Labour Code of 2026. -/
+the new wording of the requirements for cuadros. -/
 def underLey140 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2022, month := 1, day := 1 }
-        stop := some { year := 2026, month := 9, day := 24 } }
+        stop := some { year := 2022, month := 1, day := 21 } }
     general :=
       { name := "secular-state-since-ley-140"
-        summary := "Cuba, whose State is secular, from the law on the courts of 2021 until the \
-          Labour Code of 2026."
+        summary := "Cuba, whose State is secular, from the law on the courts of 2021 until the new \
+          wording of the requirements for cuadros."
         basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124,
-          jstart, w2, w5]
+          jstart, c18, c18ideology, g21, d7, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, labour2013, officials] }
+              tests := .undetermined [forbidden, labour2013, added2021] }
             [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124, jstart,
-              w2, w5] } }
+              c18, c18ideology, g21, d7, w2, w5] } }
+
+/-- The rule from the new wording of the requirements for cuadros, which keeps the words on the
+ideology of the Revolution, until the decree-law on designated officials of 2022. -/
+def underDecree58 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2022, month := 1, day := 22 }
+        stop := some { year := 2023, month := 3, day := 26 } }
+    general :=
+      { name := "secular-state-since-decreto-ley-58"
+        summary := "Cuba, whose State is secular, from the new wording of the requirements for \
+          cuadros until the decree-law on designated officials of 2022."
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124,
+          jstart, c18since2022, c18ideologySince2022, g21, d7, w2, w5]
+        searched := searches
+        outcome := fun _ _ =>
+          .determined
+            { religion := .determined none [a15]
+              tests := .undetermined [forbidden, labour2013, added2021] }
+            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124, jstart,
+              c18since2022, c18ideologySince2022, g21, d7, w2, w5] } }
+
+/-- The rule from the decree-law on designated officials of 2022, whose requirements name no belief,
+until the Labour Code of 2026. -/
+def underDecree67 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2023, month := 3, day := 27 }
+        stop := some { year := 2026, month := 9, day := 24 } }
+    general :=
+      { name := "secular-state-since-decreto-ley-67"
+        summary := "Cuba, whose State is secular, from the decree-law on designated officials of \
+          2022 until the Labour Code of 2026."
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124,
+          jstart, c18since2022, c18ideologySince2022, g21, f7, w2, w5]
+        searched := searches
+        outcome := fun _ _ =>
+          .determined
+            { religion := .determined none [a15]
+              tests := .undetermined [forbidden, labour2013, added2023] }
+            [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124, jstart,
+              c18since2022, c18ideologySince2022, g21, f7, w2, w5] } }
 
 /-- The rule since the Labour Code of 2026, which bars discriminatory requirements in calls for
 vacant posts: whether it reaches every public office is left to a person. -/
@@ -348,14 +512,14 @@ def underLey189 : Rule Local Answer :=
       { name := "secular-state-since-ley-189"
         summary := "Cuba, whose State is secular, since the Labour Code of 2026."
         basis := [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124,
-          jstart, n5, n11, n13, n316]
+          jstart, c18since2022, c18ideologySince2022, g21, f7, n5, n11, n13, n316]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, labour2026, officials] }
+              tests := .undetermined [forbidden, labour2026, added2023] }
             [a15, a42, a57, a80, a80offices, e11, e25, m14, m14secretary, j59, j60, j124, jstart,
-              n5, n11, n13, n316] } }
+              c18since2022, c18ideologySince2022, g21, f7, n5, n11, n13, n316] } }
 
 /-- Cuba's state-religion cell. -/
 def cell : Cell topic :=
@@ -363,6 +527,7 @@ def cell : Cell topic :=
     covers := { start := { year := 2019, month := 4, day := 10 } }
     Local := Local
     fromStandard := fun _ _ => {}
-    versions := [underOldElectoralLaw, underLey127, underLey132, underLey140, underLey189] }
+    versions := [underOldElectoralLaw, underLey127, underLey132, underDecree13, underLey140,
+      underDecree58, underDecree67, underLey189] }
 
 end OWL.World.CU.Cells.GovStateReligion
