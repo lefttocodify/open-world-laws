@@ -1,0 +1,290 @@
+# Review 689 of Cuba's selection of the legislature cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.legislature.selection"
+assignment = 689
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "7a71dde7e110b07eb5d37c7a198843c6d37e9812"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-68"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-69"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-140"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-103"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-104"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-209"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-210"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-especial-primera"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-11"
+version = "1982-09-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-120"
+version = "1982-09-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-121"
+version = "1982-09-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-133"
+version = "1982-09-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-184"
+version = "1982-09-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-14"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-22"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-124"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-125"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-153"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/disposicion-transitoria-segunda"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/disposicion-transitoria-cuarta"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/disposicion-final-unica"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-21"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-208"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-211"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-232"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-235"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-primera"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-55"
+version = "2020-01-16"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-121"
+version = "1982-09-18"
+found_by = "reviewer"
+why = "Article 121 runs the election of the deputies under articles 108 to 111 of the same law, and article 120, which the cell cites, already says who elects them."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-133"
+version = "1982-09-18"
+found_by = "reviewer"
+why = "Article 133 has a seat that a deputy leaves filled as that law says, and the cell's notes read it without citing its words."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-184"
+version = "1982-09-18"
+found_by = "reviewer"
+why = "Article 184 had the municipal assembly elect a deputy's successor until Ley 72/1992 repealed it on the cell's first day, and the cell's notes read it without citing it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-22"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "Article 22 has the National Electoral Commission work out how many deputies each municipality elects and sets no number itself."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-124"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "Article 124 asks for more than half of the valid votes, which is the electoral system."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-208"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "Article 208 asks for more than half of the valid votes, which is the electoral system."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-235"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "Article 235 calls the vote of the electoral college direct, and the cell's notes read it without citing its words."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-primera"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "The first final provision repeals Ley 72/1992 and says nothing of how a deputy is chosen."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-55"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "Article 55.2 has a vacant seat filled as the Electoral Law says, which adds no way of filling it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-134"
+version = "1982-09-18"
+found_by = "author"
+why = "Article 134 has the deputies recalled by the municipal assemblies that elected them, and I took who elected them from article 120."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1982-ex42-ley-37/articulo-159"
+version = "1982-09-18"
+found_by = "author"
+why = "Article 159 ends by having the municipal assembly that recalls a deputy elect another, and my reading of the article stopped before that sentence."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-ex23-ley-110/articulo-1"
+version = "2010-09-02"
+found_by = "author"
+why = "Article 1 counts the municipalities by which the seats are counted and says nothing of how they are filled."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-ex23-ley-110/disposicion-transitoria-primera"
+version = "2010-09-02"
+found_by = "author"
+why = "The first transitional provision puts off the new division, which bears on the count of the seats and not on how they are filled."
+
+[[mismatches]]
+case = "r689_recalled_mixed"
+statement = "(cell.fire r689_day1995 r689_recalled).2.value?.map (fun a => a.lower.value?.map (fun l => l.any (·.selection == .direct))) = some (some true) ∧ (cell.fire r689_day1995 r689_recalled).2.value?.map (fun a => a.lower.value?.map (fun l => l.all (·.selection == .direct))) = some (some false)"
+date = "1995-06-01"
+facts = "{ assembly := .recalled, college := false }"
+expected = "some (some true) ∧ some (some false)"
+answered = "some none ∧ some none"
+ending = "withdrawn"
+reason = "Article 159 of Ley 37/1982, which the fourth transitional provision of Ley 72/1992 keeps in force, says that the municipal assembly that recalls a deputy elects another, while article 14 of Ley 72/1992 has the voters elect the deputies and article 153 has a vacant seat filled by an electoral college if the Consejo de Estado so decides. Whether the assembly could still elect on its own is open, and if it could not, no seat is filled that way, so the case asserted one of two readings. The cell leaves the chamber to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-153"
+version = "1992-11-02"
+language = "es"
