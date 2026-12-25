@@ -190,12 +190,6 @@ theorem r653_wholesale_2014 :
       (r653_bulk .company true) = true := by
   and_intros <;> rfl
 
-/-- Ley 119 article 80: a general rate of two per cent. -/
-theorem r653_wholesale_2015 :
-    r653_is { year := 2015, month := 1, day := 1 } (r653_bulk .company false)
-      { num := 2, den := 100 } = true := by
-  and_intros <;> rfl
-
 /-- Ley 125 article 94: two per cent for goods going at once to consumption. -/
 theorem r653_wholesale_direct_2018 :
     r653_is { year := 2018, month := 6, day := 1 } (r653_bulk .company true)

@@ -5,9 +5,10 @@ import OWL.Topics.Tax.VatStandardRate.V1
 
 Ley 113/2012, on the tax system, charges a tax on sales and a tax on services. The rate, or the
 absence of one, turns on who sells, on what is supplied, on the money, on whether the sale is
-wholesale, from 2016 to 2020 on whether wholesale goes at once to final consumption, in 2022 and
+wholesale, from 2015 to 2020 on whether wholesale goes at once to final consumption, in 2022 and
 2023 on whether the sale is made through digital channels, and, until 17 September 2024, on
-whether a self-employed worker pays one quota in place of these taxes.
+whether a self-employed worker pays one quota in place of these taxes. The minister's resolutions
+add farm products and what state suppliers sell to those who provide catering.
 -/
 
 namespace OWL.World.CU.Cells.TaxVatStandardRate
@@ -28,6 +29,10 @@ inductive Seller where
   gastronomía". The budget laws for 2017 to 2020 name them for catering. In the other years they
   are as `company`. -/
   | commerce
+  /-- A joint venture set up before 28 June 2014, under Ley 77/1995, or a national or foreign party
+  to a contract of international economic association authorised before that day. Those set up later
+  are as `company`. -/
+  | venture
   /-- An association, a foundation or another associative form. -/
   | association
   /-- A cooperative outside agriculture. -/
@@ -42,8 +47,32 @@ inductive Seller where
 
 /-- What is supplied. -/
 inductive Supply where
-  /-- Goods. -/
+  /-- Goods that are none of those below. -/
   | goods
+  /-- Farm products, "productos agropecuarios", outside `farmWest`. The minister has rules of their
+  own for their retail sale. On days for which the cell has no branch for them, they are as
+  `goods`. -/
+  | farm
+  /-- Farm products sold in the provinces of Artemisa and Mayabeque, for whose retail sale
+  Resolución 86/2018 set a rate. It is set apart from 3 October 2018 to 18 February 2021. On the
+  other days it is as `farm`. -/
+  | farmWest
+  /-- Goods that a company subordinate to the Unión Nacional de Acopio sells in those two provinces,
+  and that item Segundo of Resolución 86/2018 names: those bought wholesale from the business groups
+  that it lists, and what national and local industries produce. It is set apart on the same days.
+  On the others it is as `goods`. -/
+  | acopio
+  /-- Goods that a state supplier sells, for their use and consumption, to a self-employed worker
+  authorised to provide catering, outside `foodCompany`. It is set apart from 2017 to 2026. On the
+  other days it is as `goods`. -/
+  | caterer
+  /-- Goods that the Empresa Provincial de la Industria Alimentaria sells to such a worker. It is
+  set apart on the same days as `caterer`. -/
+  | foodCompany
+  /-- Supplies, raw materials, parts or equipment that a state entity sells to a cooperative outside
+  agriculture that provides catering. It is set apart from 2 May 2016 to 17 September 2021. On the
+  other days it is as `goods`. -/
+  | coopCaterer
   /-- A service that is not catering. -/
   | service
   /-- Catering, "servicios gastronómicos". -/
@@ -71,7 +100,7 @@ structure Local where
   /-- Whether the goods are sold wholesale, or the service is not provided to the population. -/
   wholesale : Bool
   /-- Whether goods sold wholesale go at once to final consumption, "con destino inmediato al
-  consumo final". The cell reads it only for wholesale by a company from 2016 to 2020. -/
+  consumo final". The cell reads it only for wholesale by legal persons from 2015 to 2020. -/
   direct : Bool
   /-- Whether the sale is made through digital channels or platforms. The cell reads it only in
   2022 and 2023. -/
