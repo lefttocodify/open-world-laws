@@ -1,5 +1,5 @@
-# Cuba's head-of-state term-limit cell. The Constitution of 2019, the Ley Electoral of 2019 and the
-# Ley No. 136/2020, on the President and the Vice President.
+# Cuba's head-of-state term-limit cell. The Constitution of 2019, the Leyes Electorales of 1992 and
+# 2019 and the Ley No. 136/2020, on the President and the Vice President.
 schema = "cell-toml/1"
 id = "CU:gov.head-of-state.term-limit"
 topic = "gov.head-of-state.term-limit"

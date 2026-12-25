@@ -80,6 +80,15 @@ def transitional2 : Cite :=
       Secretario, a los demás miembros del Consejo de Estado, y al Presidente y Vicepresidente \
       de la República." }
 
+/-- Ley No. 72 of 1992, article 11, second paragraph: the term of the elected offices of direction
+within the organs of People's Power. -/
+def l11 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-11"
+    version := "1992-11-02", language := "es"
+    quote := "El ejercicio de los cargos de dirección electivos dentro de los órganos del Poder \
+      Popular tendrá un término igual al mandato para el que fueron elegidos sus integrantes \
+      como miembros de dichos órganos." }
+
 /-- Ley Electoral of 2019, article 11 g): no one who has held the office for two periods may be
 elected. -/
 def e11 : Cite :=
@@ -188,10 +197,12 @@ def restOfMandate : Blocker :=
 
 /-- How long a President elected to replace another serves, until the electoral law. -/
 def replacementLength : Blocker :=
-  .human a131new "elige al nuevo Presidente de la República"
-    "Whether the new President serves a period of five years of their own, under article 126, \
-    or only what is left of the period of the President they replace. The article gives no \
-    period."
+  .human l11 "cargos de dirección electivos dentro de los órganos del Poder Popular"
+    "Whether the new President serves a period of five years of their own, under article 126 of \
+    the Constitution, or only what is left of the mandate of the deputies, under this article. \
+    Article 131 of the Constitution orders the election and gives no period, and this law, \
+    which was in force until 12 July 2019, never names the President of the Republic, so it \
+    does not say whether that office is one of the offices it speaks of."
 
 /-- How long a President elected to replace another serves, under the electoral law. -/
 def replacementElectoral : Blocker :=
@@ -247,22 +258,6 @@ def interimCounts : Blocker :=
   .human a126limit "hasta dos períodos consecutivos"
     "Whether the time for which the President of the National Assembly holds the office in the \
     interim counts as one of the two periods. The article does not say."
-
-/-- The law that article 131 leaves the procedure to, before the Ley Electoral of 2019. -/
-def lawBefore2019 : Blocker :=
-  .gap "any law that regulated, under article 131 of the Constitution of 2019, the procedure to \
-    replace the President of the Republic on a day from 10 April to 12 July 2019, the Ley No. \
-    72, “Ley Electoral”, of 29 October 1992 among them, so far as it was in force, for what it \
-    says of the time that a new President or an interim President serves, and which the text \
-    mirror does not hold"
-
-/-- The law that article 131 leaves the procedure to, before the Ley No. 136/2020. -/
-def lawBefore2020 : Blocker :=
-  .gap "any law other than the Ley No. 127, “Ley Electoral”, that regulated, under article 131 \
-    of the Constitution of 2019, the procedure to replace the President of the Republic on a \
-    day from 13 July 2019 to 23 December 2020, so far as it was in force, for what it says of \
-    the time that a new President or an interim President serves, and which the text mirror \
-    does not hold"
 
 /-- A person who served one period and would return after a break, before the electoral law. -/
 def broken1 : Exception Local Answer :=
@@ -322,15 +317,15 @@ def first2 : Exception Local Answer :=
 def replacement1 : Exception Local Answer :=
   { name := "replacement-president"
     summary := "A President elected to replace one whose absence is definitive."
-    basis := [a125, a126term, a126limit, a131new, a131law]
+    basis := [a125, a126term, a126limit, a131new, a131law, l11]
     applies := fun _ l => l.holding == .replacement
     outcome := fun _ l =>
       .determined
-        { term := .undetermined [replacementLength, lawBefore2019]
+        { term := .undetermined [replacementLength]
           limit :=
-            if l.brokenService then .undetermined [shortCounts, afterBreak, lawBefore2019]
-            else .undetermined [shortCounts, lawBefore2019] }
-        [a125, a126term, a126limit, a131new, a131law] }
+            if l.brokenService then .undetermined [shortCounts, afterBreak]
+            else .undetermined [shortCounts] }
+        [a125, a126term, a126limit, a131new, a131law, l11] }
 
 /-- A President elected to replace another, since the electoral law. -/
 def replacement2 : Exception Local Answer :=
@@ -340,10 +335,10 @@ def replacement2 : Exception Local Answer :=
     applies := fun _ l => l.holding == .replacement
     outcome := fun _ l =>
       .determined
-        { term := .undetermined [replacementElectoral, lawBefore2020]
+        { term := .undetermined [replacementElectoral]
           limit :=
-            if l.brokenService then .undetermined [shortCounts, returnAfterBreak, lawBefore2020]
-            else .undetermined [shortCounts, lawBefore2020] }
+            if l.brokenService then .undetermined [shortCounts, returnAfterBreak]
+            else .undetermined [shortCounts] }
         [a125, a126term, a126limit, a131new, a131law, e13, e238] }
 
 /-- A President elected to replace another, since the Ley No. 136/2020. -/
@@ -414,10 +409,10 @@ def interim1 : Exception Local Answer :=
     applies := fun _ l => l.holding == .interim
     outcome := fun _ l =>
       .determined
-        { term := .undetermined [untilElection, lawBefore2019]
+        { term := .undetermined [untilElection]
           limit :=
-            if l.brokenService then .undetermined [interimCounts, afterBreak, lawBefore2019]
-            else .undetermined [interimCounts, lawBefore2019] }
+            if l.brokenService then .undetermined [interimCounts, afterBreak]
+            else .undetermined [interimCounts] }
         [a125, a126limit, a131interim, a131law] }
 
 /-- The President of the National Assembly, while both offices are vacant, since the electoral law.
@@ -429,10 +424,10 @@ def interim2 : Exception Local Answer :=
     applies := fun _ l => l.holding == .interim
     outcome := fun _ l =>
       .determined
-        { term := .undetermined [untilElection, lawBefore2020]
+        { term := .undetermined [untilElection]
           limit :=
-            if l.brokenService then .undetermined [interimCounts, returnAfterBreak, lawBefore2020]
-            else .undetermined [interimCounts, lawBefore2020] }
+            if l.brokenService then .undetermined [interimCounts, returnAfterBreak]
+            else .undetermined [interimCounts] }
         [a125, a126limit, a131interim, a131law] }
 
 /-- The President of the National Assembly, while both offices are vacant, since the Ley No.
