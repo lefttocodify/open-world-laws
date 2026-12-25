@@ -19,7 +19,7 @@ def lastBeforeReglamento : Date := { year := 1998, month := 12, day := 17 }
 /-- The first day of the Reglamento of the Ley No. 83. -/
 def firstOfReglamento : Date := { year := 1998, month := 12, day := 18 }
 
-/-- The day before the Constitution of 2019. -/
+/-- The day before the Constitution of 2019, the last day of the Constitution of 1976. -/
 def lastOf83Alone : Date := { year := 2019, month := 4, day := 9 }
 
 /-- The first day of the Constitution of 2019. -/
@@ -88,53 +88,58 @@ theorem instructions_need_a_person_today :
       some (.undetermined [singleCase679, assembly679]) := by
   and_intros <;> rfl
 
-/-- On its first day the Ley No. 83 has the Assembly elect the Fiscal General, on the proposal of
-the president of the Consejo de Estado; whether the Constitution of 1976 set a term is a gap. -/
+/-- On the cell's first day the Constitution of 1976 and the Ley No. 83 have the Assembly elect the
+Fiscal General, on the proposal of the president of the Consejo de Estado, who is the head of state,
+and no text sets a term. -/
 theorem the_head_on_the_first_day :
     (cell.standard firstOf83).1 = "elected-by-assembly" ∧
     (cell.standard firstOf83).2.value?.map (·.appointment.nominate.value?) =
-      some (some (.only [.actor (.other "Presidente del Consejo de Estado")])) ∧
+      some (some (.only [.actor .headOfState])) ∧
     (cell.standard firstOf83).2.value?.map (·.appointment.appoint.value?) =
       some (some [.elect .legislature]) ∧
     (cell.standard firstOf83).2.value?.map (·.appointment.confirm.value?) =
       some (some []) ∧
     (cell.standard firstOf83).2.value?.map (·.appointment.term) =
-      some (.undetermined [constitution1976]) := by
+      some (.noRule termSearches1976 [e129, l34]) := by
   and_intros <;> rfl
 
-/-- Under the Ley No. 83 alone, whether the Assembly instructs the Fiscal General beside the Consejo
-de Estado is left to a person, and so is whether instructions may concern a particular case. -/
+/-- Until the Constitution of 2019, whether the Assembly instructs the Fiscal General beside the
+Consejo de Estado is left to a person, and so is whether instructions may concern a particular case.
+-/
 theorem instructions_need_a_person_until_2019 :
     (cell.standard firstOf83).1 = "elected-by-assembly" ∧
     (cell.standard firstOf83).2.value?.map (·.general) =
-      some (.undetermined [assembly1998, constitutionInstructions, reglamento1978]) ∧
+      some (.undetermined [assembly1998, reglamento1978]) ∧
     (cell.standard lastOf83Alone).2.value?.map (·.general) =
-      some (.undetermined [assemblySince1998, constitutionInstructions]) ∧
+      some (.undetermined [assemblySince1998]) ∧
     (cell.standard lastOf83Alone).2.value?.map (·.inCase) =
-      some (.undetermined [assemblySince1998, singleCaseSince1998, constitutionInstructions]) := by
+      some (.undetermined [assemblySince1998, singleCaseSince1998]) := by
   and_intros <;> rfl
 
 /-- The Reglamento of the Ley No. 83 takes the place of a gap: from its first day the point on
 instructions in a particular case rests on its words. -/
 theorem the_reglamento_changes_what_is_open :
     (cell.standard lastBeforeReglamento).2.value?.map (·.inCase) =
-      some (.undetermined [assembly1998, singleCase, constitutionInstructions, reglamento1978]) ∧
+      some (.undetermined [assembly1998, singleCase, reglamento1978]) ∧
     (cell.standard firstOfReglamento).1 = "elected-by-assembly" ∧
     (cell.standard firstOfReglamento).2.value?.map (·.inCase) =
-      some (.undetermined [assemblySince1998, singleCaseSince1998, constitutionInstructions]) ∧
+      some (.undetermined [assemblySince1998, singleCaseSince1998]) ∧
     (cell.standard firstOfReglamento).2.value?.map (·.appointment.nominate.value?) =
-      some (some (.only [.actor (.other "Presidente del Consejo de Estado")])) ∧
+      some (some (.only [.actor .headOfState])) ∧
     (cell.standard firstOfReglamento).2.value?.map (·.appointment.appoint.value?) =
       some (some [.elect .legislature]) := by
   and_intros <;> rfl
 
-/-- Under the Ley No. 83 alone the Assembly removes the Fiscal General at any time, by more than
-half of the votes cast, on the proposal of the president of the Consejo de Estado. -/
+/-- On the last day of the Constitution of 1976 the Assembly removes the Fiscal General at any time,
+by more than half of the votes cast, on the proposal of the president of the Consejo de Estado, who
+is the head of state, and no text sets a term. -/
 theorem the_assembly_removes_the_head_until_2019 :
     (cell.standard lastOf83Alone).1 = "elected-by-assembly" ∧
+    (cell.standard lastOf83Alone).2.value?.map (·.appointment.term) =
+      some (.noRule termSearches1976 [e129, l34]) ∧
     (cell.standard lastOf83Alone).2.value?.map (·.appointment.remove.value?) =
       some (some [.atWill
-        [.initiative [.actor (.other "Presidente del Consejo de Estado")],
+        [.initiative [.actor .headOfState],
          .vote .legislature
           [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) := by
@@ -190,13 +195,13 @@ theorem instructions_need_a_person_from_2019 :
     (cell.standard firstOfConstitution).2.value?.map (·.general) =
       some (.undetermined [instruct2019, assembly2019]) ∧
     (cell.standard firstOfConstitution).2.value?.map (·.inCase) =
-      some (.undetermined [instruct2019, assembly2019, singleCaseSince1998]) ∧
+      some (.undetermined [instruct2019, assembly2019, singleCaseSince2019]) ∧
     (cell.standard lastBefore131).2.value?.map (·.general) =
       some (.undetermined [instruct2019, assembly2019]) ∧
     (cell.standard firstOf131).2.value?.map (·.general) =
       some (.undetermined [instruct2019, assembly2020]) ∧
     (cell.standard firstOf131).2.value?.map (·.inCase) =
-      some (.undetermined [instruct2019, assembly2020, singleCaseSince1998]) ∧
+      some (.undetermined [instruct2019, assembly2020, singleCaseSince2019]) ∧
     (cell.standard lastBefore136).2.value?.map (·.general) =
       some (.undetermined [instruct2019, assembly2020]) := by
   and_intros <;> rfl
@@ -208,7 +213,7 @@ theorem instructions_need_a_person_until_2023 :
     (cell.standard firstOf136).2.value?.map (·.general) =
       some (.undetermined [instruct2020, assembly2020]) ∧
     (cell.standard lastOf83).2.value?.map (·.inCase) =
-      some (.undetermined [instruct2020, assembly2020, singleCaseSince1998]) := by
+      some (.undetermined [instruct2020, assembly2020, singleCaseSince2019]) := by
   and_intros <;> rfl
 
 /-- From the Ley No. 131/2019 to the last day of the Ley No. 83 the Assembly elects the Fiscal
@@ -275,29 +280,32 @@ theorem the_reglamento_of_2023_keeps_the_removal :
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) := by
   and_intros <;> rfl
 
-/-- A Fiscal General in office on 1 January 1998 stays without a new ratification: who proposed and
-chose them is a gap, who instructs them is left to a person, and the Assembly removes them, as any
-other. -/
+/-- A Fiscal General in office on 1 January 1998 and chosen since 13 July 1992 stays without a new
+ratification: the Assembly elected them, who proposed and confirmed them is a gap, who instructs
+them is left to a person, and the Assembly removes them, as any other. -/
 theorem a_holder_kept_on_in_1998 :
-    (cell.fire firstOf83 { exceptional := false, keptOn := true }).1 = "kept-on-in-1998" ∧
-    (cell.fire firstOf83 { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire firstOf83 { exceptional := false, holder := .keptSince1992 }).1 = "kept-on-in-1998" ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.nominate) =
       some (.undetermined [law1977]) ∧
-    (cell.fire firstOf83 { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire firstOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.appoint) =
-      some (.undetermined [law1977]) ∧
-    (cell.fire firstOf83 { exceptional := false, keptOn := true }).2.value?.map
+      some (.determined [.elect .legislature] [e75, e129]) ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.confirm) =
       some (.undetermined [law1977]) ∧
-    (cell.fire firstOf83 { exceptional := false, keptOn := true }).2.value?.map (·.general) =
-      some (.undetermined [assembly1998, constitutionInstructions, reglamento1978]) ∧
-    (cell.fire lastOf83Alone { exceptional := false, keptOn := true }).1 = "kept-on-in-1998" ∧
-    (cell.fire lastOf83Alone { exceptional := false, keptOn := true }).2.value?.map (·.general) =
-      some (.undetermined [assemblySince1998, constitutionInstructions]) ∧
-    (cell.fire firstOf83 { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire firstOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
+        (·.general) =
+      some (.undetermined [assembly1998, reglamento1978]) ∧
+    (cell.fire lastOf83Alone { exceptional := false, holder := .keptSince1992 }).1 =
+      "kept-on-in-1998" ∧
+    (cell.fire lastOf83Alone { exceptional := false, holder := .keptSince1992 }).2.value?.map
+        (·.general) =
+      some (.undetermined [assemblySince1998]) ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.remove.value?) =
       some (some [.atWill
-        [.initiative [.actor (.other "Presidente del Consejo de Estado")],
+        [.initiative [.actor .headOfState],
          .vote .legislature
           [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) := by
@@ -306,21 +314,24 @@ theorem a_holder_kept_on_in_1998 :
 /-- Under the Constitution the holder kept on since 1998 is removed on the proposal of the President
 of the Republic, by the majority of the day, and who instructs them is left to a person. -/
 theorem a_holder_kept_on_under_the_constitution :
-    (cell.fire firstOfConstitution { exceptional := false, keptOn := true }).1 = "kept-on-in-1998" ∧
-    (cell.fire firstOfConstitution { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire firstOfConstitution { exceptional := false, holder := .keptSince1992 }).1 =
+      "kept-on-in-1998" ∧
+    (cell.fire firstOfConstitution { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.remove.value?) =
       some (some [.atWill
         [.initiative [.actor .headOfState],
          .vote .legislature
           [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) ∧
-    (cell.fire firstOfConstitution { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire firstOfConstitution { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.general) =
       some (.undetermined [instruct2019, assembly2019]) ∧
-    (cell.fire firstOf131 { exceptional := false, keptOn := true }).1 = "kept-on-in-1998" ∧
-    (cell.fire firstOf131 { exceptional := false, keptOn := true }).2.value?.map (·.general) =
+    (cell.fire firstOf131 { exceptional := false, holder := .keptSince1992 }).1 =
+      "kept-on-in-1998" ∧
+    (cell.fire firstOf131 { exceptional := false, holder := .keptSince1992 }).2.value?.map
+        (·.general) =
       some (.undetermined [instruct2019, assembly2020]) ∧
-    (cell.fire firstOf131 { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire firstOf131 { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.remove.value?) =
       some (some [.atWill
         [.initiative [.actor .headOfState],
@@ -332,89 +343,129 @@ theorem a_holder_kept_on_under_the_constitution :
 /-- The rule for the holder kept on since 1998 lasts as long as the Ley No. 83, and the general
 branch answers from the next day. -/
 theorem a_holder_kept_on_until_2023 :
-    (cell.fire lastOf83 { exceptional := false, keptOn := true }).1 = "kept-on-in-1998" ∧
-    (cell.fire lastOf83 { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire lastOf83 { exceptional := false, holder := .keptSince1992 }).1 = "kept-on-in-1998" ∧
+    (cell.fire lastOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.appoint) =
-      some (.undetermined [law1977]) ∧
-    (cell.fire lastOf83 { exceptional := false, keptOn := true }).2.value?.map (·.general) =
+      some (.determined [.elect .legislature] [e75, e129]) ∧
+    (cell.fire lastOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
+        (·.general) =
       some (.undetermined [instruct2020, assembly2020]) ∧
-    (cell.fire lastOf83 { exceptional := false, keptOn := true }).2.value?.map
+    (cell.fire lastOf83 { exceptional := false, holder := .keptSince1992 }).2.value?.map
         (·.appointment.remove.value?) =
       some (some [.atWill
         [.initiative [.actor .headOfState],
          .vote .legislature
           [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) ∧
-    (cell.fire firstOf160 { exceptional := false, keptOn := true }).1 = "elected-by-assembly" := by
+    (cell.fire firstOf160 { exceptional := false, holder := .keptSince1992 }).1 =
+      "elected-by-assembly" := by
   and_intros <;> rfl
 
-/-- During an exceptional situation under the Ley No. 83 alone, who elects, removes and instructs
-the Fiscal General is left to a person, with a gap, also for a holder kept on since 1998. -/
+/-- Who chose a Fiscal General in office on 1 January 1998 and chosen before 13 July 1992 is a gap,
+from the first to the last day of the Ley No. 83; no text sets a term for them, and the Assembly
+removes them. -/
+theorem a_holder_chosen_before_1992 :
+    (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1992 }).1 =
+      "kept-on-in-1998" ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.appoint) =
+      some (.undetermined [before1992]) ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.nominate) =
+      some (.undetermined [law1977]) ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.term) =
+      some (.noRule termSearches1976 [e129, l34]) ∧
+    (cell.fire firstOfConstitution { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.appoint) =
+      some (.undetermined [before1992]) ∧
+    (cell.fire lastOf83 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.appoint) =
+      some (.undetermined [before1992]) ∧
+    (cell.fire lastOf83 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.remove.value?) =
+      some (some [.atWill
+        [.initiative [.actor .headOfState],
+         .vote .legislature
+          [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
+          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) ∧
+    (cell.fire firstOf160 { exceptional := false, holder := .keptBefore1992 }).1 =
+      "elected-by-assembly" := by
+  and_intros <;> rfl
+
+/-- During an exceptional situation until the Constitution of 2019, who elects, removes and
+instructs the Fiscal General is left to a person, with a gap, also for a holder kept on since 1998.
+-/
 theorem an_exceptional_situation_until_2019 :
-    (cell.fire firstOf83 { exceptional := true, keptOn := false }).1 = "exceptional-situation" ∧
-    (cell.fire firstOf83 { exceptional := true, keptOn := false }).2.value?.map (·.general) =
+    (cell.fire firstOf83 { exceptional := true, holder := .elected }).1 = "exceptional-situation" ∧
+    (cell.fire firstOf83 { exceptional := true, holder := .elected }).2.value?.map
+        (·.appointment.term) =
+      some (.noRule termSearches1976 [e129, l34]) ∧
+    (cell.fire firstOf83 { exceptional := true, holder := .elected }).2.value?.map (·.general) =
       some (.undetermined
-        [assembly1998, situation, constitutionInstructions, reglamento1978, specialRules]) ∧
-    (cell.fire lastOf83Alone { exceptional := true, keptOn := false }).1 = "exceptional-situation" ∧
-    (cell.fire lastOf83Alone { exceptional := true, keptOn := false }).2.value?.map
+        [assembly1998, situation, reglamento1978, specialRules]) ∧
+    (cell.fire lastOf83Alone { exceptional := true, holder := .elected }).1 =
+      "exceptional-situation" ∧
+    (cell.fire lastOf83Alone { exceptional := true, holder := .elected }).2.value?.map
         (·.appointment.appoint) =
       some (.undetermined [situation, specialRules]) ∧
-    (cell.fire lastOf83Alone { exceptional := true, keptOn := false }).2.value?.map
+    (cell.fire lastOf83Alone { exceptional := true, holder := .elected }).2.value?.map
         (·.appointment.remove) =
       some (.undetermined [situation, specialRules]) ∧
-    (cell.fire lastOf83Alone { exceptional := true, keptOn := false }).2.value?.map (·.general) =
-      some (.undetermined [assemblySince1998, situation, constitutionInstructions, specialRules]) ∧
-    (cell.fire lastOf83Alone { exceptional := true, keptOn := true }).1 =
+    (cell.fire lastOf83Alone { exceptional := true, holder := .elected }).2.value?.map (·.general) =
+      some (.undetermined [assemblySince1998, situation, specialRules]) ∧
+    (cell.fire lastOf83Alone { exceptional := true, holder := .keptSince1992 }).1 =
       "exceptional-situation" := by
   and_intros <;> rfl
 
 /-- During an exceptional or disaster situation under the Constitution the point rests on article
 218 and, from the first day of the Ley No. 131/2019, on its article 236. -/
 theorem an_exceptional_situation_from_2019 :
-    (cell.fire firstOfConstitution { exceptional := true, keptOn := false }).1 =
+    (cell.fire firstOfConstitution { exceptional := true, holder := .elected }).1 =
       "exceptional-situation" ∧
-    (cell.fire firstOfConstitution { exceptional := true, keptOn := false }).2.value?.map
+    (cell.fire firstOfConstitution { exceptional := true, holder := .elected }).2.value?.map
         (·.appointment.appoint) =
       some (.undetermined [situation2019, specialRules2019]) ∧
-    (cell.fire firstOfConstitution { exceptional := true, keptOn := false }).2.value?.map
+    (cell.fire firstOfConstitution { exceptional := true, holder := .elected }).2.value?.map
         (·.general) =
       some (.undetermined [instruct2019, assembly2019, situation2019, specialRules2019]) ∧
-    (cell.fire firstOf131 { exceptional := true, keptOn := false }).1 = "exceptional-situation" ∧
-    (cell.fire firstOf131 { exceptional := true, keptOn := false }).2.value?.map (·.general) =
+    (cell.fire firstOf131 { exceptional := true, holder := .elected }).1 = "exceptional-situation" ∧
+    (cell.fire firstOf131 { exceptional := true, holder := .elected }).2.value?.map (·.general) =
       some (.undetermined [instruct2019, assembly2020, situation2020, specialRules2019]) ∧
-    (cell.fire firstOf131 { exceptional := true, keptOn := false }).2.value?.map
+    (cell.fire firstOf131 { exceptional := true, holder := .elected }).2.value?.map
         (·.appointment.appoint) =
       some (.undetermined [situation2020, specialRules2019]) ∧
-    (cell.fire lastOf83 { exceptional := true, keptOn := false }).1 = "exceptional-situation" ∧
-    (cell.fire lastOf83 { exceptional := true, keptOn := false }).2.value?.map (·.general) =
+    (cell.fire lastOf83 { exceptional := true, holder := .elected }).1 = "exceptional-situation" ∧
+    (cell.fire lastOf83 { exceptional := true, holder := .elected }).2.value?.map (·.general) =
       some (.undetermined [instruct2020, assembly2020, situation2020, specialRules2019]) := by
   and_intros <;> rfl
 
 /-- During an exceptional or disaster situation under the Ley 160/2022, who instructs the Fiscal
 General is left to a person before and after its Reglamento, which names no such situation. -/
 theorem an_exceptional_situation_in_2023 :
-    (cell.fire lastBefore679 { exceptional := true, keptOn := false }).1 =
+    (cell.fire lastBefore679 { exceptional := true, holder := .elected }).1 =
       "exceptional-situation" ∧
-    (cell.fire lastBefore679 { exceptional := true, keptOn := false }).2.value?.map (·.general) =
+    (cell.fire lastBefore679 { exceptional := true, holder := .elected }).2.value?.map (·.general) =
       some (.undetermined [instruct2023, assembly2023, situation2023, specialRules2019]) ∧
-    (cell.fire lastBefore679 { exceptional := true, keptOn := false }).2.value?.map (·.inCase) =
+    (cell.fire lastBefore679 { exceptional := true, holder := .elected }).2.value?.map (·.inCase) =
       some (.undetermined [instruct2023, assembly2023, situation2023, specialRules2019]) ∧
-    (cell.fire firstOf679 { exceptional := true, keptOn := false }).1 =
+    (cell.fire firstOf679 { exceptional := true, holder := .elected }).1 =
       "exceptional-situation" ∧
-    (cell.fire firstOf679 { exceptional := true, keptOn := false }).2.value?.map (·.general) =
+    (cell.fire firstOf679 { exceptional := true, holder := .elected }).2.value?.map (·.general) =
       some (.undetermined [assembly679, situation679, specialRules2019]) := by
   and_intros <;> rfl
 
 /-- During an exceptional or disaster situation today, who elects, removes and instructs the Fiscal
 General is left to a person, with a gap, and no text sets a term. -/
 theorem an_exceptional_situation_today :
-    (cell.fire day2026 { exceptional := true, keptOn := false }).1 = "exceptional-situation" ∧
-    (cell.fire day2026 { exceptional := true, keptOn := false }).2.value?.map
+    (cell.fire day2026 { exceptional := true, holder := .elected }).1 = "exceptional-situation" ∧
+    (cell.fire day2026 { exceptional := true, holder := .elected }).2.value?.map
         (·.appointment.remove) =
       some (.undetermined [situation2023, specialRules2019]) ∧
-    (cell.fire day2026 { exceptional := true, keptOn := false }).2.value?.map (·.inCase) =
+    (cell.fire day2026 { exceptional := true, holder := .elected }).2.value?.map (·.inCase) =
       some (.undetermined [singleCase679, assembly679, situation679, specialRules2019]) ∧
-    (cell.fire day2026 { exceptional := true, keptOn := false }).2.value?.map (·.appointment.term) =
+    (cell.fire day2026 { exceptional := true, holder := .elected }).2.value?.map
+        (·.appointment.term) =
       some (.noRule termSearches679 [f22, f72]) := by
   and_intros <;> rfl
 
