@@ -11,7 +11,6 @@ commit = "99da32470c4bb70b249aaf0806cd285d3c707edf"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -134,3 +133,45 @@ jurisdiction = "CU"
 provision = "goc-2020-49-ex6/articulo-55"
 version = "2020-01-16"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-124"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "It says who is elected, by more than half of the valid votes, which is the electoral system and changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-208"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It says who is elected, by more than half of the valid votes, which is the electoral system and changes no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-primera"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It repeals Ley 72 and so dates the change between the two electoral laws, which the encoding makes on that day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-55"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It has a vacant seat filled as the electoral law says, which adds no way of choosing to those of that law."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-ex23-ley-110/articulo-1"
+version = "2010-09-02"
+found_by = "author"
+why = "It gives the number of municipalities, by which the seats are counted; it bears on the blockers of the number of seats and not on how they are filled."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-ex23-ley-110/disposicion-transitoria-primera"
+version = "2010-09-02"
+found_by = "author"
+why = "It puts the new division fully in force later, which bears on the blockers of the number of seats and not on how they are filled."
