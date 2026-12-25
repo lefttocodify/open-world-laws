@@ -27,3 +27,37 @@ The Civil Code is `go-1987-ex9-ley-59`, in force from 12 April 1988.
 - Ley de Ciudadanía (`goc-2026-291-o39`) article 15, from 1 November 2026: Cuban citizenship is the one in effective use in the national territory and Cuba's missions.
 
 Ages for single acts are left out, as the topic says: the vote at 16, work at 17 and then 18, criminal responsibility at 16, a will at 12.
+
+## Cases
+
+16 cases, written from the text alone and committed before the cell's `Encoding.lean`, `Cases.lean` and `NOTES.md` were opened. All 16 hold. They cover the citizen at 12 April 1988, 26 and 27 September 2022 and 1 November 2026; the stateless resident; the foreigner, the person with several citizenships and the stateless person abroad; the Cuban with another citizenship; the married minor on both sides of 27 September 2022; the declared, the restricted and the supported. Where the text gives a class no age, a case only says that the cell gives none, and where two readings are open, only that it gives no age other than eighteen.
+
+The cases were built against the real cell before the blind commit, so the reader knew that they held when committing them. The one edit after that build was for the lint, `.value?.isNone` written as `!.value?.any (fun _ => true)`, and changed no expected answer. The cell's `Encoding.lean`, `Cases.lean` and `NOTES.md` were not yet open.
+
+`--mutants` made 8 changes to the encoding, at 23 places it could change, and the cases caught all 8.
+
+## Mismatches
+
+None.
+
+## Citations
+
+The cell's 30 citations quote words that are in their snapshots, and each supports the part of the rule that rests on it. The citations of the new articles 29 to 31 go through the first final provision of the Código de las Familias, whose words are those of the Code's own articles. Article 32 of the Constitution of 1976 is quoted from the version held from 13 July 1992.
+
+## Classes
+
+- A citizen of one other State: no age, by article 12.1 of the Civil Code; branch `not-a-citizen`.
+- A citizen of several other States: no age; branch `several-citizenships`.
+- A stateless person living in Cuba: 18, by article 12.2; branch `stateless-resident`.
+- A stateless person abroad: no age; branch `stateless-abroad`.
+- A Cuban with another citizenship, where no text says the Cuban one counts: no age; branch `dual-citizen`.
+- One who married before 18, until 26 September 2022: the age of the marriage, which the question does not give; from 27 September 2022 also open whether it was kept; branch `full-capacity-before-eighteen`.
+- One declared incapable: no full capacity until 26 September 2022, and open after it while the file is not reviewed; branch `declared-incapable-before`.
+- One whose capacity article 30 b) or c) restricts, until 26 September 2022: no age; branch `restricted-capacity`. From 27 September 2022 the text gives this class no different answer.
+- One with court supports, from 1 January 2022: open; branch `limited-by-judgment`.
+
+The reader found no class without a branch.
+
+## Not checked
+
+The mirror does not hold the Código de Familia of 1975, the wording of the Constitution of 1976 before 1992 or the law in force before the Civil Code. The first wording of the Civil Code is a secondary text.

@@ -11,7 +11,6 @@ commit = "693769a87276d3fc08991b42d04eb00961a2fd92"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -140,3 +139,73 @@ jurisdiction = "CU"
 provision = "goc-2026-291-o39/articulo-15"
 version = "2026-11-01"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-29"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The cell cites these words through the first final provision of the Código de las Familias, which words the article anew."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-30"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The new article 30 lets a person ask for or choose supports, and limits no act by itself. The cell's notes rest on it that the old restricted class gets no different answer, and cite nothing from it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-31"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "The cell cites these words through the first final provision of the Código de las Familias, which words the article anew."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-32"
+version = "1988-04-12"
+found_by = "reviewer"
+why = "It says who acts where capacity is lacking, and no part of the answer rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1987-ex9-ley-59/articulo-32"
+version = "2022-09-27"
+found_by = "reviewer"
+why = "It says where supports are regulated, and no part of the answer rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-3"
+version = "2026-01-28"
+found_by = "reviewer"
+why = "It counts a person as a child or adolescent until eighteen, for that Code. It agrees with the answer, and the cell's notes name it without citing it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1071-o138/articulo-569"
+version = "2022-01-01"
+found_by = "author"
+why = "It says what the judgment on supports names and whether the support may represent the person, which bears on the class with supports. The reading listed article 565 only."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1071-o138/disposicion-final-primera"
+version = "2022-01-01"
+found_by = "author"
+why = "It has supports provided for the persons under a tutela, which bears on the earlier declarations of incapacity. The reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-final-vigesimoctava"
+version = "2022-09-27"
+found_by = "author"
+why = "It takes civil incapacity out of two articles on the civil register, which bears on whether an earlier declaration holds. The reading did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-919-o99/disposicion-transitoria-primera"
+version = "2022-09-27"
+found_by = "author"
+why = "It keeps the rights acquired under the Código de Familia of 1975, which bears on the person who married before eighteen. The reading did not list it."
