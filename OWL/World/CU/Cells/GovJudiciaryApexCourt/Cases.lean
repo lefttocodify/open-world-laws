@@ -29,6 +29,12 @@ def lastBefore195 : Date := { year := 1999, month := 12, day := 24 }
 /-- The first day of the Decreto-Ley No. 195/1999. -/
 def firstOf195 : Date := { year := 1999, month := 12, day := 25 }
 
+/-- The day before the Decreto-Ley No. 215/2000 came into force. -/
+def lastBefore215 : Date := { year := 2000, month := 12, day := 26 }
+
+/-- The first day of the Decreto-Ley No. 215/2000. -/
+def firstOf215 : Date := { year := 2000, month := 12, day := 27 }
+
 /-- The day before the Ley No. 97/2002 came into force. -/
 def lastBeforeMilitaryLaw : Date := { year := 2003, month := 5, day := 8 }
 
@@ -477,16 +483,16 @@ theorem who_elected_on_the_first_day :
   and_intros <;> rfl
 
 /-- Until 9 April 2019 whether the Consejo de Estado revokes a judge between the Assembly's sessions
-is left to a person, for every judge and whoever elected them; for the Sala de lo Militar so is the
-part of the Minister. -/
+is left to a person, for every judge and whoever elected them. For the Sala de lo Militar so is the
+part of the Minister and, until 8 May 2003, whether a cause is needed. -/
 theorem who_revoked_until_2019_is_left_to_a_person :
     removesWith firstOf82 ordinaryDay =
       some (some
         [.undetermined [councilRevokes], .undetermined [councilRevokes],
          .undetermined [councilRevokes],
-         .undetermined [militaryRemoval, militaryLaw, councilRevokes],
+         .undetermined [militaryRemoval, militaryCause, councilRevokes],
          .undetermined [councilRevokes],
-         .undetermined [militaryRemoval, militaryLaw, councilRevokes]]) ∧
+         .undetermined [militaryRemoval, militaryCause, councilRevokes]]) ∧
     removesWith lastBeforeConstitution ordinaryDay =
       some (some
         [.undetermined [councilRevokes], .undetermined [councilRevokes],
@@ -509,7 +515,8 @@ theorem the_number_of_lay_judges_changes_hands_on_25_december_1999 :
     routesOn lastBefore195 = some (some (benchRegulated ordinaryDay)) ∧
     (lay1999 ordinaryDay).seats = .delegated (.body .judicialCouncil) [e23] ∧
     routesOn firstOf195 = some (some (bench1999 ordinaryDay)) ∧
-    routesOn lastBeforeMilitaryLaw = some (some (bench1999 ordinaryDay)) ∧
+    routesOn lastBefore215 = some (some (bench1999 ordinaryDay)) ∧
+    routesOn lastBeforeMilitaryLaw = some (some (bench2000 ordinaryDay)) ∧
     (cell.standard firstOfMilitaryLaw).1 = "elected-by-assembly" ∧
     routesOn firstOfMilitaryLaw = some (some (bench2003 ordinaryDay)) ∧
     (military2003 ordinaryDay).seats =
@@ -529,6 +536,61 @@ theorem the_number_of_lay_judges_changes_hands_on_25_december_1999 :
     (cell.fire firstOfMilitaryLaw exceptionalDay).1 = "exceptional-situation" ∧
     stepsWith firstOfMilitaryLaw fromLowerCourt = stepsWith firstOfMilitaryLaw ordinaryDay ∧
     routesOn lastBeforeConstitution = some (some (bench2003 ordinaryDay)) := by
+  and_intros <;> rfl
+
+/-- From 27 December 2000 to 8 May 2003 one Vice-President heads the military courts, on a route of
+its own. The proposal is that of the Ley No. 82, and the Minister's part in the election is left to
+a person. No such office stood the day before, and from 9 May 2003 the Ley No. 97 has it elected as
+the other Vice-Presidents. -/
+theorem the_vice_president_of_the_military_courts_from_2000_to_2003 :
+    (cell.standard lastBefore215).1 = "elected-by-assembly" ∧
+    (cell.standard firstOf215).1 = "elected-by-assembly" ∧
+    routesOn firstOf215 = some (some (bench2000 ordinaryDay)) ∧
+    seatsOn lastBefore215 = some (some [some (.exactly 1), none, none, none, none, none]) ∧
+    seatsOn firstOf215 =
+      some (some [some (.exactly 1), none, some (.exactly 1), none, none, none, none]) ∧
+    moversOn firstOf215 =
+      some (some
+        [some (.only [.actor .headOfState]), some (.only [.actor .headOfState]),
+         some (.only [.actor .headOfState]), some .application, some .application,
+         some commission, some jointly]) ∧
+    (militaryVice2000 ordinaryDay).appointment.appoint = .undetermined [militaryViceElection] ∧
+    (militaryVice2000 betweenSessions).appointment.appoint =
+      .undetermined [militaryViceElection, councilElects] ∧
+    (militaryVice2000 betweenSessions).appointment.confirm = .undetermined [councilReports] ∧
+    stepsWith firstOf215 ordinaryDay =
+      some (some
+        [some [.elect .legislature], some [.elect .legislature], none,
+         some competitionStepsRegulated, some jointStepsRegulated,
+         some [.elect .legislature], some [.elect .legislature]]) ∧
+    termsWith firstOf215 ordinaryDay =
+      some (some [some {}, some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
+    seatsOn firstOfMilitaryLaw = seatsOn lastBefore215 := by
+  and_intros <;> rfl
+
+/-- On those days too the branches of the other facts answer, and a judge of the Sala de lo Militar
+is removed as before. -/
+theorem the_other_facts_from_2000_to_2003 :
+    (cell.fire firstOf215 betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire firstOf215 withoutCompetition).1 = "without-competition" ∧
+    (cell.fire firstOf215 toVacancy).1 = "lay-vacancy" ∧
+    (cell.fire firstOf215 heldOver).1 = "lay-held-over" ∧
+    (cell.fire firstOf215 exceptionalDay).1 = "exceptional-situation" ∧
+    (cell.fire lastBefore215 betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire lastBefore215 withoutCompetition).1 = "without-competition" ∧
+    (cell.fire lastBefore215 toVacancy).1 = "lay-vacancy" ∧
+    (cell.fire lastBefore215 heldOver).1 = "lay-held-over" ∧
+    routesWith firstOf215 withoutCompetition = some (some (bench2000 withoutCompetition)) ∧
+    routesWith firstOf215 toVacancy = some (some (bench2000 toVacancy)) ∧
+    routesWith firstOf215 heldOver = some (some (bench2000 heldOver)) ∧
+    routesWith firstOf215 betweenSessions = some (some (bench2000 betweenSessions)) ∧
+    removesWith lastBeforeMilitaryLaw ordinaryDay =
+      some (some
+        [.undetermined [councilRevokes], .undetermined [councilRevokes],
+         .undetermined [councilRevokes], .undetermined [councilRevokes],
+         .undetermined [militaryRemoval, militaryCause, councilRevokes],
+         .undetermined [councilRevokes],
+         .undetermined [militaryRemoval, militaryCause, councilRevokes]]) := by
   and_intros <;> rfl
 
 /-- Until 31 December 2021 a lay judge elected to a vacancy serves what is left of the mandate,
@@ -714,23 +776,31 @@ theorem the_council_elects_from_10_april_2019 :
          some [.elect (.other "Consejo de Estado")]]) := by
   and_intros <;> rfl
 
-/-- Whether the Assembly must ratify what the Consejo de Estado elects between sessions is left to a
-person from 10 April 2019. The court's President, whom the Assembly elects even then, needs no other
-body. -/
-theorem ratification_between_sessions_is_left_to_a_person :
+/-- From 10 April 2019 the Assembly ratifies, by a vote, what the Consejo de Estado elects between
+sessions. The court's President, whom the Assembly elects even then, needs no other body. The
+majority is that of the votes cast, and from 16 January 2020 that of the valid votes. -/
+theorem the_assembly_ratifies_what_the_council_elects :
+    ratified2019.value? = some
+      [.vote .legislature
+        [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
+        [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]] ∧
+    ratified2020.value? = some
+      [.vote .legislature
+        [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
+        [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]] ∧
     confirmsWith firstOfConstitution betweenSessions =
-      some (some [.determined [] [c109president], .undetermined [ratification],
-        .undetermined [ratification], .undetermined [ratification],
-        .undetermined [ratification], .undetermined [ratification]]) ∧
+      some (some [.determined [] [c109president], ratified2019,
+        ratified2019, ratified2019,
+        ratified2019, ratified2019]) ∧
     confirmsWith lastBefore131 betweenSessions =
       confirmsWith firstOfConstitution betweenSessions ∧
     confirmsWith firstOf131 betweenSessions =
-      some (some [.determined [] [c109president], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
+      some (some [.determined [] [c109president], ratified2020,
+        ratified2020, ratified2020,
+        ratified2020, ratified2020]) ∧
     confirmsWith lastBeforeRules betweenSessions =
-      some (some [.determined [] [t79president], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
+      some (some [.determined [] [t79president], ratified2020,
+        ratified2020, ratified2020]) ∧
     confirmsWith lastBeforeRules earlierProceedingBetweenSessions =
       confirmsWith lastBeforeRules betweenSessions := by
   and_intros <;> rfl
@@ -1118,9 +1188,9 @@ theorem the_other_facts_in_late_january_2022 :
            .elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")]]) ∧
     confirmsWith lastBefore146 betweenSessions =
-      some (some [.determined [] [t79president], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020]]) ∧
+      some (some [.determined [] [t79president], ratified2020,
+        ratified2020, ratified2020,
+        ratified2020]) ∧
     (cell.fire lastBefore146 withoutCompetition).1 = "without-competition" ∧
     stepsWith lastBefore146 withoutCompetition =
       some (some
@@ -1278,10 +1348,10 @@ theorem the_other_facts_today :
          some [.elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")]]) ∧
     confirmsWith day2026 betweenSessions =
-      some (some [.determined [] [t79president], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
-        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
+      some (some [.determined [] [t79president], ratified2020,
+        ratified2020, ratified2020,
+        ratified2020, ratified2020,
+        ratified2020, ratified2020]) ∧
     (cell.fire day2026 withoutCompetition).1 = "without-competition" ∧
     (cell.fire firstOf146 withoutCompetition).1 = "without-competition" ∧
     (chamberOrdinary withoutCompetition).appointment.appoint.value? =
