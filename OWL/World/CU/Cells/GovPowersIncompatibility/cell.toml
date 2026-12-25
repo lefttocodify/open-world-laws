@@ -1,6 +1,6 @@
 # Cuba's incompatible offices cell: the National Assembly's Reglamento of 1996 and Ley No. 131/2019;
-# article 143 of the Constitution of 2019; article 62 of the Ley No. 82/1997, article 63 of Ley
-# 140/2021 and article 58 of the Ley 189/2026, on judges.
+# article 143 of the Constitution of 2019; articles 53, 62 and 66 of the Ley No. 82/1997, articles
+# 63, 90, 134 and 146 of Ley 140/2021 and article 58 of the Ley 189/2026, on judges.
 schema = "cell-toml/1"
 id = "CU:gov.powers.incompatibility"
 topic = "gov.powers.incompatibility"

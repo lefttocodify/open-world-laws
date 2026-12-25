@@ -332,7 +332,8 @@ theorem top_court_president_under_82 :
       some (.determined .barred [j62one]) := by
   and_intros <;> rfl
 
-/-- A lay judge may be a deputy, and no rule bars one from the Government, under the Ley No. 82. -/
+/-- A lay judge may be a deputy under the Ley No. 82; the place in the Government is left to a
+person. -/
 theorem lay_judge_under_82 :
     (cell.fire firstOf82 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire firstOf82 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
@@ -340,49 +341,54 @@ theorem lay_judge_under_82 :
     (cell.fire firstOf82 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire firstOf82 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
-      some (.noRule searches [j62one]) ∧
+      some (.undetermined [lay82]) ∧
     (cell.fire firstOf272 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire firstOf272 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
       some (.determined .allowed [r51, r45]) ∧
     (cell.fire firstOf272 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire firstOf272 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
-      some (.noRule searches [j62one]) ∧
+      some (.undetermined [lay82]) ∧
     (cell.fire firstOf2019 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire firstOf2019 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
       some (.determined .allowed [r51, r45]) ∧
     (cell.fire firstOf2019 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire firstOf2019 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
-      some (.noRule searches [j62one]) ∧
+      some (.undetermined [lay82]) ∧
     (cell.fire lastOf82 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire lastOf82 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
       some (.determined .allowed [n88]) ∧
     (cell.fire lastOf82 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [j62two]) ∧
     (cell.fire lastOf82 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
-      some (.noRule searches [j62one]) := by
+      some (.undetermined [lay82]) := by
   and_intros <;> rfl
 
-/-- Since Ley 140 no text speaks of a lay judge who is a deputy or a member of the Government. -/
+/-- Since Ley 140 both the seat and the place in the Government are left to a person. From 25
+September 2026 the missing wording of article 63 stands beside the first. -/
 theorem lay_judge_since_140 :
     (cell.fire firstOf140 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire firstOf140 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
       some (.determined .allowed [n88]) ∧
     (cell.fire firstOf140 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
-      some (.noRule searches [t63one, t63two]) ∧
+      some (.undetermined [laySeat]) ∧
     (cell.fire firstOf140 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
-      some (.noRule searches [t63one]) ∧
+      some (.undetermined [lay140]) ∧
     (cell.fire lastOfBan { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire lastOfBan { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
       some (.determined .allowed [n88]) ∧
+    (cell.fire lastOfBan { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
+      some (.undetermined [laySeat]) ∧
+    (cell.fire lastOfBan { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
+      some (.undetermined [lay140]) ∧
     (cell.fire firstOf189 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire firstOf189 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
       some (.determined .allowed [n88]) ∧
     (cell.fire firstOf189 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
-      some (.noRule searches [w58, w5]) ∧
+      some (.undetermined [laySeat, article63]) ∧
     (cell.fire firstOf189 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
-      some (.noRule searches [w58, w5]) := by
+      some (.undetermined [lay140]) := by
   and_intros <;> rfl
 
 /-- A non-permanent substitute may be a deputy; the place in the Government is left to a person. -/

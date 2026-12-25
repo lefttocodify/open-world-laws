@@ -14,9 +14,13 @@ other post with authority or an executive function, and so from the Government. 
 the Ley 189 repealed article 63.1. The mirror holds no wording of article 63 from that day, so a
 judge's seat in the Assembly is a gap, and a judge's place in the Government is left to a person.
 
-A lay judge is under no ban in any text read. Before 1998 the judges' part waits for the Ley No. 70
-of 1990, which the mirror does not hold, but for the president of the Tribunal Supremo Popular, whom
-the rules of the Assembly name among those who may be deputies.
+The bans name the professional judges alone. A lay judge may be a deputy until 31 December 2021, by
+article 62.2 of the Ley No. 82. Both laws end the functions of a judge who passes to other
+functions, and article 146.1 of Ley 140 says so of the lay judges. Whether that keeps a lay judge
+out of the Government, and since 2022 out of the Assembly, is left to a person. Before 1998 the
+judges' part waits for the Ley No. 70 of 1990, which the mirror does not hold, but for the president
+of the Tribunal Supremo Popular, whom the rules of the Assembly name among those who may be
+deputies.
 
 The Constitution of 1976, as reformed in 1992, has the president of the Consejo de Estado elected
 from among the deputies, and makes that person president of the Consejo de Ministros too. No text
@@ -113,6 +117,27 @@ def j62two : Cite :=
       Asambleas del Poder Popular, sin que puedan ocupar cargos profesionales o con facultad \
       ejecutiva en dichos órganos durante el ejercicio de su función jurisdiccional." }
 
+/-- Ley No. 82/1997, article 53.4: how long a lay judge serves each year. -/
+def j53 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/articulo-53", version := "1998-01-01"
+    language := "es"
+    quote := "Los jueces legos desempeñan sus funciones no más de un mes cada año, mientras duren \
+      sus mandatos." }
+
+/-- Ley No. 82/1997, article 66.1 f): a judge who passes to other functions ceases. -/
+def j66 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/articulo-66", version := "1998-01-01"
+    language := "es"
+    quote := "por pasar a desempeñar otras funciones" }
+
+/-- Ley No. 82/1997, article 66.2 b): a non-permanent substitute who leaves the post they came from
+ceases. -/
+def j66substitute : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/articulo-66", version := "1998-01-01"
+    language := "es"
+    quote := "en el caso de los profesores de las Facultades de Derecho y los juristas del \
+      Tribunal Supremo Popular, por cesar en el desempeño de estos cargos" }
+
 /-- Decreto-Ley No. 272/2010, article 3: the Consejo de Ministros is the Government. -/
 def m3 : Cite :=
   { source := "CU", provision := "go-2010-o33-decreto-ley-272/articulo-3", version := "2010-08-13"
@@ -198,6 +223,20 @@ def t90 : Cite :=
     language := "es"
     quote := "la incorporación definitiva a otras funciones" }
 
+/-- Ley 140/2021, article 134.1: how long a lay judge serves each year. -/
+def t134 : Cite :=
+  { source := "CU", provision := "goc-2021-1070-o137/articulo-134", version := "2022-01-01"
+    language := "es"
+    quote := "Los jueces legos, durante la vigencia de sus mandatos, ejercen las funciones \
+      judiciales por un período de hasta treinta días cada año" }
+
+/-- Ley 140/2021, article 146.1: the causes of article 90 reach the lay judges. -/
+def t146 : Cite :=
+  { source := "CU", provision := "goc-2021-1070-o137/articulo-146", version := "2022-01-01"
+    language := "es"
+    quote := "A los jueces legos les son aplicables las causas de cese en el ejercicio de las \
+      funciones judiciales previstas para los jueces profesionales en el Artículo 90 de esta Ley" }
+
 /-- Ley 189/2026, article 58.3: other paid posts of a magistrate or professional judge need leave.
 -/
 def w58 : Cite :=
@@ -260,8 +299,8 @@ def held : Blocker :=
 
 /-- What a substitute judge may hold between the periods of service. -/
 def sittings : Blocker :=
-  .human j62substitute "recesan en esas actividades durante el período en que desempeñan de manera \
-    efectiva las funciones judiciales"
+  .human j62substitute "recesan en esas actividades durante el período en que desempeñan de \
+    manera efectiva las funciones judiciales"
     "Whether a professional judge who is a non-permanent substitute may be a member of the \
     Consejo de Ministros. On one reading the judge may, and only pauses that work while serving \
     as a judge: the ban of the same article runs during the effective exercise of the functions, \
@@ -270,7 +309,49 @@ def sittings : Blocker :=
     also ask for the express leave of the body that designated the minister, if the work as a \
     judge is a paid post of its own. On the other the judge may not: the sentence keeps only the \
     tie with the body the substitute comes from, and the ban on posts with authority covers every \
-    professional judge."
+    professional judge. Article 66 speaks for the second: at 1 f) it ends the functions of a \
+    judge who passes to other functions, and at 2 b) those of a substitute who leaves the post of \
+    law professor or of jurist of the Tribunal Supremo Popular. It does not say whether one who \
+    becomes a minister and keeps the first post has passed to other functions."
+
+/-- Whether a lay judge may join the Government, under the Ley No. 82. -/
+def lay82 : Blocker :=
+  .human j66 "por pasar a desempeñar otras funciones"
+    "Whether a lay judge may be a member of the Consejo de Ministros. Article 62.1 bars the \
+    professional judges alone. But article 66.1 f) ends the functions of the judges who pass to \
+    other functions, and does not name one kind of judge, as items a) and b) do. On one reading \
+    the lay judge may hold both offices: the work as a judge takes no more than a month a year, \
+    beside a usual occupation with which article 53 keeps the tie, so a lay judge who becomes a \
+    minister changes that occupation and does not leave the court. On the other the lay judge may \
+    not: a minister's functions are other functions, and taking them ends those of the judge."
+
+/-- Whether a lay judge may join the Government, under Ley 140. -/
+def lay140 : Blocker :=
+  .human t146 "las causas de cese en el ejercicio de las funciones judiciales previstas para los \
+    jueces profesionales"
+    "Whether a lay judge may be a member of the Consejo de Ministros. Article 63.1, until 24 \
+    September 2026, bars magistrates and professional judges alone, and article 58.3 of the Ley \
+    189, from the next day, asks them alone for leave. But article 146.1 applies to the lay \
+    judges the causes of article 90, and its 1 e) ends the functions of a judge who passes for \
+    good to other functions. On one reading the lay judge may hold both offices: the work as a \
+    judge takes up to thirty days a year, by article 134.1, beside a usual occupation whose \
+    rights and income article 136 keeps, so a lay judge who becomes a minister changes that \
+    occupation and does not leave the court. On the other the lay judge may not: becoming a \
+    minister is to pass for good to other functions, and ends those of the judge."
+
+/-- Whether a lay judge may be a deputy, under Ley 140. -/
+def laySeat : Blocker :=
+  .human t146 "las causas de cese en el ejercicio de las funciones judiciales previstas para los \
+    jueces profesionales"
+    "Whether a lay judge may be a deputy. Article 62.2 of the Ley No. 82 said so until 31 \
+    December 2021. Article 63.2 of the Ley 140 says it of magistrates and professional judges, \
+    and no text says it of lay judges. But article 146.1 applies to them the causes of article \
+    90, and its 1 e) ends the functions of a judge who passes for good to other functions. On one \
+    reading a deputy's seat is no such change: the same cause holds for the professional judges, \
+    whom article 63.2, in its wording until 24 September 2026, lets be deputies, and article 115 \
+    of the Constitution keeps a deputy's tie with the place of work. On the other article 63.2 is \
+    an exception for magistrates and professional judges alone, and a lay judge elected a deputy \
+    passes to other functions and loses the first office."
 
 /-- Whether a judge may join the Government since the ban was repealed. -/
 def leave : Blocker :=
@@ -283,15 +364,6 @@ def leave : Blocker :=
     58.2 of the same law and article 59.2 of the Decreto Presidencial 280 ask of directors. On \
     the other a judge who becomes a minister loses the first office, since article 90.1 e) of the \
     Ley 140 ends the functions of a judge who passes for good to other functions."
-
-/-- Where the law was searched for a rule on a lay judge, and for what. Declared with `abbrev`, so
-that the proofs that an answer rests on something see through the name to the list. -/
-abbrev searches : List String :=
-  ["text mirror, CU at 1ce210c, all 102 norms, every provision and wording: incompatib, simultáne, \
-    otro cargo, otros cargos, otro empleo, más de un cargo, dos cargos, doble condición, cargo \
-    ejecutivo, cargos administrativos, cargo profesional, pluriempleo, juez, jueces, juez lego, \
-    jueces legos, magistrad, diputad, ministr, Primer Ministro, miembros del Consejo de Ministros, \
-    no pueden ser, no pueden desempeñar, no pueden integrar"]
 
 /-- The President of the two councils, before the Ley No. 82. -/
 def bothCouncils1996 : Exception Local Answer :=
@@ -355,28 +427,27 @@ def bothCouncils1998 : Exception Local Answer :=
 def lay1998 : Exception Local Answer :=
   { name := "lay-judge"
     summary := "The judge is a lay judge."
-    basis := [r51, r45, j62two, j62one]
-    searched := searches
+    basis := [r51, r45, j62two, j62one, j66, j53]
     applies := fun _ l => l.person == .layJudge
     outcome := fun _ _ =>
       .determined
         { ministerInLegislature := .determined .allowed [r51, r45]
           judgeInLegislature := .determined .allowed [j62two]
-          judgeInGovernment := .noRule searches [j62one] }
-        [r51, r45, j62two, j62one] }
+          judgeInGovernment := .undetermined [lay82] }
+        [r51, r45, j62two, j62one, j66, j53] }
 
 /-- A non-permanent substitute, under the Ley No. 82 and the Reglamento of 1996. -/
 def substitute1998 : Exception Local Answer :=
   { name := "substitute-judge"
     summary := "The judge is a professional judge elected as a non-permanent substitute."
-    basis := [r51, r45, j62two, j62one, j62substitute]
+    basis := [r51, r45, j62two, j62one, j62substitute, j66, j66substitute]
     applies := fun _ l => l.person == .substituteJudge
     outcome := fun _ _ =>
       .determined
         { ministerInLegislature := .determined .allowed [r51, r45]
           judgeInLegislature := .determined .allowed [j62two]
           judgeInGovernment := .undetermined [sittings] }
-        [r51, r45, j62two, j62one, j62substitute] }
+        [r51, r45, j62two, j62one, j62substitute, j66, j66substitute] }
 
 /-- Under the Ley No. 82, until the Decreto-Ley No. 272. -/
 def under82 : Rule Local Answer :=
@@ -480,28 +551,27 @@ def since2019 : Rule Local Answer :=
 def lay2020 : Exception Local Answer :=
   { name := "lay-judge"
     summary := "The judge is a lay judge."
-    basis := [n88, j62two, j62one]
-    searched := searches
+    basis := [n88, j62two, j62one, j66, j53]
     applies := fun _ l => l.person == .layJudge
     outcome := fun _ _ =>
       .determined
         { ministerInLegislature := .determined .allowed [n88]
           judgeInLegislature := .determined .allowed [j62two]
-          judgeInGovernment := .noRule searches [j62one] }
-        [n88, j62two, j62one] }
+          judgeInGovernment := .undetermined [lay82] }
+        [n88, j62two, j62one, j66, j53] }
 
 /-- A non-permanent substitute, under the Ley No. 82 and the Ley No. 131. -/
 def substitute2020 : Exception Local Answer :=
   { name := "substitute-judge"
     summary := "The judge is a professional judge elected as a non-permanent substitute."
-    basis := [n88, j62two, j62one, j62substitute]
+    basis := [n88, j62two, j62one, j62substitute, j66, j66substitute]
     applies := fun _ l => l.person == .substituteJudge
     outcome := fun _ _ =>
       .determined
         { ministerInLegislature := .determined .allowed [n88]
           judgeInLegislature := .determined .allowed [j62two]
           judgeInGovernment := .undetermined [sittings] }
-        [n88, j62two, j62one, j62substitute] }
+        [n88, j62two, j62one, j62substitute, j66, j66substitute] }
 
 /-- From the Ley No. 131 until Ley 140. -/
 def sinceLaw131 : Rule Local Answer :=
@@ -538,15 +608,14 @@ def prime2022 : Exception Local Answer :=
 def lay2022 : Exception Local Answer :=
   { name := "lay-judge"
     summary := "The judge is a lay judge."
-    basis := [n88, t63one, t63two]
-    searched := searches
+    basis := [n88, t63one, t63two, t146, t90, t134]
     applies := fun _ l => l.person == .layJudge
     outcome := fun _ _ =>
       .determined
         { ministerInLegislature := .determined .allowed [n88]
-          judgeInLegislature := .noRule searches [t63one, t63two]
-          judgeInGovernment := .noRule searches [t63one] }
-        [n88, t63one, t63two] }
+          judgeInLegislature := .undetermined [laySeat]
+          judgeInGovernment := .undetermined [lay140] }
+        [n88, t63one, t63two, t146, t90, t134] }
 
 /-- Under Ley 140, until the Ley 189. -/
 def under140 : Rule Local Answer :=
@@ -583,15 +652,14 @@ def prime2026 : Exception Local Answer :=
 def lay2026 : Exception Local Answer :=
   { name := "lay-judge"
     summary := "The judge is a lay judge."
-    basis := [n88, w58, w5]
-    searched := searches
+    basis := [n88, w58, w5, t146, t90, t134]
     applies := fun _ l => l.person == .layJudge
     outcome := fun _ _ =>
       .determined
         { ministerInLegislature := .determined .allowed [n88]
-          judgeInLegislature := .noRule searches [w58, w5]
-          judgeInGovernment := .noRule searches [w58, w5] }
-        [n88, w58, w5] }
+          judgeInLegislature := .undetermined [laySeat, article63]
+          judgeInGovernment := .undetermined [lay140] }
+        [n88, w58, w5, t146, t90, t134] }
 
 /-- Since the Ley 189 repealed the ban on a judge holding other posts with authority. -/
 def since189 : Rule Local Answer :=
