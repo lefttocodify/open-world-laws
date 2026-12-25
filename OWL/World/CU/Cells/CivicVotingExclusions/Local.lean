@@ -19,9 +19,13 @@ inductive Code where
   November 2022, unless the Ley 151/2022 is more favourable. Until 28 November 2022 it is the code
   in force, and this value answers as `current`. -/
   | of1987
-  /-- The Ley No. 21 of 1979, which applies to an offence committed while it was in force, before 30
-  April 1988, unless a later code is more favourable. -/
+  /-- The Ley No. 21 of 1979, which applies to an offence committed while it was in force, from 1
+  November 1979 to 29 April 1988, unless a later code is more favourable. -/
   | of1979
+  /-- The Código de Defensa Social of 1936, with the other penal laws that the Ley No. 21 repealed.
+  It applies to an offence committed while it was in force, before 1 November 1979, unless a later
+  code is more favourable. The Ley No. 21 also kept it for a time for those from 14 to 16. -/
+  | of1936
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
