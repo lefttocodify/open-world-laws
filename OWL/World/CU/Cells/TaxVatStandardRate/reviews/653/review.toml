@@ -1,0 +1,628 @@
+# Review 653 of Cuba's standard rate of consumption tax cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:tax.vat-standard-rate"
+assignment = 653
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "09b965606fc35e6397cdc57f6a22281ab092f4b4"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-60"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-132"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-133"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-136"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-137"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-138"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-139"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-146"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-149"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-150"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-151"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-153"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-160"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-especial-tercera"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-segunda"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-transitoria-primera"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-transitoria-segunda"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-transitoria-tercera"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-133"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-138"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-149"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-150"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-783-ex68/articulo-1"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-783-ex68/disposicion-final-primera"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/articulo-55"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/articulo-56"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/articulo-58"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/articulo-59"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/disposicion-especial-primera"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-63"
+version = "2014-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-65"
+version = "2014-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-66"
+version = "2014-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/disposicion-especial-primera"
+version = "2014-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/disposicion-especial-tercera"
+version = "2014-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-77"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-78"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-80"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-81"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/disposicion-especial-tercera"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-85"
+version = "2016-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-86"
+version = "2016-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-92"
+version = "2016-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-94"
+version = "2016-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/disposicion-especial-cuarta"
+version = "2016-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-87"
+version = "2017-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-88"
+version = "2017-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-89"
+version = "2017-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-95"
+version = "2017-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-97"
+version = "2017-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/disposicion-especial-tercera"
+version = "2017-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-85"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-86"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-87"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-94"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-96"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/disposicion-especial-tercera"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-87"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-88"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-89"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-96"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-98"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/disposicion-especial-tercera"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-88"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-89"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-90"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-97"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-99"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/disposicion-especial-tercera"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-78"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-79"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-80"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-85"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-78"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-79"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-80"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-81"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-82"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-86"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-65"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-76"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-77"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-78"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-79"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-80"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-85"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-76"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-77"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-78"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-79"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-84"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-74"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-75"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-76"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-77"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-78"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-83"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-58"
+version = "2026-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-59"
+version = "2026-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-60"
+version = "2026-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-61"
+version = "2026-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-62"
+version = "2026-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-67"
+version = "2026-01-01"
+language = "es"
