@@ -69,97 +69,147 @@ def allOfThem : VoteThreshold :=
 /-- A municipal judge, chosen without the competition. -/
 def municipalDirect : Local :=
   { post := .municipal, direct := true, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A judge of a provincial court. -/
 def provincial : Local :=
   { post := .provincial, direct := false, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A judge of a provincial court, chosen without the competition. -/
 def provincialDirect : Local :=
   { post := .provincial, direct := true, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A judge of Isla de la Juventud, chosen without the competition. -/
 def islandDirect : Local :=
   { post := .island, direct := true, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- The head of a provincial court. -/
 def provincialHead : Local :=
   { post := .provincialHead, direct := false, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- The head of a provincial court, chosen without the competition. -/
 def provincialHeadDirect : Local :=
   { post := .provincialHead, direct := true, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A judge of Isla de la Juventud. -/
 def island : Local :=
   { post := .island, direct := false, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- The head of the special court of Isla de la Juventud. -/
 def islandHead : Local :=
   { post := .islandHead, direct := false, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- The head of that court, chosen without the competition. -/
 def islandHeadDirect : Local :=
   { post := .islandHead, direct := true, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- The head of that court, during an exceptional situation. -/
 def islandHeadExceptional : Local :=
   { post := .islandHead, direct := false, recess := false,
-    exceptional := true }
+    exceptional := true, earlier := false }
 
 /-- A judge of the Supreme Court. -/
 def supreme : Local :=
   { post := .supreme, direct := false, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A judge of the Supreme Court, chosen without the competition. -/
 def supremeDirect : Local :=
   { post := .supreme, direct := true, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A judge of the Supreme Court, chosen between sessions. -/
 def supremeRecess : Local :=
   { post := .supreme, direct := false, recess := true,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A judge of the Supreme Court, chosen without the competition and chosen between sessions. -/
 def supremeDirectRecess : Local :=
   { post := .supreme, direct := true, recess := true,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A vice-president of the Supreme Court. -/
 def supremeVice : Local :=
   { post := .supremeVice, direct := false, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A vice-president of the Supreme Court, chosen between sessions. -/
 def supremeViceRecess : Local :=
   { post := .supremeVice, direct := false, recess := true,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- The President of the Supreme Court. -/
 def supremePresident : Local :=
   { post := .supremePresident, direct := false, recess := false,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- The President of the Supreme Court, chosen between sessions. -/
 def supremePresidentRecess : Local :=
   { post := .supremePresident, direct := false, recess := true,
-    exceptional := false }
+    exceptional := false, earlier := false }
 
 /-- A municipal judge, in an exceptional situation. -/
 def municipalExceptional : Local :=
   { post := .municipal, direct := false, recess := false,
-    exceptional := true }
+    exceptional := true, earlier := false }
+
+/-- A municipal judge whose revocation began before 2022. -/
+def municipalEarlier : Local :=
+  { post := .municipal, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- A municipal judge chosen without the competition, whose revocation began before 2022. -/
+def municipalDirectEarlier : Local :=
+  { post := .municipal, direct := true, recess := false,
+    exceptional := false, earlier := true }
+
+/-- A judge of a provincial court whose revocation began before 2022. -/
+def provincialEarlier : Local :=
+  { post := .provincial, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- The head of a provincial court whose revocation began before 2022. -/
+def provincialHeadEarlier : Local :=
+  { post := .provincialHead, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- A judge of Isla de la Juventud whose revocation began before 2022. -/
+def islandEarlier : Local :=
+  { post := .island, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- The head of the special court of Isla de la Juventud whose revocation began before 2022. -/
+def islandHeadEarlier : Local :=
+  { post := .islandHead, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- A judge of the Supreme Court whose revocation began before 2022. -/
+def supremeEarlier : Local :=
+  { post := .supreme, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- A vice-president of the Supreme Court whose revocation began before 2022. -/
+def supremeViceEarlier : Local :=
+  { post := .supremeVice, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- The President of the Supreme Court, whose revocation began before 2022. -/
+def supremePresidentEarlier : Local :=
+  { post := .supremePresident, direct := false, recess := false,
+    exceptional := false, earlier := true }
+
+/-- A municipal judge whose revocation began before 2022, in an exceptional situation. -/
+def municipalExceptionalEarlier : Local :=
+  { post := .municipal, direct := false, recess := false,
+    exceptional := true, earlier := true }
 
 /-- Today a judge enters by the competition and is elected by the Governing Council of the Supreme
 Court, on the proposal of the provincial court's council, for no term. -/
@@ -695,7 +745,7 @@ theorem a_vice_president_of_the_supreme_court :
 /-- The Assembly elects the President of the Supreme Court, on the proposal of the head of state,
 who until 9 April 2019 is the president of the Consejo de Estado, also when it is not in session,
 since the Consejo de Estado may only suspend the holder. When the Assembly revokes that office on
-its own motion, it hears the holder. -/
+its own motion, it hears the holder. From 2022 the removal is left to a person. -/
 theorem the_president_of_the_supreme_court :
     (cell.fire lastOf82Alone supremePresident).1 = "supreme-president" ∧
     (cell.fire lastOf82Alone supremePresident).2.value?.map (·.nominate.value?) = some (some
@@ -725,12 +775,58 @@ theorem the_president_of_the_supreme_court :
       [.actor .headOfState])) ∧
     (cell.fire firstOf140 supremePresident).2.value?.map (·.appoint.value?) = some (some [.elect
       .legislature]) ∧
-    (cell.fire firstOf140 supremePresident).2.value?.map (·.remove.value?) = some (some [.forCause
-      [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote .legislature
-      [overHalfOfValid] [overHalfOfAll]], .forCause [.initiative [.actor
-      .headOfState], .vote .legislature [overHalfOfValid] [overHalfOfAll]], .forCause
-      [.consultation (.other "organización sindical"), .initiative [.actor .judicialCouncil],
-      .vote .legislature [overHalfOfValid] [overHalfOfAll]]]) := by
+    (cell.fire firstOf140 supremePresident).2.value?.map (·.remove) = some (.undetermined
+      [chiefRemoval]) ∧
+    (cell.fire day2026 supremePresident).2.value?.map (·.remove) = some (.undetermined
+      [chiefRemoval]) := by
+  and_intros <;> rfl
+
+/-- From 2022 the removal in a revocation begun before that year is left to a person, with a gap,
+whatever the post. -/
+theorem a_revocation_begun_before_2022 :
+    (cell.fire firstOf140 municipalEarlier).1 = "earlier-revocation" ∧
+    (cell.fire firstOf140 municipalEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 provincialEarlier).1 = "earlier-revocation" ∧
+    (cell.fire firstOf140 provincialEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 islandEarlier).1 = "earlier-revocation" ∧
+    (cell.fire firstOf140 islandEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 municipalDirectEarlier).1 = "without-competition" ∧
+    (cell.fire firstOf140 municipalDirectEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 provincialHeadEarlier).1 = "provincial-head" ∧
+    (cell.fire firstOf140 provincialHeadEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 islandHeadEarlier).1 = "island-head" ∧
+    (cell.fire firstOf140 islandHeadEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 supremeEarlier).1 = "supreme-judge" ∧
+    (cell.fire firstOf140 supremeEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 supremeViceEarlier).1 = "supreme-vice-president" ∧
+    (cell.fire firstOf140 supremeViceEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) ∧
+    (cell.fire firstOf140 supremePresidentEarlier).2.value?.map (·.remove) = some
+      (.undetermined [chiefRemoval, earlierRevocation, regulation]) ∧
+    (cell.fire day2026 municipalEarlier).2.value?.map (·.remove) = some (.undetermined
+      [earlierRevocation, regulation]) := by
+  and_intros <;> rfl
+
+/-- That fact changes nothing else: how the judge is chosen and serves, the days before 2022, and an
+exceptional situation. -/
+theorem what_an_earlier_revocation_leaves_as_it_was :
+    (cell.fire firstOf140 municipalEarlier).2.value?.map (·.nominate.value?) = some (some
+      (.application)) ∧
+    (cell.fire firstOf140 municipalEarlier).2.value?.map (·.appoint.value?) =
+      (cell.standard firstOf140).2.value?.map (·.appoint.value?) ∧
+    (cell.fire firstOf140 municipalEarlier).2.value?.map (·.confirm.value?) = some (some []) ∧
+    (cell.fire firstOf140 municipalEarlier).2.value?.map (·.term.value?) = some (some {}) ∧
+    (cell.fire lastOf82 municipalEarlier).1 = "municipal-judge" ∧
+    (cell.fire lastOf82 municipalEarlier).2.value?.map (·.remove.value?) =
+      (cell.standard lastOf82).2.value?.map (·.remove.value?) ∧
+    (cell.fire firstOf140 municipalExceptionalEarlier).1 = "exceptional-situation" := by
   and_intros <;> rfl
 
 /-- Whether the Assembly must ratify the judges of the Supreme Court whom the Consejo de Estado
