@@ -497,10 +497,10 @@ language = "es"
 case = "r518e_removal_1998"
 statement = "(r518e_remove r518e_d1998 r518e_normal).map r518e_oneWay = some true"
 reason = "Since the amendment, whether the Consejo de Estado could also revoke the Fiscal General between two sessions of the Assembly is left to a person until 9 April 2019, because it freed the holders of the office in 2010 and 2018. So the cell gives no single way of removal on this day. That the Assembly may revoke at any time, on a proposal, is not in doubt, and the point says so."
-pull_request = 0
+pull_request = 713
 
 [[superseded]]
 case = "r518e_older_holder_removal"
 statement = "(r518e_remove r518e_d1998 r518e_older).map r518e_oneWay = some true"
 reason = "As for r518e_removal_1998: the removal is still the same as for any other holder, and it is left to a person for both."
-pull_request = 0
+pull_request = 713
