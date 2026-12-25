@@ -208,11 +208,12 @@ def childhood : Blocker :=
 
 /-- Whether the rule of 1944 on the marriages before 10 October 1940 was still in force. -/
 def standing : Blocker :=
-  .gap "any change to the first transitional and final provision of the Decreto 358, 'Reglamento \
-    de Ciudadanía', of 4 February 1944, or its repeal, from 1944 to 31 October 2026, which no list \
-    of changes read settles: as published it gives a foreign woman married to a Cuban before 10 \
-    October 1940 the certificate of citizenship with no period of residence, and no text of 1976 \
-    or later that was read says that it was still in force"
+  .gap "the Decreto 3214 of 1944, which applies the first transitional and final provision of the \
+    Decreto 358, 'Reglamento de Ciudadanía', of 4 February 1944, to more women, and whose words \
+    were not found, and any other change to that provision or its repeal, from 1944 to 31 October \
+    2026, which no list of changes read settles: as published it gives a foreign woman married to \
+    a Cuban before 10 October 1940 the certificate of citizenship with no period of residence, and \
+    no text of 1976 or later that was read says that it was still in force"
 
 /-- From 27 September 2022 to 31 October 2026, whether a registered partner is a husband or wife. -/
 def partnered : Blocker :=
@@ -244,16 +245,16 @@ def parental : Blocker :=
 
 /-- Where the law was searched for a period of residence in the cases the President decides. -/
 abbrev searches : List String :=
-  ["text mirror, CU at 1ce210c, the 102 norms it holds, every provision and wording: naturaliz, \
+  ["text mirror, CU at 3b950d5, the 106 norms it holds, every provision and wording: naturaliz, \
     nacionaliz, carta de ciudadanía, and a number of years near residen or domicili",
-   "text mirror, CU at 1ce210c, Ley 172/2024, every provision, read in full: a period of residence \
+   "text mirror, CU at 3b950d5, Ley 172/2024, every provision, read in full: a period of residence \
     for the cases of article 40"]
 
 /-- Where the earlier law was searched for a period of residence, for those it gives none. -/
 abbrev inquiries : List String :=
-  ["text mirror, CU at 1ce210c, the 102 norms it holds, every provision and wording: naturaliz, \
+  ["text mirror, CU at 3b950d5, the 106 norms it holds, every provision and wording: naturaliz, \
     nacionaliz, carta de ciudadanía, and a number of years near residen or domicili",
-   "text mirror, CU at 1ce210c, Decreto 358/1944, every provision held, read in full: a period of \
+   "text mirror, CU at 3b950d5, Decreto 358/1944, every provision held, read in full: a period of \
     residence for those with a child of the marriage and for the cases of article 8 c)"]
 
 /-- Until 9 April 2019, one whose merits or whose case an organ of the State recognises. -/
