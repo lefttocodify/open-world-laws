@@ -407,8 +407,8 @@ def m78 : Cite :=
       Ministros se revocan o sustituyen por la Asamblea Nacional del Poder Popular o el Consejo \
       de Estado, según corresponda, a propuesta del Presidente de la República." }
 
-/-- Who may propose to revoke the Government, under the first wording of the Constitution of
-1976. -/
+/-- Who may propose to revoke the Government, and whether the Consejo de Estado might do it between
+the Assembly's sessions, under the first wording of the Constitution of 1976. -/
 def movers1976 : Blocker :=
   .human k73revoke
     "revocar la elección o designación de las personas elegidas o designadas por ella"
@@ -420,7 +420,12 @@ def movers1976 : Blocker :=
     their designation. On the other the Assembly may act on its own: these articles speak of \
     the replacement of members, one by one, and not of a revocation, and they cannot be meant \
     for that president, who heads the Government by article 72 and whom the Assembly elects \
-    with no proposal."
+    with no proposal. It is also open whether the Consejo de Estado, which by article 87 \
+    represents the Assembly between its sessions, might revoke the Government in its place. \
+    Article 88 g) lets that council replace the members of the Consejo de Ministros then, and \
+    article 73 o) names the Assembly. No text held on these days says that only the Assembly \
+    revokes that council's own president, as article 134 of the Ley No. 37 does from 18 \
+    September 1982."
 
 /-- The same, since the Ley No. 37. -/
 def movers1982 : Blocker :=
