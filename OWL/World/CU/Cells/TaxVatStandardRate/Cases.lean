@@ -10,11 +10,38 @@ namespace OWL.World.CU.Cells.TaxVatStandardRate
 
 open OWL OWL.Topics.Tax.VatStandardRate.V1
 
+/-- A day in June 2013. -/
+def june2013 : Date := { year := 2013, month := 6, day := 1 }
+
+/-- A day in June 2014. -/
+def june2014 : Date := { year := 2014, month := 6, day := 1 }
+
+/-- A day in June 2015. -/
+def june2015 : Date := { year := 2015, month := 6, day := 1 }
+
+/-- A day in June 2016. -/
+def june2016 : Date := { year := 2016, month := 6, day := 1 }
+
+/-- A day in June 2017. -/
+def june2017 : Date := { year := 2017, month := 6, day := 1 }
+
+/-- A day in June 2018. -/
+def june2018 : Date := { year := 2018, month := 6, day := 1 }
+
 /-- A day in June 2019. -/
 def june2019 : Date := { year := 2019, month := 6, day := 1 }
 
+/-- A day in June 2020. -/
+def june2020 : Date := { year := 2020, month := 6, day := 1 }
+
 /-- A day in June 2021. -/
 def june2021 : Date := { year := 2021, month := 6, day := 1 }
+
+/-- A day in November 2021. -/
+def november2021 : Date := { year := 2021, month := 11, day := 1 }
+
+/-- A day in June 2022. -/
+def june2022 : Date := { year := 2022, month := 6, day := 1 }
 
 /-- A day in June 2023. -/
 def june2023 : Date := { year := 2023, month := 6, day := 1 }
@@ -37,102 +64,192 @@ def june2027 : Date := { year := 2027, month := 6, day := 1 }
 /-- A self-employed worker under the simplified regime, who provides a service. -/
 def quotaWorker : Local :=
   { seller := .person, supply := .service, money := .pesos, wholesale := false,
-    simplified := true }
+    direct := false, digital := false, simplified := true }
 
 /-- Goods sold retail by a natural person. -/
 def personShop : Local :=
   { seller := .person, supply := .goods, money := .pesos, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold wholesale by a natural person. -/
 def personBulk : Local :=
   { seller := .person, supply := .goods, money := .pesos, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- A service of a natural person, not provided to the population. -/
 def personWork : Local :=
   { seller := .person, supply := .service, money := .pesos, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold wholesale by a company. -/
 def bulk : Local :=
   { seller := .company, supply := .goods, money := .pesos, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold wholesale by a company in freely convertible currency. -/
 def bulkForeign : Local :=
   { seller := .company, supply := .goods, money := .foreign, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
-/-- Goods sold wholesale by a cooperative or a small company. -/
+/-- Goods sold wholesale by a cooperative outside agriculture. -/
 def coopBulk : Local :=
   { seller := .cooperative, supply := .goods, money := .pesos, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold wholesale by a local development project. -/
 def projectBulk : Local :=
   { seller := .project, supply := .goods, money := .pesos, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold wholesale by an association. -/
 def assocBulk : Local :=
   { seller := .association, supply := .goods, money := .pesos, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold retail by an association. -/
 def assocShop : Local :=
   { seller := .association, supply := .goods, money := .pesos, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- A service of a company to the population. -/
 def service : Local :=
   { seller := .company, supply := .service, money := .pesos, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- A service of a company, not provided to the population. -/
 def serviceBulk : Local :=
   { seller := .company, supply := .service, money := .pesos, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold retail by a company in convertible pesos. -/
 def convertibleShop : Local :=
   { seller := .company, supply := .goods, money := .convertible, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Catering by a company in Cuban pesos. -/
 def catering : Local :=
   { seller := .company, supply := .catering, money := .pesos, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold retail by a company in freely convertible currency. -/
 def foreignShop : Local :=
   { seller := .company, supply := .goods, money := .foreign, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- A service of a company in freely convertible currency, not provided to the population. -/
 def foreignService : Local :=
   { seller := .company, supply := .service, money := .foreign, wholesale := true,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
-/-- Goods sold retail by a cooperative or a small company in freely convertible currency. -/
+/-- Goods sold retail by a cooperative outside agriculture in freely convertible currency. -/
 def foreignCoop : Local :=
   { seller := .cooperative, supply := .goods, money := .foreign, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold wholesale by a company, for immediate final consumption. -/
+def bulkDirect : Local :=
+  { seller := .company, supply := .goods, money := .pesos, wholesale := true,
+    direct := true, digital := false, simplified := false }
+
+/-- Goods sold wholesale by a micro, small or medium company. -/
+def smallBulk : Local :=
+  { seller := .small, supply := .goods, money := .pesos, wholesale := true,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail by a micro, small or medium company. -/
+def smallShop : Local :=
+  { seller := .small, supply := .goods, money := .pesos, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail by a small company in freely convertible currency. -/
+def foreignSmall : Local :=
+  { seller := .small, supply := .goods, money := .foreign, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail by a cooperative outside agriculture. -/
+def coopShop : Local :=
+  { seller := .cooperative, supply := .goods, money := .pesos, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- A service of a cooperative outside agriculture, in Cuban pesos. -/
+def coopWork : Local :=
+  { seller := .cooperative, supply := .service, money := .pesos, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Catering by a cooperative outside agriculture, in Cuban pesos. -/
+def coopCatering : Local :=
+  { seller := .cooperative, supply := .catering, money := .pesos, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail by a cooperative outside agriculture in convertible pesos. -/
+def coopConvertible : Local :=
+  { seller := .cooperative, supply := .goods, money := .convertible, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- A service of a company to the population in convertible pesos. -/
+def convertibleService : Local :=
+  { seller := .company, supply := .service, money := .convertible, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail in convertible pesos by a company of the four bodies. -/
+def tourismShop : Local :=
+  { seller := .tourism, supply := .goods, money := .convertible, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Catering in convertible pesos by a company of the four bodies. -/
+def tourismCatering : Local :=
+  { seller := .tourism, supply := .catering, money := .convertible, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail in Cuban pesos by a company of the four bodies. -/
+def tourismPesos : Local :=
+  { seller := .tourism, supply := .goods, money := .pesos, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Catering in Cuban pesos by a company of the commerce and catering groups. -/
+def groupCatering : Local :=
+  { seller := .commerce, supply := .catering, money := .pesos, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Catering in convertible pesos by a company of the commerce and catering groups. -/
+def groupConvertible : Local :=
+  { seller := .commerce, supply := .catering, money := .convertible, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail in Cuban pesos by a company of the commerce and catering groups. -/
+def groupShop : Local :=
+  { seller := .commerce, supply := .goods, money := .pesos, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail by a natural person in convertible pesos. -/
+def personConvertible : Local :=
+  { seller := .person, supply := .goods, money := .convertible, wholesale := false,
+    direct := false, digital := false, simplified := false }
+
+/-- Goods sold retail by a company through digital channels. -/
+def digitalShop : Local :=
+  { seller := .company, supply := .goods, money := .pesos, wholesale := false,
+    direct := false, digital := true, simplified := false }
+
+/-- Goods sold wholesale by a cooperative through digital channels. -/
+def digitalCoop : Local :=
+  { seller := .cooperative, supply := .goods, money := .pesos, wholesale := true,
+    direct := false, digital := true, simplified := false }
 
 /-- Goods sold retail by a natural person in freely convertible currency. -/
 def foreignPerson : Local :=
   { seller := .person, supply := .goods, money := .foreign, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold retail by an association in freely convertible currency. -/
 def foreignAssoc : Local :=
   { seller := .association, supply := .goods, money := .foreign, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- Goods sold retail by a local development project in freely convertible currency. -/
 def foreignProject : Local :=
   { seller := .project, supply := .goods, money := .foreign, wholesale := false,
-    simplified := false }
+    direct := false, digital := false, simplified := false }
 
 /-- The standard sale in 2024: 10 per cent, by the budget law of that year. -/
 theorem standard_sale_in_2024 :
@@ -165,18 +282,115 @@ theorem standard_sale_in_2026 :
         [general2026, term2026, salesTax, servicesTax, salesBase, servicesBase] := by
   and_intros <;> rfl
 
-/-- In the other years the rate waits for the budget law of the year, and until 2020 for the rules
-of the minister too. -/
-theorem years_without_a_budget_law :
-    (cell.standard june2019).1 = "year-without-budget-law" ∧
+/-- The standard sale in 2013: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2013 :
+    (cell.standard june2013).1 = "rate-of-the-minister" ∧
+    (cell.standard june2013).2 =
+      .undetermined [ministerial] ∧
+    (cell.fire june2013 service).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale in 2014: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2014 :
+    (cell.standard june2014).1 = "rate-of-the-minister" ∧
+    (cell.standard june2014).2 =
+      .undetermined [ministerial] ∧
+    (cell.fire june2014 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2014 tourismPesos).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale in 2015: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2015 :
+    (cell.standard june2015).1 = "rate-of-the-minister" ∧
+    (cell.standard june2015).2 =
+      .undetermined [ministerial] ∧
+    (cell.fire june2015 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2015 tourismPesos).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale in 2016: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2016 :
+    (cell.standard june2016).1 = "rate-of-the-minister" ∧
+    (cell.standard june2016).2 =
+      .undetermined [ministerial] ∧
+    (cell.fire june2016 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2016 tourismPesos).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale in 2017: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2017 :
+    (cell.standard june2017).1 = "rate-of-the-minister" ∧
+    (cell.standard june2017).2 =
+      .undetermined [ministerial] ∧
+    (cell.fire june2017 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2017 tourismPesos).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale in 2018: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2018 :
+    (cell.standard june2018).1 = "rate-of-the-minister" ∧
+    (cell.standard june2018).2 =
+      .undetermined [ministerial] ∧
+    (cell.fire june2018 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2018 tourismPesos).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale in 2019: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2019 :
+    (cell.standard june2019).1 = "rate-of-the-minister" ∧
     (cell.standard june2019).2 =
-      .undetermined [budgets2013, ministerial] ∧
-    (cell.standard june2021).1 = "year-without-budget-law" ∧
+      .undetermined [ministerial] ∧
+    (cell.fire june2019 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2019 tourismPesos).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale in 2020: the rates of retail in Cuban pesos are the minister's. -/
+theorem standard_sale_in_2020 :
+    (cell.standard june2020).1 = "rate-of-the-minister" ∧
+    (cell.standard june2020).2 =
+      .undetermined [ministerial] ∧
+    (cell.fire june2020 service).1 = "rate-of-the-minister" ∧
+    (cell.fire june2020 tourismPesos).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The standard sale on a day of 2021: 10 per cent, by the budget law of that year. -/
+theorem standard_sale_in_june2021 :
+    (cell.standard june2021).1 = "general-rate" ∧
+    (cell.answer june2021 {}).value? = some { rate := { num := 10, den := 100 } } ∧
     (cell.standard june2021).2 =
-      .undetermined [budgets2021] ∧
-    (cell.standard june2023).1 = "year-without-budget-law" ∧
+      .determined { rate := { num := 10, den := 100 } }
+        [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- The standard sale on a day of 2021: 10 per cent, by the budget law of that year. -/
+theorem standard_sale_in_november2021 :
+    (cell.standard november2021).1 = "general-rate" ∧
+    (cell.answer november2021 {}).value? = some { rate := { num := 10, den := 100 } } ∧
+    (cell.standard november2021).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- The standard sale on a day of 2022: 10 per cent, by the budget law of that year. -/
+theorem standard_sale_in_june2022 :
+    (cell.standard june2022).1 = "general-rate" ∧
+    (cell.answer june2022 {}).value? = some { rate := { num := 10, den := 100 } } ∧
+    (cell.standard june2022).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2022, term2022, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- The standard sale on a day of 2023: 10 per cent, by the budget law of that year. -/
+theorem standard_sale_in_june2023 :
+    (cell.standard june2023).1 = "general-rate" ∧
+    (cell.answer june2023 {}).value? = some { rate := { num := 10, den := 100 } } ∧
     (cell.standard june2023).2 =
-      .undetermined [budgets2021] ∧
+      .determined { rate := { num := 10, den := 100 } }
+        [general2023, term2023, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- From 2027 the rate waits for the budget law of the year. -/
+theorem standard_sale_in_2027 :
     (cell.standard june2027).1 = "year-without-budget-law" ∧
     (cell.standard june2027).2 =
       .undetermined [budgets2027] := by
@@ -184,28 +398,77 @@ theorem years_without_a_budget_law :
 
 /-- The cell's first day is inside it, and the day before is not. -/
 theorem first_day_of_the_cell :
-    (cell.standard { year := 2013, month := 1, day := 1 }).1 = "year-without-budget-law" ∧
+    (cell.standard { year := 2013, month := 1, day := 1 }).1 = "rate-of-the-minister" ∧
     (cell.standard { year := 2012, month := 12, day := 31 }).1 = "outside-coverage" ∧
     isPartial (cell.standard { year := 2012, month := 12, day := 31 }).2 = true := by
   and_intros <;> rfl
 
-/-- From 1 January 2021 the gap names other laws. -/
+/-- 10 per cent starts on 1 January 2021, by the budget law of that year. -/
 theorem first_day_of_2021 :
     (cell.standard { year := 2020, month := 12, day := 31 }).2 =
-      .undetermined [budgets2013, ministerial] ∧
-    (cell.standard { year := 2021, month := 1, day := 1 }).2 =
-      .undetermined [budgets2021] := by
+      .undetermined [ministerial] ∧
+    (cell.standard { year := 2021, month := 1, day := 1 }).1 = "general-rate" ∧
+    (cell.standard { year := 2021, month := 1, day := 1 }).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
   and_intros <;> rfl
 
-/-- 10 per cent starts on 1 January 2024. -/
+/-- The budget law cited changes on 1 January 2022. -/
+theorem first_day_of_2022 :
+    (cell.standard { year := 2021, month := 12, day := 31 }).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] ∧
+    (cell.standard { year := 2022, month := 1, day := 1 }).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2022, term2022, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- The budget law cited changes on 1 January 2023. -/
+theorem first_day_of_2023 :
+    (cell.standard { year := 2022, month := 12, day := 31 }).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2022, term2022, salesTax, servicesTax, salesBase, servicesBase] ∧
+    (cell.standard { year := 2023, month := 1, day := 1 }).2 =
+      .determined { rate := { num := 10, den := 100 } }
+        [general2023, term2023, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- The budget law cited changes on 1 January 2024. -/
 theorem first_day_of_2024 :
-    (cell.standard { year := 2023, month := 12, day := 31 }).1 = "year-without-budget-law" ∧
     (cell.standard { year := 2023, month := 12, day := 31 }).2 =
-      .undetermined [budgets2021] ∧
-    (cell.standard { year := 2024, month := 1, day := 1 }).1 = "general-rate" ∧
+      .determined { rate := { num := 10, den := 100 } }
+        [general2023, term2023, salesTax, servicesTax, salesBase, servicesBase] ∧
     (cell.standard { year := 2024, month := 1, day := 1 }).2 =
       .determined { rate := { num := 10, den := 100 } }
         [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] := by
+  and_intros <;> rfl
+
+/-- Retail in convertible pesos on the first day of 2014. -/
+theorem first_day_of_2014 :
+    (cell.fire { year := 2013, month := 12, day := 31 } convertibleShop).1 =
+      "not-applied-in-the-year" ∧
+    (cell.fire { year := 2014, month := 1, day := 1 } convertibleShop).1 =
+      "convertible-pesos-other-seller" := by
+  and_intros <;> rfl
+
+/-- Wholesale on the first day of 2015. -/
+theorem first_day_of_2015 :
+    (cell.fire { year := 2014, month := 12, day := 31 } bulk).1 =
+      "not-applied-in-the-year" ∧
+    (cell.fire { year := 2015, month := 1, day := 1 } bulk).1 = "wholesale" := by
+  and_intros <;> rfl
+
+/-- Wholesale that does not go at once to final consumption, on the first day of 2016. -/
+theorem first_day_of_2016 :
+    (cell.fire { year := 2015, month := 12, day := 31 } bulk).1 = "wholesale" ∧
+    (cell.fire { year := 2016, month := 1, day := 1 } bulk).1 = "wholesale-other-sale" := by
+  and_intros <;> rfl
+
+/-- Catering by the commerce and catering groups on the first day of 2017. -/
+theorem first_day_of_2017 :
+    (cell.fire { year := 2016, month := 12, day := 31 } groupCatering).1 =
+      "rate-in-ley-113" ∧
+    (cell.fire { year := 2017, month := 1, day := 1 } groupCatering).1 =
+      "catering-of-commerce-groups" := by
   and_intros <;> rfl
 
 /-- The budget law cited changes on 1 January 2025 and on 1 January 2026. -/
@@ -232,34 +495,35 @@ theorem last_day_of_2026 :
 
 /-- The simplified regime: one quota, and no rate, until 17 September 2024. -/
 theorem simplified_regime :
+    (cell.fire june2013 quotaWorker).1 = "simplified-regime" ∧
+    (cell.fire june2013 quotaWorker).2 =
+      .undetermined [quotaForm] ∧
     (cell.fire june2019 quotaWorker).1 = "simplified-regime" ∧
     (cell.fire june2019 quotaWorker).2 =
-      .undetermined [budgets2013, ministerial, quotaForm] ∧
+      .undetermined [quotaForm] ∧
     (cell.fire june2021 quotaWorker).1 = "simplified-regime" ∧
     (cell.fire june2021 quotaWorker).2 =
-      .undetermined [budgets2021, quotaForm] ∧
+      .undetermined [quotaForm] ∧
+    (cell.fire november2021 quotaWorker).1 = "simplified-regime" ∧
+    (cell.fire november2021 quotaWorker).2 =
+      .undetermined [quotaForm2021] ∧
+    (cell.fire june2022 quotaWorker).1 = "simplified-regime" ∧
+    (cell.fire june2022 quotaWorker).2 =
+      .undetermined [quotaForm2021] ∧
     (cell.fire june2023 quotaWorker).1 = "simplified-regime" ∧
     (cell.fire june2023 quotaWorker).2 =
-      .undetermined [budgets2021, quotaForm2021] ∧
+      .undetermined [quotaForm2021] ∧
     (cell.fire june2024 quotaWorker).1 = "simplified-regime" ∧
     (cell.fire june2024 quotaWorker).2 =
-      .undetermined [quotaForm2021] := by
-  and_intros <;> rfl
-
-/-- From 1 January 2024 the quota no longer waits for a budget law. -/
-theorem quota_and_the_budget_law_of_2024 :
-    (cell.fire { year := 2023, month := 12, day := 31 } quotaWorker).2 =
-      .undetermined [budgets2021, quotaForm2021] ∧
-    (cell.fire { year := 2024, month := 1, day := 1 } quotaWorker).2 =
       .undetermined [quotaForm2021] := by
   and_intros <;> rfl
 
 /-- Article 60 changes its words on 18 September 2021. -/
 theorem new_words_of_the_quota :
     (cell.fire { year := 2021, month := 9, day := 17 } quotaWorker).2 =
-      .undetermined [budgets2021, quotaForm] ∧
+      .undetermined [quotaForm] ∧
     (cell.fire { year := 2021, month := 9, day := 18 } quotaWorker).2 =
-      .undetermined [budgets2021, quotaForm2021] := by
+      .undetermined [quotaForm2021] := by
   and_intros <;> rfl
 
 /-- From 18 September 2024 the self-employed have no simplified regime. -/
@@ -272,54 +536,581 @@ theorem end_of_the_quota :
       some { rate := { num := 10, den := 100 } } := by
   and_intros <;> rfl
 
-/-- Wholesale by legal persons has an article of its own until 2020, and none from 2021. -/
-theorem wholesale_until_2020 :
-    (cell.fire june2019 bulk).1 = "wholesale" ∧
-    (cell.fire june2019 bulk).2 =
-      .undetermined [budgets2013, ministerial] ∧
-    (cell.fire june2019 coopBulk).1 = "wholesale" ∧
-    (cell.fire june2019 personBulk).1 = "year-without-budget-law" ∧
-    (cell.fire { year := 2020, month := 12, day := 31 } bulk).1 = "wholesale" ∧
-    (cell.fire { year := 2021, month := 1, day := 1 } bulk).1 = "year-without-budget-law" := by
+/-- In 2013 the tax is not applied to wholesale, or to retail in convertible pesos by entities. -/
+theorem not_applied_in_2013 :
+    (cell.fire june2013 bulk).1 = "not-applied-in-the-year" ∧
+    (cell.fire june2013 personBulk).1 = "not-applied-in-the-year" ∧
+    (cell.fire june2013 convertibleShop).1 = "not-applied-in-the-year" ∧
+    (cell.fire june2013 convertibleService).1 = "rate-in-ley-113" ∧
+    (cell.fire june2013 personConvertible).1 = "rate-in-ley-113" := by
   and_intros <;> rfl
 
-/-- Until 2020, Ley 113/2012 itself gives 10 per cent to these, which waits for the budget law. -/
-theorem ten_per_cent_of_ley_113_until_2020 :
-    (cell.fire june2019 personShop).1 = "rate-in-ley-113" ∧
-    (cell.fire june2019 personWork).1 = "rate-in-ley-113" ∧
-    (cell.fire june2019 convertibleShop).1 = "rate-in-ley-113" ∧
-    (cell.fire june2019 catering).1 = "rate-in-ley-113" ∧
+/-- In 2014 the tax is not applied to wholesale. -/
+theorem not_applied_in_2014 :
+    (cell.fire june2014 bulk).1 = "not-applied-in-the-year" ∧
+    (cell.fire june2014 bulkDirect).1 = "not-applied-in-the-year" ∧
+    (cell.fire june2014 personBulk).1 = "not-applied-in-the-year" := by
+  and_intros <;> rfl
+
+/-- Until 2015, two rules speak to wholesale by cooperatives outside agriculture, and in 2013 to
+their retail in convertible pesos. -/
+theorem cooperatives_with_two_rules :
+    (cell.fire june2013 coopBulk).1 = "cooperative-two-rules" ∧
+    (cell.fire june2013 coopBulk).2 =
+      .undetermined [coopTwo2013] ∧
+    (cell.fire june2013 coopConvertible).1 = "cooperative-two-rules" ∧
+    (cell.fire june2014 coopBulk).1 = "cooperative-two-rules" ∧
+    (cell.fire june2014 coopBulk).2 =
+      .undetermined [coopTwo2014] ∧
+    (cell.fire june2015 coopBulk).1 = "cooperative-two-rules" ∧
+    (cell.fire june2015 coopBulk).2 =
+      .undetermined [coopTwo2015] := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2013: 10 per cent. -/
+theorem cooperatives_in_2013 :
+    (cell.fire june2013 coopShop).1 = "cooperative" ∧
+    (cell.fire june2013 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2013 coopWork).1 = "rate-of-the-minister" ∧
+    (cell.fire june2013 coopCatering).1 = "rate-in-ley-113" := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2014: 10 per cent. -/
+theorem cooperatives_in_2014 :
+    (cell.fire june2014 coopShop).1 = "cooperative" ∧
+    (cell.fire june2014 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2014 coopWork).1 = "cooperative" ∧
+    (cell.fire june2014 coopConvertible).1 = "cooperative" := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2015: 10 per cent. -/
+theorem cooperatives_in_2015 :
+    (cell.fire june2015 coopShop).1 = "cooperative" ∧
+    (cell.fire june2015 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2015 coopWork).1 = "cooperative" ∧
+    (cell.fire june2015 coopConvertible).1 = "cooperative" := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2016: 10 per cent. -/
+theorem cooperatives_in_2016 :
+    (cell.fire june2016 coopShop).1 = "cooperative" ∧
+    (cell.fire june2016 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2016 coopWork).1 = "cooperative" ∧
+    (cell.fire june2016 coopConvertible).1 = "cooperative" ∧
+    (cell.fire june2016 coopBulk).1 = "cooperative" ∧
+    (cell.fire june2016 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2017: 10 per cent. -/
+theorem cooperatives_in_2017 :
+    (cell.fire june2017 coopShop).1 = "cooperative" ∧
+    (cell.fire june2017 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2017 coopWork).1 = "cooperative" ∧
+    (cell.fire june2017 coopConvertible).1 = "cooperative" ∧
+    (cell.fire june2017 coopBulk).1 = "cooperative" ∧
+    (cell.fire june2017 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2018: 10 per cent. -/
+theorem cooperatives_in_2018 :
+    (cell.fire june2018 coopShop).1 = "cooperative" ∧
+    (cell.fire june2018 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2018 coopWork).1 = "cooperative" ∧
+    (cell.fire june2018 coopConvertible).1 = "cooperative" ∧
+    (cell.fire june2018 coopBulk).1 = "cooperative" ∧
+    (cell.fire june2018 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2019: 10 per cent. -/
+theorem cooperatives_in_2019 :
+    (cell.fire june2019 coopShop).1 = "cooperative" ∧
+    (cell.fire june2019 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2019 coopWork).1 = "cooperative" ∧
+    (cell.fire june2019 coopConvertible).1 = "cooperative" ∧
+    (cell.fire june2019 coopBulk).1 = "cooperative" ∧
+    (cell.fire june2019 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Cooperatives outside agriculture in 2020: 10 per cent. -/
+theorem cooperatives_in_2020 :
+    (cell.fire june2020 coopShop).1 = "cooperative" ∧
+    (cell.fire june2020 coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2020 coopWork).1 = "cooperative" ∧
+    (cell.fire june2020 coopConvertible).1 = "cooperative" ∧
+    (cell.fire june2020 coopBulk).1 = "cooperative" ∧
+    (cell.fire june2020 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Convertible pesos in 2014: 10 per cent for the companies of four bodies, and an open point for
+the other entities. -/
+theorem convertible_pesos_in_2014 :
+    (cell.fire june2014 tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire june2014 tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2014 tourismCatering).1 = "convertible-pesos" ∧
+    (cell.fire june2014 convertibleShop).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2014 convertibleService).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2014 convertibleShop).2 =
+      .undetermined [otherSeller2014] := by
+  and_intros <;> rfl
+
+/-- Convertible pesos in 2015: 10 per cent for the companies of four bodies, and an open point for
+the other entities. -/
+theorem convertible_pesos_in_2015 :
+    (cell.fire june2015 tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire june2015 tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2015 tourismCatering).1 = "convertible-pesos" ∧
+    (cell.fire june2015 convertibleShop).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2015 convertibleService).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2015 convertibleShop).2 =
+      .undetermined [otherSeller2015] := by
+  and_intros <;> rfl
+
+/-- Convertible pesos in 2016: 10 per cent for the companies of four bodies, and an open point for
+the other entities. -/
+theorem convertible_pesos_in_2016 :
+    (cell.fire june2016 tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire june2016 tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2016 tourismCatering).1 = "convertible-pesos" ∧
+    (cell.fire june2016 convertibleShop).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2016 convertibleService).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2016 convertibleShop).2 =
+      .undetermined [otherSeller2016] := by
+  and_intros <;> rfl
+
+/-- Convertible pesos in 2017: 10 per cent for the companies of four bodies, and an open point for
+the other entities. -/
+theorem convertible_pesos_in_2017 :
+    (cell.fire june2017 tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire june2017 tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2017 tourismCatering).1 = "convertible-pesos" ∧
+    (cell.fire june2017 convertibleShop).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2017 convertibleService).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2017 convertibleShop).2 =
+      .undetermined [otherSeller2017] := by
+  and_intros <;> rfl
+
+/-- Convertible pesos in 2018: 10 per cent for the companies of four bodies, and an open point for
+the other entities. -/
+theorem convertible_pesos_in_2018 :
+    (cell.fire june2018 tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire june2018 tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2018 tourismCatering).1 = "convertible-pesos" ∧
+    (cell.fire june2018 convertibleShop).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2018 convertibleService).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2018 convertibleShop).2 =
+      .undetermined [otherSeller2018] := by
+  and_intros <;> rfl
+
+/-- Convertible pesos in 2019: 10 per cent for the companies of four bodies, and an open point for
+the other entities. -/
+theorem convertible_pesos_in_2019 :
+    (cell.fire june2019 tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire june2019 tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2019 tourismCatering).1 = "convertible-pesos" ∧
+    (cell.fire june2019 convertibleShop).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2019 convertibleService).1 = "convertible-pesos-other-seller" ∧
     (cell.fire june2019 convertibleShop).2 =
-      .undetermined [budgets2013, ministerial] ∧
-    (cell.fire june2019 service).1 = "year-without-budget-law" := by
+      .undetermined [otherSeller2019] := by
   and_intros <;> rfl
 
-/-- Ley 113/2012 itself gives 10 per cent to natural persons and to services to the population,
-which waits for the budget law. -/
-theorem ten_per_cent_of_ley_113_in_2021 :
-    (cell.fire june2021 personShop).1 = "rate-in-ley-113" ∧
-    (cell.fire june2021 personWork).1 = "rate-in-ley-113" ∧
-    (cell.fire june2021 service).1 = "rate-in-ley-113" ∧
-    (cell.fire june2021 catering).1 = "rate-in-ley-113" ∧
-    (cell.fire june2021 service).2 =
-      .undetermined [budgets2021] ∧
-    (cell.fire june2021 serviceBulk).1 = "year-without-budget-law" ∧
-    (cell.fire june2021 personBulk).1 = "year-without-budget-law" ∧
-    (cell.fire june2021 assocShop).1 = "year-without-budget-law" := by
+/-- Convertible pesos in 2020: 10 per cent for the companies of four bodies, and an open point for
+the other entities. -/
+theorem convertible_pesos_in_2020 :
+    (cell.fire june2020 tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire june2020 tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2020 tourismCatering).1 = "convertible-pesos" ∧
+    (cell.fire june2020 convertibleShop).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2020 convertibleService).1 = "convertible-pesos-other-seller" ∧
+    (cell.fire june2020 convertibleShop).2 =
+      .undetermined [otherSeller2020] := by
   and_intros <;> rfl
 
-/-- Ley 113/2012 itself gives 10 per cent to natural persons and to services to the population,
-which waits for the budget law. -/
-theorem ten_per_cent_of_ley_113_in_2023 :
-    (cell.fire june2023 personShop).1 = "rate-in-ley-113" ∧
-    (cell.fire june2023 personWork).1 = "rate-in-ley-113" ∧
-    (cell.fire june2023 service).1 = "rate-in-ley-113" ∧
-    (cell.fire june2023 catering).1 = "rate-in-ley-113" ∧
-    (cell.fire june2023 service).2 =
-      .undetermined [budgets2021] ∧
-    (cell.fire june2023 serviceBulk).1 = "year-without-budget-law" ∧
-    (cell.fire june2023 personBulk).1 = "year-without-budget-law" ∧
-    (cell.fire june2023 assocShop).1 = "year-without-budget-law" := by
+/-- Wholesale in 2015: 2 per cent. -/
+theorem wholesale_in_2015 :
+    (cell.fire june2015 bulkDirect).1 = "wholesale" ∧
+    (cell.fire june2015 bulkDirect).2.value? =
+      some { rate := { num := 2, den := 100 } } ∧
+    (cell.fire june2015 bulk).1 = "wholesale" ∧
+    (cell.fire june2015 assocBulk).1 = "wholesale" ∧
+    (cell.fire june2015 assocBulk).2.value? =
+      some { rate := { num := 2, den := 100 } } ∧
+    (cell.fire june2015 personBulk).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- Wholesale in 2016: 2 per cent where a company sells for immediate final consumption. -/
+theorem wholesale_in_2016 :
+    (cell.fire june2016 bulkDirect).1 = "wholesale" ∧
+    (cell.fire june2016 bulkDirect).2.value? =
+      some { rate := { num := 2, den := 100 } } ∧
+    (cell.fire june2016 bulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2016 assocBulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2016 bulk).2 =
+      .undetermined [otherBulk2016] ∧
+    (cell.fire june2016 personBulk).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- Wholesale in 2017: 2 per cent where a company sells for immediate final consumption. -/
+theorem wholesale_in_2017 :
+    (cell.fire june2017 bulkDirect).1 = "wholesale" ∧
+    (cell.fire june2017 bulkDirect).2.value? =
+      some { rate := { num := 2, den := 100 } } ∧
+    (cell.fire june2017 bulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2017 assocBulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2017 bulk).2 =
+      .undetermined [otherBulk2017] ∧
+    (cell.fire june2017 personBulk).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- Wholesale in 2018: 2 per cent where a company sells for immediate final consumption. -/
+theorem wholesale_in_2018 :
+    (cell.fire june2018 bulkDirect).1 = "wholesale" ∧
+    (cell.fire june2018 bulkDirect).2.value? =
+      some { rate := { num := 2, den := 100 } } ∧
+    (cell.fire june2018 bulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2018 assocBulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2018 bulk).2 =
+      .undetermined [otherBulk2018] ∧
+    (cell.fire june2018 personBulk).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- Wholesale in 2019: 2 per cent where a company sells for immediate final consumption. -/
+theorem wholesale_in_2019 :
+    (cell.fire june2019 bulkDirect).1 = "wholesale" ∧
+    (cell.fire june2019 bulkDirect).2.value? =
+      some { rate := { num := 2, den := 100 } } ∧
+    (cell.fire june2019 bulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2019 assocBulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2019 bulk).2 =
+      .undetermined [otherBulk2019] ∧
+    (cell.fire june2019 personBulk).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- Wholesale in 2020: 2 per cent where a company sells for immediate final consumption. -/
+theorem wholesale_in_2020 :
+    (cell.fire june2020 bulkDirect).1 = "wholesale" ∧
+    (cell.fire june2020 bulkDirect).2.value? =
+      some { rate := { num := 2, den := 100 } } ∧
+    (cell.fire june2020 bulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2020 assocBulk).1 = "wholesale-other-sale" ∧
+    (cell.fire june2020 bulk).2 =
+      .undetermined [otherBulk2020] ∧
+    (cell.fire june2020 personBulk).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2013. -/
+theorem rates_of_ley_113_in_2013 :
+    (cell.fire june2013 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2013 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2013 personShop).1 = "rate-in-ley-113" ∧
+    (cell.fire june2013 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2013 personWork).1 = "rate-in-ley-113" ∧
+    (cell.fire june2013 catering).1 = "rate-in-ley-113" ∧
+    (cell.fire june2013 catering).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2013 groupCatering).1 = "rate-in-ley-113" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2014. -/
+theorem rates_of_ley_113_in_2014 :
+    (cell.fire june2014 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2014 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2014 personShop).1 = "rate-in-ley-113" ∧
+    (cell.fire june2014 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2014 personWork).1 = "rate-in-ley-113" ∧
+    (cell.fire june2014 catering).1 = "rate-in-ley-113" ∧
+    (cell.fire june2014 catering).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2014 groupCatering).1 = "rate-in-ley-113" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2015, which the minister may change for retail in Cuban
+pesos. -/
+theorem rates_of_ley_113_in_2015 :
+    (cell.fire june2015 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2015 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2015 personShop).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2015 personShop).2 =
+      .undetermined [overTen] ∧
+    (cell.fire june2015 personWork).1 = "rate-in-ley-113" ∧
+    (cell.fire june2015 catering).1 = "rate-in-ley-113" ∧
+    (cell.fire june2015 catering).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2015 groupCatering).1 = "rate-in-ley-113" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2016, which the minister may change for retail in Cuban
+pesos. -/
+theorem rates_of_ley_113_in_2016 :
+    (cell.fire june2016 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2016 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2016 personShop).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2016 personShop).2 =
+      .undetermined [overTen] ∧
+    (cell.fire june2016 personWork).1 = "rate-in-ley-113" ∧
+    (cell.fire june2016 catering).1 = "rate-in-ley-113" ∧
+    (cell.fire june2016 catering).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2016 groupCatering).1 = "rate-in-ley-113" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2017, which the minister may change for sales and services in
+Cuban pesos. -/
+theorem rates_of_ley_113_in_2017 :
+    (cell.fire june2017 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2017 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2017 personShop).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2017 personShop).2 =
+      .undetermined [overTen] ∧
+    (cell.fire june2017 personWork).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2017 catering).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2017 groupCatering).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2017 groupCatering).2.value? =
+      some { rate := { num := 25, den := 100 } } ∧
+    (cell.fire june2017 groupConvertible).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2017 groupShop).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2018, which the minister may change for sales and services in
+Cuban pesos. -/
+theorem rates_of_ley_113_in_2018 :
+    (cell.fire june2018 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2018 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2018 personShop).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2018 personShop).2 =
+      .undetermined [overTen] ∧
+    (cell.fire june2018 personWork).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2018 catering).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2018 groupCatering).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2018 groupCatering).2.value? =
+      some { rate := { num := 25, den := 100 } } ∧
+    (cell.fire june2018 groupConvertible).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2018 groupShop).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2019, which the minister may change for sales and services in
+Cuban pesos. -/
+theorem rates_of_ley_113_in_2019 :
+    (cell.fire june2019 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2019 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2019 personShop).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2019 personShop).2 =
+      .undetermined [overTen] ∧
+    (cell.fire june2019 personWork).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2019 catering).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2019 groupCatering).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2019 groupCatering).2.value? =
+      some { rate := { num := 25, den := 100 } } ∧
+    (cell.fire june2019 groupConvertible).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2019 groupShop).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- The 10 per cent of Ley 113/2012 in 2020, which the minister may change for sales and services in
+Cuban pesos. -/
+theorem rates_of_ley_113_in_2020 :
+    (cell.fire june2020 personConvertible).1 = "rate-in-ley-113" ∧
+    (cell.fire june2020 personConvertible).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2020 personShop).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2020 personShop).2 =
+      .undetermined [overTen] ∧
+    (cell.fire june2020 personWork).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2020 catering).1 = "rate-in-ley-113-or-of-the-minister" ∧
+    (cell.fire june2020 groupCatering).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2020 groupCatering).2.value? =
+      some { rate := { num := 25, den := 100 } } ∧
+    (cell.fire june2020 groupConvertible).1 = "catering-of-commerce-groups" ∧
+    (cell.fire june2020 groupShop).1 = "rate-of-the-minister" := by
+  and_intros <;> rfl
+
+/-- On a day of 2021, these sellers and sales have the same 10 per cent. -/
+theorem ten_per_cent_for_the_others_in_june2021 :
+    (cell.fire june2021 service).1 = "general-rate" ∧
+    (cell.fire june2021 catering).1 = "general-rate" ∧
+    (cell.fire june2021 personShop).1 = "general-rate" ∧
+    (cell.fire june2021 personWork).1 = "general-rate" ∧
+    (cell.fire june2021 personBulk).1 = "general-rate" ∧
+    (cell.fire june2021 assocShop).1 = "general-rate" ∧
+    (cell.fire june2021 coopBulk).1 = "general-rate" ∧
+    (cell.fire june2021 smallShop).1 = "general-rate" ∧
+    (cell.fire june2021 foreignShop).1 = "general-rate" ∧
+    (cell.fire june2021 foreignProject).1 = "general-rate" ∧
+    (cell.fire june2021 service).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2021 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2021 assocShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2021 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- On a day of 2021, wholesale by legal persons whose whole sales are not taxed. -/
+theorem not_to_the_population_in_june2021 :
+    (cell.fire june2021 bulk).1 = "not-to-the-population" ∧
+    (cell.fire june2021 bulkDirect).1 = "not-to-the-population" ∧
+    (cell.fire june2021 bulkForeign).1 = "not-to-the-population" ∧
+    (cell.fire june2021 assocBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2021 projectBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2021 serviceBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2021 smallBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2021 bulk).2 =
+      .undetermined [beyondPublic, beyondRules] := by
+  and_intros <;> rfl
+
+/-- On a day of 2021, these sellers and sales have the same 10 per cent. -/
+theorem ten_per_cent_for_the_others_in_november2021 :
+    (cell.fire november2021 service).1 = "general-rate" ∧
+    (cell.fire november2021 catering).1 = "general-rate" ∧
+    (cell.fire november2021 personShop).1 = "general-rate" ∧
+    (cell.fire november2021 personWork).1 = "general-rate" ∧
+    (cell.fire november2021 personBulk).1 = "general-rate" ∧
+    (cell.fire november2021 assocShop).1 = "general-rate" ∧
+    (cell.fire november2021 coopBulk).1 = "general-rate" ∧
+    (cell.fire november2021 smallShop).1 = "general-rate" ∧
+    (cell.fire november2021 foreignShop).1 = "general-rate" ∧
+    (cell.fire november2021 foreignProject).1 = "general-rate" ∧
+    (cell.fire november2021 service).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire november2021 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire november2021 assocShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire november2021 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- On a day of 2021, wholesale by legal persons whose whole sales are not taxed. -/
+theorem not_to_the_population_in_november2021 :
+    (cell.fire november2021 bulk).1 = "not-to-the-population" ∧
+    (cell.fire november2021 bulkDirect).1 = "not-to-the-population" ∧
+    (cell.fire november2021 bulkForeign).1 = "not-to-the-population" ∧
+    (cell.fire november2021 assocBulk).1 = "not-to-the-population" ∧
+    (cell.fire november2021 projectBulk).1 = "not-to-the-population" ∧
+    (cell.fire november2021 serviceBulk).1 = "not-to-the-population" ∧
+    (cell.fire november2021 smallBulk).1 = "not-to-the-population" ∧
+    (cell.fire november2021 bulk).2 =
+      .undetermined [beyondPublic, beyondRules] := by
+  and_intros <;> rfl
+
+/-- On a day of 2022, these sellers and sales have the same 10 per cent. -/
+theorem ten_per_cent_for_the_others_in_june2022 :
+    (cell.fire june2022 service).1 = "general-rate" ∧
+    (cell.fire june2022 catering).1 = "general-rate" ∧
+    (cell.fire june2022 personShop).1 = "general-rate" ∧
+    (cell.fire june2022 personWork).1 = "general-rate" ∧
+    (cell.fire june2022 personBulk).1 = "general-rate" ∧
+    (cell.fire june2022 assocShop).1 = "general-rate" ∧
+    (cell.fire june2022 coopBulk).1 = "general-rate" ∧
+    (cell.fire june2022 smallShop).1 = "general-rate" ∧
+    (cell.fire june2022 foreignShop).1 = "general-rate" ∧
+    (cell.fire june2022 foreignProject).1 = "general-rate" ∧
+    (cell.fire june2022 service).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2022 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2022 assocShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2022 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- On a day of 2022, wholesale by legal persons whose whole sales are not taxed. -/
+theorem not_to_the_population_in_june2022 :
+    (cell.fire june2022 bulk).1 = "not-to-the-population" ∧
+    (cell.fire june2022 bulkDirect).1 = "not-to-the-population" ∧
+    (cell.fire june2022 bulkForeign).1 = "not-to-the-population" ∧
+    (cell.fire june2022 assocBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2022 projectBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2022 serviceBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2022 smallBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2022 bulk).2 =
+      .undetermined [beyondPublic, beyondRules] := by
+  and_intros <;> rfl
+
+/-- On a day of 2023, these sellers and sales have the same 10 per cent. -/
+theorem ten_per_cent_for_the_others_in_june2023 :
+    (cell.fire june2023 service).1 = "general-rate" ∧
+    (cell.fire june2023 catering).1 = "general-rate" ∧
+    (cell.fire june2023 personShop).1 = "general-rate" ∧
+    (cell.fire june2023 personWork).1 = "general-rate" ∧
+    (cell.fire june2023 personBulk).1 = "general-rate" ∧
+    (cell.fire june2023 assocShop).1 = "general-rate" ∧
+    (cell.fire june2023 coopBulk).1 = "general-rate" ∧
+    (cell.fire june2023 smallShop).1 = "general-rate" ∧
+    (cell.fire june2023 foreignShop).1 = "general-rate" ∧
+    (cell.fire june2023 foreignProject).1 = "general-rate" ∧
+    (cell.fire june2023 smallBulk).1 = "general-rate" ∧
+    (cell.fire june2023 service).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2023 personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2023 assocShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire june2023 coopBulk).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- On a day of 2023, wholesale by legal persons whose whole sales are not taxed. -/
+theorem not_to_the_population_in_june2023 :
+    (cell.fire june2023 bulk).1 = "not-to-the-population" ∧
+    (cell.fire june2023 bulkDirect).1 = "not-to-the-population" ∧
+    (cell.fire june2023 bulkForeign).1 = "not-to-the-population" ∧
+    (cell.fire june2023 assocBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2023 projectBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2023 serviceBulk).1 = "not-to-the-population" ∧
+    (cell.fire june2023 bulk).2 =
+      .undetermined [beyondPublic, beyondRules] := by
+  and_intros <;> rfl
+
+/-- In 2022 the budget law leaves the rate of sales through digital channels to the minister. -/
+theorem digital_channels_in_2022 :
+    (cell.fire june2022 digitalShop).1 = "digital-channels" ∧
+    (cell.fire june2022 digitalShop).2 =
+      .delegated (.body .minister) [digitalRate2022, digital2022] ∧
+    (cell.fire june2022 digitalCoop).1 = "digital-channels" := by
+  and_intros <;> rfl
+
+/-- In 2023 the budget law leaves the rate of sales through digital channels to the minister. -/
+theorem digital_channels_in_2023 :
+    (cell.fire june2023 digitalShop).1 = "digital-channels" ∧
+    (cell.fire june2023 digitalShop).2 =
+      .delegated (.body .minister) [digitalRate2023, digital2023] ∧
+    (cell.fire june2023 digitalCoop).1 = "digital-channels" := by
+  and_intros <;> rfl
+
+/-- In the years around them no article sets digital channels apart. -/
+theorem digital_channels_in_other_years :
+    (cell.fire { year := 2021, month := 12, day := 31 } digitalShop).1 = "general-rate" ∧
+    (cell.fire { year := 2024, month := 1, day := 1 } digitalShop).1 = "general-rate" := by
   and_intros <;> rfl
 
 /-- Ley 113/2012 itself gives 10 per cent to natural persons and to services to the population,
@@ -339,11 +1130,13 @@ theorem ten_per_cent_of_ley_113_in_2027 :
 /-- Until 17 September 2024, these sellers and sales have the same 10 per cent. -/
 theorem ten_per_cent_for_the_others_in_early_2024 :
     (cell.fire june2024 service).1 = "general-rate" ∧
+    (cell.fire june2024 groupCatering).1 = "general-rate" ∧
     (cell.fire june2024 catering).1 = "general-rate" ∧
     (cell.fire june2024 personShop).1 = "general-rate" ∧
     (cell.fire june2024 personBulk).1 = "general-rate" ∧
     (cell.fire june2024 assocShop).1 = "general-rate" ∧
     (cell.fire june2024 coopBulk).1 = "general-rate" ∧
+    (cell.fire june2024 smallBulk).1 = "general-rate" ∧
     (cell.fire june2024 service).2.value? =
       some { rate := { num := 10, den := 100 } } ∧
     (cell.fire june2024 personShop).2.value? =
@@ -385,6 +1178,7 @@ theorem ten_per_cent_for_the_others_in_late_2024 :
     (cell.fire november2024 personBulk).1 = "general-rate" ∧
     (cell.fire november2024 assocShop).1 = "general-rate" ∧
     (cell.fire november2024 coopBulk).1 = "general-rate" ∧
+    (cell.fire november2024 smallBulk).1 = "general-rate" ∧
     (cell.fire november2024 service).2.value? =
       some { rate := { num := 10, den := 100 } } ∧
     (cell.fire november2024 personShop).2.value? =
@@ -424,6 +1218,7 @@ theorem ten_per_cent_for_the_others_in_2025 :
     (cell.fire june2025 personShop).1 = "general-rate" ∧
     (cell.fire june2025 assocShop).1 = "general-rate" ∧
     (cell.fire june2025 coopBulk).1 = "general-rate" ∧
+    (cell.fire june2025 smallBulk).1 = "general-rate" ∧
     (cell.fire june2025 service).2.value? =
       some { rate := { num := 10, den := 100 } } ∧
     (cell.fire june2025 personShop).2.value? =
@@ -444,6 +1239,7 @@ theorem foreign_currency_in_2025 :
 /-- In 2025 two articles speak to these sales, and none prevails. -/
 theorem foreign_currency_with_two_rules_in_2025 :
     (cell.fire june2025 foreignCoop).1 = "foreign-currency-two-rules" ∧
+    (cell.fire june2025 foreignSmall).1 = "foreign-currency-two-rules" ∧
     (cell.fire june2025 foreignPerson).1 = "foreign-currency-two-rules" ∧
     (cell.fire june2025 foreignAssoc).1 = "foreign-currency-two-rules" ∧
     (cell.fire june2025 foreignCoop).2 =
@@ -463,9 +1259,11 @@ theorem not_to_the_population_in_2025 :
 /-- In 2026 these sellers and sales have the same 10 per cent. -/
 theorem ten_per_cent_for_the_others_in_2026 :
     (cell.fire june2026 service).1 = "general-rate" ∧
+    (cell.fire june2026 groupCatering).1 = "general-rate" ∧
     (cell.fire june2026 personShop).1 = "general-rate" ∧
     (cell.fire june2026 assocShop).1 = "general-rate" ∧
     (cell.fire june2026 coopBulk).1 = "general-rate" ∧
+    (cell.fire june2026 smallBulk).1 = "general-rate" ∧
     (cell.fire june2026 service).2.value? =
       some { rate := { num := 10, den := 100 } } ∧
     (cell.fire june2026 personShop).2.value? =
@@ -486,6 +1284,7 @@ theorem foreign_currency_in_2026 :
 /-- In 2026 two articles speak to these sales, and none prevails. -/
 theorem foreign_currency_with_two_rules_in_2026 :
     (cell.fire june2026 foreignCoop).1 = "foreign-currency-two-rules" ∧
+    (cell.fire june2026 foreignSmall).1 = "foreign-currency-two-rules" ∧
     (cell.fire june2026 foreignPerson).1 = "foreign-currency-two-rules" ∧
     (cell.fire june2026 foreignAssoc).1 = "foreign-currency-two-rules" ∧
     (cell.fire june2026 foreignCoop).2 =

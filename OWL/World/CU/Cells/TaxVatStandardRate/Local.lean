@@ -5,8 +5,9 @@ import OWL.Topics.Tax.VatStandardRate.V1
 
 Ley 113/2012, on the tax system, charges a tax on sales and a tax on services. The rate, or the
 absence of one, turns on who sells, on what is supplied, on the money, on whether the sale is
-wholesale, and, until 17 September 2024, on whether a self-employed worker pays one quota in place
-of these taxes.
+wholesale, from 2016 to 2020 on whether wholesale goes at once to final consumption, in 2022 and
+2023 on whether the sale is made through digital channels, and, until 17 September 2024, on
+whether a self-employed worker pays one quota in place of these taxes.
 -/
 
 namespace OWL.World.CU.Cells.TaxVatStandardRate
@@ -15,10 +16,21 @@ namespace OWL.World.CU.Cells.TaxVatStandardRate
 inductive Seller where
   /-- A legal person of none of the kinds below, such as a state company. -/
   | company
+  /-- A company of the ministry of tourism, of the office of the historian of Havana, of the
+  business group of the armed forces or of the PALCO group, or one that they attend to. The budget
+  laws for 2014 to 2020 name them for sales in convertible pesos. From 2021 they are as `company`.
+  -/
+  | tourism
+  /-- A company subordinate to the business groups of commerce and catering, "comercio y
+  gastronomía". The budget laws for 2017 to 2020 name them for catering. In the other years they
+  are as `company`. -/
+  | commerce
   /-- An association, a foundation or another associative form. -/
   | association
-  /-- A cooperative outside agriculture, or a micro, small or medium company. -/
+  /-- A cooperative outside agriculture. -/
   | cooperative
+  /-- A micro, small or medium company. The budget laws name them from 2022. -/
+  | small
   /-- A local development project. -/
   | project
   /-- A natural person, such as a self-employed worker. -/
@@ -55,8 +67,16 @@ structure Local where
   money : Currency
   /-- Whether the goods are sold wholesale, or the service is not provided to the population. -/
   wholesale : Bool
+  /-- Whether goods sold wholesale go at once to final consumption, "con destino inmediato al
+  consumo final". The cell reads it only for wholesale by a company from 2016 to 2020. -/
+  direct : Bool
+  /-- Whether the sale is made through digital channels or platforms. The cell reads it only in
+  2022 and 2023. -/
+  digital : Bool
   /-- Whether the seller is a self-employed worker under the simplified regime of article 60 of
-  Ley 113/2012, which ended on 18 September 2024. -/
+  Ley 113/2012, which ended on 18 September 2024. In 2023 and 2024 the budget laws keep the
+  general regime for the self-employed, save for hired workers and the commercial fisher, so the
+  fact is only of whoever was still in the simplified one. -/
   simplified : Bool
   deriving DecidableEq, Repr
 

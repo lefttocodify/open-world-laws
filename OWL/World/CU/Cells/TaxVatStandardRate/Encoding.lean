@@ -5,15 +5,18 @@ import OWL.World.CU.Cells.TaxVatStandardRate.Local
 
 Ley 113/2012, on the tax system, in force from 1 January 2013, charges a tax on sales and a tax on
 services. Its first final provision lets only the budget law of the year change the rates, the
-bases and the payers. The budget laws for 2024, 2025 and 2026 charge both taxes at 10 per cent on
-retail goods and on services to the population. The text mirror holds no other budget law, so the
-rate of every other year is a gap.
+bases and the payers, and the text mirror holds the budget law of every year from 2013 to 2026.
+Those for 2021 to 2026 charge both taxes at 10 per cent on retail goods and on services to the
+population. Those for 2013 to 2020 leave the rates of retail in Cuban pesos to the minister of
+finance, whose rules the mirror does not hold, so the standard rate of those years is a gap. From
+2027 no budget law is held.
 
-The exceptions are the sales in foreign currency in 2025 and 2026, those not made to the
-population, those to which Ley 113/2012 itself gives a rate in the years with no budget law held,
-and the self-employed under the simplified regime. Reduced rates and exemptions are left out by
-the topic, those of Ley 118/2014, on foreign investment, among them. The cell's date is the day of
-the sale.
+The exceptions are the sales to which the budget law of the year or Ley 113/2012 itself gives a
+rate, those on which the tax is not applied in 2013 or 2014, those through digital channels in
+2022 and 2023, those in foreign currency in 2025 and 2026, those not made to the population, and
+the self-employed under the simplified regime. Reduced rates and exemptions are left out by the
+topic, those of Ley 118/2014, on foreign investment, among them. The cell's date is the day of the
+sale.
 -/
 
 namespace OWL.World.CU.Cells.TaxVatStandardRate
@@ -326,28 +329,860 @@ def term2024 : Cite :=
     version := "2024-01-01", language := "es"
     quote := "La presente Ley rige a partir del 1ro. de enero y hasta el 31 de diciembre de 2024." }
 
-/-- The budget laws of 2013 to 2020. -/
-def budgets2013 : Blocker :=
-  .gap "the annual budget law of the year, which the text mirror does not hold: Ley 114/2012 for \
-    2013, Ley 117/2013 for 2014, Ley 119/2014 for 2015, Ley 120/2015 for 2016, Ley 122/2016 for \
-    2017, Ley 125/2017 for 2018, Ley 126/2018 for 2019 and Ley 130/2019 for 2020, asked for in \
-    lefttocodify/open-world-texts#185. By the first final provision of Ley 113/2012 only that law \
-    may change the rates, the bases and the payers of the taxes on sales and on services"
+/-- Ley 114/2012, the budget law for 2013, second final provision: its first day. -/
+def term2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/disposicion-final-segunda"
+    version := "2013-01-01", language := "es"
+    quote := "La presente Ley comienza a regir a partir del primero de enero del año 2013." }
+
+/-- Ley 117/2013, the budget law for 2014, article 1: its first and last day. -/
+def term2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/articulo-1"
+    version := "2014-01-01", language := "es"
+    quote := "El Presupuesto del Estado para el ejercicio fiscal 2014, rige a partir del primero \
+      de enero del año 2014 hasta el treinta y uno de diciembre del propio año." }
+
+/-- Ley 119/2014, the budget law for 2015, third final provision: its first day. -/
+def term2015 : Cite :=
+  { source := "CU", provision := "go-2015-ex1-ley-119/disposicion-final-tercera"
+    version := "2015-01-01", language := "es"
+    quote := "La presente Ley comienza a regir a partir del primero de enero del año 2015." }
+
+/-- Ley 120/2015, the budget law for 2016, third final provision: its first day. -/
+def term2016 : Cite :=
+  { source := "CU", provision := "goc-2016-18-ex1/disposicion-final-tercera"
+    version := "2016-01-01", language := "es"
+    quote := "La presente Ley comienza a regir a partir del primero de enero del año 2016." }
+
+/-- Ley 122/2016, the budget law for 2017, third final provision: its first day. -/
+def term2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/disposicion-final-tercera"
+    version := "2017-01-01", language := "es"
+    quote := "La presente Ley comienza a regir a partir del primero de enero del año 2017." }
+
+/-- Ley 125/2017, the budget law for 2018, second final provision: its first and last day. -/
+def term2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/disposicion-final-segunda"
+    version := "2018-01-01", language := "es"
+    quote := "La presente Ley rige a partir del primero de enero del año 2018 hasta el treinta y \
+      uno de diciembre del propio año." }
+
+/-- Ley 126/2018, the budget law for 2019, second final provision: its first and last day. -/
+def term2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/disposicion-final-segunda"
+    version := "2019-01-01", language := "es"
+    quote := "La presente ley rige a partir del primero de enero del año 2019 hasta el treinta y \
+      uno de diciembre del propio año." }
+
+/-- Ley 130/2019, the budget law for 2020, seventh final provision: its first and last day. -/
+def term2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/disposicion-final-septima"
+    version := "2020-01-01", language := "es"
+    quote := "La presente ley rige a partir del primero de enero y hasta el treinta y uno de \
+      diciembre de 2020." }
+
+/-- Ley 137/2020, the budget law for 2021, seventh final provision: its first and last day. -/
+def term2021 : Cite :=
+  { source := "CU", provision := "goc-2021-09-ex2/disposicion-final-septima"
+    version := "2021-01-01", language := "es"
+    quote := "La presente Ley rige a partir del 1.º de enero y hasta el 31 de diciembre de 2021." }
+
+/-- Ley 144/2021, the budget law for 2022, eighth final provision: its first and last day. -/
+def term2022 : Cite :=
+  { source := "CU", provision := "goc-2022-14-ex1/disposicion-final-octava"
+    version := "2022-01-01", language := "es"
+    quote := "La presente Ley rige a partir del 1ro. de enero y hasta el 31 de diciembre de 2022." }
+
+/-- Ley 157/2022, the budget law for 2023, seventh final provision: its first and last day. -/
+def term2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/disposicion-final-septima"
+    version := "2023-01-01", language := "es"
+    quote := "La presente Ley rige a partir del 1ro. de enero y hasta el 31 de diciembre de 2023." }
+
+/-- Ley 114/2012, the budget law for 2013, article 55: the tax on sales replaces the tax on
+circulation for the retail of some products. -/
+def sold2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/articulo-55"
+    version := "2013-01-01", language := "es"
+    quote := "De conformidad con lo establecido en las Disposiciones Transitorias Segunda y \
+      Tercera de la Ley No. 113 “Del Sistema Tributario”, se sustituye el Impuesto de Circulación \
+      por el Impuesto sobre las Ventas, para la comercialización minorista de los productos \
+      alimenticios, cigarros, tabacos, fósforos y productos industriales que circulan las \
+      empresas mayoristas de Productos Alimenticios y Universales del Sistema del Comercio \
+      Interior." }
+
+/-- Ley 114/2012, the budget law for 2013, article 56: the minister regulates the rates for those
+products. -/
+def minister2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/articulo-56"
+    version := "2013-01-01", language := "es"
+    quote := "Se faculta al Ministro de Finanzas y Precios para reglamentar los tipos impositivos \
+      del Impuesto sobre las Ventas a aplicar a los productos referidos en el artículo anterior, \
+      durante el año 2013." }
+
+/-- Ley 114/2012, the budget law for 2013, article 58: earlier rules of the ministry stay in force.
+-/
+def minrules2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/articulo-58"
+    version := "2013-01-01", language := "es"
+    quote := "Mantienen su vigencia durante el año 2013 las disposiciones del Ministerio de \
+      Finanzas y Precios que no se opongan a la Ley No. 113 “Del Sistema Tributario”, sobre:" }
+
+/-- Ley 114/2012, the budget law for 2013, article 59: 10 per cent on the sales of cooperatives
+outside agriculture. -/
+def coop2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/articulo-59"
+    version := "2013-01-01", language := "es"
+    quote := "Aplicar durante el año 2013 el Impuesto sobre las Ventas a las cooperativas no \
+      agropecuarias con un tipo impositivo del diez por ciento (10 %)." }
+
+/-- Ley 114/2012, the budget law for 2013, first special provision: what is not applied in the year.
+-/
+def suspended2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/disposicion-especial-primera"
+    version := "2013-01-01", language := "es"
+    quote := "Tomando en cuenta la gradualidad en la implementación de la Ley No. 113 “Del \
+      Sistema Tributario”, no serán de aplicación en el año 2013 los siguientes tributos:" }
+
+/-- Ley 114/2012, the budget law for 2013, first special provision: the sales to which the taxes are
+not applied. -/
+def suspendedGoods2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/disposicion-especial-primera"
+    version := "2013-01-01", language := "es"
+    quote := "Los impuestos sobre las Ventas, sobre los Servicios y Especial a Productos y \
+      Servicios, en lo concerniente a la comercialización de bienes, por entidades en la red de \
+      comercio minorista en pesos convertibles (CUC) y en la comercialización mayorista de bienes" }
+
+/-- Ley 117/2013, the budget law for 2014, article 63: 10 per cent on retail and on services to the
+population in convertible pesos, for the entities of four bodies. -/
+def group2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/articulo-63"
+    version := "2014-01-01", language := "es"
+    quote := "Aplicar de conformidad con lo establecido en los artículos 139 y 150 de la Ley No. \
+      113 “Del Sistema Tributario”, los impuestos sobre las Ventas minoristas y Servicios a la \
+      población en pesos convertibles (CUC), según corresponda, con excepción de las \
+      instalaciones hoteleras, a las entidades pertenecientes al Ministerio de Turismo, a la \
+      Oficina del Historiador de La Habana, al Grupo de Administración Empresarial del Ministerio \
+      de las Fuerzas Armadas Revolucionarias y al Grupo Empresarial PALCO, con un tipo impositivo \
+      general del diez por ciento (10 %)." }
+
+/-- Ley 117/2013, the budget law for 2014, article 65: the minister regulates the rates for the
+products he names. -/
+def minister2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/articulo-65"
+    version := "2014-01-01", language := "es"
+    quote := "De conformidad con lo establecido en las Disposiciones Transitorias Segunda y \
+      Tercera de la Ley No. 113 “Del Sistema Tributario”, se continúa sustituyendo el Impuesto de \
+      Circulación y se aplica el Impuesto sobre las Ventas, para la comercialización minorista en \
+      un grupo de productos, según lo que disponga a estos efectos el Ministro de Finanzas y \
+      Precios, quien queda facultado para reglamentar los tipos impositivos del Impuesto sobre \
+      las Ventas a aplicar a dichos productos." }
+
+/-- Ley 117/2013, the budget law for 2014, article 66: 10 per cent for cooperatives outside
+agriculture. -/
+def coop2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/articulo-66"
+    version := "2014-01-01", language := "es"
+    quote := "Aplicar durante el año 2014 los impuestos sobre las Ventas y los Servicios a las \
+      cooperativas no agropecuarias con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 117/2013, the budget law for 2014, first special provision: what is not applied in the year.
+-/
+def suspended2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/disposicion-especial-primera"
+    version := "2014-01-01", language := "es"
+    quote := "Tomando en cuenta la gradualidad en la implementación de la Ley No. 113 “Del \
+      Sistema Tributario”, no serán de aplicación en el año 2014 los siguientes tributos:" }
+
+/-- Ley 117/2013, the budget law for 2014, first special provision: the tax on wholesale is not
+applied. -/
+def suspendedGoods2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/disposicion-especial-primera"
+    version := "2014-01-01", language := "es"
+    quote := "Los impuestos sobre las Ventas mayoristas de bienes" }
+
+/-- Ley 117/2013, the budget law for 2014, third special provision: earlier rules of the ministry
+stay in force. -/
+def minrules2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/disposicion-especial-tercera"
+    version := "2014-01-01", language := "es"
+    quote := "De conformidad con la implementación gradual de la Ley No. 113 “Del Sistema \
+      Tributario”, mantienen su vigencia las disposiciones tributarias del Ministerio de Finanzas \
+      y Precios aprobadas con anterioridad a su entrada en vigor, sobre:" }
+
+/-- Ley 119/2014, the budget law for 2015, third special provision: earlier rules of the ministry
+stay in force. -/
+def minrules2015 : Cite :=
+  { source := "CU", provision := "go-2015-ex1-ley-119/disposicion-especial-tercera"
+    version := "2015-01-01", language := "es"
+    quote := "De conformidad con la implementación gradual de la Ley No. 113 “Del Sistema \
+      Tributario”, mantienen su vigencia las disposiciones tributarias del Ministerio de Finanzas \
+      y Precios aprobadas con anterioridad a su entrada en vigor, sobre:" }
+
+/-- Ley 120/2015, the budget law for 2016, fourth special provision: earlier rules of the ministry
+stay in force. -/
+def minrules2016 : Cite :=
+  { source := "CU", provision := "goc-2016-18-ex1/disposicion-especial-cuarta"
+    version := "2016-01-01", language := "es"
+    quote := "De conformidad con la implementación gradual de la Ley No. 113 “Del Sistema \
+      Tributario”, mantienen su vigencia las disposiciones tributarias del Ministerio de Finanzas \
+      y Precios aprobadas con anterioridad a su entrada en vigor, referentes a:" }
+
+/-- Ley 122/2016, the budget law for 2017, third special provision: earlier rules of the ministry
+stay in force. -/
+def minrules2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/disposicion-especial-tercera"
+    version := "2017-01-01", language := "es"
+    quote := "De conformidad con la implementación gradual de la Ley No. 113 “Del Sistema \
+      Tributario”, mantienen su vigencia las disposiciones tributarias del Ministerio de Finanzas \
+      y Precios aprobadas con anterioridad a su entrada en vigor referentes a:" }
+
+/-- Ley 125/2017, the budget law for 2018, third special provision: earlier rules of the ministry
+stay in force. -/
+def minrules2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/disposicion-especial-tercera"
+    version := "2018-01-01", language := "es"
+    quote := "De conformidad con la implementación gradual de la Ley No. 113 “Del Sistema \
+      Tributario” mantienen su vigencia las disposiciones tributarias del Ministerio de Finanzas \
+      y Precios aprobadas con anterioridad a su entrada en vigor referentes a:" }
+
+/-- Ley 126/2018, the budget law for 2019, third special provision: earlier rules of the ministry
+stay in force. -/
+def minrules2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/disposicion-especial-tercera"
+    version := "2019-01-01", language := "es"
+    quote := "De conformidad con la implementación gradual de la Ley No. 113 “Del Sistema \
+      Tributario”, mantienen su vigencia las disposiciones tributarias del Ministerio de Finanzas \
+      y Precios aprobadas con anterioridad a su entrada en vigor referentes a:" }
+
+/-- Ley 130/2019, the budget law for 2020, third special provision: earlier rules of the ministry
+stay in force. -/
+def minrules2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/disposicion-especial-tercera"
+    version := "2020-01-01", language := "es"
+    quote := "De conformidad con la implementación gradual de la Ley 113 “Del Sistema \
+      Tributario”, mantienen su vigencia las disposiciones tributarias del Ministerio de Finanzas \
+      y Precios aprobadas con anterioridad a su entrada en vigor referentes a:" }
+
+/-- Ley 119/2014, the budget law for 2015, article 77: retail in Cuban pesos is taxed. -/
+def sold2015 : Cite :=
+  { source := "CU", provision := "go-2015-ex1-ley-119/articulo-77"
+    version := "2015-01-01", language := "es"
+    quote := "Gravar con el Impuesto sobre las ventas la comercialización minorista de bienes en \
+      pesos (CUP)." }
+
+/-- Ley 119/2014, the budget law for 2015, article 77: the minister regulates the rates. -/
+def minister2015 : Cite :=
+  { source := "CU", provision := "go-2015-ex1-ley-119/articulo-77"
+    version := "2015-01-01", language := "es"
+    quote := "Se faculta al Ministro de Finanzas y Precios para reglamentar los tipos impositivos \
+      de este Impuesto y disponer las adecuaciones que se requieran para la mejor gestión y \
+      control en el pago de este tributo." }
+
+/-- Ley 119/2014, the budget law for 2015, article 78: 10 per cent on retail and on services to the
+population in convertible pesos, for the companies of four bodies. -/
+def group2015 : Cite :=
+  { source := "CU", provision := "go-2015-ex1-ley-119/articulo-78"
+    version := "2015-01-01", language := "es"
+    quote := "Aplicar de conformidad con lo establecido en los artículos 139 y 151 de la Ley No. \
+      113 “Del Sistema Tributario”, los impuestos sobre las ventas minoristas y servicios a la \
+      población en pesos convertibles (CUC), según corresponda, en las empresas pertenecientes o \
+      atendidas por el Ministerio de Turismo, la Oficina del Historiador de La Habana, al grupo \
+      de administración empresarial del Ministerio de las Fuerzas Armadas Revolucionarias y al \
+      grupo empresarial PALCO, con un tipo impositivo general del diez por ciento (10 %). Se \
+      exceptúa de la aplicación de estos tributos a la actividad hotelera." }
+
+/-- Ley 119/2014, the budget law for 2015, article 80: 2 per cent on wholesale. -/
+def bulk2015 : Cite :=
+  { source := "CU", provision := "go-2015-ex1-ley-119/articulo-80"
+    version := "2015-01-01", language := "es"
+    quote := "Aplicar de conformidad con lo establecido en el artículo 137 de la Ley No. 113 “Del \
+      Sistema Tributario”, el Impuesto sobre las Ventas por la comercialización de bienes de \
+      forma mayorista, con un tipo impositivo general del dos por ciento (2 %)." }
+
+/-- Ley 119/2014, the budget law for 2015, article 81: 10 per cent for cooperatives outside
+agriculture. -/
+def coop2015 : Cite :=
+  { source := "CU", provision := "go-2015-ex1-ley-119/articulo-81"
+    version := "2015-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2015 los impuestos sobre las \
+      ventas y los servicios, con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 120/2015, the budget law for 2016, article 85: retail in Cuban pesos is taxed. -/
+def sold2016 : Cite :=
+  { source := "CU", provision := "goc-2016-18-ex1/articulo-85"
+    version := "2016-01-01", language := "es"
+    quote := "Gravar con el Impuesto sobre las Ventas la comercialización minorista de bienes en \
+      pesos cubanos (CUP)." }
+
+/-- Ley 120/2015, the budget law for 2016, article 85: the minister regulates the rates. -/
+def minister2016 : Cite :=
+  { source := "CU", provision := "goc-2016-18-ex1/articulo-85"
+    version := "2016-01-01", language := "es"
+    quote := "Se faculta al Ministro de Finanzas y Precios para reglamentar los tipos impositivos \
+      de este Impuesto y disponer las adecuaciones que se requieran para la mejor gestión y \
+      control en el pago de este tributo." }
+
+/-- Ley 120/2015, the budget law for 2016, article 86: 10 per cent on retail and on services to the
+population in convertible pesos, for the companies of four bodies. -/
+def group2016 : Cite :=
+  { source := "CU", provision := "goc-2016-18-ex1/articulo-86"
+    version := "2016-01-01", language := "es"
+    quote := "Aplicar de conformidad con lo establecido en los artículos 139 y 151 de la Ley No. \
+      113 “Del Sistema Tributario”, los impuestos sobre las ventas minoristas y servicios a la \
+      población que realicen en pesos convertibles (CUC), según corresponda, en las empresas \
+      pertenecientes o atendidas por el Ministerio de Turismo, la Oficina del Historiador de La \
+      Habana, al grupo de administración empresarial del Ministerio de las Fuerzas Armadas \
+      Revolucionarias y al grupo empresarial PALCO, con un tipo impositivo general del diez por \
+      ciento (10 %). Se exceptúa de la aplicación de estos tributos a la actividad hotelera." }
+
+/-- Ley 120/2015, the budget law for 2016, article 92: 2 per cent on wholesale. -/
+def bulk2016 : Cite :=
+  { source := "CU", provision := "goc-2016-18-ex1/articulo-92"
+    version := "2016-01-01", language := "es"
+    quote := "Aplicar de conformidad con lo establecido en los artículos 132 al 137 de la Ley No. \
+      113 “Del Sistema Tributario”, el Impuesto sobre las Ventas por la comercialización de \
+      bienes de forma mayorista con un tipo impositivo general del dos por ciento (2 %), a las \
+      empresas y sociedades mercantiles cubanas, que realizan comercio mayorista de bienes con \
+      destino inmediato al consumo final de las mercancías. Se faculta al Ministro de Finanzas y \
+      Precios para reglamentar y disponer el pago de este tributo." }
+
+/-- Ley 120/2015, the budget law for 2016, article 94: 10 per cent for cooperatives outside
+agriculture. -/
+def coop2016 : Cite :=
+  { source := "CU", provision := "goc-2016-18-ex1/articulo-94"
+    version := "2016-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2016 los impuestos sobre las \
+      ventas y los servicios, con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 122/2016, the budget law for 2017, article 87: retail and services in Cuban pesos are taxed.
+-/
+def sold2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/articulo-87"
+    version := "2017-01-01", language := "es"
+    quote := "Gravar con los Impuestos sobre las ventas y los servicios, la comercialización \
+      minorista de bienes y prestación de servicios en pesos cubanos (CUP)." }
+
+/-- Ley 122/2016, the budget law for 2017, article 87: the minister regulates the rates. -/
+def minister2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/articulo-87"
+    version := "2017-01-01", language := "es"
+    quote := "Facultar al Ministro de Finanzas y Precios para reglamentar los tipos impositivos \
+      de estos tributos y disponer las adecuaciones que se requieran para su gestión y control." }
+
+/-- Ley 122/2016, the budget law for 2017, article 89: 10 per cent on retail and on services to the
+population in convertible pesos, for the companies of four bodies. -/
+def group2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/articulo-89"
+    version := "2017-01-01", language := "es"
+    quote := "Aplicar de conformidad con lo establecido en los artículos 139 y 151 de la Ley No. \
+      113 “Del Sistema Tributario”, los impuestos sobre las ventas minoristas y servicios a la \
+      población que realicen en pesos convertibles (CUC), las empresas pertenecientes o atendidas \
+      por el Ministerio de Turismo, la Oficina del Historiador de La Habana, el Grupo de \
+      Administración Empresarial (GAE) y el Grupo Empresarial PALCO, con un tipo impositivo \
+      general del diez por ciento (10 %). Se exceptúa de la aplicación de estos tributos a la \
+      actividad hotelera." }
+
+/-- Ley 122/2016, the budget law for 2017, article 88: 25 per cent on catering by the companies of
+the commerce and catering groups. -/
+def gastronomy2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/articulo-88"
+    version := "2017-01-01", language := "es"
+    quote := "Las empresas subordinadas a los grupos empresariales de comercio y gastronomía \
+      aplican un tipo impositivo del veinticinco por ciento (25 %) para el pago del Impuesto \
+      sobre los servicios gastronómicos." }
+
+/-- Ley 122/2016, the budget law for 2017, article 95: 2 per cent on wholesale. -/
+def bulk2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/articulo-95"
+    version := "2017-01-01", language := "es"
+    quote := "Aplicar el Impuesto sobre las ventas por la comercialización de bienes de forma \
+      mayorista con un tipo impositivo general del dos por ciento (2 %) a las empresas y \
+      sociedades mercantiles cubanas que realizan comercio mayorista de bienes con destino \
+      inmediato al consumo final de las mercancías. Se faculta al Ministro de Finanzas y Precios \
+      para reglamentar y disponer el pago de este tributo." }
+
+/-- Ley 122/2016, the budget law for 2017, article 97: 10 per cent for cooperatives outside
+agriculture. -/
+def coop2017 : Cite :=
+  { source := "CU", provision := "goc-2016-1058-ex47/articulo-97"
+    version := "2017-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2017 los impuestos sobre las \
+      ventas y los servicios, con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 125/2017, the budget law for 2018, article 85: retail and services in Cuban pesos are taxed.
+-/
+def sold2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/articulo-85"
+    version := "2018-01-01", language := "es"
+    quote := "Gravar con los Impuestos sobre las ventas y los servicios la comercialización \
+      minorista de bienes y la prestación de servicios en pesos cubanos (CUP)." }
+
+/-- Ley 125/2017, the budget law for 2018, article 85: the minister regulates the rates. -/
+def minister2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/articulo-85"
+    version := "2018-01-01", language := "es"
+    quote := "Facultar al Ministro de Finanzas y Precios para reglamentar los tipos impositivos \
+      de estos tributos y disponer las adecuaciones que se requieran para su gestión y control." }
+
+/-- Ley 125/2017, the budget law for 2018, article 87: 10 per cent on retail and on services to the
+population in convertible pesos, for the companies of four bodies. -/
+def group2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/articulo-87"
+    version := "2018-01-01", language := "es"
+    quote := "Aplicar, de conformidad con lo establecido en los artículos 139 y 151 de la Ley No. \
+      113 “Del Sistema Tributario”, los impuestos sobre las ventas minoristas y servicios a la \
+      población que realicen en pesos convertibles (CUC) las empresas pertenecientes o atendidas \
+      por el Ministerio de Turismo, la Oficina del Historiador de La Habana, el Grupo de \
+      Administración Empresarial (GAE) y el Grupo Empresarial PALCO, con un tipo impositivo \
+      general del diez por ciento (10 %). Se exceptúa de la aplicación de estos tributos a la \
+      actividad hotelera." }
+
+/-- Ley 125/2017, the budget law for 2018, article 86: 25 per cent on catering by the companies of
+the commerce and catering groups. -/
+def gastronomy2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/articulo-86"
+    version := "2018-01-01", language := "es"
+    quote := "Las empresas subordinadas a los grupos empresariales de comercio y gastronomía \
+      aplican un tipo impositivo del veinticinco por ciento (25 %) para el pago del Impuesto \
+      sobre los servicios gastronómicos." }
+
+/-- Ley 125/2017, the budget law for 2018, article 94: 2 per cent on wholesale. -/
+def bulk2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/articulo-94"
+    version := "2018-01-01", language := "es"
+    quote := "Aplicar el Impuesto sobre las ventas por la comercialización de bienes de forma \
+      mayorista, con un tipo impositivo general del dos por ciento (2 %), a las empresas y \
+      sociedades mercantiles cubanas que realizan comercio mayorista de bienes con destino \
+      inmediato al consumo final de las mercancías. Se faculta al Ministro de Finanzas y Precios \
+      para reglamentar y disponer el pago de este tributo." }
+
+/-- Ley 125/2017, the budget law for 2018, article 96: 10 per cent for cooperatives outside
+agriculture. -/
+def coop2018 : Cite :=
+  { source := "CU", provision := "goc-2017-901-o48/articulo-96"
+    version := "2018-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2018 los impuestos sobre las \
+      ventas y los servicios, con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 126/2018, the budget law for 2019, article 87: retail and services in Cuban pesos are taxed.
+-/
+def sold2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/articulo-87"
+    version := "2019-01-01", language := "es"
+    quote := "Gravar con los Impuestos sobre las ventas y los servicios la comercialización \
+      minorista de bienes y la prestación de servicios en pesos cubanos (CUP)." }
+
+/-- Ley 126/2018, the budget law for 2019, article 87: the minister regulates the rates. -/
+def minister2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/articulo-87"
+    version := "2019-01-01", language := "es"
+    quote := "Facultar al Ministro de Finanzas y Precios para reglamentar los tipos impositivos \
+      de estos tributos y disponer las adecuaciones que se requieran para su gestión y control." }
+
+/-- Ley 126/2018, the budget law for 2019, article 89: 10 per cent on retail and on services to the
+population in convertible pesos, for the companies of four bodies. -/
+def group2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/articulo-89"
+    version := "2019-01-01", language := "es"
+    quote := "Aplicar con un tipo impositivo general del diez por ciento (10 %), de conformidad \
+      con lo establecido en los artículos 139 y 151 de la Ley No. 113 “Del Sistema Tributario”, \
+      los impuestos sobre las ventas minoristas y servicios a la población que realicen en pesos \
+      convertibles (CUC) las empresas pertenecientes o atendidas por el Ministerio de Turismo, la \
+      Oficina del Historiador de La Habana, el Grupo de Administración Empresarial (GAE) y el \
+      Grupo Empresarial PALCO. Se exceptúa de la aplicación de estos tributos a la actividad \
+      hotelera." }
+
+/-- Ley 126/2018, the budget law for 2019, article 88: 25 per cent on catering by the companies of
+the commerce and catering groups. -/
+def gastronomy2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/articulo-88"
+    version := "2019-01-01", language := "es"
+    quote := "Las empresas subordinadas a los grupos empresariales de comercio y gastronomía \
+      aplican un tipo impositivo del veinticinco por ciento (25 %) para el pago del Impuesto \
+      sobre los servicios gastronómicos." }
+
+/-- Ley 126/2018, the budget law for 2019, article 96: 2 per cent on wholesale. -/
+def bulk2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/articulo-96"
+    version := "2019-01-01", language := "es"
+    quote := "Aplicar con un tipo impositivo general del dos por ciento (2 %) el Impuesto sobre \
+      las ventas por la comercialización de bienes de forma mayorista, a las empresas y \
+      sociedades mercantiles cubanas que realizan comercio mayorista de bienes con destino \
+      inmediato al consumo final de las mercancías. Se faculta al Ministro de Finanzas y Precios \
+      para reglamentar y disponer el pago de este tributo." }
+
+/-- Ley 126/2018, the budget law for 2019, article 98: 10 per cent for cooperatives outside
+agriculture. -/
+def coop2019 : Cite :=
+  { source := "CU", provision := "goc-2019-01-ex1/articulo-98"
+    version := "2019-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2019 los impuestos sobre las \
+      ventas y los servicios, con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 130/2019, the budget law for 2020, article 88: retail and services in Cuban pesos are taxed.
+-/
+def sold2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/articulo-88"
+    version := "2020-01-01", language := "es"
+    quote := "Gravar con los Impuestos sobre las ventas y los servicios la comercialización \
+      minorista de bienes y la prestación de servicios en pesos cubanos." }
+
+/-- Ley 130/2019, the budget law for 2020, article 88: the minister regulates the rates. -/
+def minister2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/articulo-88"
+    version := "2020-01-01", language := "es"
+    quote := "Facultar al Ministro de Finanzas y Precios para reglamentar los tipos impositivos \
+      de estos tributos y disponer las adecuaciones que se requieran para su gestión y control." }
+
+/-- Ley 130/2019, the budget law for 2020, article 90: 10 per cent on retail and on services to the
+population in convertible pesos, for the companies of four bodies. -/
+def group2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/articulo-90"
+    version := "2020-01-01", language := "es"
+    quote := "Aplicar con un tipo impositivo general del diez por ciento (10%), de conformidad \
+      con lo establecido en los artículos 139 y 151 de la Ley 113 “Del Sistema Tributario”, los \
+      impuestos sobre las ventas minoristas y servicios a la población que realicen en pesos \
+      convertibles las empresas pertenecientes o atendidas por el Ministerio de Turismo, la \
+      Oficina del Historiador de La Habana, el Grupo de Administración Empresarial y el Grupo \
+      Empresarial PALCO; se exceptúa de la aplicación de estos tributos a la actividad hotelera." }
+
+/-- Ley 130/2019, the budget law for 2020, article 89: 25 per cent on catering by the companies of
+the commerce and catering groups. -/
+def gastronomy2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/articulo-89"
+    version := "2020-01-01", language := "es"
+    quote := "Las empresas subordinadas a los grupos empresariales de comercio y gastronomía \
+      aplican un tipo impositivo del veinticinco por ciento (25%) para el pago del Impuesto sobre \
+      los servicios gastronómicos." }
+
+/-- Ley 130/2019, the budget law for 2020, article 97: 2 per cent on wholesale. -/
+def bulk2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/articulo-97"
+    version := "2020-01-01", language := "es"
+    quote := "Aplicar con un tipo impositivo general del dos por ciento (2%) el Impuesto sobre \
+      las ventas por la comercialización de bienes de forma mayorista, a las empresas y \
+      sociedades mercantiles cubanas que realizan comercio mayorista de bienes con destino \
+      inmediato al consumo final de las mercancías; se faculta al Ministro de Finanzas y Precios \
+      para reglamentar y disponer el pago de este tributo." }
+
+/-- Ley 130/2019, the budget law for 2020, article 99: 10 per cent for cooperatives outside
+agriculture. -/
+def coop2020 : Cite :=
+  { source := "CU", provision := "goc-2020-15-ex4/articulo-99"
+    version := "2020-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2020 los impuestos sobre las \
+      ventas y los servicios, con un tipo impositivo del diez por ciento (10%), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 137/2020, the budget law for 2021, article 78: 10 per cent on legal persons, for retail
+goods and for services to the population. -/
+def general2021 : Cite :=
+  { source := "CU", provision := "goc-2021-09-ex2/articulo-78"
+    version := "2021-01-01", language := "es"
+    quote := "Gravar en el año 2021 con los Impuestos sobre las ventas y los servicios a las \
+      personas jurídicas, por la comercialización minorista de bienes y la prestación de \
+      servicios a la población, aplicando un tipo impositivo del diez por ciento (10 %), salvo \
+      las excepciones establecidas en la legislación vigente y en correspondencia con lo que a \
+      tales efectos disponga el Ministro de Finanzas y Precios." }
+
+/-- Ley 137/2020, the budget law for 2021, article 79: 10 per cent for cooperatives outside
+agriculture. -/
+def total2021 : Cite :=
+  { source := "CU", provision := "goc-2021-09-ex2/articulo-79"
+    version := "2021-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2021 los Impuestos sobre las \
+      ventas y los servicios, con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 137/2020, the budget law for 2021, article 80: 10 per cent for natural persons. -/
+def person2021 : Cite :=
+  { source := "CU", provision := "goc-2021-09-ex2/articulo-80"
+    version := "2021-01-01", language := "es"
+    quote := "Las personas naturales gravadas con los Impuestos sobre las ventas y los servicios, \
+      aplican durante el año 2021 un tipo impositivo del diez por ciento (10 %) para su pago." }
+
+/-- Ley 144/2021, the budget law for 2022, article 78: 10 per cent on legal persons, for retail
+goods and for services to the population. -/
+def general2022 : Cite :=
+  { source := "CU", provision := "goc-2022-14-ex1/articulo-78"
+    version := "2022-01-01", language := "es"
+    quote := "Gravar en el año 2022 con los impuestos sobre las Ventas y los Servicios a las \
+      personas jurídicas, incluidas las micro, pequeñas y medianas empresas, por la \
+      comercialización minorista de bienes y la prestación de servicios a la población, aplicando \
+      un tipo impositivo del diez por ciento (10 %), salvo las excepciones establecidas en la \
+      legislación vigente y en correspondencia con lo que a tales efectos disponga el Ministro de \
+      Finanzas y Precios." }
+
+/-- Ley 144/2021, the budget law for 2022, article 79: 10 per cent for cooperatives outside
+agriculture. -/
+def total2022 : Cite :=
+  { source := "CU", provision := "goc-2022-14-ex1/articulo-79"
+    version := "2022-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias pagan en el año 2022 los impuestos sobre las \
+      Ventas y los Servicios, con un tipo impositivo del diez por ciento (10 %), salvo las \
+      excepciones que disponga el Ministro de Finanzas y Precios, en correspondencia con la \
+      política aprobada para esta forma de gestión no estatal." }
+
+/-- Ley 144/2021, the budget law for 2022, article 80: 10 per cent for natural persons. -/
+def person2022 : Cite :=
+  { source := "CU", provision := "goc-2022-14-ex1/articulo-80"
+    version := "2022-01-01", language := "es"
+    quote := "Las personas naturales gravadas con los impuestos sobre las Ventas y los Servicios, \
+      aplican durante el año 2022 un tipo impositivo del diez por ciento (10 %) para su pago." }
+
+/-- Ley 157/2022, the budget law for 2023, article 76: 10 per cent on legal persons, for retail
+goods and for services to the population. -/
+def general2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/articulo-76"
+    version := "2023-01-01", language := "es"
+    quote := "Gravar en el año 2023 con los impuestos sobre las Ventas y sobre los Servicios a \
+      las personas jurídicas, por la comercialización minorista de bienes y la prestación de \
+      servicios a la población, aplicando un tipo impositivo del diez por ciento (10 %), salvo \
+      las excepciones establecidas en la legislación vigente y en correspondencia con lo que a \
+      tales efectos disponga el Ministro de Finanzas y Precios." }
+
+/-- Ley 157/2022, the budget law for 2023, article 77: 10 per cent on all the sales of cooperatives
+and small companies. -/
+def total2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/articulo-77"
+    version := "2023-01-01", language := "es"
+    quote := "Las cooperativas no agropecuarias y las micro, pequeñas y medianas empresas pagan \
+      en el año 2023 los impuestos sobre las Ventas y los Servicios, con un tipo impositivo del \
+      diez por ciento (10 %), por el total de sus ventas y servicios." }
+
+/-- Ley 157/2022, the budget law for 2023, article 78: 10 per cent for natural persons. -/
+def person2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/articulo-78"
+    version := "2023-01-01", language := "es"
+    quote := "Las personas naturales gravadas con los impuestos sobre las Ventas y los Servicios, \
+      aplican durante el año 2023 un tipo impositivo del diez por ciento (10 %), para su pago." }
+
+/-- Ley 144/2021, the budget law for 2022, article 81: 10 per cent for associations, on what they
+sell to the population. -/
+def associative2022 : Cite :=
+  { source := "CU", provision := "goc-2022-14-ex1/articulo-81"
+    version := "2022-01-01", language := "es"
+    quote := "Aplicar los impuestos sobre las Ventas y los Servicios que se comercialicen y \
+      presten a la población, aplicando un tipo impositivo del diez por ciento (10 %), a las \
+      asociaciones, fundaciones y otras formas asociativas, en correspondencia con lo que a tales \
+      efectos disponga el Ministro de Finanzas y Precios." }
+
+/-- Ley 157/2022, the budget law for 2023, article 79: 10 per cent for associations, on what they
+sell to the population. -/
+def associative2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/articulo-79"
+    version := "2023-01-01", language := "es"
+    quote := "Aplicar los impuestos sobre las Ventas y los Servicios que se comercialicen y \
+      presten a la población, con un tipo impositivo del diez por ciento (10 %), a las \
+      asociaciones, fundaciones y otras formas asociativas, en correspondencia con lo que a tales \
+      efectos disponga el Ministro de Finanzas y Precios." }
+
+/-- Ley 144/2021, the budget law for 2022, article 82: sales through digital channels are taxed. -/
+def digital2022 : Cite :=
+  { source := "CU", provision := "goc-2022-14-ex1/articulo-82"
+    version := "2022-01-01", language := "es"
+    quote := "Gravar en el transcurso del año 2022 con los impuestos sobre las Ventas y los \
+      Servicios, las ventas realizadas mediante canales y plataformas digitales, incluyendo los \
+      que se realizan en moneda libremente convertible." }
+
+/-- Ley 144/2021, the budget law for 2022, article 82: the minister sets the rate for them, up to 10
+per cent. -/
+def digitalRate2022 : Cite :=
+  { source := "CU", provision := "goc-2022-14-ex1/articulo-82"
+    version := "2022-01-01", language := "es"
+    quote := "Se faculta al Ministro de Finanzas y Precios para regular la aplicación de este \
+      tributo y el tipo impositivo para su cálculo y pago, hasta el límite del diez por ciento \
+      (10 %), definido con carácter general en esta ley." }
+
+/-- Ley 157/2022, the budget law for 2023, article 80: sales through digital channels are taxed. -/
+def digital2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/articulo-80"
+    version := "2023-01-01", language := "es"
+    quote := "Gravar en el transcurso del año 2023 con los impuestos sobre las Ventas y los \
+      Servicios, las ventas realizadas mediante canales y plataformas digitales, de conformidad \
+      con lo que a tales efectos se disponga para la comercialización por canales electrónicos." }
+
+/-- Ley 157/2022, the budget law for 2023, article 80: the minister sets the rate for them, up to 10
+per cent. -/
+def digitalRate2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/articulo-80"
+    version := "2023-01-01", language := "es"
+    quote := "Se faculta al Ministro de Finanzas y Precios para regular la aplicación de este \
+      tributo y el tipo impositivo para su cálculo y pago, hasta el límite del diez por ciento \
+      (10 %), definido con carácter general en esta ley." }
+
+/-- Ley 157/2022, the budget law for 2023, article 65: the self-employed under the simplified regime
+pass to the general one. -/
+def regime2023 : Cite :=
+  { source := "CU", provision := "goc-2022-1172-ex88/articulo-65"
+    version := "2023-01-01", language := "es"
+    quote := "Los trabajadores por cuenta propia acogidos al Régimen Simplificado de Tributación, \
+      comienzan a aportar los tributos de conformidad con lo establecido para el Régimen General, \
+      a partir de los ingresos que obtengan en el 2023, y liquidan el Impuesto sobre los Ingresos \
+      Personales mediante la Declaración Jurada que presentan en el año 2024, todo ello de \
+      conformidad con lo establecido en la Ley 113 “Del Sistema Tributario” y lo que a tales \
+      efectos se emita por el Ministro de Finanzas y Precios." }
+
+/-- Ley 113/2012, first transitional provision: the taxes on retail in convertible pesos and on
+wholesale apply gradually over five years. -/
+def stages : Cite :=
+  { source := "CU", provision := "go-2012-o53-ley-113/disposicion-transitoria-primera"
+    version := "2013-01-01", language := "es"
+    quote := "Los impuestos sobre las Ventas, sobre los Servicios y Especial a Productos y \
+      Servicios, que se establecen en la presente Ley, en lo concerniente a la comercialización \
+      de bienes por entidades en la red de comercio minorista en pesos convertibles (CUC), y en \
+      la comercialización mayorista de bienes, tendrá una aplicación gradual en los cinco (5) \
+      años posteriores a la fecha de entrada en vigor de esta Ley." }
 
 /-- The rules of the minister on the rates, until 2020. -/
 def ministerial : Blocker :=
   .gap "the rules of the Ministro de Finanzas y Precios on the rates of the taxes on sales and on \
     services, for each day from 1 January 2013 to 31 December 2020, which the text mirror does \
-    not hold: those that the second transitional provision of Ley 113/2012 kept in force, such as \
-    the ones on products sold in Cuban pesos in the state retail network, and those that its \
-    third transitional provision has the minister make"
+    not hold: those that the budget law of each year, from Ley 114/2012 to Ley 130/2019, has the \
+    minister make for retail in Cuban pesos, and from 2017 for services in Cuban pesos, and the \
+    earlier ones that each of those laws keeps in force"
 
-/-- The budget laws of 2021 to 2023. -/
-def budgets2021 : Blocker :=
-  .gap "the annual budget law of the year, which the text mirror does not hold: Ley 137/2020 for \
-    2021, Ley 144/2021 for 2022 and Ley 157/2022 for 2023, asked for in \
-    lefttocodify/open-world-texts#185. By the first final provision of Ley 113/2012 only that law \
-    may change the rates, the bases and the payers of the taxes on sales and on services"
+/-- Whether the minister set another rate than that of Ley 113/2012 for sales in Cuban pesos. -/
+def overTen : Blocker :=
+  .gap "the rules, if any, by which the Ministro de Finanzas y Precios set for sales in Cuban \
+    pesos another rate than the 10 per cent of articles 138, 149 and 151 of Ley 113/2012, which \
+    the text mirror does not hold: for goods sold retail, for each day from 1 January 2015 to 31 \
+    December 2020, and for services, for each day from 1 January 2017 to 31 December 2020. The \
+    budget laws of those years let the minister regulate the rates"
+
+/-- In 2013, cooperatives outside agriculture and the sales to which the tax is not applied. -/
+def coopTwo2013 : Blocker :=
+  .human coop2013 "a las cooperativas no agropecuarias"
+    "Article 59 names no kind of sale, and the first special provision says that the tax is not \
+    applied in the year to wholesale, or to retail by entities in convertible pesos. By one \
+    reading the cooperative pays the 10 per cent that the law gives it in an article of its own; \
+    by the other, it pays none on these sales."
+
+/-- In 2014, cooperatives outside agriculture and wholesale. -/
+def coopTwo2014 : Blocker :=
+  .human coop2014 "a las cooperativas no agropecuarias"
+    "Article 66 names no kind of sale, and the first special provision says that the tax on \
+    wholesale is not applied in the year. By one reading the cooperative pays the 10 per cent \
+    that the law gives it in an article of its own; by the other, it pays none on wholesale."
+
+/-- In 2015, cooperatives outside agriculture and wholesale. -/
+def coopTwo2015 : Blocker :=
+  .human coop2015 "Las cooperativas no agropecuarias"
+    "Article 81 names no kind of sale, and article 80 sets a general rate of 2 per cent on \
+    wholesale and names no kind of seller. By one reading the cooperative pays the 10 per cent \
+    that the law gives it in an article of its own; by the other, it pays 2 per cent on \
+    wholesale."
+
+/-- In 2014, sales in convertible pesos by an entity of none of the four bodies. -/
+def otherSeller2014 : Blocker :=
+  .human group2014 "a las entidades pertenecientes al Ministerio de Turismo"
+    "Ley 113/2012 gives 10 per cent to every entity that sells retail or serves the population in \
+    convertible pesos, in articles 139, 150 and 151, and the budget law applies articles 139 and \
+    150 to those of four bodies. Either the others bear no tax on these sales in the year, or \
+    they pay the 10 per cent of Ley 113/2012."
+
+/-- In 2015, sales in convertible pesos by an entity of none of the four bodies. -/
+def otherSeller2015 : Blocker :=
+  .human group2015 "empresas pertenecientes o atendidas por el Ministerio de Turismo"
+    "Ley 113/2012 gives 10 per cent to every entity that sells retail or serves the population in \
+    convertible pesos, in articles 139, 150 and 151, and the budget law applies articles 139 and \
+    151 to those of four bodies. Either the others bear no tax on these sales in the year, or \
+    they pay the 10 per cent of Ley 113/2012."
+
+/-- In 2016, sales in convertible pesos by an entity of none of the four bodies. -/
+def otherSeller2016 : Blocker :=
+  .human group2016 "empresas pertenecientes o atendidas por el Ministerio de Turismo"
+    "Ley 113/2012 gives 10 per cent to every entity that sells retail or serves the population in \
+    convertible pesos, in articles 139, 150 and 151, and the budget law applies articles 139 and \
+    151 to those of four bodies. Either the others bear no tax on these sales in the year, or \
+    they pay the 10 per cent of Ley 113/2012."
+
+/-- In 2017, sales in convertible pesos by an entity of none of the four bodies. -/
+def otherSeller2017 : Blocker :=
+  .human group2017 "empresas pertenecientes o atendidas por el Ministerio de Turismo"
+    "Ley 113/2012 gives 10 per cent to every entity that sells retail or serves the population in \
+    convertible pesos, in articles 139, 150 and 151, and the budget law applies articles 139 and \
+    151 to those of four bodies. Either the others bear no tax on these sales in the year, or \
+    they pay the 10 per cent of Ley 113/2012."
+
+/-- In 2018, sales in convertible pesos by an entity of none of the four bodies. -/
+def otherSeller2018 : Blocker :=
+  .human group2018 "empresas pertenecientes o atendidas por el Ministerio de Turismo"
+    "Ley 113/2012 gives 10 per cent to every entity that sells retail or serves the population in \
+    convertible pesos, in articles 139, 150 and 151, and the budget law applies articles 139 and \
+    151 to those of four bodies. Either the others bear no tax on these sales in the year, or \
+    they pay the 10 per cent of Ley 113/2012."
+
+/-- In 2019, sales in convertible pesos by an entity of none of the four bodies. -/
+def otherSeller2019 : Blocker :=
+  .human group2019 "empresas pertenecientes o atendidas por el Ministerio de Turismo"
+    "Ley 113/2012 gives 10 per cent to every entity that sells retail or serves the population in \
+    convertible pesos, in articles 139, 150 and 151, and the budget law applies articles 139 and \
+    151 to those of four bodies. Either the others bear no tax on these sales in the year, or \
+    they pay the 10 per cent of Ley 113/2012."
+
+/-- In 2020, sales in convertible pesos by an entity of none of the four bodies. -/
+def otherSeller2020 : Blocker :=
+  .human group2020 "empresas pertenecientes o atendidas por el Ministerio de Turismo"
+    "Ley 113/2012 gives 10 per cent to every entity that sells retail or serves the population in \
+    convertible pesos, in articles 139, 150 and 151, and the budget law applies articles 139 and \
+    151 to those of four bodies. Either the others bear no tax on these sales in the year, or \
+    they pay the 10 per cent of Ley 113/2012."
+
+/-- In 2016, wholesale that the article of the budget law does not describe. -/
+def otherBulk2016 : Blocker :=
+  .human bulk2016 "con destino inmediato al consumo final de las mercancías"
+    "Article 137 of Ley 113/2012 gives 2 per cent to every legal person that sells wholesale, and \
+    the budget law applies it to Cuban companies whose wholesale goes at once to final \
+    consumption. Either other wholesale bears no tax in the year, or it pays the 2 per cent of \
+    Ley 113/2012."
+
+/-- In 2017, wholesale that the article of the budget law does not describe. -/
+def otherBulk2017 : Blocker :=
+  .human bulk2017 "con destino inmediato al consumo final de las mercancías"
+    "Article 137 of Ley 113/2012 gives 2 per cent to every legal person that sells wholesale, and \
+    the budget law applies it to Cuban companies whose wholesale goes at once to final \
+    consumption. Either other wholesale bears no tax in the year, or it pays the 2 per cent of \
+    Ley 113/2012."
+
+/-- In 2018, wholesale that the article of the budget law does not describe. -/
+def otherBulk2018 : Blocker :=
+  .human bulk2018 "con destino inmediato al consumo final de las mercancías"
+    "Article 137 of Ley 113/2012 gives 2 per cent to every legal person that sells wholesale, and \
+    the budget law applies it to Cuban companies whose wholesale goes at once to final \
+    consumption. Either other wholesale bears no tax in the year, or it pays the 2 per cent of \
+    Ley 113/2012."
+
+/-- In 2019, wholesale that the article of the budget law does not describe. -/
+def otherBulk2019 : Blocker :=
+  .human bulk2019 "con destino inmediato al consumo final de las mercancías"
+    "Article 137 of Ley 113/2012 gives 2 per cent to every legal person that sells wholesale, and \
+    the budget law applies it to Cuban companies whose wholesale goes at once to final \
+    consumption. Either other wholesale bears no tax in the year, or it pays the 2 per cent of \
+    Ley 113/2012."
+
+/-- In 2020, wholesale that the article of the budget law does not describe. -/
+def otherBulk2020 : Blocker :=
+  .human bulk2020 "con destino inmediato al consumo final de las mercancías"
+    "Article 137 of Ley 113/2012 gives 2 per cent to every legal person that sells wholesale, and \
+    the budget law applies it to Cuban companies whose wholesale goes at once to final \
+    consumption. Either other wholesale bears no tax in the year, or it pays the 2 per cent of \
+    Ley 113/2012."
 
 /-- The budget laws from 2027. -/
 def budgets2027 : Blocker :=
@@ -358,9 +1193,9 @@ def budgets2027 : Blocker :=
 /-- What the minister may have set for sales other than to the population. -/
 def beyondRules : Blocker :=
   .gap "the rules of the Ministro de Finanzas y Precios that set, if any does, a rate for goods \
-    sold wholesale and for services not provided to the population, in 2024, 2025 and 2026, by \
-    legal persons whose whole sales the budget law does not tax, which the text mirror does not \
-    hold"
+    sold wholesale and for services not provided to the population, for each day from 1 January \
+    2021 to 31 December 2026, by legal persons whose whole sales the budget law does not tax, \
+    which the text mirror does not hold"
 
 /-- One quota, which the cell cannot write as a rate. -/
 def quotaForm : Blocker :=
@@ -401,38 +1236,842 @@ def twoRules2026 : Blocker :=
     currency, and sends every authorised sale in freely convertible currency to what the minister \
     provides. It does not say which of the two articles prevails."
 
-/-- From 2013 to 2020, the simplified regime. -/
+/-- From 1 January 2013 to 17 September 2021, the simplified regime. -/
 def quotaEarly : Exception Local Answer :=
   { name := "simplified-regime"
-    summary := "A self-employed worker under the simplified regime, who pays one quota in place of \
-      the taxes on sales or services and on personal income."
+    summary := "A self-employed worker under the simplified regime, who pays one quota in place \
+      of the taxes on sales or services and on personal income."
     basis := [quota, onlyBudget]
     applies := fun _ l =>
       l.simplified
     outcome := fun _ _ =>
-      .undetermined [budgets2013, ministerial, quotaForm] }
+      .undetermined [quotaForm] }
 
-/-- From 1 January to 17 September 2021, the simplified regime. -/
-def quotaIn2021 : Exception Local Answer :=
-  { name := "simplified-regime"
-    summary := "A self-employed worker under the simplified regime, who pays one quota in place of \
-      the taxes on sales or services and on personal income."
-    basis := [quota, onlyBudget]
-    applies := fun _ l =>
-      l.simplified
-    outcome := fun _ _ =>
-      .undetermined [budgets2021, quotaForm] }
-
-/-- From 18 September 2021 to 31 December 2023, the simplified regime. -/
+/-- From 18 September 2021 to 31 December 2022, the simplified regime. -/
 def quotaLate : Exception Local Answer :=
   { name := "simplified-regime"
-    summary := "A self-employed worker under the simplified regime, who pays one quota in place of \
-      the taxes on sales or services and on personal income."
+    summary := "A self-employed worker under the simplified regime, who pays one quota in place \
+      of the taxes on sales or services and on personal income."
     basis := [quota2021, onlyBudget]
     applies := fun _ l =>
       l.simplified
     outcome := fun _ _ =>
-      .undetermined [budgets2021, quotaForm2021] }
+      .undetermined [quotaForm2021] }
+
+/-- In 2023, the simplified regime, for whoever the budget law leaves outside the general one. -/
+def quota2023 : Exception Local Answer :=
+  { name := "simplified-regime"
+    summary := "A self-employed worker under the simplified regime, who pays one quota in place \
+      of the taxes on sales or services and on personal income."
+    basis := [quota2021, onlyBudget, regime2023]
+    applies := fun _ l =>
+      l.simplified
+    outcome := fun _ _ =>
+      .undetermined [quotaForm2021] }
+
+/-- In 2013, wholesale of goods, and retail of goods in convertible pesos by entities. -/
+def suspend2013 : Exception Local Answer :=
+  { name := "not-applied-in-the-year"
+    summary := "Goods sold wholesale, or sold retail in convertible pesos by an entity, on which \
+      the budget law says that the tax is not applied in the year."
+    basis := [suspended2013, suspendedGoods2013, term2013, salesTax, stages]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && !(l.seller == .cooperative) && (l.wholesale ||
+        (l.money == .convertible && !(l.seller == .person)))
+    outcome := fun _ _ =>
+      .notApplicable "The first special provision of Ley 114/2012 says that the tax on sales is \
+        not applied in 2013 to wholesale of goods, or to goods sold retail in convertible pesos \
+        by entities."
+        [suspended2013, suspendedGoods2013, term2013] }
+
+/-- In 2014, wholesale of goods. -/
+def suspend2014 : Exception Local Answer :=
+  { name := "not-applied-in-the-year"
+    summary := "Goods sold wholesale, on which the budget law says that the tax is not applied in \
+      the year."
+    basis := [suspended2014, suspendedGoods2014, term2014, salesTax, stages]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && !(l.seller == .cooperative) && l.wholesale
+    outcome := fun _ _ =>
+      .notApplicable "The first special provision of Ley 117/2013 says that the tax on wholesale \
+        of goods is not applied in 2014."
+        [suspended2014, suspendedGoods2014, term2014] }
+
+/-- In 2013, sales of cooperatives outside agriculture on which two rules speak. -/
+def coopTwoRules2013 : Exception Local Answer :=
+  { name := "cooperative-two-rules"
+    summary := "Goods sold by a cooperative outside agriculture, wholesale or in convertible \
+      pesos."
+    basis := [coop2013, suspended2013, suspendedGoods2013, term2013]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative && l.supply == .goods && (l.wholesale ||
+        l.money == .convertible)
+    outcome := fun _ _ =>
+      .undetermined [coopTwo2013] }
+
+/-- In 2014, wholesale by cooperatives outside agriculture. -/
+def coopTwoRules2014 : Exception Local Answer :=
+  { name := "cooperative-two-rules"
+    summary := "Goods sold wholesale by a cooperative outside agriculture."
+    basis := [coop2014, suspended2014, suspendedGoods2014, term2014]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative && l.supply == .goods && l.wholesale
+    outcome := fun _ _ =>
+      .undetermined [coopTwo2014] }
+
+/-- In 2015, wholesale by cooperatives outside agriculture. -/
+def coopTwoRules2015 : Exception Local Answer :=
+  { name := "cooperative-two-rules"
+    summary := "Goods sold wholesale by a cooperative outside agriculture."
+    basis := [coop2015, bulk2015, wholesaleRate, term2015]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative && l.supply == .goods && l.wholesale
+    outcome := fun _ _ =>
+      .undetermined [coopTwo2015] }
+
+/-- In 2013, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2013 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "Goods sold retail by a cooperative outside agriculture, in other money than \
+      convertible pesos."
+    basis := [coop2013, term2013, salesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative && l.supply == .goods && !l.wholesale &&
+        !(l.money == .convertible)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2013, term2013, salesTax] }
+
+/-- In 2014, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2014 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "Goods sold retail, or a service, by a cooperative outside agriculture."
+    basis := [coop2014, term2014, salesTax, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative && !(l.supply == .goods && l.wholesale)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2014, term2014, salesTax, servicesTax] }
+
+/-- In 2015, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2015 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "Goods sold retail, or a service, by a cooperative outside agriculture."
+    basis := [coop2015, term2015, salesTax, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative && !(l.supply == .goods && l.wholesale)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2015, term2015, salesTax, servicesTax] }
+
+/-- In 2016, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2016 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "A sale or a service of a cooperative outside agriculture."
+    basis := [coop2016, term2016, salesTax, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2016, term2016, salesTax, servicesTax] }
+
+/-- In 2017, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2017 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "A sale or a service of a cooperative outside agriculture."
+    basis := [coop2017, term2017, salesTax, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2017, term2017, salesTax, servicesTax] }
+
+/-- In 2018, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2018 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "A sale or a service of a cooperative outside agriculture."
+    basis := [coop2018, term2018, salesTax, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2018, term2018, salesTax, servicesTax] }
+
+/-- In 2019, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2019 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "A sale or a service of a cooperative outside agriculture."
+    basis := [coop2019, term2019, salesTax, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2019, term2019, salesTax, servicesTax] }
+
+/-- In 2020, cooperatives outside agriculture: 10 per cent. -/
+def coopTen2020 : Exception Local Answer :=
+  { name := "cooperative"
+    summary := "A sale or a service of a cooperative outside agriculture."
+    basis := [coop2020, term2020, salesTax, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .cooperative
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [coop2020, term2020, salesTax, servicesTax] }
+
+/-- In 2014, retail and services to the population in convertible pesos, by the companies of four
+bodies. -/
+def convertible2014 : Exception Local Answer :=
+  { name := "convertible-pesos"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+      of the ministry of tourism, of the office of the historian of Havana, of the business group \
+      of the armed forces or of the PALCO group."
+    basis := [group2014, term2014, convertibleGoods, convertibleServices, cateringRate]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [group2014, term2014] }
+
+/-- In 2014, retail and services to the population in convertible pesos, by any other entity. -/
+def convertibleOther2014 : Exception Local Answer :=
+  { name := "convertible-pesos-other-seller"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
+      that is of none of the four bodies the budget law names."
+    basis := [group2014, term2014, convertibleGoods, convertibleServices, cateringRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
+        !(l.seller == .person) && !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .undetermined [otherSeller2014] }
+
+/-- In 2015, retail and services to the population in convertible pesos, by the companies of four
+bodies. -/
+def convertible2015 : Exception Local Answer :=
+  { name := "convertible-pesos"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+      of the ministry of tourism, of the office of the historian of Havana, of the business group \
+      of the armed forces or of the PALCO group."
+    basis := [group2015, term2015, convertibleGoods, convertibleServices, cateringRate]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [group2015, term2015] }
+
+/-- In 2015, retail and services to the population in convertible pesos, by any other entity. -/
+def convertibleOther2015 : Exception Local Answer :=
+  { name := "convertible-pesos-other-seller"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
+      that is of none of the four bodies the budget law names."
+    basis := [group2015, term2015, convertibleGoods, convertibleServices, cateringRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
+        !(l.seller == .person) && !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .undetermined [otherSeller2015] }
+
+/-- In 2016, retail and services to the population in convertible pesos, by the companies of four
+bodies. -/
+def convertible2016 : Exception Local Answer :=
+  { name := "convertible-pesos"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+      of the ministry of tourism, of the office of the historian of Havana, of the business group \
+      of the armed forces or of the PALCO group."
+    basis := [group2016, term2016, convertibleGoods, convertibleServices, cateringRate]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [group2016, term2016] }
+
+/-- In 2016, retail and services to the population in convertible pesos, by any other entity. -/
+def convertibleOther2016 : Exception Local Answer :=
+  { name := "convertible-pesos-other-seller"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
+      that is of none of the four bodies the budget law names."
+    basis := [group2016, term2016, convertibleGoods, convertibleServices, cateringRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
+        !(l.seller == .person) && !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .undetermined [otherSeller2016] }
+
+/-- In 2017, retail and services to the population in convertible pesos, by the companies of four
+bodies. -/
+def convertible2017 : Exception Local Answer :=
+  { name := "convertible-pesos"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+      of the ministry of tourism, of the office of the historian of Havana, of the business group \
+      of the armed forces or of the PALCO group."
+    basis := [group2017, term2017, convertibleGoods, convertibleServices, cateringRate]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [group2017, term2017] }
+
+/-- In 2017, retail and services to the population in convertible pesos, by any other entity. -/
+def convertibleOther2017 : Exception Local Answer :=
+  { name := "convertible-pesos-other-seller"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
+      that is of none of the four bodies the budget law names, save catering by a company of the \
+      commerce and catering groups."
+    basis := [group2017, term2017, convertibleGoods, convertibleServices, cateringRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
+        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
+        l.supply == .catering)
+    outcome := fun _ _ =>
+      .undetermined [otherSeller2017] }
+
+/-- In 2018, retail and services to the population in convertible pesos, by the companies of four
+bodies. -/
+def convertible2018 : Exception Local Answer :=
+  { name := "convertible-pesos"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+      of the ministry of tourism, of the office of the historian of Havana, of the business group \
+      of the armed forces or of the PALCO group."
+    basis := [group2018, term2018, convertibleGoods, convertibleServices, cateringRate]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [group2018, term2018] }
+
+/-- In 2018, retail and services to the population in convertible pesos, by any other entity. -/
+def convertibleOther2018 : Exception Local Answer :=
+  { name := "convertible-pesos-other-seller"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
+      that is of none of the four bodies the budget law names, save catering by a company of the \
+      commerce and catering groups."
+    basis := [group2018, term2018, convertibleGoods, convertibleServices, cateringRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
+        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
+        l.supply == .catering)
+    outcome := fun _ _ =>
+      .undetermined [otherSeller2018] }
+
+/-- In 2019, retail and services to the population in convertible pesos, by the companies of four
+bodies. -/
+def convertible2019 : Exception Local Answer :=
+  { name := "convertible-pesos"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+      of the ministry of tourism, of the office of the historian of Havana, of the business group \
+      of the armed forces or of the PALCO group."
+    basis := [group2019, term2019, convertibleGoods, convertibleServices, cateringRate]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [group2019, term2019] }
+
+/-- In 2019, retail and services to the population in convertible pesos, by any other entity. -/
+def convertibleOther2019 : Exception Local Answer :=
+  { name := "convertible-pesos-other-seller"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
+      that is of none of the four bodies the budget law names, save catering by a company of the \
+      commerce and catering groups."
+    basis := [group2019, term2019, convertibleGoods, convertibleServices, cateringRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
+        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
+        l.supply == .catering)
+    outcome := fun _ _ =>
+      .undetermined [otherSeller2019] }
+
+/-- In 2020, retail and services to the population in convertible pesos, by the companies of four
+bodies. -/
+def convertible2020 : Exception Local Answer :=
+  { name := "convertible-pesos"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by a company \
+      of the ministry of tourism, of the office of the historian of Havana, of the business group \
+      of the armed forces or of the PALCO group."
+    basis := [group2020, term2020, convertibleGoods, convertibleServices, cateringRate]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && l.seller == .tourism
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [group2020, term2020] }
+
+/-- In 2020, retail and services to the population in convertible pesos, by any other entity. -/
+def convertibleOther2020 : Exception Local Answer :=
+  { name := "convertible-pesos-other-seller"
+    summary := "Retail goods, or a service to the population, in convertible pesos, by an entity \
+      that is of none of the four bodies the budget law names, save catering by a company of the \
+      commerce and catering groups."
+    basis := [group2020, term2020, convertibleGoods, convertibleServices, cateringRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.money == .convertible && !l.wholesale && !(l.seller == .tourism) &&
+        !(l.seller == .person) && !(l.seller == .cooperative) && !(l.seller == .commerce &&
+        l.supply == .catering)
+    outcome := fun _ _ =>
+      .undetermined [otherSeller2020] }
+
+/-- In 2015, wholesale of goods: 2 per cent. -/
+def wholesale2015 : Exception Local Answer :=
+  { name := "wholesale"
+    summary := "Goods sold wholesale by a legal person other than a cooperative outside \
+      agriculture."
+    basis := [bulk2015, term2015, wholesaleRate, salesTax]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 2, den := 100 } }
+        [bulk2015, term2015, wholesaleRate] }
+
+/-- In 2016, wholesale of goods: 2 per cent. -/
+def wholesale2016 : Exception Local Answer :=
+  { name := "wholesale"
+    summary := "Goods sold wholesale by a company, for immediate final consumption."
+    basis := [bulk2016, term2016, wholesaleRate, salesTax]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 2, den := 100 } }
+        [bulk2016, term2016, wholesaleRate] }
+
+/-- In 2016, wholesale that the article of the budget law does not describe. -/
+def wholesaleOther2016 : Exception Local Answer :=
+  { name := "wholesale-other-sale"
+    summary := "Goods sold wholesale by a legal person that is no company, such as an \
+      association, or by a company where they do not go at once to final consumption."
+    basis := [bulk2016, term2016, wholesaleRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
+        || l.seller == .commerce || l.seller == .small))
+    outcome := fun _ _ =>
+      .undetermined [otherBulk2016] }
+
+/-- In 2017, wholesale of goods: 2 per cent. -/
+def wholesale2017 : Exception Local Answer :=
+  { name := "wholesale"
+    summary := "Goods sold wholesale by a company, for immediate final consumption."
+    basis := [bulk2017, term2017, wholesaleRate, salesTax]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 2, den := 100 } }
+        [bulk2017, term2017, wholesaleRate] }
+
+/-- In 2017, wholesale that the article of the budget law does not describe. -/
+def wholesaleOther2017 : Exception Local Answer :=
+  { name := "wholesale-other-sale"
+    summary := "Goods sold wholesale by a legal person that is no company, such as an \
+      association, or by a company where they do not go at once to final consumption."
+    basis := [bulk2017, term2017, wholesaleRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
+        || l.seller == .commerce || l.seller == .small))
+    outcome := fun _ _ =>
+      .undetermined [otherBulk2017] }
+
+/-- In 2018, wholesale of goods: 2 per cent. -/
+def wholesale2018 : Exception Local Answer :=
+  { name := "wholesale"
+    summary := "Goods sold wholesale by a company, for immediate final consumption."
+    basis := [bulk2018, term2018, wholesaleRate, salesTax]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 2, den := 100 } }
+        [bulk2018, term2018, wholesaleRate] }
+
+/-- In 2018, wholesale that the article of the budget law does not describe. -/
+def wholesaleOther2018 : Exception Local Answer :=
+  { name := "wholesale-other-sale"
+    summary := "Goods sold wholesale by a legal person that is no company, such as an \
+      association, or by a company where they do not go at once to final consumption."
+    basis := [bulk2018, term2018, wholesaleRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
+        || l.seller == .commerce || l.seller == .small))
+    outcome := fun _ _ =>
+      .undetermined [otherBulk2018] }
+
+/-- In 2019, wholesale of goods: 2 per cent. -/
+def wholesale2019 : Exception Local Answer :=
+  { name := "wholesale"
+    summary := "Goods sold wholesale by a company, for immediate final consumption."
+    basis := [bulk2019, term2019, wholesaleRate, salesTax]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 2, den := 100 } }
+        [bulk2019, term2019, wholesaleRate] }
+
+/-- In 2019, wholesale that the article of the budget law does not describe. -/
+def wholesaleOther2019 : Exception Local Answer :=
+  { name := "wholesale-other-sale"
+    summary := "Goods sold wholesale by a legal person that is no company, such as an \
+      association, or by a company where they do not go at once to final consumption."
+    basis := [bulk2019, term2019, wholesaleRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
+        || l.seller == .commerce || l.seller == .small))
+    outcome := fun _ _ =>
+      .undetermined [otherBulk2019] }
+
+/-- In 2020, wholesale of goods: 2 per cent. -/
+def wholesale2020 : Exception Local Answer :=
+  { name := "wholesale"
+    summary := "Goods sold wholesale by a company, for immediate final consumption."
+    basis := [bulk2020, term2020, wholesaleRate, salesTax]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+        l.seller == .tourism || l.seller == .commerce || l.seller == .small)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 2, den := 100 } }
+        [bulk2020, term2020, wholesaleRate] }
+
+/-- In 2020, wholesale that the article of the budget law does not describe. -/
+def wholesaleOther2020 : Exception Local Answer :=
+  { name := "wholesale-other-sale"
+    summary := "Goods sold wholesale by a legal person that is no company, such as an \
+      association, or by a company where they do not go at once to final consumption."
+    basis := [bulk2020, term2020, wholesaleRate, stages]
+    applies := fun _ l =>
+      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
+        || l.seller == .commerce || l.seller == .small))
+    outcome := fun _ _ =>
+      .undetermined [otherBulk2020] }
+
+/-- In 2017, catering by the companies of the commerce and catering groups: 25 per cent. -/
+def gastronomic2017 : Exception Local Answer :=
+  { name := "catering-of-commerce-groups"
+    summary := "Catering by a company subordinate to the business groups of commerce and \
+      catering."
+    basis := [gastronomy2017, term2017, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .commerce && l.supply == .catering
+    outcome := fun _ _ =>
+      .determined { rate := { num := 25, den := 100 } }
+        [gastronomy2017, term2017, servicesTax] }
+
+/-- In 2018, catering by the companies of the commerce and catering groups: 25 per cent. -/
+def gastronomic2018 : Exception Local Answer :=
+  { name := "catering-of-commerce-groups"
+    summary := "Catering by a company subordinate to the business groups of commerce and \
+      catering."
+    basis := [gastronomy2018, term2018, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .commerce && l.supply == .catering
+    outcome := fun _ _ =>
+      .determined { rate := { num := 25, den := 100 } }
+        [gastronomy2018, term2018, servicesTax] }
+
+/-- In 2019, catering by the companies of the commerce and catering groups: 25 per cent. -/
+def gastronomic2019 : Exception Local Answer :=
+  { name := "catering-of-commerce-groups"
+    summary := "Catering by a company subordinate to the business groups of commerce and \
+      catering."
+    basis := [gastronomy2019, term2019, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .commerce && l.supply == .catering
+    outcome := fun _ _ =>
+      .determined { rate := { num := 25, den := 100 } }
+        [gastronomy2019, term2019, servicesTax] }
+
+/-- In 2020, catering by the companies of the commerce and catering groups: 25 per cent. -/
+def gastronomic2020 : Exception Local Answer :=
+  { name := "catering-of-commerce-groups"
+    summary := "Catering by a company subordinate to the business groups of commerce and \
+      catering."
+    basis := [gastronomy2020, term2020, servicesTax]
+    applies := fun _ l =>
+      !l.simplified && l.seller == .commerce && l.supply == .catering
+    outcome := fun _ _ =>
+      .determined { rate := { num := 25, den := 100 } }
+        [gastronomy2020, term2020, servicesTax] }
+
+/-- In 2013, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2013 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: retail or a service by a natural person, a service to the population in \
+      convertible pesos, or catering."
+    basis := [personGoods, personServices, cateringRate, convertibleServices, onlyBudget, term2013]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale)) ||
+        (!(l.seller == .person) && (l.supply == .catering || (l.supply == .service &&
+        l.money == .convertible && !l.wholesale))))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, convertibleServices, onlyBudget,
+            term2013] }
+
+/-- In 2014, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2014 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: retail or a service by a natural person, or catering."
+    basis := [personGoods, personServices, cateringRate, onlyBudget, term2014]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale)) ||
+        (!(l.seller == .person) && !(l.seller == .cooperative) && l.supply == .catering &&
+        !(l.money == .convertible && !l.wholesale)))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, onlyBudget, term2014] }
+
+/-- In 2015, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2015 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: a service by a natural person, retail by one in other money than Cuban pesos, \
+      or catering."
+    basis := [personGoods, personServices, cateringRate, onlyBudget, term2015]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+        !(l.supply == .goods && l.money == .pesos)) || (!(l.seller == .person) &&
+        !(l.seller == .cooperative) && l.supply == .catering && !(l.money == .convertible &&
+        !l.wholesale)))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, onlyBudget, term2015] }
+
+/-- In 2015, sales in Cuban pesos to which Ley 113/2012 gives 10 per cent and the minister may give
+another rate. -/
+def lawOrMinister2015 : Exception Local Answer :=
+  { name := "rate-in-ley-113-or-of-the-minister"
+    summary := "Goods sold retail in Cuban pesos by a natural person: Ley 113/2012 gives 10 per \
+      cent, and the budget law lets the minister regulate the rates."
+    basis := [personGoods, sold2015, minister2015, term2015, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && l.money == .pesos && l.seller == .person && l.supply == .goods &&
+        !l.wholesale
+    outcome := fun _ _ =>
+      .undetermined [overTen] }
+
+/-- In 2016, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2016 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: a service by a natural person, retail by one in other money than Cuban pesos, \
+      or catering."
+    basis := [personGoods, personServices, cateringRate, onlyBudget, term2016]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+        !(l.supply == .goods && l.money == .pesos)) || (!(l.seller == .person) &&
+        !(l.seller == .cooperative) && l.supply == .catering && !(l.money == .convertible &&
+        !l.wholesale)))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, onlyBudget, term2016] }
+
+/-- In 2016, sales in Cuban pesos to which Ley 113/2012 gives 10 per cent and the minister may give
+another rate. -/
+def lawOrMinister2016 : Exception Local Answer :=
+  { name := "rate-in-ley-113-or-of-the-minister"
+    summary := "Goods sold retail in Cuban pesos by a natural person: Ley 113/2012 gives 10 per \
+      cent, and the budget law lets the minister regulate the rates."
+    basis := [personGoods, sold2016, minister2016, term2016, onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && l.money == .pesos && l.seller == .person && l.supply == .goods &&
+        !l.wholesale
+    outcome := fun _ _ =>
+      .undetermined [overTen] }
+
+/-- In 2017, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2017 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: retail, a service or catering in other money than Cuban pesos, by a natural \
+      person, or catering in such money by an entity with no other rule."
+    basis := [personGoods, personServices, cateringRate, onlyBudget, term2017]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+        !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
+        !(l.money == .convertible && !l.wholesale)))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, onlyBudget, term2017] }
+
+/-- In 2017, sales in Cuban pesos to which Ley 113/2012 gives 10 per cent and the minister may give
+another rate. -/
+def lawOrMinister2017 : Exception Local Answer :=
+  { name := "rate-in-ley-113-or-of-the-minister"
+    summary := "Retail or a service in Cuban pesos by a natural person, or catering in Cuban \
+      pesos: Ley 113/2012 gives 10 per cent, and the budget law lets the minister regulate the \
+      rates."
+    basis := [personGoods, personServices, cateringRate, sold2017, minister2017, term2017,
+        onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+        l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering))
+    outcome := fun _ _ =>
+      .undetermined [overTen] }
+
+/-- In 2018, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2018 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: retail, a service or catering in other money than Cuban pesos, by a natural \
+      person, or catering in such money by an entity with no other rule."
+    basis := [personGoods, personServices, cateringRate, onlyBudget, term2018]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+        !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
+        !(l.money == .convertible && !l.wholesale)))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, onlyBudget, term2018] }
+
+/-- In 2018, sales in Cuban pesos to which Ley 113/2012 gives 10 per cent and the minister may give
+another rate. -/
+def lawOrMinister2018 : Exception Local Answer :=
+  { name := "rate-in-ley-113-or-of-the-minister"
+    summary := "Retail or a service in Cuban pesos by a natural person, or catering in Cuban \
+      pesos: Ley 113/2012 gives 10 per cent, and the budget law lets the minister regulate the \
+      rates."
+    basis := [personGoods, personServices, cateringRate, sold2018, minister2018, term2018,
+        onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+        l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering))
+    outcome := fun _ _ =>
+      .undetermined [overTen] }
+
+/-- In 2019, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2019 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: retail, a service or catering in other money than Cuban pesos, by a natural \
+      person, or catering in such money by an entity with no other rule."
+    basis := [personGoods, personServices, cateringRate, onlyBudget, term2019]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+        !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
+        !(l.money == .convertible && !l.wholesale)))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, onlyBudget, term2019] }
+
+/-- In 2019, sales in Cuban pesos to which Ley 113/2012 gives 10 per cent and the minister may give
+another rate. -/
+def lawOrMinister2019 : Exception Local Answer :=
+  { name := "rate-in-ley-113-or-of-the-minister"
+    summary := "Retail or a service in Cuban pesos by a natural person, or catering in Cuban \
+      pesos: Ley 113/2012 gives 10 per cent, and the budget law lets the minister regulate the \
+      rates."
+    basis := [personGoods, personServices, cateringRate, sold2019, minister2019, term2019,
+        onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+        l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering))
+    outcome := fun _ _ =>
+      .undetermined [overTen] }
+
+/-- In 2020, the sales to which Ley 113/2012 itself gives 10 per cent. -/
+def lawTen2020 : Exception Local Answer :=
+  { name := "rate-in-ley-113"
+    summary := "A sale to which Ley 113/2012 itself gives 10 per cent, and the budget law no \
+      other rate: retail, a service or catering in other money than Cuban pesos, by a natural \
+      person, or catering in such money by an entity with no other rule."
+    basis := [personGoods, personServices, cateringRate, onlyBudget, term2020]
+    applies := fun _ l =>
+      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+        !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
+        !(l.money == .convertible && !l.wholesale)))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [personGoods, personServices, cateringRate, onlyBudget, term2020] }
+
+/-- In 2020, sales in Cuban pesos to which Ley 113/2012 gives 10 per cent and the minister may give
+another rate. -/
+def lawOrMinister2020 : Exception Local Answer :=
+  { name := "rate-in-ley-113-or-of-the-minister"
+    summary := "Retail or a service in Cuban pesos by a natural person, or catering in Cuban \
+      pesos: Ley 113/2012 gives 10 per cent, and the budget law lets the minister regulate the \
+      rates."
+    basis := [personGoods, personServices, cateringRate, sold2020, minister2020, term2020,
+        onlyBudget]
+    applies := fun _ l =>
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+        l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .commerce) && l.supply == .catering))
+    outcome := fun _ _ =>
+      .undetermined [overTen] }
+
+/-- In 2022, sales through digital channels: the budget law leaves the rate to the minister, up to
+10 per cent. -/
+def digitalIn2022 : Exception Local Answer :=
+  { name := "digital-channels"
+    summary := "A sale or a service through digital channels or platforms, by any seller, in any \
+      money."
+    basis := [digital2022, digitalRate2022, term2022]
+    applies := fun _ l =>
+      !l.simplified && l.digital
+    outcome := fun _ _ =>
+      .delegated (.body .minister) [digitalRate2022, digital2022] }
+
+/-- In 2023, sales through digital channels: the budget law leaves the rate to the minister, up to
+10 per cent. -/
+def digitalIn2023 : Exception Local Answer :=
+  { name := "digital-channels"
+    summary := "A sale or a service through digital channels or platforms, by any seller, in any \
+      money."
+    basis := [digital2023, digitalRate2023, term2023]
+    applies := fun _ l =>
+      !l.simplified && l.digital
+    outcome := fun _ _ =>
+      .delegated (.body .minister) [digitalRate2023, digital2023] }
+
+/-- In 2021, sales that are neither retail nor to the population, by legal persons whose whole sales
+are not taxed. -/
+def beyond2021 : Exception Local Answer :=
+  { name := "not-to-the-population"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a legal \
+      person whose whole sales the budget law does not tax."
+    basis := [scope2021, servicesTax, general2021, term2021]
+    applies := fun _ l =>
+      !l.simplified && l.wholesale && !(l.seller == .person) && !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .undetermined [beyondPublic, beyondRules] }
+
+/-- In 2022, sales that are neither retail nor to the population, by legal persons whose whole sales
+are not taxed. -/
+def beyond2022 : Exception Local Answer :=
+  { name := "not-to-the-population"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a legal \
+      person whose whole sales the budget law does not tax."
+    basis := [scope2021, servicesTax, general2022, associative2022, term2022]
+    applies := fun _ l =>
+      !l.simplified && !l.digital && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .undetermined [beyondPublic, beyondRules] }
+
+/-- In 2023, sales that are neither retail nor to the population, by legal persons whose whole sales
+are not taxed. -/
+def beyond2023 : Exception Local Answer :=
+  { name := "not-to-the-population"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a legal \
+      person whose whole sales the budget law does not tax."
+    basis := [scope2021, servicesTax, general2023, associative2023, term2023]
+    applies := fun _ l =>
+      !l.simplified && !l.digital && l.wholesale && !(l.seller == .person) &&
+        !(l.seller == .cooperative) && !(l.seller == .small)
+    outcome := fun _ _ =>
+      .undetermined [beyondPublic, beyondRules] }
 
 /-- From 1 January to 17 September 2024, the simplified regime. -/
 def quota2024 : Exception Local Answer :=
@@ -444,47 +2083,6 @@ def quota2024 : Exception Local Answer :=
       l.simplified
     outcome := fun _ _ =>
       .undetermined [quotaForm2021] }
-
-/-- From 2013 to 2020, goods sold wholesale by legal persons: 2 per cent in Ley 113/2012, but the
-budget law of the year is not held. -/
-def wholesaleEarly : Exception Local Answer :=
-  { name := "wholesale"
-    summary := "Goods sold wholesale by a legal person."
-    basis := [wholesaleRate, onlyBudget, gradual]
-    applies := fun _ l =>
-      !l.simplified && l.wholesale && l.supply == .goods && !(l.seller == .person)
-    outcome := fun _ _ =>
-      .undetermined [budgets2013, ministerial] }
-
-/-- From 2013 to 2020, the sales to which Ley 113/2012 itself gives 10 per cent; the budget law of
-the year is not held. -/
-def tenEarly : Exception Local Answer :=
-  { name := "rate-in-ley-113"
-    summary := "A sale to which Ley 113/2012 itself gives a rate of 10 per cent: by a natural \
-      person, by an entity in convertible pesos, or of catering."
-    basis := [personGoods, convertibleGoods, personServices, convertibleServices, cateringRate,
-          onlyBudget, gradual]
-    applies := fun _ l =>
-      !l.simplified &&
-        ((l.seller == .person && (!(l.supply == .goods) || !l.wholesale)) ||
-          (!(l.seller == .person) &&
-            (l.supply == .catering || (l.money == .convertible && !l.wholesale))))
-    outcome := fun _ _ =>
-      .undetermined [budgets2013, ministerial] }
-
-/-- From 1 January 2021 to 31 December 2023, the sales to which Ley 113/2012 itself gives 10 per
-cent; the budget law of the year is not held. -/
-def tenRegime : Exception Local Answer :=
-  { name := "rate-in-ley-113"
-    summary := "A sale to which Ley 113/2012 itself gives a rate of 10 per cent: by a natural \
-      person, or of a service by an entity to the population."
-    basis := [personGoods2021, personServices2021, entityServices2021, onlyBudget]
-    applies := fun _ l =>
-      !l.simplified &&
-        ((l.seller == .person && (!(l.supply == .goods) || !l.wholesale)) ||
-          (!(l.seller == .person) && !(l.supply == .goods) && !l.wholesale))
-    outcome := fun _ _ =>
-      .undetermined [budgets2021] }
 
 /-- From 2027, the sales to which Ley 113/2012 itself gives 10 per cent; the budget law of the year
 is not held. -/
@@ -508,7 +2106,7 @@ def beyondEarly2024 : Exception Local Answer :=
     basis := [scope2021, servicesTax, general2024, associative2024, term2024]
     applies := fun _ l =>
       !l.simplified && l.wholesale &&
-        (l.seller == .company || l.seller == .association || l.seller == .project)
+        !(l.seller == .cooperative || l.seller == .small || l.seller == .person)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
 
@@ -521,7 +2119,7 @@ def beyondLate2024 : Exception Local Answer :=
     basis := [scope2021, servicesTax, general2024, associative2024, term2024]
     applies := fun _ l =>
       l.wholesale &&
-        (l.seller == .company || l.seller == .association || l.seller == .project)
+        !(l.seller == .cooperative || l.seller == .small || l.seller == .person)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
 
@@ -534,7 +2132,7 @@ def foreignIn2025 : Exception Local Answer :=
     basis := [foreign2025, term2025]
     applies := fun _ l =>
       l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
-        !(l.seller == .cooperative || l.seller == .person ||
+        !(l.seller == .cooperative || l.seller == .small || l.seller == .person ||
           (l.seller == .association && !l.wholesale))
     outcome := fun _ _ =>
       .delegated (.body .minister) [foreign2025] }
@@ -548,7 +2146,7 @@ def foreignOwn2025 : Exception Local Answer :=
     basis := [foreign2025, total2025, person2025, associative2025, term2025]
     applies := fun _ l =>
       l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
-        (l.seller == .cooperative || l.seller == .person ||
+        (l.seller == .cooperative || l.seller == .small || l.seller == .person ||
           (l.seller == .association && !l.wholesale))
     outcome := fun _ _ =>
       .undetermined [twoRules2025] }
@@ -562,7 +2160,7 @@ def beyond2025 : Exception Local Answer :=
     basis := [scope2021, servicesTax, general2025, associative2025, term2025]
     applies := fun _ l =>
       l.wholesale && !(l.money == .foreign && (!(l.supply == .goods) || !l.wholesale)) &&
-        (l.seller == .company || l.seller == .association || l.seller == .project)
+        !(l.seller == .cooperative || l.seller == .small || l.seller == .person)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
 
@@ -575,7 +2173,8 @@ def foreignIn2026 : Exception Local Answer :=
     basis := [foreign2026, term2026]
     applies := fun _ l =>
       l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
-        !(l.seller == .cooperative || l.seller == .project || l.seller == .person ||
+        !(l.seller == .cooperative || l.seller == .small || l.seller == .project ||
+          l.seller == .person ||
           (l.seller == .association && !l.wholesale))
     outcome := fun _ _ =>
       .delegated (.body .minister) [foreign2026] }
@@ -590,7 +2189,8 @@ def foreignOwn2026 : Exception Local Answer :=
     basis := [foreign2026, total2026, person2026, associative2026, term2026]
     applies := fun _ l =>
       l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
-        (l.seller == .cooperative || l.seller == .project || l.seller == .person ||
+        (l.seller == .cooperative || l.seller == .small || l.seller == .project ||
+          l.seller == .person ||
           (l.seller == .association && !l.wholesale))
     outcome := fun _ _ =>
       .undetermined [twoRules2026] }
@@ -604,50 +2204,190 @@ def beyond2026 : Exception Local Answer :=
     basis := [scope2021, servicesTax, general2026, associative2026, term2026]
     applies := fun _ l =>
       l.wholesale && !(l.money == .foreign && (!(l.supply == .goods) || !l.wholesale)) &&
-        (l.seller == .company || l.seller == .association)
+        !(l.seller == .cooperative || l.seller == .small || l.seller == .project ||
+          l.seller == .person)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
 
-/-- From 1 January 2013 to 31 December 2020: no budget law is held. -/
-def to2020 : Rule Local Answer :=
+/-- In 2013, the year of Ley 114/2012: the rates in Cuban pesos are the minister's. -/
+def in2013 : Rule Local Answer :=
   { inForce := { start := { year := 2013, month := 1, day := 1 },
+                 stop := some { year := 2013, month := 12, day := 31 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, force2013, kept, sold2013, minister2013,
+            minrules2013, term2013, gradual, onlyBudget]
+        outcome := fun _ _ =>
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, suspend2013, coopTwoRules2013, coopTen2013, lawTen2013] }
+
+/-- In 2014, the year of Ley 117/2013: the rates in Cuban pesos are the minister's. -/
+def in2014 : Rule Local Answer :=
+  { inForce := { start := { year := 2014, month := 1, day := 1 },
+                 stop := some { year := 2014, month := 12, day := 31 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, minister2014, minrules2014, term2014, gradual,
+            onlyBudget]
+        outcome := fun _ _ =>
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, suspend2014, coopTwoRules2014, coopTen2014, convertible2014,
+      convertibleOther2014, lawTen2014] }
+
+/-- In 2015, the year of Ley 119/2014: the rates in Cuban pesos are the minister's. -/
+def in2015 : Rule Local Answer :=
+  { inForce := { start := { year := 2015, month := 1, day := 1 },
+                 stop := some { year := 2015, month := 12, day := 31 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, sold2015, minister2015, minrules2015, term2015,
+            gradual, onlyBudget]
+        outcome := fun _ _ =>
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, coopTwoRules2015, coopTen2015, convertible2015, convertibleOther2015,
+      wholesale2015, lawTen2015, lawOrMinister2015] }
+
+/-- In 2016, the year of Ley 120/2015: the rates in Cuban pesos are the minister's. -/
+def in2016 : Rule Local Answer :=
+  { inForce := { start := { year := 2016, month := 1, day := 1 },
+                 stop := some { year := 2016, month := 12, day := 31 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, sold2016, minister2016, minrules2016, term2016,
+            gradual, onlyBudget]
+        outcome := fun _ _ =>
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, coopTen2016, convertible2016, convertibleOther2016, wholesale2016,
+      wholesaleOther2016, lawTen2016, lawOrMinister2016] }
+
+/-- In 2017, the year of Ley 122/2016: the rates in Cuban pesos are the minister's. -/
+def in2017 : Rule Local Answer :=
+  { inForce := { start := { year := 2017, month := 1, day := 1 },
+                 stop := some { year := 2017, month := 12, day := 31 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, sold2017, minister2017, minrules2017, term2017,
+            gradual, onlyBudget]
+        outcome := fun _ _ =>
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, coopTen2017, convertible2017, convertibleOther2017, wholesale2017,
+      wholesaleOther2017, gastronomic2017, lawTen2017, lawOrMinister2017] }
+
+/-- In 2018, the year of Ley 125/2017: the rates in Cuban pesos are the minister's. -/
+def in2018 : Rule Local Answer :=
+  { inForce := { start := { year := 2018, month := 1, day := 1 },
+                 stop := some { year := 2018, month := 12, day := 31 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, sold2018, minister2018, minrules2018, term2018,
+            gradual, onlyBudget]
+        outcome := fun _ _ =>
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, coopTen2018, convertible2018, convertibleOther2018, wholesale2018,
+      wholesaleOther2018, gastronomic2018, lawTen2018, lawOrMinister2018] }
+
+/-- In 2019, the year of Ley 126/2018: the rates in Cuban pesos are the minister's. -/
+def in2019 : Rule Local Answer :=
+  { inForce := { start := { year := 2019, month := 1, day := 1 },
+                 stop := some { year := 2019, month := 12, day := 31 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, sold2019, minister2019, minrules2019, term2019,
+            gradual, onlyBudget]
+        outcome := fun _ _ =>
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, coopTen2019, convertible2019, convertibleOther2019, wholesale2019,
+      wholesaleOther2019, gastronomic2019, lawTen2019, lawOrMinister2019] }
+
+/-- In 2020, the year of Ley 130/2019: the rates in Cuban pesos are the minister's. -/
+def in2020 : Rule Local Answer :=
+  { inForce := { start := { year := 2020, month := 1, day := 1 },
                  stop := some { year := 2020, month := 12, day := 31 } }
     general :=
-      { name := "year-without-budget-law"
+      { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which Ley 113/2012 gives no rate, in a year whose budget law is not held."
-        basis := [salesTax, servicesTax, force2013, onlyBudget, kept, gradual]
+          which neither the budget law nor Ley 113/2012 gives a rate."
+        basis := [salesTax, servicesTax, sold2020, minister2020, minrules2020, term2020,
+            gradual, onlyBudget]
         outcome := fun _ _ =>
-          .undetermined [budgets2013, ministerial] }
-    exceptions := [quotaEarly, wholesaleEarly, tenEarly] }
+          .undetermined [ministerial] }
+    exceptions := [quotaEarly, coopTen2020, convertible2020, convertibleOther2020, wholesale2020,
+      wholesaleOther2020, gastronomic2020, lawTen2020, lawOrMinister2020] }
 
-/-- From 1 January to 17 September 2021: Ley 113/2012 as Decreto-Ley 21/2020 words it, and no
-budget law held. -/
-def in2021 : Rule Local Answer :=
+/-- From 1 January to 17 September 2021, in the year of Ley 137/2020: 10 per cent. -/
+def early2021 : Rule Local Answer :=
   { inForce := { start := { year := 2021, month := 1, day := 1 },
                  stop := some { year := 2021, month := 9, day := 17 } }
     general :=
-      { name := "year-without-budget-law"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which Ley 113/2012 gives no rate, in a year whose budget law is not held."
-        basis := [salesTax, servicesTax, scope2021, onlyBudget]
+      { name := "general-rate"
+        summary := "Retail goods, or a service to the population, by a legal person, whatever the \
+          currency; and every sale to which the budget law gives the same rate."
+        basis := [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase,
+            total2021, person2021]
         outcome := fun _ _ =>
-          .undetermined [budgets2021] }
-    exceptions := [quotaIn2021, tenRegime] }
+          .determined { rate := { num := 10, den := 100 } }
+            [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] }
+    exceptions := [quotaEarly, beyond2021] }
 
-/-- From 18 September 2021 to 31 December 2023: article 60 in its second wording, and no budget law
-held. -/
-def to2023 : Rule Local Answer :=
+/-- From 18 September to 31 December 2021, with article 60 of Ley 113/2012 in its second wording: 10
+per cent. -/
+def late2021 : Rule Local Answer :=
   { inForce := { start := { year := 2021, month := 9, day := 18 },
+                 stop := some { year := 2021, month := 12, day := 31 } }
+    general :=
+      { name := "general-rate"
+        summary := "Retail goods, or a service to the population, by a legal person, whatever the \
+          currency; and every sale to which the budget law gives the same rate."
+        basis := [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase,
+            total2021, person2021]
+        outcome := fun _ _ =>
+          .determined { rate := { num := 10, den := 100 } }
+            [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] }
+    exceptions := [quotaLate, beyond2021] }
+
+/-- In 2022, the year of Ley 144/2021: 10 per cent. -/
+def in2022 : Rule Local Answer :=
+  { inForce := { start := { year := 2022, month := 1, day := 1 },
+                 stop := some { year := 2022, month := 12, day := 31 } }
+    general :=
+      { name := "general-rate"
+        summary := "Retail goods, or a service to the population, by a legal person, whatever the \
+          currency; and every sale to which the budget law gives the same rate."
+        basis := [general2022, term2022, salesTax, servicesTax, salesBase, servicesBase,
+            total2022, person2022, associative2022]
+        outcome := fun _ _ =>
+          .determined { rate := { num := 10, den := 100 } }
+            [general2022, term2022, salesTax, servicesTax, salesBase, servicesBase] }
+    exceptions := [quotaLate, digitalIn2022, beyond2022] }
+
+/-- In 2023, the year of Ley 157/2022: 10 per cent. -/
+def in2023 : Rule Local Answer :=
+  { inForce := { start := { year := 2023, month := 1, day := 1 },
                  stop := some { year := 2023, month := 12, day := 31 } }
     general :=
-      { name := "year-without-budget-law"
-        summary := "Goods sold retail in Cuban pesos by a legal person, and any other sale to \
-          which Ley 113/2012 gives no rate, in a year whose budget law is not held."
-        basis := [salesTax, servicesTax, scope2021, onlyBudget]
+      { name := "general-rate"
+        summary := "Retail goods, or a service to the population, by a legal person, whatever the \
+          currency; and every sale to which the budget law gives the same rate."
+        basis := [general2023, term2023, salesTax, servicesTax, salesBase, servicesBase,
+            total2023, person2023, associative2023]
         outcome := fun _ _ =>
-          .undetermined [budgets2021] }
-    exceptions := [quotaLate, tenRegime] }
+          .determined { rate := { num := 10, den := 100 } }
+            [general2023, term2023, salesTax, servicesTax, salesBase, servicesBase] }
+    exceptions := [quota2023, digitalIn2023, beyond2023] }
 
 /-- From 1 January to 17 September 2024, in the year of its budget law: 10 per cent, with the
 simplified regime still in force. -/
@@ -731,7 +2471,8 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ =>
       { seller := .company, supply := .goods, money := .pesos, wholesale := false,
-        simplified := false }
-    versions := [to2020, in2021, to2023, early2024, late2024, in2025, in2026, from2027] }
+        direct := false, digital := false, simplified := false }
+    versions := [in2013, in2014, in2015, in2016, in2017, in2018, in2019, in2020, early2021,
+      late2021, in2022, in2023, early2024, late2024, in2025, in2026, from2027] }
 
 end OWL.World.CU.Cells.TaxVatStandardRate
