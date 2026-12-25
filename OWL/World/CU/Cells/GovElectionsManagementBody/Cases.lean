@@ -257,9 +257,11 @@ theorem between_sessions_two_members_are_left_to_a_person :
       some [.vote (.other "Consejo de Estado")
         [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }],
         .elect (.other "Consejo de Estado")] ∧
-    blockersOf (cell.fire firstOf127 { setting := .recess }).2 = [recessElector] ∧
+    blockersOf (cell.fire firstOf127 { setting := .recess }).2 =
+      [recessElector, ratification, ratification] ∧
     (cell.fire lastBefore136 { setting := .recess }).1 = "between-sessions" ∧
-    blockersOf (cell.fire lastBefore136 { setting := .recess }).2 = [recessElectorSince2020] := by
+    blockersOf (cell.fire lastBefore136 { setting := .recess }).2 =
+      [recessElectorSince2020, ratificationSince2020, ratificationSince2020] := by
   and_intros <;> rfl
 
 /-- From 24 December 2020 who elects those two between sessions is still left to a person: article
@@ -272,11 +274,35 @@ theorem between_sessions_since_law_136 :
       some (some [some [assemblyVoteSince2020, .elect .legislature], none,
         some [councilVote, .elect (.other "Consejo de Estado")]]) ∧
     deputiesRecessLaw136.appointment.appoint = .undetermined [recessElectorSince136] ∧
-    blockersOf (cell.fire firstOf136 { setting := .recess }).2 = [recessElectorSince136] ∧
+    blockersOf (cell.fire firstOf136 { setting := .recess }).2 =
+      [recessElectorSince136, ratificationSince2020, ratificationSince2020] ∧
     (cell.fire day2026 { setting := .recess }).1 = "between-sessions" ∧
     humanPoints (cell.fire day2026 { setting := .recess }).2 =
       humanPoints (cell.fire firstOf136 { setting := .recess }).2 ∧
     isPartial (cell.fire day2026 { setting := .recess }).2 = false := by
+  and_intros <;> rfl
+
+/-- Whether the Assembly must ratify what the Consejo de Estado elects between sessions is left to a
+person from 10 April 2019. The council's president, whom the Assembly elects even then, needs no
+other body. -/
+theorem ratification_between_sessions_is_left_to_a_person :
+    (cell.fire firstDay { setting := .recess }).1 = "between-sessions" ∧
+    (cell.fire firstDay { setting := .recess }).2.value?.map
+        (fun a => a.routes.value?.map (·.map (·.appointment.confirm))) =
+      some (some [.determined [] [c213elected], .undetermined [ratification],
+        .undetermined [ratification]]) ∧
+    (cell.fire lastBefore131 { setting := .recess }).1 = "between-sessions" ∧
+    vocalesRecessLaw127.appointment.confirm = .undetermined [ratification] ∧
+    (cell.fire firstOf131 { setting := .recess }).1 = "between-sessions" ∧
+    (cell.fire firstOf131 { setting := .recess }).2.value?.map
+        (fun a => a.routes.value?.map (·.map (·.appointment.confirm))) =
+      some (some [.determined [] [c213elected, e36chairs], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020]]) ∧
+    (cell.fire day2026 { setting := .recess }).1 = "between-sessions" ∧
+    (cell.fire day2026 { setting := .recess }).2.value?.map
+        (fun a => a.routes.value?.map (·.map (·.appointment.confirm))) =
+      some (some [.determined [] [c213elected, e36chairs], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020]]) := by
   and_intros <;> rfl
 
 /-- The first council, of 2019, has all its members proposed by the president of the Consejos de
