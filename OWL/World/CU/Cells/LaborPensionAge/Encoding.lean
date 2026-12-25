@@ -10,19 +10,20 @@ already met the earlier requirements keeps them. With twenty years of service th
 pension starts at 65 and 60. Before the regulation, from 22 January to 23 April 2009, the law left
 the scale to the Council of Ministers.
 
-Decree-laws give the ages of the special schemes: the self-employed from 1 October 2010, and from 18
-September 2021 in one scheme with the partners of private companies and of non-agricultural
-cooperatives, which had their own from 11 December 2012; agricultural cooperatives and land in
-usufruct from 1 October 2012, and the basic units of cooperative production from 6 February 2018,
-all three in one scheme of the farming sector from 3 December 2024; artists from 7 October 2013, and
-creators in social communication by the same rules from 10 December 2021; seafarers from 9 July
-2020; holders of local development projects from 11 November 2022; those who represent foreign
-commercial offices from 17 August 2023; and those who contract to work abroad from 16 December 2025.
-The military from 17 January 2017, the athletes from 10 March 2021 and the Ministry of the Interior
-from 1 August 2021 have a pension by years of service at any age.
-Other norms, which the text mirror does not hold, govern the other
-special schemes, the insurance of professionals, the files open in 2009 and the earlier ages of
-heavy work.
+Decree-laws give the ages of the special schemes: the self-employed from 1 October 2010, and from
+18 September 2021 in one scheme with the partners of private companies and of non-agricultural
+cooperatives, which had their own from 11 December 2012; agricultural cooperatives, and land in
+usufruct for tobacco, coffee and cocoa, from the first day, with other ages from 1 October 2012,
+when the rest of the land in usufruct joins; the basic units of cooperative production from 6
+February 2018, all three in one scheme of the farming sector from 3 December 2024; creators and
+salaried artists from 4 February 2010, and all artists from 7 October 2013; creators in social
+communication by the same rules from 10 December 2021; seafarers from 9 July 2020; holders of local
+development projects from 11 November 2022; those who represent foreign commercial offices from 17
+August 2023; and those who contract to work abroad from 16 December 2025. The military from 17
+January 2017, the athletes from 10 March 2021 and the Ministry of the Interior from 1 August 2021
+have a pension by years of service at any age. Other norms, which the text mirror does not hold,
+govern the other special schemes, the insurance of professionals, the files open in 2009 and the
+earlier ages of heavy work.
 -/
 
 namespace OWL.World.CU.Cells.LaborPensionAge
@@ -887,6 +888,136 @@ def athleteGeneral : Cite :=
       Seguridad Social”, de 27 de diciembre de 2008, y su Reglamento y disposiciones \
       complementarias, en todo lo que no se oponga a lo regulado por el presente Decreto-Ley." }
 
+/-- Decreto-Ley 217/2001, article 18: the ordinary pension of a cooperative member, from 2003. -/
+def coop2001Ordinary : Cite :=
+  { source := "CU", provision := "go-2001-ex3-decreto-ley-217/articulo-18"
+    version := "2001-02-22", language := "es"
+    quote := "A partir del año 2003 los hombres deben acreditar como mínimo 60 años de edad y las \
+      mujeres 55; c) haber prestado no menos de 25 años de servicios" }
+
+/-- Decreto-Ley 217/2001, article 19: the extraordinary pension, with fifteen years. -/
+def coop2001Twenty : Cite :=
+  { source := "CU", provision := "go-2001-ex3-decreto-ley-217/articulo-19"
+    version := "2001-02-22", language := "es"
+    quote := "Para obtener la pensión extraordinaria se requiere: a) estar en servicio activo \
+      como cooperativista en la fecha que solicita la pensión; b) tener los hombres 65 o más años \
+      de edad y las mujeres 60 o más años de edad; c) haber prestado no menos de 15 años de \
+      servicios" }
+
+/-- Decreto-Ley 217/2001, first transitional provision: who brought land before August 1988. -/
+def coop2001Founder : Cite :=
+  { source := "CU", provision := "go-2001-ex3-decreto-ley-217/disposicion-transitoria-primera"
+    version := "2001-02-22", language := "es"
+    quote := "Los cooperativistas aportadores de tierras que se hayan incorporado a las \
+      cooperativas antes del primero de agosto de 1988, tienen derecho a disfrutar de una pensión \
+      con cargo al Presupuesto de la Seguridad Social, si tienen 65 o más años de edad los hombres \
+      y 60 las mujeres, o cualquier edad si están incapacitados para el trabajo, sin que se les \
+      exija acreditar tiempo de servicio alguno." }
+
+/-- Decreto-Ley 217/2001, fourth transitional provision: who joined at a late age without land. -/
+def coop2001Elder : Cite :=
+  { source := "CU", provision := "go-2001-ex3-decreto-ley-217/disposicion-transitoria-cuarta"
+    version := "2001-02-22", language := "es"
+    quote := "CUARTA: Los cooperativistas que se hayan incorporado a la cooperativa antes del \
+      primero de agosto de 1988 y no hayan aportado tierras, tienen derecho a una pensión de 60 \
+      pesos mensuales, en los mismos términos y condiciones señalados para los aportadores en las \
+      Disposiciones Transitorias anteriores, siempre que en la fecha de su ingreso en la \
+      cooperativa estuvieran aptos para trabajar en ella y tuvieran cumplidos 50 o más años de \
+      edad los hombres y 45 años o más las mujeres." }
+
+/-- Decreto-Ley 217/2001, fifth transitional provision: they may choose the better pension. -/
+def coop2001Choice : Cite :=
+  { source := "CU", provision := "go-2001-ex3-decreto-ley-217/disposicion-transitoria-quinta"
+    version := "2001-02-22", language := "es"
+    quote := "QUINTA: Los miembros de las Cooperativas de Producción Agropecuaria a que se \
+      refieren las disposiciones transitorias anteriores que lleguen a cumplir los requisitos \
+      establecidos por el presente Decreto Ley para obtener la pensión por edad, pueden optar por \
+      la prestación que les resulte más conveniente." }
+
+/-- Decreto-Ley 247/2007, article 1: the holders of land for tobacco, coffee and cocoa. -/
+def land2007Who : Cite :=
+  { source := "CU", provision := "go-2007-ex31-decreto-ley-247/articulo-1"
+    version := "2007-12-29", language := "es"
+    quote := "ARTICULO 1.-Se establece un Régimen Especial de Seguridad Social para los \
+      productores agrícolas que obtienen la tierra por medio de contrato de usufructo para el \
+      cultivo de tabaco, café y cacao, en lo adelante usufructuarios, que no están amparados en \
+      otro Régimen de Seguridad Social." }
+
+/-- Decreto-Ley 247/2007, article 34: the pension by age of a holder of land. -/
+def land2007Ordinary : Cite :=
+  { source := "CU", provision := "go-2007-ex31-decreto-ley-247/articulo-34"
+    version := "2007-12-29", language := "es"
+    quote := "Son requisitos para obtener la pensión por edad: a) Tener los hombres sesenta o más \
+      años de edad y las mujeres cincuenta y cinco o más años de edad; b) acreditar veinticinco o \
+      más años de servicios prestados; c) estar al día en el pago de las contribuciones; y d) \
+      haber contribuido, como mínimo, durante los tres años inmediatos anteriores a la solicitud \
+      de la pensión." }
+
+/-- Decreto-Ley 247/2007, second special provision: it may be applied to other crops. -/
+def land2007Others : Cite :=
+  { source := "CU", provision := "go-2007-ex31-decreto-ley-247/disposicion-especial-segunda"
+    version := "2007-12-29", language := "es"
+    quote := "SEGUNDA: El Ministerio de Trabajo y Seguridad Social y la Central de Trabajadores \
+      de Cuba, de manera conjunta, podrán disponer la aplicación del Régimen establecido en el \
+      presente Decreto-Ley a usufructuarios de tierras para otros cultivos o actividades \
+      agropecuarias." }
+
+/-- Decreto-Ley 270/2010, article 4: the creators of the special scheme. -/
+def creators2010Who : Cite :=
+  { source := "CU", provision := "go-2010-ex8-decreto-ley-270/articulo-4"
+    version := "2010-02-04", language := "es"
+    quote := "Son sujetos del presente régimen especial de seguridad social, en lo adelante \
+      régimen, los creadores que se desempeñan en alguna de las actividades o manifestaciones \
+      siguientes: a) creador de artes plásticas y aplicadas; b) creador musical; c) creador \
+      literario, que comprende al escritor, dramaturgo y guionista; y d) creador de \
+      audiovisuales." }
+
+/-- Decreto-Ley 270/2010, article 22: the pension by age of creators. -/
+def creators2010 : Cite :=
+  { source := "CU", provision := "go-2010-ex8-decreto-ley-270/articulo-22"
+    version := "2010-02-04", language := "es"
+    quote := "ARTICULO 22.-Para tener derecho a la pensión por edad se requiere: a) tener las \
+      mujeres 60 o más años de edad y los hombres 65 o más años de edad; b) acreditar 30 años de \
+      contribución al régimen; y c) estar al día en el pago de las contribuciones a la seguridad \
+      social." }
+
+/-- Decreto-Ley 270/2010, first final provision: the general law for the rest. -/
+def creators2010Rest : Cite :=
+  { source := "CU", provision := "go-2010-ex8-decreto-ley-270/disposicion-final-primera"
+    version := "2010-02-04", language := "es"
+    quote := "PRIMERA: Se aplica la Ley número 105 de 27 de diciembre de 2008, “De Seguridad \
+      Social”, su Reglamento y disposiciones complementarias, en todo lo que no se oponga a lo \
+      regulado en el presente Decreto-Ley." }
+
+/-- Decreto-Ley 270/2010, article 71: a pension by years of service for salaried artists. -/
+def artists2010 : Cite :=
+  { source := "CU", provision := "go-2010-ex8-decreto-ley-270/articulo-71"
+    version := "2010-02-04", language := "es"
+    quote := "Se concede el derecho a una pensión por tiempo de servicios a los trabajadores \
+      sujetos del régimen general de seguridad social, que desempeñan determinadas actividades \
+      artísticas para cuya realización se exigen particulares condiciones físicas e intelectuales, \
+      las que se relacionan a continuación: a) bailarinas figurantes; b) bailarines; c) mimos; d) \
+      acróbatas; e) trapecistas; f) malabaristas; g) equilibristas; h) domadores de fieras; i) \
+      payasos; j) narradores comentaristas deportivos; k) animadores; l) locutores; m) vocalistas; \
+      n) poetas decimistas improvisadores; o) instrumentistas de viento; p) actores; q) \
+      percusionistas." }
+
+/-- Decreto-Ley 270/2010, article 72: the years of service that it asks. -/
+def seniority2010 : Cite :=
+  { source := "CU", provision := "go-2010-ex8-decreto-ley-270/articulo-72"
+    version := "2010-02-04", language := "es"
+    quote := "ARTICULO 72.-Para obtener la pensión por tiempo de servicios, en las actividades \
+      artísticas a que se refiere el artículo anterior, se requiere que el trabajador, con \
+      independencia de la edad, acredite el tiempo de servicios siguiente: a) 15 años las \
+      bailarinas figurantes; b) 20 años los bailarines, mimos, acróbatas, trapecistas, \
+      malabaristas, equilibristas, domadores de fieras e instrumentistas de viento, pudiendo \
+      completar este tiempo con el empleado en la actividad señalada en el inciso a); c) 25 años \
+      los payasos, narradores comentaristas deportivos, animadores, locutores, vocalistas, poetas \
+      decimistas improvisadores y percusionistas, pudiendo completar este tiempo con el empleado \
+      en las actividades señaladas en los incisos a) y b); d) 30 años los actores, pudiendo \
+      completar este tiempo con el empleado en las actividades señaladas en los incisos a), b) y \
+      c)." }
+
 /-- Women in Category I with a career from 30 or before, by date of birth. -/
 def women : Cohorts :=
   { rows :=
@@ -1297,12 +1428,14 @@ def earlierYears : Blocker :=
     women born before 1949 and men born before 1944, whom the scale of article 29 of Decreto \
     283/2009 does not name"
 
-/-- The same for a member of a cooperative. -/
+/-- Whether fifteen years still serve in a cooperative after Decreto-Ley 217/2001. -/
 def earlierCoopYears : Blocker :=
-  .gap "the Decreto-Ley 217 of 8 February 2001, on the social security of the members of \
-    agricultural cooperatives, which the fifth final provision of Decreto-Ley 297/2012 repealed, \
-    and which the text mirror does not hold: the extraordinary pension of women born before 1949 \
-    and men born before 1944, whom the scale of article 29 of Decreto 283/2009 does not name"
+  .human coopYears "se incrementa gradualmente el requisito mínimo de 15 años de servicios"
+    "Decreto-Ley 217/2001, until 30 September 2012, asked fifteen years of service at 60 of a \
+    woman and at 65 of a man. The years rise as Decreto 283/2009 says, and its article 29 names no \
+    woman born before 1949 and no man born before 1944. Either they still need fifteen years, as \
+    the rise starts from there, or the twenty of article 7 of Decreto-Ley 297/2012, which has no \
+    exception for them."
 
 /-- Whether the gradual rise reached heavy work before the regulation. -/
 def heavyRise : Blocker :=
@@ -1480,27 +1613,54 @@ def farmCount : Blocker :=
     a year, and twenty years of service take fifteen, or only those paid from that day do, and \
     they take longer, up to twenty. The answer is given where both readings agree."
 
-/-- The scheme of the cooperatives before Decreto-Ley 297/2012. -/
-def coopBefore : Blocker :=
-  .gap "the Decreto-Ley 217 of 8 February 2001, on the social security of the members of \
-    agricultural cooperatives, which the fifth final provision of Decreto-Ley 297/2012 repealed, \
-    and which the text mirror does not hold: the ages of the pension until 30 September 2012"
+/-- The holders of land for other crops before Decreto-Ley 298/2012. -/
+def landOthers : Blocker :=
+  .gap "any act by which the Ministry of Labour and Social Security and the Central de \
+    Trabajadores de Cuba applied Decreto-Ley 247/2007 to the holders of land for other crops or \
+    activities, as its second special provision allows, or another norm on their social security, \
+    which the text mirror does not hold: the ages of the pension until 30 September 2012"
 
-/-- The scheme of the holders of land before Decreto-Ley 298/2012. -/
-def landBefore : Blocker :=
-  .gap "the Decreto-Ley 247 of 30 May 2007, on the social security of those who hold land in \
-    usufruct to grow tobacco, coffee and cocoa, which the seventh final provision of Decreto-Ley \
-    298/2012 repealed, and which the text mirror does not hold: the ages of the pension until 30 \
-    September 2012, and whether it reached the holders of land for other crops"
+/-- When the three years of contribution to the scheme of 2007 are complete. -/
+def landYears : Blocker :=
+  .fact "the day from which the person contributed to the scheme of Decreto-Ley 247/2007, in force \
+    from 29 December 2007. Article 34 asks for contributions in the three years just before the \
+    application, so nobody has them before 29 December 2010, and this person has the age and the \
+    twenty-five years of service before that day. The pension waits for the three years"
 
-/-- The norms on artists before Decreto-Ley 312/2013. -/
+/-- The norms on artists before Decreto-Ley 270/2010. -/
 def artistsBefore : Blocker :=
-  .gap "the Decreto-Ley 270 of 8 January 2010, on creators and salaried workers of the arts, the \
-    resolutions No. 2 of 6 January 1994 and No. 2 of 2 February 2005 of the Minister of Labour and \
-    Social Security, and the joint resolutions No. 1 of 19 March 1998 and No. 1 of 8 June 2001, so \
-    far as each was in force, which the ninth final provision of Decreto-Ley 312/2013 repealed, \
-    and which the text mirror does not hold: the ages of the pension of creators and artists, and \
-    any pension by seniority, until 6 October 2013"
+  .gap "the Decreto No. 132 of 28 March 1986 and the Decreto No. 259 of 7 December 1998, the \
+    second on the creators of plastic and applied arts, both of which the ninth final provision of \
+    Decreto-Ley 270/2010 repealed, and, so far as each was in force, the resolutions No. 2 of 6 \
+    January 1994 and No. 2 of 2 February 2005 of the Minister of Labour and Social Security and \
+    the joint resolutions No. 1 of 19 March 1998 and No. 1 of 8 June 2001, which the ninth final \
+    provision of Decreto-Ley 312/2013 repealed, none of which the text mirror holds: the ages of \
+    the pension of creators and artists, and any pension by years of service, until 3 February \
+    2010"
+
+/-- The artists who are neither salaried nor creators, before Decreto-Ley 312/2013. -/
+def performersBefore : Blocker :=
+  .gap "the resolutions No. 2 of 6 January 1994 and No. 2 of 2 February 2005 of the Minister of \
+    Labour and Social Security and the joint resolutions No. 1 of 19 March 1998 and No. 1 of 8 \
+    June 2001, so far as each was in force, which the ninth final provision of Decreto-Ley \
+    312/2013 repealed, or another norm on the social security of artists and support staff who are \
+    neither salaried workers nor creators, which the text mirror does not hold: the ages of the \
+    pension until 6 October 2013"
+
+/-- Whether the extraordinary pension of the general law reaches creators. -/
+def creatorsLate : Blocker :=
+  .human creators2010Rest "en todo lo que no se oponga a lo regulado en el presente Decreto-Ley"
+    "Decreto-Ley 270/2010 gives creators one pension by age, with thirty years of contribution, \
+    and applies Ley 105/2008 in what is not opposed. Either the extraordinary pension of article \
+    23 of that law, with twenty years of service at 60 and 65, is open to them, or the thirty \
+    years of article 22 are the only way, and the pension waits for them."
+
+/-- The same under Decreto-Ley 270/2010. -/
+def figurantMan2010 : Blocker :=
+  .human seniority2010 "15 años las bailarinas figurantes"
+    "Article 71 a) and article 72 a) of Decreto-Ley 270/2010 name the figurantes in the feminine \
+    alone. Either a man who does that work is a dancer of item b), with twenty years of service, \
+    or he has no pension by years of service and waits for the pension by age."
 
 /-- Whether a man is among those who need fifteen years. -/
 def figurantMan : Blocker :=
@@ -1565,6 +1725,65 @@ def reachCoop : Nat → Outcome Age :=
     else if n == 73 then .determined { years := 73 } [coopTwenty]
     else if n == 74 then .determined { years := 74 } [coopTwenty]
     else if n == 75 then .determined { years := 75 } [coopTwenty]
+    else .undetermined [unwritten]
+
+/-- The age at which a member of a cooperative has twenty-five years of service. -/
+def reachCoop2001 : Nat → Outcome Age :=
+  fun n =>
+    if n == 56 then .determined { years := 56 } [coop2001Ordinary]
+    else if n == 57 then .determined { years := 57 } [coop2001Ordinary]
+    else if n == 58 then .determined { years := 58 } [coop2001Ordinary]
+    else if n == 59 then .determined { years := 59 } [coop2001Ordinary]
+    else if n == 60 then .determined { years := 60 } [coop2001Ordinary]
+    else if n == 61 then .determined { years := 61 } [coop2001Ordinary]
+    else if n == 62 then .determined { years := 62 } [coop2001Ordinary]
+    else if n == 63 then .determined { years := 63 } [coop2001Ordinary]
+    else if n == 64 then .determined { years := 64 } [coop2001Ordinary]
+    else .undetermined [unwritten]
+
+/-- The age at which a member of a cooperative has fifteen years of service. -/
+def reachFifteen : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [coop2001Twenty]
+    else if n == 62 then .determined { years := 62 } [coop2001Twenty]
+    else if n == 63 then .determined { years := 63 } [coop2001Twenty]
+    else if n == 64 then .determined { years := 64 } [coop2001Twenty]
+    else if n == 65 then .determined { years := 65 } [coop2001Twenty]
+    else if n == 66 then .determined { years := 66 } [coop2001Twenty]
+    else if n == 67 then .determined { years := 67 } [coop2001Twenty]
+    else if n == 68 then .determined { years := 68 } [coop2001Twenty]
+    else if n == 69 then .determined { years := 69 } [coop2001Twenty]
+    else if n == 70 then .determined { years := 70 } [coop2001Twenty]
+    else if n == 71 then .determined { years := 71 } [coop2001Twenty]
+    else if n == 72 then .determined { years := 72 } [coop2001Twenty]
+    else if n == 73 then .determined { years := 73 } [coop2001Twenty]
+    else if n == 74 then .determined { years := 74 } [coop2001Twenty]
+    else if n == 75 then .determined { years := 75 } [coop2001Twenty]
+    else .undetermined [unwritten]
+
+/-- The age at which a holder of land for tobacco, coffee or cocoa has twenty-five years. -/
+def reachLand2007 : Nat → Outcome Age :=
+  fun n =>
+    if n == 56 then .determined { years := 56 } [land2007Who, land2007Ordinary]
+    else if n == 57 then .determined { years := 57 } [land2007Who, land2007Ordinary]
+    else if n == 58 then .determined { years := 58 } [land2007Who, land2007Ordinary]
+    else if n == 59 then .determined { years := 59 } [land2007Who, land2007Ordinary]
+    else if n == 60 then .determined { years := 60 } [land2007Who, land2007Ordinary]
+    else if n == 61 then .determined { years := 61 } [land2007Who, land2007Ordinary]
+    else if n == 62 then .determined { years := 62 } [land2007Who, land2007Ordinary]
+    else if n == 63 then .determined { years := 63 } [land2007Who, land2007Ordinary]
+    else if n == 64 then .determined { years := 64 } [land2007Who, land2007Ordinary]
+    else if n == 65 then .determined { years := 65 } [land2007Who, land2007Ordinary]
+    else if n == 66 then .determined { years := 66 } [land2007Who, land2007Ordinary]
+    else if n == 67 then .determined { years := 67 } [land2007Who, land2007Ordinary]
+    else if n == 68 then .determined { years := 68 } [land2007Who, land2007Ordinary]
+    else if n == 69 then .determined { years := 69 } [land2007Who, land2007Ordinary]
+    else if n == 70 then .determined { years := 70 } [land2007Who, land2007Ordinary]
+    else if n == 71 then .determined { years := 71 } [land2007Who, land2007Ordinary]
+    else if n == 72 then .determined { years := 72 } [land2007Who, land2007Ordinary]
+    else if n == 73 then .determined { years := 73 } [land2007Who, land2007Ordinary]
+    else if n == 74 then .determined { years := 74 } [land2007Who, land2007Ordinary]
+    else if n == 75 then .determined { years := 75 } [land2007Who, land2007Ordinary]
     else .undetermined [unwritten]
 
 /-- The same for a holder of land in usufruct, after 62 or 67. -/
@@ -1659,6 +1878,62 @@ def reachSeniority : Nat → Outcome Age :=
     else if n == 73 then .determined { years := 73 } [artists, seniority]
     else if n == 74 then .determined { years := 74 } [artists, seniority]
     else if n == 75 then .determined { years := 75 } [artists, seniority]
+    else .undetermined [unwritten]
+
+/-- The same under Decreto-Ley 270/2010. -/
+def reachSeniority2010 : Nat → Outcome Age :=
+  fun n =>
+    if n == 25 then .determined { years := 25 } [artists2010, seniority2010]
+    else if n == 26 then .determined { years := 26 } [artists2010, seniority2010]
+    else if n == 27 then .determined { years := 27 } [artists2010, seniority2010]
+    else if n == 28 then .determined { years := 28 } [artists2010, seniority2010]
+    else if n == 29 then .determined { years := 29 } [artists2010, seniority2010]
+    else if n == 30 then .determined { years := 30 } [artists2010, seniority2010]
+    else if n == 31 then .determined { years := 31 } [artists2010, seniority2010]
+    else if n == 32 then .determined { years := 32 } [artists2010, seniority2010]
+    else if n == 33 then .determined { years := 33 } [artists2010, seniority2010]
+    else if n == 34 then .determined { years := 34 } [artists2010, seniority2010]
+    else if n == 35 then .determined { years := 35 } [artists2010, seniority2010]
+    else if n == 36 then .determined { years := 36 } [artists2010, seniority2010]
+    else if n == 37 then .determined { years := 37 } [artists2010, seniority2010]
+    else if n == 38 then .determined { years := 38 } [artists2010, seniority2010]
+    else if n == 39 then .determined { years := 39 } [artists2010, seniority2010]
+    else if n == 40 then .determined { years := 40 } [artists2010, seniority2010]
+    else if n == 41 then .determined { years := 41 } [artists2010, seniority2010]
+    else if n == 42 then .determined { years := 42 } [artists2010, seniority2010]
+    else if n == 43 then .determined { years := 43 } [artists2010, seniority2010]
+    else if n == 44 then .determined { years := 44 } [artists2010, seniority2010]
+    else if n == 45 then .determined { years := 45 } [artists2010, seniority2010]
+    else if n == 46 then .determined { years := 46 } [artists2010, seniority2010]
+    else if n == 47 then .determined { years := 47 } [artists2010, seniority2010]
+    else if n == 48 then .determined { years := 48 } [artists2010, seniority2010]
+    else if n == 49 then .determined { years := 49 } [artists2010, seniority2010]
+    else if n == 50 then .determined { years := 50 } [artists2010, seniority2010]
+    else if n == 51 then .determined { years := 51 } [artists2010, seniority2010]
+    else if n == 52 then .determined { years := 52 } [artists2010, seniority2010]
+    else if n == 53 then .determined { years := 53 } [artists2010, seniority2010]
+    else if n == 54 then .determined { years := 54 } [artists2010, seniority2010]
+    else if n == 55 then .determined { years := 55 } [artists2010, seniority2010]
+    else if n == 56 then .determined { years := 56 } [artists2010, seniority2010]
+    else if n == 57 then .determined { years := 57 } [artists2010, seniority2010]
+    else if n == 58 then .determined { years := 58 } [artists2010, seniority2010]
+    else if n == 59 then .determined { years := 59 } [artists2010, seniority2010]
+    else if n == 60 then .determined { years := 60 } [artists2010, seniority2010]
+    else if n == 61 then .determined { years := 61 } [artists2010, seniority2010]
+    else if n == 62 then .determined { years := 62 } [artists2010, seniority2010]
+    else if n == 63 then .determined { years := 63 } [artists2010, seniority2010]
+    else if n == 64 then .determined { years := 64 } [artists2010, seniority2010]
+    else if n == 65 then .determined { years := 65 } [artists2010, seniority2010]
+    else if n == 66 then .determined { years := 66 } [artists2010, seniority2010]
+    else if n == 67 then .determined { years := 67 } [artists2010, seniority2010]
+    else if n == 68 then .determined { years := 68 } [artists2010, seniority2010]
+    else if n == 69 then .determined { years := 69 } [artists2010, seniority2010]
+    else if n == 70 then .determined { years := 70 } [artists2010, seniority2010]
+    else if n == 71 then .determined { years := 71 } [artists2010, seniority2010]
+    else if n == 72 then .determined { years := 72 } [artists2010, seniority2010]
+    else if n == 73 then .determined { years := 73 } [artists2010, seniority2010]
+    else if n == 74 then .determined { years := 74 } [artists2010, seniority2010]
+    else if n == 75 then .determined { years := 75 } [artists2010, seniority2010]
     else .undetermined [unwritten]
 
 /-- The same for a member of a non-agricultural cooperative. -/
@@ -2309,7 +2584,8 @@ def seniorYears : Local → Nat :=
 def womenEarly : Local → Bool :=
   fun l =>
     l.careerStart + seniorYears l < 60 &&
-      (l.standing == .artist || 30 < l.careerStart || l.careerStart + seniorYears l < 56 ||
+      (l.standing == .artist || l.standing == .performer ||
+        30 < l.careerStart || l.careerStart + seniorYears l < 56 ||
         l.careerStart + seniorYears l == 56 && 1955 < l.born.year ||
         l.careerStart + seniorYears l == 57 && 1957 < l.born.year ||
         l.careerStart + seniorYears l == 58 && 1958 < l.born.year ||
@@ -2319,7 +2595,8 @@ def womenEarly : Local → Bool :=
 def menEarly : Local → Bool :=
   fun l =>
     l.careerStart + seniorYears l < 65 &&
-      (l.standing == .artist || 35 < l.careerStart || l.careerStart + seniorYears l < 61 ||
+      (l.standing == .artist || l.standing == .performer ||
+        35 < l.careerStart || l.careerStart + seniorYears l < 61 ||
         l.careerStart + seniorYears l == 61 && 1950 < l.born.year ||
         l.careerStart + seniorYears l == 62 && 1952 < l.born.year ||
         l.careerStart + seniorYears l == 63 && 1953 < l.born.year ||
@@ -2330,7 +2607,7 @@ def womenSenior : Local → Outcome Age :=
   fun l =>
     if womenEarly l || l.work == .figurant && 40 < l.careerStart then
       reachSeniority (l.careerStart + seniorYears l)
-    else if l.standing == .artist then womenArtist l
+    else if l.standing == .artist || l.standing == .performer then womenArtist l
     else womenAge l
 
 /-- The man's age as an artist of an activity of article 77. -/
@@ -2339,7 +2616,7 @@ def menSenior : Local → Outcome Age :=
     if l.work == .figurant && l.careerStart < 45 then .undetermined [figurantMan]
     else if menEarly l && l.work != .figurant then
       reachSeniority (l.careerStart + seniorYears l)
-    else if l.standing == .artist then menArtist l
+    else if l.standing == .artist || l.standing == .performer then menArtist l
     else menAge l
 
 /-- The woman's age before the regulation with a career from 41 or later. -/
@@ -2703,6 +2980,89 @@ def menAthlete : Local → Outcome Age :=
       menAge l
     else reachAthlete (l.careerStart + 30)
 
+/-- The woman's age in a cooperative under Decreto-Ley 217/2001: twenty-five years from 55, or
+fifteen from 60. -/
+def womenCoop2001 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 55 } [coop2001Ordinary]
+    else if l.careerStart < 35 then reachCoop2001 (l.careerStart + 25)
+    else if l.careerStart < 46 then .determined { years := 60 } [coop2001Twenty]
+    else if l.standing == .cooperativeFounder then .determined { years := 60 } [coop2001Founder]
+    else if l.standing == .cooperativeElder then
+      .determined { years := 60 } [coop2001Elder, coop2001Founder]
+    else reachFifteen (l.careerStart + 15)
+
+/-- Whether the woman has the age and the twenty-five years of service before 29 December 2010. -/
+def womenWaits : Local → Bool :=
+  fun l =>
+    if l.careerStart < 31 then l.born.le { year := 1955, month := 12, day := 28 }
+    else l.born.year + l.careerStart < 1985 ||
+      l.born.year + l.careerStart == 1985 && (l.born.month < 12 || l.born.day < 29)
+
+/-- The woman's age with land for tobacco, coffee or cocoa under Decreto-Ley 247/2007: twenty-five
+years from 55. -/
+def womenLand2007 : Local → Outcome Age :=
+  fun l =>
+    if womenWaits l then .undetermined [landYears]
+    else if l.careerStart < 31 then
+      .determined { years := 55 } [land2007Who, land2007Ordinary]
+    else reachLand2007 (l.careerStart + 25)
+
+/-- The woman's age as a creator under Decreto-Ley 270/2010: thirty years from 60. -/
+def womenCreator2010 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [creators2010]
+    else .undetermined [creatorsLate]
+
+/-- The man's age in a cooperative under Decreto-Ley 217/2001: twenty-five years from 60, or
+fifteen from 65. -/
+def menCoop2001 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 60 } [coop2001Ordinary]
+    else if l.careerStart < 40 then reachCoop2001 (l.careerStart + 25)
+    else if l.careerStart < 51 then .determined { years := 65 } [coop2001Twenty]
+    else if l.standing == .cooperativeFounder then .determined { years := 65 } [coop2001Founder]
+    else if l.standing == .cooperativeElder then
+      .determined { years := 65 } [coop2001Elder, coop2001Founder]
+    else reachFifteen (l.careerStart + 15)
+
+/-- Whether the man has the age and the twenty-five years of service before 29 December 2010. -/
+def menWaits : Local → Bool :=
+  fun l =>
+    if l.careerStart < 36 then l.born.le { year := 1950, month := 12, day := 28 }
+    else l.born.year + l.careerStart < 1985 ||
+      l.born.year + l.careerStart == 1985 && (l.born.month < 12 || l.born.day < 29)
+
+/-- The man's age with land for tobacco, coffee or cocoa under Decreto-Ley 247/2007: twenty-five
+years from 60. -/
+def menLand2007 : Local → Outcome Age :=
+  fun l =>
+    if menWaits l then .undetermined [landYears]
+    else if l.careerStart < 36 then
+      .determined { years := 60 } [land2007Who, land2007Ordinary]
+    else reachLand2007 (l.careerStart + 25)
+
+/-- The man's age as a creator under Decreto-Ley 270/2010: thirty years from 65. -/
+def menCreator2010 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [creators2010]
+    else .undetermined [creatorsLate]
+
+/-- The woman's age as a salaried artist of an activity of article 71 of Decreto-Ley 270/2010. -/
+def womenSenior2010 : Local → Outcome Age :=
+  fun l =>
+    if womenEarly l || l.work == .figurant && 40 < l.careerStart then
+      reachSeniority2010 (l.careerStart + seniorYears l)
+    else womenAge l
+
+/-- The man's age as a salaried artist of an activity of article 71 of Decreto-Ley 270/2010. -/
+def menSenior2010 : Local → Outcome Age :=
+  fun l =>
+    if l.work == .figurant && l.careerStart < 45 then .undetermined [figurantMan2010]
+    else if menEarly l && l.work != .figurant then
+      reachSeniority2010 (l.careerStart + seniorYears l)
+    else menAge l
+
 /-- From the regulation: a career from 31 to 40, too late for the years of the ordinary pension at
 the scale's age for a woman, and from 36 for a man. -/
 def lateStart : Exception Local Answer :=
@@ -2882,10 +3242,16 @@ def coopFirst : Exception Local Answer :=
   { name := "cooperative-member"
     summary := "A member of an agricultural cooperative, a Cooperativa de Producción \
       Agropecuaria."
-    basis := [schemes2009]
+    basis :=
+      [schemes2009, coop2001Ordinary, coop2001Twenty, coop2001Founder, coop2001Elder,
+       coop2001Choice]
     applies := fun _ l =>
-      (l.standing == .cooperativeMember || l.standing == .cooperativeFounder)
-    outcome := fun _ _ => .undetermined [coopBefore] }
+      (l.standing == .cooperativeMember || l.standing == .cooperativeFounder ||
+        l.standing == .cooperativeElder)
+    outcome := fun _ l =>
+      .determined { women := womenCoop2001 l, men := menCoop2001 l }
+        [schemes2009, coop2001Ordinary, coop2001Twenty, coop2001Founder, coop2001Elder,
+         coop2001Choice] }
 
 /-- From 1 October 2012 to 2 December 2024: the members of cooperatives. -/
 def coopMember : Exception Local Answer :=
@@ -2896,21 +3262,35 @@ def coopMember : Exception Local Answer :=
       [coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears, coopFounder, womenScale,
        menScale, yearsScale]
     applies := fun _ l =>
-      (l.standing == .cooperativeMember || l.standing == .cooperativeFounder)
+      (l.standing == .cooperativeMember || l.standing == .cooperativeFounder ||
+        l.standing == .cooperativeElder)
     outcome := fun _ l =>
       .determined { women := womenCoop l, men := menCoop l }
         [coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears, coopFounder, womenScale,
          menScale, yearsScale] }
 
-/-- Until 30 September 2012: the holders of land in usufruct. -/
+/-- Until 30 September 2012: the holders of land for tobacco, coffee or cocoa. -/
 def landFirst : Exception Local Answer :=
   { name := "land-in-usufruct"
-    summary := "A holder of land in usufruct, or a relative who works it and is entered with the \
-      holder."
-    basis := [schemes2009]
+    summary := "A holder of land in usufruct for tobacco, coffee or cocoa, or a relative who \
+      works it and is entered with the holder."
+    basis :=
+      [land2007Who, land2007Ordinary]
+    applies := fun _ l =>
+      l.standing == .tobaccoHolder
+    outcome := fun _ l =>
+      .determined { women := womenLand2007 l, men := menLand2007 l }
+        [land2007Who, land2007Ordinary] }
+
+/-- Until 30 September 2012: the holders of land for other crops. -/
+def landOtherCrops : Exception Local Answer :=
+  { name := "land-for-other-crops"
+    summary := "A holder of land in usufruct for crops or activities other than tobacco, coffee \
+      and cocoa, or a relative who works it and is entered with the holder."
+    basis := [schemes2009, land2007Others]
     applies := fun _ l =>
       l.standing == .landHolder
-    outcome := fun _ _ => .undetermined [landBefore] }
+    outcome := fun _ _ => .undetermined [landOthers] }
 
 /-- From 1 October 2012 to 2 December 2024: the holders of land in usufruct. -/
 def landUser : Exception Local Answer :=
@@ -2920,19 +3300,42 @@ def landUser : Exception Local Answer :=
     basis :=
       [landOrdinary, landTwenty]
     applies := fun _ l =>
-      l.standing == .landHolder
+      (l.standing == .landHolder || l.standing == .tobaccoHolder)
     outcome := fun _ l =>
       .determined { women := womenLand l, men := menLand l }
         [landOrdinary, landTwenty] }
 
-/-- Until 6 October 2013: the creators and artists of a special scheme. -/
+/-- Until 3 February 2010: the creators and artists of a special scheme. -/
 def artistFirst : Exception Local Answer :=
   { name := "artist-scheme"
     summary := "A creator, artist or member of the support staff in a special scheme."
     basis := [schemes2009]
     applies := fun _ l =>
-      l.standing == .artist
+      (l.standing == .artist || l.standing == .performer)
     outcome := fun _ _ => .undetermined [artistsBefore] }
+
+/-- From 4 February 2010 to 6 October 2013: the creators of the special scheme. -/
+def creators2010Scheme : Exception Local Answer :=
+  { name := "artist-scheme"
+    summary := "A creator of plastic or applied arts, music, literature or audiovisual works in \
+      the special scheme of creators."
+    basis :=
+      [creators2010Who, creators2010, creators2010Rest, extraordinary]
+    applies := fun _ l =>
+      l.standing == .artist
+    outcome := fun _ l =>
+      .determined { women := womenCreator2010 l, men := menCreator2010 l }
+        [creators2010Who, creators2010, creators2010Rest, extraordinary] }
+
+/-- From 4 February 2010 to 6 October 2013: other artists who are not salaried. -/
+def performerFirst : Exception Local Answer :=
+  { name := "independent-artist"
+    summary := "An artist or a member of the support staff who is neither a salaried worker nor a \
+      creator."
+    basis := [schemes2009, creators2010Who]
+    applies := fun _ l =>
+      l.standing == .performer
+    outcome := fun _ _ => .undetermined [performersBefore] }
 
 /-- From 7 October 2013: the creators and artists of the special scheme. -/
 def artistScheme : Exception Local Answer :=
@@ -2942,21 +3345,36 @@ def artistScheme : Exception Local Answer :=
     basis :=
       [artistOrdinary, artistTwenty]
     applies := fun _ l =>
-      l.standing == .artist && (l.work == .normal || l.work == .heavy)
+      (l.standing == .artist || l.standing == .performer) &&
+        (l.work == .normal || l.work == .heavy)
     outcome := fun _ l =>
       .determined { women := womenArtist l, men := menArtist l }
         [artistOrdinary, artistTwenty] }
 
-/-- Until 6 October 2013: the salaried artists whom the later decree-law names. -/
+/-- Until 3 February 2010: the salaried artists whom the later decree-laws name. -/
 def seniorityFirst : Exception Local Answer :=
   { name := "artist-seniority"
-    summary := "A salaried artist of an activity that article 77 of Decreto-Ley 312/2013 was to \
+    summary := "A salaried artist of an activity that article 71 of Decreto-Ley 270/2010 was to \
       name."
     basis := [schemes2009]
     applies := fun _ l =>
       l.work != .normal && l.work != .heavy &&
         (l.standing == .common || l.standing == .notPermanentResident)
     outcome := fun _ _ => .undetermined [artistsBefore] }
+
+/-- From 4 February 2010 to 6 October 2013: salaried artists, by years of service at any age. -/
+def seniority2010Scheme : Exception Local Answer :=
+  { name := "artist-seniority"
+    summary := "A salaried artist of an activity that article 71 of Decreto-Ley 270/2010 names, \
+      such as a dancer, a singer or an actor."
+    basis :=
+      [artists2010, seniority2010, ordinary, extraordinary, womenScale, menScale, yearsScale]
+    applies := fun _ l =>
+      l.work != .normal && l.work != .heavy &&
+        (l.standing == .common || l.standing == .notPermanentResident)
+    outcome := fun _ l =>
+      .determined { women := womenSenior2010 l, men := menSenior2010 l }
+        [artists2010, seniority2010, ordinary, extraordinary, womenScale, menScale, yearsScale] }
 
 /-- From 7 October 2013: the artists with a pension by years of service, whatever the age. -/
 def artistSeniority : Exception Local Answer :=
@@ -2968,7 +3386,7 @@ def artistSeniority : Exception Local Answer :=
        menScale, yearsScale]
     applies := fun _ l =>
       l.work != .normal && l.work != .heavy &&
-        (l.standing == .artist || l.standing == .common ||
+        (l.standing == .artist || l.standing == .performer || l.standing == .common ||
           l.standing == .notPermanentResident)
     outcome := fun _ l =>
       .determined { women := womenSenior l, men := menSenior l }
@@ -3329,7 +3747,8 @@ def farmSector : Exception Local Answer :=
       [farmWho, farmOrdinary, farmTwenty, farmMonths]
     applies := fun _ l =>
       (l.standing == .cooperativeMember || l.standing == .cooperativeFounder ||
-        l.standing == .landHolder || l.standing == .unitMember ||
+        l.standing == .cooperativeElder || l.standing == .landHolder ||
+        l.standing == .tobaccoHolder || l.standing == .unitMember ||
         l.standing == .farmProducer)
     outcome := fun _ l =>
       .determined { women := womenFarm l, men := menFarm l }
@@ -3605,15 +4024,34 @@ def beforeRegulation : Rule Local Answer :=
             [ordinary, acquired, gradual, gradualRules, regulator] }
     exceptions :=
       [lateStart2009, shortCareer2009, heavyCareer2009, heavyLate2009, special2009, coopFirst,
-       landFirst, artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
-       veteranFirst, professional, openFile, foreigner] }
+       landFirst, landOtherCrops, artistFirst, seniorityFirst, selfFirst, partnerFirst,
+       companyFirst, projectFirst, seaFirst, unitFirst, producerFirst, fileFirst,
+       creatorFirst, officeFirst, abroadFirst, militaryFirst, interiorFirst,
+       athleteFirst, veteranFirst, professional, openFile, foreigner] }
 
-/-- From 24 April 2009 to 30 September 2010: with Decreto 283/2009. -/
+/-- From 24 April 2009 to 3 February 2010: with Decreto 283/2009. -/
 def withRegulation : Rule Local Answer :=
   { inForce :=
       { start := { year := 2009, month := 4, day := 24 }
+        stop := some { year := 2010, month := 2, day := 3 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
+       landOtherCrops, artistFirst, seniorityFirst, selfFirst, partnerFirst,
+       companyFirst, projectFirst, seaFirst, unitFirst, producerFirst, fileFirst,
+       creatorFirst, officeFirst, abroadFirst, militaryFirst, interiorFirst,
+       athleteFirst, veteranFirst, professional, openFile, foreigner] }
+
+/-- From 4 February to 30 September 2010: with Decreto-Ley 270/2010. -/
+def withCreators2010 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2010, month := 2, day := 4 }
         stop := some { year := 2010, month := 9, day := 30 } }
     general :=
       { name := "old-age-pension"
@@ -3624,10 +4062,10 @@ def withRegulation : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
-       artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst, projectFirst,
-       seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst, officeFirst,
-       abroadFirst, militaryFirst, interiorFirst, athleteFirst, veteranFirst,
-       professional, openFile, foreigner] }
+       landOtherCrops, creators2010Scheme, seniority2010Scheme, selfFirst, partnerFirst,
+       companyFirst, projectFirst, seaFirst, unitFirst, producerFirst, fileFirst,
+       creatorFirst, officeFirst, abroadFirst, militaryFirst, interiorFirst,
+       athleteFirst, veteranFirst, performerFirst, professional, openFile, foreigner] }
 
 /-- From 1 October 2010 to 30 September 2012: with Decreto-Ley 278/2010. -/
 def withSelfEmployed : Rule Local Answer :=
@@ -3643,10 +4081,10 @@ def withSelfEmployed : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
-       artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
-       veteranFirst, professional, openFile, foreigner] }
+       landOtherCrops, creators2010Scheme, seniority2010Scheme, selfScheme,
+       partnerFirst, companyFirst, projectFirst, seaFirst, unitFirst, producerFirst,
+       fileFirst, creatorFirst, officeFirst, abroadFirst, militaryFirst, interiorFirst,
+       athleteFirst, veteranFirst, performerFirst, professional, openFile, foreigner] }
 
 /-- From 1 October to 10 December 2012: with Decretos-Leyes 297 and 298 of 2012. -/
 def withFarmSchemes : Rule Local Answer :=
@@ -3662,10 +4100,10 @@ def withFarmSchemes : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
-       artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
+       creators2010Scheme, seniority2010Scheme, selfScheme, partnerFirst, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
        officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
-       veteranFirst, professional, openFile, foreigner] }
+       veteranFirst, performerFirst, professional, openFile, foreigner] }
 
 /-- From 11 December 2012 to 6 October 2013: with Decreto-Ley 306/2012. -/
 def withPartners : Rule Local Answer :=
@@ -3681,10 +4119,10 @@ def withPartners : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
-       artistFirst, seniorityFirst, selfScheme, partnerScheme, companyFirst,
+       creators2010Scheme, seniority2010Scheme, selfScheme, partnerScheme, companyFirst,
        projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
        officeFirst, abroadFirst, militaryFirst, interiorFirst, athleteFirst,
-       veteranFirst, professional, openFile, foreigner] }
+       veteranFirst, performerFirst, professional, openFile, foreigner] }
 
 /-- From 7 October 2013 to 17 June 2014: with Decreto-Ley 312/2013. -/
 def withArtists : Rule Local Answer :=
@@ -4091,8 +4529,8 @@ def cell : Cell topic :=
       { born := f.born, careerStart := f.careerStart, work := .normal, standing := .common
         fieldwork := false }
     versions :=
-      [beforeRegulation, withRegulation, withSelfEmployed, withFarmSchemes, withPartners,
-       withArtists, underLey116, withMilitary, withUnits, withSeafarers, withAthletes,
+      [beforeRegulation, withRegulation, withCreators2010, withSelfEmployed, withFarmSchemes,
+       withPartners, withArtists, underLey116, withMilitary, withUnits, withSeafarers, withAthletes,
        withNewUnits, withInterior, withPrivateSector, withCreators, withProjects, withOffices,
        withNewPrivateSector, withFarmSector, withMilitary2025, withWorkAbroad, underLey189,
        sinceNovember2026] }
