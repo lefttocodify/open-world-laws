@@ -4,27 +4,28 @@ import OWL.World.CU.Cells.GovJudiciaryJudgeSelection.Local
 # Cuba's judge selection: the encoding
 
 A professional judge enters by a competition that the Governing Council of the Supreme Court calls
-and, from 2 February 1998, an examining board holds, is elected for no term, and is revoked only for
-a cause of the law by the body that elected them. Under the Ley No. 82/1997 the Provincial Assembly
-elects the judges of the municipal and provincial courts. The Constitution of 2019 ends those
-assemblies when the governors and provincial councils take office, on a day the mirror does not
-give, so from 13 July 2019 to 24 March 2020 who elects those judges is a gap. From 25 March 2020 the
-Acuerdo No. 24/2020 has the provincial councils elect and remove them. From 1 January 2022, under
-the Ley No. 140/2021, the Governing Council of the Supreme Court elects them. The exceptions are the
-judges chosen without the competition, those of the provincial courts and of Isla de la Juventud
-while they are elected in another way, the heads of the provincial courts and, from 2022, of the
-island's special court, the judges, vice-presidents and President of the Supreme Court, from 19
-January 2022 the graduates whose final exercise counts as the competition and, from 1 February 2022,
-the vice-president who heads the military courts, and an exceptional or disaster situation. Whether
-the National Assembly must ratify the judges of the Supreme Court whom the Consejo de Estado elects
-between its sessions, from 10 April 2019, is left to a person. So is, from 2022, whether the
-Governing Council may promote the removal of the Supreme Court's President. A revocation begun
-before that year is left to a person from 1 to 18 January 2022. From 19 January 2022 the Reglamento
-of that law keeps it under the Ley No. 82, with one point left to a person, who acts for a
-provincial assembly; and it adds the steps of a commission and of the councils to a proposal to
-elect or to revoke. That vice-president is proposed after the Minister of the armed forces is heard;
-the part of the ministry in their removal is left to a person until 12 June 2022, and is a hearing
-from the next day.
+and, from 2 February 1998, an examining board holds, is elected for no term, and is revoked only
+for a cause of the law by the body that elected them. Under the Ley No. 82/1997 the Provincial
+Assembly elects the judges of the municipal and provincial courts. The Constitution of 2019 ends
+those assemblies when the governors and provincial councils take office, on a day the mirror does
+not give, so from 13 July 2019 to 24 March 2020 who elects those judges is a gap. From 25 March
+2020 the Acuerdo No. 24/2020 has the provincial councils elect and remove them. From 1 January
+2022, under the Ley No. 140/2021, the Governing Council of the Supreme Court elects them. The
+exceptions are the judges chosen without the competition, those of the provincial courts and of
+Isla de la Juventud while they are elected in another way, the heads of the provincial courts and,
+from 2022, of the island's special court, the judges, vice-presidents and President of the Supreme
+Court, from 19 January 2022 the graduates whose final exercise counts as the competition and, from
+1 February 2022, the vice-president who heads the military courts, and an exceptional or disaster
+situation. Whether the National Assembly must ratify the judges of the Supreme Court whom the
+Consejo de Estado elects between its sessions, from 10 April 2019, is left to a person. So is, from
+2022, whether the Governing Council may promote the removal of the Supreme Court's President. A
+revocation begun before that year is left to a person from 1 to 18 January 2022. From 19 January
+2022 the Reglamento of that law keeps it under the Ley No. 82, with one point left to a person, who
+acts for a provincial assembly; and it adds the steps of a commission and of the councils to a
+proposal to elect or to revoke. That vice-president is proposed after the Minister of the armed
+forces is heard; the part of the ministry in their removal is left to a person until 12 June 2022.
+From the next day it is a hearing, and whether that office may still be revoked for a loss of
+capacity is left to a person.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryJudgeSelection
@@ -884,6 +885,14 @@ def q65 : Cite :=
     quote := "Todas las propuestas son evaluadas, previamente, por las comisiones de cuadros \
       que corresponda; su tramitación se lleva a cabo por la Dirección de Tribunales Militares." }
 
+/-- Reglamento of the Ley No. 146/2021, article 79: a discharge for a notable loss of capacity. -/
+def q79 : Cite :=
+  { source := "CU", provision := "goc-2022-652-o60/articulo-79"
+    version := "2022-06-13", language := "es"
+    quote := "promueve el licenciamiento, por interés de la institución, de los magistrados y \
+      jueces profesionales que, no obstante su voluntad de permanecer en los tribunales \
+      militares, reflejen una pérdida notable de sus capacidades" }
+
 /-- Reglamento of the Ley No. 146, Acuerdo No. 426/2022, article 130.2: the ministry is heard before
 the Governing Council decides. -/
 def q130 : Cite :=
@@ -1018,6 +1027,26 @@ def coordination : Blocker :=
     those of the Ley No. 140/2021 and its Reglamento, to which article 99.3 sends. The body that \
     elects revokes on every reading, by article 155 of the Constitution."
 
+/-- Whether a loss of capacity is still a ground to revoke the vice-president who heads the military
+courts. -/
+def capacity : Blocker :=
+  .human q79 "una pérdida notable de sus capacidades"
+    "Whether the Governing Council of the Tribunal Supremo Popular may still promote, from 13 \
+    June 2022, the revocation of the vice-president who heads the Dirección de Tribunales \
+    Militares, for a notable loss of capacity. Article 77.1 of the Ley No. 140/2021 lets it \
+    promote a revocation or a retirement for that cause, once the trade union is heard, and \
+    article 9 of the Ley No. 146/2021 applies that law in all that is not opposed to its own \
+    rules and regulation. Article 79 of the regulation has the council promote, for the same \
+    cause, a discharge from the service. On one reading that is the rule of the military courts \
+    for this cause, and it takes the place of article 77. On the other it takes the place of the \
+    retirement alone, as article 107 of the Reglamento of the Ley No. 140/2021 rules the \
+    retirement in almost the same words, beside the revocation that the law keeps for that \
+    cause. The other ways are not in doubt. The body that elects, which is the National Assembly \
+    or the Consejo de Estado, may revoke for a cause of the law by the vote of more than half: \
+    on its own initiative, after hearing the court's President, or at the request of that \
+    President, once the ministry of the armed forces is heard and the Governing Council has \
+    voted."
+
 /-- Which law governs a revocation of that vice-president begun in January 2022. -/
 def januaryRevocation : Blocker :=
   .human btrans "los movimientos de magistrados y jueces profesionales"
@@ -1094,10 +1123,6 @@ def boardExamines : Step := .examination (.other "tribunal examinador")
 /-- The Minister of the armed forces is heard before the proposal. -/
 def hearsMinister : Step :=
   .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias")
-
-/-- The ministry of the armed forces is heard before the Governing Council decides. -/
-def hearsMinistry : Step :=
-  .consultation (.other "Ministerio de las Fuerzas Armadas Revolucionarias")
 
 /-- The President of the Supreme Court is heard. -/
 def hearsPresident : Step := .consultation courtPresident
@@ -2905,15 +2930,6 @@ def magistrateDirectorRemovals : List Removal :=
    .forCause [councilVotes, presidentProposes, stateCouncilVotes],
    .forCause [hearsUnion, councilVotes, presidentProposes, stateCouncilVotes]]
 
-/-- The ways to revoke the vice-president who heads the military courts, from 13 June 2022. -/
-def militaryViceRemovals : List Removal :=
-  [.forCause [hearsPresident, assemblyVotesSince2020],
-   .forCause [hearsMinistry, councilVotes, presidentProposes, assemblyVotesSince2020],
-   .forCause [hearsUnion, hearsMinistry, councilVotes, presidentProposes, assemblyVotesSince2020],
-   .forCause [hearsPresident, stateCouncilVotes],
-   .forCause [hearsMinistry, councilVotes, presidentProposes, stateCouncilVotes],
-   .forCause [hearsUnion, hearsMinistry, councilVotes, presidentProposes, stateCouncilVotes]]
-
 /-- The ways to revoke a judge of the Supreme Court in a revocation begun under the Ley No. 82. -/
 def supremeRemovalsBegun : List Removal :=
   [.forCause [hearsPresident, assemblyVotesSince2020],
@@ -3244,7 +3260,7 @@ def militaryViceRules : Exception Local Answer :=
     basis := [a67, a67decides, a67hears, c109judges, c109revoke, c110quorum, c120, c122,
        c122report, c123, c150, c155, n18, n21, n108, n188, n262, n308, n308report, j11, j28, j29,
        j69, j77, j77hears, j79judges, j120, j120hears, g23, g28, g90, g180, gtrans, b23, b61, b62,
-       b98, b99, btrans, q64, q65, q130, q130asks, q131]
+       b98, b99, btrans, q64, q65, q79, q130, q130asks, q131]
     applies := fun _ l => !l.exceptional && l.post == .militaryVice
     outcome := fun _ l =>
       .determined
@@ -3271,15 +3287,13 @@ def militaryViceRules : Exception Local Answer :=
                 [a67, a67decides, a67hears, c109revoke, c110quorum, c122, c123, c150, c155, n18,
                  n21, n108, n308, gtrans]
             else if l.began == .inJanuary then
-              .undetermined [januaryRevocation]
+              .undetermined [januaryRevocation, capacity]
             else
-              .determined militaryViceRemovals
-                [c109revoke, c110quorum, c122, c123, c150, c155, n18, n21, n108, n308, j11, j28,
-                 j77, j77hears, j120, j120hears, g23, g28, g180, b98, b99, q130, q130asks, q131] }
+              .undetermined [capacity] }
         [a67, a67decides, a67hears, c109judges, c109revoke, c110quorum, c120, c122, c122report,
          c123, c150, c155, n18, n21, n108, n188, n262, n308, n308report, j11, j28, j29, j69, j77,
          j77hears, j79judges, j120, j120hears, g23, g28, g90, g180, gtrans, b23, b61, b62, b98,
-         b99, btrans, q64, q65, q130, q130asks, q131] }
+         b99, btrans, q64, q65, q79, q130, q130asks, q131] }
 
 /-- The President of the Supreme Court, from 19 January 2022. -/
 def presidentRules : Exception Local Answer :=
