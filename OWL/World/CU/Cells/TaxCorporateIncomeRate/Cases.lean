@@ -41,6 +41,9 @@ def june2020 : Date := { year := 2020, month := 6, day := 1 }
 /-- A day in June 2021. -/
 def june2021 : Date := { year := 2021, month := 6, day := 1 }
 
+/-- A day in October 2021. -/
+def october2021 : Date := { year := 2021, month := 10, day := 1 }
+
 /-- A day in June 2022. -/
 def june2022 : Date := { year := 2022, month := 6, day := 1 }
 
@@ -103,6 +106,11 @@ def coGross : Local :=
 /-- A new small company in its time of exoneration. -/
 def coSmall : Local :=
   { kind := .newSmall, resources := false, exemptYears := false, unit := false
+    cane := false, tied := false }
+
+/-- A small company in the month in which it registers as a taxpayer. -/
+def coRegistering : Local :=
+  { kind := .registering, resources := false, exemptYears := false, unit := false
     cane := false, tied := false }
 
 /-- A cooperative outside agriculture. -/
@@ -492,6 +500,26 @@ theorem rates_of_the_classes_in_2021 :
     (cell.fire june2021 coCreditOther).2.value? = some pct35 ∧
     (cell.fire june2021 coJoint).1 = "international-association" ∧
     (cell.fire june2021 coJoint).2.value? = some pct15 := by
+  and_intros <;> rfl
+
+/-- The same classes from 18 September 2021, by Ley 113/2012 and Ley 118/2014. -/
+theorem rates_of_the_classes_in_late_2021 :
+    (cell.fire october2021 coAbroad).1 = "no-establishment" ∧
+    (cell.fire october2021 coAbroad).2.value? = some pct4 ∧
+    (cell.fire october2021 coState).1 = "state-farm" ∧
+    (cell.fire october2021 coState).2.value? = some pct175 ∧
+    (cell.fire october2021 coMixedCane).1 = "cooperative-with-other-income" ∧
+    (cell.fire october2021 coMixedCane).2.value? = some pct175 ∧
+    (cell.fire october2021 coMixed).1 = "cooperative-with-other-income" ∧
+    (cell.fire october2021 coMixed).2.value? = some pct175 ∧
+    (cell.fire october2021 coLooseUnit).1 = "cooperative-with-other-income" ∧
+    (cell.fire october2021 coLooseUnit).2.value? = some pct175 ∧
+    (cell.fire october2021 coCredit).1 = "credit-and-services-cooperative" ∧
+    (cell.fire october2021 coCredit).2.value? = some pct175 ∧
+    (cell.fire october2021 coCreditOther).1 = "general-rate" ∧
+    (cell.fire october2021 coCreditOther).2.value? = some pct35 ∧
+    (cell.fire october2021 coJoint).1 = "international-association" ∧
+    (cell.fire october2021 coJoint).2.value? = some pct15 := by
   and_intros <;> rfl
 
 /-- The standard company in 2022: 35 per cent, flat, by the budget law for 2022. -/
@@ -1564,8 +1592,9 @@ theorem natural_resources :
     (cell.fire june2027 coOrdinaryMine).2 = .undetermined [budgets2027, council] := by
   and_intros <;> rfl
 
-/-- A new small company was exonerated by a provision that is not held. Ley 157/2022 has it keep the
-exoneration in 2023, and from 2024 it has the general rate. -/
+/-- What exonerated new small companies and cooperatives until 17 September 2021 is not held. Ley
+157/2022 has them keep the exemption of 2021 in 2023, and from 2024 a company has the general rate.
+-/
 theorem new_small_company :
     (cell.fire june2013 coSmall).1 = "new-small-company" ∧
     (cell.fire june2013 coSmall).2 = .undetermined [newCompanies] ∧
@@ -1588,16 +1617,58 @@ theorem new_small_company :
     (cell.fire june2021 coSmall).1 = "new-small-company" ∧
     (cell.fire june2021 coSmall).2 = .undetermined [newCompanies] ∧
     (cell.fire june2022 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2022 coSmall).2 = .undetermined [newCompanies] ∧
     (cell.fire june2023 coSmall) =
       ("new-small-company", .notApplicable "The third special provision of Ley 157/2022 has \
         the company keep, until its time runs out, its exoneration from the tax on profits, so \
         that no rate of the tax falls on it."
         [newFree, newKept, general2023]) ∧
-    (cell.fire { year := 2022, month := 12, day := 31 } coSmall).2 =
-      .undetermined [newCompanies] ∧
     (cell.fire { year := 2023, month := 12, day := 31 } coSmall).1 = "new-small-company" ∧
     (cell.fire { year := 2024, month := 1, day := 1 } coSmall).1 = "general-rate" := by
+  and_intros <;> rfl
+
+/-- On each side of 18 September 2021, the first day of Resoluciones 348 and 350 of 2021. -/
+theorem new_small_company_in_september_2021 :
+    cell.fire { year := 2021, month := 9, day := 17 } coSmall =
+      ("new-small-company", .undetermined [newCompanies]) ∧
+    cell.fire { year := 2021, month := 9, day := 18 } coSmall =
+      ("new-small-company", .notApplicable "Item Undécimo of Resolución 350/2021, for \
+        companies, and item Vigesimoctavo of Resolución 348/2021, for cooperatives, exempt it \
+        from the tax on profits in its first months, so that no rate of the tax falls on it."
+        [firstCompany, firstCompanyYear, firstCoop, firstCoopYear, general2021]) ∧
+    cell.fire { year := 2022, month := 1, day := 1 } coSmall =
+      ("new-small-company", .notApplicable "Item Undécimo of Resolución 350/2021, for \
+        companies, and item Vigesimoctavo of Resolución 348/2021, for cooperatives, exempt it \
+        from the tax on profits in its first months, so that no rate of the tax falls on it."
+        [firstCompany, firstCompanyYear, firstCoop, firstCoopYear, general2022]) ∧
+    (cell.fire { year := 2022, month := 12, day := 31 } coSmall).1 = "new-small-company" ∧
+    (cell.standard { year := 2021, month := 9, day := 17 }).2.value? = some pct35 ∧
+    (cell.standard { year := 2021, month := 9, day := 18 }).2.value? = some pct35 := by
+  and_intros <;> rfl
+
+/-- A small company in the month of its registration: as a new one until the end of 2022, at the
+general rate in 2023, and exempt for that month from 1 January 2024, by Resolución 306/2023. -/
+theorem company_in_its_first_month :
+    cell.fire june2021 coRegistering =
+      ("new-small-company", .undetermined [newCompanies]) ∧
+    (cell.fire june2022 coRegistering).1 = "new-small-company" ∧
+    (cell.fire { year := 2023, month := 12, day := 31 } coRegistering).1 = "general-rate" ∧
+    cell.fire { year := 2024, month := 1, day := 1 } coRegistering =
+      ("company-in-its-first-month", .notApplicable "Item Duodécimo of Resolución 306/2023 \
+        exempts the company from the tax on profits for that month, so that no rate of the tax \
+        falls on it."
+        [firstMonth, firstMonthDay, general2024]) ∧
+    cell.fire { year := 2025, month := 6, day := 1 } coRegistering =
+      ("company-in-its-first-month", .notApplicable "Item Duodécimo of Resolución 306/2023 \
+        exempts the company from the tax on profits for that month, so that no rate of the tax \
+        falls on it."
+        [firstMonth, firstMonthDay, general2025]) ∧
+    cell.fire june2026 coRegistering =
+      ("company-in-its-first-month", .notApplicable "Item Duodécimo of Resolución 306/2023 \
+        exempts the company from the tax on profits for that month, so that no rate of the tax \
+        falls on it."
+        [firstMonth, firstMonthDay, general2026]) ∧
+    cell.fire june2027 coRegistering =
+      ("company-in-its-first-month", .undetermined [budgets2027]) := by
   and_intros <;> rfl
 
 /-- A state farm keeps its own rate where it exploits natural resources. -/

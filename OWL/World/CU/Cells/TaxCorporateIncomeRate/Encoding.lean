@@ -14,8 +14,10 @@ The cell's date is a day of the year in which the company makes the profit. The 
 kinds of company to which Ley 113/2012 gives a rate of its own, or none; the joint ventures and the
 parties to contracts of association, by Ley 77/1995, on foreign investment, until 27 June 2014 and
 by Ley 118/2014 from the next day, and the companies that keep the benefits of the law before it;
-the new small companies exonerated until 2023; and the agricultural cooperatives that a budget law
-exonerates for a year.
+the new small companies and cooperatives outside agriculture that Resoluciones 350/2021 and 348/2021
+exempt in their first months, until 2023; the small companies in the month of their registration, by
+Resolución 306/2023, from 2024; and the agricultural cooperatives that a budget law exonerates for a
+year.
 -/
 
 namespace OWL.World.CU.Cells.TaxCorporateIncomeRate
@@ -867,6 +869,77 @@ def newKept : Cite :=
       constituyeron al amparo de estos beneficios, continúan en su disfrute hasta que se agote el \
       plazo en que fueron concedidos." }
 
+/-- Resolución 350/2021, item Undécimo: small companies are exempt in their first six months. -/
+def firstCompany : Cite :=
+  { source := "CU", provision := "goc-2021-793-o94/decimoprimero"
+    version := "2021-09-18", language := "es"
+    quote := "Las MIPYMES están exenta del pago de todos los tributos, en los primeros seis meses \
+      a partir de su constitución; con excepción de la Contribución a la Seguridad Social y la \
+      Contribución Especial a la Seguridad Social a la que están obligados los empleados y \
+      socios." }
+
+/-- Resolución 350/2021, item Undécimo: a small company of new creation is exempt for a year. -/
+def firstCompanyYear : Cite :=
+  { source := "CU", provision := "goc-2021-793-o94/decimoprimero"
+    version := "2021-09-18", language := "es"
+    quote := "Para las MIPYMES de nueva creación, que no deriven de la restructuración de otras \
+      formas organizativas, la exención de pago referida en el apartado precedente se extiende \
+      por el período de un año." }
+
+/-- Resolución 350/2021, final provision: in force 30 days from its publication. -/
+def firstCompanyDay : Cite :=
+  { source := "CU", provision := "goc-2021-793-o94/disposicion-final-unica"
+    version := "2021-09-18", language := "es"
+    quote := "la presente Resolución entra en vigor a los 30 días contados a partir de la fecha \
+      de su publicación en la Gaceta Oficial de la República de Cuba." }
+
+/-- Resolución 348/2021, item Vigesimoctavo: cooperatives that start are exempt for the month of
+their registration and the next six. -/
+def firstCoop : Cite :=
+  { source := "CU", provision := "goc-2021-791-o94/vigesimoctavo"
+    version := "2021-09-18", language := "es"
+    quote := "A las cooperativas no agropecuarias que se inicien en el ejercicio de la actividad \
+      se les eximen del pago de las obligaciones tributarias por concepto de impuestos sobre \
+      Utilidades, sobre las Ventas, sobre los Servicios, por la Utilización de la Fuerza de \
+      Trabajo y la Contribución Territorial para el Desarrollo Local, correspondientes al mes en \
+      que formalizan su inscripción en el Registro de Contribuyentes de la Oficina Nacional de \
+      Administración Tributaria, y los seis meses siguientes a ese período." }
+
+/-- Resolución 348/2021, item Vigesimoctavo: a cooperative of new creation is exempt for a year. -/
+def firstCoopYear : Cite :=
+  { source := "CU", provision := "goc-2021-791-o94/vigesimoctavo"
+    version := "2021-09-18", language := "es"
+    quote := "Para las cooperativas no agropecuarias de nueva creación, que no deriven de la \
+      restructuración de otras formas organizativas, la exención de pago referida en el apartado \
+      precedente se extiende por el período de un año." }
+
+/-- Resolución 348/2021, second final provision: in force 30 days from its publication. -/
+def firstCoopDay : Cite :=
+  { source := "CU", provision := "goc-2021-791-o94/disposicion-final-segunda"
+    version := "2021-09-18", language := "es"
+    quote := "La presente Resolución entra en vigor a los 30 días contados a partir de la fecha \
+      de su publicación en la Gaceta Oficial de la República de Cuba." }
+
+/-- Resolución 306/2023, item Duodécimo: small companies that start are exempt for the month of
+their registration. -/
+def firstMonth : Cite :=
+  { source := "CU", provision := "goc-2024-15-o5/decimosegundo"
+    version := "2024-01-16", language := "es"
+    quote := "Las MIPYMES que se inicien en el ejercicio de la actividad se les eximen del pago \
+      de las obligaciones tributarias por concepto de impuestos sobre Utilidades, sobre las \
+      Ventas, sobre los Servicios, por la utilización de la Fuerza de Trabajo y la Contribución \
+      Territorial para el Desarrollo Local, correspondientes al mes en que formalizan su \
+      inscripción en el Registro de Contribuyentes de la Oficina Nacional de Administración \
+      Tributaria." }
+
+/-- Resolución 306/2023, second final provision: it applies to the operations carried out from 1
+January 2024. -/
+def firstMonthDay : Cite :=
+  { source := "CU", provision := "goc-2024-15-o5/disposicion-final-segunda"
+    version := "2024-01-16", language := "es"
+    quote := "La presente Resolución se aplica a las operaciones realizadas a partir de 1ro. de \
+      enero de 2024." }
+
 /-- The budget laws from 2027. -/
 def budgets2027 : Blocker :=
   .gap "the annual budget law of each year from 2027, which the text mirror does not hold: Ley \
@@ -915,13 +988,14 @@ def keptRate : Blocker :=
     company pays by Ley 118: 15 per cent, by article 36.1, after the eight years of exemption of \
     article 36.2, or the general rate, where article 43.1 takes its contract out."
 
-/-- The exoneration of new small companies. -/
+/-- What came before Resoluciones 348 and 350 of 2021 for new cooperatives and small companies. -/
 def newCompanies : Blocker :=
-  .gap "the provision that exonerated from the tax on profits, among others, new micro, small and \
-    medium companies and new cooperatives outside agriculture, for one year, and those that come \
-    from the conversion of another business, for six months: the third special provision of Ley \
-    157/2022 stops it from 2023, for those that did not have it yet, and the text mirror does not \
-    hold the provision that granted it, nor its first day"
+  .gap "the rules that exonerated from the tax on profits, for days from 1 January 2013 to 17 \
+    September 2021, new cooperatives outside agriculture, or new small companies, if any did: \
+    Resolución 361 of 9 August 2019 and Resolución 356 of 26 November 2020 of the Ministerio de \
+    Finanzas y Precios, which the first final provision of Resolución 348/2021, on these \
+    cooperatives, repeals, and those before them. The text mirror holds none, nor a text that \
+    says what they set"
 
 /-- What was granted to the company by itself, while Ley 77 was in force. -/
 def investBefore : Blocker :=
@@ -1075,7 +1149,7 @@ def smallY2013 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2013]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1211,7 +1285,7 @@ def smallH2014 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2014]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1381,7 +1455,7 @@ def smallY2014 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2014]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1549,7 +1623,7 @@ def smallY2015 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2015]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1708,7 +1782,7 @@ def smallY2016 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2016]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1867,7 +1941,7 @@ def smallY2017 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2017]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -2026,7 +2100,7 @@ def smallY2018 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2018]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -2183,7 +2257,7 @@ def smallY2019 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2019]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -2340,7 +2414,7 @@ def smallY2020 : Exception Local Answer :=
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2020]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -2491,15 +2565,29 @@ def grossY2021 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
-/-- In 2021, new small companies, by a provision that is not held. -/
+/-- Until 17 September 2021, new small companies, by a provision that is not held. -/
 def smallY2021 : Exception Local Answer :=
   { name := "new-small-company"
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
     basis := [newFree, newKept, general2021]
-    applies := fun _ l => l.kind == .newSmall
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
+
+/-- From 18 September 2021, new small companies and cooperatives in their first months. -/
+def smallLate2021 : Exception Local Answer :=
+  { name := "new-small-company"
+    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
+      time for which it is exempt."
+    basis := [firstCompany, firstCompanyYear, firstCompanyDay, firstCoop, firstCoopYear,
+      firstCoopDay, general2021]
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    outcome := fun _ _ =>
+      .notApplicable "Item Undécimo of Resolución 350/2021, for companies, and item Vigesimoctavo \
+        of Resolución 348/2021, for cooperatives, exempt it from the tax on profits in its first \
+        months, so that no rate of the tax falls on it."
+        [firstCompany, firstCompanyYear, firstCoop, firstCoopYear, general2021] }
 
 /-- In 2021, cooperatives outside agriculture. -/
 def coopY2021 : Exception Local Answer :=
@@ -2648,15 +2736,19 @@ def grossY2022 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
-/-- In 2022, new small companies, by a provision that is not held. -/
+/-- In 2022, new small companies and cooperatives in their first months. -/
 def smallY2022 : Exception Local Answer :=
   { name := "new-small-company"
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2022]
-    applies := fun _ l => l.kind == .newSmall
+      time for which it is exempt."
+    basis := [firstCompany, firstCompanyYear, firstCompanyDay, firstCoop, firstCoopYear,
+      firstCoopDay, general2022]
+    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
     outcome := fun _ _ =>
-      .undetermined [newCompanies] }
+      .notApplicable "Item Undécimo of Resolución 350/2021, for companies, and item Vigesimoctavo \
+        of Resolución 348/2021, for cooperatives, exempt it from the tax on profits in its first \
+        months, so that no rate of the tax falls on it."
+        [firstCompany, firstCompanyYear, firstCoop, firstCoopYear, general2022] }
 
 /-- In 2022, cooperatives outside agriculture. -/
 def coopY2022 : Exception Local Answer :=
@@ -2810,7 +2902,8 @@ def smallY2023 : Exception Local Answer :=
   { name := "new-small-company"
     summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
       time for which it was exonerated."
-    basis := [newFree, newKept, general2023]
+    basis := [newFree, newKept, firstCompany, firstCompanyYear, firstCoop, firstCoopYear,
+      general2023]
     applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
       .notApplicable "The third special provision of Ley 157/2022 has the company keep, until its \
@@ -2994,6 +3087,17 @@ def grossY2024 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
+/-- In 2024, small companies in the month of their registration. -/
+def registerY2024 : Exception Local Answer :=
+  { name := "company-in-its-first-month"
+    summary := "A micro, small or medium company in the month in which it registers as a taxpayer."
+    basis := [firstMonth, firstMonthDay, general2024]
+    applies := fun _ l => l.kind == .registering
+    outcome := fun _ _ =>
+      .notApplicable "Item Duodécimo of Resolución 306/2023 exempts the company from the tax on \
+        profits for that month, so that no rate of the tax falls on it."
+        [firstMonth, firstMonthDay, general2024] }
+
 /-- In 2024, cooperatives outside agriculture. -/
 def coopY2024 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
@@ -3126,6 +3230,17 @@ def grossY2025 : Exception Local Answer :=
     applies := fun _ l => l.kind == .grossIncome
     outcome := fun _ _ =>
       .undetermined [grossForm] }
+
+/-- In 2025, small companies in the month of their registration. -/
+def registerY2025 : Exception Local Answer :=
+  { name := "company-in-its-first-month"
+    summary := "A micro, small or medium company in the month in which it registers as a taxpayer."
+    basis := [firstMonth, firstMonthDay, general2025]
+    applies := fun _ l => l.kind == .registering
+    outcome := fun _ _ =>
+      .notApplicable "Item Duodécimo of Resolución 306/2023 exempts the company from the tax on \
+        profits for that month, so that no rate of the tax falls on it."
+        [firstMonth, firstMonthDay, general2025] }
 
 /-- In 2025, cooperatives outside agriculture. -/
 def coopY2025 : Exception Local Answer :=
@@ -3260,6 +3375,17 @@ def grossY2026 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
+/-- In 2026, small companies in the month of their registration. -/
+def registerY2026 : Exception Local Answer :=
+  { name := "company-in-its-first-month"
+    summary := "A micro, small or medium company in the month in which it registers as a taxpayer."
+    basis := [firstMonth, firstMonthDay, general2026]
+    applies := fun _ l => l.kind == .registering
+    outcome := fun _ _ =>
+      .notApplicable "Item Duodécimo of Resolución 306/2023 exempts the company from the tax on \
+        profits for that month, so that no rate of the tax falls on it."
+        [firstMonth, firstMonthDay, general2026] }
+
 /-- In 2026, cooperatives outside agriculture. -/
 def coopY2026 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
@@ -3393,6 +3519,16 @@ def grossLater : Exception Local Answer :=
     applies := fun _ l => l.kind == .grossIncome
     outcome := fun _ _ =>
       .undetermined [budgets2027, grossForm] }
+
+/-- From 2027, small companies in the month of their registration: the budget law of the year is not
+held. -/
+def registerLater : Exception Local Answer :=
+  { name := "company-in-its-first-month"
+    summary := "A micro, small or medium company in the month in which it registers as a taxpayer."
+    basis := [firstMonth, firstMonthDay, onlyBudget]
+    applies := fun _ l => l.kind == .registering
+    outcome := fun _ _ =>
+      .undetermined [budgets2027] }
 
 /-- From 2027, cooperatives outside agriculture: the budget law of the year is not held. -/
 def coopLater : Exception Local Answer :=
@@ -3587,11 +3723,11 @@ def in2020 : Rule Local Answer :=
       [exemptY2020, earlierY2020, beforeY2020, freshY2020, jointY2020, nonresY2020, grossY2020,
        smallY2020, coopY2020, farmY2020, unitY2020, mixedY2020, creditY2020, stateY2020, resY2020] }
 
-/-- In 2021: 35 per cent, by Ley 137/2020. -/
-def in2021 : Rule Local Answer :=
+/-- In 2021, until 17 September: 35 per cent, by Ley 137/2020. -/
+def early2021 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2021, month := 1, day := 1 }
-        stop := some { year := 2021, month := 12, day := 31 } }
+        stop := some { year := 2021, month := 9, day := 17 } }
     general :=
       { name := "general-rate"
         summary := "A company of no kind that the law treats apart."
@@ -3601,6 +3737,22 @@ def in2021 : Rule Local Answer :=
     exceptions :=
       [exemptY2021, earlierY2021, beforeY2021, freshY2021, jointY2021, nonresY2021, grossY2021,
        smallY2021, coopY2021, farmY2021, unitY2021, mixedY2021, creditY2021, stateY2021, resY2021] }
+
+/-- In 2021, from 18 September: 35 per cent, by Ley 137/2020. -/
+def late2021 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 9, day := 18 }
+        stop := some { year := 2021, month := 12, day := 31 } }
+    general :=
+      { name := "general-rate"
+        summary := "A company of no kind that the law treats apart."
+        basis := [general2021, term2021, ceiling, payers]
+        outcome := fun _ _ =>
+          .determined pct35 [general2021, term2021, ceiling, payers] }
+    exceptions :=
+      [exemptY2021, earlierY2021, beforeY2021, freshY2021, jointY2021, nonresY2021, grossY2021,
+       smallLate2021, coopY2021, farmY2021, unitY2021, mixedY2021, creditY2021, stateY2021,
+       resY2021] }
 
 /-- In 2022: 35 per cent, by Ley 144/2021. -/
 def in2022 : Rule Local Answer :=
@@ -3645,7 +3797,8 @@ def in2024 : Rule Local Answer :=
           .determined pct35 [general2024, term2024, ceiling, payers] }
     exceptions :=
       [exemptY2024, earlierY2024, beforeY2024, freshY2024, jointY2024, nonresY2024, grossY2024,
-       coopY2024, farmY2024, unit2024, mixedY2024, creditY2024, stateY2024, resY2024] }
+       registerY2024, coopY2024, farmY2024, unit2024, mixedY2024, creditY2024, stateY2024,
+       resY2024] }
 
 /-- In 2025: 35 per cent, by Ley 174/2024. -/
 def in2025 : Rule Local Answer :=
@@ -3660,7 +3813,8 @@ def in2025 : Rule Local Answer :=
           .determined pct35 [general2025, term2025, ceiling, payers] }
     exceptions :=
       [exemptY2025, earlierY2025, beforeY2025, freshY2025, jointY2025, nonresY2025, grossY2025,
-       coopY2025, farmY2025, unit2025, mixedY2025, creditY2025, stateY2025, resY2025] }
+       registerY2025, coopY2025, farmY2025, unit2025, mixedY2025, creditY2025, stateY2025,
+       resY2025] }
 
 /-- In 2026: 35 per cent, by Ley 181/2025. -/
 def in2026 : Rule Local Answer :=
@@ -3675,7 +3829,7 @@ def in2026 : Rule Local Answer :=
           .determined pct35 [general2026, term2026, ceiling, payers] }
     exceptions :=
       [exemptY2026, earlierY2026, beforeY2026, freshY2026, jointY2026, nonresY2026, grossY2026,
-       coopY2026, farmY2026, mixedY2026, creditY2026, stateY2026, resY2026] }
+       registerY2026, coopY2026, farmY2026, mixedY2026, creditY2026, stateY2026, resY2026] }
 
 /-- From 2027: Ley 181/2025 has ended, and no later budget law is held. -/
 def from2027 : Rule Local Answer :=
@@ -3689,7 +3843,7 @@ def from2027 : Rule Local Answer :=
         outcome := fun _ _ => .undetermined [budgets2027] }
     exceptions :=
       [exemptLater, earlierLater, beforeLater, freshLater, jointLater, nonresLater, grossLater,
-       coopLater, farmLater, mixedLater, creditLater, stateLater, resLater] }
+       registerLater, coopLater, farmLater, mixedLater, creditLater, stateLater, resLater] }
 
 /-- Cuba's corporate income tax rate cell. The standard company is of no kind apart. -/
 def cell : Cell topic :=
@@ -3700,7 +3854,7 @@ def cell : Cell topic :=
       { kind := .ordinary, resources := false, exemptYears := false, unit := false
         cane := false, tied := false }
     versions :=
-      [in2013, early2014, late2014, in2015, in2016, in2017, in2018, in2019, in2020, in2021, in2022,
-       in2023, in2024, in2025, in2026, from2027] }
+      [in2013, early2014, late2014, in2015, in2016, in2017, in2018, in2019, in2020, early2021,
+       late2021, in2022, in2023, in2024, in2025, in2026, from2027] }
 
 end OWL.World.CU.Cells.TaxCorporateIncomeRate
