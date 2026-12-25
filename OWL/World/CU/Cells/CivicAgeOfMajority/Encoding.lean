@@ -14,7 +14,8 @@ three rules. It does not say what becomes of the capacity acquired by marriage, 
 earlier declaration still holds. A court can provide a person with supports, from 1 January 2022
 under the Código de Procesos and from 27 September 2022 under article 31.3 of the Civil Code too. No
 text held settles which State's law counts for every person with two citizenships, nor whose law
-governs a person with none who does not live in Cuba.
+governs a person with none who does not live in Cuba. Article 32 of the Constitution of 1976, held
+from 13 July 1992, does not admit dual citizenship, and does not say which of two counts.
 -/
 
 namespace OWL.World.CU.Cells.CivicAgeOfMajority
@@ -185,6 +186,13 @@ def registry : Cite :=
     quote := "para eliminar toda referencia a la incapacidad civil y delimitar la tutela a las \
       personas menores de edad" }
 
+/-- Constitution of 1976, article 32, from 13 July 1992 to 9 April 2019: dual citizenship. -/
+def constitution32 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-32"
+    version := "1992-07-13", language := "es"
+    quote := "No se admitirá la doble ciudadanía. En consecuencia, cuando se adquiera una \
+      ciudadanía extranjera, se perderá la cubana." }
+
 /-- Constitution, article 36: Cuban citizens with another citizenship. -/
 def constitution36 : Cite :=
   { source := "CU", provision := "goc-2019-406-ex5/articulo-36"
@@ -268,19 +276,25 @@ def cubanAbroad : Blocker :=
     the Constitution has Cuban citizenship govern them while they are in the national territory. \
     No provision read chooses between the two States for the rest."
 
-/-- The Constitution of 1976, which may say which citizenship counts. -/
-def earlierConstitution : Blocker :=
-  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
-    which the first final provision of the Constitution repeals, so far as it was in force \
-    from 12 April 1988 to 9 April 2019, and which the text mirror does not hold: which \
-    citizenship counted for a Cuban citizen who had another"
+/-- From 13 July 1992 to 9 April 2019, whether Cuban citizenship counts beside another. -/
+def notAdmitted : Blocker :=
+  .human constitution32 "No se admitirá la doble ciudadanía."
+    "Whether Cuban law governed the capacity of a Cuban citizen with another citizenship, from \
+    13 July 1992 to 9 April 2019. Article 32 of the Constitution of 1976 has the Cuban citizenship \
+    lost when a foreign one is acquired, and whoever lost it was a citizen of the other State \
+    alone. It leaves those who had both from birth, and those whose loss was not yet put on \
+    record, as the same article has the law provide. It can be read to give them Cuban law, since \
+    it does not admit the other citizenship. Or it can be read to say only what is lost and when, \
+    and then article 12.1 of the Civil Code speaks of the State of which the person is a citizen, \
+    as if there were one, and no provision read says which State counts."
 
-/-- The rules on citizenship of 1944, which may say so too. -/
-def citizenshipRules : Blocker :=
-  .gap "the Decreto 358, 'Reglamento de Ciudadanía', of 4 February 1944, which the third final \
-    provision of the Ley de Ciudadanía repeals, so far as it was in force until 31 October \
-    2026, and which the text mirror does not hold: whether it says which citizenship counts \
-    for a Cuban citizen who has another"
+/-- The first wording of the Constitution of 1976, which may say which citizenship counts. -/
+def earlierConstitution : Blocker :=
+  .gap "article 32 of the Constitution of 24 February 1976, on the loss of citizenship, and the \
+    other articles of its chapter on citizenship, in the wording before the reform of 1992, so far \
+    as it was in force from 12 April 1988 to 12 July 1992, and which the text mirror does not \
+    hold: whether a Cuban citizen who had another citizenship lost the Cuban one, and which of \
+    the two counted"
 
 /-- Whose law governs a person with no citizenship who does not live in Cuba. -/
 def statelessElsewhere : Blocker :=
@@ -400,14 +414,21 @@ def statelessAbroad : Exception Local Answer :=
     applies := fun _ l => l.standing == .statelessAbroad
     outcome := fun _ _ => .undetermined [statelessElsewhere] }
 
-/-- Until 9 April 2019: a Cuban citizen with another citizenship. -/
+/-- Until 12 July 1992: a Cuban citizen with another citizenship. -/
 def dualBefore : Exception Local Answer :=
   { name := "dual-citizen"
     summary := "A Cuban citizen who is also a citizen of another State."
     basis := [cc12, cc19]
     applies := fun _ l => l.standing == .dual
-    outcome := fun _ _ =>
-      .undetermined [severalStates, earlierConstitution, citizenshipRules, citizenship] }
+    outcome := fun _ _ => .undetermined [severalStates, earlierConstitution, citizenship] }
+
+/-- From 13 July 1992 to 9 April 2019: the same, under article 32 of the Constitution of 1976. -/
+def dualUnadmitted : Exception Local Answer :=
+  { name := "dual-citizen"
+    summary := "A Cuban citizen who is also a citizen of another State."
+    basis := [cc12, cc19, constitution32]
+    applies := fun _ l => l.standing == .dual
+    outcome := fun _ _ => .undetermined [notAdmitted, citizenship] }
 
 /-- From 10 April 2019 to 31 October 2026: the same, outside the national territory. -/
 def dualAbroad : Exception Local Answer :=
@@ -416,7 +437,7 @@ def dualAbroad : Exception Local Answer :=
       national territory."
     basis := [cc12, cc19, constitution36]
     applies := fun _ l => l.standing == .dual
-    outcome := fun _ _ => .undetermined [cubanAbroad, citizenshipRules, citizenship] }
+    outcome := fun _ _ => .undetermined [cubanAbroad, citizenship] }
 
 /-- Since 1 November 2026: the same, and not before one of Cuba's representations. -/
 def dualNow : Exception Local Answer :=
@@ -510,7 +531,7 @@ def statelessNow : Exception Local Answer :=
 /-- The Civil Code in its first wording. -/
 def since1988 : Rule Local Answer :=
   { inForce := { start := { year := 1988, month := 4, day := 12 },
-                 stop := some { year := 2019, month := 4, day := 9 } }
+                 stop := some { year := 1992, month := 7, day := 12 } }
     general :=
       { name := "eighteen"
         summary := "A Cuban citizen in none of the classes below."
@@ -518,6 +539,19 @@ def since1988 : Rule Local Answer :=
         outcome := fun _ _ => .determined eighteen [cc29first, cc29age] }
     exceptions :=
       [notCitizen, several, statelessAbroad, dualBefore, married, incapableBefore, restricted,
+        statelessBefore] }
+
+/-- The same, with the Constitution of 1976 as reformed in 1992. -/
+def since1992 : Rule Local Answer :=
+  { inForce := { start := { year := 1992, month := 7, day := 13 },
+                 stop := some { year := 2019, month := 4, day := 9 } }
+    general :=
+      { name := "eighteen"
+        summary := "A Cuban citizen in none of the classes below."
+        basis := [cc29first, cc29age]
+        outcome := fun _ _ => .determined eighteen [cc29first, cc29age] }
+    exceptions :=
+      [notCitizen, several, statelessAbroad, dualUnadmitted, married, incapableBefore, restricted,
         statelessBefore] }
 
 /-- The same, with the Constitution of 2019. -/
@@ -575,6 +609,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1988, month := 4, day := 12 } }
     Local := Local
     fromStandard := fun _ _ => { standing := .citizen }
-    versions := [since1988, since2019, sinceProcess, sinceFamilyCode, sinceCitizenship] }
+    versions := [since1988, since1992, since2019, sinceProcess, sinceFamilyCode, sinceCitizenship] }
 
 end OWL.World.CU.Cells.CivicAgeOfMajority
