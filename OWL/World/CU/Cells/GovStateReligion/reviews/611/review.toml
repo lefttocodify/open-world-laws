@@ -314,4 +314,4 @@ language = "es"
 case = "r611_nothing_before_2019"
 statement = "(cell.standard r611_eve).2.isDetermined = false"
 reason = "The Constitution of 1976 is now in the mirror, and the cell covers the days from its reform of 13 July 1992. On 9 April 2019 its articles 8 and 43, as printed since 1992, still separate religious institutions from the State and open every office to citizens without distinction of religious belief, so the cell answers for that day."
-pull_request = 0
+pull_request = 712
