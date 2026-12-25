@@ -59,6 +59,66 @@ def newCode : Date := { year := 2026, month := 9, day := 25 }
 /-- A day in December 2026. -/
 def december2026 : Date := { year := 2026, month := 12, day := 24 }
 
+/-- The last day before Resolución 42/2014 applies. -/
+def beforeFloor : Date := { year := 2014, month := 9, day := 30 }
+
+/-- The first day whose wages item Cuarto of Resolución 42/2014 reaches. -/
+def firstFloor : Date := { year := 2014, month := 10, day := 1 }
+
+/-- The last day before Resolución 20/2015. -/
+def beforeStaff : Date := { year := 2015, month := 9, day := 28 }
+
+/-- The first day of Resolución 20/2015. -/
+def firstStaff : Date := { year := 2015, month := 9, day := 29 }
+
+/-- The last day of Resolución 16/2014. -/
+def beforeSupply : Date := { year := 2018, month := 8, day := 31 }
+
+/-- The first day of Resolución 14/2018. -/
+def firstSupply : Date := { year := 2018, month := 9, day := 1 }
+
+/-- The last day before Resolución 467/2019. -/
+def beforeSea : Date := { year := 2020, month := 7, day := 8 }
+
+/-- The first day of Resolución 467/2019. -/
+def firstSea : Date := { year := 2020, month := 7, day := 9 }
+
+/-- The last day before the date of Resolución 61/2021. -/
+def lastStaff : Date := { year := 2021, month := 5, day := 30 }
+
+/-- The date of Resolución 61/2021, whose text was not found. -/
+def staffUnread : Date := { year := 2021, month := 5, day := 31 }
+
+/-- The last day before Resolución 78/2021. -/
+def beforeZone : Date := { year := 2021, month := 9, day := 30 }
+
+/-- The first day of Resolución 78/2021. -/
+def firstZone : Date := { year := 2021, month := 10, day := 1 }
+
+/-- The last day of Ley 62/1987. -/
+def beforePenal : Date := { year := 2022, month := 11, day := 28 }
+
+/-- The first day of Ley 152/2022. -/
+def firstPenal : Date := { year := 2022, month := 11, day := 29 }
+
+/-- The last day before Decreto-Ley 81/2023. -/
+def beforePrison : Date := { year := 2024, month := 3, day := 16 }
+
+/-- The first day of Decreto-Ley 81/2023. -/
+def firstPrison : Date := { year := 2024, month := 3, day := 17 }
+
+/-- The last day of Resolución 33/2020. -/
+def beforeInvestment : Date := { year := 2026, month := 9, day := 2 }
+
+/-- The first day of Resolución 56/2026. -/
+def firstInvestment : Date := { year := 2026, month := 9, day := 3 }
+
+/-- The last day before Resolución 62/2026. -/
+def beforeEntities : Date := { year := 2026, month := 10, day := 1 }
+
+/-- The first day of Resolución 62/2026. -/
+def firstEntities : Date := { year := 2026, month := 10, day := 2 }
+
 /-- The standard worker in December 2026: 3210 pesos a month. -/
 theorem standard_worker_in_december_2026 :
     (cell.standard december2026).1 = "monthly-minimum" ∧
@@ -311,36 +371,428 @@ theorem special_education_prevails_over_the_hourly_rate :
       some { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } } := by
   and_intros <;> rfl
 
-/-- Foreign investment: from Ley 189/2026 the scale and the post decide, whatever the hours or the
-form of pay. The day before, the general answer holds. -/
+/-- Foreign investment, for one whom no employing entity supplies: the general minimum under Ley
+116/2013, and the wage of the post under Ley 189/2026. -/
 theorem foreign_investment_on_each_side_of_the_new_code :
     (cell.fire lastOldCode
       { week := .fortyFour, hourly := false, regime := .foreignInvestment }).1 =
       "monthly-minimum" ∧
-    cell.fire newCode { week := .fortyFour, hourly := false, regime := .foreignInvestment } =
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .foreignInvestment } =
       ("foreign-investment", .undetermined [scaleGap2026, post]) ∧
-    cell.fire newCode { week := .partTime, hourly := true, regime := .foreignInvestment } =
+    cell.fire newCode
+      { week := .partTime, hourly := true, regime := .foreignInvestment } =
       ("foreign-investment", .undetermined [scaleGap2026, post]) := by
   and_intros <;> rfl
 
-/-- Prisoners: from Ley 189/2026 their pay waits for a norm that the mirror does not hold. -/
-theorem prisoners_on_each_side_of_the_new_code :
-    (cell.fire lastOldCode { week := .fortyFour, hourly := false, regime := .prisoner }).1 =
-      "monthly-minimum" ∧
-    cell.fire newCode { week := .fortyFour, hourly := false, regime := .prisoner } =
-      ("prisoner", .undetermined [prisonGap]) ∧
-    cell.fire newCode { week := .assessed, hourly := true, regime := .prisoner } =
-      ("prisoner", .undetermined [prisonGap]) := by
+/-- Workers supplied to foreign investment, from the first day to 30 November 2020: a gap, then two
+readings, then the country's average wage. -/
+theorem supplied_workers_until_2020 :
+    cell.fire firstDay
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [investmentGap]) ∧
+    cell.fire firstLey118
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [supplyOpen, averageBefore]) ∧
+    cell.fire beforeFloor
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [supplyOpen, averageBefore]) ∧
+    cell.fire firstFloor
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [average, paidBefore]) ∧
+    cell.fire beforeSupply
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [average, paidBefore]) ∧
+    cell.fire firstSupply
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [average, paidBefore]) ∧
+    cell.fire firstBudgeted
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [average, paidBefore]) ∧
+    cell.fire lastEarlier
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [average, paidBefore]) := by
   and_intros <;> rfl
 
-/-- Seafarers with foreign shipowners: from Ley 189/2026, rules that the mirror does not hold. -/
-theorem seafarers_on_each_side_of_the_new_code :
-    (cell.fire lastOldCode { week := .fortyFour, hourly := false, regime := .seafarer }).1 =
-      "monthly-minimum" ∧
-    cell.fire newCode { week := .fortyFour, hourly := false, regime := .seafarer } =
+/-- From 1 December 2020 the least wage of supplied workers is the scale's for the post. -/
+theorem supplied_workers_from_2020 :
+    cell.fire december2020
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [post2020]) ∧
+    cell.fire lastScale
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [post2020]) ∧
+    cell.fire noScale
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [scaleGap2021, post2020]) ∧
+    cell.fire june2026
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [scaleGap2021, post2020]) ∧
+    cell.fire july2026
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [scaleGap2026, post2020]) ∧
+    cell.fire beforeInvestment
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [scaleGap2026, post2020]) ∧
+    cell.fire firstInvestment
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [scaleGap2026, postSupply]) ∧
+    cell.fire lastOldCode
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("supplied-worker", .undetermined [scaleGap2026, postSupply]) ∧
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
+      ("foreign-investment", .undetermined [scaleGap2026, post]) := by
+  and_intros <;> rfl
+
+/-- The hours and the form of pay change nothing for supplied workers. -/
+theorem supplied_workers_whatever_the_hours :
+    (cell.fire firstFloor
+      { week := .partTime, hourly := true, regime := .suppliedWorker }).1 =
+      "supplied-worker" ∧
+    (cell.fire firstBudgeted
+      { week := .assessed, hourly := true, regime := .suppliedWorker }).1 =
+      "supplied-worker" ∧
+    (cell.fire december2020
+      { week := .forty, hourly := false, regime := .suppliedWorker }).1 =
+      "supplied-worker" ∧
+    (cell.fire noScale
+      { week := .partTime, hourly := false, regime := .suppliedWorker }).1 =
+      "supplied-worker" ∧
+    (cell.fire july2026
+      { week := .forty, hourly := true, regime := .suppliedWorker }).1 =
+      "supplied-worker" := by
+  and_intros <;> rfl
+
+/-- Workers whom a joint venture hires itself: the floor of Resolución 42/2014 from October 2014 to
+November 2020, whatever the hours, and the general minimum before and after. -/
+theorem joint_venture_hires :
+    (cell.fire beforeFloor
+      { week := .fortyFour, hourly := false, regime := .jointVentureHire }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 22500, currency := "CUP" }, per := .month } ∧
+    cell.fire firstFloor
+      { week := .fortyFour, hourly := false, regime := .jointVentureHire } =
+      ("joint-venture-hire", .undetermined [average, paidBefore]) ∧
+    cell.fire beforeStaff
+      { week := .partTime, hourly := true, regime := .jointVentureHire } =
+      ("joint-venture-hire", .undetermined [average, paidBefore]) ∧
+    cell.fire firstSupply
+      { week := .fortyFour, hourly := true, regime := .jointVentureHire } =
+      ("joint-venture-hire", .undetermined [average, paidBefore]) ∧
+    cell.fire lastEarlier
+      { week := .partTime, hourly := false, regime := .jointVentureHire } =
+      ("joint-venture-hire", .undetermined [average, paidBefore]) ∧
+    (cell.fire december2020
+      { week := .fortyFour, hourly := false, regime := .jointVentureHire }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.fire lastOldCode
+      { week := .fortyFour, hourly := false, regime := .jointVentureHire }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 321000, currency := "CUP" }, per := .month } ∧
+    (cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .jointVentureHire }).1 =
+      "foreign-investment" := by
+  and_intros <;> rfl
+
+/-- Staff supplied to foreign entities: two norms that are not held, the least wages approved for
+each post, and the scale from Resolución 62/2026. -/
+theorem staff_of_foreign_entities :
+    cell.fire firstDay
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffGap2014]) ∧
+    cell.fire beforeStaff
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffGap2014]) ∧
+    cell.fire firstStaff
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffMinimums, postStaff]) ∧
+    cell.fire lastStaff
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffMinimums, postStaff]) ∧
+    cell.fire staffUnread
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffGap2021]) ∧
+    cell.fire lastOldCode
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffGap2021]) ∧
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffGap2021]) ∧
+    cell.fire beforeEntities
+      { week := .fortyFour, hourly := false, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [staffGap2021]) ∧
+    cell.fire firstEntities
+      { week := .partTime, hourly := true, regime := .foreignEntityStaff } =
+      ("foreign-entity-staff", .undetermined [scaleGap2026, postNow]) := by
+  and_intros <;> rfl
+
+/-- The zone of Mariel until 30 September 2021: a gap, then the scale's wage for the post with a
+foreign concessionaire and the general rule with the others. -/
+theorem mariel_until_the_regime_of_2021 :
+    cell.fire firstDay
+      { week := .fortyFour, hourly := false, regime := .mariel } =
+      ("mariel-zone", .undetermined [zoneGap]) ∧
+    cell.fire lastEarlier
+      { week := .partTime, hourly := true, regime := .marielForeign } =
+      ("mariel-zone", .undetermined [zoneGap]) ∧
+    (cell.fire december2020
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.fire december2020
+      { week := .forty, hourly := false, regime := .mariel }).1 =
+      "forty-hours" ∧
+    (cell.fire beforeZone
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    cell.fire december2020
+      { week := .fortyFour, hourly := false, regime := .marielForeign } =
+      ("mariel-zone-foreign-company", .undetermined [postZone]) ∧
+    cell.fire lastScale
+      { week := .fortyFour, hourly := false, regime := .marielForeign } =
+      ("mariel-zone-foreign-company", .undetermined [postZone]) ∧
+    cell.fire noScale
+      { week := .fortyFour, hourly := false, regime := .marielForeign } =
+      ("mariel-zone-foreign-company", .undetermined [scaleGap2021, postZone]) ∧
+    cell.fire beforeZone
+      { week := .fortyFour, hourly := false, regime := .marielForeign } =
+      ("mariel-zone-foreign-company", .undetermined [scaleGap2021, postZone]) := by
+  and_intros <;> rfl
+
+/-- From 1 October 2021 the minimum of the zone is 1.9 times that of the country: 3990 pesos a
+month, and 6099 from 1 July 2026. -/
+theorem mariel_at_1_9_times_the_minimum :
+    (cell.fire firstZone
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 399000, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstZone
+      { week := .fortyFour, hourly := false, regime := .marielForeign }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 399000, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstPenal
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 399000, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstPrison
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 399000, currency := "CUP" }, per := .month } ∧
+    (cell.fire june2026
+      { week := .fortyFour, hourly := true, regime := .marielForeign }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 399000, currency := "CUP" }, per := .month } ∧
+    (cell.fire july2026
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 609900, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstScale2026
+      { week := .fortyFour, hourly := false, regime := .marielForeign }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 609900, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstInvestment
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 609900, currency := "CUP" }, per := .month } ∧
+    (cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 609900, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstEntities
+      { week := .fortyFour, hourly := false, regime := .mariel }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 609900, currency := "CUP" }, per := .month } := by
+  and_intros <;> rfl
+
+/-- The zone with another week or by an hourly rate: the points that the text leaves open. -/
+theorem mariel_with_other_hours :
+    cell.fire firstZone
+      { week := .forty, hourly := false, regime := .mariel } =
+      ("mariel-zone-forty-hours", .undetermined [zoneForty, scaleGap2021]) ∧
+    cell.fire firstZone
+      { week := .partTime, hourly := false, regime := .mariel } =
+      ("mariel-zone-part-time", .undetermined [zoneShare]) ∧
+    cell.fire july2026
+      { week := .forty, hourly := false, regime := .mariel } =
+      ("mariel-zone-forty-hours", .undetermined [zoneForty, scaleGap2026]) ∧
+    cell.fire july2026
+      { week := .assessed, hourly := false, regime := .mariel } =
+      ("mariel-zone-part-time", .undetermined [zoneShare]) ∧
+    cell.fire july2026
+      { week := .partTime, hourly := true, regime := .mariel } =
+      ("mariel-zone-hourly-rate", .undetermined [zoneHour]) ∧
+    cell.fire newCode
+      { week := .forty, hourly := false, regime := .mariel } =
+      ("mariel-zone-forty-hours", .undetermined [zoneForty, scaleGap2026]) ∧
+    cell.fire newCode
+      { week := .partTime, hourly := false, regime := .mariel } =
+      ("mariel-zone-part-time", .undetermined [zoneShare]) ∧
+    cell.fire newCode
+      { week := .fortyFour, hourly := true, regime := .mariel } =
+      ("mariel-zone-hourly-rate", .undetermined [zoneHour]) ∧
+    cell.fire newCode
+      { week := .assessed, hourly := true, regime := .mariel } =
+      ("mariel-zone-special-education", .undetermined [zoneAssessed]) := by
+  and_intros <;> rfl
+
+/-- Under Ley 189/2026, a foreign concessionaire of the zone has the floor of foreign investment
+too. -/
+theorem mariel_with_a_foreign_company_under_ley_189 :
+    (cell.fire lastOldCode
+      { week := .fortyFour, hourly := false, regime := .marielForeign }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 609900, currency := "CUP" }, per := .month } ∧
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .marielForeign } =
+      ("mariel-zone-foreign-company", .undetermined [zoneForeign, scaleGap2026, post]) ∧
+    (cell.fire firstEntities
+      { week := .assessed, hourly := true, regime := .marielForeign }).1 =
+      "mariel-zone-foreign-company" := by
+  and_intros <;> rfl
+
+/-- Prisoners who work: whether they have the minimum is a point for a person under each norm, and
+the rules that complete Decreto-Ley 81/2023 are a gap. -/
+theorem prisoners_in_each_period :
+    cell.fire firstDay
+      { week := .fortyFour, hourly := false, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen1999]) ∧
+    cell.fire beforePenal
+      { week := .partTime, hourly := true, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen1999]) ∧
+    cell.fire firstPenal
+      { week := .fortyFour, hourly := false, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen2022]) ∧
+    cell.fire beforePrison
+      { week := .fortyFour, hourly := false, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen2022]) ∧
+    cell.fire firstPrison
+      { week := .fortyFour, hourly := false, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen2024, prisonGap]) ∧
+    cell.fire lastOldCode
+      { week := .forty, hourly := true, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen2024, prisonGap]) ∧
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen2026, prisonGap]) ∧
+    cell.fire firstEntities
+      { week := .assessed, hourly := true, regime := .prisoner } =
+      ("prisoner", .undetermined [prisonOpen2026, prisonGap]) := by
+  and_intros <;> rfl
+
+/-- Prisoners whom the ministry of the armed forces rules answer as the others until 16 March 2024,
+and then wait for its norms. -/
+theorem prisoners_of_the_armed_forces :
+    (cell.fire firstDay
+      { week := .fortyFour, hourly := false, regime := .armedForcesPrisoner }).1 =
+      "prisoner" ∧
+    cell.fire beforePrison
+      { week := .fortyFour, hourly := false, regime := .armedForcesPrisoner } =
+      ("prisoner", .undetermined [prisonOpen2022]) ∧
+    cell.fire firstPrison
+      { week := .fortyFour, hourly := false, regime := .armedForcesPrisoner } =
+      ("armed-forces-prisoner", .undetermined [prisonForcesGap]) ∧
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .armedForcesPrisoner } =
+      ("armed-forces-prisoner", .undetermined [prisonForcesGap]) := by
+  and_intros <;> rfl
+
+/-- Seafarers with foreign shipowners: rules that the mirror does not hold, on every day. -/
+theorem seafarers_in_each_period :
+    cell.fire firstDay
+      { week := .fortyFour, hourly := false, regime := .seafarer } =
+      ("seafarer", .undetermined [seaGap2014]) ∧
+    cell.fire beforeSea
+      { week := .forty, hourly := true, regime := .seafarer } =
+      ("seafarer", .undetermined [seaGap2014]) ∧
+    cell.fire firstSea
+      { week := .fortyFour, hourly := false, regime := .seafarer } =
       ("seafarer", .undetermined [seaGap]) ∧
-    cell.fire newCode { week := .forty, hourly := true, regime := .seafarer } =
+    cell.fire lastOldCode
+      { week := .fortyFour, hourly := false, regime := .seafarer } =
+      ("seafarer", .undetermined [seaGap]) ∧
+    cell.fire newCode
+      { week := .forty, hourly := true, regime := .seafarer } =
       ("seafarer", .undetermined [seaGap]) := by
+  and_intros <;> rfl
+
+/-- Work abroad: the Code of 2013 applies, and Ley 189/2026 leaves the rights to specific norms. -/
+theorem work_abroad_on_each_side_of_the_new_code :
+    (cell.fire lastOldCode
+      { week := .fortyFour, hourly := false, regime := .workingAbroad }).1 =
+      "monthly-minimum" ∧
+    cell.fire newCode
+      { week := .fortyFour, hourly := false, regime := .workingAbroad } =
+      ("working-abroad", .undetermined [abroadGap]) := by
+  and_intros <;> rfl
+
+/-- The norms on special classes change nothing for the standard worker. -/
+theorem standard_worker_in_each_new_version :
+    (cell.standard beforeFloor).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 22500, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstFloor).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 22500, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstStaff).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 22500, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstSupply).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 22500, currency := "CUP" }, per := .month } ∧
+    (cell.standard beforeSea).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 22500, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstSea).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 22500, currency := "CUP" }, per := .month } ∧
+    (cell.standard staffUnread).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.standard noScale).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.standard beforeZone).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstZone).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstPenal).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstPrison).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
+    (cell.standard beforeInvestment).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 321000, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstInvestment).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 321000, currency := "CUP" }, per := .month } ∧
+    (cell.standard firstEntities).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 321000, currency := "CUP" }, per := .month } := by
+  and_intros <;> rfl
+
+/-- Nor do they for pay by an hourly rate. -/
+theorem hourly_rate_in_each_new_version :
+    (cell.fire firstLey118
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 118, currency := "CUP" }, per := .hour } ∧
+    (cell.fire firstFloor
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 118, currency := "CUP" }, per := .hour } ∧
+    (cell.fire firstStaff
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 118, currency := "CUP" }, per := .hour } ∧
+    (cell.fire firstSupply
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 118, currency := "CUP" }, per := .hour } ∧
+    (cell.fire firstBudgeted
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 118, currency := "CUP" }, per := .hour } ∧
+    (cell.fire firstSea
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 118, currency := "CUP" }, per := .hour } ∧
+    (cell.fire firstInvestment
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 1684, currency := "CUP" }, per := .hour } ∧
+    (cell.fire firstEntities
+      { week := .fortyFour, hourly := true, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 1684, currency := "CUP" }, per := .hour } := by
+  and_intros <;> rfl
+
+/-- Nor for the budgeted units in 2020, or for graduates of special education from October 2026. -/
+theorem budgeted_units_and_special_education_in_each_new_version :
+    (cell.fire firstSea
+      { week := .fortyFour, hourly := false, regime := .budgetedUnit }).2.value?.map
+        (fun a => a.rate) =
+      some { amount := { minor := 40000, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstSea
+      { week := .forty, hourly := false, regime := .budgetedUnit }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 36400, currency := "CUP" }, per := .month } ∧
+    (cell.fire firstEntities
+      { week := .assessed, hourly := false, regime := .ordinary }).2.value?.map (fun a => a.rate) =
+      some { amount := { minor := 321000, currency := "CUP" }, per := .month } := by
   and_intros <;> rfl
 
 /-- The two armed ministries, in each version: their own rules on wages are a gap. -/

@@ -26,12 +26,47 @@ inductive Week where
 inductive Regime where
   /-- The common regime. -/
   | ordinary
-  /-- Work in one of the forms of foreign investment. -/
+  /-- Work in one of the forms of foreign investment, for a worker who is in none of
+  `suppliedWorker`, `jointVentureHire`, `foreignInvestmentPost`, `mariel` and `marielForeign`, such
+  as one whom the Cuban party to an association contract hires with no pay agreed for the supply of
+  workers. It is set apart from 25 September 2026. Before, the cell answers for it as for the
+  common regime. -/
   | foreignInvestment
-  /-- Work of a person deprived of liberty. -/
+  /-- Work of a Cuban or a permanent resident whom an employing entity, «entidad empleadora»,
+  supplies to a joint venture or to a wholly foreign company, or who serves under an international
+  economic association contract whose parties agreed a pay for the supply of workers, outside
+  `marielForeign`. It is set apart until 24 September 2026. From the next day the cell answers for
+  it as for `foreignInvestment`. -/
+  | suppliedWorker
+  /-- Work of a Cuban or a permanent resident whom a joint venture hires itself, «empresa mixta
+  autorizada a contratar directamente». It is set apart from 1 October 2014 to 30 November 2020. On
+  the other days until 24 September 2026 the cell answers for it as for the common regime, and from
+  the next day as for `foreignInvestment`. -/
+  | jointVentureHire
+  /-- Work of a Cuban or a permanent resident whom a Cuban employing entity hires to serve in a
+  foreign company, representation, branch or institution established in Cuba, outside foreign
+  investment. -/
+  | foreignEntityStaff
+  /-- Work for a concessionaire or a user of the Zona Especial de Desarrollo Mariel, or for an
+  entity that takes part in building its infrastructure, outside `marielForeign`. It is set apart
+  until 30 November 2020 and from 1 October 2021. Between the two the cell answers for it as for the
+  common regime. -/
+  | mariel
+  /-- Work for a foreign concessionaire or user of that zone, by a Cuban or a permanent resident. -/
+  | marielForeign
+  /-- Work of a person deprived of liberty, outside `armedForcesPrisoner`. -/
   | prisoner
+  /-- Work of a person deprived of liberty, military or civilian, to whom the norms that the
+  Ministerio de las Fuerzas Armadas Revolucionarias approves under the only special provision of
+  Decreto-Ley 81/2023 apply. It is set apart from 17 March 2024. Before, the cell answers for it as
+  for `prisoner`. -/
+  | armedForcesPrisoner
   /-- Service on a ship of a foreign owner or operator. -/
   | seafarer
+  /-- Work in another country under a cooperation agreement, a contract for the export of services
+  or the like. It is set apart from 25 September 2026. Before, the cell answers for it as for the
+  common regime. -/
+  | workingAbroad
   /-- The military and the civilian workers of the Ministerio de las Fuerzas Armadas
   Revolucionarias and the Ministerio del Interior. -/
   | armedInstitutions
