@@ -14,8 +14,9 @@ three rules. It does not say what becomes of the capacity acquired by marriage, 
 earlier declaration still holds. A court can provide a person with supports, from 1 January 2022
 under the Código de Procesos and from 27 September 2022 under article 31.3 of the Civil Code too. No
 text held settles which State's law counts for every person with two citizenships, nor whose law
-governs a person with none who does not live in Cuba. Article 32 of the Constitution of 1976, held
-from 13 July 1992, does not admit dual citizenship, and does not say which of two counts.
+governs a person with none who does not live in Cuba. Article 32 of the Constitution of 1976 says
+who loses the Cuban citizenship and, from 13 July 1992, that dual citizenship is not admitted. In
+neither wording does it say which of two counts.
 -/
 
 namespace OWL.World.CU.Cells.CivicAgeOfMajority
@@ -186,6 +187,20 @@ def registry : Cite :=
     quote := "para eliminar toda referencia a la incapacidad civil y delimitar la tutela a las \
       personas menores de edad" }
 
+/-- Constitution of 1976, article 32 a), until 12 July 1992: the loss by acquiring another
+citizenship. -/
+def constitution32acquired : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-32"
+    version := "1976-02-24", language := "es"
+    quote := "los que adquieran una ciudadanía extranjera;" }
+
+/-- Constitution of 1976, article 32 d), until 12 July 1992: the loss by the naturalised who accept
+two. -/
+def constitution32naturalised : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-32"
+    version := "1976-02-24", language := "es"
+    quote := "los naturalizados que aceptaren una doble ciudadanía." }
+
 /-- Constitution of 1976, article 32, from 13 July 1992 to 9 April 2019: dual citizenship. -/
 def constitution32 : Cite :=
   { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-32"
@@ -288,13 +303,17 @@ def notAdmitted : Blocker :=
     and then article 12.1 of the Civil Code speaks of the State of which the person is a citizen, \
     as if there were one, and no provision read says which State counts."
 
-/-- The first wording of the Constitution of 1976, which may say which citizenship counts. -/
-def earlierConstitution : Blocker :=
-  .gap "article 32 of the Constitution of 24 February 1976, on the loss of citizenship, and the \
-    other articles of its chapter on citizenship, in the wording before the reform of 1992, so far \
-    as it was in force from 12 April 1988 to 12 July 1992, and which the text mirror does not \
-    hold: whether a Cuban citizen who had another citizenship lost the Cuban one, and which of \
-    the two counted"
+/-- Until 12 July 1992, whether Cuban citizenship counts beside another. -/
+def notNamed : Blocker :=
+  .human constitution32acquired "los que adquieran una ciudadanía extranjera"
+    "Whether Cuban law governed the capacity of a Cuban citizen with another citizenship, from \
+    12 April 1988 to 12 July 1992. Article 32 of the Constitution of 1976, as first worded, takes \
+    the Cuban citizenship from those who acquire a foreign one and from the naturalised who accept \
+    a second one, and whoever lost it was no longer a citizen of Cuba. It does not name those who \
+    had both from birth. It can be read to leave them Cuban citizens, and so under Cuban law by \
+    article 12.1 of the Civil Code. Or it can be read to say only who loses the Cuban citizenship, \
+    and then article 12.1 speaks of the State of which the person is a citizen, as if there were \
+    one, and no provision read says which State counts."
 
 /-- Whose law governs a person with no citizenship who does not live in Cuba. -/
 def statelessElsewhere : Blocker :=
@@ -387,8 +406,10 @@ def review : Blocker :=
   .gap "the indications of the Tribunal Supremo Popular by which the third transitional \
     provision of the Código de las Familias has the files of persons declared incapable \
     reviewed, and the provisions on supports for persons under a tutela that the first final \
-    provision of the Código de Procesos has that court and the Fiscalía General adopt, which \
-    the text mirror does not hold"
+    provision of the Código de Procesos has that court and the Fiscalía General adopt, so far as \
+    either was in force on any day from 27 September 2022 on, which the text mirror does not \
+    hold: whether a declaration of incapacity made under the earlier law still holds until the \
+    review"
 
 /-- A person who is not a Cuban citizen, with one citizenship. -/
 def notCitizen : Exception Local Answer :=
@@ -414,13 +435,14 @@ def statelessAbroad : Exception Local Answer :=
     applies := fun _ l => l.standing == .statelessAbroad
     outcome := fun _ _ => .undetermined [statelessElsewhere] }
 
-/-- Until 12 July 1992: a Cuban citizen with another citizenship. -/
+/-- Until 12 July 1992: a Cuban citizen with another citizenship, under article 32 of the
+Constitution of 1976 as first worded. -/
 def dualBefore : Exception Local Answer :=
   { name := "dual-citizen"
     summary := "A Cuban citizen who is also a citizen of another State."
-    basis := [cc12, cc19]
+    basis := [cc12, cc19, constitution32acquired, constitution32naturalised]
     applies := fun _ l => l.standing == .dual
-    outcome := fun _ _ => .undetermined [severalStates, earlierConstitution, citizenship] }
+    outcome := fun _ _ => .undetermined [notNamed, citizenship] }
 
 /-- From 13 July 1992 to 9 April 2019: the same, under article 32 of the Constitution of 1976. -/
 def dualUnadmitted : Exception Local Answer :=
@@ -528,7 +550,7 @@ def statelessNow : Exception Local Answer :=
     applies := fun _ l => l.standing == .statelessResident
     outcome := fun _ _ => .determined eighteen [cc12stateless, cc29full] }
 
-/-- The Civil Code in its first wording. -/
+/-- The Civil Code in its first wording, with the Constitution of 1976 before the reform of 1992. -/
 def since1988 : Rule Local Answer :=
   { inForce := { start := { year := 1988, month := 4, day := 12 },
                  stop := some { year := 1992, month := 7, day := 12 } }
