@@ -53,7 +53,8 @@ inductive Arrangement where
   /-- The temporary reduction of the working time agreed with the worker for economic reasons (Ley
   189, article 203 c)). -/
   | reduction
-  /-- «Gente de Mar» who serve on the ships of foreign shipowners (Ley 189, article 449.1). -/
+  /-- «Gente de Mar» who serve on the ships of foreign shipowners (Resolución 467/2019; Ley 189,
+  article 449.1). -/
   | seafarer
   /-- Work in another country under a cooperation agreement, a contract for the export of services
   or the like (Ley 189, articles 441, 444 and 445). -/
@@ -69,12 +70,26 @@ inductive Arrangement where
   | unlistedForeigner
   /-- Work of a person who is not a permanent resident in Cuba, in a senior management post or a
   technical post of a joint venture, a wholly foreign company or an international economic
-  association contract that article 28.2 of the Ley 118 lets those bodies or parties give to such
-  a person. It is set apart from 28 June 2014 to 24 September 2026. Before, the cell answers for it
-  as for `notPermanentResident`. From 25 September 2026 it answers as for an ordinary arrangement,
-  for a person under one of the classifications that article 3.2 of the Ley 189 lists; who is under
-  none has `unlistedForeigner` from that day. -/
+  association contract that article 31.2 of the Ley 77 of 1995, and from 28 June 2014 article 28.2
+  of the Ley 118, let those bodies or parties give to such a person. It is set apart until 24
+  September 2026. From the next day the cell answers for it as for an ordinary arrangement, for a
+  person under one of the classifications that article 3.2 of the Ley 189 lists; who is under none
+  has `unlistedForeigner` from that day. -/
   | foreignInvestmentPost
+  /-- Work of a Cuban or a permanent resident whom a Cuban employing entity supplies to a foreign
+  company, representation, branch or institution established in Cuba, outside foreign investment
+  (Resolución 20/2015, article 2; Resolución 62/2026, article 1). It is set apart on the days when a
+  resolution that the text mirror does not hold governs it: until 28 September 2015, and from 31 May
+  2021 to 24 September 2026. -/
+  | foreignEntityStaff
+  /-- Work of a person deprived of liberty, by a sentence or by provisional prison, outside the
+  norms of `armedForcesPrisoner` (Ley 62/1987, article 31; Ley 152/2022, article 109; Decreto-Ley
+  81/2023, article 1; Ley 189, article 446). -/
+  | prisoner
+  /-- Work of a person deprived of liberty, military or civilian, to whom the norms that the
+  ministry of the armed forces approves for them apply (Decreto-Ley 81/2023, only special
+  provision). Until 16 March 2024 the cell answers for it as for `prisoner`. -/
+  | armedForcesPrisoner
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/

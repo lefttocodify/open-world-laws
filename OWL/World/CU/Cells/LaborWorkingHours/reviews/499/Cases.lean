@@ -266,12 +266,6 @@ theorem r499_reduction_for_economic_reasons :
     r499_normal r499_firstNew r499_reduction = none := by
   and_intros <;> rfl
 
-/-- Article 449.1 of the Code of 2026 sends seafarers on foreign ships to specific rules. -/
-theorem r499_seafarers :
-    (r499_normal r499_lastOld r499_seafarer).any (fun x => x.contains r499_eight) = true ∧
-    r499_normal r499_firstNew r499_seafarer = none := by
-  and_intros <;> rfl
-
 /-- Article 9 a) of the Code of 2013 takes in permanent residents only; article 3.2 of that of
 2026 takes in five classifications. -/
 theorem r499_not_a_permanent_resident :
