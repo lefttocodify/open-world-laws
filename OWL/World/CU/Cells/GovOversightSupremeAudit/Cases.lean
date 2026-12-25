@@ -73,11 +73,11 @@ theorem only_the_assembly_removes_the_head_today :
   and_intros <;> rfl
 
 /-- On its first day the Ley No. 107 has the Assembly elect the head, on the proposal of the
-president of the Consejo de Estado, for no fixed term. -/
+president of the Consejo de Estado, who is the head of state, for no fixed term. -/
 theorem the_head_on_the_first_day :
     (cell.standard firstOf107).1 = "elected-by-assembly" ∧
     (cell.standard firstOf107).2.value?.map (·.appointment.nominate.value?) =
-      some (some (.only [.actor (.other "Presidente del Consejo de Estado")])) ∧
+      some (some (.only [.actor .headOfState])) ∧
     (cell.standard firstOf107).2.value?.map (·.appointment.appoint.value?) =
       some (some [.elect .legislature]) ∧
     (cell.standard firstOf107).2.value?.map (·.appointment.term.value?) =
@@ -85,26 +85,27 @@ theorem the_head_on_the_first_day :
   and_intros <;> rfl
 
 /-- Under the Ley No. 107 alone, both the Assembly and the Consejo de Estado may remove the head, on
-the initiative of that council's president. -/
+the initiative of that council's president, and the council does so by more than half of its
+members. -/
 theorem two_bodies_may_remove_the_head_until_2019 :
     (cell.standard lastOf107Alone).2.value?.map (·.appointment.remove.value?) =
       some (some
         [.atWill
-          [.initiative [.actor (.other "Presidente del Consejo de Estado")],
+          [.initiative [.actor .headOfState],
            .vote .legislature
             [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
          .atWill
-          [.initiative [.actor (.other "Presidente del Consejo de Estado")],
-           .decision (.other "Consejo de Estado")]]) := by
+          [.initiative [.actor .headOfState],
+           .vote (.other "Consejo de Estado")
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) := by
   and_intros <;> rfl
 
 /-- Under the Ley No. 107 alone, the body reports to the Assembly, to the Consejo de Estado and to
-that council's president. -/
+that council's president, the head of state. -/
 theorem whom_the_body_reports_to_until_2019 :
     (cell.standard lastOf107Alone).2.value?.map (·.reports.value?) =
-      some (some [.legislature, .other "Consejo de Estado",
-        .other "Presidente del Consejo de Estado"]) := by
+      some (some [.legislature, .other "Consejo de Estado", .headOfState]) := by
   and_intros <;> rfl
 
 /-- The day before the Ley No. 107 is outside the cell. -/
@@ -122,10 +123,9 @@ theorem the_council_elects_failing_the_assembly :
       some (some [.elect (.other "Consejo de Estado")]) ∧
     (cell.fire lastOf107Alone { setting := .council }).2.value?.map
         (·.appointment.nominate.value?) =
-      some (some (.only [.actor (.other "Presidente del Consejo de Estado")])) ∧
+      some (some (.only [.actor .headOfState])) ∧
     (cell.fire lastOf107Alone { setting := .council }).2.value?.map (·.reports.value?) =
-      some (some [.legislature, .other "Consejo de Estado",
-        .other "Presidente del Consejo de Estado"]) := by
+      some (some [.legislature, .other "Consejo de Estado", .headOfState]) := by
   and_intros <;> rfl
 
 /-- A head whom the Consejo de Estado elected serves for no fixed term, and the Assembly or that
@@ -136,13 +136,14 @@ theorem a_head_elected_by_the_council_leaves_as_any_other :
     (cell.fire firstOf107 { setting := .council }).2.value?.map (·.appointment.remove.value?) =
       some (some
         [.atWill
-          [.initiative [.actor (.other "Presidente del Consejo de Estado")],
+          [.initiative [.actor .headOfState],
            .vote .legislature
             [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
             [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
          .atWill
-          [.initiative [.actor (.other "Presidente del Consejo de Estado")],
-           .decision (.other "Consejo de Estado")]]) := by
+          [.initiative [.actor .headOfState],
+           .vote (.other "Consejo de Estado")
+            [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) := by
   and_intros <;> rfl
 
 /-- From the Ley No. 131/2019 to the last day of the Ley No. 107 the Assembly elects the head on the
