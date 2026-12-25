@@ -542,4 +542,4 @@ language = "es"
 case = "r499_seafarers"
 statement = "(r499_normal r499_lastOld r499_seafarer).any (fun x => x.contains r499_eight) = true ∧ r499_normal r499_firstNew r499_seafarer = none"
 reason = "The case took a seafarer with a foreign shipowner to have the hours of the Ley 116 on 24 September 2026. Article 4 of that code governs the work with employers established in the country, and the mirror now holds Resolución 467/2019, which leaves the regime of work and rest of these seafarers to a procedure that it does not hold. So the cell now has a gap for them on that day too. The other half of the case, on 25 September 2026, still holds and is a case of the author's."
-pull_request = 0
+pull_request = 709
