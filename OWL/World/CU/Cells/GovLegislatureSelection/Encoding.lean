@@ -13,9 +13,12 @@ seats is undetermined.
 There is no upper chamber. Article 70 of the Constitution of 1976, as printed since 1992, and
 article 103 of the Constitution of 2019 make the Assembly the only body that makes laws.
 
-Three classes have branches of their own: an Assembly in which the municipal delegates have filled
-a vacant seat, the Assembly that was in office when Ley 72/1992 came into force, and the IX
-Legislatura once Ley 127/2019 has changed the count of the seats.
+Four classes have branches of their own: an Assembly in which the municipal delegates have filled a
+vacant seat; the Assembly that was in office when Ley 72/1992 came into force, whose deputies the
+municipal assemblies elected under Ley 37/1982; a later Assembly in which a municipal assembly has
+elected the successor of a deputy that it recalled, by article 159 of Ley 37/1982, which stayed in
+force until 22 September 1999; and the IX Legislatura once Ley 127/2019 has changed the count of the
+seats.
 -/
 
 namespace OWL.World.CU.Cells.GovLegislatureSelection
@@ -64,12 +67,53 @@ def et2 : Cite :=
       Ley, continuarán ejerciendo sus responsabilidades, hasta tanto tomen posesión los elegidos \
       para esos cargos en las primeras elecciones que se celebren." }
 
+/-- Ley 72/1992, fourth transitional provision: the chapters of Ley 37/1982 that stay in force. -/
+def et4 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/disposicion-transitoria-cuarta"
+    version := "1992-11-02", language := "es"
+    quote := "Se mantienen vigentes los Capítulos I, II, III, IV, V, VI y VII del Título VII que \
+      se refiere al modo de cesar en sus funciones los Diputados y Delegados, de la Ley no. 37, de \
+      15 de agosto de 1982" }
+
 /-- Ley 72/1992, sole final provision: the electoral law before it. -/
 def efinal : Cite :=
   { source := "CU", provision := "go-1992-ex9-ley-72/disposicion-final-unica"
     version := "1992-11-02", language := "es"
     quote := "Se deroga la Ley No. 37 de 15 de agosto de 1982, con excepción de los Capítulos I, \
       II, III, IV, V, VI y VII del Título VII" }
+
+/-- Ley 37/1982, article 11: the deputies counted by the inhabitants of each municipality, in the
+law under which those in office on 2 November 1992 were elected. -/
+def p11 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-11", version := "1982-09-18"
+    language := "es"
+    quote := "Los Diputados a la Asamblea Nacional del Poder Popular se eligen a razón de uno por \
+      cada veinte mil (20 000) habitantes o fracción mayor de diez mil (10 000). En caso que el \
+      número de habitantes de un municipio sea inferior a veinte mil (20 000), se elige un \
+      Diputado." }
+
+/-- Ley 37/1982, article 120: the municipal assembly elects the deputies. -/
+def p120 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-120", version := "1982-09-18"
+    language := "es"
+    quote := "se reúne la Asamblea Municipal para elegir a los Diputados a la Asamblea Nacional" }
+
+/-- Ley 37/1982, article 134, which Ley 72/1992 keeps in force: the municipal assemblies that
+elected the deputies are the ones that may recall them. -/
+def p134 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-134", version := "1982-09-18"
+    language := "es"
+    quote := "Los delegados a las Asambleas Provinciales y los Diputados a la Asamblea Nacional \
+      del Poder Popular sólo pueden ser revocados por las Asambleas Municipales que los \
+      eligieron." }
+
+/-- Ley 37/1982, article 159, which Ley 72/1992 keeps in force: the municipal assembly that recalls
+a deputy elects another. -/
+def p159 : Cite :=
+  { source := "CU", provision := "go-1982-ex42-ley-37/articulo-159", version := "1982-09-18"
+    language := "es"
+    quote := "De revocarse al Diputado en la Asamblea Municipal, ésta elige un nuevo Diputado a la \
+      Asamblea Nacional." }
 
 /-- Constitution of 1976, article 70 of the print since 1992: the Assembly alone has the power to
 make laws. -/
@@ -190,14 +234,19 @@ def l232 : Cite :=
       correspondiente, constituidos en Colegio Electoral, elijan a otro diputado para cubrir el \
       cargo" }
 
-/-- The law under which the deputies in office on 2 November 1992 were elected. -/
-def earlier : Blocker :=
-  .gap "the Ley No. 37 of 15 August 1982, 'Ley Electoral', which the sole final provision of Ley \
-    72/1992 repeals but for seven chapters of its Title VII, and the wording before 13 July 1992 \
-    of the article of the Constitution of 24 February 1976 on who makes up the Asamblea Nacional \
-    del Poder Popular, article 71 as printed since that day, so far as each was in force when the \
-    deputies in office on 2 November 1992 were elected, and which the text mirror does not hold: \
-    who elected those deputies, and how many they were"
+/-- Under Ley 37/1982: which municipalities there were. -/
+def divisions1982 : Blocker :=
+  .gap "the Ley No. 1304 of 3 July 1976, on the political and administrative division, so far as \
+    it was in force when the deputies in office on 2 November 1992 were elected, on a day from 18 \
+    September 1982 to 1 November 1992 that no text read names, and which the text mirror does not \
+    hold: which municipalities there were, since article 11 of Ley 37/1982 counts the deputies \
+    municipality by municipality"
+
+/-- Under Ley 37/1982: the population of each municipality. -/
+def population1982 : Blocker :=
+  .fact "the number of inhabitants of each municipality when the deputies in office on 2 November \
+    1992 were elected, by which article 11 of Ley 37/1982 gives it one deputy for each 20,000 and \
+    one for a fraction above 10,000, and one where it has fewer than 20,000"
 
 /-- Under Ley 72/1992, before Ley 110/2010: which municipalities there were. -/
 def divisions : Blocker :=
@@ -250,6 +299,25 @@ def filled : Blocker :=
     the municipal delegates, constituted as an electoral college, fill, which are then not seats \
     that the voters filled"
 
+/-- How many seats have been filled since 2 November 1992 among the deputies then in office. -/
+def filled1992 : Blocker :=
+  .fact "how many seats of the deputies in office on 2 November 1992 the Consejo de Estado has \
+    since had the municipal assemblies, constituted as an electoral college, fill under article \
+    153 of Ley 72/1992, which are then not seats that they filled under Ley 37/1982"
+
+/-- Whether a municipal assembly could itself elect the successor of a deputy it recalled, once the
+voters elected the deputies. -/
+def successor : Blocker :=
+  .human p159 "ésta elige un nuevo Diputado a la Asamblea Nacional"
+    "Whether a municipal assembly may itself elect the successor of a deputy that it recalls, once \
+      the voters elect the deputies. Article 159 of Ley 37/1982, which the fourth transitional \
+      provision of Ley 72/1992 keeps in force, says that it elects a new one, which can be read \
+      to add a seat that the municipal assembly fills on its own. Articles 134, 158 and 159 speak \
+      of the municipal assembly that elected the deputy, article 14 of Ley 72/1992 has the voters \
+      elect them, and its article 153 has the municipal assembly fill a vacant seat as an \
+      electoral college, if the Consejo de Estado so decides, which can be read to leave no other \
+      way."
+
 /-- No second chamber, under the Constitution of 1976. -/
 def single1992 : Outcome (List Seats) :=
   .notApplicable "The Asamblea Nacional del Poder Popular is the only body with legislative power, \
@@ -259,6 +327,18 @@ def single1992 : Outcome (List Seats) :=
 def single : Outcome (List Seats) :=
   .notApplicable "The Asamblea Nacional del Poder Popular is the only body with legislative power, \
     and has a single chamber, made up of deputies." [c103, c104]
+
+/-- Every deputy elected by the municipal assemblies, counted by Ley 37/1982. -/
+def assemblies1982 : List Seats :=
+  [{ seats := .undetermined [divisions1982, population1982]
+     selection := .indirect (.other "Asamblea Municipal") }]
+
+/-- The deputies counted by Ley 37/1982, some of them elected since by the municipal assemblies as
+electoral colleges under Ley 72/1992. -/
+def mixed1982 : List Seats :=
+  [{ seats := .undetermined [divisions1982, population1982, filled1992]
+     selection := .indirect (.other "Asamblea Municipal") },
+    { seats := .undetermined [filled1992], selection := .indirect .electoralCollege }]
 
 /-- Every deputy elected by the voters, counted by Ley 72/1992 before Ley 110/2010. -/
 def voters1992 : List Seats :=
@@ -307,17 +387,35 @@ def since1992 : Rule Local Answer :=
             [k70, k71, e14, e14voters] }
     exceptions :=
       [{ name := "deputies-in-office"
-         summary := "The Assembly whose deputies were in office when Ley 72/1992 came into force."
-         basis := [et2, efinal, k70, k71]
+         summary := "The Assembly whose deputies were in office when Ley 72/1992 came into force, \
+           whom the municipal assemblies had elected under Ley 37/1982."
+         basis := [et2, efinal, p11, p120, p134, p159, k70, k71, k136, e153]
          applies := fun _ l => l.assembly == .sitting
-         outcome := fun _ _ =>
-           .determined { lower := .undetermined [earlier], upper := single1992 }
-             [et2, efinal, k70, k71] },
+         outcome := fun _ l =>
+           .determined
+             { lower :=
+                 if l.college then
+                   .determined mixed1982 [et2, efinal, p11, p120, p134, p159, k136, e153]
+                 else .determined assemblies1982 [et2, efinal, p11, p120, p134, p159]
+               upper := single1992 }
+             [et2, efinal, p11, p120, p134, p159, k70, k71, k136, e153] },
+        { name := "recalled-deputy"
+          summary := "An Assembly elected under Ley 72/1992 in which, by 22 September 1999, a \
+            municipal assembly recalled a deputy and elected another."
+          basis := [k70, k71, k136, e14, e14voters, e153, et4, p159]
+          applies := fun _ l => l.assembly == .recalled
+          outcome := fun _ l =>
+            .determined
+              { lower :=
+                  if l.college then .undetermined [successor, divisions, population, filled]
+                  else .undetermined [successor, divisions, population]
+                upper := single1992 }
+              [k70, k71, k136, e14, e14voters, e153, et4, p159] },
         { name := "vacant-seat"
           summary := "An Assembly in which the municipal assembly, constituted as an electoral \
             college, has filled a vacant seat."
           basis := [k70, k71, k136, e14, e14voters, e125, e153]
-          applies := fun _ l => l.college && l.assembly != .sitting
+          applies := fun _ l => l.college && l.assembly != .sitting && l.assembly != .recalled
           outcome := fun _ _ =>
             .determined
               { lower := .determined mixed1992 [k71, k136, e14, e14voters, e125, e153]
@@ -341,17 +439,36 @@ def since2010 : Rule Local Answer :=
             [k70, k71, e14, e14voters, n1, nt1] }
     exceptions :=
       [{ name := "deputies-in-office"
-         summary := "The Assembly whose deputies were in office when Ley 72/1992 came into force."
-         basis := [et2, efinal, k70, k71]
+         summary := "The Assembly whose deputies were in office when Ley 72/1992 came into force, \
+           whom the municipal assemblies had elected under Ley 37/1982."
+         basis := [et2, efinal, p11, p120, p134, p159, k70, k71, k136, e153]
          applies := fun _ l => l.assembly == .sitting
-         outcome := fun _ _ =>
-           .determined { lower := .undetermined [earlier], upper := single1992 }
-             [et2, efinal, k70, k71] },
+         outcome := fun _ l =>
+           .determined
+             { lower :=
+                 if l.college then
+                   .determined mixed1982 [et2, efinal, p11, p120, p134, p159, k136, e153]
+                 else .determined assemblies1982 [et2, efinal, p11, p120, p134, p159]
+               upper := single1992 }
+             [et2, efinal, p11, p120, p134, p159, k70, k71, k136, e153] },
+        { name := "recalled-deputy"
+          summary := "An Assembly elected under Ley 72/1992 in which, by 22 September 1999, a \
+            municipal assembly recalled a deputy and elected another."
+          basis := [k70, k71, k136, e14, e14voters, e153, et4, p159, n1, nt1]
+          applies := fun _ l => l.assembly == .recalled
+          outcome := fun _ l =>
+            .determined
+              { lower :=
+                  if l.college then
+                    .undetermined [successor, divisions2010, fullEffect, population, filled]
+                  else .undetermined [successor, divisions2010, fullEffect, population]
+                upper := single1992 }
+              [k70, k71, k136, e14, e14voters, e153, et4, p159, n1, nt1] },
         { name := "vacant-seat"
           summary := "An Assembly in which the municipal assembly, constituted as an electoral \
             college, has filled a vacant seat."
           basis := [k70, k71, k136, e14, e14voters, n1, nt1, e125, e153]
-          applies := fun _ l => l.college && l.assembly != .sitting
+          applies := fun _ l => l.college && l.assembly != .sitting && l.assembly != .recalled
           outcome := fun _ _ =>
             .determined
               { lower := .determined mixed2010 [k71, k136, e14, e14voters, n1, nt1, e125, e153]
@@ -403,15 +520,16 @@ def sinceLaw : Rule Local Answer :=
       [{ name := "ninth-legislature"
          summary := "The IX Legislatura, whose deputies were elected before Ley 127/2019 and \
            counted by the law before it."
-         basis := [c103, c104, special, c210, l232, n1, nt1]
+         basis := [c103, c104, special, c210, e14, e125, e153, l232, n1, nt1]
          applies := fun _ l => l.assembly == .ninth
          outcome := fun _ l =>
            .determined
              { lower :=
-                 if l.college then .determined mixed2010 [c104, special, c210, l232, n1, nt1]
-                 else .determined voters2010 [c104, special, n1, nt1]
+                 if l.college then
+                   .determined mixed2010 [c104, special, c210, e14, e125, e153, l232, n1, nt1]
+                 else .determined voters2010 [c104, special, e14, n1, nt1]
                upper := single }
-             [c103, c104, special, c210, l232, n1, nt1] },
+             [c103, c104, special, c210, e14, e125, e153, l232, n1, nt1] },
         { name := "vacant-seat"
           summary := "An Assembly in which the municipal delegates, constituted as an electoral \
             college, have filled a vacant seat."
