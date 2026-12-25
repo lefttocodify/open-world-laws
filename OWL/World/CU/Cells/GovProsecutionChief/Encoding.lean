@@ -532,13 +532,16 @@ def singleCase679 : Blocker :=
     case. Article 3.1 of the Reglamento of the Ley 160 has the Fiscal General receive and \
     carry out the President's indications, in accordance with the Constitution and the law, \
     and does not say what they may be about. On one reading they reach a particular case: the \
-    article sets no such limit, the body is subordinate to the President, and articles 31 and \
-    34 of the Ley 160 use the same words for the indications that the chief prosecutors of \
-    the provinces and municipalities receive from the Fiscal General. On the other they do \
+    article sets no such limit, the body is subordinate to the President, and article 34.1 of \
+    the Ley 160 uses the same words, \"recibe y cumple indicaciones\", for the chief \
+    prosecutors of the municipalities under their superiors in the body. On the other they do \
     not: article 157 of the Constitution and articles 2.1 and 10 d) of the Ley 160 give the \
     body functional independence, article 106 of the Ley No. 136/2020 lets the President only \
-    ask for action, and article 27 b) of the Reglamento ties the indications to the work \
-    goals of the body. No text held says that a prosecution may be ordered or stopped."
+    ask for action, article 31.1 of the Ley 160 has the chief prosecutors of the provinces \
+    carry out \"indicaciones directas\" of the Fiscal General, while article 3.1 of the \
+    Reglamento does not say \"directas\" of the President's, and article 27 b) of the \
+    Reglamento ties the indications to the work goals of the body. No text held says that a \
+    prosecution may be ordered or stopped."
 
 /-- The head and the instructions during an exceptional situation, under the Ley No. 83 alone. -/
 def situation : Blocker :=
