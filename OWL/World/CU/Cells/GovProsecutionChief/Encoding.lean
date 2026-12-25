@@ -14,8 +14,8 @@ President deals with the service. From 10 May 2023 the Ley 160/2022 replaces the
 Reglamento, and says nothing of instructions from outside. Its own Reglamento, the Decreto
 Presidencial 679/2023, is in force from 19 October 2023, and has the Fiscal General receive and
 carry out indications of the President of the Republic. Who gave general instructions before that
-day, whether instructions may concern one case, and what holds during an exceptional situation, are
-left to a person.
+day, whether the Assembly and the Consejo de Estado give them too, whether instructions may concern
+one case, and what holds during an exceptional situation, are left to a person.
 -/
 
 namespace OWL.World.CU.Cells.GovProsecutionChief
@@ -291,6 +291,32 @@ def n108 : Cite :=
     quote := "se considera aprobada la propuesta si obtiene el cincuenta (50) por ciento más uno \
       (1) de los votos válidos emitidos por los diputados presentes" }
 
+/-- Ley No. 131/2019, article 205: the Assembly controls whether the organs of the State carry out
+the indications given to them. -/
+def n205 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-205"
+    version := "2020-01-16", language := "es"
+    quote := "controlar el cumplimiento de las atribuciones de estos órganos, de las \
+      políticas públicas que les conciernen, así como de acuerdos e indicaciones que les \
+      hayan sido dadas por los órganos superiores del Estado" }
+
+/-- Ley No. 131/2019, article 226: the institutions with which the Assembly has relations. -/
+def n226 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-226"
+    version := "2020-01-16", language := "es"
+    quote := "La Asamblea Nacional desarrolla relaciones permanentes de trabajo, \
+      coordinación y cooperación, por medio de su presidente, con el presidente de la \
+      República, el Consejo de Ministros, los organismos de la Administración Central del \
+      Estado, otras instituciones estatales y los órganos locales del Poder Popular." }
+
+/-- Ley No. 131/2019, article 227 c): the Assembly gives those institutions indications, and
+controls whether they are carried out. -/
+def n227 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-227"
+    version := "2020-01-16", language := "es"
+    quote := "indicaciones y recomendaciones que les imparte y el control de su \
+      cumplimiento" }
+
 /-- Ley No. 131/2019, article 236.1: the Assembly and the Consejo de Estado cease their functions
 and the Consejo de Defensa Nacional takes them on. -/
 def n236 : Cite :=
@@ -300,6 +326,15 @@ def n236 : Cite :=
       funciones, al decretarse las situaciones excepcionales y de desastres, de conformidad con \
       lo previsto en la Constitución de la República y asume sus funciones el Consejo de Defensa \
       Nacional." }
+
+/-- Ley No. 131/2019, article 312: the relations of the Consejo de Estado follow those of the
+Assembly. -/
+def n312 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-312"
+    version := "2020-01-16", language := "es"
+    quote := "El Consejo de Estado desarrolla sus relaciones con las instituciones \
+      estatales y los órganos locales del Poder Popular conforme se establece para la \
+      Asamblea Nacional en esta ley." }
 
 /-- Ley No. 136/2020, article 24 f): the President of the Republic gives instructions. -/
 def p24 : Cite :=
@@ -371,6 +406,18 @@ def f72 : Cite :=
       Artículo 60, incisos c) y d), de esta Ley; e) pérdida de competencias para el desempeño; \
       f) pasar a desempeñar otras funciones; g) jubilación; y h) fallecimiento." }
 
+/-- Ley 160/2022, article 115.2: the relations of the body with the Assembly and the Consejo de
+Estado. -/
+def f115 : Cite :=
+  { source := "CU", provision := "goc-2023-56-o5/articulo-115"
+    version := "2023-05-10", language := "es"
+    quote := "Mantiene relaciones de trabajo con la Asamblea Nacional del Poder Popular, el \
+      Consejo de Estado, Consejo de Ministros, Primer Ministro, y los demás órganos y \
+      organismos del Estado, al igual que con otras organizaciones, instituciones y \
+      entidades nacionales, en el ámbito de sus respectivas funciones, de conformidad con \
+      lo establecido en la Constitución y en las leyes, para la consecución de objetivos \
+      comunes, con apego al principio de independencia funcional." }
+
 /-- Reglamento of the Ley 160/2022, article 3.1: the Fiscal General receives and carries out
 indications of the President of the Republic. -/
 def q3 : Cite :=
@@ -397,6 +444,15 @@ def q96 : Cite :=
     quote := "El Fiscal General de la República puede ser revocado en el cargo en cualquier \
       momento por la Asamblea Nacional del Poder Popular a propuesta del Presidente de la \
       República" }
+
+/-- Reglamento of the Ley 160/2022, article 208: the recommendations of the Assembly and the
+indications of the President of the Republic. -/
+def q208 : Cite :=
+  { source := "CU", provision := "goc-2023-871-o100/articulo-208"
+    version := "2023-10-19", language := "es"
+    quote := "El cumplimiento de las recomendaciones realizadas por la Asamblea Nacional \
+      del Poder Popular y las indicaciones del Presidente de la República en ocasión de la \
+      rendición de cuenta" }
 
 /-- The Constitution of 1976, which the mirror does not hold: a term of office. -/
 def constitution1976 : Blocker :=
@@ -480,13 +536,14 @@ def singleCaseSince1998 : Blocker :=
   .human m51 "sólo por indicación o con autorización del Consejo de Estado o de Ministros"
     "Whether instructions to the Fiscal General may concern a particular case, and from whom. \
     Article 2.2 of the Ley No. 83 sets no limit to the direct instructions of the Consejo de \
-    Estado, article 22 of its Reglamento has the work in criminal matters follow that council's \
-    instructions, and article 51 has the central bodies of the State checked only on the \
-    indication or with the authorization of the Consejo de Estado or the Consejo de Ministros. \
-    On one reading these reach a particular case, and article 51 lets either council order one \
-    check. On the other they do not: article 22 is about how the work is directed and \
-    controlled as a whole, article 51 sets a condition for checks of legality, which are not \
-    prosecutions, and no text says that a prosecution may be ordered or stopped."
+    Estado, article 22 of its Reglamento has the work in criminal matters follow that \
+    council's instructions, and article 51 has the central bodies of the State checked only \
+    on the indication or with the authorization of the Consejo de Estado or the Consejo de \
+    Ministros. On one reading these reach a particular case, and article 51 lets either \
+    council order one check. On the other they do not: article 22 is about how the work is \
+    directed and controlled as a whole, article 51 sets a condition for checks of legality, \
+    which are not prosecutions, and no text says that a prosecution may be ordered or stopped \
+    by an instruction."
 
 /-- Who instructs the Fiscal General, from the Constitution to the Ley No. 136/2020. -/
 def instruct2019 : Blocker :=
@@ -525,6 +582,67 @@ def instruct2023 : Blocker :=
     action, and the Ley 160 names no instructions from outside, while article 9 of the Ley \
     158/2022 has the Contralor General receive them from the President."
 
+/-- Whether the Assembly instructs the Fiscal General, from the Ley No. 131/2019 to the Ley
+160/2022. -/
+def assembly2020 : Blocker :=
+  .human n227 "indicaciones y recomendaciones que les imparte y el control de su cumplimiento"
+    "Whether the National Assembly may instruct the Fiscal General, and the Consejo de Estado \
+    by the same words. Article 227 c) of the Ley No. 131/2019 has the Assembly's relations \
+    with the institutions of article 226 run through indications and recommendations that it \
+    gives them, and the control of whether they are carried out, and article 312 has the \
+    Consejo de Estado's relations with the state institutions run in the same way. Article \
+    226 speaks of other state institutions and does not name the Fiscalía. On one reading the \
+    Fiscalía is one of them: it accounts to the Assembly under articles 182 and 184 of that \
+    law, and article 205 has the Assembly control whether the organs of the State carry out \
+    the indications that the higher organs gave them. On the other it is not: article 156 of \
+    the Constitution calls it an organ of the State, article 157 puts it under the President \
+    of the Republic, with functional independence, and article 226 speaks of work, \
+    coordination and cooperation. Nor does article 227 say whether an indication may concern \
+    a particular case."
+
+/-- The same, from the Ley 160/2022 to its Reglamento. -/
+def assembly2023 : Blocker :=
+  .human n227 "indicaciones y recomendaciones que les imparte y el control de su cumplimiento"
+    "Whether the National Assembly may instruct the Fiscal General, and the Consejo de Estado \
+    by the same words. Article 227 c) of the Ley No. 131/2019 has the Assembly's relations \
+    with the institutions of article 226 run through indications and recommendations that it \
+    gives them, and the control of whether they are carried out, and article 312 has the \
+    Consejo de Estado's relations with the state institutions run in the same way. Article \
+    226 speaks of other state institutions and does not name the Fiscalía. On one reading the \
+    Fiscalía is one of them: it accounts to the Assembly under articles 182 and 184 of that \
+    law, and article 205 has the Assembly control whether the organs of the State carry out \
+    the indications that the higher organs gave them. On the other it is not: article 156 of \
+    the Constitution calls it an organ of the State, article 157 puts it under the President \
+    of the Republic, with functional independence, and article 226 speaks of work, \
+    coordination and cooperation. Article 115.2 of the Ley 160 can be read either way: it \
+    gives the Fiscalía relations of work with both bodies, in accordance with the laws, and \
+    with functional independence. Nor does article 227 say whether an indication may concern \
+    a particular case."
+
+/-- Whether the Assembly instructs the Fiscal General beside the President of the Republic, since
+the Reglamento of the Ley 160/2022. -/
+def assembly679 : Blocker :=
+  .human n227 "indicaciones y recomendaciones que les imparte y el control de su cumplimiento"
+    "Whether the National Assembly may instruct the Fiscal General too, and the Consejo de \
+    Estado by the same words. On either reading the President of the Republic gives general \
+    instructions on an ordinary day, since article 3.1 of the Reglamento of the Ley 160 has \
+    the Fiscal General receive and carry out the President's indications: the open point is \
+    whether the President does so alone. Article 227 c) of the Ley No. 131/2019 has the \
+    Assembly's relations with the institutions of article 226 run through indications and \
+    recommendations that it gives them, and the control of whether they are carried out, and \
+    article 312 has the Consejo de Estado's relations with the state institutions run in the \
+    same way. Article 226 speaks of other state institutions and does not name the Fiscalía. \
+    On one reading the Fiscalía is one of them: it accounts to the Assembly under articles \
+    182 and 184 of that law, and article 205 has the Assembly control whether the organs of \
+    the State carry out the indications that the higher organs gave them. On the other it is \
+    not: article 156 of the Constitution calls it an organ of the State, article 157 puts it \
+    under the President of the Republic, with functional independence, article 226 speaks of \
+    work, coordination and cooperation, and articles 207.2 and 208 of the Reglamento speak of \
+    the Assembly's recommendations beside the President's indications. Article 115.2 of the \
+    Ley 160 can be read either way: it gives the Fiscalía relations of work with both bodies, \
+    in accordance with the laws, and with functional independence. Nor does article 227 say \
+    whether an indication may concern a particular case."
+
 /-- Whether instructions reach a particular case, since the Reglamento of the Ley 160/2022. -/
 def singleCase679 : Blocker :=
   .human q3 "recibe y cumple indicaciones del Presidente de la República"
@@ -541,7 +659,7 @@ def singleCase679 : Blocker :=
     carry out \"indicaciones directas\" of the Fiscal General, while article 3.1 of the \
     Reglamento does not say \"directas\" of the President's, and article 27 b) of the \
     Reglamento ties the indications to the work goals of the body. No text held says that a \
-    prosecution may be ordered or stopped."
+    prosecution may be ordered or stopped by an instruction."
 
 /-- The head and the instructions during an exceptional situation, under the Ley No. 83 alone. -/
 def situation : Blocker :=
@@ -762,33 +880,33 @@ def keptOn2019 : Exception Local Answer :=
 def keptOn2020 : Exception Local Answer :=
   { name := "kept-on-in-1998"
     summary := "The holder was in office on 1 January 1998 and stays in it."
-    basis := [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, l2,
-      l34, m17, m22, m51, l1special]
+    basis := [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108,
+      n205, n226, n227, n312, l2, l34, m17, m22, m51, l1special]
     searched := termSearches
     applies := fun _ l => !l.exceptional && l.keptOn
     outcome := fun _ _ =>
       .determined
         { appointment := kept2020
-          inCase := .undetermined [instruct2019, singleCaseSince1998]
-          general := .undetermined [instruct2019] }
-        [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, l2, l34,
-         m17, m22, m51, l1special] }
+          inCase := .undetermined [instruct2019, assembly2020, singleCaseSince1998]
+          general := .undetermined [instruct2019, assembly2020] }
+        [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, n205,
+         n226, n227, n312, l2, l34, m17, m22, m51, l1special] }
 
 /-- The same holder, since the Ley No. 136/2020. -/
 def keptOn2021 : Exception Local Answer :=
   { name := "kept-on-in-1998"
     summary := "The holder was in office on 1 January 1998 and stays in it."
     basis := [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108,
-      p24, p105, p106, l2, l34, m17, m22, m51, l1special]
+      n205, n226, n227, n312, p24, p105, p106, l2, l34, m17, m22, m51, l1special]
     searched := termSearches
     applies := fun _ l => !l.exceptional && l.keptOn
     outcome := fun _ _ =>
       .determined
         { appointment := kept2020
-          inCase := .undetermined [instruct2020, singleCaseSince1998]
-          general := .undetermined [instruct2020] }
-        [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, p24,
-         p105, p106, l2, l34, m17, m22, m51, l1special] }
+          inCase := .undetermined [instruct2020, assembly2020, singleCaseSince1998]
+          general := .undetermined [instruct2020, assembly2020] }
+        [c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n21, n22, n108, n205,
+         n226, n227, n312, p24, p105, p106, l2, l34, m17, m22, m51, l1special] }
 
 /-- An exceptional situation, under the Ley No. 83 alone. -/
 def exceptional1998 : Exception Local Answer :=
@@ -853,7 +971,7 @@ def exceptional2019 : Exception Local Answer :=
 def exceptional2020 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional or disaster situation lasts in the country."
-    basis := [c156, c157, c158, c218, n236, l2, l9, l34, d13]
+    basis := [c156, c157, c158, c218, n205, n226, n227, n312, n236, l2, l9, l34, d13]
     searched := termSearches
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
@@ -864,15 +982,16 @@ def exceptional2020 : Exception Local Answer :=
               confirm := .undetermined [situation2020, specialRules2019]
               term := .noRule termSearches [l34]
               remove := .undetermined [situation2020, specialRules2019] }
-          inCase := .undetermined [instruct2019, situation2020, specialRules2019]
-          general := .undetermined [instruct2019, situation2020, specialRules2019] }
-        [c156, c157, c158, c218, n236, l2, l9, l34, d13] }
+          inCase := .undetermined [instruct2019, assembly2020, situation2020, specialRules2019]
+          general := .undetermined [instruct2019, assembly2020, situation2020, specialRules2019] }
+        [c156, c157, c158, c218, n205, n226, n227, n312, n236, l2, l9, l34, d13] }
 
 /-- The same, since the Ley No. 136/2020. -/
 def exceptional2021 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional or disaster situation lasts in the country."
-    basis := [c156, c157, c158, c218, n236, p24, p105, p106, l2, l9, l34, d13]
+    basis := [c156, c157, c158, c218, n205, n226, n227, n312, n236, p24, p105, p106, l2, l9, l34,
+      d13]
     searched := termSearches
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
@@ -883,15 +1002,16 @@ def exceptional2021 : Exception Local Answer :=
               confirm := .undetermined [situation2020, specialRules2019]
               term := .noRule termSearches [l34]
               remove := .undetermined [situation2020, specialRules2019] }
-          inCase := .undetermined [instruct2020, situation2020, specialRules2019]
-          general := .undetermined [instruct2020, situation2020, specialRules2019] }
-        [c156, c157, c158, c218, n236, p24, p105, p106, l2, l9, l34, d13] }
+          inCase := .undetermined [instruct2020, assembly2020, situation2020, specialRules2019]
+          general := .undetermined [instruct2020, assembly2020, situation2020, specialRules2019] }
+        [c156, c157, c158, c218, n205, n226, n227, n312, n236, p24, p105, p106, l2, l9, l34, d13] }
 
 /-- The same, from the Ley 160/2022 to its Reglamento. -/
 def exceptional2023 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional or disaster situation lasts in the country."
-    basis := [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, d13]
+    basis := [c156, c157, c218, n205, n226, n227, n312, n236, p24, p105, p106, f2, f10, f15, f21,
+      f22, f72, f115, d13]
     searched := termSearches2023
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
@@ -902,15 +1022,17 @@ def exceptional2023 : Exception Local Answer :=
               confirm := .undetermined [situation2023, specialRules2019]
               term := .noRule termSearches2023 [f22, f72]
               remove := .undetermined [situation2023, specialRules2019] }
-          inCase := .undetermined [instruct2023, situation2023, specialRules2019]
-          general := .undetermined [instruct2023, situation2023, specialRules2019] }
-        [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, d13] }
+          inCase := .undetermined [instruct2023, assembly2023, situation2023, specialRules2019]
+          general := .undetermined [instruct2023, assembly2023, situation2023, specialRules2019] }
+        [c156, c157, c218, n205, n226, n227, n312, n236, p24, p105, p106, f2, f10, f15, f21, f22,
+         f72, f115, d13] }
 
 /-- The same, since the Reglamento of the Ley 160/2022. -/
 def exceptional679 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional or disaster situation lasts in the country."
-    basis := [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, q3, d13]
+    basis := [c156, c157, c218, n205, n226, n227, n312, n236, p24, p105, p106, f2, f10, f15, f21,
+      f22, f72, f115, q3, q208, d13]
     searched := termSearches679
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
@@ -921,9 +1043,10 @@ def exceptional679 : Exception Local Answer :=
               confirm := .undetermined [situation2023, specialRules2019]
               term := .noRule termSearches679 [f22, f72]
               remove := .undetermined [situation2023, specialRules2019] }
-          inCase := .undetermined [singleCase679, situation679, specialRules2019]
-          general := .undetermined [situation679, specialRules2019] }
-        [c156, c157, c218, n236, p24, p105, p106, f2, f10, f15, f21, f22, f72, q3, d13] }
+          inCase := .undetermined [singleCase679, assembly679, situation679, specialRules2019]
+          general := .undetermined [assembly679, situation679, specialRules2019] }
+        [c156, c157, c218, n205, n226, n227, n312, n236, p24, p105, p106, f2, f10, f15, f21, f22,
+         f72, f115, q3, q208, d13] }
 
 /-- From 1 January to 17 December 1998: the Ley No. 83 before its Reglamento. -/
 def underLaw83 : Rule Local Answer :=
@@ -990,15 +1113,15 @@ def underLaw131 : Rule Local Answer :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
         basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
-          n22, n108, l2, l34, m17, m22, m51]
+          n22, n108, n205, n226, n227, n312, l2, l34, m17, m22, m51]
         searched := termSearches
         outcome := fun _ _ =>
           .determined
             { appointment := elected2020
-              inCase := .undetermined [instruct2019, singleCaseSince1998]
-              general := .undetermined [instruct2019] }
+              inCase := .undetermined [instruct2019, assembly2020, singleCaseSince1998]
+              general := .undetermined [instruct2019, assembly2020] }
             [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
-             n108, l2, l34, m17, m22, m51] }
+             n108, n205, n226, n227, n312, l2, l34, m17, m22, m51] }
     exceptions := [exceptional2020, keptOn2020] }
 
 /-- From 24 December 2020 to 9 May 2023: with the Ley No. 136/2020. -/
@@ -1010,15 +1133,15 @@ def underLaw136 : Rule Local Answer :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
         basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
-          n22, n108, p24, p105, p106, l2, l34, m17, m22, m51]
+          n22, n108, n205, n226, n227, n312, p24, p105, p106, l2, l34, m17, m22, m51]
         searched := termSearches
         outcome := fun _ _ =>
           .determined
             { appointment := elected2020
-              inCase := .undetermined [instruct2020, singleCaseSince1998]
-              general := .undetermined [instruct2020] }
+              inCase := .undetermined [instruct2020, assembly2020, singleCaseSince1998]
+              general := .undetermined [instruct2020, assembly2020] }
             [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
-             n108, p24, p105, p106, l2, l34, m17, m22, m51] }
+             n108, n205, n226, n227, n312, p24, p105, p106, l2, l34, m17, m22, m51] }
     exceptions := [exceptional2021, keptOn2021] }
 
 /-- From 10 May to 18 October 2023: the Ley 160/2022, before its Reglamento. -/
@@ -1030,15 +1153,15 @@ def underLaw160 : Rule Local Answer :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
         basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
-          n22, n108, p24, p105, p106, f2, f10, f21, f22, f72]
+          n22, n108, n205, n226, n227, n312, p24, p105, p106, f2, f10, f21, f22, f72, f115]
         searched := termSearches2023
         outcome := fun _ _ =>
           .determined
             { appointment := elected2023
-              inCase := .undetermined [instruct2023]
-              general := .undetermined [instruct2023] }
+              inCase := .undetermined [instruct2023, assembly2023]
+              general := .undetermined [instruct2023, assembly2023] }
             [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
-             n108, p24, p105, p106, f2, f10, f21, f22, f72] }
+             n108, n205, n226, n227, n312, p24, p105, p106, f2, f10, f21, f22, f72, f115] }
     exceptions := [exceptional2023] }
 
 /-- From 19 October 2023: the Ley 160/2022 with its Reglamento. -/
@@ -1049,15 +1172,17 @@ def sinceReglamento679 : Rule Local Answer :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
         basis := [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21,
-          n22, n108, p24, p105, p106, f2, f10, f21, f22, f72, q3, q27, q96]
+          n22, n108, n205, n226, n227, n312, p24, p105, p106, f2, f10, f21, f22, f72, f115, q3,
+          q27, q96, q208]
         searched := termSearches679
         outcome := fun _ _ =>
           .determined
             { appointment := elected679
-              inCase := .undetermined [singleCase679]
-              general := .determined [.headOfState] [q3, q27, c125] }
+              inCase := .undetermined [singleCase679, assembly679]
+              general := .undetermined [assembly679] }
             [c109, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158, n18, n20, n21, n22,
-             n108, p24, p105, p106, f2, f10, f21, f22, f72, q3, q27, q96] }
+             n108, n205, n226, n227, n312, p24, p105, p106, f2, f10, f21, f22, f72, f115, q3, q27,
+             q96, q208] }
     exceptions := [exceptional679] }
 
 /-- Cuba's chief prosecutor cell. The standard question is about an ordinary day and a Fiscal
