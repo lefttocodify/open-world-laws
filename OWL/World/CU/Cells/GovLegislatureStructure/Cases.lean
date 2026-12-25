@@ -70,19 +70,19 @@ theorem a_single_chamber :
   and_intros <;> rfl
 
 /-- The number of deputies turns on which municipalities there are in the ten provinces that Ley
-110/2010 does not list, and on the inhabitants of every one, by article 14 of Ley 72/1992 until 12
-July 2019 and by article 21 of Ley 127/2019 from then on. Nothing in the standard answer is left to
-a person. -/
+110/2010 does not list, on whether its division is already fully in force, and on the
+inhabitants of every one, by article 14 of Ley 72/1992 until 12 July 2019 and by article 21 of
+Ley 127/2019 from then on. Nothing in the standard answer is left to a person. -/
 theorem the_seats_turn_on_the_municipalities :
     lowerSeats first { ninth := false, extended := false, vacancy := false } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     lowerSeats eve { ninth := false, extended := false, vacancy := false } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     lowerSeats law { ninth := false, extended := false, vacancy := false } =
-      some (.undetermined [municipalities, inhabitants]) ∧
-    blockersOf (cell.standard first).2 = [divisions, population] ∧
+      some (.undetermined [municipalities, fullEffect, inhabitants]) ∧
+    blockersOf (cell.standard first).2 = [divisions, fullEffect, population] ∧
     humanPoints (cell.standard first).2 = [] ∧
-    blockersOf (cell.standard day2026).2 = [municipalities, inhabitants] ∧
+    blockersOf (cell.standard day2026).2 = [municipalities, fullEffect, inhabitants] ∧
     humanPoints (cell.standard day2026).2 = [] := by
   and_intros <;> rfl
 
@@ -107,7 +107,7 @@ theorem the_ninth_legislature_before_ley_127 :
     lowerTerm first { ninth := true, extended := false, vacancy := false } =
       some (.determined { term := some { count := 5, unit := .year } } [c105, e11]) ∧
     lowerSeats first { ninth := true, extended := false, vacancy := false } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     (cell.fire eve { ninth := true, extended := false, vacancy := false }).1 =
       "asamblea-nacional" ∧
     lowerTerm eve { ninth := true, extended := false, vacancy := false } =
@@ -123,19 +123,19 @@ theorem the_ninth_legislature :
     lowerTerm law { ninth := true, extended := false, vacancy := false } =
       some (.determined { term := some { count := 5, unit := .year } } [sp1, r3]) ∧
     lowerSeats law { ninth := true, extended := false, vacancy := false } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     (cell.fire last { ninth := true, extended := false, vacancy := false }).1 =
       "ninth-legislature" ∧
     lowerTerm last { ninth := true, extended := false, vacancy := false } =
       some (.determined { term := some { count := 5, unit := .year } } [sp1, r3]) ∧
     lowerSeats last { ninth := true, extended := false, vacancy := false } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     (cell.fire rules { ninth := true, extended := false, vacancy := false }).1 =
       "ninth-legislature" ∧
     lowerTerm rules { ninth := true, extended := false, vacancy := false } =
       some (.determined { term := some { count := 5, unit := .year } } [sp1, n9, n9order]) ∧
     lowerSeats rules { ninth := true, extended := false, vacancy := false } =
-      some (.undetermined [divisions, population]) := by
+      some (.undetermined [divisions, fullEffect, population]) := by
   and_intros <;> rfl
 
 /-- An extended period lasts while the circumstances subsist, which is left to a person. -/
@@ -145,19 +145,19 @@ theorem an_extended_period :
     lowerTerm eve { ninth := false, extended := true, vacancy := false } =
       some (.undetermined [extension]) ∧
     lowerSeats eve { ninth := false, extended := true, vacancy := false } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     (cell.fire law { ninth := false, extended := true, vacancy := false }).1 =
       "extended-period" ∧
     lowerTerm law { ninth := false, extended := true, vacancy := false } =
       some (.undetermined [extension]) ∧
     lowerSeats law { ninth := false, extended := true, vacancy := false } =
-      some (.undetermined [municipalities, inhabitants]) ∧
+      some (.undetermined [municipalities, fullEffect, inhabitants]) ∧
     (cell.fire rules { ninth := false, extended := true, vacancy := false }).1 =
       "extended-period" ∧
     lowerTerm rules { ninth := false, extended := true, vacancy := false } =
       some (.undetermined [extension]) ∧
     lowerSeats rules { ninth := false, extended := true, vacancy := false } =
-      some (.undetermined [municipalities, inhabitants]) := by
+      some (.undetermined [municipalities, fullEffect, inhabitants]) := by
   and_intros <;> rfl
 
 /-- The laws say who elects a deputy to a vacant seat and not for how long, which is left to a
@@ -168,19 +168,19 @@ theorem a_vacant_seat :
     lowerTerm eve { ninth := false, extended := false, vacancy := true } =
       some (.undetermined [remainder1992]) ∧
     lowerSeats eve { ninth := false, extended := false, vacancy := true } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     (cell.fire law { ninth := false, extended := false, vacancy := true }).1 =
       "vacant-seat" ∧
     lowerTerm law { ninth := false, extended := false, vacancy := true } =
       some (.undetermined [remainder]) ∧
     lowerSeats law { ninth := false, extended := false, vacancy := true } =
-      some (.undetermined [municipalities, inhabitants]) ∧
+      some (.undetermined [municipalities, fullEffect, inhabitants]) ∧
     (cell.fire rules { ninth := false, extended := false, vacancy := true }).1 =
       "vacant-seat" ∧
     lowerTerm rules { ninth := false, extended := false, vacancy := true } =
       some (.undetermined [remainder2020]) ∧
     lowerSeats rules { ninth := false, extended := false, vacancy := true } =
-      some (.undetermined [municipalities, inhabitants]) := by
+      some (.undetermined [municipalities, fullEffect, inhabitants]) := by
   and_intros <;> rfl
 
 /-- A vacant seat in an extended period has that period's branch, and the blockers of both classes.
@@ -191,19 +191,19 @@ theorem a_vacant_seat_in_an_extended_period :
     lowerTerm eve { ninth := false, extended := true, vacancy := true } =
       some (.undetermined [extension, remainder1992]) ∧
     lowerSeats eve { ninth := false, extended := true, vacancy := true } =
-      some (.undetermined [divisions, population]) ∧
+      some (.undetermined [divisions, fullEffect, population]) ∧
     (cell.fire law { ninth := false, extended := true, vacancy := true }).1 =
       "extended-period" ∧
     lowerTerm law { ninth := false, extended := true, vacancy := true } =
       some (.undetermined [extension, remainder]) ∧
     lowerSeats law { ninth := false, extended := true, vacancy := true } =
-      some (.undetermined [municipalities, inhabitants]) ∧
+      some (.undetermined [municipalities, fullEffect, inhabitants]) ∧
     (cell.fire rules { ninth := false, extended := true, vacancy := true }).1 =
       "extended-period" ∧
     lowerTerm rules { ninth := false, extended := true, vacancy := true } =
       some (.undetermined [extension, remainder2020]) ∧
     lowerSeats rules { ninth := false, extended := true, vacancy := true } =
-      some (.undetermined [municipalities, inhabitants]) := by
+      some (.undetermined [municipalities, fullEffect, inhabitants]) := by
   and_intros <;> rfl
 
 /-- In the IX Legislatura the other classes keep their blockers: in their own branches until 12
