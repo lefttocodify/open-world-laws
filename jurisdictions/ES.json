@@ -59,6 +59,25 @@
         "withdrawn": 2,
         "unsure": 0
       }
+    },
+    {
+      "kind": "finding-check",
+      "publisher": null,
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "commit": "1e559ec5202fdb9236bc5a8bc4fc176845112e72",
+      "merged_at": "2026-12-25T00:24:07Z",
+      "agent": "Claude Code",
+      "model": "claude-opus-5-6",
+      "withdrawn": null,
+      "batch": {
+        "claim": 27,
+        "confirmed": 25,
+        "withdrawn": 0,
+        "unsure": 0
+      }
     }
   ]
 }
