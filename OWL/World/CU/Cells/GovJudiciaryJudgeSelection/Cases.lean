@@ -19,6 +19,18 @@ def lastWithoutRegulation : Date := { year := 1998, month := 2, day := 1 }
 /-- The first day of the Reglamento of the Ley No. 82/1997. -/
 def firstOfRegulation : Date := { year := 1998, month := 2, day := 2 }
 
+/-- The day before the Decreto-Ley No. 215 of 2000, on the military courts. -/
+def lastBefore215 : Date := { year := 2000, month := 12, day := 26 }
+
+/-- The first day of the Decreto-Ley No. 215 of 2000. -/
+def firstOf215 : Date := { year := 2000, month := 12, day := 27 }
+
+/-- The day before the Ley No. 97/2002, on the military courts. -/
+def lastOf215 : Date := { year := 2003, month := 5, day := 8 }
+
+/-- The first day of the Ley No. 97/2002. -/
+def firstOf97 : Date := { year := 2003, month := 5, day := 9 }
+
 /-- The day before the Constitution of 2019. -/
 def lastOf82Alone : Date := { year := 2019, month := 4, day := 9 }
 
@@ -482,10 +494,10 @@ theorem the_constitution_keeps_the_assemblies :
       "Presidente de la Asamblea Municipal del Poder Popular"), .elect (.other
       "Asamblea Provincial del Poder Popular")]) ∧
     (cell.standard lastOfAssemblies).2.value?.map (·.remove.value?) = some (some [.forCause
-      [.consultation (.other "Presidente del Tribunal Supremo Popular"), .decision (.other
-      "Asamblea Provincial del Poder Popular")], .forCause [.initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .decision (.other
-      "Asamblea Provincial del Poder Popular")]]) := by
+      [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote (.other
+      "Asamblea Provincial del Poder Popular") [overHalfOfCast] [overHalfOfAll]], .forCause
+      [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")], .vote (.other
+      "Asamblea Provincial del Poder Popular") [overHalfOfCast] [overHalfOfAll]]]) := by
   and_intros <;> rfl
 
 /-- The provincial assemblies still elect and revoke under the law on the election of governors and
@@ -779,24 +791,28 @@ theorem the_head_of_the_islands_court :
     (cell.fire firstOf140 islandHeadExceptional).1 = "exceptional-situation" := by
   and_intros <;> rfl
 
-/-- The Municipal Assembly decides by a simple majority of the votes, under the Constitution of 1976
-and that of 2019, and by the majority of the Ley No. 132/2019 from its first day. -/
+/-- The Municipal Assembly decides by more than half of the delegates present: by its Reglamento of
+1995 until 15 January 2020, and by the Ley No. 132/2019 from the next day. -/
 theorem how_the_island_votes_to_revoke :
+    (cell.fire firstOf82 island).2.value?.map (·.remove.value?) =
+      (cell.fire lastOf82Alone island).2.value?.map (·.remove.value?) ∧
+    (cell.fire firstOf97 island).2.value?.map (·.remove.value?) =
+      (cell.fire lastOf82Alone island).2.value?.map (·.remove.value?) ∧
     (cell.fire lastOf82Alone island).2.value?.map (·.remove.value?) = some (some [.forCause
       [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote (.other
-      "Asamblea Municipal del Poder Popular") [overHalfOfCast] [overHalfOfAll]], .forCause
+      "Asamblea Municipal del Poder Popular") [overHalfOfPresent] [overHalfOfAll]], .forCause
       [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")], .vote (.other
-      "Asamblea Municipal del Poder Popular") [overHalfOfCast] [overHalfOfAll]]]) ∧
+      "Asamblea Municipal del Poder Popular") [overHalfOfPresent] [overHalfOfAll]]]) ∧
     (cell.fire firstOfConstitution island).2.value?.map (·.remove.value?) = some (some [.forCause
       [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote (.other
-      "Asamblea Municipal del Poder Popular") [overHalfOfCast] [overHalfOfAll]], .forCause
+      "Asamblea Municipal del Poder Popular") [overHalfOfPresent] [overHalfOfAll]], .forCause
       [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")], .vote (.other
-      "Asamblea Municipal del Poder Popular") [overHalfOfCast] [overHalfOfAll]]]) ∧
+      "Asamblea Municipal del Poder Popular") [overHalfOfPresent] [overHalfOfAll]]]) ∧
     (cell.fire lastBefore131 island).2.value?.map (·.remove.value?) = some (some [.forCause
       [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote (.other
-      "Asamblea Municipal del Poder Popular") [overHalfOfCast] [overHalfOfAll]], .forCause
+      "Asamblea Municipal del Poder Popular") [overHalfOfPresent] [overHalfOfAll]], .forCause
       [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")], .vote (.other
-      "Asamblea Municipal del Poder Popular") [overHalfOfCast] [overHalfOfAll]]]) ∧
+      "Asamblea Municipal del Poder Popular") [overHalfOfPresent] [overHalfOfAll]]]) ∧
     (cell.fire firstOf131 island).2.value?.map (·.remove.value?) = some (some [.forCause
       [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote (.other
       "Asamblea Municipal del Poder Popular") [overHalfOfPresent] [overHalfOfAll]], .forCause
@@ -1236,12 +1252,119 @@ theorem how_the_military_vice_president_is_chosen :
       [approved, .consultation (.other "Comisión de Cuadros del Tribunal Supremo Popular"),
       .consultation .minister, .elect (.other
       "Consejo de Estado")]) ∧
-    (cell.fire day2026 militaryViceRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratificationSince2020]) ∧
+    (cell.fire day2026 militaryViceRecess).2.value?.map (·.confirm) = some ratified2020 ∧
     (cell.fire firstOfMilitaryLaw supremeVice).1 = "supreme-vice-president" ∧
     (cell.fire firstOfMilitaryLaw supremeVice).2.value?.map (·.appoint.value?) =
       (cell.fire firstOfRules supremeVice).2.value?.map (·.appoint.value?) ∧
     (cell.fire day2026 militaryViceExceptional).1 = "exceptional-situation" := by
+  and_intros <;> rfl
+
+/-- From 27 December 2000 to 8 May 2003 the part of the Minister of the armed forces in the election
+of the vice-president who heads the military courts is left to a person. The president of the
+Consejo de Estado proposes that vice-president, and the term and the removal are those of the
+others. -/
+theorem the_military_vice_president_under_the_decree_law_of_2000 :
+    (cell.fire lastBefore215 militaryVice).1 = "supreme-vice-president" ∧
+    (cell.fire lastBefore215 militaryVice).2 = (cell.fire lastBefore215 supremeVice).2 ∧
+    (cell.fire firstOf215 militaryVice).1 = "military-vice-president" ∧
+    (cell.fire firstOf215 militaryVice).2.value?.map (·.nominate.value?) = some (some (.only
+      [.actor .headOfState])) ∧
+    (cell.fire firstOf215 militaryVice).2.value?.map (·.appoint) = some (.undetermined
+      [militaryViceElection]) ∧
+    (cell.fire firstOf215 militaryVice).2.value?.map (·.confirm.value?) = some (some []) ∧
+    (cell.fire firstOf215 militaryVice).2.value?.map (·.term.value?) = some (some {}) ∧
+    (cell.fire firstOf215 militaryVice).2.value?.map (·.remove) = some (.undetermined
+      [councilRevokes]) ∧
+    (cell.fire firstOf215 militaryViceRecess).2.value?.map (·.appoint) = some (.undetermined
+      [militaryViceElection, councilElects]) ∧
+    (cell.fire firstOf215 militaryViceRecess).2.value?.map (·.confirm) = some (.undetermined
+      [councilReports]) ∧
+    (cell.fire lastOf215 militaryVice).1 = "military-vice-president" ∧
+    (cell.fire lastOf215 militaryVice).2 = (cell.fire firstOf215 militaryVice).2 ∧
+    (cell.fire lastOf215 militaryViceExceptional).1 = "exceptional-situation" ∧
+    (cell.fire firstOf97 militaryVice).1 = "supreme-vice-president" ∧
+    (cell.fire firstOf97 militaryVice).2 = (cell.fire firstOf97 supremeVice).2 := by
+  and_intros <;> rfl
+
+/-- That decree-law and the Ley No. 97 change no other answer: on their days each other judge has
+the answer of 9 April 2019. -/
+theorem the_other_judges_from_2000_to_2019 :
+    (cell.standard lastBefore215).1 = "municipal-judge" ∧
+    (cell.standard lastBefore215).2 = (cell.standard lastOf82Alone).2 ∧
+    (cell.fire lastBefore215 municipalDirect).1 = "without-competition" ∧
+    (cell.fire lastBefore215 municipalDirect).2 = (cell.fire lastOf82Alone municipalDirect).2 ∧
+    (cell.fire lastBefore215 provincial).1 = "provincial-judge" ∧
+    (cell.fire lastBefore215 provincial).2 = (cell.fire lastOf82Alone provincial).2 ∧
+    (cell.fire lastBefore215 provincialHead).1 = "provincial-head" ∧
+    (cell.fire lastBefore215 provincialHead).2 = (cell.fire lastOf82Alone provincialHead).2 ∧
+    (cell.fire lastBefore215 island).1 = "island-judge" ∧
+    (cell.fire lastBefore215 island).2 = (cell.fire lastOf82Alone island).2 ∧
+    (cell.fire lastBefore215 supreme).1 = "supreme-judge" ∧
+    (cell.fire lastBefore215 supreme).2 = (cell.fire lastOf82Alone supreme).2 ∧
+    (cell.fire lastBefore215 supremeVice).1 = "supreme-vice-president" ∧
+    (cell.fire lastBefore215 supremeVice).2 = (cell.fire lastOf82Alone supremeVice).2 ∧
+    (cell.fire lastBefore215 supremePresident).1 = "supreme-president" ∧
+    (cell.fire lastBefore215 supremePresident).2 = (cell.fire lastOf82Alone supremePresident).2 ∧
+    (cell.fire lastBefore215 municipalExceptional).1 = "exceptional-situation" ∧
+    (cell.fire lastBefore215 municipalExceptional).2 =
+      (cell.fire lastOf82Alone municipalExceptional).2 ∧
+    (cell.standard firstOf215).1 = "municipal-judge" ∧
+    (cell.standard firstOf215).2 = (cell.standard lastOf82Alone).2 ∧
+    (cell.fire firstOf215 municipalDirect).1 = "without-competition" ∧
+    (cell.fire firstOf215 municipalDirect).2 = (cell.fire lastOf82Alone municipalDirect).2 ∧
+    (cell.fire firstOf215 provincial).1 = "provincial-judge" ∧
+    (cell.fire firstOf215 provincial).2 = (cell.fire lastOf82Alone provincial).2 ∧
+    (cell.fire firstOf215 provincialHead).1 = "provincial-head" ∧
+    (cell.fire firstOf215 provincialHead).2 = (cell.fire lastOf82Alone provincialHead).2 ∧
+    (cell.fire firstOf215 island).1 = "island-judge" ∧
+    (cell.fire firstOf215 island).2 = (cell.fire lastOf82Alone island).2 ∧
+    (cell.fire firstOf215 supreme).1 = "supreme-judge" ∧
+    (cell.fire firstOf215 supreme).2 = (cell.fire lastOf82Alone supreme).2 ∧
+    (cell.fire firstOf215 supremeVice).1 = "supreme-vice-president" ∧
+    (cell.fire firstOf215 supremeVice).2 = (cell.fire lastOf82Alone supremeVice).2 ∧
+    (cell.fire firstOf215 supremePresident).1 = "supreme-president" ∧
+    (cell.fire firstOf215 supremePresident).2 = (cell.fire lastOf82Alone supremePresident).2 ∧
+    (cell.fire firstOf215 municipalExceptional).1 = "exceptional-situation" ∧
+    (cell.fire firstOf215 municipalExceptional).2 =
+      (cell.fire lastOf82Alone municipalExceptional).2 ∧
+    (cell.standard lastOf215).1 = "municipal-judge" ∧
+    (cell.standard lastOf215).2 = (cell.standard lastOf82Alone).2 ∧
+    (cell.fire lastOf215 municipalDirect).1 = "without-competition" ∧
+    (cell.fire lastOf215 municipalDirect).2 = (cell.fire lastOf82Alone municipalDirect).2 ∧
+    (cell.fire lastOf215 provincial).1 = "provincial-judge" ∧
+    (cell.fire lastOf215 provincial).2 = (cell.fire lastOf82Alone provincial).2 ∧
+    (cell.fire lastOf215 provincialHead).1 = "provincial-head" ∧
+    (cell.fire lastOf215 provincialHead).2 = (cell.fire lastOf82Alone provincialHead).2 ∧
+    (cell.fire lastOf215 island).1 = "island-judge" ∧
+    (cell.fire lastOf215 island).2 = (cell.fire lastOf82Alone island).2 ∧
+    (cell.fire lastOf215 supreme).1 = "supreme-judge" ∧
+    (cell.fire lastOf215 supreme).2 = (cell.fire lastOf82Alone supreme).2 ∧
+    (cell.fire lastOf215 supremeVice).1 = "supreme-vice-president" ∧
+    (cell.fire lastOf215 supremeVice).2 = (cell.fire lastOf82Alone supremeVice).2 ∧
+    (cell.fire lastOf215 supremePresident).1 = "supreme-president" ∧
+    (cell.fire lastOf215 supremePresident).2 = (cell.fire lastOf82Alone supremePresident).2 ∧
+    (cell.fire lastOf215 municipalExceptional).1 = "exceptional-situation" ∧
+    (cell.fire lastOf215 municipalExceptional).2 =
+      (cell.fire lastOf82Alone municipalExceptional).2 ∧
+    (cell.standard firstOf97).1 = "municipal-judge" ∧
+    (cell.standard firstOf97).2 = (cell.standard lastOf82Alone).2 ∧
+    (cell.fire firstOf97 municipalDirect).1 = "without-competition" ∧
+    (cell.fire firstOf97 municipalDirect).2 = (cell.fire lastOf82Alone municipalDirect).2 ∧
+    (cell.fire firstOf97 provincial).1 = "provincial-judge" ∧
+    (cell.fire firstOf97 provincial).2 = (cell.fire lastOf82Alone provincial).2 ∧
+    (cell.fire firstOf97 provincialHead).1 = "provincial-head" ∧
+    (cell.fire firstOf97 provincialHead).2 = (cell.fire lastOf82Alone provincialHead).2 ∧
+    (cell.fire firstOf97 island).1 = "island-judge" ∧
+    (cell.fire firstOf97 island).2 = (cell.fire lastOf82Alone island).2 ∧
+    (cell.fire firstOf97 supreme).1 = "supreme-judge" ∧
+    (cell.fire firstOf97 supreme).2 = (cell.fire lastOf82Alone supreme).2 ∧
+    (cell.fire firstOf97 supremeVice).1 = "supreme-vice-president" ∧
+    (cell.fire firstOf97 supremeVice).2 = (cell.fire lastOf82Alone supremeVice).2 ∧
+    (cell.fire firstOf97 supremePresident).1 = "supreme-president" ∧
+    (cell.fire firstOf97 supremePresident).2 = (cell.fire lastOf82Alone supremePresident).2 ∧
+    (cell.fire firstOf97 municipalExceptional).1 = "exceptional-situation" ∧
+    (cell.fire firstOf97 municipalExceptional).2 =
+      (cell.fire lastOf82Alone municipalExceptional).2 := by
   and_intros <;> rfl
 
 /-- The part of the ministry in the removal of that vice-president is left to a person until 12
@@ -1293,29 +1416,22 @@ theorem what_an_earlier_revocation_leaves_as_it_was :
     (cell.fire firstOfRules municipalExceptionalEarlier).1 = "exceptional-situation" := by
   and_intros <;> rfl
 
-/-- Whether the Assembly must ratify the judges of the Supreme Court whom the Consejo de Estado
-elects between sessions is left to a person from 10 April 2019. -/
-theorem ratification_between_sessions_is_left_to_a_person :
-    (cell.fire firstOfConstitution supremeRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratification]) ∧
-    (cell.fire firstOfConstitution supremeViceRecess).2.value?.map (·.confirm) = some
-      (.undetermined [ratification]) ∧
-    (cell.fire firstOf127 supremeRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratification]) ∧
-    (cell.fire firstOf127 supremeViceRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratification]) ∧
-    (cell.fire firstOf131 supremeRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratificationSince2020]) ∧
-    (cell.fire firstOf131 supremeViceRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratificationSince2020]) ∧
-    (cell.fire firstOfAgreement supremeRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratificationSince2020]) ∧
-    (cell.fire firstOfAgreement supremeViceRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratificationSince2020]) ∧
-    (cell.fire day2026 supremeRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratificationSince2020]) ∧
-    (cell.fire day2026 supremeViceRecess).2.value?.map (·.confirm) = some (.undetermined
-      [ratificationSince2020]) := by
+/-- From 10 April 2019 the Assembly ratifies, by a vote, the judges of the Supreme Court whom the
+Consejo de Estado elects between sessions. The majority is that of the votes cast, and from 16
+January 2020 that of the valid votes. -/
+theorem the_assembly_ratifies_what_the_council_elects :
+    ratified2019.value? = some [.vote .legislature [overHalfOfCast] [overHalfOfAll]] ∧
+    ratified2020.value? = some [.vote .legislature [overHalfOfValid] [overHalfOfAll]] ∧
+    (cell.fire firstOfConstitution supremeRecess).2.value?.map (·.confirm) = some ratified2019 ∧
+    (cell.fire firstOfConstitution supremeViceRecess).2.value?.map (·.confirm) = some ratified2019 ∧
+    (cell.fire firstOf127 supremeRecess).2.value?.map (·.confirm) = some ratified2019 ∧
+    (cell.fire firstOf127 supremeViceRecess).2.value?.map (·.confirm) = some ratified2019 ∧
+    (cell.fire firstOf131 supremeRecess).2.value?.map (·.confirm) = some ratified2020 ∧
+    (cell.fire firstOf131 supremeViceRecess).2.value?.map (·.confirm) = some ratified2020 ∧
+    (cell.fire firstOfAgreement supremeRecess).2.value?.map (·.confirm) = some ratified2020 ∧
+    (cell.fire firstOfAgreement supremeViceRecess).2.value?.map (·.confirm) = some ratified2020 ∧
+    (cell.fire day2026 supremeRecess).2.value?.map (·.confirm) = some ratified2020 ∧
+    (cell.fire day2026 supremeViceRecess).2.value?.map (·.confirm) = some ratified2020 := by
   and_intros <;> rfl
 
 /-- Until 9 April 2019, whether the Assembly had to approve an election by the Consejo de Estado is
@@ -1369,7 +1485,8 @@ theorem no_ratification_where_the_assembly_elects :
   and_intros <;> rfl
 
 /-- Until 9 April 2019 the Constitution of 1976 says how the Provincial Assembly votes. From the
-next day to 7 February 2020 no text held does. -/
+next day to 7 February 2020 the Reglamento of the provincial assemblies of 1995 does, with the same
+majority. -/
 theorem how_the_provincial_assembly_decides :
     (cell.standard lastOf82Alone).2.value?.map (·.remove.value?) = some (some [.forCause
       [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote (.other
@@ -1383,10 +1500,10 @@ theorem how_the_provincial_assembly_decides :
     (cell.fire lastOf82Alone provincialHead).2.value?.map (·.remove.value?) =
       (cell.standard lastOf82Alone).2.value?.map (·.remove.value?) ∧
     (cell.standard firstOfConstitution).2.value?.map (·.remove.value?) = some (some [.forCause
-      [.consultation (.other "Presidente del Tribunal Supremo Popular"), .decision (.other
-      "Asamblea Provincial del Poder Popular")], .forCause [.initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .decision (.other
-      "Asamblea Provincial del Poder Popular")]]) := by
+      [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote (.other
+      "Asamblea Provincial del Poder Popular") [overHalfOfCast] [overHalfOfAll]], .forCause
+      [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")], .vote (.other
+      "Asamblea Provincial del Poder Popular") [overHalfOfCast] [overHalfOfAll]]]) := by
   and_intros <;> rfl
 
 /-- During an exceptional situation who proposes, elects and removes judges is left to a person,
