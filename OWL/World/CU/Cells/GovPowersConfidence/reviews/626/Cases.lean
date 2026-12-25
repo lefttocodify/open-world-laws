@@ -38,11 +38,6 @@ def r626validQuorum : Step :=
   .vote .legislature [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
     [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]
 
-/-- The Constitution of 1976 is held from 13 July 1992. -/
-theorem r626_day_before_coverage :
-    (cell.standard { year := 1992, month := 7, day := 12 }).1 = "outside-coverage" := by
-  and_intros <;> rfl
-
 /-- Constitution of 1976, articles 73 o) and 97: the Council of Ministers answers to the Assembly,
 which revokes those it designates, so they leave office. -/
 theorem r626_follows_first_day :

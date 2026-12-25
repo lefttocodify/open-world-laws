@@ -10,6 +10,12 @@ namespace OWL.World.CU.Cells.GovPowersConfidence
 
 open OWL OWL.Topics.Gov.Powers.Confidence.V1
 
+/-- The first day of the Decreto-Ley No. 67. -/
+def firstOf67 : Date := { year := 1983, month := 4, day := 19 }
+
+/-- The day before the mirror's first wording of the Constitution of 1976. -/
+def lastBeforeReform : Date := { year := 1992, month := 7, day := 12 }
+
 /-- The first day on which the mirror holds the Constitution of 1976. -/
 def firstOf1976 : Date := { year := 1992, month := 7, day := 13 }
 
@@ -19,11 +25,23 @@ def lastBefore75 : Date := { year := 1995, month := 2, day := 23 }
 /-- The first day of the Ley No. 75. -/
 def firstOf75 : Date := { year := 1995, month := 2, day := 24 }
 
+/-- The day before the Reglamento of 1996. -/
+def lastBefore1996 : Date := { year := 1996, month := 12, day := 26 }
+
+/-- The first day of the Reglamento of 1996. -/
+def firstOf1996 : Date := { year := 1996, month := 12, day := 27 }
+
 /-- The day before the Ley No. 89. -/
 def lastBefore89 : Date := { year := 1999, month := 9, day := 22 }
 
 /-- The first day of the Ley No. 89. -/
 def firstOf89 : Date := { year := 1999, month := 9, day := 23 }
+
+/-- The day before the Decreto-Ley 272. -/
+def lastBefore272 : Date := { year := 2010, month := 8, day := 12 }
+
+/-- The first day of the Decreto-Ley 272. -/
+def firstOf272 : Date := { year := 2010, month := 8, day := 13 }
 
 /-- The day before the Constitution of 2019. -/
 def lastBeforeConstitution : Date := { year := 2019, month := 4, day := 9 }
@@ -120,58 +138,133 @@ theorem the_motion_cites_law_134 :
         [m65, m78, c128, c125, c109revoke, n21, n22, c110, n18, n108, c110quorum]) := by
   and_intros <;> rfl
 
-/-- Under the Constitution of 1976 a revoked Government leaves office, and who may propose to revoke
-it is left to a person, with a gap for the rules of the Assembly's sittings. -/
-theorem under_the_constitution_of_1976 :
-    (cell.standard firstOf1976).1 = "revocation" ∧
-    (cell.standard firstOf1976).2.value? =
+/-- Before the reform of 1992 the motion and what follows are gaps, for the Constitution of 1976 is
+not held as it then stood. An exceptional situation gives no other answer. -/
+theorem before_the_reform_of_1992 :
+    (cell.standard firstOf67).1 = "revocation" ∧
+    (cell.standard firstOf67).2.value? =
       some
-        { motion := .undetermined [movers, sessions1983]
-          follows := .determined .resign [e75revoke] } ∧
-    (cell.standard firstOf75).1 = "revocation" ∧
-    (cell.standard firstOf75).2.value?.map (·.follows.value?) = some (some .resign) ∧
-    (cell.standard firstOf75).2.value?.map (·.motion) =
-      some (.undetermined [movers, sessions1983]) := by
+        { motion := .undetermined [constitution1983, rules1982, sessions1983]
+          follows := .undetermined [constitution1983] } ∧
+    (cell.standard lastBeforeReform).1 = "revocation" ∧
+    (cell.standard lastBeforeReform).2.value? =
+      some
+        { motion := .undetermined [constitution1983, rules1982, sessions1983]
+          follows := .undetermined [constitution1983] } ∧
+    (cell.fire firstOf67 { exceptional := true }).1 = "revocation" ∧
+    (cell.fire firstOf67 { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined [constitution1983, rules1982, sessions1983]
+          follows := .undetermined [constitution1983] } := by
   and_intros <;> rfl
 
-/-- From 23 September 1999 the Ley No. 89 settles a part of who may propose, and not the whole. -/
-theorem law_89_settles_a_part :
+/-- Under the Constitution of 1976 a revoked Government leaves office, and who may propose to revoke
+it is left to a person, with gaps for the rules of the Assembly. -/
+theorem under_the_constitution_of_1976 :
+    (cell.standard firstOf1976).1 = "revocation" ∧
+    (cell.standard firstOf1976).2.value?.map (·.motion) =
+      some (.undetermined [movers, rules1982, sessions1983]) ∧
+    (cell.standard firstOf1976).2.value?.map (·.follows.value?) =
+      some (some .resign) ∧
+    (cell.standard firstOf75).1 = "revocation" ∧
+    (cell.standard firstOf75).2.value?.map (·.motion) =
+      some (.undetermined [movers, rules1982, sessions1983]) ∧
+    (cell.standard firstOf75).2.value?.map (·.follows.value?) =
+      some (some .resign) ∧
+    (cell.standard lastBefore1996).1 = "revocation" ∧
+    (cell.standard lastBefore1996).2.value?.map (·.motion) =
+      some (.undetermined [movers, rules1982, sessions1983]) ∧
+    (cell.standard lastBefore1996).2.value?.map (·.follows.value?) =
+      some (some .resign) := by
+  and_intros <;> rfl
+
+/-- From 27 December 1996 the Reglamento held is the one in force, and the older one is no gap. -/
+theorem the_reglamento_of_1996_ends_a_gap :
+    (cell.standard firstOf1996).1 = "revocation" ∧
+    (cell.standard firstOf1996).2.value?.map (·.motion) =
+      some (.undetermined [movers, sessions1983]) ∧
+    (cell.standard firstOf1996).2.value?.map (·.follows.value?) =
+      some (some .resign) ∧
+    (cell.standard lastBefore89).1 = "revocation" ∧
     (cell.standard lastBefore89).2.value?.map (·.motion) =
       some (.undetermined [movers, sessions1983]) ∧
+    (cell.standard lastBefore89).2.value?.map (·.follows.value?) =
+      some (some .resign) := by
+  and_intros <;> rfl
+
+/-- From 23 September 1999 the Ley No. 89 settles a part of who may propose, and not the whole. From
+13 August 2010 the Decreto-Ley 272 is in the place of the Decreto-Ley No. 67. -/
+theorem law_89_settles_a_part :
     (cell.standard firstOf89).1 = "revocation" ∧
     (cell.standard firstOf89).2.value?.map (·.motion) =
       some (.undetermined [movers1999, sessions1983]) ∧
-    (cell.standard firstOf89).2.value?.map (·.follows.value?) = some (some .resign) ∧
+    (cell.standard firstOf89).2.value?.map (·.follows.value?) =
+      some (some .resign) ∧
+    (cell.standard lastBefore272).1 = "revocation" ∧
+    (cell.standard lastBefore272).2.value?.map (·.motion) =
+      some (.undetermined [movers1999, sessions1983]) ∧
+    (cell.standard lastBefore272).2.value?.map (·.follows.value?) =
+      some (some .resign) ∧
+    (cell.standard firstOf272).1 = "revocation" ∧
+    (cell.standard firstOf272).2.value?.map (·.motion) =
+      some (.undetermined [movers2010, sessions1983]) ∧
+    (cell.standard firstOf272).2.value?.map (·.follows.value?) =
+      some (some .resign) ∧
     (cell.standard lastBeforeConstitution).1 = "revocation" ∧
-    (cell.standard lastBeforeConstitution).2.value? =
-      some
-        { motion := .undetermined [movers1999, sessions1983]
-          follows := .determined .resign [e75revoke] } := by
+    (cell.standard lastBeforeConstitution).2.value?.map (·.motion) =
+      some (.undetermined [movers2010, sessions1983]) ∧
+    (cell.standard lastBeforeConstitution).2.value?.map (·.follows.value?) =
+      some (some .resign) := by
   and_intros <;> rfl
 
-/-- The day before the mirror's first wording of the Constitution of 1976 is outside the cell. -/
+/-- The day before the Decreto-Ley No. 67 is outside the cell. -/
 theorem the_day_before_is_outside :
-    (cell.standard { year := 1992, month := 7, day := 12 }).1 = "outside-coverage" ∧
-    isPartial (cell.standard { year := 1992, month := 7, day := 12 }).2 = true := by
+    (cell.standard { year := 1983, month := 4, day := 18 }).1 = "outside-coverage" ∧
+    isPartial (cell.standard { year := 1983, month := 4, day := 18 }).2 = true := by
   and_intros <;> rfl
 
 /-- During a war or an emergency before the Ley No. 75, and during an exceptional situation under
 it, who may remove the Government is left to a person, with the gaps. -/
-theorem an_exceptional_situation_before_2019 :
+theorem an_exceptional_situation_before_1999 :
     (cell.fire lastBefore75 { exceptional := true }).1 = "exceptional-situation" ∧
     (cell.fire lastBefore75 { exceptional := true }).2.value? =
       some
-        { motion := .undetermined [situation1992, specialRules1992, movers, sessions1983]
+        { motion := .undetermined
+            [situation1992, specialRules1992, movers, rules1982, sessions1983]
           follows := .undetermined [situation1992, specialRules1992] } ∧
     (cell.fire firstOf75 { exceptional := true }).1 = "exceptional-situation" ∧
     (cell.fire firstOf75 { exceptional := true }).2.value? =
       some
-        { motion := .undetermined [situation, specialRules, movers, sessions1983]
+        { motion := .undetermined
+            [situation, specialRules, movers, rules1982, sessions1983]
+          follows := .undetermined [situation, specialRules] } ∧
+    (cell.fire firstOf1996 { exceptional := true }).1 = "exceptional-situation" ∧
+    (cell.fire firstOf1996 { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined
+            [situation, specialRules, movers, sessions1983]
+          follows := .undetermined [situation, specialRules] } := by
+  and_intros <;> rfl
+
+/-- The same under the Ley No. 89, until the Constitution of 2019. -/
+theorem an_exceptional_situation_before_2019 :
+    (cell.fire firstOf89 { exceptional := true }).1 = "exceptional-situation" ∧
+    (cell.fire firstOf89 { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined
+            [situation, specialRules, movers1999, sessions1983]
+          follows := .undetermined [situation, specialRules] } ∧
+    (cell.fire firstOf272 { exceptional := true }).1 = "exceptional-situation" ∧
+    (cell.fire firstOf272 { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined
+            [situation, specialRules, movers2010, sessions1983]
           follows := .undetermined [situation, specialRules] } ∧
     (cell.fire lastBeforeConstitution { exceptional := true }).1 = "exceptional-situation" ∧
     (cell.fire lastBeforeConstitution { exceptional := true }).2.value? =
       some
-        { motion := .undetermined [situation, specialRules, movers1999, sessions1983]
+        { motion := .undetermined
+            [situation, specialRules, movers2010, sessions1983]
           follows := .undetermined [situation, specialRules] } := by
   and_intros <;> rfl
 
