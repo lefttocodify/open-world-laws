@@ -70,3 +70,27 @@ provision = "goc-2022-919-o99/disposicion-final-trigesimosexta"
 version = "2022-09-27"
 found_by = "author"
 why = "It includes the partner in every norm that names the spouse, on which the partner's two years rest; the reading missed it."
+
+[[superseded]]
+case = "r486_day_before_coverage"
+statement = "(cell.standard { year := 2019, month := 4, day := 9 }).1 = \"outside-coverage\""
+reason = "The cell now starts on 13 July 1992, the first day on which the mirror holds article 30 of the Constitution of 1976. So 9 April 2019 is inside it."
+pull_request = 619
+
+[[superseded]]
+case = "r486_constitution_day_open"
+statement = "(cell.standard { year := 2019, month := 4, day := 10 }).2.isDetermined = false"
+reason = "The mirror now holds the Decreto 358 of 1944, whose article 8 a) asks for five years of continuous residence. So the answer is determined."
+pull_request = 619
+
+[[superseded]]
+case = "r486_last_day_before_ley_open"
+statement = "(cell.standard { year := 2026, month := 10, day := 31 }).2.isDetermined = false"
+reason = "The mirror now holds the Decreto 358 of 1944, in force until 31 October 2026, whose article 8 a) asks for five years of continuous residence. So the answer is determined."
+pull_request = 619
+
+[[superseded]]
+case = "r486_spouse_before_ley_open"
+statement = "(cell.fire { year := 2020, month := 6, day := 1 } { spouse := true, progenitor := false, partner := false, adopted := false, child := false, presidential := false }).2.isDetermined = false"
+reason = "The mirror now holds the Decreto 358 of 1944, whose article 8 b) asks two years after the marriage of the husband or wife of a Cuban. So the answer is determined."
+pull_request = 619

@@ -1,8 +1,10 @@
-# Cuba's residence for naturalisation cell. Constitution, article 35, and Ley 172/2024, articles 36 to 40.
+# Cuba's residence for naturalisation cell. Constitution of 1976, article 30, from the first day on
+# which the mirror holds it; Decreto 358 of 1944, articles 8 and 10; Constitution of 2019, article 35;
+# and Ley 172/2024, articles 36 to 40.
 schema = "cell-toml/1"
 id = "CU:civic.citizenship.naturalisation"
 topic = "civic.citizenship.naturalisation"
 topic_version = 1
-covers_from = "2019-04-10"
+covers_from = "1992-07-13"
 languages = ["es"]
 needs = []
