@@ -1,8 +1,8 @@
 # Cuba's structure of the legislature cell. The Constitution of 2019, articles 103, 104, 105, 166,
 # 209 and 210 and its first special provision; Ley 72/1992, the Ley Electoral before the present
 # one, articles 11, 14, 100, 125 and 153; the Assembly's rules of 1996, article 3; Ley 110/2010,
-# article 1, on how many municipalities there are; Ley 127/2019, the Ley Electoral, articles 12, 21,
-# 189, 211 and 232; and Ley 131/2019, articles 9 and 55.
+# article 1 and first transitional provision, on the municipalities; Ley 127/2019, the Ley Electoral,
+# articles 12, 21, 189, 211 and 232; and Ley 131/2019, articles 9 and 55.
 schema = "cell-toml/1"
 id = "CU:gov.legislature.structure"
 topic = "gov.legislature.structure"
