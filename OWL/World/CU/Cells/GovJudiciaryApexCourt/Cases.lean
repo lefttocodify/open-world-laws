@@ -131,6 +131,10 @@ def toVacancy : Local :=
 def heldOver : Local :=
   { elector := .assembly, lay := .heldOver, entry := .competition, began := .current }
 
+/-- The same, where that judge had been elected to a vacancy. -/
+def heldOverFromVacancy : Local :=
+  { elector := .assembly, lay := .heldOverVacancy, entry := .competition, began := .current }
+
 /-- An exceptional or disaster situation. -/
 def exceptionalDay : Local :=
   { elector := .exceptional, lay := .ordinary, entry := .competition, began := .current }
@@ -454,17 +458,20 @@ theorem who_proposed_on_the_first_day :
          some jointly]) := by
   and_intros <;> rfl
 
-/-- On its first day the Ley No. 82 has the Assembly elect every judge, after the court's Consejo de
-Gobierno approved the proposals for the professional judges. -/
+/-- On its first day the Ley No. 82 has the Assembly elect every judge. For the professional
+judges who sit the competition, who holds it waits for the regulation of the law before. -/
 theorem who_elected_on_the_first_day :
     stepsWith firstOf82 ordinaryDay =
       some (some
         [some [.elect .legislature],
          some [.elect .legislature],
-         some competitionSteps1998,
-         some jointSteps1998,
+         none,
+         none,
          some [.elect .legislature],
          some [.elect .legislature]]) ∧
+    (judges1998 ordinaryDay).appointment.appoint = .undetermined [regulationOf1990] ∧
+    (military1998 ordinaryDay).appointment.appoint = .undetermined [regulationOf1990] ∧
+    stepsWith lastWithoutRegulation ordinaryDay = stepsWith firstOf82 ordinaryDay ∧
     termsWith firstOf82 ordinaryDay =
       some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) := by
   and_intros <;> rfl
@@ -550,26 +557,83 @@ theorem a_vacancy_until_2021 :
     layTerm1998 .vacancy = .undetermined [remainder] := by
   and_intros <;> rfl
 
-/-- A lay judge elected under the law of 1990 serves out that mandate, whose length and proposal
-wait for that law. -/
+/-- A lay judge elected under the law of 1990 serves out a mandate of five years. The Minister of
+Justice proposed them, and for the Sala de lo Militar that Minister and the Minister of the armed
+forces together. -/
 theorem a_lay_judge_of_the_law_of_1990 :
     (cell.fire firstOf82 heldOver).1 = "lay-held-over" ∧
     termsWith firstOf82 heldOver =
-      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
+    (cell.fire firstOfRegulation heldOver).1 = "lay-held-over" ∧
+    termsWith firstOfRegulation heldOver =
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
     (cell.fire firstOf195 heldOver).1 = "lay-held-over" ∧
     termsWith firstOf195 heldOver =
-      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
+    (cell.fire firstOfMilitaryLaw heldOver).1 = "lay-held-over" ∧
+    termsWith firstOfMilitaryLaw heldOver =
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
     (cell.fire firstOfConstitution heldOver).1 = "lay-held-over" ∧
     termsWith firstOfConstitution heldOver =
-      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
     (cell.fire firstOf131 heldOver).1 = "lay-held-over" ∧
     termsWith firstOf131 heldOver =
-      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
     (cell.fire lastOf82 heldOver).1 = "lay-held-over" ∧
     termsWith lastOf82 heldOver =
+      some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
+    (lay1998 heldOver).appointment.nominate =
+      .determined (.only [.actor (.other "Ministro de Justicia")]) [s44lay] ∧
+    (militaryLay1998 heldOver).appointment.nominate = .determined ministersJointly [s44military] ∧
+    (lay2020 heldOver).appointment.nominate = (lay1998 heldOver).appointment.nominate := by
+  and_intros <;> rfl
+
+/-- A lay judge whom the law of 1990 had elected to a vacancy serves what was left of the mandate, a
+fact that the question does not give. -/
+theorem a_lay_judge_of_the_law_of_1990_from_a_vacancy :
+    (cell.fire firstOf82 heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith firstOf82 heldOverFromVacancy =
       some (some [some {}, some {}, some {}, some {}, none, none]) ∧
-    (lay1998 heldOver).appointment.nominate = .undetermined [lawOf1990] ∧
-    (militaryLay1998 heldOver).appointment.nominate = .undetermined [lawOf1990] := by
+    (cell.fire firstOfRegulation heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith firstOfRegulation heldOverFromVacancy =
+      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+    (cell.fire firstOf195 heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith firstOf195 heldOverFromVacancy =
+      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+    (cell.fire firstOfMilitaryLaw heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith firstOfMilitaryLaw heldOverFromVacancy =
+      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+    (cell.fire firstOfConstitution heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith firstOfConstitution heldOverFromVacancy =
+      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+    (cell.fire firstOf131 heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith firstOf131 heldOverFromVacancy =
+      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+    (cell.fire lastOf82 heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith lastOf82 heldOverFromVacancy =
+      some (some [some {}, some {}, some {}, some {}, none, none]) ∧
+    layTerm1998 .heldOverVacancy = .undetermined [remainderOf1990] ∧
+    (lay1998 heldOverFromVacancy).appointment.nominate =
+      (lay1998 heldOver).appointment.nominate ∧
+    (cell.fire firstOf140 heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith firstOf140 heldOverFromVacancy = termsWith firstOf140 heldOver ∧
+    (cell.fire day2026 heldOverFromVacancy).1 = "lay-held-over" ∧
+    termsWith day2026 heldOverFromVacancy = termsWith day2026 heldOver := by
+  and_intros <;> rfl
+
+/-- The Assembly had elected those lay judges, so between sessions from 10 April 2019 the Consejo de
+Estado elects the others and not them, and there is nothing to ratify. -/
+theorem a_lay_judge_of_the_law_of_1990_between_sessions :
+    (cell.fire firstOfConstitution heldOverBetweenSessions).1 = "elected-by-council" ∧
+    (layByCouncil2019 heldOverBetweenSessions).appointment.appoint =
+      .determined [.elect .legislature] [s44lay] ∧
+    (layByCouncil2019 heldOverBetweenSessions).appointment.confirm = .determined [] [s44lay] ∧
+    (militaryLayByCouncil2020 heldOverBetweenSessions).appointment.appoint =
+      .determined [.elect .legislature] [s44military] ∧
+    (militaryLayByCouncil2020 heldOverBetweenSessions).appointment.confirm =
+      .determined [] [s44military] ∧
+    (layByCouncil2020 heldOverBetweenSessions).appointment =
+      (lay2020 heldOver).appointment := by
   and_intros <;> rfl
 
 /-- The head of state proposes the court's President before and after 10 April 2019: the president
@@ -761,16 +825,9 @@ theorem an_exceptional_situation :
       some (.undetermined [situation2022, specialRules2019]) := by
   and_intros <;> rfl
 
-/-- From 1998 a professional judge enters by the competition, then the court's Consejo de Gobierno
-approves, the court's President proposes and the Assembly elects; the Sala de lo Militar has the
-same steps with a joint proposal. -/
+/-- From 1 to 18 January 2022 a professional judge enters by the competition, then the court's
+Consejo de Gobierno approves, the court's President proposes and the Assembly elects. -/
 theorem the_competition_and_the_steps_after_it :
-    competitionSteps1998 =
-      [.examination .judicialCouncil, .decision .judicialCouncil,
-       .initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
-       .elect .legislature] ∧
-    jointSteps1998 =
-      [.examination .judicialCouncil, .decision .judicialCouncil, jointMoves, .elect .legislature] ∧
     competitionSteps2022 =
       [examined, courtVote,
        .initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
@@ -853,10 +910,14 @@ stay as they are. -/
 theorem a_judge_of_a_lower_court_in_january_1998 :
     (cell.fire firstOf82 fromLowerCourt).1 = "sitting-judge" ∧
     routesWith firstOf82 fromLowerCourt = some (some (bench1998 fromLowerCourt)) ∧
-    (judges1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
-    (judges1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge] ∧
-    (military1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
-    (military1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge] ∧
+    (judges1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge,
+      regulationOf1990] ∧
+    (judges1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge,
+      regulationOf1990] ∧
+    (military1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge,
+      regulationOf1990] ∧
+    (military1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge,
+      regulationOf1990] ∧
     stepsWith firstOf82 fromLowerCourt =
       some (some
         [some [.elect .legislature], some [.elect .legislature], none, none,

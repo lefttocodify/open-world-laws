@@ -35,6 +35,10 @@ inductive Lay where
   provision), and since then under the Ley No. 82/1997 (Ley 140/2021, third transitional
   provision). -/
   | heldOver
+  /-- The same, by an election to a vacancy or to a new post under the Ley No. 70 of 1990, «sólo por
+  el término que reste del período del mandato» (article 47.2). From 1 January 2022 it has the
+  answer of the value before. -/
+  | heldOverVacancy
   deriving DecidableEq, Repr
 
 /-- How a professional judge, other than the court's President and Vice-Presidents, came to the

@@ -10,7 +10,8 @@ Vice-Presidents, and a commission the lay judges. The other professional judges 
 competition, which an examining board holds from 2 February 1998, and the court's President
 proposes them; the Sala de lo Militar has a joint proposal of its own. Whether a judge of a lower
 court must sit that competition too is left to a person in January 1998, before the Reglamento of
-that law settles it. The professional judges have no term, and the lay judges five years. From 10
+that law settles it. Who holds it in that month waits for the regulation of the law of 1990, which
+is not in the mirror. The professional judges have no term, and the lay judges five years. From 10
 April 2019 the Constitution gives the proposal of the court's President to the President of the
 Republic, and has the Consejo de Estado elect all the other judges between the Assembly's sessions;
 whether the Assembly must ratify those elections is left to a person. The Ley No. 131/2019 says by
@@ -291,6 +292,36 @@ def l2final : Cite :=
     version := "1998-01-01", language := "es"
     quote := "se mantienen en el ejercicio de sus funciones judiciales, por el término que les \
       resta por cumplir de ese mandato, según lo establecido al efecto por la precitada Ley" }
+
+/-- Ley No. 70/1990, article 44.3: who proposed and elected the lay judges of the court. -/
+def s44lay : Cite :=
+  { source := "CU", provision := "go-1990-exe25-ley-70/articulo-44"
+    version := "1991-01-01", language := "es"
+    quote := "los jueces legos del Tribunal Supremo Popular, son elegidos por la Asamblea \
+      Nacional del Poder Popular, a propuesta del Ministro de Justicia." }
+
+/-- Ley No. 70/1990, article 44.2: the same for the lay judges of the Sala de lo Militar. -/
+def s44military : Cite :=
+  { source := "CU", provision := "go-1990-exe25-ley-70/articulo-44"
+    version := "1991-01-01", language := "es"
+    quote := "los demás jueces profesionales y legos que deban integrarla, son elegidos por la \
+      Asamblea Nacional del Poder Popular, a propuesta de los Ministros de las Fuerzas \
+      Armadas Revolucionarias y de Justicia, conjuntamente" }
+
+/-- Ley No. 70/1990, article 47.1: the mandate of every judge. -/
+def s47 : Cite :=
+  { source := "CU", provision := "go-1990-exe25-ley-70/articulo-47"
+    version := "1991-01-01", language := "es"
+    quote := "Los jueces profesionales y legos de todos los Tribunales Populares son elegidos \
+      por un período de cinco años." }
+
+/-- Ley No. 70/1990, article 47.2: the mandate of a judge elected to a vacancy or to a new post. -/
+def s47rest : Cite :=
+  { source := "CU", provision := "go-1990-exe25-ley-70/articulo-47"
+    version := "1991-01-01", language := "es"
+    quote := "Las vacantes que ocurran dentro del término del mandato, así como la creación de \
+      nuevos cargos de jueces, son cubiertas sólo por el término que reste del período \
+      del mandato." }
 
 /-- Reglamento of the Ley No. 82, Acuerdo No. 46/1997, article 10: the Governing Council sits with
 all its members. -/
@@ -1184,12 +1215,20 @@ def remainder : Blocker :=
   .fact "how much of the five-year mandate was left when the lay judge was elected to the vacancy, \
     which is the whole term that article 52.4 of the Ley No. 82 gives"
 
-/-- The lay judges elected under the law before that of 1997, which the mirror does not hold. -/
-def lawOf1990 : Blocker :=
-  .gap "the Ley No. 70 of 12 July 1990, Ley de los Tribunales Populares, which the Ley No. 82 \
-    repeals: who proposed the lay judges elected under it, and how long the mandate was that the \
-    second final provision of the Ley No. 82 lets them serve out, and which the text mirror does \
-    not hold"
+/-- The term of a lay judge whom the law of 1990 had elected to a vacancy. -/
+def remainderOf1990 : Blocker :=
+  .fact "how much of the five-year mandate was left when the lay judge was elected to the vacancy \
+    or to the new post, which is the whole term that article 47.2 of the Ley No. 70/1990 gives"
+
+/-- The regulation of the law before that of 1997, still in force in January 1998. -/
+def regulationOf1990 : Blocker :=
+  .gap "the Reglamento of the Ley No. 70 of 12 July 1990, de los Tribunales Populares, which the \
+    text mirror does not hold. The first final provision of the Acuerdo No. 46/1997 repeals it \
+    from 2 February 1998, so it may say who held the competition for the professional judges \
+    from 1 January to 1 February 1998, in what it did not oppose the Ley No. 82. The other \
+    steps are not in doubt: the Consejo de Gobierno of the court calls the competition and \
+    approves the candidacy, the court's President proposes, for the Sala de lo Militar together \
+    with the Minister of the armed forces, and the National Assembly elects"
 
 /-- How a judge of the Sala de lo Militar is removed under the Ley No. 82. -/
 def militaryRemoval : Blocker :=
@@ -1502,16 +1541,6 @@ def jointMoves : Step :=
   .initiative [.actor (.other "Ministro de las Fuerzas Armadas Revolucionarias y Presidente del \
     Tribunal Supremo Popular, en propuesta conjunta")]
 
-/-- The steps from the competition to the election by the Assembly, under the Ley No. 82. -/
-def competitionSteps1998 : List Step :=
-  [.examination .judicialCouncil, .decision .judicialCouncil, chiefMoves,
-   .elect .legislature]
-
-/-- The same steps for the Sala de lo Militar, with the joint proposal and the Assembly. -/
-def jointSteps1998 : List Step :=
-  [.examination .judicialCouncil, .decision .judicialCouncil, jointMoves,
-   .elect .legislature]
-
 /-- The steps from the competition to the election by the Assembly, under the Ley No. 82 and its
 Reglamento. -/
 def competitionStepsRegulated : List Step :=
@@ -1543,29 +1572,45 @@ def competitionSteps2022ByCouncil : List Step :=
   [boardExamines, courtVote, chiefMoves,
    .elect (.other "Consejo de Estado")]
 
+/-- The Minister of Justice proposed the lay judges under the law of 1990. -/
+def ministerOfJustice : Nomination := .only [.actor (.other "Ministro de Justicia")]
+
+/-- That Minister and the Minister of the armed forces together proposed those of the Sala de lo
+Militar. -/
+def ministersJointly : Nomination :=
+  .only [.actor (.other "Ministros de las Fuerzas Armadas Revolucionarias y de Justicia, \
+    conjuntamente")]
+
 /-- The term of a lay judge under the Ley No. 82, by how the seat came to be filled. -/
 def layTerm1998 : Lay → Outcome Tenure
   | .ordinary => .determined { term := some { count := 5, unit := .year } } [l52lay]
   | .vacancy => .undetermined [remainder]
-  | .heldOver => .undetermined [lawOf1990]
+  | .heldOver => .determined { term := some { count := 5, unit := .year } } [l2final, s47]
+  | .heldOverVacancy => .undetermined [remainderOf1990]
 
 /-- Who proposed a lay judge under the Ley No. 82, by how the seat came to be filled. -/
 def layProposer1998 : Lay → Outcome Nomination
   | .ordinary => .determined commission [l49]
   | .vacancy => .determined commission [l49]
-  | .heldOver => .undetermined [lawOf1990]
+  | .heldOver => .determined ministerOfJustice [s44lay]
+  | .heldOverVacancy => .determined ministerOfJustice [s44lay]
 
 /-- The same, for a lay judge of the Sala de lo Militar. -/
 def militaryLayProposer1998 : Lay → Outcome Nomination
   | .ordinary => .determined jointly [l45military, l20]
   | .vacancy => .determined jointly [l45military, l20]
-  | .heldOver => .undetermined [lawOf1990]
+  | .heldOver => .determined ministersJointly [s44military]
+  | .heldOverVacancy => .determined ministersJointly [s44military]
 
 /-- The term of a lay judge under the Ley 140/2021, by how the seat came to be filled. -/
 def layTerm2022 : Lay → Outcome Tenure
   | .ordinary => .determined { term := some { count := 5, unit := .year } } [t127]
   | .vacancy => .determined { term := some { count := 5, unit := .year } } [t127]
   | .heldOver => .undetermined
+      [.fact "the day on which the lay judges who replace those in office on 1 January 2022 are \
+        elected, until which the third transitional provision of the Ley 140/2021 prolongs their \
+        mandates"]
+  | .heldOverVacancy => .undetermined
       [.fact "the day on which the lay judges who replace those in office on 1 January 2022 are \
         elected, until which the third transitional provision of the Ley 140/2021 prolongs their \
         mandates"]
@@ -1599,16 +1644,16 @@ def judges1998 : Local → Route :=
                 .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
                 [l42direct, l45judges, l48, l20]
               else if l.entry == .sitting then
-                .undetermined [sittingJudge]
+                .undetermined [sittingJudge, regulationOf1990]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
                 [l42direct, l45judges, l48, k75, l19approves, l20]
               else if l.entry == .sitting then
-                .undetermined [sittingJudge]
+                .undetermined [sittingJudge, regulationOf1990]
               else
-                .determined competitionSteps1998 [l42, l45judges, k75, l19approves, l20]
+                .undetermined [regulationOf1990]
           confirm := .determined [] [l45judges]
           term := .determined {} [l52]
           remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
@@ -1622,17 +1667,16 @@ def military1998 : Local → Route :=
         { nominate := if l.entry == .direct then
                 .determined jointly [l42direct, l45military, l48, l20]
               else if l.entry == .sitting then
-                .undetermined [sittingJudge]
+                .undetermined [sittingJudge, regulationOf1990]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
                 [l42direct, l45judges, l45military, l48, k75, l19approves, l20]
               else if l.entry == .sitting then
-                .undetermined [sittingJudge]
+                .undetermined [sittingJudge, regulationOf1990]
               else
-                .determined jointSteps1998
-                [l42, l45judges, l45military, k75, l19approves, l20]
+                .undetermined [regulationOf1990]
           confirm := .determined [] [l45military]
           term := .determined {} [l52]
           remove := .undetermined [militaryRemoval, militaryLaw] } }
@@ -1706,8 +1750,14 @@ def lay1998 : Local → Route :=
     { seats := .undetermined [layNumber]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l49, k75]
-          confirm := .determined [] [l49]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44lay]
+              else
+                .determined [.elect .legislature] [l49, k75]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44lay]
+              else
+                .determined [] [l49]
           term := layTerm1998 l.lay
           remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
 
@@ -1717,8 +1767,14 @@ def militaryLay1998 : Local → Route :=
     { seats := .undetermined [layNumber]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l45judges, l45military, k75]
-          confirm := .determined [] [l45military]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44military]
+              else
+                .determined [.elect .legislature] [l45judges, l45military, k75]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44military]
+              else
+                .determined [] [l45military]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval, militaryLaw] } }
 
@@ -1728,8 +1784,14 @@ def lay1999 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l49, k75]
-          confirm := .determined [] [l49]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44lay]
+              else
+                .determined [.elect .legislature] [l49, k75]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44lay]
+              else
+                .determined [] [l49]
           term := layTerm1998 l.lay
           remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
 
@@ -1739,8 +1801,14 @@ def militaryLay1999 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l45judges, l45military, k75]
-          confirm := .determined [] [l45military]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44military]
+              else
+                .determined [.elect .legislature] [l45judges, l45military, k75]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44military]
+              else
+                .determined [] [l45military]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval, militaryLaw] } }
 
@@ -1752,8 +1820,14 @@ def militaryLay2003 : Local → Route :=
         [m12]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l45judges, l45military, k75]
-          confirm := .determined [] [l45military]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44military]
+              else
+                .determined [.elect .legislature] [l45judges, l45military, k75]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44military]
+              else
+                .determined [] [l45military]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval2003, militaryRules] } }
 
@@ -1830,8 +1904,14 @@ def lay2019 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [c109judges, c149]
-          confirm := .determined [] [c149]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44lay]
+              else
+                .determined [.elect .legislature] [c109judges, c149]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44lay]
+              else
+                .determined [] [c149]
           term := layTerm1998 l.lay
           remove := .determined removals2019
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, c110, c110quorum] } }
@@ -1845,8 +1925,14 @@ def militaryLay2019 : Local → Route :=
         [m12]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [c109judges, c149]
-          confirm := .determined [] [c149]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44military]
+              else
+                .determined [.elect .legislature] [c109judges, c149]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44military]
+              else
+                .determined [] [c149]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval2003, militaryRules] } }
 
@@ -1911,8 +1997,14 @@ def layByCouncil2019 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149]
-          confirm := .undetermined [ratification]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44lay]
+              else
+                .determined [.elect (.other "Consejo de Estado")] [c122, c149]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44lay]
+              else
+                .undetermined [ratification]
           term := layTerm1998 l.lay
           remove := .determined removals2019
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, c110, c110quorum] } }
@@ -1926,8 +2018,14 @@ def militaryLayByCouncil2019 : Local → Route :=
         [m12]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149]
-          confirm := .undetermined [ratification]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44military]
+              else
+                .determined [.elect (.other "Consejo de Estado")] [c122, c149]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44military]
+              else
+                .undetermined [ratification]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval2003, militaryRules] } }
 
@@ -2006,8 +2104,14 @@ def lay2020 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [c109judges, c149, n22]
-          confirm := .determined [] [c149]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44lay]
+              else
+                .determined [.elect .legislature] [c109judges, c149, n22]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44lay]
+              else
+                .determined [] [c149]
           term := layTerm1998 l.lay
           remove := .determined removals2020
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, n308, n262, n21, n22,
@@ -2022,8 +2126,14 @@ def militaryLay2020 : Local → Route :=
         [m12]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [c109judges, c149, n22]
-          confirm := .determined [] [c149]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44military]
+              else
+                .determined [.elect .legislature] [c109judges, c149, n22]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44military]
+              else
+                .determined [] [c149]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval2003, militaryRules] } }
 
@@ -2091,8 +2201,14 @@ def layByCouncil2020 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149, n308]
-          confirm := .undetermined [ratificationSince2020]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44lay]
+              else
+                .determined [.elect (.other "Consejo de Estado")] [c122, c149, n308]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44lay]
+              else
+                .undetermined [ratificationSince2020]
           term := layTerm1998 l.lay
           remove := .determined removals2020
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, n308, n262, n21, n22,
@@ -2107,8 +2223,14 @@ def militaryLayByCouncil2020 : Local → Route :=
         [m12]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149, n308]
-          confirm := .undetermined [ratificationSince2020]
+          appoint := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [.elect .legislature] [s44military]
+              else
+                .determined [.elect (.other "Consejo de Estado")] [c122, c149, n308]
+          confirm := if l.lay == .heldOver || l.lay == .heldOverVacancy then
+                .determined [] [s44military]
+              else
+                .undetermined [ratificationSince2020]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval2003, militaryRules] } }
 
@@ -2486,6 +2608,10 @@ def militaryLayTerm : Lay → Outcome Tenure
   | .ordinary => .determined { term := some { count := 5, unit := .year } } [b105]
   | .vacancy => .determined { term := some { count := 5, unit := .year } } [b105]
   | .heldOver => .undetermined
+      [.fact "the day on which the lay judges who replace those in office on 1 February 2022 are \
+        elected, until which the third transitional provision of the Ley No. 146/2021 prolongs \
+        their mandates"]
+  | .heldOverVacancy => .undetermined
       [.fact "the day on which the lay judges who replace those in office on 1 February 2022 are \
         elected, until which the third transitional provision of the Ley No. 146/2021 prolongs \
         their mandates"]
@@ -2874,18 +3000,22 @@ def vacancyRegulated : Exception Local Answer :=
 def heldOver1998 : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
-    basis := [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
+    basis := [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+    l49, l52, l52lay, l67causes, l67,
        r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
        k126]
-    applies := fun _ l => l.lay == .heldOver && !(l.elector == .exceptional)
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && !(l.elector == .exceptional)
       && l.entry == .competition
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1998 l)
-            [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
+            [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+            l49, l52, l52lay, l67causes, l67,
              r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
              k75, k126] }
-        [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
+        [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military, l49,
+        l52, l52lay, l67causes, l67, r47,
          r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
          k126] }
 
@@ -2893,18 +3023,22 @@ def heldOver1998 : Exception Local Answer :=
 def heldOverRegulated : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
-    basis := [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
+    basis := [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+    l49, l52, l52lay, l67causes, l67,
        r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
        k126, w10, w11, w93, w98, w104]
-    applies := fun _ l => l.lay == .heldOver && !(l.elector == .exceptional)
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && !(l.elector == .exceptional)
       && !(l.entry == .direct)
     outcome := fun _ l =>
       .determined
         { routes := .determined (benchRegulated l)
-            [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
+            [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+            l49, l52, l52lay, l67causes, l67, r47,
              r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
              k126, w10, w11, w93, w98, w104] }
-        [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
+        [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military, l49,
+        l52, l52lay, l67causes, l67, r47,
          r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75, k126,
          w10, w11, w93, w98, w104] }
 
@@ -2950,18 +3084,22 @@ def vacancy2003 : Exception Local Answer :=
 def heldOver1999 : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
-    basis := [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
+    basis := [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+    l49, l52, l52lay, l67causes, l67,
        r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23,
        k74, k75, k126, w10, w11, w93, w98, w104]
-    applies := fun _ l => l.lay == .heldOver && !(l.elector == .exceptional)
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && !(l.elector == .exceptional)
       && !(l.entry == .direct)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1999 l)
-            [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
+            [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+            l49, l52, l52lay, l67causes, l67, r47,
              r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23,
              k74, k75, k126, w10, w11, w93, w98, w104] }
-        [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
+        [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military, l49,
+        l52, l52lay, l67causes, l67, r47,
          r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23, k74,
          k75, k126, w10, w11, w93, w98, w104] }
 
@@ -2969,18 +3107,22 @@ def heldOver1999 : Exception Local Answer :=
 def heldOver2003 : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
-    basis := [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
+    basis := [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+    l49, l52, l52lay, l67causes, l67,
        r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23,
        k74, k75, k126, w10, w11, w93, w98, m12, w104]
-    applies := fun _ l => l.lay == .heldOver && !(l.elector == .exceptional)
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && !(l.elector == .exceptional)
       && !(l.entry == .direct)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench2003 l)
-            [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
+            [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
+            l49, l52, l52lay, l67causes, l67, r47,
              r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23,
              k74, k75, k126, w10, w11, w93, w98, m12, w104] }
-        [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
+        [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military, l49,
+        l52, l52lay, l67causes, l67, r47,
          r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23, k74,
          k75, k126, w10, w11, w93, w98, m12, w104] }
 
@@ -2988,7 +3130,8 @@ def heldOver2003 : Exception Local Answer :=
 def council2019 : Exception Local Answer :=
   { name := "elected-by-council"
     summary := "The Consejo de Estado elects all but the President, between sessions."
-    basis := [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+    l1special, c109president, c109judges,
        c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
        l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
        l67, l67hears, e23, l42entry, l54, c120, c122report, w10, w11, w93, w98, m12, w104]
@@ -2996,12 +3139,14 @@ def council2019 : Exception Local Answer :=
     outcome := fun _ l =>
       .determined
         { routes := .determined (benchByCouncil2019 l)
-            [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+            l1special, c109president, c109judges,
              c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150,
              c155, l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52,
              l52lay, l67causes, l67, l67hears, e23, l42entry, l54, c120, c122report, w10, w11, w93,
              w98, m12, w104] }
-        [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+        l1special, c109president, c109judges,
          c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155,
          l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
          l67causes, l67, l67hears, e23, l42entry, l54, c120, c122report, w10, w11, w93, w98, m12,
@@ -3032,19 +3177,23 @@ def vacancy2019 : Exception Local Answer :=
 def heldOver2019 : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
-    basis := [l2final, l42, l12, l1special, c109president, c109judges, c109revoke, c110,
+    basis := [l2final, s44lay, s44military, s47, s47rest, l42, l12, l1special, c109president,
+    c109judges, c109revoke, c110,
        c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves,
        l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears,
        e23, w10, w11, w93, w98, m12, w104]
-    applies := fun _ l => l.lay == .heldOver && l.elector == .assembly && !(l.entry == .direct)
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && l.elector == .assembly && !(l.entry == .direct)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench2019 l)
-            [l2final, l42, l12, l1special, c109president, c109judges, c109revoke, c110, c110quorum,
+            [l2final, s44lay, s44military, s47, s47rest, l42, l12, l1special, c109president,
+            c109judges, c109revoke, c110, c110quorum,
              c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves, l19posts,
              l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears,
              e23, w10, w11, w93, w98, m12, w104] }
-        [l2final, l42, l12, l1special, c109president, c109judges, c109revoke, c110, c110quorum,
+        [l2final, s44lay, s44military, s47, s47rest, l42, l12, l1special, c109president,
+        c109judges, c109revoke, c110, c110quorum,
          c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves, l19posts, l20,
          l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears, e23, w10,
          w11, w93, w98, m12, w104] }
@@ -3053,7 +3202,8 @@ def heldOver2019 : Exception Local Answer :=
 def council2020 : Exception Local Answer :=
   { name := "elected-by-council"
     summary := "The Consejo de Estado elects all but the President, between sessions."
-    basis := [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+    l1special, c109president, c109judges,
        c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
        l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
        l67, l67hears, e23, n21, n22, n108, n262, n308, l42entry, l54, c120, c122report, n188,
@@ -3062,12 +3212,14 @@ def council2020 : Exception Local Answer :=
     outcome := fun _ l =>
       .determined
         { routes := .determined (benchByCouncil2020 l)
-            [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+            l1special, c109president, c109judges,
              c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
              l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
              l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308, l42entry, l54, c120,
              c122report, n188, n308report, w10, w11, w93, w98, m12, w104] }
-        [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+        l1special, c109president, c109judges,
          c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
          l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
          l67, l67hears, e23, n21, n22, n108, n262, n308, l42entry, l54, c120, c122report, n188,
@@ -3098,19 +3250,23 @@ def vacancy2020 : Exception Local Answer :=
 def heldOver2020 : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
-    basis := [l2final, l42, l12, l1special, c109president, c109judges, c109revoke, c110quorum,
+    basis := [l2final, s44lay, s44military, s47, s47rest, l42, l12, l1special, c109president,
+    c109judges, c109revoke, c110quorum,
        c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves, l19posts, l20,
        l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears, e23, n21, n22,
        n108, n262, n308, w10, w11, w93, w98, m12, w104]
-    applies := fun _ l => l.lay == .heldOver && l.elector == .assembly && !(l.entry == .direct)
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && l.elector == .assembly && !(l.entry == .direct)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench2020 l)
-            [l2final, l42, l12, l1special, c109president, c109judges, c109revoke, c110quorum, c122,
+            [l2final, s44lay, s44military, s47, s47rest, l42, l12, l1special, c109president,
+            c109judges, c109revoke, c110quorum, c122,
              c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves, l19posts, l20,
              l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears, e23,
              n21, n22, n108, n262, n308, w10, w11, w93, w98, m12, w104] }
-        [l2final, l42, l12, l1special, c109president, c109judges, c109revoke, c110quorum, c122,
+        [l2final, s44lay, s44military, s47, s47rest, l42, l12, l1special, c109president,
+        c109judges, c109revoke, c110quorum, c122,
          c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves, l19posts, l20,
          l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears, e23, n21,
          n22, n108, n262, n308, w10, w11, w93, w98, m12, w104] }
@@ -3199,17 +3355,20 @@ def proceeding2022 : Exception Local Answer :=
 def direct1998 : Exception Local Answer :=
   { name := "without-competition"
     summary := "A professional judge is chosen without the competition."
-    basis := [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17,
+    l45heads, l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
        l67hears, l42, l42except, k74, k75, k126]
     applies := fun _ l => l.entry == .direct && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1998 l)
-            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+            l45judges, l45military, l49,
              l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
              l67hears, l42, l42except, k74, k75, k126] }
-        [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+        l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
          l42, l42except, k74, k75, k126] }
 
@@ -3218,17 +3377,20 @@ def direct1998 : Exception Local Answer :=
 def directRegulated : Exception Local Answer :=
   { name := "without-competition"
     summary := "A professional judge is chosen without the competition."
-    basis := [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17,
+    l45heads, l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
        l42, l42except, k74, k75, k126, w10, w11, w93, w98, w104]
     applies := fun _ l => l.entry == .direct && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
         { routes := .determined (benchRegulated l)
-            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+            l45judges, l45military, l49, l52,
              l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
              l67hears, l42, l42except, k74, k75, k126, w10, w11, w93, w98, w104] }
-        [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+        l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
          l42, l42except, k74, k75, k126, w10, w11, w93, w98, w104] }
 
@@ -3236,17 +3398,20 @@ def directRegulated : Exception Local Answer :=
 def sitting1998 : Exception Local Answer :=
   { name := "sitting-judge"
     summary := "The judge elected already sits in a lower court."
-    basis := [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+    basis := [l42entry, l54, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+    l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
        l67hears, l42, l42except, k74, k75, k126]
     applies := fun _ l => l.entry == .sitting && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1998 l)
-            [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+            [l42entry, l54, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+            l45judges, l45military, l49, l52,
              l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
              l67hears, l42, l42except, k74, k75, k126] }
-        [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+        [l42entry, l54, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+        l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
          l42, l42except, k74, k75, k126] }
 
@@ -3254,17 +3419,20 @@ def sitting1998 : Exception Local Answer :=
 def direct1999 : Exception Local Answer :=
   { name := "without-competition"
     summary := "A professional judge is chosen without the competition."
-    basis := [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17,
+    l45heads, l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
        l42, l42except, e5, e23, k74, k75, k126, w10, w11, w93, w98, w104]
     applies := fun _ l => l.entry == .direct && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1999 l)
-            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+            l45judges, l45military, l49, l52,
              l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
              l67hears, l42, l42except, e5, e23, k74, k75, k126, w10, w11, w93, w98, w104] }
-        [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+        l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
          l42, l42except, e5, e23, k74, k75, k126, w10, w11, w93, w98, w104] }
 
@@ -3272,17 +3440,20 @@ def direct1999 : Exception Local Answer :=
 def direct2003 : Exception Local Answer :=
   { name := "without-competition"
     summary := "A professional judge is chosen without the competition."
-    basis := [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17,
+    l45heads, l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
        l42, l42except, e5, e23, k74, k75, k126, w10, w11, w93, w98, m12, w104]
     applies := fun _ l => l.entry == .direct && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench2003 l)
-            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+            l45judges, l45military, l49, l52,
              l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
              l67hears, l42, l42except, e5, e23, k74, k75, k126, w10, w11, w93, w98, m12, w104] }
-        [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
+        l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
          l42, l42except, e5, e23, k74, k75, k126, w10, w11, w93, w98, m12, w104] }
 
@@ -3290,7 +3461,8 @@ def direct2003 : Exception Local Answer :=
 def direct2019 : Exception Local Answer :=
   { name := "without-competition"
     summary := "A professional judge is chosen without the competition."
-    basis := [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+    l1special, c109president, c109judges,
        c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
        l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
        l67, l67hears, e23, w10, w11, w93, w98, m12, w104]
@@ -3298,11 +3470,13 @@ def direct2019 : Exception Local Answer :=
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench2019 l)
-            [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+            l1special, c109president, c109judges,
              c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150,
              c155, l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52,
              l52lay, l67causes, l67, l67hears, e23, w10, w11, w93, w98, m12, w104] }
-        [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+        l1special, c109president, c109judges,
          c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155,
          l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
          l67causes, l67, l67hears, e23, w10, w11, w93, w98, m12, w104] }
@@ -3311,7 +3485,8 @@ def direct2019 : Exception Local Answer :=
 def direct2020 : Exception Local Answer :=
   { name := "without-competition"
     summary := "A professional judge is chosen without the competition."
-    basis := [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+    basis := [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+    l1special, c109president, c109judges,
        c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
        l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
        l67, l67hears, e23, n21, n22, n108, n262, n308, w10, w11, w93, w98, m12, w104]
@@ -3319,12 +3494,14 @@ def direct2020 : Exception Local Answer :=
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench2020 l)
-            [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+            [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+            l1special, c109president, c109judges,
              c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
              l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
              l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308, w10, w11, w93, w98, m12,
              w104] }
-        [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+        [l42direct, l48, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l42, l12,
+        l1special, c109president, c109judges,
          c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
          l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
          l67, l67hears, e23, n21, n22, n108, n262, n308, w10, w11, w93, w98, m12, w104] }
@@ -3362,7 +3539,8 @@ def heldOver2022 : Exception Local Answer :=
        c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28, t68, t69,
        t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78, t79president,
        t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own, w104]
-    applies := fun _ l => l.lay == .heldOver && l.elector == .assembly
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && l.elector == .assembly
       && !(l.entry == .direct) &&
       (l.began == .current || l.began == .januaryProceeding || l.began == .januaryRevocation)
     outcome := fun _ l =>
@@ -3539,7 +3717,8 @@ def heldOverRules : Exception Local Answer :=
        t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78, t79president,
        t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own, g23,
        g28, g90, g166, g172, g176, g180, g78]
-    applies := fun _ l => l.lay == .heldOver && l.elector == .assembly
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && l.elector == .assembly
       && !(l.entry == .direct) &&
       (l.began == .current || l.began == .januaryProceeding || l.began == .januaryRevocation)
     outcome := fun _ l =>
@@ -3696,7 +3875,8 @@ def heldOver146 : Exception Local Answer :=
        t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own, g23,
        g28, g90, g166, g172, g176, g180, g78, b23head, b23, b24, b24seats, b55, b61, b62,
        b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, bspecial]
-    applies := fun _ l => l.lay == .heldOver && l.elector == .assembly
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && l.elector == .assembly
       && !(l.entry == .direct) && l.began == .current
     outcome := fun _ l =>
       .determined
@@ -3857,7 +4037,8 @@ def heldOver426 : Exception Local Answer :=
        b62judges, b104, b105, b106, b110, b110own, btrans, b3trans, b90, b98, b99, q64, q65, q79,
        q128,
        q130, q130asks, q131]
-    applies := fun _ l => l.lay == .heldOver && l.elector == .assembly
+    applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
+      && l.elector == .assembly
       && !(l.entry == .direct) && l.began == .current
     outcome := fun _ l =>
       .determined
