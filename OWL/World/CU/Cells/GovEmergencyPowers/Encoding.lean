@@ -9,11 +9,12 @@ threats to public order, to the country's security or to the stability of the St
 
 From 24 February 1995 the Ley No. 75, De la Defensa Nacional, has the President of the Consejo de
 Estado declare it for the time that the declaration sets, extend it while its causes last, and
-report to the National Assembly. From 10 April 2019 the Constitution gives the declaration to the
-President of the Republic, and adds a situation of disaster. The Ley No. 131/2019 repeats the
-report, and the Ley No. 136/2020 leaves an extension to "la Ley Especial". In 2026 the Ley No.
-178/2025, on children, and the Leyes No. 171/2024 and 173/2024, on migration and on foreigners,
-add rules on rights during these situations.
+report to the National Assembly. The Constitution of 1976, in force until 9 April 2019, says so of
+the declaration too, and makes that President the head of state. From 10 April 2019 the Constitution
+gives the declaration to the President of the Republic, and adds a situation of disaster. The Ley
+No. 131/2019 repeats the report, and the Ley No. 136/2020 leaves an extension to "la Ley Especial".
+In 2026 the Ley No. 178/2025, on children, and the Leyes No. 171/2024 and 173/2024, on migration and
+on foreigners, add rules on rights during these situations.
 -/
 
 namespace OWL.World.CU.Cells.GovEmergencyPowers
@@ -103,6 +104,36 @@ def l23 : Cite :=
       vigencia del estado de emergencia, en dependencia de la presencia o desaparición de las \
       causas que lo originaron, e informará de su decisión a la Asamblea Nacional del Poder \
       Popular o al Consejo de Estado, según lo dispuesto en el artículo anterior." }
+
+/-- Constitution of 1976, article 67 of the print since 1992, `articulo-67-de-1992` in the mirror:
+who may declare the state of emergency. -/
+def e67 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-67-de-1992"
+    version := "1992-07-13", language := "es"
+    quote := "el Presidente del Consejo de Estado puede declarar el estado de emergencia en todo \
+      el territorio nacional o en una parte de él" }
+
+/-- Constitution of 1976, article 74 of the print since 1992, `articulo-72` in the mirror: the
+president of the Consejo de Estado is the head of state. -/
+def e74 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1992-07-13", language := "es"
+    quote := "El Presidente del Consejo de Estado es jefe de Estado y jefe de Gobierno." }
+
+/-- Constitution of 1976, article 90 f) of the print since 1992, `articulo-88` in the mirror: the
+Consejo de Estado decrees the general mobilisation. -/
+def e90 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-88"
+    version := "1992-07-13", language := "es"
+    quote := "decretar la movilización general cuando la defensa del país lo exija" }
+
+/-- Constitution of 1976, article 91 of the print since 1992, `articulo-89` in the mirror: how the
+Consejo de Estado decides. -/
+def e91 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-89"
+    version := "1992-07-13", language := "es"
+    quote := "Todas las decisiones del Consejo de Estado son adoptadas por el voto favorable de la \
+      mayoría simple de sus integrantes." }
 
 /-- Constitution, article 125: the President of the Republic is the head of state. -/
 def c125 : Cite :=
@@ -227,9 +258,10 @@ Republic. -/
 def extender : Blocker :=
   .human l23 "El Presidente del Consejo de Estado"
     "Who holds the power to extend the state of emergency since the Constitution of 2019. The Ley \
-    No. 75 gives it to the President of the Consejo de Estado, who also declared the state. \
-    Article 128 k) of the Constitution gives the declaration to the President of the Republic, and \
-    article 121 makes the President of the National Assembly the President of the Consejo de \
+    No. 75 gives it to the President of the Consejo de Estado, who also declared the state, and \
+    who was the head of state until 9 April 2019, by article 74 of the Constitution of 1976. \
+    Article 128 k) of the Constitution gives the declaration to the President of the Republic, \
+    and article 121 makes the President of the National Assembly the President of the Consejo de \
     Estado. On one reading the extension follows the declaration, to the President of the \
     Republic. On the other it stays with the office that the Ley No. 75 names."
 
@@ -299,15 +331,23 @@ def disasterRights : Blocker :=
 /-- Where the law before the Constitution of 2019 was searched for a longest time and for an
 extension of a general mobilisation, and for what. -/
 abbrev searches1995 : List String :=
-  ["text mirror, CU at a6b3a63, Ley 75/1994 and the Reglamento of the National Assembly of 1996, \
-    every provision: situación excepcional, estado de emergencia, movilización general, prorrog, \
-    prórroga, extender, extensión, vigencia, plazo, terminación"]
+  ["text mirror, CU at 1ce210c, the Constitution of 1976, Ley 75/1994 and the Reglamento of the \
+    National Assembly of 1996, every provision: situación excepcional, estado de emergencia, \
+    movilización general, prorrog, prórroga, extender, extensión, vigencia, plazo, terminación"]
 
 /-- Where the law since the Constitution of 2019 was searched for the same, and for what. -/
 abbrev searches2019 : List String :=
-  ["text mirror, CU at a6b3a63, the Constitution of 2019, Ley 75/1994, Ley 131/2019 and Ley \
+  ["text mirror, CU at 1ce210c, the Constitution of 2019, Ley 75/1994, Ley 131/2019 and Ley \
     136/2020, every provision: situación excepcional, situación de desastre, estado de emergencia, \
     movilización general, prorrog, prórroga, extender, extensión, vigencia, plazo, terminación"]
+
+/-- More than half of all the members. -/
+def halfOfMembers : VoteThreshold :=
+  { share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }
+
+/-- The Consejo de Estado decrees, by the majority of its members, under the Constitution of 1976.
+-/
+def councilVote : Step := .vote (.other "Consejo de Estado") [halfOfMembers]
 
 /-- The rights whose exercise article 10 of the Ley No. 75 lets the Consejo de Defensa Nacional
 regulate differently, until the Constitution of 2019. -/
@@ -345,7 +385,7 @@ def reliefNovember : Local → Outcome (Among Right) :=
       (if l.foreigner then .undetermined [disasterRights, foreigners]
         else .undetermined [disasterRights])
 
-/-- The Ley No. 75, before the Constitution of 2019. -/
+/-- The Ley No. 75 and the Constitution of 1976, before that of 2019. -/
 def since1995 : Rule Local Answer :=
   { inForce := { start := { year := 1995, month := 2, day := 24 },
                  stop := some { year := 2019, month := 4, day := 9 } }
@@ -353,30 +393,30 @@ def since1995 : Rule Local Answer :=
       { name := "state-of-emergency"
         summary := "A state of emergency, for threats to public order, to security or to the \
           State, and for disasters."
-        basis := [l10, l20, l21, l23]
+        basis := [l10, l20, l21, l23, e67, e74]
         searched := searches1995
         outcome := fun _ _ =>
           .determined
-            { declare := .determined [.decision (.other "Presidente del Consejo de Estado")] [l21]
+            { declare := .determined [.decision .headOfState] [l21, e67, e74]
               lasts := .noRule searches1995 [l21]
-              renew := .determined [.decision (.other "Presidente del Consejo de Estado")] [l23]
+              renew := .determined [.decision .headOfState] [l23, e74]
               longest := .determined none [l23]
               rights := rights1995 }
-            [l10, l20, l21, l23] }
+            [l10, l20, l21, l23, e67, e74] }
     exceptions := [
       { name := "general-mobilisation"
         summary := "A general mobilisation, decreed when the defence of the country requires it."
-        basis := [l10, l18, l19]
+        basis := [l10, l18, l19, e90, e91]
         searched := searches1995
         applies := fun _ l => l.situation == .mobilisation
         outcome := fun _ _ =>
           .determined
-            { declare := .determined [.decision (.other "Consejo de Estado")] [l18]
+            { declare := .determined [councilVote] [l18, e90, e91]
               lasts := .noRule searches1995 [l18, l19]
               renew := .noRule searches1995 [l18, l19]
               longest := .noRule searches1995 [l18, l19]
               rights := rights1995 }
-            [l10, l18, l19] }] }
+            [l10, l18, l19, e90, e91] }] }
 
 /-- The Constitution of 2019 and the Ley No. 75. -/
 def since2019 : Rule Local Answer :=
