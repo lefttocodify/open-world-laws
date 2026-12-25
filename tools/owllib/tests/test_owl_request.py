@@ -37,7 +37,12 @@ FLORIDA = request.Publisher(
     ("ufdcimages.uflib.ufl.edu",),
     request.SECONDARY,
 )
-CUBA = [GAZETTE, LEGALIS, ASSEMBLY, FLORIDA]
+FAOLEX = request.Publisher(
+    "Food and Agriculture Organization of the United Nations, FAOLEX",
+    ("faolex.fao.org",),
+    request.SECONDARY,
+)
+CUBA = [GAZETTE, LEGALIS, ASSEMBLY, FLORIDA, FAOLEX]
 COPY = "https://api-gaceta.eltoque.com/files/goc-2016-ex11.pdf"
 
 
