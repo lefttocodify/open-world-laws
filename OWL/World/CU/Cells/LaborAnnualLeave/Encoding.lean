@@ -579,8 +579,8 @@ def prisonOpen2022 : Blocker :=
   .human prison2022 "en lo que resulte de aplicación"
     "Article 109 a) of Ley 152/2022 gives a prisoner who works the rights of the labour code so \
     far as they are applicable, and does not say which are. If the paid annual leave is among \
-    them, it is the month of thirty calendar days of article 101 of Ley 116/2013. The Decreto- \
-    Ley 81/2023 gives that month in its own words only from 17 March 2024. A person has to \
+    them, it is the month of thirty calendar days of article 101 of Ley 116/2013. The \
+    Decreto-Ley 81/2023 gives that month in its own words only from 17 March 2024. A person has to \
     decide whether the leave was applicable before."
 
 /-- A proportion of the month, under Decreto-Ley 81/2023, which the cell does not write. -/
@@ -603,8 +603,8 @@ def prisonKept : Blocker :=
 
 /-- The rules of the ministry of the armed forces on prisoners who work. -/
 def prisonForcesGap : Blocker :=
-  .gap "the norms by which the Ministerio de las Fuerzas Armadas Revolucionarias adapts Decreto- \
-    Ley 81/2023 for the military and the civilians deprived of liberty who work, under its \
+  .gap "the norms by which the Ministerio de las Fuerzas Armadas Revolucionarias adapts \
+    Decreto-Ley 81/2023 for the military and the civilians deprived of liberty who work, under its \
     only special provision, and which the text mirror does not hold: whether they set a paid \
     annual leave other than the month of article 29, and how long"
 
