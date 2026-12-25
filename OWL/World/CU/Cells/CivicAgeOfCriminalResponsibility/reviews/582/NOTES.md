@@ -36,3 +36,46 @@ No provision read sets a presumption that a child is not responsible.
 12 cases from the text: the day before the first wording held, the ages under each code and on each
 side of 29 November 2022, the two facts of article 18.2 before and after that day, alone and
 together, the Code on childhood's first day, and the missing presumption.
+
+## After reading the encoding
+
+All 12 cases hold.
+
+## Mismatches
+
+None.
+
+## Citations
+
+The cell's 4 citations quote words that are in their snapshots at the pin. Each supports the part
+of the rule that rests on it: article 16.2 of the Code of 1987, articles 18.1 and 18.2 of the Code
+of 2022, and article 95.3 of the Code on childhood, adolescence and youth.
+
+## Classes
+
+- From 29 November 2022, a person who carries out the offence with contempt for life or notorious
+  disrespect for others' rights: sixteen for every offence, `sixteen-for-every-offence`.
+- From 29 November 2022, a person who offends again and again: the same branch.
+- Offences against legal goods of special weight are the topic's `minimum` of sixteen, not a class.
+- Until 28 November 2022, sixteen for every person and offence.
+
+No class that a provision in either list answers differently is without a branch.
+
+## Other checks
+
+- The provisions that only my list holds are in `review.toml`. The cell's list holds none that
+  mine lacks.
+- `owl review --mutants` made 8 changes to the encoding, and the cases caught all 8.
+- The cell's searches were made over 64 norms at 2c62d60. The pin holds 72. The eight added are
+  decree-laws on social security, and a search of them for criminal responsibility found nothing.
+
+## Not checked
+
+- The wording of article 16 of the Code of 1987 before 25 August 1997 is not held, so
+  `r582_before_coverage` turns on a day that the mirror counted from the changing decree-law.
+- The first day of the Code of 2022, 29 November 2022, is the mirror's, from a recital of a Supreme
+  Court instruction, as `SOURCES.md` says. No official text read states that day, and the cases at
+  the change of code turn on it.
+- The text of the Code of 1987 is the Gazette's updated text, not its first publication.
+- The laws on military offences and on minors' conduct that the texts name are not in the mirror.
+- The quotes were compared with the mirror's text, not with the files it was taken from.
