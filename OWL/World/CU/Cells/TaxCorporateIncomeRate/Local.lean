@@ -11,9 +11,9 @@ cooperatives and state entities of agriculture (articles 366 to 372). It exempts
 exploited (article 97). Ley 118/2014, on foreign investment, gives a rate and years of exemption to
 joint ventures and to the parties to contracts of international economic association (article 36),
 and keeps the benefits of the law before it. The budget laws exonerate some cooperatives, and one
-of them ends the exoneration of new small companies. So the rule turns on the company's kind, on
-whether it exploits natural resources, on whether its years of exemption still run, and on the crop
-of a cooperative unit.
+of them stops the exoneration of new small companies. So the rule turns on the company's kind, on
+whether it exploits natural resources, on whether its years of exemption still run, and, for an
+agricultural cooperative, on its form, its sector and the source of its income.
 -/
 
 namespace OWL.World.CU.Cells.TaxCorporateIncomeRate
@@ -42,8 +42,8 @@ inductive Kind where
   | grossIncome
   /-- A new micro, small or medium company or cooperative outside agriculture, or one that comes
   from the conversion of another business, in the time for which it was exonerated from taxes, as
-  the third special provision of Ley 164/2023 says. The cell reads it only until the end of 2023.
-  -/
+  the third special provision of Ley 157/2022 says. The cell reads it only until the end of 2023,
+  since the third special provision of Ley 164/2023 ends the exoneration from 2024. -/
   | newSmall
   /-- A cooperative outside agriculture, a cooperativa no agropecuaria, as article 106 says. -/
   | workerCoop
@@ -54,9 +54,12 @@ inductive Kind where
   than half of its income from elsewhere than the sale of its farm products. -/
   | mixedFarmCoop
   /-- A cooperativa de créditos y servicios in agriculture, with more than half of its income from
-  selling farm products or from services tied to the sector, as article 371 says. One with less has
-  the general rate, and is `ordinary`. -/
+  selling farm products or from services tied to the sector, as article 371 says. -/
   | creditCoop
+  /-- A cooperativa de créditos y servicios in agriculture with half of its income or less from
+  those sources. Article 371 gives it the general rate, and article 53 of Ley 114/2012 exonerates
+  every cooperativa de créditos y servicios for 2013. -/
+  | otherCreditCoop
   /-- A state farm, or another state entity of agricultural production, with more than half of its
   income from selling its farm products, as article 372 says. One with less has the general rate,
   and is `ordinary`. -/
@@ -65,35 +68,31 @@ inductive Kind where
   | ordinary
   deriving DecidableEq, Repr
 
-/-- The crop of a unidad básica de producción cooperativa, so far as the budget laws ask it. -/
-inductive Crop where
-  /-- A unit outside the sugar-cane sector with more than half of its income from selling its farm
-  products or from services tied to them, as article 72 of Ley 164/2023, article 70 of Ley 174/2024
-  and article 54 of Ley 181/2025 say. -/
-  | noncane
-  /-- A unit of the sugar-cane sector, which article 74 of Ley 164/2023 does not name. -/
-  | cane
-  /-- Any other company, a cooperativa de producción agropecuaria among them. -/
-  | other
-  deriving DecidableEq, Repr
-
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
 structure Local where
   /-- The company's kind. -/
   kind : Kind
   /-- Whether the company exploits natural resources, renewable or not, in the terms of the second
   paragraph of article 97 of Ley 113/2012 and of article 36.4 of Ley 118/2014. The cell reads it
-  only for a company of the `ordinary`, `earlierForeign` or `association` kind, since the law sets
-  the other kinds a rate apart from those articles. -/
+  only for a company of the `ordinary`, `otherCreditCoop`, `earlierForeign` or `association` kind,
+  since the law sets the other kinds a rate apart from those articles. -/
   resources : Bool
   /-- Whether eight years have not passed since the joint venture or the association was
   constituted, or a longer time of exemption that the Council of Ministers approved still runs, as
   article 36.2 of Ley 118/2014 says. The cell reads it only for a company of the `association`
   kind. -/
   exemptYears : Bool
-  /-- The crop of the cooperative unit. The cell reads it only for a company of the `farmCoop` or
-  `mixedFarmCoop` kind. -/
-  crop : Crop
+  /-- Whether the cooperative is a unidad básica de producción cooperativa, and not a cooperativa de
+  producción agropecuaria. The cell reads this and the next two facts only for a company of the
+  `farmCoop` or `mixedFarmCoop` kind. -/
+  unit : Bool
+  /-- Whether the cooperative is of the sugar-cane sector, the "sector cañero" of the budget laws.
+  -/
+  cane : Bool
+  /-- Whether more than half of the cooperative's income comes from selling its farm products or
+  from services tied to them, as the budget laws ask from 2014, in article 61 of Ley 117/2013
+  first. -/
+  tied : Bool
   deriving DecidableEq, Repr
 
 end OWL.World.CU.Cells.TaxCorporateIncomeRate
