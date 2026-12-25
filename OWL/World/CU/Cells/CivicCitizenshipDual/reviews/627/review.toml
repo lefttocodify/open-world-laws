@@ -1,0 +1,258 @@
+# Review 627 of Cuba's dual citizenship cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.citizenship.dual"
+assignment = 627
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "693769a87276d3fc08991b42d04eb00961a2fd92"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-8"
+version = "1961-01-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-33"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-36"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-38"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-14"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-36"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-38"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-52"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "Repeals the Decreto 358."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "The first day of Ley 172."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-30"
+version = "1992-07-13"
+found_by = "author"
+why = "Naturalisation follows what the law establishes."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-35"
+version = "2019-04-10"
+found_by = "author"
+why = "Naturalisation follows what the law establishes."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-17"
+version = "2026-11-01"
+found_by = "author"
+why = "Speaks of citizens who have other citizenships."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-55"
+version = "2026-11-01"
+found_by = "author"
+why = "The causes of deprivation, none of which is to hold another citizenship."
+
+[[mismatches]]
+case = "r627_nat_first"
+statement = "r627_nat r627_first .ordinary = some true"
+date = "1992-07-13"
+facts = "standing := .ordinary"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The reader read the ban on dual citizenship as reaching one who is naturalised. The article draws one consequence, on acquiring a foreign citizenship, which this person does not do, and the reader had left that very point open for one with two from birth. The cell leaves it undetermined, on the law on the civil registry that the mirror lacks."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r627_nat_oldlast"
+statement = "r627_nat r627_oldlast .ordinary = some true"
+date = "2019-04-09"
+facts = "standing := .ordinary"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The reader read the ban on dual citizenship as reaching one who is naturalised. The article draws one consequence, on acquiring a foreign citizenship, which this person does not do, and the reader had left that very point open for one with two from birth. The cell leaves it undetermined, on the law on the civil registry that the mirror lacks."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r627_birth_new"
+statement = "r627_birth r627_new .ordinary = some true"
+date = "2019-04-10"
+facts = "standing := .ordinary"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The topic answers this part from a list of ways to lose citizenship. Article 38 leaves the causes to the law, and whether article 33 of the Decreto 358 was still such a list is open. The cell leaves it to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-38"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r627_birth_last"
+statement = "r627_birth r627_last .ordinary = some true"
+date = "2026-10-31"
+facts = "standing := .ordinary"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The topic answers this part from a list of ways to lose citizenship. Article 38 leaves the causes to the law, and whether article 33 of the Decreto 358 was still such a list is open. The cell leaves it to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-38"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r627_child_first"
+statement = "r627_nat r627_first .child = some true"
+date = "1992-07-13"
+facts = "standing := .child"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The same ban, read the same way. Article 16 of the Decreto 358 is not held from 23 June 1944, so the cell leaves what the child had to show as a gap."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r627_child_oldlast"
+statement = "r627_nat r627_oldlast .child = some true"
+date = "2019-04-09"
+facts = "standing := .child"
+expected = "some true"
+answered = "none"
+ending = "withdrawn"
+reason = "The same ban, read the same way. Article 16 of the Decreto 358 is not held from 23 June 1944, so the cell leaves what the child had to show as a gap."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r627_naturalised_first"
+statement = "r627_birth r627_first .naturalised = some false"
+date = "1992-07-13"
+facts = "standing := .naturalised"
+expected = "some false"
+answered = "none"
+ending = "withdrawn"
+reason = "The reader rested on article 33. Whether it still worked without the Constitution it was made under can be read both ways, and article 32 alone does not settle it. The cell leaves it to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-33"
+version = "1944-03-03"
+language = "es"
+
+[[mismatches]]
+case = "r627_naturalised_oldlast"
+statement = "r627_birth r627_oldlast .naturalised = some false"
+date = "2019-04-09"
+facts = "standing := .naturalised"
+expected = "some false"
+answered = "none"
+ending = "withdrawn"
+reason = "The reader rested on article 33. Whether it still worked without the Constitution it was made under can be read both ways, and article 32 alone does not settle it. The cell leaves it to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-33"
+version = "1944-03-03"
+language = "es"
