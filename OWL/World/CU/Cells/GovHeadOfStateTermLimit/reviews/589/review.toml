@@ -1,0 +1,186 @@
+# Review 589 of Cuba's head of state term limit cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.head-of-state.term-limit"
+assignment = 589
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "430e08d668b004bf25133df3a89c174ddbd6655b"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-126"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-131"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-132"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-228"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-transitoria-segunda"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-2"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-238"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-transitoria-tercera"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-8"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-10"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-11"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-12"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-13"
+version = "2020-12-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-14"
+version = "2020-12-24"
+language = "es"
+
+[[mismatches]]
+case = "r589_broken_newlaw_case"
+statement = "r589_limit r589_newlaw .elected true = some (.total 2)"
+date = "2019-07-13"
+facts = "elected, having served one period, left the office and returned after a break"
+expected = "some (.total 2)"
+answered = "none"
+ending = "withdrawn"
+reason = "Article 126 allows up to two consecutive periods, which can be read to allow a second period only where it follows the first. Article 11 g) bars whoever has held the office for two periods and says nothing of one, so the words allow two readings, and the cell rightly leaves the point to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r589_broken_today_case"
+statement = "r589_limit r589_today .elected true = some (.total 2)"
+date = "2026-12-24"
+facts = "elected, having served one period, left the office and returned after a break"
+expected = "some (.total 2)"
+answered = "none"
+ending = "withdrawn"
+reason = "Article 126 allows up to two consecutive periods, which can be read to allow a second period only where it follows the first. Article 11 g) bars whoever has held the office for two periods and says nothing of one, so the words allow two readings, and the cell rightly leaves the point to a person."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-228"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It asks a referendum to change the President's period and sets none."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-2"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It holds the elections every five years, which agrees with the term and states none for the President."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-12"
+version = "2020-12-24"
+found_by = "reviewer"
+why = "It lists how the office ends and sets no length or number of periods."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-especial-primera"
+version = "2019-04-10"
+found_by = "author"
+why = "It lets the sitting Assembly run to the end of its mandate, on which the cell reads the first President's time."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-11"
+version = "1992-11-02"
+found_by = "author"
+why = "It gives offices of direction the period of their members' mandate, which bears on the term of a replacement until 12 July 2019."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-13"
+version = "2019-07-13"
+found_by = "author"
+why = "It gives offices of direction the period of their members' mandate, which bears on the term of a replacement."
