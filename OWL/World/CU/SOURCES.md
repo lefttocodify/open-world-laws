@@ -10,7 +10,7 @@ For a dated reference, keep the issue’s PDF address with the edition, number, 
 
 The Gazette’s help distinguishes issues that publish instruments as made, concorded wordings published under a legislative mandate, and concordances prepared by the Gazette’s editors and offered on the site. The latter help locate amendments in the issues that published them. The special issue for the tax code is an example of a published concordance and names the instruments it incorporates. [Archived Gazette help](https://web.archive.org/web/20260728173022/https://www.gacetaoficial.gob.cu/es/ayuda), [Special issue PDF capture](https://web.archive.org/web/20260115215737/https://www.gacetaoficial.gob.cu/sites/default/files/goc-2026-es1.pdf)
 
-Two secondary publishers are recorded for `CU`: elTOQUE, Legalis, and the Asamblea Nacional del Poder Popular, the latter for three pages only. The first is elTOQUE, Legalis, at `legaliscuba.org` and `api-gaceta.eltoque.com`. elTOQUE launched Legalis, a site that gives access to Cuban law, in March 2023. elTOQUE is an independent outlet, not part of the Cuban state, and its pages say that it is a project of Mas Voces Foundation. Its article of 21 March 2023 that launched Legalis says that a team of programmers, jurists and information scientists made it, and names Eloy Viera Cañive, of elTOQUE Jurídico, as its coordinator and Julio Antonio Fernández Estrada, a doctor in legal sciences, as the author of its glossary. It says too that a team of jurists made more than 52,000 labels from a review of the Gazette’s issues and norms. IPS Cuba gave the same account of the team, the coordinator and the labels on 31 March 2023. [Archived launch article](https://web.archive.org/web/20250317233819/https://eltoque.com/es/legalis-nueva-plataforma-para-entender-las-leyes-cubanas), [IPS Cuba’s article](https://www.ipscuba.net/espacios/como-acceder-a-las-leyes-cubanas-desde-plataformas-digitales/)
+Three secondary publishers are recorded for `CU`: elTOQUE, Legalis; the Asamblea Nacional del Poder Popular, for three pages only; and the libraries of the University of Florida, for one decree only. The first is elTOQUE, Legalis, at `legaliscuba.org` and `api-gaceta.eltoque.com`. elTOQUE launched Legalis, a site that gives access to Cuban law, in March 2023. elTOQUE is an independent outlet, not part of the Cuban state, and its pages say that it is a project of Mas Voces Foundation. Its article of 21 March 2023 that launched Legalis says that a team of programmers, jurists and information scientists made it, and names Eloy Viera Cañive, of elTOQUE Jurídico, as its coordinator and Julio Antonio Fernández Estrada, a doctor in legal sciences, as the author of its glossary. It says too that a team of jurists made more than 52,000 labels from a review of the Gazette’s issues and norms. IPS Cuba gave the same account of the team, the coordinator and the labels on 31 March 2023. [Archived launch article](https://web.archive.org/web/20250317233819/https://eltoque.com/es/legalis-nueva-plataforma-para-entender-las-leyes-cubanas), [IPS Cuba’s article](https://www.ipscuba.net/espacios/como-acceder-a-las-leyes-cubanas-desde-plataformas-digitales/)
 
 Legalis took its files from the Gazette’s site. elTOQUE’s account of how it was built says that the Gazette’s PDFs from before 2009 were scanned images, whose text its team read with optical character recognition, and that its legal practitioners’ manual review gave each norm labels for its search. The account describes no proofreading of the text. [Archived account of how Legalis was built](https://web.archive.org/web/20251113114745/https://eltoque.com/democratizar-el-acceso-a-las-normas-juridicas-cubanas)
 
@@ -42,6 +42,66 @@ The page of Ley 21/1979, headed «Código Penal», is a file with the SHA-256 `6
 The page has smaller slips in many other articles. A cell that quotes any article of Ley 21 should compare the words with the edition of 1979. Its print is faint in places, above all in articles 34, 58, 186, 236, 315, 316 and 340, so a difference there could have been missed.
 
 A text taken from any of the three pages is marked `tier: secondary`, `authentic: false` and `verification: manual`, and its `publisher` is `Asamblea Nacional del Poder Popular`, the name in `jurisdiction.toml`. Nothing else on the Assembly’s site is opened by this: not its other pages of laws, nor its copies of Gazette issues, nor its bills. If the issue that first published one of these laws is found, the text is taken from it instead. The site’s page «Código Penal» holds Ley 21/1979 and not Ley 62/1987, which shows that each page has to be checked before it is used.
+
+The third is the University of Florida, George A. Smathers Libraries, at `ufdcimages.uflib.ufl.edu`. The library holds the copy, a scan, and is not the publication. **Only 22 page files are open as sources of text, and for one norm only: Decreto 358/1944, Reglamento de Ciudadanía, with the two later decretos that change it.** Nothing else in the library is opened by this, not even the other pages of the same volumes.
+
+- **The text of 1944** is on pages 101 to 117 of the *Boletín Oficial del Ministerio de Estado de la República de Cuba*, No. 418, year XLI, March 1944. That is the name on its cover. The library’s catalogue uses an older one, *Boletín oficial de la Secretaría de Estado*. The bulletin is of the ministry that proposed the decree, and ends the text with «(G. O. Marzo 3 de 1944)». [Catalogue](http://ufdc.ufl.edu/AA00037872/00263), [Cover](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00002.jpg)
+- **Decreto 1271/1959** is on pages 9 and 10 of the Gazette’s extraordinary issue of 24 April 1959. It changes articles 3, 7, 8 and 12. [Masthead](https://ufdcimages.uflib.ufl.edu/UF/00/01/51/78/00320/00687.jpg)
+- **Decreto 2923/1961** is on pages 83 to 85 of *Leyes del Gobierno Provisional de la Revolución*, volume XXVIII, by Editorial Lex, February 1961. It adds to articles 8 and 12. This is a reprint. It prints the number as 2953, but the Gazette’s index of 23 January 1961, the day it was published, has 2923. [Cover](https://ufdcimages.uflib.ufl.edu/AA/00/06/37/75/00028/00001.jpg), [Gazette’s index of that day](https://ufdcimages.uflib.ufl.edu/UF/00/01/51/78/00361/00010.jpg)
+
+They are open because the Gazette’s own files were not found. The Gazette’s record of Decreto 358 links no file and leaves the issue blank. It names only Ley 1312 as changing the decree, so it is not a full list of the changes. No scan of the issue of 3 March 1944 was found in the library’s own series of the Gazette or, by title, on archive.org. For Decretos 1271 and 2923, the Wayback Machine has no capture of a record at the Gazette’s usual address. [Gazette’s record of Decreto 358, archived](https://web.archive.org/web/20210511111800/https://www.gacetaoficial.gob.cu/es/decreto-358-de-1944-de-consejo-de-ministros)
+
+The library serves these texts only as separate page files. The files to use are the JP2 ones, which are larger than the JPEG ones that its pages show. The raw copy of a provision is the file of the page where the provision begins. Decreto 1271 prints articles 7 and 12 whole, and they have the raw copies of its own pages. Where a decreto prints only a part of an article, the mirror’s wording is put together from the wording before it and that part. Its raw copy is then that of the wording before it, and the mirror’s cut entry names the page that prints the part.
+
+The bulletin, in order:
+
+| Printed page | File | SHA-256 | What begins on it of what the mirror is to hold |
+| --- | --- | --- | --- |
+| 101 | [00017.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00017.jp2) | `67172f77b0b6d13a71111db34f212974bbcaa0cf9b61a85dbe1b31747031fe76` | Articles 1 to 4 |
+| 102 | [00018.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00018.jp2) | `213e7d406d1b35bd61d84ceb685432380e3ac61a133eb576d9d215e6d6321c99` | Articles 5 to 8; article 8 runs on to the next page |
+| 103 | [00019.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00019.jp2) | `286bd2ea9bbb7d217be6eed9785797ddbdef693f33e6c887db3772c74eb76eb0` | Articles 9 to 11; article 11 runs on |
+| 104 | [00020.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00020.jp2) | `28870135d2dfa6e2b97e902303b46f99eb226659b04cb7f757fef67d12f05c81` | Articles 12 to 17; article 17 runs on |
+| 105 | [00021.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00021.jp2) | `932636fce530e3633f0fb324322c206d67dab30582caca297229911d3943168d` | Articles 18 to 24; article 24 runs on |
+| 106 | [00022.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00022.jp2) | `4c7d225e9b8afdfa4fd79e50f92ae150eed27145846c7471718d24bc0f0f2741` | Articles 25 to 30; article 30 runs on |
+| 107 | [00023.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00023.jp2) | `d43b28e40bbdf264e95096923f4ca7462460dacbf25116dd7d9335ae68e1b5cf` | Articles 31 and 32; article 32 runs on |
+| 108 | [00024.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00024.jp2) | `fb7e24cc3d776d7e7fcf3d428e322a3dbd36dc51fe1f8826fea8e101ff7f1cd2` | Articles 33 to 35; article 35 runs on |
+| 109 | [00025.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00025.jp2) | `18af8377ee3f6652229517fdd938ad84e505a30517fb6b4621afca126af1d452` | Articles 36 to 38 |
+| 110 | [00026.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00026.jp2) | `fbf94d3708cc5038fad2c09f286a2c8e15e65a2c14b5c820d57396c2e065aeb8` | None |
+| 111 | [00027.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00027.jp2) | `22decc11409eb8103ecab4480d68af8c88d2231249ff3102c8238af1532e605c` | None |
+| 112 | [00028.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00028.jp2) | `2a508d03d12b1dfcf2cd2a6d0c80ab37731cdc53375d236fec735169439551af` | None |
+| 113 | [00029.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00029.jp2) | `e0995b4b332093c81c463ac491c71b9470849bf0e36ba13870b6f2f6d0ba8037` | None |
+| 114 | [00030.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00030.jp2) | `d93e63bd836196f81693fa933607ade6a56050e0aa3d91f5536b9c2d84204870` | None |
+| 115 | [00031.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00031.jp2) | `ca5f2e245c0e8d0097ea7eba3b5e17b25c65da9c1b498b98684cb63a137f1dc2` | None |
+| 116 | [00032.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00032.jp2) | `044e5292ac19b0574f003d59b498b40e3b7ee8a3853656d049fe2d1181b04e49` | The first transitional and final provision, which runs on |
+| 117 | [00033.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/03/78/72/00263/00033.jp2) | `c787e633e731df002f8e955428002595669b49008deb832cc53cd8ec7300edeb` | The other transitional and final provisions |
+
+Files `00026.jp2` to `00031.jp2`, pages 110 to 115, carry no text that the mirror is to hold: they have only articles 45 to 82 and the end of article 44. Those files are kept in a local evidence folder and not in the evidence store, whose job takes only a file that the mirror names.
+
+Decreto 1271/1959, in the Gazette:
+
+| Printed page | File | SHA-256 | What begins on it |
+| --- | --- | --- | --- |
+| 9 | [00695.jp2](https://ufdcimages.uflib.ufl.edu/UF/00/01/51/78/00320/00695.jp2) | `bcd0aded61e26df39fee7c11114272158bb481afd75ca73bfd338b7c8593187c` | Article 3 e); article 7, which runs on |
+| 10 | [00696.jp2](https://ufdcimages.uflib.ufl.edu/UF/00/01/51/78/00320/00696.jp2) | `d669f19c5c1fd2166d6a3164471baa9dd6aec1cded5a5e749103e2a4886c0ba8` | Article 8 c); article 12 |
+
+Decreto 2923/1961, in the reprint. It prints no article whole, so no text will name these files as its raw copy, and they are kept in the local evidence folder too:
+
+| Printed page | File | SHA-256 | What begins on it |
+| --- | --- | --- | --- |
+| 83 | [00085.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/06/37/75/00028/00085.jp2) | `99d86bfdc74b93759755687b4ecc3f7e2365b9502f220ee8b4d41d6ba76a6be5` | The recitals |
+| 84 | [00086.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/06/37/75/00028/00086.jp2) | `362d6051fc29936f85eeb601c8eb5d89fdea10f9f0f0317849206dde3d49a369` | Article 8 c), number 3; the paragraphs added to article 12 |
+| 85 | [00087.jp2](https://ufdcimages.uflib.ufl.edu/AA/00/06/37/75/00028/00087.jp2) | `fd1dc9f877daec046dafad600c864f212251980e6d0661e5bedb9a296c85294c` | The clause on its first day |
+
+**Only Título I, articles 1 to 38, and the transitional and final provisions are to be imported.** Título II, on passports, was repealed by Ley 1312, and Título III has the general provisions on procedure. Two things limit what a cell can say with these texts:
+
+- **The later changes were not searched for every year.** No source of the years 1964 to 1972 was found, and of 1984 to 2016 only scattered issues were searched. This holds for the whole of Título I.
+- **Decreto 1815/1944 changes item 4 of article 16** from 23 June 1944, and its words were not found.
+
+The library’s record of the bulletin says of rights: «The University of Florida George A. Smathers Libraries respect the intellectual property rights of others and do not claim any copyright interest in this item. This item may be protected by copyright but is made available here under a claim of fair use (17 U.S.C. §107) for non-profit research and educational purposes. Users of this work have responsibility for determining copyright status prior to reusing, publishing or reproducing this item for purposes other than what is allowed by fair use or other copyright exemptions. Any reuse of this item in excess of fair use or other copyright exemptions requires permission of the copyright holder. The Smathers Libraries would like to learn more about this item and invite individuals or organizations to contact Digital Services ([UFDC@uflib.ufl.edu](mailto:UFDC@uflib.ufl.edu)) with any additional information they can provide.»
+
+Its record of the Gazette’s volume begins «This item is presumed to be in the public domain» and goes on in much the same words. Its record of the reprint says: «Copyright, Cuba. Permission granted to University of Florida to digitize and display this item for non-profit research and educational purposes. Any reuse of this item in excess of fair use or other copyright exemptions requires permission of the copyright holder.» The mirror takes only the words of the decretos, and nothing that the bulletin, the reprint or the library adds.
+
+A text taken from these files is marked `tier: secondary`, `authentic: false` and `verification: manual`, and its `publisher` is `University of Florida, George A. Smathers Libraries`, the name in `jurisdiction.toml`. If the Gazette’s own page of one of these decretos is found at an address of the Gazette, the text is taken from it instead.
 
 ## Languages
 

@@ -31,3 +31,9 @@ name = "Asamblea Nacional del Poder Popular"
 tier = "secondary"
 domains = ["www.parlamentocubano.gob.cu"]
 licence = "cu-ley-154-2022-art-9"
+
+[[publishers]]
+name = "University of Florida, George A. Smathers Libraries"
+tier = "secondary"
+domains = ["ufdcimages.uflib.ufl.edu"]
+licence = "cu-ley-154-2022-art-9"

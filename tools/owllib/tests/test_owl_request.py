@@ -32,7 +32,12 @@ LEGALIS = request.Publisher(
 ASSEMBLY = request.Publisher(
     "Asamblea Nacional del Poder Popular", ("www.parlamentocubano.gob.cu",), request.SECONDARY
 )
-CUBA = [GAZETTE, LEGALIS, ASSEMBLY]
+FLORIDA = request.Publisher(
+    "University of Florida, George A. Smathers Libraries",
+    ("ufdcimages.uflib.ufl.edu",),
+    request.SECONDARY,
+)
+CUBA = [GAZETTE, LEGALIS, ASSEMBLY, FLORIDA]
 COPY = "https://api-gaceta.eltoque.com/files/goc-2016-ex11.pdf"
 
 
