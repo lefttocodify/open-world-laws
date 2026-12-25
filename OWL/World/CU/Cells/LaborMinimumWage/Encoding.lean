@@ -16,8 +16,10 @@ The classes are part-time work, a week of 40 hours, pay by an hourly rate and th
 armed ministries; until 30 November 2020, companies in the «perfeccionamiento empresarial» and
 entities with a wage system of their own; the foreigners whom each code leaves out; those who hold
 the posts of foreign investment that article 31.2 of Ley 77/1995 and then article 28.2 of Ley
-118/2014 speak of, until 24 September 2026; and, from Ley 189/2026, graduates of special education
-on a shorter day, foreign investment, prisoners and seafarers with foreign shipowners.
+118/2014 speak of, until 24 September 2026; the workers supplied to companies with foreign
+investment and to other foreign entities; the special development zone of Mariel, with 1.9 times the
+country's minimum from 1 October 2021; prisoners; seafarers with foreign shipowners; and, from Ley
+189/2026, graduates of special education on a shorter day, foreign investment and work abroad.
 -/
 
 namespace OWL.World.CU.Cells.LaborMinimumWage
@@ -451,6 +453,238 @@ def armed2026 : Cite :=
       monetarias, corresponde aplicar a los militares, combatientes y a sus trabajadores \
       civiles." }
 
+/-- Ley 116/2013, article 8: the Code holds in foreign investment and in branches of foreign
+companies, with the adaptations of other norms. -/
+def branches2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-8"
+    version := "2014-06-18", language := "es"
+    quote := "En las modalidades de la inversión extranjera, sucursales y agentes de sociedades \
+      mercantiles extranjeras radicadas en Cuba se cumple en materia de trabajo, lo establecido \
+      en este Código y su legislación complementaria, con las adecuaciones que establezca la Ley \
+      de la Inversión Extranjera y las disposiciones legales a tales efectos." }
+
+/-- Resolución 16/2014, second final provision: the norm on work under foreign investment before it.
+-/
+def earlier2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex20-resolucion-16/disposicion-final-segunda"
+    version := "2014-06-28", language := "es"
+    quote := "Se deroga la Resolución No. 23 de 24 de octubre de 2003 del Ministro de Trabajo y \
+      Seguridad Social" }
+
+/-- Resolución 16/2014, article 14: from what least wage the wages of supplied workers are set. -/
+def supply2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex20-resolucion-16/articulo-14"
+    version := "2014-06-28", language := "es"
+    quote := "Para fijar los salarios se parte de un mínimo, equivalente al salario promedio al \
+      cierre del año anterior en el país, en el momento de la negociación." }
+
+/-- Resolución 14/2018, article 13: the same, at the time of the contract for the supply of workers.
+-/
+def supply2018 : Cite :=
+  { source := "CU", provision := "goc-2018-503-ex38/articulo-13"
+    version := "2018-09-01", language := "es"
+    quote := "Para fijar los salarios se parte de un mínimo, equivalente al salario promedio al \
+      cierre del año anterior en el país, en el momento de la negociación del Contrato de \
+      Suministro de Fuerza de Trabajo." }
+
+/-- Resolución 42/2014, item Primero: the workers and the employers to whom its coefficient applies.
+-/
+def reach2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex53-resolucion-42/primero"
+    version := "2014-12-16", language := "es"
+    quote := "Se fija en dos (2) el coeficiente a tener en cuenta para el pago del salario por \
+      la entidad empleadora a los trabajadores cubanos y extranjeros residentes permanentes en \
+      Cuba que prestan servicios en las empresas mixtas o de capital totalmente extranjero y por \
+      las empresas mixtas autorizadas a contratar directamente su fuerza de trabajo." }
+
+/-- Resolución 42/2014, item Tercero: no post falls below the country's average wage of the year
+before. -/
+def floor2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex53-resolucion-42/tercero"
+    version := "2014-12-16", language := "es"
+    quote := "La aplicación de esta norma no puede implicar que ningún cargo se quede por debajo \
+      del salario medio del país del año anterior, ni del que cobra el trabajador actualmente." }
+
+/-- Resolución 42/2014, item Cuarto: it applies to the wages earned from October 2014. -/
+def earned2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex53-resolucion-42/cuarto"
+    version := "2014-12-16", language := "es"
+    quote := "Lo dispuesto en la presente Resolución comienza a aplicarse con los pagos de \
+      salario devengados a partir del mes de octubre de 2014." }
+
+/-- Resolución 33/2020, article 12.2: for supplied workers, at least the scale's wage for the post.
+-/
+def supply2021 : Cite :=
+  { source := "CU", provision := "goc-2020-798-ex69/articulo-12"
+    version := "2021-01-01", language := "es"
+    quote := "El salario acordado no puede ser inferior al que corresponde a cada cargo en la \
+      escala salarial vigente." }
+
+/-- Resolución 33/2020, fourth final provision: it applies from 1 December, with the wages paid in
+January 2021. -/
+def effectSupply : Cite :=
+  { source := "CU", provision := "goc-2020-798-ex69/disposicion-final-cuarta"
+    version := "2021-01-01", language := "es"
+    quote := "Lo dispuesto en la presente Resolución se aplica a partir del 1ro. de diciembre, \
+      con los pagos de salarios que se efectúan en el mes de enero de 2021." }
+
+/-- Resolución 56/2026, article 7.2: the same floor. -/
+def supply2026 : Cite :=
+  { source := "CU", provision := "goc-2026-489-o73/articulo-7"
+    version := "2026-09-03", language := "es"
+    quote := "La remuneración acordada no puede ser inferior al que corresponde a cada cargo en \
+      la escala salarial vigente." }
+
+/-- Resolución 20/2015, item Tercero: the norm on the staff of foreign entities before it. -/
+def earlierStaff : Cite :=
+  { source := "CU", provision := "go-2015-o40-resolucion-20/tercero"
+    version := "2015-09-29", language := "es"
+    quote := "Se deroga la Resolución No. 33 de 30 de mayo de 2007" }
+
+/-- Resolución 20/2015, article 22: the staff supplied to foreign entities are paid from the least
+wages that the ministry approved for each post. -/
+def staffPay : Cite :=
+  { source := "CU", provision := "go-2015-o40-resolucion-20/articulo-22"
+    version := "2015-09-29", language := "es"
+    quote := "La entidad empleadora efectúa el pago a los trabajadores por la remuneración por \
+      el trabajo en pesos cubanos, a partir de los salarios mínimos aprobados por el Ministerio \
+      de Trabajo y Seguridad Social para los cargos autorizados a contratar a las entidades \
+      extranjeras." }
+
+/-- Resolución 62/2026, second final provision: the norm on the same staff before it. -/
+def staffRepeal : Cite :=
+  { source := "CU", provision := "goc-2026-580-o82/disposicion-final-segunda"
+    version := "2026-10-02", language := "es"
+    quote := "Derogar la Resolución 61, de 31 de mayo de 2021, del titular del Ministerio de \
+      Trabajo y Seguridad Social." }
+
+/-- Resolución 62/2026, article 8.2: for the same staff, at least the scale's wage for the post. -/
+def staffFloor : Cite :=
+  { source := "CU", provision := "goc-2026-580-o82/articulo-8"
+    version := "2026-10-02", language := "es"
+    quote := "La remuneración acordada no puede ser inferior a la que corresponda a cada cargo \
+      según la escala salarial vigente." }
+
+/-- Resolución 42/2020, item Séptimo: the norms on the zone of Mariel before it. -/
+def zoneRepeal : Cite :=
+  { source := "CU", provision := "goc-2020-807-ex69/septimo"
+    version := "2021-01-01", language := "es"
+    quote := "Derogar las resoluciones 49, del 20 de septiembre de 2013 y 14, del 8 de abril de \
+      2014, ambas dictadas por la Ministra de Trabajo y Seguridad Social." }
+
+/-- Resolución 42/2020, item Tercero: with a foreign concessionaire or user, at least the scale's
+wage for the post. -/
+def zoneFloor : Cite :=
+  { source := "CU", provision := "goc-2020-807-ex69/tercero"
+    version := "2021-01-01", language := "es"
+    quote := "el salario acordado no puede ser inferior al que corresponde a cada cargo en la \
+      escala vigente." }
+
+/-- Resolución 42/2020, item Octavo: it applies from 1 December, with the wages paid in January
+2021. -/
+def zoneEffect : Cite :=
+  { source := "CU", provision := "goc-2020-807-ex69/octavo"
+    version := "2021-01-01", language := "es"
+    quote := "Lo dispuesto en la presente Resolución se aplica a partir del 1ro. de diciembre, \
+      con los pagos de salarios que se efectúan en el mes de enero de 2021." }
+
+/-- Resolución 78/2021, item Primero: to whom the wage regime of the zone applies. -/
+def zoneReach : Cite :=
+  { source := "CU", provision := "goc-2021-927-ex87/primero"
+    version := "2021-10-01", language := "es"
+    quote := "Establecer el régimen especial salarial para la Zona Especial de Desarrollo \
+      Mariel, en lo adelante ZED Mariel, de aplicación a los concesionarios, usuarios y \
+      entidades que intervienen en el desarrollo de infraestructuras en la Zona." }
+
+/-- Resolución 78/2021, item Tercero: 1.9 times the country's minimum. -/
+def zoneRate : Cite :=
+  { source := "CU", provision := "goc-2021-927-ex87/tercero"
+    version := "2021-10-01", language := "es"
+    quote := "Establecer que el salario mínimo en la ZED Mariel es equivalente a 1,9 veces al \
+      mínimo establecido en el país." }
+
+/-- Resolución 78/2021, fourth final provision: it is in force from 1 October 2021. -/
+def zoneStart : Cite :=
+  { source := "CU", provision := "goc-2021-927-ex87/disposicion-final-cuarta"
+    version := "2021-10-01", language := "es"
+    quote := "Lo dispuesto en la presente Resolución entra en vigor a partir del 1ro. de octubre \
+      de 2021." }
+
+/-- Ley 189/2026, article 7: the Code holds in foreign investment, in foreign representations and in
+the special development zones, with the adaptations of specific norms. -/
+def zones2026 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-7"
+    version := "2026-09-25", language := "es"
+    quote := "En las modalidades de la inversión extranjera, en las representaciones comerciales \
+      extranjeras radicadas en Cuba y en las zonas especiales de desarrollo se cumple en materia \
+      de trabajo lo establecido en este Código y su legislación complementaria, con las \
+      adecuaciones que establecen las disposiciones normativas específicas dictadas a tales \
+      efectos, siempre que no afecte los derechos y garantías de los trabajadores." }
+
+/-- Ley 62/1987, article 31.1 a): prisoners are paid for the work they do. -/
+def paid1999 : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-31"
+    version := "1999-03-15", language := "es"
+    quote := "se les remunera por el trabajo socialmente útil que realizan" }
+
+/-- Decreto-Ley 81/2023, article 6 k): prisoners are paid by the forms and systems of pay of the
+entity where they work. -/
+def prisonPay2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/articulo-6"
+    version := "2024-03-17", language := "es"
+    quote := "el trabajo se remunera en correspondencia con las formas y sistemas de pago que se \
+      aplican en la entidad donde laboran, con las adecuaciones que se establecen en este \
+      Decreto-Ley" }
+
+/-- Decreto-Ley 81/2023, first final provision: who completes it. -/
+def prisonRules2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/primero"
+    version := "2024-03-17", language := "es"
+    quote := "Los ministerios del Interior y de Finanzas y Precios, dentro de los sesenta días \
+      hábiles siguientes a la fecha de entrada en vigor del presente Decreto-Ley, establecen las \
+      disposiciones complementarias necesarias para su cumplimiento." }
+
+/-- Decreto-Ley 81/2023, only special provision: the ministry of the armed forces adapts it. -/
+def forces2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/disposicion-especial-unica"
+    version := "2024-03-17", language := "es"
+    quote := "El Ministerio de las Fuerzas Armadas Revolucionarias a partir de sus \
+      particularidades, adecua lo dispuesto en este Decreto-Ley y aprueba las disposiciones \
+      normativas aplicables a los militares y a las personas civiles privadas de libertad que \
+      trabajan dentro o fuera de los establecimientos penitenciarios." }
+
+/-- Resolución 467/2019, fifth final provision: the norms on hiring seafarers before it. -/
+def sailorRepeal : Cite :=
+  { source := "CU", provision := "goc-2020-482-o48/disposicion-final-quinta"
+    version := "2020-07-09", language := "es"
+    quote := "Se derogan la Resolución 114, de 7 de abril de 2009 y la Resolución 408, de 7 de \
+      octubre de 2011, ambas dictadas por el Ministro del Transporte." }
+
+/-- Resolución 467/2019, article 4: seafarers hired by a foreign shipowner count as employed abroad
+and have the whole wage that their contract states. -/
+def sailor2020 : Cite :=
+  { source := "CU", provision := "goc-2020-482-o48/articulo-4"
+    version := "2020-07-09", language := "es"
+    quote := "Los marinos contratados por EL EMPLEADOR, se consideran como trabajadores \
+      asalariados en el exterior y reciben el ciento por ciento del salario total pactado en el \
+      contrato de enrolo" }
+
+/-- Resolución 467/2019, first final provision: who sets the rules on their conditions of work. -/
+def procedure2020 : Cite :=
+  { source := "CU", provision := "goc-2020-482-o48/disposicion-final-primera"
+    version := "2020-07-09", language := "es"
+    quote := "El Director General del Grupo Empresarial de Transporte Marítimo Portuario, GEMAR, \
+      dicta el procedimiento para la selección y permanencia de la Gente de Mar en el Registro \
+      de Datos de la Empresa SELECMAR y sobre las condiciones laborales" }
+
+/-- Ley 189/2026, article 444: who works abroad has the labour rights that specific norms give. -/
+def abroad2026 : Cite :=
+  { source := "CU", provision := "goc-2026-540-o78/articulo-444"
+    version := "2026-09-25", language := "es"
+    quote := "Durante el período en que la persona trabajadora labora en el exterior, le asisten \
+      los derechos del trabajo y la seguridad social que le correspondan, según lo previsto en \
+      las disposiciones normativas específicas." }
+
 /-- Three readings of the minimum in the companies of the «perfeccionamiento empresarial». -/
 def improvedAmount : Blocker :=
   .human improved2005 "salario mínimo de 225 pesos más el incremento del 30%"
@@ -537,22 +771,213 @@ def armedGap2026 : Blocker :=
     tenth special provision of Ley 189/2026, which the text mirror does not hold: whether they set \
     a minimum wage other than the country's"
 
-/-- The special regime of prisoners' work. -/
+/-- From 18 to 27 June 2014: the rules on work under foreign investment. -/
+def investmentGap : Blocker :=
+  .gap "Resolución 23 of 24 October 2003 of the Ministro de Trabajo y Seguridad Social, which \
+    Resolución 16/2014, on work under foreign investment, repeals from 28 June 2014, and which \
+    is not in the text mirror: whether it sets a least wage for the workers whom an employing \
+    entity supplies, and which"
+
+/-- From 28 June to 30 September 2014: what the least wage of article 14 binds. -/
+def supplyOpen : Blocker :=
+  .human supply2014 "se parte de un mínimo"
+    "Two readings stand. The article sets the least wage of supplied workers: no wage may be set \
+    under the country's average wage at the close of the year before the negotiation. Or it only \
+    says where the parties start when they set the wages, among the elements of article 13, and \
+    the least that a worker is owed stays the 225 pesos a month of every worker, since article 8 \
+    of Ley 116/2013 applies the Code there. A person has to decide which holds."
+
+/-- The figure on which article 14 of Resolución 16/2014 turns. -/
+def averageBefore : Blocker :=
+  .fact "the country's average wage at the close of the year before the wage was negotiated, \
+    from which article 14 of Resolución 16/2014 starts, and which no text in the mirror states"
+
+/-- The figure on which item Tercero of Resolución 42/2014 turns. -/
+def average : Blocker :=
+  .fact "the country's average wage of the year before, under which item Tercero of Resolución \
+    42/2014 lets no post fall, and which no text in the mirror states"
+
+/-- The other half of the same floor. -/
+def paidBefore : Blocker :=
+  .fact "what the worker was already paid when Resolución 42/2014 was applied, under which its \
+    item Tercero lets no post fall either"
+
+/-- From 1 December 2020 to 2 September 2026, for workers supplied to foreign investment. -/
+def post2020 : Blocker :=
+  .fact "the post the worker holds and its group in the wage scale, on which article 12.2 of \
+    Resolución 33/2020 makes the least wage of supplied workers turn"
+
+/-- From 1 December 2020 to 30 September 2021, with a foreign concessionaire of the zone. -/
+def postZone : Blocker :=
+  .fact "the post the worker holds and its group in the wage scale, on which item Tercero of \
+    Resolución 42/2020 makes the least wage turn"
+
+/-- From 3 to 24 September 2026, for workers supplied to foreign investment. -/
+def postSupply : Blocker :=
+  .fact "the post the worker holds and its group in the wage scale, on which article 7.2 of \
+    Resolución 56/2026 makes the least pay of supplied workers turn"
+
+/-- From 29 September 2015 to 30 May 2021, for the staff of foreign entities. -/
+def postStaff : Blocker :=
+  .fact "the post the worker holds, since article 22 of Resolución 20/2015 has a least wage for \
+    each post that a foreign entity may hire"
+
+/-- From 2 October 2026, for the staff of foreign entities. -/
+def postNow : Blocker :=
+  .fact "the post the worker holds and its group in the wage scale, on which article 8.2 of \
+    Resolución 62/2026 makes the least pay of supplied staff turn"
+
+/-- From 18 June 2014 to 28 September 2015: the rules on staff supplied to foreign entities. -/
+def staffGap2014 : Blocker :=
+  .gap "Resolución 33 of 30 May 2007 of the Ministro de Trabajo y Seguridad Social, on the \
+    labour regime of the staff hired to serve in branches of foreign companies, which Resolución \
+    20/2015 repeals and which is not in the text mirror. Article 8 of Ley 116/2013 applies the \
+    Code there with the adaptations of other norms: whether that resolution sets a least wage, \
+    and which"
+
+/-- From 29 September 2015 to 30 May 2021: the least wages of article 22 of Resolución 20/2015. -/
+def staffMinimums : Blocker :=
+  .gap "the least wages that the Ministerio de Trabajo y Seguridad Social approved for the posts \
+    that foreign entities may hire, in force on some day from 29 September 2015 to 30 May 2021, \
+    from which article 22 of Resolución 20/2015 has the staff paid, and which the text mirror \
+    does not hold"
+
+/-- From 31 May 2021 to 1 October 2026: the rules on staff supplied to foreign entities. -/
+def staffGap2021 : Blocker :=
+  .gap "Resolución 61 of 31 May 2021 of the Ministro de Trabajo y Seguridad Social, which \
+    Resolución 62/2026 repeals by name, and whose text was not found. Resolución 20/2015 before \
+    it has the staff paid from the least wages approved for each post, and Resolución 62/2026 \
+    after it sets the wage of the post in the scale as the least: whether Resolución 61/2021 set \
+    a least wage, and which"
+
+/-- From 18 June 2014 to 30 November 2020: the rules on wages in the zone of Mariel. -/
+def zoneGap : Blocker :=
+  .gap "Resolución 49 of 20 September 2013 and Resolución 14 of 8 April 2014 of the Ministra de \
+    Trabajo y Seguridad Social, which Resolución 42/2020, on the pay of workers in the Zona \
+    Especial de Desarrollo Mariel, repeals, and which are not in the text mirror: whether they \
+    set a least wage for those who work in the zone, and which"
+
+/-- A proportion of the minimum of the zone, which the cell does not write. -/
+def zoneShare : Blocker :=
+  .human zoneRate "equivalente a 1,9 veces al mínimo establecido en el país"
+    "The text gives the answer: 1.9 times the country's minimum for part-time work, which is the \
+    monthly minimum in proportion to the time worked. That is one amount for each number of \
+    hours, and a cell writes an amount only as a literal. Core has no kind for an answer the \
+    text gives and a cell cannot write, so `human` stands in for it."
+
+/-- A week of 40 hours in the zone. -/
+def zoneForty : Blocker :=
+  .human zoneRate "mínimo establecido en el país"
+    "Whether the minimum of the zone for a week of 40 hours is 1.9 times the one monthly amount \
+    of the country, or 1.9 times the salary that the wage scale gives its first group for 40 \
+    hours, if the country's own minimum for that week is the lower one. The question is the one \
+    that `forty-hours` leaves open for the country."
+
+/-- Pay by an hourly rate in the zone, from 1 July 2026. -/
+def zoneHour : Blocker :=
+  .human zoneRate "mínimo establecido en el país"
+    "Whether the minimum of who is paid by an hourly rate in the zone is 1.9 times the 16.84 \
+    pesos an hour of item Segundo of Resolución 14/2026, that is 31.996 pesos, or whether item \
+    Tercero speaks only of the country's monthly minimum, so that 6099 pesos a month are owed \
+    for the full time and no hourly amount is set."
+
+/-- A graduate of special education on a shorter day in the zone, from 25 September 2026. -/
+def zoneAssessed : Blocker :=
+  .human special2026 "se garantiza una remuneración equivalente a este"
+    "Whether article 35.2 of Ley 189/2026 guarantees this graduate, in the zone, the 3210 pesos \
+    of the country's minimum, which it names, or the 6099 pesos of the minimum that holds in the \
+    zone."
+
+/-- From 25 September 2026: two floors with a foreign concessionaire or user of the zone. -/
+def zoneForeign : Blocker :=
+  .human foreign2026 "no puede ser inferior al que corresponde a cada cargo en la escala \
+    salarial vigente"
+    "Which floor holds for who works for a foreign concessionaire or user of the zone. Article \
+    430.1 of Ley 189/2026 sets the wage of the post in the scale for all the forms of foreign \
+    investment. Resolución 78/2021 sets a minimum of the zone, 1.9 times the country's, 6099 \
+    pesos a month, and its first final provision leaves Resolución 29/2020, with its scale, \
+    without effect in the companies there; article 7 of the law keeps such adaptations so long \
+    as they do not affect the rights of workers. If both hold, the higher is the least."
+
+/-- From 18 June 2014 to 28 November 2022: the least pay of prisoners who work. -/
+def prisonOpen1999 : Blocker :=
+  .human paid1999 "se les remunera por el trabajo socialmente útil que realizan"
+    "Two readings stand. The Penal Code of 1987 has prisoners paid for their work and states no \
+    least pay; read as the whole of what they are owed, it gives none. Article 9 a) of Ley \
+    116/2013 counts as a worker any Cuban or permanent resident who works for pay under another, \
+    and no provision of that Code leaves prisoners out: then they have the country's minimum by \
+    its article 110. A person has to decide which holds."
+
+/-- From 29 November 2022 to 16 March 2024: the least pay of prisoners who work. -/
+def prisonOpen2022 : Blocker :=
+  .human prisonPay2022 "de conformidad con las disposiciones salariales vigentes en el país"
+    "Two readings stand. The rules on wages in force in the country take in the one that sets \
+    the country's minimum, so a prisoner who works full time has it. Or the article only says by \
+    which rules the pay is reckoned, as its item a) gives the rights of the Code only so far as \
+    they are applicable, and names no minimum. A person has to decide which holds."
+
+/-- From 17 March 2024 to 24 September 2026: the same, under Decreto-Ley 81/2023. -/
+def prisonOpen2024 : Blocker :=
+  .human prisonPay2024 "en correspondencia con las formas y sistemas de pago que se aplican en \
+    la entidad donde laboran"
+    "Two readings stand. The prisoner is paid as the other workers of the entity are, and by \
+    article 109 b) of Ley 152/2022 under the rules on wages in force in the country, so the \
+    country's minimum is the least. Or the special regime states all that holds for the pay of \
+    prisoners: it names no least, and its article 4 lists the matters that the general \
+    legislation governs, with no word on the pay of ordinary work. A person has to decide which \
+    holds."
+
+/-- From 25 September 2026: the same, under Ley 189/2026. -/
+def prisonOpen2026 : Blocker :=
+  .human prisonPay2026 "las condiciones de pago de la remuneración"
+    "Two readings stand. Article 248.2 lets no one who works full time under an employer be paid \
+    less than the country's minimum, whatever the sector, and Decreto-Ley 81/2023 has prisoners \
+    paid as the entity where they work pays. Or article 446.1 lists the matters on which the \
+    Code governs their work, with no word on ordinary pay, and article 447.2 leaves the \
+    conditions of pay to the special regime, which names no least. A person has to decide which \
+    holds."
+
+/-- From 17 March 2024: the rules that complete Decreto-Ley 81/2023. -/
 def prisonGap : Blocker :=
-  .gap "the specific norm on the work of persons deprived of liberty, to which article 447 of Ley \
-    189/2026 leaves the conditions of their pay, and which the text mirror does not hold: whether \
-    it sets a minimum wage, and which"
+  .gap "the complementary provisions on the work of persons deprived of liberty that the first \
+    final provision of Decreto-Ley 81/2023 orders from the ministries of the interior and of \
+    finance and prices, and which the text mirror does not hold: whether they set a least pay, \
+    and which. The decree-law itself names none"
 
-/-- The specific rules on seafarers with foreign shipowners. -/
+/-- From 17 March 2024: the rules of the ministry of the armed forces on prisoners who work. -/
+def prisonForcesGap : Blocker :=
+  .gap "the norms by which the Ministerio de las Fuerzas Armadas Revolucionarias adapts \
+    Decreto-Ley 81/2023 for the military and the civilians deprived of liberty who work, under \
+    its only special provision, and which the text mirror does not hold: whether they set a \
+    least pay, and which"
+
+/-- From 18 June 2014 to 8 July 2020: the rules on seafarers with foreign shipowners. -/
+def seaGap2014 : Blocker :=
+  .gap "Resolución 114 of 7 April 2009 and Resolución 408 of 7 October 2011 of the Ministro del \
+    Transporte, which Resolución 467/2019, on hiring seafarers for foreign shipowners, repeals \
+    and which are not in the text mirror. Article 4 of Ley 116/2013 applies the Code to \
+    employers established in the national territory: whether those resolutions give these \
+    seafarers a least wage, and which"
+
+/-- From 9 July 2020: the rules that complete Resolución 467/2019. -/
 def seaGap : Blocker :=
-  .gap "the specific norms on seafarers who serve on ships of foreign owners or operators, to \
-    which article 449.1 of Ley 189/2026 leaves their relation of work, and which the text mirror \
-    does not hold: whether they set a minimum wage, and which"
+  .gap "the rules on the least wage of seafarers who serve on ships of foreign owners or \
+    operators, beyond Resolución 467/2019, which gives them the whole wage that their contract \
+    states and names no least. Its first final provision orders a procedure of the director of \
+    the group GEMAR on their conditions of work, and its articles 17, 20.2 and 21 refer to the \
+    international conventions on seafarers. The text mirror holds neither: whether they set a \
+    least wage, and which"
 
-/-- In foreign investment the lowest pay is that of the worker's post. -/
+/-- The specific rules on work abroad. -/
+def abroadGap : Blocker :=
+  .gap "the specific norms on work in another country, by which article 444 of Ley 189/2026 has \
+    the worker keep the labour rights that correspond, and which the text mirror does not hold: \
+    whether they set a least wage, and which"
+
+/-- From 25 September 2026: in foreign investment the lowest pay is that of the worker's post. -/
 def post : Blocker :=
-  .fact "the post the worker holds and its group in the wage scale, on which article 430.1 of Ley \
-    189/2026 makes the lowest pay in foreign investment turn"
+  .fact "the post the worker holds and its group in the wage scale, on which article 430.1 of \
+    Ley 189/2026 makes the lowest pay in foreign investment turn"
 
 /-- A proportion of the monthly minimum, under Ley 116/2013, which the cell does not write. -/
 def share2014 : Blocker :=
@@ -610,6 +1035,15 @@ def fortyBudgetedNow : Blocker :=
     Item Primero of Resolución 14/2026 speaks of the minimum of the scale, and item Primero of \
     Resolución 15/2026 gives the first group of the sector's scale 2920 for 40 hours."
 
+/-- The regimes set apart on every day until 24 September 2026, whatever the hours and the form of
+pay. -/
+def apart : Local → Bool := fun l =>
+  l.regime == .armedInstitutions || l.regime == .notPermanentResident ||
+    l.regime == .unlistedForeigner || l.regime == .foreignInvestmentPost ||
+    l.regime == .suppliedWorker || l.regime == .foreignEntityStaff ||
+    l.regime == .marielForeign || l.regime == .prisoner ||
+    l.regime == .armedForcesPrisoner || l.regime == .seafarer
+
 /-- Part-time work from 1 July 2019 to 30 November 2020: a proportion of 225 pesos a month, or of
 the scale's first group in the budgeted units. -/
 def partTime2019 : Exception Local Answer :=
@@ -618,9 +1052,7 @@ def partTime2019 : Exception Local Answer :=
       orders a shorter day."
     basis := [partial2014, assessed2014, rate2005, scale2019]
     applies := fun _ l =>
-      (l.week == .partTime || l.week == .assessed) && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      (l.week == .partTime || l.week == .assessed) && !(apart l) && !(l.regime == .mariel)
     outcome := fun _ l =>
       if l.regime == .improvement then .undetermined [share2014, improvedAmount, improvedRules]
       else if l.regime == .ownSystem then .undetermined [share2014, ownSystems]
@@ -653,9 +1085,7 @@ def partTime2014 : Exception Local Answer :=
       orders a shorter day."
     basis := [partial2014, assessed2014, rate2005]
     applies := fun _ l =>
-      (l.week == .partTime || l.week == .assessed) && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      (l.week == .partTime || l.week == .assessed) && !(apart l) && !(l.regime == .mariel)
     outcome := fun _ l =>
       if l.regime == .improvement then .undetermined [share2014, improvedAmount, improvedRules]
       else if l.regime == .ownSystem then .undetermined [share2014, ownSystems]
@@ -667,9 +1097,7 @@ def hourlyRate2014 : Exception Local Answer :=
     summary := "The wage is earned by an hourly rate."
     basis := [hourly2005, effect2005]
     applies := fun _ l =>
-      l.hourly && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost) && !(l.regime == .improvement) &&
+      l.hourly && !(apart l) && !(l.regime == .mariel) && !(l.regime == .improvement) &&
         !(l.regime == .ownSystem)
     outcome := fun _ _ =>
       .determined { rate := { amount := { minor := 118, currency := "CUP" }, per := .hour } }
@@ -682,9 +1110,7 @@ def hourlyRate2019 : Exception Local Answer :=
     summary := "The wage is earned by an hourly rate, outside the budgeted units."
     basis := [hourly2005, effect2005, budgetedOnly2019, void2019]
     applies := fun _ l =>
-      l.hourly && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost) && !(l.regime == .improvement) &&
+      l.hourly && !(apart l) && !(l.regime == .mariel) && !(l.regime == .improvement) &&
         !(l.regime == .ownSystem) && !(l.regime == .budgetedUnit)
     outcome := fun _ _ =>
       .determined { rate := { amount := { minor := 118, currency := "CUP" }, per := .hour } }
@@ -716,9 +1142,7 @@ def partTime2020 : Exception Local Answer :=
       orders a shorter day."
     basis := [partial2014, assessed2014, rate2020]
     applies := fun _ l =>
-      (l.week == .partTime || l.week == .assessed) && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      (l.week == .partTime || l.week == .assessed) && !(apart l)
     outcome := fun _ _ => .undetermined [share2014] }
 
 /-- Part-time work at 3210 pesos a month for the whole time, under Ley 116/2013. -/
@@ -728,9 +1152,7 @@ def partTime2026 : Exception Local Answer :=
       orders a shorter day."
     basis := [partial2014, assessed2014, rate2026]
     applies := fun _ l =>
-      (l.week == .partTime || l.week == .assessed) && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      (l.week == .partTime || l.week == .assessed) && !(apart l) && !(l.regime == .mariel)
     outcome := fun _ _ => .undetermined [share2014] }
 
 /-- Part-time work under Ley 189/2026. -/
@@ -749,9 +1171,7 @@ def fortyHours2020 : Exception Local Answer :=
     summary := "The full working week is 40 hours."
     basis := [rate2020, scale2020, group2014, full2014, week2014]
     applies := fun _ l =>
-      l.week == .forty && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      l.week == .forty && !(apart l)
     outcome := fun _ _ => .undetermined [forty2020] }
 
 /-- A week of 40 hours from 16 September 2021 to 30 June 2026. -/
@@ -760,9 +1180,7 @@ def fortyHours2021 : Exception Local Answer :=
     summary := "The full working week is 40 hours."
     basis := [rate2020, group2014, full2014, week2014]
     applies := fun _ l =>
-      l.week == .forty && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      l.week == .forty && !(apart l)
     outcome := fun _ _ => .undetermined [forty2021, scaleGap2021] }
 
 /-- A week of 40 hours from 1 July to 24 September 2026, outside the budgeted sector. -/
@@ -771,9 +1189,7 @@ def fortyHours2026 : Exception Local Answer :=
     summary := "The full working week is 40 hours, outside the budgeted sector."
     basis := [rate2026, group2014, full2014, week2014]
     applies := fun _ l =>
-      l.week == .forty && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost) && !(l.regime == .budgetedUnit)
+      l.week == .forty && !(apart l) && !(l.regime == .mariel) && !(l.regime == .budgetedUnit)
     outcome := fun _ _ => .undetermined [forty2021, scaleGap2026] }
 
 /-- A week of 40 hours under Ley 189/2026, outside the budgeted sector. -/
@@ -816,9 +1232,7 @@ def hourlyRate2026 : Exception Local Answer :=
     summary := "The wage is earned by an hourly rate."
     basis := [hourly2026, effect2026]
     applies := fun _ l =>
-      l.hourly && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      l.hourly && !(apart l) && !(l.regime == .mariel)
     outcome := fun _ _ =>
       .determined { rate := { amount := { minor := 1684, currency := "CUP" }, per := .hour } }
         [hourly2026] }
@@ -848,30 +1262,413 @@ def specialEducation : Exception Local Answer :=
       .determined { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
         [special2026, rate2026] }
 
-/-- Foreign investment: the scale's wage for the post. -/
+/-- Workers supplied to foreign investment, from 18 to 27 June 2014. -/
+def supplied2003 : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [branches2014, earlier2014]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [investmentGap] }
+
+/-- The same from 28 June to 30 September 2014. -/
+def supplied2014 : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [supply2014]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [supplyOpen, averageBefore] }
+
+/-- The same from 1 October 2014 to 31 August 2018. -/
+def suppliedFloor : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [floor2014, earned2014, reach2014, supply2014]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [average, paidBefore] }
+
+/-- The same from 1 September 2018 to 30 November 2020. -/
+def supplied2018 : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [floor2014, reach2014, supply2018]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [average, paidBefore] }
+
+/-- Workers whom a joint venture hires itself, from 1 October 2014 to 30 November 2020. -/
+def jointHire : Exception Local Answer :=
+  { name := "joint-venture-hire"
+    summary := "A Cuban or a permanent resident whom a joint venture authorised to do so hires \
+      itself."
+    basis := [floor2014, earned2014, reach2014]
+    applies := fun _ l => l.regime == .jointVentureHire
+    outcome := fun _ _ => .undetermined [average, paidBefore] }
+
+/-- Workers supplied to foreign investment, while the mirror holds the scale. -/
+def supplied2020 : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [supply2021, effectSupply, scale2020]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [post2020] }
+
+/-- The same from 16 September 2021 to 30 June 2026. -/
+def supplied2021 : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [supply2021]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [scaleGap2021, post2020] }
+
+/-- The same from 1 July to 2 September 2026. -/
+def suppliedJuly : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [supply2021]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [scaleGap2026, post2020] }
+
+/-- The same from 3 to 24 September 2026. -/
+def suppliedSeptember : Exception Local Answer :=
+  { name := "supplied-worker"
+    summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
+      venture or to a wholly foreign company, or who serves under an international economic \
+      association contract with a pay agreed for the supply of workers."
+    basis := [supply2026]
+    applies := fun _ l => l.regime == .suppliedWorker
+    outcome := fun _ _ => .undetermined [scaleGap2026, postSupply] }
+
+/-- Foreign investment under Ley 189/2026: the scale's wage for the post. -/
 def foreignInvestment : Exception Local Answer :=
   { name := "foreign-investment"
     summary := "The worker serves in one of the forms of foreign investment."
     basis := [foreign2026]
     applies := fun _ l =>
-      l.regime == .foreignInvestment || l.regime == .foreignInvestmentPost
+      l.regime == .foreignInvestment || l.regime == .foreignInvestmentPost ||
+        l.regime == .suppliedWorker || l.regime == .jointVentureHire
     outcome := fun _ _ => .undetermined [scaleGap2026, post] }
 
-/-- Prisoners who work. -/
+/-- Staff supplied to foreign entities, from 18 June 2014 to 28 September 2015. -/
+def staff2014 : Exception Local Answer :=
+  { name := "foreign-entity-staff"
+    summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
+      a foreign company, representation, branch or institution established in Cuba, outside \
+      foreign investment."
+    basis := [branches2014, earlierStaff]
+    applies := fun _ l => l.regime == .foreignEntityStaff
+    outcome := fun _ _ => .undetermined [staffGap2014] }
+
+/-- The same from 29 September 2015 to 30 May 2021. -/
+def staff2015 : Exception Local Answer :=
+  { name := "foreign-entity-staff"
+    summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
+      a foreign company, representation, branch or institution established in Cuba, outside \
+      foreign investment."
+    basis := [staffPay]
+    applies := fun _ l => l.regime == .foreignEntityStaff
+    outcome := fun _ _ => .undetermined [staffMinimums, postStaff] }
+
+/-- The same from 31 May 2021 to 24 September 2026. -/
+def staff2021 : Exception Local Answer :=
+  { name := "foreign-entity-staff"
+    summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
+      a foreign company, representation, branch or institution established in Cuba, outside \
+      foreign investment."
+    basis := [branches2014, staffRepeal]
+    applies := fun _ l => l.regime == .foreignEntityStaff
+    outcome := fun _ _ => .undetermined [staffGap2021] }
+
+/-- The same from 25 September to 1 October 2026. -/
+def staffCode : Exception Local Answer :=
+  { name := "foreign-entity-staff"
+    summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
+      a foreign company, representation, branch or institution established in Cuba, outside \
+      foreign investment."
+    basis := [zones2026, staffRepeal]
+    applies := fun _ l => l.regime == .foreignEntityStaff
+    outcome := fun _ _ => .undetermined [staffGap2021] }
+
+/-- The same from 2 October 2026. -/
+def staffNow : Exception Local Answer :=
+  { name := "foreign-entity-staff"
+    summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
+      a foreign company, representation, branch or institution established in Cuba, outside \
+      foreign investment."
+    basis := [staffFloor]
+    applies := fun _ l => l.regime == .foreignEntityStaff
+    outcome := fun _ _ => .undetermined [scaleGap2026, postNow] }
+
+/-- The zone of Mariel until 30 November 2020. -/
+def zone2013 : Exception Local Answer :=
+  { name := "mariel-zone"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure."
+    basis := [branches2014, zoneRepeal]
+    applies := fun _ l => l.regime == .mariel || l.regime == .marielForeign
+    outcome := fun _ _ => .undetermined [zoneGap] }
+
+/-- Foreign concessionaires and users of the zone, while the mirror holds the scale. -/
+def zoneForeign2020 : Exception Local Answer :=
+  { name := "mariel-zone-foreign-company"
+    summary := "A Cuban or a permanent resident who works for a foreign concessionaire or user \
+      of the Zona Especial de Desarrollo Mariel."
+    basis := [zoneFloor, zoneEffect, scale2020]
+    applies := fun _ l => l.regime == .marielForeign
+    outcome := fun _ _ => .undetermined [postZone] }
+
+/-- The same from 16 to 30 September 2021. -/
+def zoneForeign2021 : Exception Local Answer :=
+  { name := "mariel-zone-foreign-company"
+    summary := "A Cuban or a permanent resident who works for a foreign concessionaire or user \
+      of the Zona Especial de Desarrollo Mariel."
+    basis := [zoneFloor]
+    applies := fun _ l => l.regime == .marielForeign
+    outcome := fun _ _ => .undetermined [scaleGap2021, postZone] }
+
+/-- The zone from 1 October 2021 to 30 June 2026: 1.9 times 2100 pesos a month, 3990. -/
+def zone2021 : Exception Local Answer :=
+  { name := "mariel-zone"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, with a full week \
+      of 44 hours."
+    basis := [zoneRate, zoneReach, zoneStart, rate2020]
+    applies := fun _ l =>
+      (l.regime == .mariel || l.regime == .marielForeign) && l.week == .fortyFour
+    outcome := fun _ _ =>
+      .determined
+        { rate :=
+            { amount :=
+                Money.scale { minor := 210000, currency := "CUP" } { num := 19, den := 10 }
+                  { step := 1, mode := .up }
+              per := .month } }
+        [zoneRate, zoneReach, rate2020] }
+
+/-- The zone at 40 hours a week, on the same days. -/
+def zoneForty2021 : Exception Local Answer :=
+  { name := "mariel-zone-forty-hours"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, with a full week \
+      of 40 hours."
+    basis := [zoneRate, zoneReach, rate2020, group2014, week2014]
+    applies := fun _ l => (l.regime == .mariel || l.regime == .marielForeign) && l.week == .forty
+    outcome := fun _ _ => .undetermined [zoneForty, scaleGap2021] }
+
+/-- The zone part-time, from 1 October 2021 to 24 September 2026. -/
+def zonePart2014 : Exception Local Answer :=
+  { name := "mariel-zone-part-time"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, on a day and week \
+      shorter than the full ones."
+    basis := [zoneRate, zoneReach, partial2014, assessed2014]
+    applies := fun _ l =>
+      (l.regime == .mariel || l.regime == .marielForeign) &&
+        (l.week == .partTime || l.week == .assessed)
+    outcome := fun _ _ => .undetermined [zoneShare] }
+
+/-- The zone from 1 July to 24 September 2026: 1.9 times 3210 pesos a month, 6099. -/
+def zone2026 : Exception Local Answer :=
+  { name := "mariel-zone"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, with a full week \
+      of 44 hours, who is not paid by an hourly rate."
+    basis := [zoneRate, zoneReach, rate2026]
+    applies := fun _ l =>
+      (l.regime == .mariel || l.regime == .marielForeign) && l.week == .fortyFour && !l.hourly
+    outcome := fun _ _ =>
+      .determined
+        { rate :=
+            { amount :=
+                Money.scale { minor := 321000, currency := "CUP" } { num := 19, den := 10 }
+                  { step := 1, mode := .up }
+              per := .month } }
+        [zoneRate, zoneReach, rate2026] }
+
+/-- The zone at 40 hours a week, on the same days. -/
+def zoneForty2026 : Exception Local Answer :=
+  { name := "mariel-zone-forty-hours"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, with a full week \
+      of 40 hours, who is not paid by an hourly rate."
+    basis := [zoneRate, zoneReach, rate2026, group2014, week2014]
+    applies := fun _ l =>
+      (l.regime == .mariel || l.regime == .marielForeign) && l.week == .forty && !l.hourly
+    outcome := fun _ _ => .undetermined [zoneForty, scaleGap2026] }
+
+/-- The zone part-time, on the same days. -/
+def zonePart2026 : Exception Local Answer :=
+  { name := "mariel-zone-part-time"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, on a day and week \
+      shorter than the full ones, who is not paid by an hourly rate."
+    basis := [zoneRate, zoneReach, partial2014, assessed2014]
+    applies := fun _ l =>
+      (l.regime == .mariel || l.regime == .marielForeign) &&
+        (l.week == .partTime || l.week == .assessed) && !l.hourly
+    outcome := fun _ _ => .undetermined [zoneShare] }
+
+/-- The zone by an hourly rate, from 1 July to 24 September 2026. -/
+def zoneHourly : Exception Local Answer :=
+  { name := "mariel-zone-hourly-rate"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, whose wage is \
+      earned by an hourly rate."
+    basis := [zoneRate, zoneReach, hourly2026]
+    applies := fun _ l => (l.regime == .mariel || l.regime == .marielForeign) && l.hourly
+    outcome := fun _ _ => .undetermined [zoneHour] }
+
+/-- The zone under Ley 189/2026: 1.9 times 3210 pesos a month, 6099. -/
+def zoneNow : Exception Local Answer :=
+  { name := "mariel-zone"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, with a full week \
+      of 44 hours, who is not paid by an hourly rate and does not work for a foreign \
+      concessionaire or user."
+    basis := [zoneRate, zoneReach, zones2026, rate2026]
+    applies := fun _ l => l.regime == .mariel && l.week == .fortyFour && !l.hourly
+    outcome := fun _ _ =>
+      .determined
+        { rate :=
+            { amount :=
+                Money.scale { minor := 321000, currency := "CUP" } { num := 19, den := 10 }
+                  { step := 1, mode := .up }
+              per := .month } }
+        [zoneRate, zoneReach, rate2026] }
+
+/-- The zone at 40 hours a week, under Ley 189/2026. -/
+def zoneFortyNow : Exception Local Answer :=
+  { name := "mariel-zone-forty-hours"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, with a full week \
+      of 40 hours, who is not paid by an hourly rate."
+    basis := [zoneRate, zoneReach, rate2026, week2026]
+    applies := fun _ l => l.regime == .mariel && l.week == .forty && !l.hourly
+    outcome := fun _ _ => .undetermined [zoneForty, scaleGap2026] }
+
+/-- The zone part-time, under Ley 189/2026. -/
+def zonePartNow : Exception Local Answer :=
+  { name := "mariel-zone-part-time"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, on an agreed day \
+      and week shorter than the full ones, who is not paid by an hourly rate."
+    basis := [zoneRate, zoneReach, partial2026]
+    applies := fun _ l => l.regime == .mariel && l.week == .partTime && !l.hourly
+    outcome := fun _ _ => .undetermined [zoneShare] }
+
+/-- The zone by an hourly rate, under Ley 189/2026. -/
+def zoneHourlyNow : Exception Local Answer :=
+  { name := "mariel-zone-hourly-rate"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, whose wage is \
+      earned by an hourly rate, save the graduates of `mariel-zone-special-education`."
+    basis := [zoneRate, zoneReach, hourly2026]
+    applies := fun _ l => l.regime == .mariel && !(l.week == .assessed) && l.hourly
+    outcome := fun _ _ => .undetermined [zoneHour] }
+
+/-- The zone and a graduate of special education on a shorter day. -/
+def zoneSpecial : Exception Local Answer :=
+  { name := "mariel-zone-special-education"
+    summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
+      Mariel, or for an entity that takes part in building its infrastructure, where the worker \
+      is a graduate of special education for whom a medical commission orders a shorter day."
+    basis := [special2026, zoneRate, zoneReach]
+    applies := fun _ l => l.regime == .mariel && l.week == .assessed
+    outcome := fun _ _ => .undetermined [zoneAssessed] }
+
+/-- Foreign concessionaires and users of the zone, under Ley 189/2026. -/
+def zoneForeignNow : Exception Local Answer :=
+  { name := "mariel-zone-foreign-company"
+    summary := "A Cuban or a permanent resident who works for a foreign concessionaire or user \
+      of the Zona Especial de Desarrollo Mariel."
+    basis := [foreign2026, zoneRate, zones2026]
+    applies := fun _ l => l.regime == .marielForeign
+    outcome := fun _ _ => .undetermined [zoneForeign, scaleGap2026, post] }
+
+/-- Prisoners who work, from 18 June 2014 to 28 November 2022. -/
+def prisoner1999 : Exception Local Answer :=
+  { name := "prisoner"
+    summary := "A person deprived of liberty who works in or outside the prison."
+    basis := [paid1999, worker2014]
+    applies := fun _ l => l.regime == .prisoner || l.regime == .armedForcesPrisoner
+    outcome := fun _ _ => .undetermined [prisonOpen1999] }
+
+/-- The same from 29 November 2022 to 16 March 2024. -/
+def prisoner2022 : Exception Local Answer :=
+  { name := "prisoner"
+    summary := "A person deprived of liberty who works in or outside the prison."
+    basis := [prisonPay2022]
+    applies := fun _ l => l.regime == .prisoner || l.regime == .armedForcesPrisoner
+    outcome := fun _ _ => .undetermined [prisonOpen2022] }
+
+/-- The same from 17 March 2024 to 24 September 2026, under Decreto-Ley 81/2023. -/
+def prisoner2024 : Exception Local Answer :=
+  { name := "prisoner"
+    summary := "A person deprived of liberty who works in or outside the prison."
+    basis := [prisonPay2024, prisonRules2024, prisonPay2022]
+    applies := fun _ l => l.regime == .prisoner
+    outcome := fun _ _ => .undetermined [prisonOpen2024, prisonGap] }
+
+/-- The same under Ley 189/2026. -/
 def prisoner : Exception Local Answer :=
   { name := "prisoner"
     summary := "A person deprived of liberty who works in or outside the prison."
-    basis := [prison2026, prisonPay2026, prisonPay2022]
+    basis := [prison2026, prisonPay2026, prisonPay2024, prisonRules2024]
     applies := fun _ l => l.regime == .prisoner
-    outcome := fun _ _ => .undetermined [prisonGap] }
+    outcome := fun _ _ => .undetermined [prisonOpen2026, prisonGap] }
 
-/-- Seafarers with foreign shipowners. -/
+/-- From 17 March 2024: prisoners whom the ministry of the armed forces rules. -/
+def prisonerForces : Exception Local Answer :=
+  { name := "armed-forces-prisoner"
+    summary := "A person deprived of liberty, military or civilian, who works under the norms of \
+      the ministry of the armed forces."
+    basis := [forces2024]
+    applies := fun _ l => l.regime == .armedForcesPrisoner
+    outcome := fun _ _ => .undetermined [prisonForcesGap] }
+
+/-- Seafarers with foreign shipowners, from 18 June 2014 to 8 July 2020. -/
+def seafarer2014 : Exception Local Answer :=
+  { name := "seafarer"
+    summary := "A seafarer who serves on a ship of a foreign owner or operator."
+    basis := [scope2014, sailorRepeal]
+    applies := fun _ l => l.regime == .seafarer
+    outcome := fun _ _ => .undetermined [seaGap2014] }
+
+/-- The same from 9 July 2020 to 24 September 2026. -/
+def seafarer2020 : Exception Local Answer :=
+  { name := "seafarer"
+    summary := "A seafarer who serves on a ship of a foreign owner or operator."
+    basis := [sailor2020, procedure2020]
+    applies := fun _ l => l.regime == .seafarer
+    outcome := fun _ _ => .undetermined [seaGap] }
+
+/-- The same under Ley 189/2026. -/
 def seafarer : Exception Local Answer :=
   { name := "seafarer"
     summary := "A seafarer who serves on a ship of a foreign owner or operator."
-    basis := [sea2026]
+    basis := [sea2026, sailor2020, procedure2020]
     applies := fun _ l => l.regime == .seafarer
     outcome := fun _ _ => .undetermined [seaGap] }
+
+/-- Work abroad under Ley 189/2026. -/
+def abroad : Exception Local Answer :=
+  { name := "working-abroad"
+    summary := "A worker who works in another country under a cooperation agreement, a contract \
+      for the export of services or the like."
+    basis := [abroad2026]
+    applies := fun _ l => l.regime == .workingAbroad
+    outcome := fun _ _ => .undetermined [abroadGap] }
 
 /-- The two armed ministries until 30 June 2019. -/
 def armedInstitutions2014 : Exception Local Answer :=
@@ -970,146 +1767,298 @@ hourly one. -/
 def specialOverHourly : Precedence :=
   { prevails := "special-education", over := "hourly-rate", basis := [special2026] }
 
+/-- Item Tercero of Resolución 42/2014 lets no post of a joint venture that hires its workers fall
+under its floor, so it prevails over the hourly minimum. -/
+def jointOverHourly : Precedence :=
+  { prevails := "joint-venture-hire", over := "hourly-rate", basis := [floor2014] }
+
+/-- And over the proportion of the monthly one. -/
+def jointOverPart : Precedence :=
+  { prevails := "joint-venture-hire", over := "part-time", basis := [floor2014] }
+
+/-- Item Tercero of Resolución 78/2021 sets a minimum for the zone, so it prevails over the general
+one for part-time work. -/
+def zoneOverPart : Precedence :=
+  { prevails := "mariel-zone-part-time", over := "part-time", basis := [zoneRate] }
+
+/-- And over the general one for a week of 40 hours. -/
+def zoneOverForty : Precedence :=
+  { prevails := "mariel-zone-forty-hours", over := "forty-hours", basis := [zoneRate] }
+
+/-- 225 pesos a month, before Resolución 25/2019. -/
+def monthly2005 : Branch Local Answer :=
+  { name := "monthly-minimum"
+    summary := "Any full-time worker, of 44 hours a week or of 40, who is not paid by an hourly \
+      rate."
+    basis := [rate2005, effect2005, scale2005, group2014, full2014, hours2014, fixes2014]
+    outcome := fun _ _ =>
+      .determined { rate := { amount := { minor := 22500, currency := "CUP" }, per := .month } }
+        [rate2005, scale2005, group2014, full2014, hours2014] }
+
+/-- The same outside the budgeted units, from 1 July 2019. -/
+def monthly2019 : Branch Local Answer :=
+  { name := "monthly-minimum"
+    summary := "Any full-time worker, of 44 hours a week or of 40, who is not paid by an hourly \
+      rate, outside the budgeted units."
+    basis := [rate2005, effect2005, scale2005, group2014, full2014, hours2014, fixes2014,
+      budgetedOnly2019, void2019]
+    outcome := fun _ _ =>
+      .determined { rate := { amount := { minor := 22500, currency := "CUP" }, per := .month } }
+        [rate2005, scale2005, group2014, full2014, hours2014] }
+
+/-- 2100 pesos a month. -/
+def monthly2020 : Branch Local Answer :=
+  { name := "monthly-minimum"
+    summary := "Any worker with a full week of 44 hours."
+    basis := [rate2020, effect2020, full2014, fixes2014]
+    outcome := fun _ _ =>
+      .determined { rate := { amount := { minor := 210000, currency := "CUP" }, per := .month } }
+        [rate2020, full2014] }
+
+/-- 3210 pesos a month, under Ley 116/2013. -/
+def monthly2026 : Branch Local Answer :=
+  { name := "monthly-minimum"
+    summary := "Any worker with a full week of 44 hours who is not paid by an hourly rate."
+    basis := [rate2026, effect2026, full2014, fixes2014]
+    outcome := fun _ _ =>
+      .determined { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
+        [rate2026, full2014] }
+
+/-- The same under Ley 189/2026. -/
+def monthlyNow : Branch Local Answer :=
+  { name := "monthly-minimum"
+    summary := "Any worker with a full week of 44 hours who is not paid by an hourly rate."
+    basis := [rate2026, full2026, fixes2026]
+    outcome := fun _ _ =>
+      .determined { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
+        [rate2026, full2026] }
+
 /-- Resolución 11/2005, under Ley 116/2013, from 18 to 27 June 2014, before Ley 118/2014. -/
 def firstDays : Rule Local Answer :=
   { inForce :=
       { start := { year := 2014, month := 6, day := 18 }
         stop := some { year := 2014, month := 6, day := 27 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any full-time worker, of 44 hours a week or of 40, who is not paid by an \
-          hourly rate."
-        basis := [rate2005, effect2005, scale2005, group2014, full2014, hours2014, fixes2014]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 22500, currency := "CUP" }, per := .month } }
-            [rate2005, scale2005, group2014, full2014, hours2014] }
+    general := monthly2005
     exceptions :=
       [hourlyRate2014, partTime2014, improvement2014, ownSystem2014, armedInstitutions2014,
-       resident2014, investmentPost1995]
-    precedence := [hourlyFirst2005] }
+       resident2014, investmentPost1995, supplied2003, staff2014, zone2013, seafarer2014,
+       prisoner1999]
+    precedence :=
+      [hourlyFirst2005] }
 
-/-- The same with Ley 118/2014, before Resolución 25/2019. -/
+/-- From 28 June to 30 September 2014: with Ley 118/2014 and Resolución 16/2014. -/
 def since2014 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2014, month := 6, day := 28 }
-        stop := some { year := 2019, month := 6, day := 30 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any full-time worker, of 44 hours a week or of 40, who is not paid by an \
-          hourly rate."
-        basis := [rate2005, effect2005, scale2005, group2014, full2014, hours2014, fixes2014]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 22500, currency := "CUP" }, per := .month } }
-            [rate2005, scale2005, group2014, full2014, hours2014] }
+        stop := some { year := 2014, month := 9, day := 30 } }
+    general := monthly2005
     exceptions :=
       [hourlyRate2014, partTime2014, improvement2014, ownSystem2014, armedInstitutions2014,
-       resident2014, investmentPost]
-    precedence := [hourlyFirst2005] }
+       resident2014, investmentPost, supplied2014, staff2014, zone2013, seafarer2014,
+       prisoner1999]
+    precedence :=
+      [hourlyFirst2005] }
 
-/-- Resolución 25/2019 for the budgeted units, and Resolución 11/2005 elsewhere. -/
+/-- From 1 October 2014 to 28 September 2015: with Resolución 42/2014. -/
+def sinceFloor : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2014, month := 10, day := 1 }
+        stop := some { year := 2015, month := 9, day := 28 } }
+    general := monthly2005
+    exceptions :=
+      [hourlyRate2014, partTime2014, improvement2014, ownSystem2014, armedInstitutions2014,
+       resident2014, investmentPost, suppliedFloor, jointHire, staff2014, zone2013,
+       seafarer2014, prisoner1999]
+    precedence :=
+      [hourlyFirst2005, jointOverHourly, jointOverPart] }
+
+/-- From 29 September 2015 to 31 August 2018: with Resolución 20/2015, on the staff of foreign
+entities. -/
+def sinceStaff : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2015, month := 9, day := 29 }
+        stop := some { year := 2018, month := 8, day := 31 } }
+    general := monthly2005
+    exceptions :=
+      [hourlyRate2014, partTime2014, improvement2014, ownSystem2014, armedInstitutions2014,
+       resident2014, investmentPost, suppliedFloor, jointHire, staff2015, zone2013,
+       seafarer2014, prisoner1999]
+    precedence :=
+      [hourlyFirst2005, jointOverHourly, jointOverPart] }
+
+/-- From 1 September 2018 to 30 June 2019: with Resolución 14/2018. -/
+def since2018 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2018, month := 9, day := 1 }
+        stop := some { year := 2019, month := 6, day := 30 } }
+    general := monthly2005
+    exceptions :=
+      [hourlyRate2014, partTime2014, improvement2014, ownSystem2014, armedInstitutions2014,
+       resident2014, investmentPost, supplied2018, jointHire, staff2015, zone2013,
+       seafarer2014, prisoner1999]
+    precedence :=
+      [hourlyFirst2005, jointOverHourly, jointOverPart] }
+
+/-- From 1 July 2019 to 8 July 2020: Resolución 25/2019 for the budgeted units, and Resolución
+11/2005 elsewhere. -/
 def since2019 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2019, month := 7, day := 1 }
-        stop := some { year := 2020, month := 11, day := 30 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any full-time worker, of 44 hours a week or of 40, who is not paid by an \
-          hourly rate, outside the budgeted units."
-        basis := [rate2005, effect2005, scale2005, group2014, full2014, hours2014, fixes2014,
-          budgetedOnly2019, void2019]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 22500, currency := "CUP" }, per := .month } }
-            [rate2005, scale2005, group2014, full2014, hours2014] }
+        stop := some { year := 2020, month := 7, day := 8 } }
+    general := monthly2019
     exceptions :=
       [hourlyRate2019, partTime2019, budgeted, budgetedForty, improvement2014, ownSystem2014,
-       armedInstitutions2019, resident2014, investmentPost]
-    precedence := [hourlyFirst2005] }
+       armedInstitutions2019, resident2014, investmentPost, supplied2018, jointHire,
+       staff2015, zone2013, seafarer2014, prisoner1999]
+    precedence :=
+      [hourlyFirst2005, jointOverHourly, jointOverPart] }
 
-/-- Resolución 29/2020, while the mirror holds its wage scale. -/
+/-- From 9 July to 30 November 2020: with Resolución 467/2019, on seafarers. -/
+def sinceSea : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2020, month := 7, day := 9 }
+        stop := some { year := 2020, month := 11, day := 30 } }
+    general := monthly2019
+    exceptions :=
+      [hourlyRate2019, partTime2019, budgeted, budgetedForty, improvement2014, ownSystem2014,
+       armedInstitutions2019, resident2014, investmentPost, supplied2018, jointHire,
+       staff2015, zone2013, seafarer2020, prisoner1999]
+    precedence :=
+      [hourlyFirst2005, jointOverHourly, jointOverPart] }
+
+/-- From 1 December 2020 to 30 May 2021: Resolución 29/2020, with Resoluciones 33 and 42 of 2020. -/
 def since2020 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2020, month := 12, day := 1 }
-        stop := some { year := 2021, month := 9, day := 15 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any worker with a full week of 44 hours."
-        basis := [rate2020, effect2020, full2014, fixes2014]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 210000, currency := "CUP" }, per := .month } }
-            [rate2020, full2014] }
-    exceptions := [partTime2020, fortyHours2020, armedInstitutions2019, resident2014,
-      investmentPost] }
+        stop := some { year := 2021, month := 5, day := 30 } }
+    general := monthly2020
+    exceptions :=
+      [partTime2020, fortyHours2020, armedInstitutions2019, resident2014, investmentPost,
+       supplied2020, staff2015, zoneForeign2020, seafarer2020, prisoner1999] }
 
-/-- Resolución 29/2020, from the day the mirror holds no wording of its wage scale. -/
+/-- From 31 May to 15 September 2021: the same with no text on the staff of foreign entities. -/
+def sinceMay2021 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 5, day := 31 }
+        stop := some { year := 2021, month := 9, day := 15 } }
+    general := monthly2020
+    exceptions :=
+      [partTime2020, fortyHours2020, armedInstitutions2019, resident2014, investmentPost,
+       supplied2020, staff2021, zoneForeign2020, seafarer2020, prisoner1999] }
+
+/-- From 16 to 30 September 2021: from the day the mirror holds no wording of the wage scale. -/
 def since2021 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2021, month := 9, day := 16 }
+        stop := some { year := 2021, month := 9, day := 30 } }
+    general := monthly2020
+    exceptions :=
+      [partTime2020, fortyHours2021, armedInstitutions2019, resident2014, investmentPost,
+       supplied2021, staff2021, zoneForeign2021, seafarer2020, prisoner1999] }
+
+/-- From 1 October 2021 to 28 November 2022: with Resolución 78/2021, on the zone of Mariel. -/
+def sinceZone : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 10, day := 1 }
+        stop := some { year := 2022, month := 11, day := 28 } }
+    general := monthly2020
+    exceptions :=
+      [partTime2020, fortyHours2021, armedInstitutions2019, resident2014, investmentPost,
+       supplied2021, staff2021, zone2021, zoneForty2021, zonePart2014, seafarer2020,
+       prisoner1999]
+    precedence :=
+      [zoneOverPart, zoneOverForty] }
+
+/-- From 29 November 2022 to 16 March 2024: with Ley 152/2022, on prisoners. -/
+def since2022 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2022, month := 11, day := 29 }
+        stop := some { year := 2024, month := 3, day := 16 } }
+    general := monthly2020
+    exceptions :=
+      [partTime2020, fortyHours2021, armedInstitutions2019, resident2014, investmentPost,
+       supplied2021, staff2021, zone2021, zoneForty2021, zonePart2014, seafarer2020,
+       prisoner2022]
+    precedence :=
+      [zoneOverPart, zoneOverForty] }
+
+/-- From 17 March 2024 to 30 June 2026: with Decreto-Ley 81/2023, on the work of prisoners. -/
+def since2024 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2024, month := 3, day := 17 }
         stop := some { year := 2026, month := 6, day := 30 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any worker with a full week of 44 hours."
-        basis := [rate2020, full2014, fixes2014]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 210000, currency := "CUP" }, per := .month } }
-            [rate2020, full2014] }
-    exceptions := [partTime2020, fortyHours2021, armedInstitutions2019, resident2014,
-      investmentPost] }
+    general := monthly2020
+    exceptions :=
+      [partTime2020, fortyHours2021, armedInstitutions2019, resident2014, investmentPost,
+       supplied2021, staff2021, zone2021, zoneForty2021, zonePart2014, seafarer2020,
+       prisoner2024, prisonerForces]
+    precedence :=
+      [zoneOverPart, zoneOverForty] }
 
 /-- Resolución 14/2026, under Ley 116/2013, before the scale of Resolución 15/2026 is held. -/
 def fromJuly2026 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2026, month := 7, day := 1 }
         stop := some { year := 2026, month := 7, day := 27 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any worker with a full week of 44 hours who is not paid by an hourly rate."
-        basis := [rate2026, effect2026, full2014, fixes2014]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
-            [rate2026, full2014] }
+    general := monthly2026
     exceptions :=
-      [hourlyRate2026, partTime2026, fortyHours2026, budgetedFortyJuly2026, armedInstitutions2019,
-        resident2014, investmentPost]
-    precedence := [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty] }
+      [hourlyRate2026, partTime2026, fortyHours2026, budgetedFortyJuly2026,
+       armedInstitutions2019, resident2014, investmentPost, suppliedJuly, staff2021, zone2026,
+       zoneForty2026, zonePart2026, zoneHourly, seafarer2020, prisoner2024, prisonerForces]
+    precedence :=
+      [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty] }
 
-/-- The same with the scale of Resolución 15/2026, in its corrected wording. -/
+/-- From 28 July to 2 September 2026: with the scale of Resolución 15/2026, in its corrected
+wording. -/
 def fromScale2026 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2026, month := 7, day := 28 }
-        stop := some { year := 2026, month := 9, day := 24 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any worker with a full week of 44 hours who is not paid by an hourly rate."
-        basis := [rate2026, effect2026, full2014, fixes2014]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
-            [rate2026, full2014] }
+        stop := some { year := 2026, month := 9, day := 2 } }
+    general := monthly2026
     exceptions :=
       [hourlyRate2026, partTime2026, fortyHours2026, budgetedForty2026, armedInstitutions2019,
-        resident2014, investmentPost]
-    precedence := [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty] }
+       resident2014, investmentPost, suppliedJuly, staff2021, zone2026, zoneForty2026,
+       zonePart2026, zoneHourly, seafarer2020, prisoner2024, prisonerForces]
+    precedence :=
+      [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty] }
 
-/-- Resolución 14/2026, under Ley 189/2026. -/
+/-- From 3 to 24 September 2026: with Resolución 56/2026, on work under foreign investment. -/
+def fromSupply2026 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2026, month := 9, day := 3 }
+        stop := some { year := 2026, month := 9, day := 24 } }
+    general := monthly2026
+    exceptions :=
+      [hourlyRate2026, partTime2026, fortyHours2026, budgetedForty2026, armedInstitutions2019,
+       resident2014, investmentPost, suppliedSeptember, staff2021, zone2026, zoneForty2026,
+       zonePart2026, zoneHourly, seafarer2020, prisoner2024, prisonerForces]
+    precedence :=
+      [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty] }
+
+/-- From 25 September to 1 October 2026: Resolución 14/2026, under Ley 189/2026. -/
 def fromCode2026 : Rule Local Answer :=
-  { inForce := { start := { year := 2026, month := 9, day := 25 } }
-    general :=
-      { name := "monthly-minimum"
-        summary := "Any worker with a full week of 44 hours who is not paid by an hourly rate."
-        basis := [rate2026, full2026, fixes2026]
-        outcome := fun _ _ =>
-          .determined
-            { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } }
-            [rate2026, full2026] }
+  { inForce :=
+      { start := { year := 2026, month := 9, day := 25 }
+        stop := some { year := 2026, month := 10, day := 1 } }
+    general := monthlyNow
     exceptions :=
       [hourlyRateNow, partTimeNow, specialEducation, fortyHoursNow, budgetedFortyNow,
-        foreignInvestment, prisoner, seafarer, armedInstitutionsNow, unlisted2026]
+       foreignInvestment, staffCode, zoneNow, zoneFortyNow, zonePartNow, zoneHourlyNow,
+       zoneSpecial, zoneForeignNow, prisoner, prisonerForces, seafarer, abroad,
+       armedInstitutionsNow, unlisted2026]
+    precedence :=
+      [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty, specialOverHourly] }
+
+/-- From 2 October 2026: with Resolución 62/2026, on the staff of foreign entities. -/
+def fromStaff2026 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2026, month := 10, day := 2 } }
+    general := monthlyNow
+    exceptions :=
+      [hourlyRateNow, partTimeNow, specialEducation, fortyHoursNow, budgetedFortyNow,
+       foreignInvestment, staffNow, zoneNow, zoneFortyNow, zonePartNow, zoneHourlyNow,
+       zoneSpecial, zoneForeignNow, prisoner, prisonerForces, seafarer, abroad,
+       armedInstitutionsNow, unlisted2026]
     precedence :=
       [hourlyOverPartTime, hourlyOverForty, hourlyOverBudgetedForty, specialOverHourly] }
 
@@ -1121,7 +2070,8 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ => { week := .fortyFour, hourly := false, regime := .ordinary }
     versions :=
-      [firstDays, since2014, since2019, since2020, since2021, fromJuly2026, fromScale2026,
-        fromCode2026] }
+      [firstDays, since2014, sinceFloor, sinceStaff, since2018, since2019, sinceSea,
+       since2020, sinceMay2021, since2021, sinceZone, since2022, since2024, fromJuly2026,
+       fromScale2026, fromSupply2026, fromCode2026, fromStaff2026] }
 
 end OWL.World.CU.Cells.LaborMinimumWage
