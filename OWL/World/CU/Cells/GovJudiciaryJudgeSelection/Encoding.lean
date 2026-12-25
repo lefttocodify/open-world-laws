@@ -15,7 +15,9 @@ the provincial courts and of Isla de la Juventud while they are elected in anoth
 of the provincial courts and, from 2022, of the island's special court, the judges, vice-presidents
 and President of the Supreme Court, and an exceptional or disaster situation. Whether the National
 Assembly must ratify the judges of the Supreme Court whom the Consejo de Estado elects between its
-sessions, from 10 April 2019, is left to a person.
+sessions, from 10 April 2019, is left to a person. So are, from 2022, whether the Governing Council
+may promote the removal of the Supreme Court's President, and under which law a revocation begun
+before that year goes on.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryJudgeSelection
@@ -640,6 +642,14 @@ def j120hears : Cite :=
       Gobierno del máximo órgano de justicia, se interesa, además, previamente, el criterio \
       del presidente del tribunal provincial popular al que pertenezca el juez profesional." }
 
+/-- Ley No. 140/2021, second transitional provision: what goes on under the earlier law. -/
+def j2trans : Cite :=
+  { source := "CU", provision := "goc-2021-1070-o137/disposicion-transitoria-segunda"
+    version := "2022-01-01", language := "es"
+    quote := "Los procedimientos disciplinarios y los movimientos de jueces iniciados con \
+      anterioridad a la entrada en vigor de esta Ley continúan tramitándose conforme a la ley a \
+      cuyo amparo comenzaron hasta su culminación" }
+
 /-- The day the provincial assemblies ended, and who elected after it, until the agreement of 2020.
 -/
 def seated : Blocker :=
@@ -688,6 +698,41 @@ def ratificationSince2020 : Blocker :=
     308.5 of the law say only that the Consejo de Estado reports to the Assembly, «a los efectos \
     que corresponda», while article 258 f) says so in words where a designation by that council \
     is subject to ratification."
+
+/-- Whether the Governing Council may promote the removal of the court's own President, since the
+Ley No. 140/2021. -/
+def chiefRemoval : Blocker :=
+  .human j77 "Promover su revocación o revocarlo, según corresponda"
+    "Whether the Consejo de Gobierno of the Tribunal Supremo Popular may promote the revocation of \
+    the court's own President for a notable loss of capacity, from 1 January 2022. Article 128 f) \
+    of the Constitution has the President of the Republic propose to the National Assembly the \
+    revocation of this office. Article 77.1 a) of the Ley No. 140/2021 lets that council promote \
+    the revocation of the magistrates, and article 79.3 makes the court's President one. On one \
+    reading article 128 f) settles who proposes the revocation of this office, and article 77 \
+    reaches the other magistrates, whose revocation article 32.1 i) has the court's President \
+    propose. On the other both stand, since article 77 excepts no one, and article 128 f) does \
+    not say that only the President of the Republic may propose. Two other ways are not in doubt, \
+    each for a cause of the law and by the vote of more than half of the valid votes in the \
+    Assembly, with more than half of its members present: on the Assembly's own initiative, after \
+    hearing the court's President, and on the proposal of the President of the Republic."
+
+/-- Under which law a revocation begun before the Ley No. 140/2021 goes on. -/
+def earlierRevocation : Blocker :=
+  .human j2trans "Los procedimientos disciplinarios y los movimientos de jueces"
+    "Under which law a revocation begun before 1 January 2022 goes on. The second transitional \
+    provision of the Ley No. 140/2021 keeps the earlier law for the disciplinary proceedings \
+    begun before that day. On one reading a revocation is one of them, and goes on under article \
+    67 of the Ley No. 82: the body that elected the judge decides, on its own initiative after \
+    hearing the President of the Tribunal Supremo Popular, or at the instance of that President. \
+    On the other it is not one, since articles 58 d) and 121.2 of the Ley No. 140 name the two \
+    apart, and it goes on under the rules of that law on revocation."
+
+/-- The regulation of the Ley No. 140/2021, which the mirror does not hold. -/
+def regulation : Blocker :=
+  .gap "the Reglamento of the Ley No. 140/2021, the Acuerdo No. 87/2022 of the Consejo de Gobierno \
+    of the Tribunal Supremo Popular, GOC-2022-100-EX9, in force from 19 January 2022, whose first \
+    transitional provision says under which law the revocations begun under the Ley No. 82 go on, \
+    and which the text mirror does not hold"
 
 /-- More than half of the votes cast: a simple majority of votes. -/
 def halfOfVotes : VoteThreshold :=
@@ -1997,10 +2042,10 @@ def direct2022 : Exception Local Answer :=
   { name := "without-competition"
     summary := "The judge is chosen exceptionally without the competition."
     basis := [c149law, c150, c155, j11, j28, j29decides, j68direct, j74, j77, j77hears,
-       j78, j80, j120, j120hears]
+       j78, j80, j120, j120hears, j2trans]
     applies := fun _ l => !l.exceptional && l.direct &&
       (l.post == .municipal || l.post == .provincial || l.post == .island)
-    outcome := fun _ _ =>
+    outcome := fun _ l =>
       .determined
         { nominate :=
             .determined
@@ -2009,19 +2054,23 @@ def direct2022 : Exception Local Answer :=
           appoint := .determined [.elect .judicialCouncil] [c149law, j68direct, j80]
           confirm := .determined [] [j80]
           term := .determined {} [c150, j74, j78]
-          remove := .determined [.forCause [hearsPresident, hearsProvince, councilVotes],
+          remove :=
+            if l.earlier then
+              .undetermined [earlierRevocation, regulation]
+            else
+              .determined [.forCause [hearsPresident, hearsProvince, councilVotes],
              .forCause [presidentProposes, councilVotes],
              .forCause [hearsPresident, hearsProvince, hearsUnion, councilVotes]]
               [c150, c155, j11, j28, j29decides, j77, j77hears, j120, j120hears] }
         [c149law, c150, c155, j11, j28, j29decides, j68direct, j74, j77, j77hears,
-         j78, j80, j120, j120hears] }
+         j78, j80, j120, j120hears, j2trans] }
 
 /-- The president or a vice-president of a provincial court, from 2022. -/
 def head2022 : Exception Local Answer :=
   { name := "provincial-head"
     summary := "The judge is the president or a vice-president of a provincial court."
     basis := [c149law, c150, c155, j11, j28, j29decides, j68, j68direct, j69, j74, j77,
-       j77hears, j78, j80heads, j80hears, j120, j120hears]
+       j77hears, j78, j80heads, j80hears, j120, j120hears, j2trans]
     applies := fun _ l => !l.exceptional && l.post == .provincialHead
     outcome := fun _ l =>
       .determined
@@ -2041,12 +2090,16 @@ def head2022 : Exception Local Answer :=
                 [c149law, j68, j69, j80heads, j80hears]
           confirm := .determined [] [j80heads]
           term := .determined {} [c150, j74, j78]
-          remove := .determined [.forCause [hearsPresident, hearsProvince, councilVotes],
+          remove :=
+            if l.earlier then
+              .undetermined [earlierRevocation, regulation]
+            else
+              .determined [.forCause [hearsPresident, hearsProvince, councilVotes],
              .forCause [presidentProposes, councilVotes],
              .forCause [hearsPresident, hearsProvince, hearsUnion, councilVotes]]
               [c150, c155, j11, j28, j29decides, j77, j77hears, j120, j120hears] }
         [c149law, c150, c155, j11, j28, j29decides, j68, j68direct, j69, j74, j77,
-         j77hears, j78, j80heads, j80hears, j120, j120hears] }
+         j77hears, j78, j80heads, j80hears, j120, j120hears, j2trans] }
 
 /-- The president or a vice-president of the special court of Isla de la Juventud, from
 2022. -/
@@ -2055,7 +2108,7 @@ def islandHead2022 : Exception Local Answer :=
     summary := "The judge is the president or a vice-president of the special court of Isla de la \
       Juventud."
     basis := [c149law, c150, c155, j11, j28, j29decides, j37, j68, j68direct, j69, j74,
-       j77, j77hears, j78, j80heads, j80hears, j120, j120hears]
+       j77, j77hears, j78, j80heads, j80hears, j120, j120hears, j2trans]
     applies := fun _ l => !l.exceptional && l.post == .islandHead
     outcome := fun _ l =>
       .determined
@@ -2075,12 +2128,16 @@ def islandHead2022 : Exception Local Answer :=
                 [c149law, j37, j68, j69, j80heads, j80hears]
           confirm := .determined [] [j37, j80heads]
           term := .determined {} [c150, j74, j78]
-          remove := .determined [.forCause [hearsPresident, hearsProvince, councilVotes],
+          remove :=
+            if l.earlier then
+              .undetermined [earlierRevocation, regulation]
+            else
+              .determined [.forCause [hearsPresident, hearsProvince, councilVotes],
              .forCause [presidentProposes, councilVotes],
              .forCause [hearsPresident, hearsProvince, hearsUnion, councilVotes]]
               [c150, c155, j11, j28, j29decides, j37, j77, j77hears, j120, j120hears] }
         [c149law, c150, c155, j11, j28, j29decides, j37, j68, j68direct, j69, j74,
-         j77, j77hears, j78, j80heads, j80hears, j120, j120hears] }
+         j77, j77hears, j78, j80heads, j80hears, j120, j120hears, j2trans] }
 
 /-- A judge of the Supreme Court, from 2022. -/
 def supreme2022 : Exception Local Answer :=
@@ -2088,7 +2145,7 @@ def supreme2022 : Exception Local Answer :=
     summary := "The judge sits in the Supreme Court, outside its military chamber."
     basis := [c109judges, c109revoke, c110quorum, c120, c122, c122report, c123, c149, c150, c155,
        n18, n21, n108, n188, n262, n308, n308report, j11, j28, j29, j68, j68direct, j69, j74,
-       j77, j77hears, j78, j79judges, j120, j120hears]
+       j77, j77hears, j78, j79judges, j120, j120hears, j2trans]
     applies := fun _ l => !l.exceptional && l.post == .supreme
     outcome := fun _ l =>
       .determined
@@ -2123,7 +2180,11 @@ def supreme2022 : Exception Local Answer :=
             else
               .determined [] [c149, j79judges]
           term := .determined {} [c150, j74, j78]
-          remove := .determined [.forCause [hearsPresident, assemblyVotesSince2020],
+          remove :=
+            if l.earlier then
+              .undetermined [earlierRevocation, regulation]
+            else
+              .determined [.forCause [hearsPresident, assemblyVotesSince2020],
              .forCause [presidentProposes, assemblyVotesSince2020],
              .forCause [hearsUnion, councilPromotes, assemblyVotesSince2020],
              .forCause [hearsPresident, stateCouncilVotes],
@@ -2133,7 +2194,7 @@ def supreme2022 : Exception Local Answer :=
                j11, j28, j77, j77hears, j120, j120hears] }
         [c109judges, c109revoke, c110quorum, c120, c122, c122report, c123, c149, c150, c155, n18,
          n21, n108, n188, n262, n308, n308report, j11, j28, j29, j68, j68direct, j69, j74, j77,
-         j77hears, j78, j79judges, j120, j120hears] }
+         j77hears, j78, j79judges, j120, j120hears, j2trans] }
 
 /-- A vice-president of the Supreme Court, from 2022. -/
 def vice2022 : Exception Local Answer :=
@@ -2141,7 +2202,7 @@ def vice2022 : Exception Local Answer :=
     summary := "The judge is a vice-president of the Supreme Court."
     basis := [c109judges, c109revoke, c110quorum, c120, c122, c122report, c123, c150, c155, n18,
        n21, n108, n188, n262, n308, n308report, j11, j28, j29, j69, j74, j77, j77hears, j78,
-       j79judges, j120, j120hears]
+       j79judges, j120, j120hears, j2trans]
     applies := fun _ l => !l.exceptional && l.post == .supremeVice
     outcome := fun _ l =>
       .determined
@@ -2161,7 +2222,11 @@ def vice2022 : Exception Local Answer :=
             else
               .determined [] [j79judges]
           term := .determined {} [c150, j74, j78]
-          remove := .determined [.forCause [hearsPresident, assemblyVotesSince2020],
+          remove :=
+            if l.earlier then
+              .undetermined [earlierRevocation, regulation]
+            else
+              .determined [.forCause [hearsPresident, assemblyVotesSince2020],
              .forCause [presidentProposes, assemblyVotesSince2020],
              .forCause [hearsUnion, councilPromotes, assemblyVotesSince2020],
              .forCause [hearsPresident, stateCouncilVotes],
@@ -2171,28 +2236,28 @@ def vice2022 : Exception Local Answer :=
                j11, j28, j77, j77hears, j120, j120hears] }
         [c109judges, c109revoke, c110quorum, c120, c122, c122report, c123, c150, c155, n18, n21,
          n108, n188, n262, n308, n308report, j11, j28, j29, j69, j74, j77, j77hears, j78,
-         j79judges, j120, j120hears] }
+         j79judges, j120, j120hears, j2trans] }
 
 /-- The President of the Supreme Court, from 2022. -/
 def president2022 : Exception Local Answer :=
   { name := "supreme-president"
     summary := "The judge is the President of the Supreme Court."
     basis := [c109, c109revoke, c110quorum, c122only, c125, c128, c150, c155, n18, n21, n108,
-       j11, j28, j69, j74, j77, j77hears, j78, j79, j120, j120hears]
+       j11, j28, j69, j74, j77, j77hears, j78, j79, j120, j120hears, j2trans]
     applies := fun _ l => !l.exceptional && l.post == .supremePresident
-    outcome := fun _ _ =>
+    outcome := fun _ l =>
       .determined
         { nominate := .determined (.only [.actor .headOfState]) [c125, c128, j69, j79]
           appoint := .determined [.elect .legislature] [c109, c122only, j79]
           confirm := .determined [] [c109, j79]
           term := .determined {} [c150, j74, j78]
-          remove := .determined [.forCause [hearsPresident, assemblyVotesSince2020],
-             .forCause [.initiative [.actor .headOfState], assemblyVotesSince2020],
-             .forCause [hearsUnion, councilPromotes, assemblyVotesSince2020]]
-              [c109revoke, c110quorum, c122only, c125, c128, c150, c155, n18, n21, n108, j11,
-               j28, j77, j77hears, j120, j120hears] }
+          remove :=
+            if l.earlier then
+              .undetermined [chiefRemoval, earlierRevocation, regulation]
+            else
+              .undetermined [chiefRemoval] }
         [c109, c109revoke, c110quorum, c122only, c125, c128, c150, c155, n18, n21, n108, j11,
-         j28, j69, j74, j77, j77hears, j78, j79, j120, j120hears] }
+         j28, j69, j74, j77, j77hears, j78, j79, j120, j120hears, j2trans] }
 
 /-- An exceptional or disaster situation, from 2022. -/
 def exceptional2022 : Exception Local Answer :=
@@ -2208,6 +2273,25 @@ def exceptional2022 : Exception Local Answer :=
           term := .determined {} [c150, j74, j78]
           remove := .undetermined [situation2022, specialRules2019] }
         [d13, c149, c150, c218, n236, j24, j24disaster, j74, j78] }
+
+/-- A revocation begun before 2022 of a judge of a provincial or municipal court who entered by the
+competition. -/
+def earlier2022 : Exception Local Answer :=
+  { name := "earlier-revocation"
+    summary := "The revocation of the judge began before the Ley No. 140 came into force."
+    basis := [c149law, c150, j68, j74, j78, j80, j2trans]
+    applies := fun _ l => !l.exceptional && !l.direct && l.earlier &&
+      (l.post == .municipal || l.post == .provincial || l.post == .island)
+    outcome := fun _ _ =>
+      .determined
+        { nominate := .determined .application [j68]
+          appoint := .determined [.examination .judicialCouncil,
+            .initiative [.actor provincialCouncil], .elect .judicialCouncil]
+              [c149law, j68, j80]
+          confirm := .determined [] [j80]
+          term := .determined {} [c150, j74, j78]
+          remove := .undetermined [earlierRevocation, regulation] }
+        [c149law, c150, j68, j74, j78, j80, j2trans] }
 
 /-- From 1 January 2022: the Ley No. 140/2021. -/
 def sinceLaw140 : Rule Local Answer :=
@@ -2233,8 +2317,8 @@ def sinceLaw140 : Rule Local Answer :=
                   [c150, c155, j11, j28, j29decides, j77, j77hears, j120, j120hears] }
             [c149law, c150, c155, j11, j28, j29decides, j68, j74, j77, j77hears,
              j78, j80, j120, j120hears] }
-    exceptions := [direct2022, head2022, islandHead2022, supreme2022, vice2022, president2022,
-      exceptional2022] }
+    exceptions := [direct2022, earlier2022, head2022, islandHead2022, supreme2022, vice2022,
+      president2022, exceptional2022] }
 
 /-- Cuba's judge selection cell. The standard judge sits in a municipal court and enters by the
 competition, while the National Assembly is in session. -/
@@ -2243,7 +2327,8 @@ def cell : Cell topic :=
     covers := { start := { year := 1998, month := 1, day := 1 } }
     Local := Local
     fromStandard := fun _ _ =>
-      { post := .municipal, direct := false, recess := false, exceptional := false }
+      { post := .municipal, direct := false, recess := false, exceptional := false,
+        earlier := false }
     versions := [underLaw82, underConstitution, untilGovernors, underLaw131, underAgreement,
       sinceLaw140] }
 

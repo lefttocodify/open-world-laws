@@ -4,7 +4,8 @@ import OWL.Topics.Gov.Judiciary.JudgeSelection.V1
 # Cuba's judge selection: local facts
 
 Which post the judge is chosen for, whether the competition is left out, whether the National
-Assembly is between its sessions, and whether an exceptional situation lasts.
+Assembly is between its sessions, whether an exceptional situation lasts, and whether a revocation
+began before the Ley No. 140/2021.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryJudgeSelection
@@ -45,6 +46,9 @@ structure Local where
   /-- Whether an exceptional situation, or from 10 April 2019 one of disaster too, lasts in the
   country (Ley No. 75/1994, article 13; Constitution, article 218). -/
   exceptional : Bool
+  /-- Whether the removal asked about is a revocation begun before 1 January 2022, which has not
+  ended. It matters only from that day (Ley No. 140/2021, second transitional provision). -/
+  earlier : Bool
   deriving DecidableEq, Repr
 
 end OWL.World.CU.Cells.GovJudiciaryJudgeSelection
