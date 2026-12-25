@@ -405,11 +405,8 @@ president of the Municipal Assembly, for no term. -/
 theorem a_judge_in_1998 :
     (cell.standard firstOf82).1 = "municipal-judge" ∧
     (cell.standard firstOf82).2.value?.map (·.nominate.value?) = some (some (.application)) ∧
-    (cell.standard firstOf82).2.value?.map (·.appoint.value?) = some (some [.examination
-      .judicialCouncil, .decision .judicialCouncil, .initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .consultation (.other
-      "Presidente de la Asamblea Municipal del Poder Popular"), .elect (.other
-      "Asamblea Provincial del Poder Popular")]) ∧
+    (cell.standard firstOf82).2.value?.map (·.appoint) = some (.undetermined
+      [regulationOf1990]) ∧
     (cell.standard firstOf82).2.value?.map (·.confirm.value?) = some (some []) ∧
     (cell.standard firstOf82).2.value?.map (·.term) = some (.determined {} [a52]) ∧
     (cell.standard firstOf82).2.value?.map (·.remove.value?) = some (some [.forCause
@@ -419,11 +416,11 @@ theorem a_judge_in_1998 :
       "Asamblea Provincial del Poder Popular") [overHalfOfCast] [overHalfOfAll]]]) := by
   and_intros <;> rfl
 
-/-- From 2 February 1998 the Reglamento of the Ley No. 82 says how the Governing Council votes on a
-candidacy. The day before no text does. Nothing else changes. -/
+/-- From 2 February 1998 the Reglamento of the Ley No. 82 says who holds the competition and how the
+Governing Council votes on a candidacy. The day before, the first is left to a person. -/
 theorem how_the_council_approves_since_the_regulation_of_1998 :
-    (cell.standard lastWithoutRegulation).2.value?.map (·.appoint.value?) =
-      (cell.standard firstOf82).2.value?.map (·.appoint.value?) ∧
+    (cell.standard lastWithoutRegulation).2.value?.map (·.appoint) = some (.undetermined
+      [regulationOf1990]) ∧
     (cell.standard firstOfRegulation).1 = "municipal-judge" ∧
     (cell.standard firstOfRegulation).2.value?.map (·.appoint.value?) = some (some [examined,
       approved, .initiative [.actor (.other
@@ -603,10 +600,8 @@ the president of the Municipal Assembly is not heard. -/
 theorem a_provincial_judge_until_2021 :
     (cell.fire firstOf82 provincial).1 = "provincial-judge" ∧
     (cell.fire firstOf82 provincial).2.value?.map (·.nominate.value?) = some (some (.application)) ∧
-    (cell.fire firstOf82 provincial).2.value?.map (·.appoint.value?) = some (some [.examination
-      .judicialCouncil, .decision .judicialCouncil, .initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .elect (.other
-      "Asamblea Provincial del Poder Popular")]) ∧
+    (cell.fire firstOf82 provincial).2.value?.map (·.appoint) = some (.undetermined
+      [regulationOf1990]) ∧
     (cell.fire firstOf82 provincialDirect).2.value?.map (·.nominate.value?) = some (some (.only
       [.actor (.other "Presidente del Tribunal Supremo Popular")])) ∧
     (cell.fire firstOf82 provincialDirect).2.value?.map (·.appoint.value?) = some (some [.decision
@@ -695,10 +690,8 @@ judge, but for the heads of the island's court. -/
 theorem a_judge_of_the_island :
     (cell.fire firstOf82 island).1 = "island-judge" ∧
     (cell.fire firstOf82 island).2.value?.map (·.nominate.value?) = some (some (.application)) ∧
-    (cell.fire firstOf82 island).2.value?.map (·.appoint.value?) = some (some [.examination
-      .judicialCouncil, .decision .judicialCouncil, .initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .elect (.other
-      "Asamblea Municipal del Poder Popular")]) ∧
+    (cell.fire firstOf82 island).2.value?.map (·.appoint) = some (.undetermined
+      [regulationOf1990]) ∧
     (cell.fire firstOf82 islandDirect).2.value?.map (·.nominate.value?) = some (some (.only
       [.actor (.other "Presidente del Tribunal Supremo Popular")])) ∧
     (cell.fire firstOf82 islandDirect).2.value?.map (·.appoint.value?) = some (some [.decision
@@ -790,9 +783,8 @@ before and after 2022. -/
 theorem a_judge_of_the_supreme_court :
     (cell.fire firstOf82 supreme).1 = "supreme-judge" ∧
     (cell.fire firstOf82 supreme).2.value?.map (·.nominate.value?) = some (some (.application)) ∧
-    (cell.fire firstOf82 supreme).2.value?.map (·.appoint.value?) = some (some [.examination
-      .judicialCouncil, .decision .judicialCouncil, .initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .elect .legislature]) ∧
+    (cell.fire firstOf82 supreme).2.value?.map (·.appoint) = some (.undetermined
+      [regulationOf1990]) ∧
     (cell.fire firstOf82 supremeDirect).2.value?.map (·.nominate.value?) = some (some (.only
       [.actor (.other "Presidente del Tribunal Supremo Popular")])) ∧
     (cell.fire firstOf82 supremeDirect).2.value?.map (·.appoint.value?) = some (some [.decision
@@ -1172,7 +1164,7 @@ theorem how_the_military_vice_president_is_chosen :
       [.actor (.other "Presidente del Tribunal Supremo Popular")])) ∧
     (cell.fire firstOfMilitaryLaw militaryVice).2.value?.map (·.appoint.value?) = some (some
       [approved, .consultation (.other "Comisión de Cuadros del Tribunal Supremo Popular"),
-      .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias"), .elect
+      .consultation .minister, .elect
       .legislature]) ∧
     (cell.fire firstOfMilitaryRules militaryVice).1 = "military-vice-president" ∧
     (cell.fire firstOfMilitaryRules militaryVice).2.value?.map (·.appoint.value?) =
@@ -1181,7 +1173,7 @@ theorem how_the_military_vice_president_is_chosen :
       (cell.fire firstOfMilitaryRules supremeVice).2.value?.map (·.term.value?) ∧
     (cell.fire day2026 militaryViceRecess).2.value?.map (·.appoint.value?) = some (some
       [approved, .consultation (.other "Comisión de Cuadros del Tribunal Supremo Popular"),
-      .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias"), .elect (.other
+      .consultation .minister, .elect (.other
       "Consejo de Estado")]) ∧
     (cell.fire day2026 militaryViceRecess).2.value?.map (·.confirm) = some (.undetermined
       [ratificationSince2020]) ∧

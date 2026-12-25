@@ -16,7 +16,8 @@ Isla de la Juventud while they are elected in another way, the heads of the prov
 from 2022, of the island's special court, the judges, vice-presidents and President of the Supreme
 Court, from 19 January 2022 the graduates whose final exercise counts as the competition and, from
 1 February 2022, the vice-president who heads the military courts, and an exceptional or disaster
-situation. Whether the National Assembly must ratify the judges of the Supreme Court whom the
+situation. In January 1998 who holds the competition is left to a person. Whether the National
+Assembly must ratify the judges of the Supreme Court whom the
 Consejo de Estado elects between its sessions, from 10 April 2019, is left to a person. So is, from
 2022, whether the Governing Council may promote the removal of the Supreme Court's President. A
 revocation begun before that year is left to a person from 1 to 18 January 2022. From 19 January
@@ -239,6 +240,19 @@ def a67hears : Cite :=
     version := "1998-01-01", language := "es"
     quote := "El órgano elector, antes de acordar la revocación de algún juez, si procede por \
       propia iniciativa, oye el parecer del Presidente del Tribunal Supremo Popular." }
+
+/-- Ley No. 82/1997, fifth final provision: what it repeals beside the Ley No. 70. -/
+def a5repeals : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/disposicion-final-quinta"
+    version := "1998-01-01", language := "es"
+    quote := "así como cuantas disposiciones se opongan a lo establecido en la presente Ley" }
+
+/-- Reglamento of the Ley No. 70, Acuerdo No. 5/1991, article 96: who held the competition. -/
+def y96 : Cite :=
+  { source := "CU", provision := "go-1991-ex2-reglamento-p7/articulo-96"
+    version := "1991-02-22", language := "es"
+    quote := "El tribunal examinador constituirá la única autoridad competente para celebrar \
+      los ejercicios de oposición" }
 
 /-- Reglamento of the Ley No. 82, Acuerdo No. 46/1997, article 10: the Governing Council sits with
 all its members. -/
@@ -1121,8 +1135,7 @@ def hearsMunicipality : Step :=
 def boardExamines : Step := .examination (.other "tribunal examinador")
 
 /-- The Minister of the armed forces is heard before the proposal. -/
-def hearsMinister : Step :=
-  .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias")
+def hearsMinister : Step := .consultation .minister
 
 /-- The President of the Supreme Court is heard. -/
 def hearsPresident : Step := .consultation courtPresident
@@ -1173,6 +1186,20 @@ def municipalityVotes : Step := .vote municipalAssembly [halfOfVotes] [halfOfMem
 
 /-- The Municipal Assembly votes, by the majority of the Ley No. 132/2019 and with its quorum. -/
 def municipalityVotesSince2020 : Step := .vote municipalAssembly [halfOfPresent] [halfOfMembers]
+
+/-- Whether the regulation of the law before that of 1997 still ruled in January 1998. -/
+def regulationOf1990 : Blocker :=
+  .human a5repeals "se opongan a lo establecido en la presente Ley"
+    "Who held the competition for the professional judges from 1 January to 1 February 1998. \
+    Article 42.5 of the Ley No. 82 names only the council that calls it. On one reading the \
+    Reglamento of the Ley No. 70, the Acuerdo No. 5/1991, still ruled in what that law did not \
+    oppose, until the first final provision of the Acuerdo No. 46/1997 repealed it by name on 2 \
+    February 1998: an examining board held it, by article 96. On the other that regulation \
+    fell on 1 January with the law it served, and its board with it, whose members the Minister \
+    of Justice named, and no text says who held it. The other steps are not in doubt: the \
+    Governing Council of the Tribunal Supremo Popular calls the competition and approves the \
+    candidacy, the court's President proposes, and the assembly elects, which for a municipal \
+    judge first hears the president of the Municipal Assembly."
 
 /-- The choice of judges during an exceptional situation, until the Constitution of 2019. -/
 def situation : Blocker :=
@@ -1261,7 +1288,7 @@ def provincial1998 : Exception Local Answer :=
   { name := "provincial-judge"
     summary := "The judge sits in a provincial court."
     basis := [h108, a19, a20, a42, a42direct, a46provincial, a48, a52, a67, a67decides, a67hears,
-       h126]
+       h126, a5repeals, y96]
     applies := fun _ l => !l.exceptional && l.post == .provincial
     outcome := fun _ l =>
       .determined
@@ -1276,17 +1303,14 @@ def provincial1998 : Exception Local Answer :=
               .determined [.decision .judicialCouncil, .elect provincialAssembly]
                 [a19, a20, a46provincial, a48]
             else
-              .determined [.examination .judicialCouncil, .decision .judicialCouncil,
-                presidentProposes,
-                .elect provincialAssembly]
-                [a19, a20, a42, a46provincial]
+              .undetermined [regulationOf1990]
           confirm := .determined [] [a46provincial]
           term := .determined {} [a52]
           remove := .determined [.forCause [hearsPresident, provincialAssemblyVotes],
             .forCause [presidentProposes, provincialAssemblyVotes]]
               [h108, a67, a67decides, a67hears, h126] }
         [h108, a19, a20, a42, a42direct, a46provincial, a48, a52, a67, a67decides, a67hears,
-         h126] }
+         h126, a5repeals, y96] }
 
 /-- The president or a vice-president of a provincial court, until 1 February 1998. -/
 def head1998 : Exception Local Answer :=
@@ -1313,7 +1337,7 @@ def island1998 : Exception Local Answer :=
   { name := "island-judge"
     summary := "The judge sits in the courts of Isla de la Juventud."
     basis := [h108, a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears,
-       h126]
+       h126, a5repeals, y96]
     applies := fun _ l => !l.exceptional && (l.post == .island || l.post == .islandHead)
     outcome := fun _ l =>
       .determined
@@ -1328,23 +1352,21 @@ def island1998 : Exception Local Answer :=
               .determined [.decision .judicialCouncil, .elect municipalAssembly]
                 [a19, a20, a46island, a48]
             else
-              .determined [.examination .judicialCouncil, .decision .judicialCouncil,
-                presidentProposes,
-                .elect municipalAssembly]
-                [a19, a20, a42, a46island]
+              .undetermined [regulationOf1990]
           confirm := .determined [] [a46island]
           term := .determined {} [a52]
           remove := .determined [.forCause [hearsPresident, municipalityVotes],
             .forCause [presidentProposes, municipalityVotes]]
               [h108, a67, a67decides, a67hears, h126] }
-        [h108, a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears, h126] }
+        [h108, a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears, h126,
+         a5repeals, y96] }
 
 /-- A judge of the Supreme Court, until 1 February 1998. -/
 def supreme1998 : Exception Local Answer :=
   { name := "supreme-judge"
     summary := "The judge sits in the Supreme Court, outside its military chamber."
     basis := [h75, r47, r52, a19supreme, a20, a42, a42direct, a45judges, a48, a52, a67,
-       a67decides, a67hears, h126]
+       a67decides, a67hears, h126, a5repeals, y96]
     applies := fun _ l => !l.exceptional && l.post == .supreme
     outcome := fun _ l =>
       .determined
@@ -1359,17 +1381,14 @@ def supreme1998 : Exception Local Answer :=
               .determined [.decision .judicialCouncil, .elect .legislature]
                 [h75, a19supreme, a20, a45judges, a48]
             else
-              .determined [.examination .judicialCouncil, .decision .judicialCouncil,
-                presidentProposes,
-                .elect .legislature]
-                [h75, a19supreme, a20, a42, a45judges]
+              .undetermined [regulationOf1990]
           confirm := .determined [] [a45judges]
           term := .determined {} [a52]
           remove := .determined [.forCause [hearsPresident, assemblyVotes],
             .forCause [presidentProposes, assemblyVotes]]
               [r47, r52, a67, a67decides, a67hears, h126] }
         [h75, r47, r52, a19supreme, a20, a42, a42direct, a45judges, a48, a52, a67, a67decides,
-         a67hears, h126] }
+         a67hears, h126, a5repeals, y96] }
 
 /-- A vice-president of the Supreme Court, until 1 February 1998. -/
 def vice1998 : Exception Local Answer :=
@@ -1429,20 +1448,19 @@ def underLaw82 : Rule Local Answer :=
     general :=
       { name := "municipal-judge"
         summary := "A judge of a municipal court who enters by the competition."
-        basis := [h108, a19, a20, a42, a46, a46hears, a52, a67, a67decides, a67hears, h126]
+        basis := [h108, a19, a20, a42, a46, a46hears, a52, a67, a67decides, a67hears, h126,
+                  a5repeals, y96]
         outcome := fun _ _ =>
           .determined
             { nominate := .determined .application [a42]
-              appoint := .determined [.examination .judicialCouncil, .decision .judicialCouncil,
-                presidentProposes,
-                hearsMunicipality, .elect provincialAssembly]
-                  [a19, a20, a42, a46, a46hears]
+              appoint := .undetermined [regulationOf1990]
               confirm := .determined [] [a46]
               term := .determined {} [a52]
               remove := .determined [.forCause [hearsPresident, provincialAssemblyVotes],
                 .forCause [presidentProposes, provincialAssemblyVotes]]
                   [h108, a67, a67decides, a67hears, h126] }
-            [h108, a19, a20, a42, a46, a46hears, a52, a67, a67decides, a67hears, h126] }
+            [h108, a19, a20, a42, a46, a46hears, a52, a67, a67decides, a67hears, h126, a5repeals,
+             y96] }
     exceptions := [direct1998, provincial1998, head1998, island1998, supreme1998, vice1998,
       president1998, exceptional1998] }
 
