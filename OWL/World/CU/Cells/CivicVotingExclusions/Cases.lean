@@ -169,14 +169,97 @@ theorem a_sentence_under_the_code_of_1987_has_the_general_answer_before :
       cell.standard { year := 2019, month := 7, day := 12 } := by
   and_intros <;> rfl
 
-/-- A sentence for an offence to which the Penal Code of 1979 still applies is a gap for that code,
-in every version. -/
-theorem a_sentence_under_the_code_of_1979_is_a_gap :
-    cell.fire { year := 2019, month := 4, day := 10 } { code := .of1979 } =
-      ("code-of-1979", .undetermined [code1979]) ∧
-    cell.fire { year := 2019, month := 7, day := 13 } { code := .of1979 } =
-      ("code-of-1979", .undetermined [code1979]) ∧
-    cell.fire day2026 { code := .of1979 } = ("code-of-1979", .undetermined [code1979]) := by
+/-- Until 12 July 2019 a sentence for an offence to which the Penal Code of 1979 still applies takes
+the vote by that code: with every prison sentence, in prison or out of it, and for longer where a
+court extends the loss. Whether limited liberty does the same is left open. -/
+theorem the_code_of_1979_takes_the_vote_until_12_july_2019 :
+    (cell.fire { year := 2019, month := 4, day := 10 } { code := .of1979 }).1 = "code-of-1979" ∧
+    (cell.fire { year := 2019, month := 7, day := 12 } { code := .of1979 }).1 = "code-of-1979" ∧
+    (cell.fire { year := 2019, month := 7, day := 12 } { code := .of1979 }).2.value?.map
+        (·.found) =
+      some [.prisoners, .convicted, .underGuardianship, .abroad] ∧
+    (cell.fire { year := 2019, month := 7, day := 12 } { code := .of1979 }).2.value?.map
+        (·.effective.value?) =
+      some (some
+        { groups :=
+            [{ group := .prisoners,
+               condition := .determined .all [c205b, l7b, k3, q37loss, q37always] },
+             { group := .other "los sancionados a privación de libertad que no estén recluidos en \
+                 establecimientos penitenciarios",
+               condition := .determined .all [c205b, l7b, k3, q37loss, q37always] },
+             { group := .other "los que se encuentren cumpliendo una sanción subsidiaria de la \
+                 privación de libertad",
+               condition := .undetermined [disqualified, replaced1979] },
+             { group := .convicted,
+               condition := .determined .byCourt [c205b, l7ch, k3, q37loss, q37extend] },
+             { group := .underGuardianship, condition := .determined .all [c205a, l7a] },
+             { group := .abroad, condition := .undetermined [migration] },
+             { group := .other "los que no cumplan con los requisitos de residencia en el país \
+                 previstos en la ley",
+               condition := .determined .all [c205c, l6b] }] }) := by
+  and_intros <;> rfl
+
+/-- From 13 July 2019 to 28 November 2022 it takes the vote in the same way, and the group whose
+case is left open has the name of the one penalty that code puts in place of imprisonment. -/
+theorem the_code_of_1979_takes_the_vote_from_13_july_2019 :
+    (cell.fire { year := 2019, month := 7, day := 13 } { code := .of1979 }).1 = "code-of-1979" ∧
+    (cell.fire { year := 2022, month := 11, day := 28 } { code := .of1979 }) =
+      cell.fire { year := 2019, month := 7, day := 13 } { code := .of1979 } ∧
+    (cell.fire { year := 2019, month := 7, day := 13 } { code := .of1979 }).2.value?.map
+        (·.effective.value?) =
+      some (some
+        { groups :=
+            [{ group := .prisoners,
+               condition := .determined .all [c205b, e8b, k3, q37loss, q37always] },
+             { group := .other "los sancionados a privación de libertad que no estén recluidos en \
+                 establecimientos penitenciarios",
+               condition := .determined .all [c205b, e8b, k3, q37loss, q37always] },
+             { group := .other "los sancionados a limitación de libertad",
+               condition := .undetermined [replaced1979] },
+             { group := .convicted,
+               condition := .determined .byCourt [c205b, e8b, k3, q37loss, q37extend] },
+             { group := .underGuardianship, condition := .determined .all [c205a, e8a] },
+             { group := .abroad, condition := .undetermined [residence] },
+             { group := .other "los que no cumplan con los requisitos de residencia en el país \
+                 previstos en la ley",
+               condition := .determined .all [c205c, e7c, e8c] }] }) := by
+  and_intros <;> rfl
+
+/-- From 29 November 2022 it still does, and the Ley 152/2022 lets a court suspend the loss. -/
+theorem the_code_of_1979_still_takes_the_vote_after_2022 :
+    (cell.fire { year := 2022, month := 11, day := 29 } { code := .of1979 }).1 = "code-of-1979" ∧
+    (cell.fire day2026 { code := .of1979 }).1 = "code-of-1979" ∧
+    (cell.fire day2026 { code := .of1979 }).2.value?.map blockersOf =
+      some [replaced1979, residence] ∧
+    (cell.fire day2026 { code := .of1979 }).2.value?.map (·.effective.value?) =
+      some (some
+        { groups :=
+            [{ group := .prisoners,
+               condition := .determined .all [c205b, e8b, p3, q37loss, q37always, x64] },
+             { group := .other "los sancionados a privación de libertad que no estén recluidos en \
+                 establecimientos penitenciarios",
+               condition :=
+                 .determined .all [c205b, e8b, p3, q37loss, q37always, x64, x160, x161] },
+             { group := .other "los sancionados a limitación de libertad",
+               condition := .undetermined [replaced1979] },
+             { group := .convicted,
+               condition :=
+                 .determined .byCourt [c205b, e8b, p3, q37loss, q37extend, x160, x161] },
+             { group := .underGuardianship, condition := .determined .all [c205a, e8a] },
+             { group := .abroad, condition := .undetermined [residence] },
+             { group := .other "los que no cumplan con los requisitos de residencia en el país \
+                 previstos en la ley",
+               condition := .determined .all [c205c, e7c, e8c] }] }) := by
+  and_intros <;> rfl
+
+/-- A sentence for an offence to which the Código de Defensa Social of 1936 still applies is a gap
+for that code, in every version. -/
+theorem a_sentence_under_the_code_of_1936_is_a_gap :
+    cell.fire { year := 2019, month := 4, day := 10 } { code := .of1936 } =
+      ("code-of-1936", .undetermined [code1936]) ∧
+    cell.fire { year := 2019, month := 7, day := 13 } { code := .of1936 } =
+      ("code-of-1936", .undetermined [code1936]) ∧
+    cell.fire day2026 { code := .of1936 } = ("code-of-1936", .undetermined [code1936]) := by
   and_intros <;> rfl
 
 /-- What each kind found rests on, today. -/
