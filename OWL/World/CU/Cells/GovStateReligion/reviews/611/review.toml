@@ -1,0 +1,311 @@
+# Review 611 of Cuba's state religion cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.state-religion"
+assignment = 611
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "ae807441e9179566bc967889dccc137b568a8b60"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-15"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-32"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-41"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-57"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-80"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-207"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-10"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-42"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1997-ex8-ley-82/articulo-43"
+version = "1998-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-59"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-124"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1999-ex4-decreto-ley-196/articulo-12"
+version = "2000-04-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1999-ex4-decreto-ley-197/articulo-7"
+version = "2000-04-15"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-2"
+version = "2014-06-18"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-80"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-11"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-311"
+version = "2026-09-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-316"
+version = "2026-09-25"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-207"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "The right to be elected, with the requirements left to the law; the notes quote it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-32"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Lay teaching, which is about no office; the notes read it so."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-41"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Equality and non-discrimination as principles of human rights; the branches cite article 42."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-80"
+version = "2022-11-29"
+found_by = "reviewer"
+why = "An aggravating circumstance for offences of discrimination; it sets no requirement for an office."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-311"
+version = "2026-09-25"
+found_by = "reviewer"
+why = "The definition of discrimination at work; the branches cite articles 5, 11, 13 and 316."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-32"
+version = "1992-11-02"
+found_by = "author"
+why = "The requirement for a member of an electoral commission. My search did not list it; it names no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1999-o52-decreto-ley-195/articulo-6"
+version = "1999-12-25"
+found_by = "author"
+why = "The requirements for lay judges. My search did not list it; it names no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex29-ley-116/articulo-5"
+version = "2014-06-18"
+found_by = "author"
+why = "It leaves posts to their own legislation. My search did not list it; it bears on the point left open."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-25"
+version = "2019-07-13"
+found_by = "author"
+why = "The requirements for electoral authorities. My search did not list it; it names no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-48-ex5/articulo-14"
+version = "2020-01-16"
+found_by = "author"
+why = "The municipal officers. My search did not list it; it names no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/articulo-60"
+version = "2022-01-01"
+found_by = "author"
+why = "Years of practice for judges. My search did not list it; it names no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-1070-o137/disposicion-final-sexta"
+version = "2022-01-01"
+found_by = "author"
+why = "The first day of the law on the courts."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-279-o30/articulo-18"
+version = "2021-06-17"
+found_by = "author"
+why = "The requirements for cadres, with identification with the ideology of the Revolution. My search missed it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-279-o30/articulo-18"
+version = "2022-01-22"
+found_by = "author"
+why = "The same requirements as worded again. My search missed it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-280-o30/articulo-21"
+version = "2021-06-17"
+found_by = "author"
+why = "What that identification covers: political ideas and ethics. My search missed it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-1166-o133/articulo-7"
+version = "2023-03-27"
+found_by = "author"
+why = "The requirements for designated officials. My search missed it; it names no belief."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-13"
+version = "2026-09-25"
+found_by = "author"
+why = "A rule against equality at work is void. My search did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-540-o78/articulo-5"
+version = "2026-09-25"
+found_by = "author"
+why = "It leaves posts to their own legislation. My search did not list it; it bears on the point left open."
+
+[[mismatches]]
+case = "r611_test_forbidden_2019"
+statement = "r611_tests r611_first = some [] ∧ r611_tests r611_electoral = some []"
+date = "2019-04-10"
+facts = "the standard question"
+expected = "an empty list of offices: the text forbids requiring a belief"
+answered = "undetermined: left to a person on article 42 and on the Labour Code of the day, with a gap for rules on offices"
+ending = "withdrawn"
+reason = "The case was wrong: it read article 42 as settling what no article says in so many words, that an office may not require a belief. The general rights of articles 42, 57 and 80 h) can also be read as exercised as the law says, with no word on requirements for offices, so the point is for a person, as the cell answers."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r611_test_forbidden_2022"
+statement = "r611_tests r611_courts = some [] ∧ r611_tests r611_families = some []"
+date = "2022-01-01"
+facts = "the standard question"
+expected = "an empty list of offices: the text forbids requiring a belief"
+answered = "undetermined: left to a person on article 42 and on the Labour Code of the day, with a gap for rules on offices"
+ending = "withdrawn"
+reason = "The case was wrong: it read article 42 as settling what no article says in so many words, that an office may not require a belief. The general rights of articles 42, 57 and 80 h) can also be read as exercised as the law says, with no word on requirements for offices, so the point is for a person, as the cell answers."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r611_test_forbidden_today"
+statement = "r611_tests r611_labour = some [] ∧ r611_tests r611_today = some []"
+date = "2026-12-25"
+facts = "the standard question"
+expected = "an empty list of offices: the text forbids requiring a belief"
+answered = "undetermined: left to a person on article 42 and on the Labour Code of the day, with a gap for rules on offices"
+ending = "withdrawn"
+reason = "The case was wrong: it read article 42 as settling what no article says in so many words, that an office may not require a belief. The general rights of articles 42, 57 and 80 h) can also be read as exercised as the law says, with no word on requirements for offices, so the point is for a person, as the cell answers."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-42"
+version = "2019-04-10"
+language = "es"
