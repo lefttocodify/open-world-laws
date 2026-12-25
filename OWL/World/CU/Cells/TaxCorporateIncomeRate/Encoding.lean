@@ -12,9 +12,10 @@ later year is a gap, for each class too.
 
 The cell's date is a day of the year in which the company makes the profit. The exceptions are the
 kinds of company to which Ley 113/2012 gives a rate of its own, or none; the joint ventures and the
-parties to contracts of association of Ley 118/2014, on foreign investment, and the companies that
-keep the benefits of the law before it; the new small companies exonerated until 2023; and the
-agricultural cooperatives that a budget law exonerates for a year.
+parties to contracts of association, by Ley 77/1995, on foreign investment, until 27 June 2014 and
+by Ley 118/2014 from the next day, and the companies that keep the benefits of the law before it;
+the new small companies exonerated until 2023; and the agricultural cooperatives that a budget law
+exonerates for a year.
 -/
 
 namespace OWL.World.CU.Cells.TaxCorporateIncomeRate
@@ -297,6 +298,73 @@ def settled2025 : Cite :=
       Artículo 54 de esta Ley, liquidan y pagan este impuesto por los ingresos obtenidos en el \
       año 2025, mediante declaración jurada que presentan en el año 2026, de conformidad con lo \
       establecido en la Ley 113 “Del Sistema Tributario”." }
+
+/-- Ley 77/1995, article 38: joint ventures and the parties to contracts of association owe the tax
+on profits. -/
+def payers77 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-38"
+    version := "1995-09-06", language := "es"
+    quote := "Las empresas mixtas, los inversionistas extranjeros y los inversionistas nacionales \
+      partes en contratos de asociación económica internacional, están sujetos al pago de las \
+      obligaciones fiscales siguientes:" }
+
+/-- Ley 77/1995, article 9: joint ventures and the parties to contracts of association pay by the
+law's own regime until their term ends. -/
+def regime77 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-9"
+    version := "1995-09-06", language := "es"
+    quote := "Las empresas mixtas y las partes en los contratos de asociación económica \
+      internacional, pagan los impuestos que figuran en el régimen especial que dispone esta Ley, \
+      hasta el vencimiento del término por el que fueron autorizadas." }
+
+/-- Ley 77/1995, article 39 a): 30 per cent for joint ventures and the parties to contracts of
+association. -/
+def rate77 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-39"
+    version := "1995-09-06", language := "es"
+    quote := "El Impuesto sobre Utilidades, se paga aplicando un tipo impositivo del treinta por \
+      ciento (30%) sobre la utilidad neta imponible." }
+
+/-- Ley 77/1995, article 39: the rate stands in a list of benefits. -/
+def benefits77 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-39"
+    version := "1995-09-06", language := "es"
+    quote := "A los fines de esta Ley, el pago de los impuestos por las personas naturales y \
+      jurídicas mencionadas en el Artículo anterior, tiene los beneficios siguientes:" }
+
+/-- Ley 77/1995, article 39 a): the Executive Committee may exonerate profit reinvested in the
+country. -/
+def reinvested77 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-39"
+    version := "1995-09-06", language := "es"
+    quote := "En los casos que por interés de la nación se considere conveniente, el Comité \
+      Ejecutivo del Consejo de Ministros podrá exonerar en parte o en su totalidad, el pago de \
+      impuesto sobre utilidades netas que se reinvierta en el país." }
+
+/-- Ley 77/1995, article 39 b): the exploitation of natural resources. -/
+def raised77 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-39"
+    version := "1995-09-06", language := "es"
+    quote := "Cuando concurre la explotación de recursos naturales, renovables o no, puede \
+      aumentarse el tipo impositivo del Impuesto sobre Utilidades por decisión del del Comité \
+      Ejecutivo del Consejo de Ministros. En este caso, el tipo impositivo puede elevarse hasta \
+      un cincuenta por ciento (50%)." }
+
+/-- Ley 77/1995, article 43: the ministry of finance may grant exemptions and other benefits. -/
+def granted77 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-43"
+    version := "1995-09-06", language := "es"
+    quote := "puede conceder exenciones totales o parciales, de manera temporal, u otorgar los \
+      beneficios que correspondan, con relación al sistema tributario especial." }
+
+/-- Ley 118/2014, first transitional provision: the law applies from then on to what exists already.
+-/
+def onward118 : Cite :=
+  { source := "CU", provision := "go-2014-ex20-ley-118/disposicion-transitoria-primera"
+    version := "2014-06-28", language := "es"
+    quote := "Esta Ley es de aplicación en lo sucesivo a las asociaciones económicas \
+      internacionales, a las empresas de capital totalmente extranjero existentes y a las que \
+      están en operaciones a la fecha de su entrada en vigor." }
 
 /-- Ley 118/2014, third final provision: in force ninety days after its approval. -/
 def force118 : Cite :=
@@ -812,12 +880,13 @@ def council : Blocker :=
     above the general one, up to 50 per cent, for the exploitation of each natural resource, \
     under article 97 of Ley 113/2012, if it made any, which the text mirror does not hold"
 
-/-- The laws on foreign investment before Ley 118. -/
+/-- What was granted to the company by itself before Ley 118. -/
 def kept : Blocker :=
-  .gap "the benefits granted to the company under Decreto-Ley 50 of 15 February 1982 or Ley 77 of \
-    5 September 1995, so far as they give it a rate or an exemption of its own from the tax on \
-    profits: the first transitional provision of Ley 118/2014 keeps them for the whole term of \
-    the association or company, and the text mirror holds neither law"
+  .gap "the rules and decisions that gave the company an exemption, a rate or another benefit of \
+    its own in the tax on profits, under Decreto-Ley 50 of 15 February 1982 or under articles 39 \
+    a) and 43 of Ley 77/1995: the first transitional provision of Ley 118/2014 keeps them for the \
+    whole term of the association or company, and the text mirror holds none of them, nor \
+    Decreto-Ley 50"
 
 /-- What the Council of Ministers decided for joint ventures that exploit natural resources. -/
 def raisedJoint : Blocker :=
@@ -825,6 +894,26 @@ def raisedJoint : Blocker :=
     resources, the rate of 15 per cent of joint ventures and of parties to contracts of \
     international economic association, under article 36.4 of Ley 118/2014, if it made any, which \
     the text mirror does not hold"
+
+/-- What was decided for the natural resources that companies of the earlier law exploit. -/
+def raisedEarlier : Blocker :=
+  .gap "the decisions that raised the rate of the tax on profits, up to 50 per cent, for the \
+    exploitation of natural resources by a company with foreign investment set up before 28 June \
+    2014: those of the Executive Committee of the Council of Ministers under article 39 b) of Ley \
+    77/1995, until 27 June 2014, and those of the Council of Ministers under article 36.4 of Ley \
+    118/2014, from the next day, or under article 97 of Ley 113/2012, if either made any, which \
+    the text mirror does not hold"
+
+/-- Whether the 30 per cent of Ley 77 is a benefit that Ley 118 keeps. -/
+def keptRate : Blocker :=
+  .human keptBenefits "Los beneficios concedidos al amparo"
+    "Article 39 of Ley 77/1995 sets the rate of 30 per cent in a list of “beneficios”, and the \
+    first transitional provision of Ley 118/2014 keeps “los beneficios concedidos al amparo” of \
+    Ley 77 and applies Ley 118 “en lo sucesivo” to the associations that exist. If the 30 per \
+    cent is one of the benefits kept, the company goes on paying it, as article 9 of Ley 77 had \
+    it do until its authorised term ends. If only what a decision granted to the company is, the \
+    company pays by Ley 118: 15 per cent, by article 36.1, after the eight years of exemption of \
+    article 36.2, or the general rate, where article 43.1 takes its contract out."
 
 /-- The exoneration of new small companies. -/
 def newCompanies : Blocker :=
@@ -834,11 +923,13 @@ def newCompanies : Blocker :=
     157/2022 stops it from 2023, for those that did not have it yet, and the text mirror does not \
     hold the provision that granted it, nor its first day"
 
-/-- The law on foreign investment before Ley 118. -/
+/-- What was granted to the company by itself, while Ley 77 was in force. -/
 def investBefore : Blocker :=
-  .gap "the law on foreign investment in force from 1 January 2013 to 27 June 2014, so far as it \
-    gave a company a rate or an exemption of its own from the tax on profits, which the text \
-    mirror does not hold: Ley 77 of 5 September 1995, which Ley 118/2014 repeals"
+  .gap "the rules and decisions that gave the company, for days from 1 January 2013 to 27 June \
+    2014, an exemption, a rate or another benefit of its own in the tax on profits, under \
+    articles 39 a) and 43 of Ley 77/1995, or under Decreto-Ley 50 of 15 February 1982, whose \
+    benefits the first transitional provision of Ley 77 keeps: the text mirror holds none of \
+    them, nor Decreto-Ley 50"
 
 /-- The scale of cooperatives outside agriculture, which the cell cannot write. -/
 def coopForm : Blocker :=
@@ -911,6 +1002,13 @@ def pct15 : Answer :=
           [{ above := { minor := 0, currency := "CUP" }, rate := { num := 15, den := 100 } }]
         marginal := false } }
 
+/-- 30 per cent of the whole taxable profit. -/
+def pct30 : Answer :=
+  { rates :=
+      { bands :=
+          [{ above := { minor := 0, currency := "CUP" }, rate := { num := 30, den := 100 } }]
+        marginal := false } }
+
 /-- 17.5 per cent of the whole taxable profit. -/
 def pct175 : Answer :=
   { rates :=
@@ -930,16 +1028,27 @@ def exemptY2013 : Exception Local Answer :=
         of the tax falls on it."
         [exempted, exemptBank, exemptFaith, exemptWorld, general2013] }
 
-/-- In 2013, foreign investment, by a law that is not held. -/
+/-- In 2013, foreign investment with benefits of its own, by acts that are not held. -/
 def earlierY2013 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
-    basis := [special, general2013, ratified2013]
-    applies := fun _ l => l.kind == .earlierForeign || l.kind == .association
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
+    basis := [special, reinvested77, granted77, general2013, ratified2013]
+    applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [investBefore, council]
+      if l.resources then .undetermined [investBefore, raisedEarlier]
       else .undetermined [investBefore] }
+
+/-- In 2013, joint ventures and contracts of association, by Ley 77. -/
+def beforeY2013 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      with no benefit of its own but the rate of Ley 77/1995."
+    basis := [payers77, regime77, rate77, raised77, special, general2013, ratified2013]
+    applies := fun _ l => l.kind == .earlierAssociation || l.kind == .association
+    outcome := fun _ l =>
+      if l.resources then .undetermined [raisedEarlier]
+      else .determined pct30 [payers77, regime77, rate77, special, general2013, ratified2013] }
 
 /-- In 2013, foreign companies with no establishment. -/
 def nonresY2013 : Exception Local Answer :=
@@ -1054,16 +1163,28 @@ def exemptH2014 : Exception Local Answer :=
         of the tax falls on it."
         [exempted, exemptBank, exemptFaith, exemptWorld, general2014] }
 
-/-- From 1 January to 27 June 2014, foreign investment, by a law that is not held. -/
+/-- From 1 January to 27 June 2014, foreign investment with benefits of its own, by acts that are
+not held. -/
 def earlierH2014 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
-    basis := [special, general2014]
-    applies := fun _ l => l.kind == .earlierForeign || l.kind == .association
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
+    basis := [special, reinvested77, granted77, general2014]
+    applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [investBefore, council]
+      if l.resources then .undetermined [investBefore, raisedEarlier]
       else .undetermined [investBefore] }
+
+/-- From 1 January to 27 June 2014, joint ventures and contracts of association, by Ley 77. -/
+def beforeH2014 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      with no benefit of its own but the rate of Ley 77/1995."
+    basis := [payers77, regime77, rate77, raised77, special, general2014]
+    applies := fun _ l => l.kind == .earlierAssociation || l.kind == .association
+    outcome := fun _ l =>
+      if l.resources then .undetermined [raisedEarlier]
+      else .determined pct30 [payers77, regime77, rate77, special, general2014] }
 
 /-- From 1 January to 27 June 2014, foreign companies with no establishment. -/
 def nonresH2014 : Exception Local Answer :=
@@ -1191,12 +1312,25 @@ def exemptY2014 : Exception Local Answer :=
 /-- From 28 June to 31 December 2014, foreign investment with benefits of the earlier law. -/
 def earlierY2014 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2014]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- From 28 June to 31 December 2014, joint ventures and contracts of association from before Ley
+118. -/
+def beforeY2014 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2014]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- From 28 June to 31 December 2014, joint ventures and contracts of association in their years of
 exemption. -/
@@ -1348,12 +1482,24 @@ def exemptY2015 : Exception Local Answer :=
 /-- In 2015, foreign investment with benefits of the earlier law. -/
 def earlierY2015 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2015]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2015, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2015 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2015]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2015, joint ventures and contracts of association in their years of exemption. -/
 def freshY2015 : Exception Local Answer :=
@@ -1495,12 +1641,24 @@ def exemptY2016 : Exception Local Answer :=
 /-- In 2016, foreign investment with benefits of the earlier law. -/
 def earlierY2016 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2016]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2016, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2016 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2016]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2016, joint ventures and contracts of association in their years of exemption. -/
 def freshY2016 : Exception Local Answer :=
@@ -1642,12 +1800,24 @@ def exemptY2017 : Exception Local Answer :=
 /-- In 2017, foreign investment with benefits of the earlier law. -/
 def earlierY2017 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2017]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2017, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2017 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2017]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2017, joint ventures and contracts of association in their years of exemption. -/
 def freshY2017 : Exception Local Answer :=
@@ -1789,12 +1959,24 @@ def exemptY2018 : Exception Local Answer :=
 /-- In 2018, foreign investment with benefits of the earlier law. -/
 def earlierY2018 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2018]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2018, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2018 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2018]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2018, joint ventures and contracts of association in their years of exemption. -/
 def freshY2018 : Exception Local Answer :=
@@ -1934,12 +2116,24 @@ def exemptY2019 : Exception Local Answer :=
 /-- In 2019, foreign investment with benefits of the earlier law. -/
 def earlierY2019 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2019]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2019, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2019 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2019]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2019, joint ventures and contracts of association in their years of exemption. -/
 def freshY2019 : Exception Local Answer :=
@@ -2079,12 +2273,24 @@ def exemptY2020 : Exception Local Answer :=
 /-- In 2020, foreign investment with benefits of the earlier law. -/
 def earlierY2020 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2020]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2020, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2020 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2020]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2020, joint ventures and contracts of association in their years of exemption. -/
 def freshY2020 : Exception Local Answer :=
@@ -2224,12 +2430,24 @@ def exemptY2021 : Exception Local Answer :=
 /-- In 2021, foreign investment with benefits of the earlier law. -/
 def earlierY2021 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2021]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2021, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2021 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2021]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2021, joint ventures and contracts of association in their years of exemption. -/
 def freshY2021 : Exception Local Answer :=
@@ -2369,12 +2587,24 @@ def exemptY2022 : Exception Local Answer :=
 /-- In 2022, foreign investment with benefits of the earlier law. -/
 def earlierY2022 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2022]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2022, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2022 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2022]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2022, joint ventures and contracts of association in their years of exemption. -/
 def freshY2022 : Exception Local Answer :=
@@ -2514,12 +2744,24 @@ def exemptY2023 : Exception Local Answer :=
 /-- In 2023, foreign investment with benefits of the earlier law. -/
 def earlierY2023 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2023]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2023, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2023 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2023]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2023, joint ventures and contracts of association in their years of exemption. -/
 def freshY2023 : Exception Local Answer :=
@@ -2691,12 +2933,24 @@ def exemptY2024 : Exception Local Answer :=
 /-- In 2024, foreign investment with benefits of the earlier law. -/
 def earlierY2024 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2024]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2024, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2024 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2024]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2024, joint ventures and contracts of association in their years of exemption. -/
 def freshY2024 : Exception Local Answer :=
@@ -2812,12 +3066,24 @@ def exemptY2025 : Exception Local Answer :=
 /-- In 2025, foreign investment with benefits of the earlier law. -/
 def earlierY2025 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2025]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2025, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2025 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2025]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2025, joint ventures and contracts of association in their years of exemption. -/
 def freshY2025 : Exception Local Answer :=
@@ -2933,12 +3199,24 @@ def exemptY2026 : Exception Local Answer :=
 /-- In 2026, foreign investment with benefits of the earlier law. -/
 def earlierY2026 : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, general2026]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [kept, council] else .undetermined [kept] }
+      if l.resources then .undetermined [kept, raisedEarlier] else .undetermined [kept] }
+
+/-- In 2026, joint ventures and contracts of association from before Ley 118. -/
+def beforeY2026 : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, general2026]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [keptRate, raisedEarlier]
+      else .undetermined [keptRate] }
 
 /-- In 2026, joint ventures and contracts of association in their years of exemption. -/
 def freshY2026 : Exception Local Answer :=
@@ -3053,13 +3331,26 @@ def exemptLater : Exception Local Answer :=
 not held. -/
 def earlierLater : Exception Local Answer :=
   { name := "earlier-foreign-investment"
-    summary := "A company with foreign investment to which the law before Ley 118/2014 gave a \
-      rate, an exemption or another benefit of its own."
+    summary := "A company with foreign investment to which a rule or decision under the law before \
+      Ley 118/2014 gave an exemption, a rate or another benefit of its own."
     basis := [special, keptBenefits, onlyBudget]
     applies := fun _ l => l.kind == .earlierForeign
     outcome := fun _ l =>
-      if l.resources then .undetermined [budgets2027, kept, council]
+      if l.resources then .undetermined [budgets2027, kept, raisedEarlier]
       else .undetermined [budgets2027, kept] }
+
+/-- From 2027, joint ventures and contracts of association from before Ley 118: the budget law of
+the year is not held. -/
+def beforeLater : Exception Local Answer :=
+  { name := "earlier-international-association"
+    summary := "A joint venture, or a party to a contract of international economic association, \
+      set up before 28 June 2014, with no benefit of its own but the rate of Ley 77/1995."
+    basis := [benefits77, rate77, regime77, keptBenefits, onward118, jointRate, jointFree,
+      contractsOut, onlyBudget]
+    applies := fun _ l => l.kind == .earlierAssociation
+    outcome := fun _ l =>
+      if l.resources then .undetermined [budgets2027, keptRate, raisedEarlier]
+      else .undetermined [budgets2027, keptRate] }
 
 /-- From 2027, joint ventures and contracts of association in their years of exemption: the budget
 law of the year is not held. -/
@@ -3173,8 +3464,8 @@ def in2013 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2013, term2013, ceiling, payers, force2013] }
     exceptions :=
-      [exemptY2013, earlierY2013, nonresY2013, grossY2013, smallY2013, coopY2013, farmY2013,
-       unitY2013, mixedY2013, creditY2013, stateY2013, resY2013] }
+      [exemptY2013, earlierY2013, beforeY2013, nonresY2013, grossY2013, smallY2013, coopY2013,
+       farmY2013, unitY2013, mixedY2013, creditY2013, stateY2013, resY2013] }
 
 /-- From 1 January to 27 June 2014: 35 per cent, by Ley 117/2013, before Ley 118/2014. -/
 def early2014 : Rule Local Answer :=
@@ -3188,8 +3479,8 @@ def early2014 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2014, term2014, ceiling, payers] }
     exceptions :=
-      [exemptH2014, earlierH2014, nonresH2014, grossH2014, smallH2014, coopH2014, farmH2014,
-       unitH2014, mixedH2014, creditH2014, stateH2014, resH2014] }
+      [exemptH2014, earlierH2014, beforeH2014, nonresH2014, grossH2014, smallH2014, coopH2014,
+       farmH2014, unitH2014, mixedH2014, creditH2014, stateH2014, resH2014] }
 
 /-- From 28 June to 31 December 2014: 35 per cent, by Ley 117/2013, and Ley 118/2014 is in force. -/
 def late2014 : Rule Local Answer :=
@@ -3203,8 +3494,8 @@ def late2014 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2014, term2014, ceiling, payers] }
     exceptions :=
-      [exemptY2014, earlierY2014, freshY2014, jointY2014, nonresY2014, grossY2014, smallY2014,
-       coopY2014, farmY2014, unitY2014, mixedY2014, creditY2014, stateY2014, resY2014] }
+      [exemptY2014, earlierY2014, beforeY2014, freshY2014, jointY2014, nonresY2014, grossY2014,
+       smallY2014, coopY2014, farmY2014, unitY2014, mixedY2014, creditY2014, stateY2014, resY2014] }
 
 /-- In 2015: 35 per cent, by Ley 119/2014. -/
 def in2015 : Rule Local Answer :=
@@ -3218,8 +3509,8 @@ def in2015 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2015, term2015, ceiling, payers] }
     exceptions :=
-      [exemptY2015, earlierY2015, freshY2015, jointY2015, nonresY2015, grossY2015, smallY2015,
-       coopY2015, farmY2015, unitY2015, mixedY2015, creditY2015, stateY2015, resY2015] }
+      [exemptY2015, earlierY2015, beforeY2015, freshY2015, jointY2015, nonresY2015, grossY2015,
+       smallY2015, coopY2015, farmY2015, unitY2015, mixedY2015, creditY2015, stateY2015, resY2015] }
 
 /-- In 2016: 35 per cent, by Ley 120/2015. -/
 def in2016 : Rule Local Answer :=
@@ -3233,8 +3524,8 @@ def in2016 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2016, term2016, ceiling, payers] }
     exceptions :=
-      [exemptY2016, earlierY2016, freshY2016, jointY2016, nonresY2016, grossY2016, smallY2016,
-       coopY2016, farmY2016, unitY2016, mixedY2016, creditY2016, stateY2016, resY2016] }
+      [exemptY2016, earlierY2016, beforeY2016, freshY2016, jointY2016, nonresY2016, grossY2016,
+       smallY2016, coopY2016, farmY2016, unitY2016, mixedY2016, creditY2016, stateY2016, resY2016] }
 
 /-- In 2017: 35 per cent, by Ley 122/2016. -/
 def in2017 : Rule Local Answer :=
@@ -3248,8 +3539,8 @@ def in2017 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2017, term2017, ceiling, payers] }
     exceptions :=
-      [exemptY2017, earlierY2017, freshY2017, jointY2017, nonresY2017, grossY2017, smallY2017,
-       coopY2017, farmY2017, unitY2017, mixedY2017, creditY2017, stateY2017, resY2017] }
+      [exemptY2017, earlierY2017, beforeY2017, freshY2017, jointY2017, nonresY2017, grossY2017,
+       smallY2017, coopY2017, farmY2017, unitY2017, mixedY2017, creditY2017, stateY2017, resY2017] }
 
 /-- In 2018: 35 per cent, by Ley 125/2017. -/
 def in2018 : Rule Local Answer :=
@@ -3263,8 +3554,8 @@ def in2018 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2018, term2018, ceiling, payers] }
     exceptions :=
-      [exemptY2018, earlierY2018, freshY2018, jointY2018, nonresY2018, grossY2018, smallY2018,
-       coopY2018, farmY2018, unitY2018, mixedY2018, creditY2018, stateY2018, resY2018] }
+      [exemptY2018, earlierY2018, beforeY2018, freshY2018, jointY2018, nonresY2018, grossY2018,
+       smallY2018, coopY2018, farmY2018, unitY2018, mixedY2018, creditY2018, stateY2018, resY2018] }
 
 /-- In 2019: 35 per cent, by Ley 126/2018. -/
 def in2019 : Rule Local Answer :=
@@ -3278,8 +3569,8 @@ def in2019 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2019, term2019, ceiling, payers] }
     exceptions :=
-      [exemptY2019, earlierY2019, freshY2019, jointY2019, nonresY2019, grossY2019, smallY2019,
-       coopY2019, farmY2019, unitY2019, mixedY2019, creditY2019, stateY2019, resY2019] }
+      [exemptY2019, earlierY2019, beforeY2019, freshY2019, jointY2019, nonresY2019, grossY2019,
+       smallY2019, coopY2019, farmY2019, unitY2019, mixedY2019, creditY2019, stateY2019, resY2019] }
 
 /-- In 2020: 35 per cent, by Ley 130/2019. -/
 def in2020 : Rule Local Answer :=
@@ -3293,8 +3584,8 @@ def in2020 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2020, term2020, ceiling, payers] }
     exceptions :=
-      [exemptY2020, earlierY2020, freshY2020, jointY2020, nonresY2020, grossY2020, smallY2020,
-       coopY2020, farmY2020, unitY2020, mixedY2020, creditY2020, stateY2020, resY2020] }
+      [exemptY2020, earlierY2020, beforeY2020, freshY2020, jointY2020, nonresY2020, grossY2020,
+       smallY2020, coopY2020, farmY2020, unitY2020, mixedY2020, creditY2020, stateY2020, resY2020] }
 
 /-- In 2021: 35 per cent, by Ley 137/2020. -/
 def in2021 : Rule Local Answer :=
@@ -3308,8 +3599,8 @@ def in2021 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2021, term2021, ceiling, payers] }
     exceptions :=
-      [exemptY2021, earlierY2021, freshY2021, jointY2021, nonresY2021, grossY2021, smallY2021,
-       coopY2021, farmY2021, unitY2021, mixedY2021, creditY2021, stateY2021, resY2021] }
+      [exemptY2021, earlierY2021, beforeY2021, freshY2021, jointY2021, nonresY2021, grossY2021,
+       smallY2021, coopY2021, farmY2021, unitY2021, mixedY2021, creditY2021, stateY2021, resY2021] }
 
 /-- In 2022: 35 per cent, by Ley 144/2021. -/
 def in2022 : Rule Local Answer :=
@@ -3323,8 +3614,8 @@ def in2022 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2022, term2022, ceiling, payers] }
     exceptions :=
-      [exemptY2022, earlierY2022, freshY2022, jointY2022, nonresY2022, grossY2022, smallY2022,
-       coopY2022, farmY2022, unitY2022, mixedY2022, creditY2022, stateY2022, resY2022] }
+      [exemptY2022, earlierY2022, beforeY2022, freshY2022, jointY2022, nonresY2022, grossY2022,
+       smallY2022, coopY2022, farmY2022, unitY2022, mixedY2022, creditY2022, stateY2022, resY2022] }
 
 /-- In 2023: 35 per cent, by Ley 157/2022. -/
 def in2023 : Rule Local Answer :=
@@ -3338,8 +3629,8 @@ def in2023 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2023, term2023, ceiling, payers] }
     exceptions :=
-      [exemptY2023, earlierY2023, freshY2023, jointY2023, nonresY2023, grossY2023, smallY2023,
-       coopY2023, farmY2023, unitY2023, mixedY2023, creditY2023, stateY2023, resY2023] }
+      [exemptY2023, earlierY2023, beforeY2023, freshY2023, jointY2023, nonresY2023, grossY2023,
+       smallY2023, coopY2023, farmY2023, unitY2023, mixedY2023, creditY2023, stateY2023, resY2023] }
 
 /-- In 2024: 35 per cent, by Ley 164/2023. -/
 def in2024 : Rule Local Answer :=
@@ -3353,8 +3644,8 @@ def in2024 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2024, term2024, ceiling, payers] }
     exceptions :=
-      [exemptY2024, earlierY2024, freshY2024, jointY2024, nonresY2024, grossY2024, coopY2024,
-       farmY2024, unit2024, mixedY2024, creditY2024, stateY2024, resY2024] }
+      [exemptY2024, earlierY2024, beforeY2024, freshY2024, jointY2024, nonresY2024, grossY2024,
+       coopY2024, farmY2024, unit2024, mixedY2024, creditY2024, stateY2024, resY2024] }
 
 /-- In 2025: 35 per cent, by Ley 174/2024. -/
 def in2025 : Rule Local Answer :=
@@ -3368,8 +3659,8 @@ def in2025 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2025, term2025, ceiling, payers] }
     exceptions :=
-      [exemptY2025, earlierY2025, freshY2025, jointY2025, nonresY2025, grossY2025, coopY2025,
-       farmY2025, unit2025, mixedY2025, creditY2025, stateY2025, resY2025] }
+      [exemptY2025, earlierY2025, beforeY2025, freshY2025, jointY2025, nonresY2025, grossY2025,
+       coopY2025, farmY2025, unit2025, mixedY2025, creditY2025, stateY2025, resY2025] }
 
 /-- In 2026: 35 per cent, by Ley 181/2025. -/
 def in2026 : Rule Local Answer :=
@@ -3383,8 +3674,8 @@ def in2026 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined pct35 [general2026, term2026, ceiling, payers] }
     exceptions :=
-      [exemptY2026, earlierY2026, freshY2026, jointY2026, nonresY2026, grossY2026, coopY2026,
-       farmY2026, mixedY2026, creditY2026, stateY2026, resY2026] }
+      [exemptY2026, earlierY2026, beforeY2026, freshY2026, jointY2026, nonresY2026, grossY2026,
+       coopY2026, farmY2026, mixedY2026, creditY2026, stateY2026, resY2026] }
 
 /-- From 2027: Ley 181/2025 has ended, and no later budget law is held. -/
 def from2027 : Rule Local Answer :=
@@ -3397,8 +3688,8 @@ def from2027 : Rule Local Answer :=
         basis := [ceiling, payers, onlyBudget]
         outcome := fun _ _ => .undetermined [budgets2027] }
     exceptions :=
-      [exemptLater, earlierLater, freshLater, jointLater, nonresLater, grossLater, coopLater,
-       farmLater, mixedLater, creditLater, stateLater, resLater] }
+      [exemptLater, earlierLater, beforeLater, freshLater, jointLater, nonresLater, grossLater,
+       coopLater, farmLater, mixedLater, creditLater, stateLater, resLater] }
 
 /-- Cuba's corporate income tax rate cell. The standard company is of no kind apart. -/
 def cell : Cell topic :=

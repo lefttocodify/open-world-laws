@@ -676,3 +676,9 @@ provision = "goc-2025-594-o99/disposicion-final-sexta"
 version = "2026-01-01"
 found_by = "author"
 why = "It keeps the law to the year 2026."
+
+[[superseded]]
+case = "r638_association_before_ley_118"
+statement = "r638_none { year := 2013, month := 1, day := 1 } (r638_co .association) = true"
+reason = "The mirror now holds Law 77 of 1995. Its article 39 a) sets joint ventures and the parties to association contracts thirty per cent, so the cell gives a rate for 2013."
+pull_request = 0

@@ -8,12 +8,13 @@ companies with no permanent establishment (article 98), to companies that pay on
 (articles 109 to 111), to cooperatives outside agriculture (articles 106 to 108) and to the
 cooperatives and state entities of agriculture (articles 366 to 372). It exempts some bodies
 (article 101), and lets the Council of Ministers raise the rate where natural resources are
-exploited (article 97). Ley 118/2014, on foreign investment, gives a rate and years of exemption to
-joint ventures and to the parties to contracts of international economic association (article 36),
-and keeps the benefits of the law before it. The budget laws exonerate some cooperatives, and one
-of them stops the exoneration of new small companies. So the rule turns on the company's kind, on
-whether it exploits natural resources, on whether its years of exemption still run, and, for an
-agricultural cooperative, on its form, its sector and the source of its income.
+exploited (article 97). Ley 77/1995, on foreign investment, gives a rate to joint ventures and to
+the parties to contracts of international economic association until 27 June 2014 (article 39), and
+lets others grant them more. Ley 118/2014 gives them another rate and years of exemption from the
+next day (article 36), and keeps the benefits of the law before it. The budget laws exonerate some
+cooperatives, and one of them stops the exoneration of new small companies. So the rule turns on the
+company's kind, on whether it exploits natural resources, on whether its years of exemption still
+run, and, for an agricultural cooperative, on its form, its sector and the source of its income.
 -/
 
 namespace OWL.World.CU.Cells.TaxCorporateIncomeRate
@@ -25,14 +26,22 @@ inductive Kind where
   fraternal institution recognised in the Registro de Asociaciones, or an international non-profit
   institution with legal personality and its central seat in Cuba. -/
   | exemptBody
-  /-- A company with foreign investment to which the law in force before Ley 118/2014, Decreto-Ley
-  50 of 1982 or Ley 77 of 1995, gave a rate, an exemption or another benefit of its own from the
-  tax on profits, as the first transitional provision of Ley 118/2014 says. -/
+  /-- A company with foreign investment to which a rule or decision under Decreto-Ley 50 of 1982, or
+  under article 39 a) or 43 of Ley 77 of 1995, gave an exemption, a rate or another benefit of its
+  own in the tax on profits, which the first transitional provision of Ley 118/2014 keeps. -/
   | earlierForeign
-  /-- A joint venture (empresa mixta), or a national or foreign party to a contract of
-  international economic association, as article 36.1 of Ley 118/2014 says. A party to a contract
-  for the management of hotels, production or services, or for professional services, is not of
-  this kind, by article 43.1. Nor is a wholly foreign company, by article 44. -/
+  /-- A joint venture (empresa mixta), or a national or foreign party to a contract of international
+  economic association, set up before 28 June 2014, the day Ley 118/2014 came into force, with no
+  benefit of its own but the rate that article 39 a) of Ley 77 of 1995 gives them all. A party to a
+  contract for management or professional services is of this kind if the contract was authorised as
+  one of association, since Ley 77 takes none out. A wholly foreign company is not, by article 40 of
+  Ley 77. -/
+  | earlierAssociation
+  /-- A joint venture (empresa mixta), or a national or foreign party to a contract of international
+  economic association, as article 36.1 of Ley 118/2014 says, set up from 28 June 2014. For a day
+  before that one, the cell gives it the answer of `earlierAssociation`. A party to a contract for
+  the management of hotels, production or services, or for professional services, is not of this
+  kind, by article 43.1. Nor is a wholly foreign company, by article 44. -/
   | association
   /-- A foreign company with income in Cuba and no permanent establishment there, as articles 73
   and 98 of Ley 113/2012 say. -/
@@ -73,9 +82,10 @@ structure Local where
   /-- The company's kind. -/
   kind : Kind
   /-- Whether the company exploits natural resources, renewable or not, in the terms of the second
-  paragraph of article 97 of Ley 113/2012 and of article 36.4 of Ley 118/2014. The cell reads it
-  only for a company of the `ordinary`, `otherCreditCoop`, `earlierForeign` or `association` kind,
-  since the law sets the other kinds a rate apart from those articles. -/
+  paragraph of article 97 of Ley 113/2012, of article 39 b) of Ley 77/1995 and of article 36.4 of
+  Ley 118/2014. The cell reads it only for a company of the `ordinary`, `otherCreditCoop`,
+  `earlierForeign`, `earlierAssociation` or `association` kind, since the law sets the other kinds a
+  rate apart from those articles. -/
   resources : Bool
   /-- Whether eight years have not passed since the joint venture or the association was
   constituted, or a longer time of exemption that the Council of Ministers approved still runs, as
