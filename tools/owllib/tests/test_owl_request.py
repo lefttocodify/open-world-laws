@@ -42,7 +42,12 @@ FAOLEX = request.Publisher(
     ("faolex.fao.org",),
     request.SECONDARY,
 )
-CUBA = [GAZETTE, LEGALIS, ASSEMBLY, FLORIDA, FAOLEX]
+DIRECTORIO = request.Publisher(
+    "Directorio Cubano",
+    ("www.directoriocubano.com",),
+    request.SECONDARY,
+)
+CUBA = [GAZETTE, LEGALIS, ASSEMBLY, FLORIDA, FAOLEX, DIRECTORIO]
 COPY = "https://api-gaceta.eltoque.com/files/goc-2016-ex11.pdf"
 
 
