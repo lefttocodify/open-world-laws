@@ -12,11 +12,6 @@ namespace OWL.World.CU.Cells.GovPowersConfidence
 
 open OWL OWL.Topics.Gov.Powers.Confidence.V1
 
-/-- The regulations of the Assembly of 1996 are in force from 27 December 1996. -/
-theorem r541_day_before_coverage :
-    (cell.standard { year := 1996, month := 12, day := 26 }).1 = "outside-coverage" := by
-  and_intros <;> rfl
-
 /-- Ley 75, article 25: the National Defence Council leads the country, and gains no motion. -/
 theorem r541_exceptional_no_motion_2002 :
     (cell.fire { year := 2005, month := 6, day := 1 } { exceptional := true }).2.value?.map
@@ -79,35 +74,6 @@ theorem r541_after_follows :
       (cell.standard { year := 2026, month := 12, day := 24 }).2.value?.map
         (fun a => a.follows.value?.map (fun c => Same.same c .resign))) =
       (some (some true), some (some true)) := by
-  and_intros <;> rfl
-
-/-- Written after the encoding. On the first day covered the Constitution of 1976 is not held: both
-parts are open for want of a text, not absent. -/
-theorem r541_after_gap_1996 :
-    (cell.standard { year := 1996, month := 12, day := 27 }).2.value?.map
-      (fun a => (a.motion.isDetermined, a.motion.stops.any (fun b => b.isOpen),
-        a.follows.isDetermined, a.follows.stops.any (fun b => b.isOpen))) =
-      some (false, true, false, true) := by
-  and_intros <;> rfl
-
-/-- Written after the encoding. It is still so on 9 April 2019. -/
-theorem r541_after_gap_2019 :
-    (cell.standard { year := 2019, month := 4, day := 9 }).2.value?.map
-      (fun a => (a.motion.isDetermined, a.motion.stops.any (fun b => b.isOpen),
-        a.follows.isDetermined, a.follows.stops.any (fun b => b.isOpen))) =
-      some (false, true, false, true) := by
-  and_intros <;> rfl
-
-/-- Written after the encoding. An exceptional situation leaves a point to a person that an ordinary
-day of 2005 does not. -/
-theorem r541_after_exceptional_2005 :
-    ((cell.fire { year := 2005, month := 6, day := 1 } { exceptional := true }).2.value?.map
-        (fun a => (a.motion.stops.any (fun b => b.isHuman),
-          a.follows.stops.any (fun b => b.isHuman))),
-      (cell.standard { year := 2005, month := 6, day := 1 }).2.value?.map
-        (fun a => (a.motion.stops.any (fun b => b.isHuman),
-          a.follows.stops.any (fun b => b.isHuman)))) =
-      (some (true, true), some (false, false)) := by
   and_intros <;> rfl
 
 /-- Written after the encoding. The same under the Constitution of 2019, article 218. -/

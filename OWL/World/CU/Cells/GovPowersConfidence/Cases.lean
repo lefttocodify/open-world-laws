@@ -10,8 +10,20 @@ namespace OWL.World.CU.Cells.GovPowersConfidence
 
 open OWL OWL.Topics.Gov.Powers.Confidence.V1
 
-/-- The first day of the Reglamento of the National Assembly of 1996. -/
-def firstOfReglamento : Date := { year := 1996, month := 12, day := 27 }
+/-- The first day on which the mirror holds the Constitution of 1976. -/
+def firstOf1976 : Date := { year := 1992, month := 7, day := 13 }
+
+/-- The day before the Ley No. 75. -/
+def lastBefore75 : Date := { year := 1995, month := 2, day := 23 }
+
+/-- The first day of the Ley No. 75. -/
+def firstOf75 : Date := { year := 1995, month := 2, day := 24 }
+
+/-- The day before the Ley No. 89. -/
+def lastBefore89 : Date := { year := 1999, month := 9, day := 22 }
+
+/-- The first day of the Ley No. 89. -/
+def firstOf89 : Date := { year := 1999, month := 9, day := 23 }
 
 /-- The day before the Constitution of 2019. -/
 def lastBeforeConstitution : Date := { year := 2019, month := 4, day := 9 }
@@ -108,37 +120,59 @@ theorem the_motion_cites_law_134 :
         [m65, m78, c128, c125, c109revoke, n21, n22, c110, n18, n108, c110quorum]) := by
   and_intros <;> rfl
 
-/-- Until 9 April 2019 the answer waits for the Constitution of 1976 and the rules for the
-Assembly's sittings: a gap, and no point for a person. -/
-theorem before_the_constitution_of_2019_the_answer_is_a_gap :
+/-- Under the Constitution of 1976 a revoked Government leaves office, and who may propose to revoke
+it is left to a person, with a gap for the rules of the Assembly's sittings. -/
+theorem under_the_constitution_of_1976 :
+    (cell.standard firstOf1976).1 = "revocation" ∧
+    (cell.standard firstOf1976).2.value? =
+      some
+        { motion := .undetermined [movers, sessions1983]
+          follows := .determined .resign [e75revoke] } ∧
+    (cell.standard firstOf75).1 = "revocation" ∧
+    (cell.standard firstOf75).2.value?.map (·.follows.value?) = some (some .resign) ∧
+    (cell.standard firstOf75).2.value?.map (·.motion) =
+      some (.undetermined [movers, sessions1983]) := by
+  and_intros <;> rfl
+
+/-- From 23 September 1999 the Ley No. 89 settles a part of who may propose, and not the whole. -/
+theorem law_89_settles_a_part :
+    (cell.standard lastBefore89).2.value?.map (·.motion) =
+      some (.undetermined [movers, sessions1983]) ∧
+    (cell.standard firstOf89).1 = "revocation" ∧
+    (cell.standard firstOf89).2.value?.map (·.motion) =
+      some (.undetermined [movers1999, sessions1983]) ∧
+    (cell.standard firstOf89).2.value?.map (·.follows.value?) = some (some .resign) ∧
     (cell.standard lastBeforeConstitution).1 = "revocation" ∧
-    (cell.standard lastBeforeConstitution).2.value?.map (·.motion) =
-      some (.undetermined [constitution1976, sessions1983]) ∧
-    (cell.standard lastBeforeConstitution).2.value?.map (·.follows) =
-      some (.undetermined [constitution1976]) ∧
-    humanPoints (cell.standard lastBeforeConstitution).2 = [] := by
+    (cell.standard lastBeforeConstitution).2.value? =
+      some
+        { motion := .undetermined [movers1999, sessions1983]
+          follows := .determined .resign [e75revoke] } := by
   and_intros <;> rfl
 
-/-- The first day of the Reglamento of 1996 is covered. -/
-theorem the_first_day_is_covered :
-    (cell.standard firstOfReglamento).1 = "revocation" ∧
-    isPartial (cell.standard firstOfReglamento).2 = true := by
-  and_intros <;> rfl
-
-/-- The day before the Reglamento of 1996 is outside the cell. -/
+/-- The day before the mirror's first wording of the Constitution of 1976 is outside the cell. -/
 theorem the_day_before_is_outside :
-    (cell.standard { year := 1996, month := 12, day := 26 }).1 = "outside-coverage" ∧
-    isPartial (cell.standard { year := 1996, month := 12, day := 26 }).2 = true := by
+    (cell.standard { year := 1992, month := 7, day := 12 }).1 = "outside-coverage" ∧
+    isPartial (cell.standard { year := 1992, month := 7, day := 12 }).2 = true := by
   and_intros <;> rfl
 
-/-- During an exceptional situation under the Ley No. 75, who may remove the Government is left to a
-person, with the gaps. -/
+/-- During a war or an emergency before the Ley No. 75, and during an exceptional situation under
+it, who may remove the Government is left to a person, with the gaps. -/
 theorem an_exceptional_situation_before_2019 :
+    (cell.fire lastBefore75 { exceptional := true }).1 = "exceptional-situation" ∧
+    (cell.fire lastBefore75 { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined [situation1992, specialRules1992, movers, sessions1983]
+          follows := .undetermined [situation1992, specialRules1992] } ∧
+    (cell.fire firstOf75 { exceptional := true }).1 = "exceptional-situation" ∧
+    (cell.fire firstOf75 { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined [situation, specialRules, movers, sessions1983]
+          follows := .undetermined [situation, specialRules] } ∧
     (cell.fire lastBeforeConstitution { exceptional := true }).1 = "exceptional-situation" ∧
     (cell.fire lastBeforeConstitution { exceptional := true }).2.value? =
       some
-        { motion := .undetermined [situation, specialRules, constitution1976, sessions1983]
-          follows := .undetermined [situation, specialRules, constitution1976] } := by
+        { motion := .undetermined [situation, specialRules, movers1999, sessions1983]
+          follows := .undetermined [situation, specialRules] } := by
   and_intros <;> rfl
 
 /-- The same from the first day of the Constitution of 2019, on its article 218, until the day
