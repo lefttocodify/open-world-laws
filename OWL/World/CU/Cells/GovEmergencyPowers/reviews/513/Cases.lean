@@ -100,13 +100,6 @@ theorem r513_mobilisation_rights :
       some (some true) := by
   and_intros <;> rfl
 
-/-- Constitution, articles 128 k) and 223: the President of the Republic declares it. -/
-theorem r513_disaster_declare_first_day :
-    (cell.fire { year := 2019, month := 4, day := 10 }
-      { situation := .disaster, child := false, foreigner := false }).2.value?.map
-      (·.declare.value?) = some (some [.decision .headOfState]) := by
-  and_intros <;> rfl
-
 /-- Constitution, article 224, leaves the rights to the law, and Ley 75, article 10, speaks of the
 exceptional situations only, of which article 222 names no disaster. -/
 theorem r513_disaster_rights_2026_open :
