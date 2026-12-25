@@ -215,3 +215,9 @@ jurisdiction = "CU"
 provision = "goc-2019-406-ex5/articulo-42"
 version = "2019-04-10"
 language = "es"
+
+[[superseded]]
+case = "r422_before_the_constitution"
+statement = "(cell.standard r422_before).1 = \"outside-coverage\""
+reason = "The Constitution of 1976 is now in the mirror, and the cell covers the days from its reform of 13 July 1992. On 9 April 2019 its articles 8 and 43, as printed since 1992, still separate religious institutions from the State and open every office to citizens without distinction of religious belief, so the cell answers for that day."
+pull_request = 0
