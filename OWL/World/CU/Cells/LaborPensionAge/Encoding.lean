@@ -1268,9 +1268,11 @@ def producerBefore : Blocker :=
 /-- The earlier rules under which an open file goes on. -/
 def fileScheme : Blocker :=
   .fact "the rules under which the pension file that was open on 3 December 2024 was begun: those \
-    of Decreto-Ley 297/2012, of Decreto-Ley 298/2012 or of Decreto-Ley 5/2020. The ages under each \
-    are the answer of this cell on 2 December 2024 for the member of a cooperative, the holder of \
-    land or the member of a basic unit of production"
+    of Decreto-Ley 297/2012, for a member who brought land to the cooperative before 1 August 1988 \
+    or for another, of Decreto-Ley 298/2012, or of the Decretos-Leyes 351/2017 and 5/2020. The \
+    ages under each are the answer of this cell on 2 December 2024 for the founder, the member of \
+    a cooperative, the holder of land and the member of a basic unit of production. The answer is \
+    given where all of them agree"
 
 /-- Which contributions count at nine months a year in the farming sector. -/
 def farmCount : Blocker :=
@@ -2173,6 +2175,42 @@ def menHeavy2009 : Local → Outcome Age :=
     else if l.careerStart < 31 then .determined { years := 60 } [heavy]
     else menThirty (l.careerStart + 30)
 
+/-- The woman's age with a file open on 3 December 2024, from 6 February 2018 to 24 April 2021.
+It is given where the schemes of cooperatives, land in usufruct and the basic units agree. -/
+def womenFile : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 && 1959 < l.born.year then
+      .determined { years := 60 }
+        [coopOrdinary, coopRise, womenScale, landOrdinary, unitOrdinary, unitTwenty]
+    else .undetermined [fileScheme]
+
+/-- The woman's age with a file open on 3 December 2024, from 25 April 2021.
+It is given where the schemes of cooperatives, land in usufruct and the basic units agree. -/
+def womenFile2021 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 && 1959 < l.born.year then
+      .determined { years := 60 }
+        [coopOrdinary, coopRise, womenScale, landOrdinary, unit2021Ordinary, unit2021Twenty]
+    else .undetermined [fileScheme]
+
+/-- The man's age with a file open on 3 December 2024, from 6 February 2018 to 24 April 2021.
+It is given where the schemes of cooperatives, land in usufruct and the basic units agree. -/
+def menFile : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 && 1954 < l.born.year then
+      .determined { years := 65 }
+        [coopOrdinary, coopRise, menScale, landOrdinary, unitOrdinary, unitTwenty]
+    else .undetermined [fileScheme]
+
+/-- The man's age with a file open on 3 December 2024, from 25 April 2021.
+It is given where the schemes of cooperatives, land in usufruct and the basic units agree. -/
+def menFile2021 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 && 1954 < l.born.year then
+      .determined { years := 65 }
+        [coopOrdinary, coopRise, menScale, landOrdinary, unit2021Ordinary, unit2021Twenty]
+    else .undetermined [fileScheme]
+
 /-- From the regulation: a career from 31 to 40, too late for the years of the ordinary pension at
 the scale's age for a woman, and from 36 for a man. -/
 def lateStart : Exception Local Answer :=
@@ -2735,7 +2773,7 @@ def producerFirst : Exception Local Answer :=
       l.standing == .farmProducer
     outcome := fun _ _ => .undetermined [producerBefore] }
 
-/-- Until 2 December 2024: a file still open on the next day. -/
+/-- Until 5 February 2018: a file open on 3 December 2024, before all three schemes exist. -/
 def fileFirst : Exception Local Answer :=
   { name := "farm-file"
     summary := "A producer whose pension file was open when Decreto-Ley 80/2023 came into force."
@@ -2744,14 +2782,50 @@ def fileFirst : Exception Local Answer :=
       l.standing == .farmFile
     outcome := fun _ _ => .undetermined [fileScheme] }
 
+/-- From 6 February 2018 to 24 April 2021: a file open on 3 December 2024. -/
+def fileUnits : Exception Local Answer :=
+  { name := "farm-file"
+    summary := "A producer whose pension file was open when Decreto-Ley 80/2023 came into force."
+    basis :=
+      [coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears, coopFounder, womenScale,
+       menScale, yearsScale, landOrdinary, landTwenty, unitOrdinary, unitTwenty]
+    applies := fun _ l =>
+      l.standing == .farmFile
+    outcome := fun _ l =>
+      .determined { women := womenFile l, men := menFile l }
+        [coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears, coopFounder, womenScale,
+         menScale, yearsScale, landOrdinary, landTwenty, unitOrdinary, unitTwenty] }
+
+/-- From 25 April 2021 to 2 December 2024: a file still open on the next day. -/
+def fileUnits2021 : Exception Local Answer :=
+  { name := "farm-file"
+    summary := "A producer whose pension file was open when Decreto-Ley 80/2023 came into force."
+    basis :=
+      [coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears, coopFounder, womenScale,
+       menScale, yearsScale, landOrdinary, landTwenty, unit2021Ordinary, unit2021Twenty]
+    applies := fun _ l =>
+      l.standing == .farmFile
+    outcome := fun _ l =>
+      .determined { women := womenFile2021 l, men := menFile2021 l }
+        [coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears, coopFounder, womenScale,
+         menScale, yearsScale, landOrdinary, landTwenty, unit2021Ordinary,
+         unit2021Twenty] }
+
 /-- From 3 December 2024: a file open on that day keeps the rules it began under. -/
 def fileOpen : Exception Local Answer :=
   { name := "farm-file"
     summary := "A producer whose pension file was open when Decreto-Ley 80/2023 came into force."
-    basis := [farmWho, farmFiles]
+    basis :=
+      [farmWho, farmFiles, coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears,
+       coopFounder, womenScale, menScale, yearsScale, landOrdinary, landTwenty,
+       unit2021Ordinary, unit2021Twenty]
     applies := fun _ l =>
       l.standing == .farmFile
-    outcome := fun _ _ => .undetermined [fileScheme] }
+    outcome := fun _ l =>
+      .determined { women := womenFile2021 l, men := menFile2021 l }
+        [farmWho, farmFiles, coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears,
+         coopFounder, womenScale, menScale, yearsScale, landOrdinary, landTwenty,
+         unit2021Ordinary, unit2021Twenty] }
 
 /-- From 3 December 2024: the farming and forestry sector, in one scheme. -/
 def farmSector : Exception Local Answer :=
@@ -2982,7 +3056,7 @@ def withUnits : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaFirst, unitScheme, producerFirst, fileFirst, creatorFirst,
+       projectFirst, seaFirst, unitScheme, producerFirst, fileUnits, creatorFirst,
        officeFirst, abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
@@ -3003,7 +3077,7 @@ def withSeafarers : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaScheme, unitScheme, producerFirst, fileFirst, creatorFirst,
+       projectFirst, seaScheme, unitScheme, producerFirst, fileUnits, creatorFirst,
        officeFirst, abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
@@ -3024,8 +3098,9 @@ def withNewUnits : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaScheme, unitScheme2021, producerFirst, fileFirst, creatorFirst,
-       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
+       projectFirst, seaScheme, unitScheme2021, producerFirst, fileUnits2021,
+       creatorFirst, officeFirst, abroadFirst, professional, openFile, foreigner,
+       resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3045,8 +3120,8 @@ def withPrivateSector : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectFirst, seaScheme,
-       unitScheme2021, producerFirst, fileFirst, creatorFirst, officeFirst, abroadFirst,
-       professional, openFile, foreigner, resident]
+       unitScheme2021, producerFirst, fileUnits2021, creatorFirst, officeFirst,
+       abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -3066,7 +3141,7 @@ def withCreators : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectFirst, seaScheme,
-       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeFirst,
+       unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeFirst,
        abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
@@ -3087,7 +3162,7 @@ def withProjects : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectScheme, seaScheme,
-       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeFirst,
+       unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeFirst,
        abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
@@ -3108,7 +3183,7 @@ def withOffices : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectScheme, seaScheme,
-       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeScheme,
+       unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeScheme,
        abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
@@ -3129,7 +3204,7 @@ def withNewPrivateSector : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2024, largeFirst, seaScheme,
-       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeScheme,
+       unitScheme2021, producerFirst, fileUnits2021, creatorScheme, officeScheme,
        abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
