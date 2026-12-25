@@ -1,0 +1,136 @@
+# Review 584 of Cuba's exclusion from voting cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.voting-exclusions"
+assignment = 584
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "99da32470c4bb70b249aaf0806cd285d3c707edf"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-204"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-205"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-206"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-6"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-7"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-7"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-8"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-9"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-final-primera"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/articulo-3"
+version = "1988-04-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/articulo-37"
+version = "1988-04-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1979-o3-ley-21/articulo-37"
+version = "1979-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1979-o3-ley-21/disposicion-final-primera"
+version = "1979-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-3"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-42"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/disposicion-final-primera"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-862-o94/articulo-64"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-862-o94/articulo-65"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-862-o94/articulo-160"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-862-o94/articulo-161"
+version = "2022-11-29"
+language = "es"
