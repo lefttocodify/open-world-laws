@@ -215,4 +215,26 @@ theorem r642_sitting_college : r642unless r642_first r642sittingfilled r642nodir
 theorem r642_sitting_one : r642unless r642_first r642sitting r642one = true := by
   and_intros <;> rfl
 
+/-- The last day of the encoding's first version. -/
+def r642_after_before : Date := { year := 2010, month := 9, day := 1 }
+
+/-- The first day of Ley 110/2010, where the encoding starts its second version. -/
+def r642_after_division : Date := { year := 2010, month := 9, day := 2 }
+
+/-- Written after reading: the voters elect the deputies on the last day of the first version. -/
+theorem r642_after_direct_before : r642on r642_after_before r642plain r642direct = true := by
+  and_intros <;> rfl
+
+/-- Written after reading: the voters elect the deputies on the first day of the second version. -/
+theorem r642_after_direct_division : r642on r642_after_division r642plain r642direct = true := by
+  and_intros <;> rfl
+
+/-- Written after reading: a college's seat on the last day of the first version. -/
+theorem r642_after_college_before : r642on r642_after_before r642filled r642both = true := by
+  and_intros <;> rfl
+
+/-- Written after reading: a college's seat on the first day of the second version. -/
+theorem r642_after_college_division : r642on r642_after_division r642filled r642both = true := by
+  and_intros <;> rfl
+
 end OWL.World.CU.Cells.GovLegislatureSelection
