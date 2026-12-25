@@ -5,18 +5,50 @@ import OWL.World.CU.Cells.GovJudiciaryApexCourt.Local
 
 The court is the Tribunal Supremo Popular. The National Assembly elects its President, its other
 professional judges and its lay judges. Under the Ley No. 82 of 1997 the president of the Consejo
-de Estado proposes the court's President and Vice-Presidents, and a commission the lay judges. The
-other professional judges enter by a competition, and the court's President proposes them; the Sala
-de lo Militar has a joint proposal of
-its own. The professional judges have no term, and the lay judges five years. From 10 April 2019 the
-Constitution gives the proposal of the court's President to the President of the Republic, and has
-the Consejo de Estado elect all the other judges between the Assembly's sessions. The Ley No.
-131/2019 says by what majorities both bodies vote, and the Ley 140/2021 replaces the law of 1997.
+de Estado, who was the head of state until 9 April 2019, proposes the court's President and
+Vice-Presidents, and a commission the lay judges. The other professional judges enter by a
+competition, and the court's President proposes them; the Sala de lo Militar has a joint proposal
+of its own. Whether a judge of a lower court must sit that competition too is left to a person until
+31 December 2021. The professional judges have no term, and the lay judges five years. From 10 April
+2019 the Constitution gives the proposal of the court's President to the President of the Republic,
+and has the Consejo de Estado elect all the other judges between the Assembly's sessions; whether
+the Assembly must ratify those elections is left to a person. The Ley No. 131/2019 says by what
+majorities both bodies vote, and the Ley 140/2021 replaces the law of 1997.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryApexCourt
 
 open OWL OWL.Topics.Gov.Judiciary.ApexCourt.V1
+
+/-- Constitution of 1976, article 74 of the print since 1992: the president of the Consejo de Estado
+is the head of state. -/
+def k74 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1992-07-13", language := "es"
+    quote := "El Presidente del Consejo de Estado es jefe de Estado y jefe de Gobierno." }
+
+/-- Constitution of 1976, article 75 m) of the print since 1992: the National Assembly elects the
+judges of the court. -/
+def k75 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-73"
+    version := "1992-07-13", language := "es"
+    quote := "elegir al Presidente, a los Vicepresidentes y a los demás Jueces del Tribunal \
+      Supremo Popular" }
+
+/-- Constitution of 1976, article 101 of the print since 1992: the Consejo de Defensa Nacional
+directs the country in a war or an emergency. -/
+def k101 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-101-de-1992"
+    version := "1992-07-13", language := "es"
+    quote := "se constituye y prepara desde tiempo de paz para dirigir el país en las \
+      condiciones de estado de guerra, durante la guerra, la movilización general o el \
+      estado de emergencia. La ley regula su organización y funciones." }
+
+/-- Constitution of 1976, article 126 of the print since 1992: who may revoke a judge. -/
+def k126 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-129"
+    version := "1992-07-13", language := "es"
+    quote := "La facultad de revocación de los jueces corresponde al órgano que los elige." }
 
 /-- Reglamento of the National Assembly of 1996, article 47: the Assembly sits with more than half
 of all the deputies. -/
@@ -96,6 +128,12 @@ def l42 : Cite :=
     quote := "los candidatos deben además hallarse en la relación de aspirantes aprobados en los \
       ejercicios de oposición que a ese efecto convoque el Consejo de Gobierno del Tribunal \
       Supremo Popular" }
+
+/-- Ley No. 82/1997, article 42.5: what the competition is asked for. -/
+def l42entry : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/articulo-42"
+    version := "1998-01-01", language := "es"
+    quote := "Para el ingreso a los Tribunales, como juez profesional" }
 
 /-- Ley No. 82/1997, article 42: the President and Vice-Presidents need no competition. -/
 def l42except : Cite :=
@@ -182,6 +220,13 @@ def l52vacancy : Cite :=
     version := "1998-01-01", language := "es"
     quote := "Las vacantes que ocurran dentro del término del mandato a que se refieren los \
       apartados 2 y 3, son cubiertas sólo por el término que reste del período de mandato" }
+
+/-- Ley No. 82/1997, article 54: what that law calls a promotion. -/
+def l54 : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/articulo-54"
+    version := "1998-01-01", language := "es"
+    quote := "un juez profesional titular o suplente permanente de los Tribunales de la misma \
+      provincia es designado por el Consejo de Gobierno del Tribunal Supremo Popular" }
 
 /-- Ley No. 82/1997, article 56: a demotion is for the judges of the courts of a province. -/
 def l56 : Cite :=
@@ -286,6 +331,14 @@ def c110quorum : Cite :=
     quote := "para celebrar sus sesiones se requiere la presencia de más de la mitad del número \
       total de los diputados que la integran" }
 
+/-- Constitution, article 120, second paragraph: the Assembly is to ratify the agreements of the
+Consejo de Estado. -/
+def c120 : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-120"
+    version := "2019-04-10", language := "es"
+    quote := "Los decretos-leyes y acuerdos que adopte el Consejo de Estado se someten a la \
+      ratificación de la Asamblea Nacional en la sesión más próxima." }
+
 /-- Constitution of 2019, article 122: the Consejo de Estado elects and revokes between sessions. -/
 def c122 : Cite :=
   { source := "CU", provision := "goc-2019-406-ex5/articulo-122"
@@ -302,6 +355,14 @@ def c122only : Cite :=
     quote := "Al Presidente del Tribunal Supremo Popular, al Fiscal General de la República, al \
       Contralor General de la República y al Presidente del Consejo Electoral Nacional, solo los \
       puede suspender del ejercicio de sus responsabilidades" }
+
+/-- Constitution, article 122 k), second paragraph: the Consejo de Estado reports to the Assembly on
+those it elects or revokes. -/
+def c122report : Cite :=
+  { source := "CU", provision := "goc-2019-406-ex5/articulo-122"
+    version := "2019-04-10", language := "es"
+    quote := "En todos los casos, da cuenta a la Asamblea Nacional del Poder Popular en su \
+      sesión más próxima, a los efectos que corresponda" }
 
 /-- Constitution of 2019, article 123: the Consejo de Estado decides by a simple majority of its
 members. -/
@@ -384,6 +445,14 @@ def n108 : Cite :=
     quote := "se considera aprobada la propuesta si obtiene el cincuenta (50) por ciento más uno \
       (1) de los votos válidos emitidos por los diputados presentes" }
 
+/-- Ley No. 131/2019, article 188.1: the Consejo de Estado submits its agreements to the Assembly's
+ratification. -/
+def n188 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-188"
+    version := "2020-01-16", language := "es"
+    quote := "en cada sesión de la Asamblea Nacional somete a la ratificación de esta los \
+      decretos-leyes y acuerdos adoptados" }
+
 /-- Ley No. 131/2019, article 236: the Assembly and the Consejo de Estado cease during an
 exceptional or disaster situation. -/
 def n236 : Cite :=
@@ -393,11 +462,13 @@ def n236 : Cite :=
       de conformidad con lo previsto en la Constitución de la República y asume sus funciones el \
       Consejo de Defensa Nacional" }
 
-/-- Ley No. 131/2019, article 262: what majority passes a decision of the Consejo de Estado. -/
+/-- Ley No. 131/2019, article 262.1: the Consejo de Estado decides by decree-laws and agreements,
+and by what majority. -/
 def n262 : Cite :=
   { source := "CU", provision := "goc-2020-49-ex6/articulo-262"
     version := "2020-01-16", language := "es"
-    quote := "se aprueban por el voto favorable de la mayoría simple de sus integrantes" }
+    quote := "El Consejo de Estado adopta sus decisiones mediante decretos-leyes y acuerdos que \
+      se aprueban por el voto favorable de la mayoría simple de sus integrantes." }
 
 /-- Ley No. 131/2019, article 308: the Consejo de Estado elects and revokes the court's other
 judges. -/
@@ -405,6 +476,13 @@ def n308 : Cite :=
   { source := "CU", provision := "goc-2020-49-ex6/articulo-308"
     version := "2020-01-16", language := "es"
     quote := "los vicepresidentes, magistrados y jueces legos del Tribunal Supremo Popular" }
+
+/-- Ley No. 131/2019, article 308.5: the Consejo de Estado reports to the Assembly on those it
+elects or revokes. -/
+def n308report : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-308"
+    version := "2020-01-16", language := "es"
+    quote := "En todos los casos da cuenta a la Asamblea Nacional a los efectos que corresponda." }
 
 /-- Ley 140/2021, article 24: the courts during an exceptional situation. -/
 def t24 : Cite :=
@@ -697,7 +775,48 @@ def viceProposer : Blocker :=
     (article 128 f) and says nothing of who proposes the Vice-Presidents. On one reading the \
     words of the law still hold, and the council's president is the one of article 121, who \
     presides over the Assembly. On the other, the proposal passed to the President of the \
-    Republic, with that of the court's President."
+    Republic, with that of the court's President: until 9 April 2019 the council's president was \
+    the head of state, by article 74 of the Constitution of 1976, and since then the President of \
+    the Republic is, by article 125."
+
+/-- Whether a judge who already sits in a lower court needs the competition, under the Ley No. 82.
+-/
+def sittingJudge : Blocker :=
+  .human l42entry "el ingreso a los Tribunales, como juez profesional"
+    "Whether a professional judge who already sits in a lower court must pass the competition to \
+    be elected to this court. Article 42.5 of the Ley No. 82 asks for it of those who enter the \
+    courts as professional judges. On one reading every election to this court is such an entry, \
+    since the article excepts only the presidents and vice-presidents that it names: the judge \
+    sits the competition, the court's Consejo de Gobierno approves, the proposal follows and the \
+    elector elects. On the other the judge entered the courts long before, so whoever may propose \
+    names them without an examination. Articles 54 and 55 have promotions follow a competition \
+    too, but only those within the courts of one province, which that council designates. Article \
+    19.1 w) speaks of competitions for entries or promotions, and does not say which need one."
+
+/-- Whether the Assembly must ratify what the Consejo de Estado elects between sessions, on the
+Constitution alone. -/
+def ratification : Blocker :=
+  .human c120 "se someten a la ratificación de la Asamblea Nacional"
+    "Whether the National Assembly must ratify, at its next session, the election of a judge of \
+    the court by the Consejo de Estado. Article 120 of the Constitution submits to that \
+    ratification the agreements that the Consejo de Estado adopts. On one reading the election is \
+    such an agreement. On the other it stands by itself, since articles 122 k) and 149 give the \
+    Consejo de Estado the power to elect, and of these very elections article 122 k) says that it \
+    reports to the Assembly, «a los efectos que corresponda»."
+
+/-- Whether the Assembly must ratify what the Consejo de Estado elects between sessions, since the
+Ley No. 131/2019. -/
+def ratificationSince2020 : Blocker :=
+  .human n188 "somete a la ratificación de esta los decretos-leyes y acuerdos adoptados"
+    "Whether the National Assembly must ratify, at its next session, the election of a judge of \
+    the court by the Consejo de Estado. Article 120 of the Constitution and article 188.1 of the \
+    Ley No. 131/2019 submit to that ratification the agreements that the Consejo de Estado \
+    adopts, and article 262.1 of that law has it adopt all its decisions by decree-laws and \
+    agreements. On one reading the election is one of them. On the other it stands by itself: of \
+    these very elections article 122 k) of the Constitution and article 308.5 of the law say only \
+    that the Consejo de Estado reports to the Assembly, «a los efectos que corresponda», while \
+    article 258 f) says so in words where a designation by that council is subject to \
+    ratification."
 
 /-- The bench during an exceptional situation, until the Constitution of 2019. -/
 def situation : Blocker :=
@@ -707,7 +826,8 @@ def situation : Blocker :=
     legislation and what that council adopts then set how the courts are organised and work, and \
     article 25 makes it the highest organ of state power. But neither article names the election \
     of judges: it can be read as a part of the organisation, or as left with those whom the Ley \
-    No. 82 names."
+    No. 82 names. Article 101 of the Constitution of 1976 has that council direct the country in \
+    a war, a general mobilization or an emergency, and leaves its functions to the law."
 
 /-- The same, under the Constitution of 2019. -/
 def situation2019 : Blocker :=
@@ -802,20 +922,17 @@ def chiefHeard : Step := .consultation (.other "Presidente del Tribunal Supremo 
 /-- The trade union is heard. -/
 def unionHeard : Step := .consultation (.other "organización sindical")
 
-/-- The way to remove the court's President until 9 April 2019. -/
-def presidentRemovals1998 : List Removal := [.forCause [assemblyVote]]
-
 /-- The ways to remove the court's President from 10 April 2019. -/
 def presidentRemovals2019 : List Removal :=
-  [.forCause [presidentMoves, assemblyVote], .forCause [assemblyVote]]
+  [.forCause [presidentMoves, assemblyVote], .forCause [chiefHeard, assemblyVote]]
 
 /-- The same, since the Ley No. 131/2019 says how the Assembly votes. -/
 def presidentRemovals2020 : List Removal :=
-  [.forCause [presidentMoves, assemblyVote2020], .forCause [assemblyVote2020]]
+  [.forCause [presidentMoves, assemblyVote2020], .forCause [chiefHeard, assemblyVote2020]]
 
 /-- The ways to remove the court's President since the Ley 140/2021. -/
 def presidentRemovals2022 : List Removal :=
-  [.forCause [presidentMoves, assemblyVote2020], .forCause [assemblyVote2020],
+  [.forCause [presidentMoves, assemblyVote2020], .forCause [chiefHeard, assemblyVote2020],
    .forCause [unionHeard, courtMoves, assemblyVote2020]]
 
 /-- The ways to remove a lay judge since the Ley 140/2021. -/
@@ -823,7 +940,7 @@ def layRemovals2022 : List Removal :=
   [.forCause [chiefMoves, assemblyVote2020],
    .forCause [chiefHeard, assemblyVote2020], .forCause [chiefMoves, councilVote]]
 
-/-- The ways to remove any other judge until 9 April 2019. -/
+/-- The ways to remove a judge, the court's President among them, until 9 April 2019. -/
 def removals1998 : List Removal :=
   [.forCause [chiefMoves, assemblyVote], .forCause [chiefHeard, assemblyVote]]
 
@@ -933,23 +1050,21 @@ def layTerm2022 : Lay → Outcome Tenure
 def president1998 : Route :=
   { seats := .determined (.exactly 1) [l17]
     appointment :=
-      { nominate := .determined (.only [.actor (.other "Presidente del Consejo de Estado")])
-            [l45heads, l42except]
-        appoint := .determined [.elect .legislature] [l45heads]
+      { nominate := .determined (.only [.actor .headOfState]) [l45heads, k74, l42except]
+        appoint := .determined [.elect .legislature] [l45heads, k75]
         confirm := .determined [] [l45heads]
         term := .determined {} [l52]
-        remove := .determined presidentRemovals1998 [l67causes, l67, r52, r47] } }
+        remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
 
 /-- The Vice-Presidents, until 9 April 2019. -/
 def vice1998 : Route :=
   { seats := .delegated (.body .judicialCouncil) [l19posts, l17]
     appointment :=
-      { nominate := .determined (.only [.actor (.other "Presidente del Consejo de Estado")])
-            [l45heads, l42except]
-        appoint := .determined [.elect .legislature] [l45heads]
+      { nominate := .determined (.only [.actor .headOfState]) [l45heads, k74, l42except]
+        appoint := .determined [.elect .legislature] [l45heads, k75]
         confirm := .determined [] [l45heads]
         term := .determined {} [l52]
-        remove := .determined removals1998 [l67causes, l67, l67hears, r52, r47] } }
+        remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
 
 /-- The chamber presidents and the other professional judges, until 9 April 2019. -/
 def judges1998 : Local → Route :=
@@ -959,16 +1074,20 @@ def judges1998 : Local → Route :=
         { nominate := if l.entry == .direct then
                 .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
                 [l42direct, l45judges, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
-                [l42direct, l45judges, l48, l19approves, l20]
+                [l42direct, l45judges, l48, k75, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
-                .determined competitionSteps1998 [l42, l45judges, l19approves, l20]
+                .determined competitionSteps1998 [l42, l45judges, k75, l19approves, l20]
           confirm := .determined [] [l45judges]
           term := .determined {} [l52]
-          remove := .determined removals1998 [l67causes, l67, l67hears, r52, r47] } }
+          remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
 
 /-- The president and the other professional judges of the Sala de lo Militar, until 9 April 2019.
 -/
@@ -978,14 +1097,18 @@ def military1998 : Local → Route :=
       appointment :=
         { nominate := if l.entry == .direct then
                 .determined jointly [l42direct, l45military, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
-                [l42direct, l45judges, l45military, l48, l19approves, l20]
+                [l42direct, l45judges, l45military, l48, k75, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined jointSteps1998
-                [l42, l45judges, l45military, l19approves, l20]
+                [l42, l45judges, l45military, k75, l19approves, l20]
           confirm := .determined [] [l45military]
           term := .determined {} [l52]
           remove := .undetermined [militaryRemoval, militaryLaw] } }
@@ -996,10 +1119,10 @@ def lay1998 : Local → Route :=
     { seats := .undetermined [layNumber]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l49]
+          appoint := .determined [.elect .legislature] [l49, k75]
           confirm := .determined [] [l49]
           term := layTerm1998 l.lay
-          remove := .determined removals1998 [l67causes, l67, l67hears, r52, r47] } }
+          remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
 
 /-- The lay judges of the Sala de lo Militar, until 24 December 1999. -/
 def militaryLay1998 : Local → Route :=
@@ -1007,7 +1130,7 @@ def militaryLay1998 : Local → Route :=
     { seats := .undetermined [layNumber]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l45judges, l45military]
+          appoint := .determined [.elect .legislature] [l45judges, l45military, k75]
           confirm := .determined [] [l45military]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval, militaryLaw] } }
@@ -1018,10 +1141,10 @@ def lay1999 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := layProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l49]
+          appoint := .determined [.elect .legislature] [l49, k75]
           confirm := .determined [] [l49]
           term := layTerm1998 l.lay
-          remove := .determined removals1998 [l67causes, l67, l67hears, r52, r47] } }
+          remove := .determined removals1998 [l67causes, l67, l67hears, k126, r52, r47] } }
 
 /-- The lay judges of the Sala de lo Militar, from 25 December 1999 to 9 April 2019. -/
 def militaryLay1999 : Local → Route :=
@@ -1029,7 +1152,7 @@ def militaryLay1999 : Local → Route :=
     { seats := .delegated (.body .judicialCouncil) [e23]
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
-          appoint := .determined [.elect .legislature] [l45judges, l45military]
+          appoint := .determined [.elect .legislature] [l45judges, l45military, k75]
           confirm := .determined [] [l45military]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval, militaryLaw] } }
@@ -1043,7 +1166,8 @@ def president2019 : Route :=
         confirm := .determined [] [c109president]
         term := .determined {} [l52]
         remove := .determined presidentRemovals2019
-            [c109revoke, c150, c155, c128, c122only, l67causes, l67, c110, c110quorum] } }
+            [c109revoke, c150, c155, c128, c122only, l67causes, l67, l67hears, c110,
+             c110quorum] } }
 
 /-- The Vice-Presidents elected by the Assembly, from 10 April 2019 to 15 January 2020. -/
 def vice2019 : Route :=
@@ -1065,11 +1189,15 @@ def judges2019 : Local → Route :=
         { nominate := if l.entry == .direct then
                 .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
                 [l42direct, l45judges, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
                 [c109judges, c149, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined competitionSteps1998
                 [c109judges, c149, l42, l45judges, l19approves, l20]
@@ -1086,11 +1214,15 @@ def military2019 : Local → Route :=
       appointment :=
         { nominate := if l.entry == .direct then
                 .determined jointly [l42direct, l45military, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
                 [c109judges, c149, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined jointSteps1998
                 [c109judges, c149, l42, l45military, l19approves, l20]
@@ -1128,7 +1260,7 @@ def viceByCouncil2019 : Route :=
     appointment :=
       { nominate := .undetermined [viceProposer]
         appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149]
-        confirm := .determined [] [c149]
+        confirm := .undetermined [ratification]
         term := .determined {} [l52]
         remove := .determined removals2019
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, c110, c110quorum] } }
@@ -1142,15 +1274,19 @@ def judgesByCouncil2019 : Local → Route :=
         { nominate := if l.entry == .direct then
                 .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
                 [l42direct, l45judges, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect (.other "Consejo de Estado")]
                 [c122, c149, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined competitionSteps1998ByCouncil
                 [c122, c149, l42, l45judges, l19approves, l20]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratification]
           term := .determined {} [l52]
           remove := .determined removals2019
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, c110, c110quorum] } }
@@ -1163,15 +1299,19 @@ def militaryByCouncil2019 : Local → Route :=
       appointment :=
         { nominate := if l.entry == .direct then
                 .determined jointly [l42direct, l45military, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect (.other "Consejo de Estado")]
                 [c122, c149, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined jointSteps1998ByCouncil
                 [c122, c149, l42, l45military, l19approves, l20]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratification]
           term := .determined {} [l52]
           remove := .undetermined [militaryRemoval, militaryLaw] } }
 
@@ -1182,7 +1322,7 @@ def layByCouncil2019 : Local → Route :=
       appointment :=
         { nominate := layProposer1998 l.lay
           appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratification]
           term := layTerm1998 l.lay
           remove := .determined removals2019
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, c110, c110quorum] } }
@@ -1195,7 +1335,7 @@ def militaryLayByCouncil2019 : Local → Route :=
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
           appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratification]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval, militaryLaw] } }
 
@@ -1208,7 +1348,8 @@ def president2020 : Route :=
         confirm := .determined [] [c109president]
         term := .determined {} [l52]
         remove := .determined presidentRemovals2020
-            [c109revoke, c150, c155, c128, c122only, l67causes, l67, n21, n22, n108, c110quorum] } }
+            [c109revoke, c150, c155, c128, c122only, l67causes, l67, l67hears, n21, n22,
+             n108, c110quorum] } }
 
 /-- The Vice-Presidents elected by the Assembly, from 16 January 2020 to 31 December 2021. -/
 def vice2020 : Route :=
@@ -1231,11 +1372,15 @@ def judges2020 : Local → Route :=
         { nominate := if l.entry == .direct then
                 .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
                 [l42direct, l45judges, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
                 [c109judges, c149, n22, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined competitionSteps1998
                 [c109judges, c149, n22, l42, l45judges, l19approves, l20]
@@ -1253,11 +1398,15 @@ def military2020 : Local → Route :=
       appointment :=
         { nominate := if l.entry == .direct then
                 .determined jointly [l42direct, l45military, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect .legislature]
                 [c109judges, c149, n22, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined jointSteps1998
                 [c109judges, c149, n22, l42, l45military, l19approves, l20]
@@ -1297,7 +1446,7 @@ def viceByCouncil2020 : Route :=
     appointment :=
       { nominate := .undetermined [viceProposer]
         appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149, n308]
-        confirm := .determined [] [c149]
+        confirm := .undetermined [ratificationSince2020]
         term := .determined {} [l52]
         remove := .determined removals2020
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, n308, n262, n21, n22,
@@ -1312,15 +1461,19 @@ def judgesByCouncil2020 : Local → Route :=
         { nominate := if l.entry == .direct then
                 .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
                 [l42direct, l45judges, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect (.other "Consejo de Estado")]
                 [c122, c149, n308, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined competitionSteps1998ByCouncil
                 [c122, c149, n308, l42, l45judges, l19approves, l20]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratificationSince2020]
           term := .determined {} [l52]
           remove := .determined removals2020
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, n308, n262, n21, n22,
@@ -1334,15 +1487,19 @@ def militaryByCouncil2020 : Local → Route :=
       appointment :=
         { nominate := if l.entry == .direct then
                 .determined jointly [l42direct, l45military, l48, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
                 .determined [.decision .judicialCouncil, .elect (.other "Consejo de Estado")]
                 [c122, c149, n308, l42direct, l48, l19approves, l20]
+              else if l.entry == .sitting then
+                .undetermined [sittingJudge]
               else
                 .determined jointSteps1998ByCouncil
                 [c122, c149, n308, l42, l45military, l19approves, l20]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratificationSince2020]
           term := .determined {} [l52]
           remove := .undetermined [militaryRemoval, militaryLaw] } }
 
@@ -1353,7 +1510,7 @@ def layByCouncil2020 : Local → Route :=
       appointment :=
         { nominate := layProposer1998 l.lay
           appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149, n308]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratificationSince2020]
           term := layTerm1998 l.lay
           remove := .determined removals2020
             [c109revoke, c122, c123, c150, c155, l67causes, l67, l67hears, n308, n262, n21, n22,
@@ -1367,7 +1524,7 @@ def militaryLayByCouncil2020 : Local → Route :=
       appointment :=
         { nominate := militaryLayProposer1998 l.lay
           appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c149, n308]
-          confirm := .determined [] [c149]
+          confirm := .undetermined [ratificationSince2020]
           term := layTerm1998 l.lay
           remove := .undetermined [militaryRemoval, militaryLaw] } }
 
@@ -1382,8 +1539,8 @@ def president2022 : Route :=
         confirm := .determined [] [t79president]
         term := .determined {} [t78, t79magistrate]
         remove := .determined presidentRemovals2022
-            [c109revoke, c150, c155, c128, c122only, t79magistrate, t120causes, t120, t77,
-             t77hears, n21, n22, n108, c110quorum] } }
+            [c109revoke, c150, c155, c128, c122only, t79magistrate, t120causes, t120, t120hears,
+             t77, t77hears, n21, n22, n108, c110quorum] } }
 
 /-- The Vice-Presidents elected by the Assembly, since 1 January 2022. -/
 def vice2022 : Route :=
@@ -1467,7 +1624,7 @@ def viceByCouncil2022 : Route :=
             [t79judges, t32, t69]
         appoint := .determined [courtVote, .elect (.other "Consejo de Estado")]
             [t79judges, c122, c149, n308, t29approves, t28]
-        confirm := .determined [] [t79judges]
+        confirm := .undetermined [ratificationSince2020]
         term := .determined {} [t78, t79magistrate]
         remove := .determined viceRemovals2022
             [c109revoke, c122, c123, c150, c155, t32, t120causes, t120, t120hears, t77, t77hears,
@@ -1490,7 +1647,7 @@ def judgesByCouncil2022 : Local → Route :=
               else
                 .determined competitionSteps2022ByCouncil
                 [t79judges, c122, c149, n308, t68, t69, t32, t29approves, t28]
-          confirm := .determined [] [t79judges]
+          confirm := .undetermined [ratificationSince2020]
           term := .determined {} [t78]
           remove := .determined judgeRemovals2022
             [c109revoke, c122, c123, c150, c155, t32, t120causes, t120, t120hears, t77, t77hears,
@@ -1513,7 +1670,7 @@ def judgesProceedingByCouncil : Local → Route :=
               else
                 .determined competitionSteps2022ByCouncil
                 [t79judges, c122, c149, n308, t68, t69, t32, t29approves, t28]
-          confirm := .determined [] [t79judges]
+          confirm := .undetermined [ratificationSince2020]
           term := .determined {} [t78]
           remove := .determined viceRemovals2022
             [c109revoke, c122, c123, c150, c155, t32, t120causes, t120, t120hears, t77, t77hears,
@@ -1528,7 +1685,7 @@ def layByCouncil2022 : Local → Route :=
             [t128]
           appoint := .determined [.elect (.other "Consejo de Estado")]
             [t126, c122, c149, n308]
-          confirm := .determined [] [t126]
+          confirm := .undetermined [ratificationSince2020]
           term := layTerm2022 l.lay
           remove := .determined layRemovals2022
             [t142, t142own, t120causes, c109revoke, c122, c123, c150, c155, n21, n22, n108,
@@ -1596,32 +1753,38 @@ def vacancy1998 : Exception Local Answer :=
   { name := "lay-vacancy"
     summary := "A lay judge is elected to a vacancy, for what is left of the mandate."
     basis := [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
-       l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except]
+       l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
+       k75, k126]
     applies := fun _ l => l.lay == .vacancy && !(l.elector == .exceptional)
       && l.entry == .competition
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1998 l)
             [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
-             r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except] }
-        [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
-         r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except] }
+             r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
+             k75, k126] }
+        [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
+         r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
+         k75, k126] }
 
 /-- A lay judge elected under the Ley No. 70 of 1990, until 24 December 1999. -/
 def heldOver1998 : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
     basis := [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
-       r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except]
+       r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
+       k126]
     applies := fun _ l => l.lay == .heldOver && !(l.elector == .exceptional)
       && l.entry == .competition
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1998 l)
             [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
-             r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except] }
+             r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
+             k75, k126] }
         [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
-         r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except] }
+         r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
+         k126] }
 
 /-- A lay judge elected to a vacancy, from 25 December 1999 to 9 April 2019. -/
 def vacancy1999 : Exception Local Answer :=
@@ -1629,7 +1792,7 @@ def vacancy1999 : Exception Local Answer :=
     summary := "A lay judge is elected to a vacancy, for what is left of the mandate."
     basis := [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
        l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5,
-       e23]
+       e23, k74, k75, k126]
     applies := fun _ l => l.lay == .vacancy && !(l.elector == .exceptional)
       && l.entry == .competition
     outcome := fun _ l =>
@@ -1637,16 +1800,18 @@ def vacancy1999 : Exception Local Answer :=
         { routes := .determined (bench1999 l)
             [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
              r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5,
-             e23] }
-        [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
-         r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23] }
+             e23, k74, k75, k126] }
+        [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
+         r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23,
+         k74, k75, k126] }
 
 /-- A lay judge elected under the Ley No. 70 of 1990, from 25 December 1999 to 9 April 2019. -/
 def heldOver1999 : Exception Local Answer :=
   { name := "lay-held-over"
     summary := "A lay judge elected under the law of 1990 serves out that mandate."
     basis := [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
-       r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23]
+       r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23,
+       k74, k75, k126]
     applies := fun _ l => l.lay == .heldOver && !(l.elector == .exceptional)
       && l.entry == .competition
     outcome := fun _ l =>
@@ -1654,9 +1819,10 @@ def heldOver1999 : Exception Local Answer :=
         { routes := .determined (bench1999 l)
             [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
              r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5,
-             e23] }
+             e23, k74, k75, k126] }
         [l2final, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
-         r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23] }
+         r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23, k74,
+         k75, k126] }
 
 /-- The Consejo de Estado elects between sessions, from 10 April 2019 to 15 January 2020. -/
 def council2019 : Exception Local Answer :=
@@ -1665,7 +1831,7 @@ def council2019 : Exception Local Answer :=
     basis := [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president,
        c109judges, c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149,
        c150, c155, l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52,
-       l52lay, l67causes, l67, l67hears, e23]
+       l52lay, l67causes, l67, l67hears, e23, l42entry, l54, c120, c122report]
     applies := fun _ l => l.elector == .council
     outcome := fun _ l =>
       .determined
@@ -1673,11 +1839,11 @@ def council2019 : Exception Local Answer :=
             [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
              c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150,
              c155, l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52,
-             l52lay, l67causes, l67, l67hears, e23] }
+             l52lay, l67causes, l67, l67hears, e23, l42entry, l54, c120, c122report] }
         [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
          c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155,
          l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
-         l67causes, l67, l67hears, e23] }
+         l67causes, l67, l67hears, e23, l42entry, l54, c120, c122report] }
 
 /-- A lay judge elected to a vacancy, from 10 April 2019 to 15 January 2020. -/
 def vacancy2019 : Exception Local Answer :=
@@ -1726,7 +1892,8 @@ def council2020 : Exception Local Answer :=
     basis := [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president,
        c109judges, c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150,
        c155, l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
-       l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308]
+       l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308, l42entry, l54, c120,
+       c122report, n188, n308report]
     applies := fun _ l => l.elector == .council
     outcome := fun _ l =>
       .determined
@@ -1734,11 +1901,13 @@ def council2020 : Exception Local Answer :=
             [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
              c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155,
              l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
-             l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308] }
+             l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308, l42entry, l54, c120,
+             c122report, n188, n308report] }
         [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
          c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
          l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
-         l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308] }
+         l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308, l42entry, l54, c120,
+         c122report, n188, n308report] }
 
 /-- A lay judge elected to a vacancy, from 16 January 2020 to 31 December 2021. -/
 def vacancy2020 : Exception Local Answer :=
@@ -1786,11 +1955,11 @@ def heldOver2020 : Exception Local Answer :=
 def council2022 : Exception Local Answer :=
   { name := "elected-by-council"
     summary := "The Consejo de Estado elects all but the President, between sessions."
-    basis := [t68direct, t3transitional, c109president, c109judges, c109revoke, c110quorum,
-       c122, c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27,
-       t28, t68, t69, t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78,
+    basis := [t68direct, t3transitional, c109president, c109judges, c109revoke, c110quorum, c122,
+       c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28,
+       t68, t69, t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78,
        t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128,
-       t142, t142own]
+       t142, t142own, c120, c122report, n188, n308report]
     applies := fun _ l => l.elector == .council && l.began == .current
     outcome := fun _ l =>
       .determined
@@ -1799,12 +1968,12 @@ def council2022 : Exception Local Answer :=
              c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27,
              t28, t68, t69, t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32,
              t35, t78, t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126,
-             t127, t128, t142, t142own] }
+             t127, t128, t142, t142own, c120, c122report, n188, n308report] }
         [t68direct, t3transitional, c109president, c109judges, c109revoke, c110quorum, c122,
-         c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27, t28,
-         t68, t69, t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78,
-         t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128,
-         t142, t142own] }
+         c122only, c123, c125, c128, c148, c149, c150, c155, n21, n22, n108, n262, n308, t27,
+         t28, t68, t69, t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35,
+         t78, t79president, t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127,
+         t128, t142, t142own, c120, c122report, n188, n308report] }
 
 /-- A disciplinary proceeding begun before 1 January 2022, which can end in no demotion. -/
 def proceeding2022 : Exception Local Answer :=
@@ -1814,7 +1983,8 @@ def proceeding2022 : Exception Local Answer :=
        c109judges, c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150,
        c155, n21, n22, n108, n262, n308, t27, t28, t68, t69, t77, t77hears, t105, t110, t111,
        t112, t29approves, t29posts, t32, t35, t78, t79president, t79judges, t79magistrate,
-       t120causes, t120, t120hears, t126, t127, t128, t142, t142own]
+       t120causes, t120, t120hears, t126, t127, t128, t142, t142own, c120, c122report, n188,
+       n308report]
     applies := fun _ l => l.began == .proceeding && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
@@ -1824,12 +1994,14 @@ def proceeding2022 : Exception Local Answer :=
              c109judges, c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149,
              c150, c155, n21, n22, n108, n262, n308, t27, t28, t68, t69, t77, t77hears, t105,
              t110, t111, t112, t29approves, t29posts, t32, t35, t78, t79president, t79judges,
-             t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own] }
+             t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own, c120,
+             c122report, n188, n308report] }
         [t2transitional, t121, t58, l74, l56, t68direct, t3transitional, c109president,
          c109judges, c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150,
          c155, n21, n22, n108, n262, n308, t27, t28, t68, t69, t77, t77hears, t105, t110, t111,
          t112, t29approves, t29posts, t32, t35, t78, t79president, t79judges, t79magistrate,
-         t120causes, t120, t120hears, t126, t127, t128, t142, t142own] }
+         t120causes, t120, t120hears, t126, t127, t128, t142, t142own, c120, c122report, n188,
+         n308report] }
 
 /-- A professional judge chosen without the competition, in the version of 1998. -/
 def direct1998 : Exception Local Answer :=
@@ -1837,17 +2009,35 @@ def direct1998 : Exception Local Answer :=
     summary := "A professional judge is chosen without the competition."
     basis := [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
-       l67hears, l42, l42except]
+       l67hears, l42, l42except, k74, k75, k126]
     applies := fun _ l => l.entry == .direct && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1998 l)
-            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
-             l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
-             l67hears, l42, l42except] }
+            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+             l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
+             l67hears, l42, l42except, k74, k75, k126] }
         [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
-         l42, l42except] }
+         l42, l42except, k74, k75, k126] }
+
+/-- A professional judge of a lower court is elected to this one, in the version of 1998. -/
+def sitting1998 : Exception Local Answer :=
+  { name := "sitting-judge"
+    summary := "The judge elected already sits in a lower court."
+    basis := [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+       l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
+       l67hears, l42, l42except, k74, k75, k126]
+    applies := fun _ l => l.entry == .sitting && !(l.elector == .exceptional)
+    outcome := fun _ l =>
+      .determined
+        { routes := .determined (bench1998 l)
+            [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+             l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
+             l67hears, l42, l42except, k74, k75, k126] }
+        [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+         l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
+         l42, l42except, k74, k75, k126] }
 
 /-- A professional judge chosen without the competition, in the version of 1999. -/
 def direct1999 : Exception Local Answer :=
@@ -1855,17 +2045,35 @@ def direct1999 : Exception Local Answer :=
     summary := "A professional judge is chosen without the competition."
     basis := [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
-       l67hears, l42, l42except, e5, e23]
+       l67hears, l42, l42except, e5, e23, k74, k75, k126]
     applies := fun _ l => l.entry == .direct && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench1999 l)
-            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
-             l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
-             l67hears, l42, l42except, e5, e23] }
+            [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+             l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
+             l67hears, l42, l42except, e5, e23, k74, k75, k126] }
         [l42direct, l48, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
-         l42, l42except, e5, e23] }
+         l42, l42except, e5, e23, k74, k75, k126] }
+
+/-- A professional judge of a lower court is elected to this one, in the version of 1999. -/
+def sitting1999 : Exception Local Answer :=
+  { name := "sitting-judge"
+    summary := "The judge elected already sits in a lower court."
+    basis := [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49,
+       l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
+       l67hears, l42, l42except, e5, e23, k74, k75, k126]
+    applies := fun _ l => l.entry == .sitting && !(l.elector == .exceptional)
+    outcome := fun _ l =>
+      .determined
+        { routes := .determined (bench1999 l)
+            [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+             l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
+             l67hears, l42, l42except, e5, e23, k74, k75, k126] }
+        [l42entry, l54, l52vacancy, l2final, l17, l45heads, l45judges, l45military, l49, l52,
+         l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
+         l42, l42except, e5, e23, k74, k75, k126] }
 
 /-- A professional judge chosen without the competition, in the version of 2019. -/
 def direct2019 : Exception Local Answer :=
@@ -1888,6 +2096,27 @@ def direct2019 : Exception Local Answer :=
          l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
          l67causes, l67, l67hears, e23] }
 
+/-- A professional judge of a lower court is elected to this one, in the version of 2019. -/
+def sitting2019 : Exception Local Answer :=
+  { name := "sitting-judge"
+    summary := "The judge elected already sits in a lower court."
+    basis := [l42entry, l54, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+       c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155,
+       l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
+       l67causes, l67, l67hears, e23]
+    applies := fun _ l => l.entry == .sitting && l.elector == .assembly
+    outcome := fun _ l =>
+      .determined
+        { routes := .determined (bench2019 l)
+            [l42entry, l54, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+             c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150,
+             c155, l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52,
+             l52lay, l67causes, l67, l67hears, e23] }
+        [l42entry, l54, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+         c109revoke, c110, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155,
+         l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
+         l67causes, l67, l67hears, e23] }
+
 /-- A professional judge chosen without the competition, in the version of 2020. -/
 def direct2020 : Exception Local Answer :=
   { name := "without-competition"
@@ -1905,6 +2134,27 @@ def direct2020 : Exception Local Answer :=
              l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
              l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308] }
         [l42direct, l48, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+         c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
+         l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
+         l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308] }
+
+/-- A professional judge of a lower court is elected to this one, in the version of 2020. -/
+def sitting2020 : Exception Local Answer :=
+  { name := "sitting-judge"
+    summary := "The judge elected already sits in a lower court."
+    basis := [l42entry, l54, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+       c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
+       l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
+       l67, l67hears, e23, n21, n22, n108, n262, n308]
+    applies := fun _ l => l.entry == .sitting && l.elector == .assembly
+    outcome := fun _ l =>
+      .determined
+        { routes := .determined (bench2020 l)
+            [l42entry, l54, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
+             c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155,
+             l17, l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
+             l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308] }
+        [l42entry, l54, l52vacancy, l2final, l42, l12, l1special, c109president, c109judges,
          c109revoke, c110quorum, c122, c122only, c123, c125, c128, c148, c149, c150, c155, l17,
          l19approves, l19posts, l20, l45heads, l45judges, l45military, l49, l52, l52lay,
          l67causes, l67, l67hears, e23, n21, n22, n108, n262, n308] }
@@ -1942,7 +2192,7 @@ def heldOver2022 : Exception Local Answer :=
        t77, t77hears, t105, t110, t111, t112, t29approves, t29posts, t32, t35, t78, t79president,
        t79judges, t79magistrate, t120causes, t120, t120hears, t126, t127, t128, t142, t142own]
     applies := fun _ l => l.lay == .heldOver && l.elector == .assembly
-      && l.entry == .competition && l.began == .current
+      && !(l.entry == .direct) && l.began == .current
     outcome := fun _ l =>
       .determined
         { routes := .determined (bench2022 l)
@@ -1960,12 +2210,12 @@ def heldOver2022 : Exception Local Answer :=
 def exceptional1998 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "An exceptional situation of the Ley de la Defensa Nacional has been declared."
-    basis := [d13, d25, l17, l45heads, l45judges, l49]
+    basis := [d13, d25, k101, l17, l45heads, l45judges, l49]
     applies := fun _ l => l.elector == .exceptional
     outcome := fun _ _ =>
       .determined
         { routes := .undetermined [situation, specialRules] }
-        [d13, d25, l17, l45heads, l45judges, l49] }
+        [d13, d25, k101, l17, l45heads, l45judges, l49] }
 
 /-- An exceptional or disaster situation, from 10 April 2019 to 15 January 2020. -/
 def exceptional2019 : Exception Local Answer :=
@@ -2009,15 +2259,18 @@ def underLaw82 : Rule Local Answer :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects every judge, on an ordinary day."
         basis := [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
-           r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except]
+           r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
+           k126]
         outcome := fun _ l =>
           .determined
             { routes := .determined (bench1998 l)
                 [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
-                 r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except] }
+                 r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
+                 k75, k126] }
             [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47, r52,
-             l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except] }
-    exceptions := [direct1998, vacancy1998, heldOver1998, exceptional1998] }
+             l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
+             k126] }
+    exceptions := [direct1998, sitting1998, vacancy1998, heldOver1998, exceptional1998] }
 
 /-- From 25 December 1999 to 9 April 2019: with the Decreto-Ley No. 195/1999. -/
 def underDecree195 : Rule Local Answer :=
@@ -2028,16 +2281,18 @@ def underDecree195 : Rule Local Answer :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects every judge, on an ordinary day."
         basis := [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
-           r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23]
+           r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23,
+           k74, k75, k126]
         outcome := fun _ l =>
           .determined
             { routes := .determined (bench1999 l)
                 [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
                  r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5,
-                 e23] }
+                 e23, k74, k75, k126] }
             [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47, r52,
-             l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23] }
-    exceptions := [direct1999, vacancy1999, heldOver1999, exceptional1998] }
+             l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, e5, e23, k74,
+             k75, k126] }
+    exceptions := [direct1999, sitting1999, vacancy1999, heldOver1999, exceptional1998] }
 
 /-- From 10 April 2019 to 15 January 2020: the Constitution, with the Ley No. 82/1997. -/
 def underConstitution : Rule Local Answer :=
@@ -2060,7 +2315,7 @@ def underConstitution : Rule Local Answer :=
             [l42, l12, l1special, c109president, c109judges, c109revoke, c110, c110quorum, c122,
              c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves, l19posts, l20,
              l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears, e23] }
-    exceptions := [council2019, direct2019, vacancy2019, heldOver2019,
+    exceptions := [council2019, direct2019, sitting2019, vacancy2019, heldOver2019,
                    exceptional2019] }
 
 /-- From 16 January 2020 to 31 December 2021: with the Ley No. 131/2019. -/
@@ -2086,7 +2341,7 @@ def underLaw131 : Rule Local Answer :=
              c122only, c123, c125, c128, c148, c149, c150, c155, l17, l19approves, l19posts, l20,
              l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, l67hears, e23,
              n21, n22, n108, n262, n308] }
-    exceptions := [council2020, direct2020, vacancy2020, heldOver2020,
+    exceptions := [council2020, direct2020, sitting2020, vacancy2020, heldOver2020,
                    exceptional2020] }
 
 /-- From 1 January 2022: the Ley 140/2021, in place of the Ley No. 82/1997. -/
@@ -2117,7 +2372,8 @@ def sinceLaw140 : Rule Local Answer :=
 
 /-- Cuba's apex court cell. The standard question is about an ordinary day, on which the Assembly
 elects, about lay judges elected for a whole mandate under the law of that day, about
-professional judges who passed the competition, and about proceedings begun under that law. -/
+professional judges who come from outside the courts by the competition, and about proceedings begun
+under that law. -/
 def cell : Cell topic :=
   { jurisdiction := "CU"
     covers := { start := { year := 1998, month := 1, day := 1 } }

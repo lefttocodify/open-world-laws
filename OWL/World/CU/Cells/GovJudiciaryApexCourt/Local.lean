@@ -4,8 +4,8 @@ import OWL.Topics.Gov.Judiciary.ApexCourt.V1
 # Cuba's apex court: local facts
 
 Four facts, beyond the topic's standard question: which body makes the election, how a lay judge's
-seat came to be filled, whether a professional judge passed the competition, and whether a
-disciplinary proceeding began before the Ley 140/2021.
+seat came to be filled, how a professional judge came to the election, and whether a disciplinary
+proceeding began before the Ley 140/2021.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryApexCourt
@@ -37,13 +37,19 @@ inductive Lay where
   | heldOver
   deriving DecidableEq, Repr
 
-/-- How a professional judge, other than the court's President and Vice-Presidents, was chosen. -/
+/-- How a professional judge, other than the court's President and Vice-Presidents, came to the
+election. -/
 inductive Entry where
-  /-- From those who passed the competition. -/
+  /-- From outside the courts, by the competition. -/
   | competition
   /-- «Excepcionalmente», without it (Ley No. 82/1997, articles 42.6 and 48; Ley 140/2021, article
-  68.2). -/
+  68.2), from the courts or from outside them. -/
   | direct
+  /-- From a lower court, as a professional judge who already sits there, and not by the exception
+  above. Until 31 December 2021 the law can be read to ask the competition of them or not (Ley No.
+  82/1997, article 42.5). From 1 January 2022 a promotion starts from the competition too (Ley
+  140/2021, articles 68.1 and 83), and this value changes nothing. -/
+  | sitting
   deriving DecidableEq, Repr
 
 /-- When the disciplinary proceeding against a judge began, where there is one. It matters only from
@@ -62,7 +68,7 @@ structure Local where
   elector : Elector
   /-- How a lay judge's seat came to be filled. -/
   lay : Lay
-  /-- How a professional judge was chosen. -/
+  /-- How a professional judge came to the election. -/
   entry : Entry
   /-- When the disciplinary proceeding began, where there is one. -/
   began : Began
