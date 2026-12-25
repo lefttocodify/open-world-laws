@@ -13,6 +13,18 @@ open OWL OWL.Topics.Civic.Citizenship.ByBirth.V1
 /-- The first day of the cell, the first on which the mirror holds the Constitution of 1976. -/
 def start : Date := { year := 1992, month := 7, day := 13 }
 
+/-- The last day for which the regulation of the Ley 51 of 1985 is not held. -/
+def dusk : Date := { year := 2016, month := 1, day := 3 }
+
+/-- The first day of Resolución 249/2015, the regulation of the Ley 51 of 1985. -/
+def dawn : Date := { year := 2016, month := 1, day := 4 }
+
+/-- The last day of the Ley 51 of 1985. -/
+def expiry : Date := { year := 2026, month := 9, day := 15 }
+
+/-- The first day of the Ley 180 of 2025. -/
+def renewal : Date := { year := 2026, month := 9, day := 16 }
+
 /-- The last day before Decreto-Ley 352/2017. -/
 def brink : Date := { year := 2017, month := 12, day := 31 }
 
@@ -48,7 +60,49 @@ theorem standard_child_on_the_first_day :
         { soil := .determined .conditional [c29a]
           throughMother := .undetermined [settling, entry]
           throughFather := .undetermined [settling, entry] }
-        [c29a, c29c, r3b] := by
+        [c29a, c29c, r3b, e3, e20] := by
+  and_intros <;> rfl
+
+/-- From 4 January 2016 the regulation of the civil registry law is held and settles nothing more,
+so the child born abroad is left to a person alone. -/
+theorem standard_child_from_4_january_2016 :
+    blockersOf (cell.standard dusk).2 = [settling, entry, settling, entry] ∧
+    (cell.standard dawn).1 = "constitution-of-1976" ∧
+    (cell.standard dawn).2 =
+      .determined
+        { soil := .determined .conditional [c29a]
+          throughMother := .undetermined [settling]
+          throughFather := .undetermined [settling] }
+        [c29a, c29c, r3b, e3, e20, g88] ∧
+    blockersOf (cell.standard brink).2 = [settling, settling] := by
+  and_intros <;> rfl
+
+/-- And so in the other cases that the regulation could have settled before that day. -/
+theorem other_children_from_4_january_2016 :
+    (cell.fire dawn { family := .service }).1 = "foreign-service" ∧
+    ((cell.fire dawn { family := .service }).2.bind (·.soil)).value? = some .none ∧
+    (cell.fire dusk { family := .nonresident }).2.bind (·.soil) =
+      .undetermined [stay1976, births] ∧
+    (cell.fire dawn { family := .nonresident }).1 = "non-permanent-residents" ∧
+    (cell.fire dawn { family := .nonresident }).2.bind (·.soil) = .undetermined [stay1976] ∧
+    (cell.fire dawn { family := .mission }).1 = "official-mission" ∧
+    ((cell.fire dawn { family := .mission }).2.bind (·.throughMother)).value? = some true ∧
+    (cell.fire dusk { family := .former }).2.bind (·.throughMother) =
+      .undetermined [claim, filing] ∧
+    (cell.fire dawn { family := .former }).1 = "former-citizen-parent" ∧
+    ((cell.fire dawn { family := .former }).2.bind (·.soil)).value? = some .conditional ∧
+    (cell.fire dawn { family := .former }).2.bind (·.throughMother) = .undetermined [claim] := by
+  and_intros <;> rfl
+
+/-- The Ley 180 of 2025 takes the place of the Ley 51 on 16 September 2026, and no answer changes.
+-/ theorem registry_law_from_16_september_2026 :
+    (cell.standard expiry).2 = (cell.standard renewal).2 ∧
+    (cell.fire expiry { family := .nonresident }).2 =
+      (cell.fire renewal { family := .nonresident }).2 ∧
+    (cell.fire renewal { family := .nonresident }).2.bind (·.soil) = .undetermined [stay2019] ∧
+    (cell.fire expiry { family := .former }).2 = (cell.fire renewal { family := .former }).2 ∧
+    (cell.fire renewal { family := .former }).2.bind (·.throughMother) =
+      .undetermined [claim] := by
   and_intros <;> rfl
 
 /-- Decreto-Ley 352/2017 starts on 1 January 2018: from that day the child of a Cuban mother or
@@ -132,7 +186,7 @@ theorem service_child_under_the_constitution_of_1976 :
         { soil := .determined .none [c29a]
           throughMother := .undetermined [settling, entry]
           throughFather := .undetermined [settling, entry] }
-        [c29a, c29c, r3b] ∧
+        [c29a, c29c, r3b, e3, e20] ∧
     (cell.fire eve { family := .service }).1 = "foreign-service" ∧
     (cell.fire eve { family := .service }).2 =
       .determined
@@ -151,11 +205,11 @@ theorem nonresident_child_under_the_constitution_of_1976 :
         { soil := .undetermined [stay1976, births]
           throughMother := .undetermined [settling, entry]
           throughFather := .undetermined [settling, entry] }
-        [c29a, r3a, c29c, r3b] ∧
+        [c29a, r3a, c29c, r3b, e3, e20] ∧
     (cell.fire eve { family := .nonresident }).1 = "non-permanent-residents" ∧
     (cell.fire eve { family := .nonresident }).2 =
       .determined
-        { soil := .undetermined [stay1976, births]
+        { soil := .undetermined [stay1976]
           throughMother := .determined true [c29c, d1, d4]
           throughFather := .determined true [c29c, d1, d4] }
         [c29a, r3a, c29c, d1, d4] := by
@@ -166,7 +220,7 @@ theorem nonresident_child_until_31_october_2026 :
     (cell.fire reform { family := .nonresident }).1 = "non-permanent-residents" ∧
     (cell.fire reform { family := .nonresident }).2 =
       .determined
-        { soil := .undetermined [stay2019, births]
+        { soil := .undetermined [stay2019]
           throughMother := .determined true [c34c, d1, d4]
           throughFather := .determined true [c34c, d1, d4] }
         [c34a, r3a, c34c, d1, d4] ∧
@@ -203,8 +257,8 @@ theorem former_citizen_child_under_the_constitution_of_1976 :
     (cell.fire start { family := .former }).2 =
       .determined
         { soil := .determined .conditional [c29a]
-          throughMother := .undetermined [claim]
-          throughFather := .undetermined [claim] }
+          throughMother := .undetermined [claim, filing]
+          throughFather := .undetermined [claim, filing] }
         [c29a, c29ch, r3c, r6] ∧
     (cell.fire eve { family := .former }).1 = "former-citizen-parent" ∧
     (cell.fire eve { family := .former }).2.bind (·.throughMother) = .undetermined [claim] := by
