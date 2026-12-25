@@ -1,0 +1,402 @@
+# Review 666 of Cuba's citizenship by birth cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.citizenship.by-birth"
+assignment = 666
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "8f7a6cff973c9812ffaa16b6fa1eebfbb96eeb39"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-28"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-29"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-33"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-34"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-36"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-5"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-o50-ley-51/articulo-3"
+version = "1986-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-o50-ley-51/articulo-20"
+version = "1986-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex38-resolucion-249/articulo-88"
+version = "2016-01-04"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-1"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-2"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-6"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-especial-segunda"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-especial-tercera"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-final-cuarta"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-2"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-11"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-12"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-28"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-29"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-30"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-31"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-33"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-34"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-62"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-5"
+version = "1944-03-03"
+found_by = "reviewer"
+why = "The certificate of a child born abroad, which asks the child to be in Cuba. The cell's notes quote it for the same point as article 3 b)."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-28"
+version = "1992-07-13"
+found_by = "reviewer"
+why = "Citizenship is by birth or by naturalisation. It decides no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+found_by = "reviewer"
+why = "Loss of citizenship, not its acquisition at birth."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-2"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "Which ministries handle the applications; no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-6"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "The documents of the file; the cell rests the parents' application on article 4."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-especial-tercera"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "Children of those born abroad, a limit on descent that the question leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/disposicion-final-cuarta"
+version = "2018-01-01"
+found_by = "reviewer"
+why = "The first day of the decree-law, which the cell's notes quote."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-33"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "Citizenship is by birth or by naturalisation. It decides no part of the answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-36"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "A second citizenship does not lose the Cuban one; not about birth."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-29"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "The documents for a child of non-residents; the requirements are in article 28, which the cell cites."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-31"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "Registration of the children of Cubans on an official mission, who from 2018 answer as any child of a Cuban."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-62"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "Which acquisitions are processed without an application; it changes no answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "The first day of the law, which the cell's notes quote."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "Repeals Decreto-Ley 352 and Decreto 358, which the cell's notes quote."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-6"
+version = "1944-03-03"
+found_by = "author"
+why = "Sends the child of a parent who lost citizenship to two articles of a decree that is not held. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-908-ex63/articulo-4"
+version = "2018-01-01"
+found_by = "author"
+why = "Lets the parents apply for a child under age. I did not list it."
+
+[[mismatches]]
+case = "r666_descent_first_day"
+statement = "r666_both { year := 1992, month := 7, day := 13 } .ordinary = true"
+date = "1992-07-13"
+facts = "family ordinary"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Article 29 c) of the Constitution of 1976 asks that the formalities the law sets be met, and article 3 b) of Decreto 358, repealed only from 1 November 2026, makes the child born abroad a Cuban on settling in Cuba. No text held says whether settling is one of those formalities or a condition the Constitution does not keep. The case picked one reading, and I withdraw it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[mismatches]]
+case = "r666_descent_2010"
+statement = "r666_both { year := 2010, month := 6, day := 15 } .ordinary = true"
+date = "2010-06-15"
+facts = "family ordinary"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Article 29 c) of the Constitution of 1976 asks that the formalities the law sets be met, and article 3 b) of Decreto 358, repealed only from 1 November 2026, makes the child born abroad a Cuban on settling in Cuba. No text held says whether settling is one of those formalities or a condition the Constitution does not keep. The case picked one reading, and I withdraw it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[mismatches]]
+case = "r666_descent_before_decree"
+statement = "r666_both { year := 2017, month := 12, day := 31 } .ordinary = true"
+date = "2017-12-31"
+facts = "family ordinary"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Article 29 c) of the Constitution of 1976 asks that the formalities the law sets be met, and article 3 b) of Decreto 358, repealed only from 1 November 2026, makes the child born abroad a Cuban on settling in Cuba. No text held says whether settling is one of those formalities or a condition the Constitution does not keep. The case picked one reading, and I withdraw it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[mismatches]]
+case = "r666_opposed_before_decree"
+statement = "r666_both { year := 2017, month := 12, day := 31 } .opposed = true"
+date = "2017-12-31"
+facts = "family opposed"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Article 29 c) of the Constitution of 1976 asks that the formalities the law sets be met, and article 3 b) of Decreto 358, repealed only from 1 November 2026, makes the child born abroad a Cuban on settling in Cuba. No text held says whether settling is one of those formalities or a condition the Constitution does not keep. The case picked one reading, and I withdraw it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-3"
+version = "1959-04-24"
+language = "es"
+
+[[mismatches]]
+case = "r666_nonresident_first_day"
+statement = "r666_some { year := 1992, month := 7, day := 13 } .nonresident = true"
+date = "1992-07-13"
+facts = "family nonresident"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Both Constitutions have the law set the requirements for children of foreigners who are not permanent residents, and no text held sets any before Ley 172/2024. Whether such a child was a citizen without them, under article 3 a) of Decreto 358, or had to wait for that law is open. The case picked one reading, and I withdraw it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-29"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r666_nonresident_2019"
+statement = "r666_some { year := 2019, month := 4, day := 10 } .nonresident = true"
+date = "2019-04-10"
+facts = "family nonresident"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Both Constitutions have the law set the requirements for children of foreigners who are not permanent residents, and no text held sets any before Ley 172/2024. Whether such a child was a citizen without them, under article 3 a) of Decreto 358, or had to wait for that law is open. The case picked one reading, and I withdraw it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-34"
+version = "2019-04-10"
+language = "es"
