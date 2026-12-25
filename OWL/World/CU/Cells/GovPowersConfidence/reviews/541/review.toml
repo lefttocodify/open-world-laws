@@ -367,22 +367,22 @@ language = "es"
 case = "r541_day_before_coverage"
 statement = "(cell.standard { year := 1996, month := 12, day := 26 }).1 = \"outside-coverage\""
 reason = "The cell now starts on 13 July 1992, the first day on which the mirror holds the Constitution of 1976. So 26 December 1996 is inside it."
-pull_request = 0
+pull_request = 617
 
 [[superseded]]
 case = "r541_after_gap_1996"
 statement = "(cell.standard { year := 1996, month := 12, day := 27 }).2.value?.map (fun a => (a.motion.isDetermined, a.motion.stops.any (fun b => b.isOpen), a.follows.isDetermined, a.follows.stops.any (fun b => b.isOpen))) = some (false, true, false, true)"
 reason = "The mirror now holds the Constitution of 1976. Its article 75 o) has the Assembly revoke those it elected or designated, so what follows is determined: the Government leaves office. Who may propose stays open."
-pull_request = 0
+pull_request = 617
 
 [[superseded]]
 case = "r541_after_gap_2019"
 statement = "(cell.standard { year := 2019, month := 4, day := 9 }).2.value?.map (fun a => (a.motion.isDetermined, a.motion.stops.any (fun b => b.isOpen), a.follows.isDetermined, a.follows.stops.any (fun b => b.isOpen))) = some (false, true, false, true)"
 reason = "The mirror now holds the Constitution of 1976. Its article 75 o) has the Assembly revoke those it elected or designated, so what follows is determined: the Government leaves office. Who may propose stays open."
-pull_request = 0
+pull_request = 617
 
 [[superseded]]
 case = "r541_after_exceptional_2005"
 statement = "((cell.fire { year := 2005, month := 6, day := 1 } { exceptional := true }).2.value?.map (fun a => (a.motion.stops.any (fun b => b.isHuman), a.follows.stops.any (fun b => b.isHuman))), (cell.standard { year := 2005, month := 6, day := 1 }).2.value?.map (fun a => (a.motion.stops.any (fun b => b.isHuman), a.follows.stops.any (fun b => b.isHuman)))) = (some (true, true), some (false, false))"
 reason = "The mirror now holds the Constitution of 1976, which names no one to propose the revocation of the Government as a whole. So on an ordinary day of 2005 too, who may propose is left to a person, and the case said that nothing was."
-pull_request = 0
+pull_request = 617
