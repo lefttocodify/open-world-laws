@@ -230,34 +230,34 @@ why = "Its letter c) repeals the ban of article 63.1 of Ley 140; the reviewer's 
 case = "r538_dual_2005"
 statement = "r538_dualOpen r538_mid2005 = some true"
 reason = "The Constitution of 1976 is now in the mirror. It has the President of the Consejo de Estado elected from among the deputies, and does not say whether the seat has to be kept, so the point is left to a person and no missing text stops it."
-pull_request = 0
+pull_request = 620
 
 [[superseded]]
 case = "r538_dual_2015"
 statement = "r538_dualOpen r538_mid2015 = some true"
 reason = "The Constitution of 1976 is now in the mirror. It has the Consejo de Estado elected from among the deputies, its First Vice President too, and does not say whether the seat has to be kept, so the point is left to a person and no missing text stops it."
-pull_request = 0
+pull_request = 620
 
 [[superseded]]
 case = "r538_dual_charter"
 statement = "r538_dualOpen r538_charter = some true"
 reason = "The Constitution of 1976, under which the holders had taken both offices, is now in the mirror. It does not say whether they had to stay deputies, so the point is left to a person and no missing text stops it on 10 April 2019."
-pull_request = 0
+pull_request = 620
 
 [[superseded]]
 case = "r538_dual_mid2019"
 statement = "r538_dualOpen r538_mid2019 = some true"
 reason = "The Constitution of 1976, under which the holders had taken both offices, is now in the mirror. It does not say whether they had to stay deputies, so the point is left to a person and no missing text stops it on 1 June 2019."
-pull_request = 0
+pull_request = 620
 
 [[superseded]]
 case = "r538_dual_electoral"
 statement = "r538_dualOpen r538_electoral = some true"
 reason = "The Constitution of 1976, under which the holders had taken both offices, is now in the mirror. It does not say whether they had to stay deputies, so the point is left to a person and no missing text stops it on 13 July 2019."
-pull_request = 0
+pull_request = 620
 
 [[superseded]]
 case = "r538_dual_aug2019"
 statement = "r538_dualOpen r538_aug2019 = some true"
 reason = "The Constitution of 1976, under which the holders had taken both offices, is now in the mirror. It does not say whether they had to stay deputies, so the point is left to a person and no missing text stops it on 1 August 2019."
-pull_request = 0
+pull_request = 620
