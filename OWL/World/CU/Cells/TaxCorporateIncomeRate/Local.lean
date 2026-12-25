@@ -12,9 +12,10 @@ exploited (article 97). Ley 77/1995, on foreign investment, gives a rate to join
 the parties to contracts of international economic association until 27 June 2014 (article 39), and
 lets others grant them more. Ley 118/2014 gives them another rate and years of exemption from the
 next day (article 36), and keeps the benefits of the law before it. The budget laws exonerate some
-cooperatives, and one of them stops the exoneration of new small companies. So the rule turns on the
-company's kind, on whether it exploits natural resources, on whether its years of exemption still
-run, and, for an agricultural cooperative, on its form, its sector and the source of its income.
+cooperatives, and one of them stops the exemption that two resolutions of 2021 gave new small
+companies. So the rule turns on the company's kind, on whether it exploits natural resources, on
+whether its years of exemption still run, and, for an agricultural cooperative, on its form, its
+sector and the source of its income.
 -/
 
 namespace OWL.World.CU.Cells.TaxCorporateIncomeRate
@@ -50,10 +51,18 @@ inductive Kind where
   taxable profit cannot be reliably determined. -/
   | grossIncome
   /-- A new micro, small or medium company or cooperative outside agriculture, or one that comes
-  from the conversion of another business, in the time for which it was exonerated from taxes, as
-  the third special provision of Ley 157/2022 says. The cell reads it only until the end of 2023,
-  since the third special provision of Ley 164/2023 ends the exoneration from 2024. -/
+  from the conversion of another business, in the time for which it was exempt from taxes: from 18
+  September 2021, the first six months of a company, the month in which a cooperative registers as a
+  taxpayer and the next six, or a year for one of new creation, as item Undécimo of Resolución
+  350/2021 and item Vigesimoctavo of Resolución 348/2021 say. In 2023, one constituted before that
+  year, as the third special provision of Ley 157/2022 says. The cell reads it only until the end of
+  2023, since the third special provision of Ley 164/2023 ends the exemption from 2024. -/
   | newSmall
+  /-- A micro, small or medium company in the calendar month in which it formalises its registration
+  in the register of taxpayers, as item Duodécimo of Resolución 306/2023 says for operations from 1
+  January 2024. Until the end of 2022 the cell gives it the answer of `newSmall`, and in 2023 the
+  general rate. -/
+  | registering
   /-- A cooperative outside agriculture, a cooperativa no agropecuaria, as article 106 says. -/
   | workerCoop
   /-- A cooperativa de producción agropecuaria or unidad básica de producción cooperativa, with at
