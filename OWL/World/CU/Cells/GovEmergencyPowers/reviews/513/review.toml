@@ -317,3 +317,9 @@ jurisdiction = "CU"
 provision = "goc-2019-406-ex5/articulo-223"
 version = "2019-04-10"
 language = "es"
+
+[[superseded]]
+case = "r513_disaster_declare_first_day"
+statement = "(cell.fire { year := 2019, month := 4, day := 10 } { situation := .disaster, child := false, foreigner := false }).2.value?.map (·.declare.value?) = some (some [.decision .headOfState])"
+reason = "Article 223 of the Constitution leaves the establishment of a disaster situation to a law that the mirror does not hold, and the Directiva 1 of 2010, not held either, may have asked for a proposal, so whether anyone must propose it, be heard or agree first is a gap. That the President of the Republic declares it still holds."
+pull_request = 700

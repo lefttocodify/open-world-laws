@@ -426,12 +426,12 @@ theorem mobilisation_on_a_day_in_december_2026 :
       some (.undetermined [movement, entry]) := by
   and_intros <;> rfl
 
-/-- The President of the Republic declares a disaster situation. Its length, its extension and its
-rights wait for a law that the text mirror does not hold. -/
+/-- What comes before the President's declaration of a disaster situation, its length, its extension
+and its rights wait for texts that the text mirror does not hold. -/
 theorem disaster_on_the_first_day_of_2019 :
     (cell.fire firstOf2019 relief).1 = "disaster-situation" ∧
     ((cell.fire firstOf2019 relief).2.value?.map (·.declare)) =
-      some (.determined [.decision .headOfState] [c128, c125, c223]) ∧
+      some (.undetermined [disasterSteps]) ∧
     ((cell.fire firstOf2019 relief).2.value?.map (·.lasts)) =
       some (.undetermined [disasterTime]) ∧
     ((cell.fire firstOf2019 relief).2.value?.map (·.renew)) =
@@ -442,12 +442,12 @@ theorem disaster_on_the_first_day_of_2019 :
       some (.undetermined [disasterRights]) := by
   and_intros <;> rfl
 
-/-- The President of the Republic declares a disaster situation. Its length, its extension and its
-rights wait for a law that the text mirror does not hold. -/
+/-- What comes before the President's declaration of a disaster situation, its length, its extension
+and its rights wait for texts that the text mirror does not hold. -/
 theorem disaster_on_the_day_before_law_131 :
     (cell.fire lastBefore131 relief).1 = "disaster-situation" ∧
     ((cell.fire lastBefore131 relief).2.value?.map (·.declare)) =
-      some (.determined [.decision .headOfState] [c128, c125, c223]) ∧
+      some (.undetermined [disasterSteps]) ∧
     ((cell.fire lastBefore131 relief).2.value?.map (·.lasts)) =
       some (.undetermined [disasterTime]) ∧
     ((cell.fire lastBefore131 relief).2.value?.map (·.renew)) =
@@ -458,12 +458,12 @@ theorem disaster_on_the_day_before_law_131 :
       some (.undetermined [disasterRights]) := by
   and_intros <;> rfl
 
-/-- The President of the Republic declares a disaster situation. Its length, its extension and its
-rights wait for a law that the text mirror does not hold. -/
+/-- What comes before the President's declaration of a disaster situation, its length, its extension
+and its rights wait for texts that the text mirror does not hold. -/
 theorem disaster_on_the_first_day_of_law_131 :
     (cell.fire firstOf131 relief).1 = "disaster-situation" ∧
     ((cell.fire firstOf131 relief).2.value?.map (·.declare)) =
-      some (.determined [.decision .headOfState] [c128, c125, n235, c223]) ∧
+      some (.undetermined [disasterSteps]) ∧
     ((cell.fire firstOf131 relief).2.value?.map (·.lasts)) =
       some (.undetermined [disasterTime]) ∧
     ((cell.fire firstOf131 relief).2.value?.map (·.renew)) =
@@ -474,12 +474,12 @@ theorem disaster_on_the_first_day_of_law_131 :
       some (.undetermined [disasterRights]) := by
   and_intros <;> rfl
 
-/-- The President of the Republic declares a disaster situation. Its length, its extension and its
-rights wait for a law that the text mirror does not hold. -/
+/-- What comes before the President's declaration of a disaster situation, its length, its extension
+and its rights wait for texts that the text mirror does not hold. -/
 theorem disaster_on_the_first_day_of_law_136 :
     (cell.fire firstOf136 relief).1 = "disaster-situation" ∧
     ((cell.fire firstOf136 relief).2.value?.map (·.declare)) =
-      some (.determined [.decision .headOfState] [c128, c125, n235, p61, c223]) ∧
+      some (.undetermined [disasterSteps]) ∧
     ((cell.fire firstOf136 relief).2.value?.map (·.lasts)) =
       some (.undetermined [disasterTime]) ∧
     ((cell.fire firstOf136 relief).2.value?.map (·.renew)) =
@@ -490,12 +490,12 @@ theorem disaster_on_the_first_day_of_law_136 :
       some (.undetermined [disasterRights]) := by
   and_intros <;> rfl
 
-/-- The President of the Republic declares a disaster situation. Its length, its extension and its
-rights wait for a law that the text mirror does not hold. -/
+/-- What comes before the President's declaration of a disaster situation, its length, its extension
+and its rights wait for texts that the text mirror does not hold. -/
 theorem disaster_on_the_day_before_the_directive :
     (cell.fire lastBeforeDirective relief).1 = "disaster-situation" ∧
     ((cell.fire lastBeforeDirective relief).2.value?.map (·.declare)) =
-      some (.determined [.decision .headOfState] [c128, c125, n235, p61, c223]) ∧
+      some (.undetermined [disasterSteps]) ∧
     ((cell.fire lastBeforeDirective relief).2.value?.map (·.lasts)) =
       some (.undetermined [disasterTime]) ∧
     ((cell.fire lastBeforeDirective relief).2.value?.map (·.renew)) =
@@ -511,7 +511,7 @@ whether a proposal is needed, and the rest waits for that point and for the text
 theorem disaster_on_the_first_day_of_the_directive :
     (cell.fire firstOfDirective relief).1 = "disaster-situation" ∧
     ((cell.fire firstOfDirective relief).2.value?.map (·.declare)) =
-      some (.undetermined [proposal]) ∧
+      some (.undetermined [proposal, disasterSteps2023]) ∧
     ((cell.fire firstOfDirective relief).2.value?.map (·.lasts)) =
       some (.undetermined [directiveTime, disasterTime2023]) ∧
     ((cell.fire firstOfDirective relief).2.value?.map (·.renew)) =
@@ -538,7 +538,7 @@ theorem the_directive_is_on_disasters_alone :
 theorem disaster_on_the_first_day_of_law_178 :
     (cell.fire firstOf178 relief).1 = "disaster-situation" ∧
     ((cell.fire firstOf178 relief).2.value?.map (·.declare)) =
-      some (.undetermined [proposal]) ∧
+      some (.undetermined [proposal, disasterSteps2023]) ∧
     ((cell.fire firstOf178 relief).2.value?.map (·.lasts)) =
       some (.undetermined [directiveTime, disasterTime2023]) ∧
     ((cell.fire firstOf178 relief).2.value?.map (·.renew)) =
@@ -553,7 +553,7 @@ theorem disaster_on_the_first_day_of_law_178 :
 theorem disaster_on_a_day_in_december_2026 :
     (cell.fire today relief).1 = "disaster-situation" ∧
     ((cell.fire today relief).2.value?.map (·.declare)) =
-      some (.undetermined [proposal]) ∧
+      some (.undetermined [proposal, disasterSteps2023]) ∧
     ((cell.fire today relief).2.value?.map (·.lasts)) =
       some (.undetermined [directiveTime, disasterTime2023]) ∧
     ((cell.fire today relief).2.value?.map (·.renew)) =

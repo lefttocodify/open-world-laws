@@ -335,6 +335,17 @@ def foreigners : Blocker :=
     are those that the law determines for everyone under article 224 of the Constitution, as \
     article 27.1 of the same law puts foreign residents on a par with citizens."
 
+/-- The texts on disaster situations before the Directiva 1/2022, for how one is declared. -/
+def disasterSteps : Blocker :=
+  .gap "the law on the situations of disaster that article 223 of the Constitution calls for, the \
+    Directiva 1 of the President of the Consejo de Defensa Nacional of 8 April 2010, which the \
+    fourth final provision of the Directiva 1/2022 repeals, and the Reglamento del Consejo de \
+    Defensa Nacional, which article 27 of the Ley No. 75 has the Consejo de Estado approve, so \
+    far as each was in force from 10 April 2019 to 18 January 2023, and which the text mirror \
+    does not hold: whether anyone must propose a disaster situation, be heard on it or agree to \
+    it before it is declared. The President of the Republic declares it whatever they say, by \
+    article 128 k) of the Constitution"
+
 /-- The texts on disaster situations before the Directiva 1/2022, for their length. -/
 def disasterTime : Blocker :=
   .gap "the law on the situations of disaster that article 223 of the Constitution calls for, the \
@@ -354,6 +365,16 @@ def disasterRights : Blocker :=
     far as each was in force from 10 April 2019 to 18 January 2023, and which the text mirror \
     does not hold: which rights are regulated differently during a disaster situation, under \
     article 224 of the Constitution"
+
+/-- The law on disaster situations beside the Directiva 1/2022, for how one is declared. -/
+def disasterSteps2023 : Blocker :=
+  .gap "the law on the situations of disaster that article 223 of the Constitution calls for, so \
+    far as it is in force on or after 19 January 2023, and the Reglamento del Consejo de Defensa \
+    Nacional, which article 27 of the Ley No. 75 has the Consejo de Estado approve, so far as it \
+    is in force on those days, and which the text mirror does not hold: whether anyone must \
+    propose a disaster situation, be heard on it or agree to it before it is declared. The \
+    President of the Republic declares it whatever they say, by article 128 k) of the \
+    Constitution"
 
 /-- The law on disaster situations beside the Directiva 1/2022, for their length. -/
 def disasterTime2023 : Blocker :=
@@ -381,8 +402,9 @@ def proposal : Blocker :=
     situation is set up. On one reading the Directiva 1/2022 stands for that law: it repeats the \
     words of article 223 on when the situation may be decreed, and binds all who live in the \
     country. On the other it does not: it is an act of the President of the Consejo de Defensa \
-    Nacional, and not a law of the National Assembly, so the President declares under article 128 \
-    k) with no proposal."
+    Nacional, and not a law of the National Assembly, so the law is still to be found. On the \
+    first reading the proposal comes before the decision. On the second what comes before it is \
+    as that law says."
 
 /-- Whether the Directiva 1/2022 settles how long a disaster situation lasts. -/
 def directiveTime : Blocker :=
@@ -542,7 +564,7 @@ def since2019 : Rule Local Answer :=
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ _ =>
           .determined
-            { declare := .determined [.decision .headOfState] [c128, c125, c223]
+            { declare := .undetermined [disasterSteps]
               lasts := .undetermined [disasterTime]
               renew := .undetermined [disasterTime]
               longest := .undetermined [disasterTime]
@@ -588,7 +610,7 @@ def since131 : Rule Local Answer :=
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ _ =>
           .determined
-            { declare := .determined [.decision .headOfState] [c128, c125, n235, c223]
+            { declare := .undetermined [disasterSteps]
               lasts := .undetermined [disasterTime]
               renew := .undetermined [disasterTime]
               longest := .undetermined [disasterTime]
@@ -638,7 +660,7 @@ def since136 : Rule Local Answer :=
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ _ =>
           .determined
-            { declare := .determined [.decision .headOfState] [c128, c125, n235, p61, c223]
+            { declare := .undetermined [disasterSteps]
               lasts := .undetermined [disasterTime]
               renew := .undetermined [disasterTime]
               longest := .undetermined [disasterTime]
@@ -688,7 +710,7 @@ def sinceDirective : Rule Local Answer :=
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ _ =>
           .determined
-            { declare := .undetermined [proposal]
+            { declare := .undetermined [proposal, disasterSteps2023]
               lasts := .undetermined [directiveTime, disasterTime2023]
               renew := .undetermined [directiveTime, disasterTime2023]
               longest := .undetermined [directiveTime, disasterTime2023]
@@ -738,7 +760,7 @@ def since178 : Rule Local Answer :=
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ l =>
           .determined
-            { declare := .undetermined [proposal]
+            { declare := .undetermined [proposal, disasterSteps2023]
               lasts := .undetermined [directiveTime, disasterTime2023]
               renew := .undetermined [directiveTime, disasterTime2023]
               longest := .undetermined [directiveTime, disasterTime2023]
@@ -802,7 +824,7 @@ def since173 : Rule Local Answer :=
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ l =>
           .determined
-            { declare := .undetermined [proposal]
+            { declare := .undetermined [proposal, disasterSteps2023]
               lasts := .undetermined [directiveTime, disasterTime2023]
               renew := .undetermined [directiveTime, disasterTime2023]
               longest := .undetermined [directiveTime, disasterTime2023]
