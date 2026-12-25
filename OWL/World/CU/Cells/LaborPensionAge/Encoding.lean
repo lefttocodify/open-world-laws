@@ -8,9 +8,14 @@ of service, and five years earlier in Category II, heavy work. The ages rose by 
 earlier law, gradually by year of birth: Decreto 283/2009, its regulation, writes the scale, and who
 already met the earlier requirements keeps them. With twenty years of service the extraordinary
 pension starts at 65 and 60. Before the regulation, from 22 January to 23 April 2009, the law left
-the scale to the Council of Ministers. Three decree-laws give the ages of special schemes: those of
-agricultural cooperatives and of land in usufruct, from 1 October 2012 to 2 December 2024, and that
-of artists, from 7 October 2013. Other norms, which the text mirror does not hold, govern the other
+the scale to the Council of Ministers.
+
+Decree-laws give the ages of the special schemes: the self-employed from 1 October 2010, and from 18
+September 2021 in one scheme with the partners of private companies and of non-agricultural
+cooperatives, which had their own from 11 December 2012; agricultural cooperatives and land in
+usufruct from 1 October 2012, and the basic units of cooperative production from 6 February 2018,
+all three in one scheme of the farming sector from 3 December 2024; artists from 7 October 2013; and
+seafarers from 9 July 2020. Other norms, which the text mirror does not hold, govern the other
 special schemes, the insurance of professionals, the files open in 2009 and the earlier ages of
 heavy work.
 -/
@@ -376,6 +381,235 @@ def seniority : Cite :=
       actividades señaladas en los incisos a) y b); y d) treinta (30) años los actores, pudiendo \
       completar este tiempo con el empleado en las actividades señaladas en los incisos a), b) y \
       c)." }
+
+/-- Decreto-Ley 278/2010, article 1: the special scheme of the self-employed. -/
+def selfWho : Cite :=
+  { source := "CU", provision := "go-2010-exe11-decreto-ley-278/articulo-1"
+    version := "2010-10-01", language := "es"
+    quote := "Se establece un régimen especial de Seguridad Social dirigido a la protección de \
+      los trabajadores por cuenta propia que no son sujetos del régimen general de Seguridad \
+      Social o cualquier otro régimen especial." }
+
+/-- Decreto-Ley 278/2010, article 50: the ordinary pension of the self-employed. -/
+def selfOrdinary : Cite :=
+  { source := "CU", provision := "go-2010-exe11-decreto-ley-278/articulo-50"
+    version := "2010-10-01", language := "es"
+    quote := "Para tener derecho a la pensión ordinaria por edad se requiere: a) tener las \
+      mujeres 60 años de edad y los hombres 65 años; b) acreditar 30 años de contribución" }
+
+/-- Decreto-Ley 278/2010, article 52: the extraordinary pension of the self-employed. -/
+def selfTwenty : Cite :=
+  { source := "CU", provision := "go-2010-exe11-decreto-ley-278/articulo-52"
+    version := "2010-10-01", language := "es"
+    quote := "Para tener derecho a la pensión extraordinaria por edad se requiere: a) tener las \
+      mujeres 62 años de edad y los hombres 67 años; b) acreditar 20 años de contribución" }
+
+/-- Decreto-Ley 306/2012, article 1: the special scheme of non-agricultural cooperatives. -/
+def partnerWho : Cite :=
+  { source := "CU", provision := "go-2012-ex53-decreto-ley-306/articulo-1"
+    version := "2012-12-11", language := "es"
+    quote := "Se establece un régimen especial de seguridad social dirigido a la protección de \
+      los cooperativistas asociados en cooperativas no agropecuarias, en lo adelante \
+      cooperativistas, que no son sujetos del régimen general de seguridad social o cualquier otro \
+      régimen especial." }
+
+/-- Decreto-Ley 306/2012, article 40: the ordinary pension of these members. -/
+def partnerOrdinary : Cite :=
+  { source := "CU", provision := "go-2012-ex53-decreto-ley-306/articulo-40"
+    version := "2012-12-11", language := "es"
+    quote := "Para obtener la pensión ordinaria se requiere: a) Tener la mujer sesenta (60) años \
+      o más de edad y el hombre sesenta y cinco (65) años o más de edad; b) acreditar no menos de \
+      treinta (30) años de servicios" }
+
+/-- Decreto-Ley 306/2012, article 41: the extraordinary pension of these members. -/
+def partnerTwenty : Cite :=
+  { source := "CU", provision := "go-2012-ex53-decreto-ley-306/articulo-41"
+    version := "2012-12-11", language := "es"
+    quote := "Para obtener la pensión extraordinaria se requiere: a) Tener la mujer sesenta (60) \
+      años o más de edad y el hombre sesenta y cinco (65) años o más de edad; b) acreditar no \
+      menos de veinte (20) años de servicios" }
+
+/-- Decreto-Ley 351/2017, article 1: the special scheme of the basic units of production. -/
+def unitWho : Cite :=
+  { source := "CU", provision := "goc-2018-54-ex12/articulo-1"
+    version := "2018-02-06", language := "es"
+    quote := "Se establece un Régimen Especial de Seguridad Social dirigido a la protección de \
+      las personas asociadas en las unidades básicas de producción cooperativa, en lo adelante \
+      cooperativistas." }
+
+/-- Decreto-Ley 351/2017, article 37: the ordinary pension of these members. -/
+def unitOrdinary : Cite :=
+  { source := "CU", provision := "goc-2018-54-ex12/articulo-37"
+    version := "2018-02-06", language := "es"
+    quote := "Para obtener la pensión ordinaria se requiere: a) Tener la mujer sesenta (60) años \
+      o más de edad y el hombre sesenta y cinco (65) años o más de edad; b) acreditar no menos de \
+      treinta (30) años de contribución" }
+
+/-- Decreto-Ley 351/2017, article 38: the extraordinary pension of these members. -/
+def unitTwenty : Cite :=
+  { source := "CU", provision := "goc-2018-54-ex12/articulo-38"
+    version := "2018-02-06", language := "es"
+    quote := "Para obtener la pensión extraordinaria se requiere: a) Tener la mujer sesenta (60) \
+      años o más de edad y el hombre sesenta y cinco (65) años o más de edad; b) acreditar no \
+      menos de veinte (20) años de contribución" }
+
+/-- Decreto-Ley 382/2019, article 1: the special scheme of seafarers. -/
+def seaWho : Cite :=
+  { source := "CU", provision := "goc-2020-480-o48/articulo-1"
+    version := "2020-07-09", language := "es"
+    quote := "Se establece un régimen especial de Seguridad Social dirigido a la protección de la \
+      gente de mar que se encuentran controlados por la empresa Selecmar, mediante un contrato de \
+      prestación de servicios, en lo adelante marinos." }
+
+/-- Decreto-Ley 382/2019, article 50: the ordinary pension of seafarers. -/
+def seaOrdinary : Cite :=
+  { source := "CU", provision := "goc-2020-480-o48/articulo-50"
+    version := "2020-07-09", language := "es"
+    quote := "Para obtener la pensión ordinaria se requiere: a) Tener la mujer sesenta años o más \
+      de edad y el hombre sesenta y cinco años o más de edad; b) acreditar no menos de treinta \
+      años de contribución" }
+
+/-- Decreto-Ley 382/2019, article 51: the extraordinary pension of seafarers. -/
+def seaTwenty : Cite :=
+  { source := "CU", provision := "goc-2020-480-o48/articulo-51"
+    version := "2020-07-09", language := "es"
+    quote := "Para obtener la pensión extraordinaria se requiere: a) Tener la mujer sesenta años \
+      o más de edad y el hombre sesenta y cinco años o más de edad; b) acreditar no menos de \
+      veinte años de contribución" }
+
+/-- Decreto-Ley 5/2020, article 1: the scheme of the basic units of production, anew. -/
+def unit2021Who : Cite :=
+  { source := "CU", provision := "goc-2020-672-o74/articulo-1"
+    version := "2021-04-25", language := "es"
+    quote := "ARTÍCULO 1. Se establece un régimen especial de seguridad social dirigido a la \
+      protección de las personas asociadas en las unidades básicas de producción cooperativa, en \
+      lo adelante cooperativistas." }
+
+/-- Decreto-Ley 5/2020, article 37: the ordinary pension of these members. -/
+def unit2021Ordinary : Cite :=
+  { source := "CU", provision := "goc-2020-672-o74/articulo-37"
+    version := "2021-04-25", language := "es"
+    quote := "Para obtener la pensión ordinaria se requiere: a) Tener la mujer sesenta (60) años \
+      o más de edad y el hombre sesenta y cinco (65) años o más de edad; b) acreditar no menos de \
+      treinta (30) años de contribución" }
+
+/-- Decreto-Ley 5/2020, article 38: the extraordinary pension of these members. -/
+def unit2021Twenty : Cite :=
+  { source := "CU", provision := "goc-2020-672-o74/articulo-38"
+    version := "2021-04-25", language := "es"
+    quote := "Para obtener la pensión extraordinaria se requiere: a) Tener la mujer sesenta (60) \
+      años o más de edad y el hombre sesenta y cinco (65) años o más de edad; b) acreditar no \
+      menos de veinte (20) años de contribución" }
+
+/-- Decreto-Ley 48/2021, article 1: one scheme for the self-employed and private partners. -/
+def private2021Who : Cite :=
+  { source := "CU", provision := "goc-2021-779-o94/articulo-1"
+    version := "2021-09-18", language := "es"
+    quote := "El presente Decreto-Ley tiene como objeto, establecer el régimen especial de \
+      seguridad social para los trabajadores por cuenta propia, los socios de las cooperativas no \
+      agropecuarias y de las micro, pequeñas y medianas empresas privadas, que no son sujetos del \
+      régimen general de seguridad social o cualquier otro régimen especial." }
+
+/-- Decreto-Ley 48/2021, article 31: the ordinary pension of that scheme. -/
+def private2021Ordinary : Cite :=
+  { source := "CU", provision := "goc-2021-779-o94/articulo-31"
+    version := "2021-09-18", language := "es"
+    quote := "Para tener derecho a la pensión ordinaria por edad se requiere: a) Tener la mujer \
+      sesenta (60) años o más de edad y el hombre sesenta y cinco (65) años o más de edad; b) \
+      acreditar no menos de treinta (30) años de servicios" }
+
+/-- Decreto-Ley 48/2021, article 34: the extraordinary pension of that scheme. -/
+def private2021Twenty : Cite :=
+  { source := "CU", provision := "goc-2021-779-o94/articulo-34"
+    version := "2021-09-18", language := "es"
+    quote := "Para tener derecho a la pensión extraordinaria por edad se requiere: a) Tener la \
+      mujer sesenta (60) años de edad o más y el hombre sesenta y cinco (65) años o más; b) \
+      acreditar no menos de veinte (20) años de contribución" }
+
+/-- Decreto-Ley 92/2024, article 1: the scheme that followed, with local development projects. -/
+def privateWho : Cite :=
+  { source := "CU", provision := "goc-2024-444-o78/articulo-1"
+    version := "2024-09-18", language := "es"
+    quote := "El presente Decreto-Ley tiene como objeto establecer el régimen especial de \
+      seguridad social para los trabajadores por cuenta propia, los socios de las cooperativas no \
+      agropecuarias, y de las micro, pequeñas y medianas empresas privadas, así como los titulares \
+      de los proyectos de desarrollo local que no son sujetos del régimen general de seguridad \
+      social o de cualquier otro régimen especial." }
+
+/-- Decreto-Ley 92/2024, article 1, wording of 25 November 2026: larger companies too. -/
+def private2026Who : Cite :=
+  { source := "CU", provision := "goc-2024-444-o78/articulo-1"
+    version := "2026-11-25", language := "es"
+    quote := "El presente Decreto-Ley tiene como objeto establecer el régimen especial de \
+      seguridad social para los trabajadores por cuenta propia, los socios de las cooperativas no \
+      agropecuarias, y de las micro, pequeñas y medianas empresas y empresas privadas con más de \
+      cien (100) trabajadores, y los titulares de los proyectos de desarrollo local." }
+
+/-- Decreto-Ley 92/2024, article 29: the ordinary pension of that scheme. -/
+def privateOrdinary : Cite :=
+  { source := "CU", provision := "goc-2024-444-o78/articulo-29"
+    version := "2024-09-18", language := "es"
+    quote := "Para tener derecho a la pensión ordinaria por edad se requiere: a) Tener la mujer \
+      sesenta años o más de edad, y el hombre sesenta y cinco años o más de edad; b) acreditar no \
+      menos de treinta años de servicios" }
+
+/-- Decreto-Ley 92/2024, article 31: the extraordinary pension of that scheme. -/
+def privateTwenty : Cite :=
+  { source := "CU", provision := "goc-2024-444-o78/articulo-31"
+    version := "2024-09-18", language := "es"
+    quote := "Para tener derecho a la pensión extraordinaria por edad se requiere: a) Tener la \
+      mujer sesenta años de edad o más, y el hombre sesenta y cinco años o más; b) acreditar no \
+      menos de veinte años de contribución" }
+
+/-- Decreto-Ley 80/2023, article 1: the special scheme of the farming and forestry sector. -/
+def farmWho : Cite :=
+  { source := "CU", provision := "goc-2024-341-o49/articulo-1"
+    version := "2024-12-03", language := "es"
+    quote := "El presente Decreto-Ley tiene como objeto establecer un régimen especial de \
+      seguridad social para los productores agropecuarios y forestales, en lo adelante productor \
+      agropecuario, que comprende a: a) Los miembros de las cooperativas de producción \
+      agropecuaria; b) los cooperativistas de las unidades básicas de producción cooperativa; c) \
+      los cooperativistas en beneficio colectivo de las cooperativas de créditos y servicios en \
+      funciones de dirección, producción o de los servicios; d) los propietarios de tierras \
+      asociados o no a cooperativas de créditos y servicios, y familiares que laboran \
+      permanentemente con ellos; e) los usufructuarios de tierras y los familiares que trabajan \
+      permanentemente con ellos, y figuran en el expediente de inscripción del Registro de \
+      Tenencia de la Tierra; f) los productores agropecuarios no poseedores de tierras; y g) los \
+      trabajadores contratados para realizar labores de forma eventual o permanente que están \
+      vinculados directamente a la producción agropecuaria de forma habitual. 2. El presente \
+      Decreto-Ley también es de aplicación al gestor de fuerza de trabajo agropecuaria." }
+
+/-- Decreto-Ley 80/2023, article 14: nine months of contribution count as a year of service. -/
+def farmMonths : Cite :=
+  { source := "CU", provision := "goc-2024-341-o49/articulo-14"
+    version := "2024-12-03", language := "es"
+    quote := "Para la acreditación del tiempo de servicios del productor agropecuario vinculado \
+      directamente a la producción, se dispone un tratamiento diferenciado consistente en \
+      reconocer por cada nueve meses de contribución un año de servicios" }
+
+/-- Decreto-Ley 80/2023, article 34: the ordinary pension of the farming sector. -/
+def farmOrdinary : Cite :=
+  { source := "CU", provision := "goc-2024-341-o49/articulo-34"
+    version := "2024-12-03", language := "es"
+    quote := "Para obtener la pensión por edad ordinaria se requiere: a) Tener las mujeres, \
+      sesenta años o más, y los hombres, sesenta y cinco años o más de edad; b) acreditar no menos \
+      de treinta años de servicios" }
+
+/-- Decreto-Ley 80/2023, article 35: the extraordinary pension of the farming sector. -/
+def farmTwenty : Cite :=
+  { source := "CU", provision := "goc-2024-341-o49/articulo-35"
+    version := "2024-12-03", language := "es"
+    quote := "Para obtener la pensión extraordinaria se requiere: a) Tener las mujeres, sesenta \
+      años o más, y los hombres, sesenta y cinco años o más de edad; b) acreditar no menos de \
+      veinte años de servicios" }
+
+/-- Decreto-Ley 80/2023, third transitional provision: the files open on its first day. -/
+def farmFiles : Cite :=
+  { source := "CU", provision := "goc-2024-341-o49/disposicion-transitoria-tercera"
+    version := "2024-12-03", language := "es"
+    quote := "TERCERA: Los expedientes de pensión que se encuentran en trámites al momento de \
+      entrar en vigor el presente Decreto-Ley, se rigen por las disposiciones normativas por las \
+      que se iniciaron." }
 
 /-- Women in Category I with a career from 30 or before, by date of birth. -/
 def women : Cohorts :=
@@ -822,15 +1056,84 @@ def insurance : Blocker :=
     provision of Ley 105/2008 keeps in force, and which the text mirror does not hold: the age of \
     the old-age pension of the professionals and others they insure"
 
-/-- The legislation of the other special schemes. -/
+/-- The legislation of the special schemes that the mirror does not hold. -/
 def ownSchemes : Blocker :=
-  .gap "the specific legislation of each special scheme of social security under Ley 105/2008 \
-    other than those of agricultural cooperatives, holders of land in usufruct, and creators and \
-    artists, which the text mirror does not hold: those of the military, the combatants of the \
-    Ministry of the Interior and the self-employed, that of the members of the Unidades Básicas de \
-    Producción Cooperativa, the Decreto-Ley 5 of 2020, and those that only article 3.3 names, from \
-    25 November 2026, such as seafarers, athletes and members of private companies. The age of the \
-    pension in each"
+  .gap "the specific legislation of these special schemes of social security under Ley 105/2008, \
+    which the text mirror does not hold: that of the military and of the combatants of the \
+    Ministry of the Interior, on every day; that of athletes, whom article 3.3 names from 25 \
+    November 2026; the Decreto-Ley 57 of 2021, on creators in social communication, \
+    GOC-2021-1123-EX103, published on 10 December 2021; the Decreto-Ley 73 of 2023, on Cubans who \
+    represent foreign companies, GOC-2023-733-O79, in force from its publication on 17 August \
+    2023; and the Decreto-Ley 85 of 2024, on workers who contract individually to work abroad, \
+    GOC-2025-569-EX89, in force from its publication on 16 December 2025. The age of the pension \
+    in each, and the norms on the same persons before those days"
+
+/-- The self-employed before Decreto-Ley 278/2010. -/
+def selfBefore : Blocker :=
+  .gap "the specific legislation that article 5, item f), of Ley 105/2008 names for the \
+    self-employed, before Decreto-Ley 278/2010, if there was any, which the text mirror does not \
+    hold: the ages of the pension until 30 September 2010"
+
+/-- The members of non-agricultural cooperatives before Decreto-Ley 306/2012. -/
+def partnerBefore : Blocker :=
+  .gap "the norms on the social security of the members of non-agricultural cooperatives before \
+    Decreto-Ley 306/2012, if there were any, which the text mirror does not hold: the ages of the \
+    pension until 10 December 2012"
+
+/-- The partners of private companies before Decreto-Ley 48/2021. -/
+def companyBefore : Blocker :=
+  .gap "the norms on the social security of the partners of private companies before Decreto-Ley \
+    48/2021, if there were any, which the text mirror does not hold: the ages of the pension until \
+    17 September 2021"
+
+/-- The partners of larger private companies before 25 November 2026. -/
+def largeBefore : Blocker :=
+  .gap "the norms on the social security of the partners of private companies with more than one \
+    hundred workers before the wording that article 1 of Decreto-Ley 92/2024 has from 25 November \
+    2026, if there were any, which the text mirror does not hold: the ages of the pension until 24 \
+    November 2026"
+
+/-- The holders of local development projects before Decreto-Ley 92/2024. -/
+def projectBefore : Blocker :=
+  .gap "the Decreto-Ley 65 of 19 September 2022, on the social security of the holders of local \
+    development projects, GOC-2022-961-O103, which the second final provision of Decreto-Ley \
+    92/2024 repealed, and any norm on them before it, which the text mirror does not hold: the \
+    ages of the pension until 17 September 2024"
+
+/-- The seafarers before Decreto-Ley 382/2019. -/
+def seaBefore : Blocker :=
+  .gap "the norms on the social security of the seafarers whom the company Selecmar contracts to \
+    foreign shipowners, before Decreto-Ley 382/2019, if there were any, which the text mirror does \
+    not hold: the ages of the pension until 8 July 2020"
+
+/-- The members of the basic units of production before Decreto-Ley 351/2017. -/
+def unitBefore : Blocker :=
+  .gap "the Resolución No. 10 of 28 September 1998 of the Minister of Labour and Social Security, \
+    which adapted the general scheme to the members of the Unidades Básicas de Producción \
+    Cooperativa, which the third final provision of Decreto-Ley 351/2017 repealed, and which the \
+    text mirror does not hold: whether it changed the ages of the pension, until 5 February 2018"
+
+/-- The other farming producers before Decreto-Ley 80/2023. -/
+def producerBefore : Blocker :=
+  .gap "the norms on the social security of owners of land, producers without land, managers of \
+    farm labour and members of credit and services cooperatives in collective tasks, before \
+    Decreto-Ley 80/2023, if there were any, which the text mirror does not hold: the ages of the \
+    pension until 2 December 2024"
+
+/-- The earlier rules under which an open file goes on. -/
+def fileScheme : Blocker :=
+  .fact "the rules under which the pension file that was open on 3 December 2024 was begun: those \
+    of Decreto-Ley 297/2012, of Decreto-Ley 298/2012 or of Decreto-Ley 5/2020. The ages under each \
+    are the answer of this cell on 2 December 2024 for the member of a cooperative, the holder of \
+    land or the member of a basic unit of production"
+
+/-- Which contributions count at nine months a year in the farming sector. -/
+def farmCount : Blocker :=
+  .human farmMonths "por cada nueve meses de contribución un año de servicios"
+    "Article 14 of Decreto-Ley 80/2023 does not say whether it reaches contributions paid before \
+    the decree-law, in force from 3 December 2024. Either every nine months of the career count as \
+    a year, and twenty years of service take fifteen, or only those paid from that day do, and \
+    they take longer, up to twenty. The answer is given where both readings agree."
 
 /-- The scheme of the cooperatives before Decreto-Ley 297/2012. -/
 def coopBefore : Blocker :=
@@ -844,13 +1147,6 @@ def landBefore : Blocker :=
     usufruct to grow tobacco, coffee and cocoa, which the seventh final provision of Decreto-Ley \
     298/2012 repealed, and which the text mirror does not hold: the ages of the pension until 30 \
     September 2012, and whether it reached the holders of land for other crops"
-
-/-- The scheme of the farming sector since 3 December 2024. -/
-def farmScheme : Blocker :=
-  .gap "the Decreto-Ley 80 of 27 November 2023, on the special scheme of social security of the \
-    farming and forestry sector, which repealed the Decretos-Leyes 297 and 298 of 2012 from 3 \
-    December 2024, and which the text mirror does not hold: the ages of the pension of members of \
-    cooperatives and holders of land in usufruct from that day"
 
 /-- The norms on artists before Decreto-Ley 312/2013. -/
 def artistsBefore : Blocker :=
@@ -1018,6 +1314,184 @@ def reachSeniority : Nat → Outcome Age :=
     else if n == 73 then .determined { years := 73 } [artists, seniority]
     else if n == 74 then .determined { years := 74 } [artists, seniority]
     else if n == 75 then .determined { years := 75 } [artists, seniority]
+    else .undetermined [unwritten]
+
+/-- The same for a member of a non-agricultural cooperative. -/
+def reachPartner : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [partnerTwenty]
+    else if n == 62 then .determined { years := 62 } [partnerTwenty]
+    else if n == 63 then .determined { years := 63 } [partnerTwenty]
+    else if n == 64 then .determined { years := 64 } [partnerTwenty]
+    else if n == 65 then .determined { years := 65 } [partnerTwenty]
+    else if n == 66 then .determined { years := 66 } [partnerTwenty]
+    else if n == 67 then .determined { years := 67 } [partnerTwenty]
+    else if n == 68 then .determined { years := 68 } [partnerTwenty]
+    else if n == 69 then .determined { years := 69 } [partnerTwenty]
+    else if n == 70 then .determined { years := 70 } [partnerTwenty]
+    else if n == 71 then .determined { years := 71 } [partnerTwenty]
+    else if n == 72 then .determined { years := 72 } [partnerTwenty]
+    else if n == 73 then .determined { years := 73 } [partnerTwenty]
+    else if n == 74 then .determined { years := 74 } [partnerTwenty]
+    else if n == 75 then .determined { years := 75 } [partnerTwenty]
+    else .undetermined [unwritten]
+
+/-- The same for a member of a basic unit of production, under Decreto-Ley 351/2017. -/
+def reachUnit : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [unitTwenty]
+    else if n == 62 then .determined { years := 62 } [unitTwenty]
+    else if n == 63 then .determined { years := 63 } [unitTwenty]
+    else if n == 64 then .determined { years := 64 } [unitTwenty]
+    else if n == 65 then .determined { years := 65 } [unitTwenty]
+    else if n == 66 then .determined { years := 66 } [unitTwenty]
+    else if n == 67 then .determined { years := 67 } [unitTwenty]
+    else if n == 68 then .determined { years := 68 } [unitTwenty]
+    else if n == 69 then .determined { years := 69 } [unitTwenty]
+    else if n == 70 then .determined { years := 70 } [unitTwenty]
+    else if n == 71 then .determined { years := 71 } [unitTwenty]
+    else if n == 72 then .determined { years := 72 } [unitTwenty]
+    else if n == 73 then .determined { years := 73 } [unitTwenty]
+    else if n == 74 then .determined { years := 74 } [unitTwenty]
+    else if n == 75 then .determined { years := 75 } [unitTwenty]
+    else .undetermined [unwritten]
+
+/-- The same for a member of a basic unit of production, under Decreto-Ley 5/2020. -/
+def reachUnit2021 : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [unit2021Twenty]
+    else if n == 62 then .determined { years := 62 } [unit2021Twenty]
+    else if n == 63 then .determined { years := 63 } [unit2021Twenty]
+    else if n == 64 then .determined { years := 64 } [unit2021Twenty]
+    else if n == 65 then .determined { years := 65 } [unit2021Twenty]
+    else if n == 66 then .determined { years := 66 } [unit2021Twenty]
+    else if n == 67 then .determined { years := 67 } [unit2021Twenty]
+    else if n == 68 then .determined { years := 68 } [unit2021Twenty]
+    else if n == 69 then .determined { years := 69 } [unit2021Twenty]
+    else if n == 70 then .determined { years := 70 } [unit2021Twenty]
+    else if n == 71 then .determined { years := 71 } [unit2021Twenty]
+    else if n == 72 then .determined { years := 72 } [unit2021Twenty]
+    else if n == 73 then .determined { years := 73 } [unit2021Twenty]
+    else if n == 74 then .determined { years := 74 } [unit2021Twenty]
+    else if n == 75 then .determined { years := 75 } [unit2021Twenty]
+    else .undetermined [unwritten]
+
+/-- The same for a seafarer. -/
+def reachSea : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [seaTwenty]
+    else if n == 62 then .determined { years := 62 } [seaTwenty]
+    else if n == 63 then .determined { years := 63 } [seaTwenty]
+    else if n == 64 then .determined { years := 64 } [seaTwenty]
+    else if n == 65 then .determined { years := 65 } [seaTwenty]
+    else if n == 66 then .determined { years := 66 } [seaTwenty]
+    else if n == 67 then .determined { years := 67 } [seaTwenty]
+    else if n == 68 then .determined { years := 68 } [seaTwenty]
+    else if n == 69 then .determined { years := 69 } [seaTwenty]
+    else if n == 70 then .determined { years := 70 } [seaTwenty]
+    else if n == 71 then .determined { years := 71 } [seaTwenty]
+    else if n == 72 then .determined { years := 72 } [seaTwenty]
+    else if n == 73 then .determined { years := 73 } [seaTwenty]
+    else if n == 74 then .determined { years := 74 } [seaTwenty]
+    else if n == 75 then .determined { years := 75 } [seaTwenty]
+    else .undetermined [unwritten]
+
+/-- The same for the private sector, under Decreto-Ley 48/2021. -/
+def reachPrivate2021 : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [private2021Twenty]
+    else if n == 62 then .determined { years := 62 } [private2021Twenty]
+    else if n == 63 then .determined { years := 63 } [private2021Twenty]
+    else if n == 64 then .determined { years := 64 } [private2021Twenty]
+    else if n == 65 then .determined { years := 65 } [private2021Twenty]
+    else if n == 66 then .determined { years := 66 } [private2021Twenty]
+    else if n == 67 then .determined { years := 67 } [private2021Twenty]
+    else if n == 68 then .determined { years := 68 } [private2021Twenty]
+    else if n == 69 then .determined { years := 69 } [private2021Twenty]
+    else if n == 70 then .determined { years := 70 } [private2021Twenty]
+    else if n == 71 then .determined { years := 71 } [private2021Twenty]
+    else if n == 72 then .determined { years := 72 } [private2021Twenty]
+    else if n == 73 then .determined { years := 73 } [private2021Twenty]
+    else if n == 74 then .determined { years := 74 } [private2021Twenty]
+    else if n == 75 then .determined { years := 75 } [private2021Twenty]
+    else .undetermined [unwritten]
+
+/-- The same for the private sector, under Decreto-Ley 92/2024. -/
+def reachPrivate : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [privateTwenty]
+    else if n == 62 then .determined { years := 62 } [privateTwenty]
+    else if n == 63 then .determined { years := 63 } [privateTwenty]
+    else if n == 64 then .determined { years := 64 } [privateTwenty]
+    else if n == 65 then .determined { years := 65 } [privateTwenty]
+    else if n == 66 then .determined { years := 66 } [privateTwenty]
+    else if n == 67 then .determined { years := 67 } [privateTwenty]
+    else if n == 68 then .determined { years := 68 } [privateTwenty]
+    else if n == 69 then .determined { years := 69 } [privateTwenty]
+    else if n == 70 then .determined { years := 70 } [privateTwenty]
+    else if n == 71 then .determined { years := 71 } [privateTwenty]
+    else if n == 72 then .determined { years := 72 } [privateTwenty]
+    else if n == 73 then .determined { years := 73 } [privateTwenty]
+    else if n == 74 then .determined { years := 74 } [privateTwenty]
+    else if n == 75 then .determined { years := 75 } [privateTwenty]
+    else .undetermined [unwritten]
+
+/-- The same for the farming sector. -/
+def reachFarm : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [farmTwenty]
+    else if n == 62 then .determined { years := 62 } [farmTwenty]
+    else if n == 63 then .determined { years := 63 } [farmTwenty]
+    else if n == 64 then .determined { years := 64 } [farmTwenty]
+    else if n == 65 then .determined { years := 65 } [farmTwenty]
+    else if n == 66 then .determined { years := 66 } [farmTwenty]
+    else if n == 67 then .determined { years := 67 } [farmTwenty]
+    else if n == 68 then .determined { years := 68 } [farmTwenty]
+    else if n == 69 then .determined { years := 69 } [farmTwenty]
+    else if n == 70 then .determined { years := 70 } [farmTwenty]
+    else if n == 71 then .determined { years := 71 } [farmTwenty]
+    else if n == 72 then .determined { years := 72 } [farmTwenty]
+    else if n == 73 then .determined { years := 73 } [farmTwenty]
+    else if n == 74 then .determined { years := 74 } [farmTwenty]
+    else if n == 75 then .determined { years := 75 } [farmTwenty]
+    else .undetermined [unwritten]
+
+/-- The same for the farming sector, where nine months count as a year. -/
+def reachField : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [farmTwenty, farmMonths]
+    else if n == 62 then .determined { years := 62 } [farmTwenty, farmMonths]
+    else if n == 63 then .determined { years := 63 } [farmTwenty, farmMonths]
+    else if n == 64 then .determined { years := 64 } [farmTwenty, farmMonths]
+    else if n == 65 then .determined { years := 65 } [farmTwenty, farmMonths]
+    else if n == 66 then .determined { years := 66 } [farmTwenty, farmMonths]
+    else if n == 67 then .determined { years := 67 } [farmTwenty, farmMonths]
+    else if n == 68 then .determined { years := 68 } [farmTwenty, farmMonths]
+    else if n == 69 then .determined { years := 69 } [farmTwenty, farmMonths]
+    else if n == 70 then .determined { years := 70 } [farmTwenty, farmMonths]
+    else if n == 71 then .determined { years := 71 } [farmTwenty, farmMonths]
+    else if n == 72 then .determined { years := 72 } [farmTwenty, farmMonths]
+    else if n == 73 then .determined { years := 73 } [farmTwenty, farmMonths]
+    else if n == 74 then .determined { years := 74 } [farmTwenty, farmMonths]
+    else if n == 75 then .determined { years := 75 } [farmTwenty, farmMonths]
+    else .undetermined [unwritten]
+
+/-- The same for the self-employed, after 62 or 67. -/
+def reachSelf : Nat → Outcome Age :=
+  fun n =>
+    if n == 63 then .determined { years := 63 } [selfTwenty]
+    else if n == 64 then .determined { years := 64 } [selfTwenty]
+    else if n == 65 then .determined { years := 65 } [selfTwenty]
+    else if n == 66 then .determined { years := 66 } [selfTwenty]
+    else if n == 67 then .determined { years := 67 } [selfTwenty]
+    else if n == 68 then .determined { years := 68 } [selfTwenty]
+    else if n == 69 then .determined { years := 69 } [selfTwenty]
+    else if n == 70 then .determined { years := 70 } [selfTwenty]
+    else if n == 71 then .determined { years := 71 } [selfTwenty]
+    else if n == 72 then .determined { years := 72 } [selfTwenty]
+    else if n == 73 then .determined { years := 73 } [selfTwenty]
+    else if n == 74 then .determined { years := 74 } [selfTwenty]
+    else if n == 75 then .determined { years := 75 } [selfTwenty]
     else .undetermined [unwritten]
 
 /-- Women in Category II: the age at which the whole years of the scale are reached. -/
@@ -1243,6 +1717,152 @@ def menArtist : Local → Outcome Age :=
     if l.careerStart < 36 then .determined { years := 65 } [artistOrdinary]
     else if l.careerStart < 46 then .determined { years := 65 } [artistTwenty]
     else reachArtist (l.careerStart + 20)
+
+/-- The woman's age as self-employed, by the start of the career. -/
+def womenSelf : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [selfOrdinary]
+    else if l.careerStart == 31 then .determined { years := 61 } [selfOrdinary]
+    else if l.careerStart < 43 then .determined { years := 62 } [selfTwenty]
+    else reachSelf (l.careerStart + 20)
+
+/-- The woman's age in a non-agricultural cooperative. -/
+def womenPartner : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [partnerOrdinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [partnerTwenty]
+    else reachPartner (l.careerStart + 20)
+
+/-- The woman's age in a basic unit of production, under Decreto-Ley 351/2017. -/
+def womenUnit : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [unitOrdinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [unitTwenty]
+    else reachUnit (l.careerStart + 20)
+
+/-- The woman's age in a basic unit of production, under Decreto-Ley 5/2020. -/
+def womenUnit2021 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [unit2021Ordinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [unit2021Twenty]
+    else reachUnit2021 (l.careerStart + 20)
+
+/-- The woman's age as a seafarer. -/
+def womenSea : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [seaOrdinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [seaTwenty]
+    else reachSea (l.careerStart + 20)
+
+/-- The woman's age in the private sector, under Decreto-Ley 48/2021. -/
+def womenPrivate2021 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [private2021Ordinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [private2021Twenty]
+    else reachPrivate2021 (l.careerStart + 20)
+
+/-- The woman's age in the private sector, under Decreto-Ley 92/2024. -/
+def womenPrivate : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [privateOrdinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [privateTwenty]
+    else reachPrivate (l.careerStart + 20)
+
+/-- The man's age as self-employed, by the start of the career. -/
+def menSelf : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [selfOrdinary]
+    else if l.careerStart == 36 then .determined { years := 66 } [selfOrdinary]
+    else if l.careerStart < 48 then .determined { years := 67 } [selfTwenty]
+    else reachSelf (l.careerStart + 20)
+
+/-- The man's age in a non-agricultural cooperative. -/
+def menPartner : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [partnerOrdinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [partnerTwenty]
+    else reachPartner (l.careerStart + 20)
+
+/-- The man's age in a basic unit of production, under Decreto-Ley 351/2017. -/
+def menUnit : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [unitOrdinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [unitTwenty]
+    else reachUnit (l.careerStart + 20)
+
+/-- The man's age in a basic unit of production, under Decreto-Ley 5/2020. -/
+def menUnit2021 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [unit2021Ordinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [unit2021Twenty]
+    else reachUnit2021 (l.careerStart + 20)
+
+/-- The man's age as a seafarer. -/
+def menSea : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [seaOrdinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [seaTwenty]
+    else reachSea (l.careerStart + 20)
+
+/-- The man's age in the private sector, under Decreto-Ley 48/2021. -/
+def menPrivate2021 : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [private2021Ordinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [private2021Twenty]
+    else reachPrivate2021 (l.careerStart + 20)
+
+/-- The man's age in the private sector, under Decreto-Ley 92/2024. -/
+def menPrivate : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [privateOrdinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [privateTwenty]
+    else reachPrivate (l.careerStart + 20)
+
+/-- Whether the whole career runs from 3 December 2024, the first day of Decreto-Ley 80/2023. -/
+def newCareer : Local → Bool :=
+  fun l =>
+    2024 < l.born.year + l.careerStart ||
+      l.born.year + l.careerStart == 2024 && l.born.month == 12 && 2 < l.born.day
+
+/-- Whether a woman with a career from 41 to 45 has twenty years of service at 60 even if nine
+months count as a year only from 3 December 2024. -/
+def womenField : Local → Bool :=
+  fun l =>
+    l.careerStart == 41 && !(l.born.le { year := 1967, month := 12, day := 2 }) ||
+      l.careerStart == 42 && !(l.born.le { year := 1970, month := 12, day := 2 }) ||
+      l.careerStart == 43 && !(l.born.le { year := 1973, month := 12, day := 2 }) ||
+      l.careerStart == 44 && !(l.born.le { year := 1976, month := 12, day := 2 }) ||
+      l.careerStart == 45 && !(l.born.le { year := 1979, month := 12, day := 2 })
+
+/-- The woman's age in the farming sector, by the start of the career. -/
+def womenFarm : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [farmOrdinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [farmTwenty]
+    else if !l.fieldwork then reachFarm (l.careerStart + 20)
+    else if womenField l then .determined { years := 60 } [farmTwenty, farmMonths]
+    else if 45 < l.careerStart && newCareer l then reachField (l.careerStart + 15)
+    else .undetermined [farmCount]
+
+/-- Whether a man with a career from 46 to 50 has twenty years of service at 65 even if nine
+months count as a year only from 3 December 2024. -/
+def menField : Local → Bool :=
+  fun l =>
+    l.careerStart == 46 && !(l.born.le { year := 1962, month := 12, day := 2 }) ||
+      l.careerStart == 47 && !(l.born.le { year := 1965, month := 12, day := 2 }) ||
+      l.careerStart == 48 && !(l.born.le { year := 1968, month := 12, day := 2 }) ||
+      l.careerStart == 49 && !(l.born.le { year := 1971, month := 12, day := 2 }) ||
+      l.careerStart == 50 && !(l.born.le { year := 1974, month := 12, day := 2 })
+
+/-- The man's age in the farming sector, by the start of the career. -/
+def menFarm : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [farmOrdinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [farmTwenty]
+    else if !l.fieldwork then reachFarm (l.careerStart + 20)
+    else if menField l then .determined { years := 65 } [farmTwenty, farmMonths]
+    else if 50 < l.careerStart && newCareer l then reachField (l.careerStart + 15)
+    else .undetermined [farmCount]
 
 /-- The years of service that the pension by seniority asks for the work: article 78. -/
 def seniorYears : Local → Nat :=
@@ -1479,8 +2099,8 @@ def heavyLate2009 : Exception Local Answer :=
 /-- Until 24 November 2026: the special schemes. -/
 def special2009 : Exception Local Answer :=
   { name := "special-scheme"
-    summary := "A person whom another special scheme protects, set up by legislation of its own, \
-      such as the military or the self-employed."
+    summary := "A person whom a special scheme protects whose legislation the text mirror does \
+      not hold, such as the military or athletes."
     basis := [schemes2009]
     applies := fun _ l => l.standing == .specialScheme
     outcome := fun _ _ => .undetermined [ownSchemes] }
@@ -1488,8 +2108,8 @@ def special2009 : Exception Local Answer :=
 /-- From 25 November 2026: the special schemes. -/
 def special2026 : Exception Local Answer :=
   { name := "special-scheme"
-    summary := "A person whom another special scheme protects, set up by legislation of its own, \
-      such as the military or the self-employed."
+    summary := "A person whom a special scheme protects whose legislation the text mirror does \
+      not hold, such as the military or athletes."
     basis := [schemes2026]
     applies := fun _ l => l.standing == .specialScheme
     outcome := fun _ _ => .undetermined [ownSchemes] }
@@ -1519,26 +2139,6 @@ def coopMember : Exception Local Answer :=
         [coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears, coopFounder, womenScale,
          menScale, yearsScale] }
 
-/-- From 3 December 2024: the members of cooperatives. -/
-def coopFarm : Exception Local Answer :=
-  { name := "cooperative-member"
-    summary := "A member of an agricultural cooperative, a Cooperativa de Producción \
-      Agropecuaria."
-    basis := [schemes2009]
-    applies := fun _ l =>
-      (l.standing == .cooperativeMember || l.standing == .cooperativeFounder)
-    outcome := fun _ _ => .undetermined [farmScheme] }
-
-/-- From 25 November 2026: the members of cooperatives. -/
-def coopFarm2026 : Exception Local Answer :=
-  { name := "cooperative-member"
-    summary := "A member of an agricultural cooperative, a Cooperativa de Producción \
-      Agropecuaria."
-    basis := [schemes2026]
-    applies := fun _ l =>
-      (l.standing == .cooperativeMember || l.standing == .cooperativeFounder)
-    outcome := fun _ _ => .undetermined [farmScheme] }
-
 /-- Until 30 September 2012: the holders of land in usufruct. -/
 def landFirst : Exception Local Answer :=
   { name := "land-in-usufruct"
@@ -1561,26 +2161,6 @@ def landUser : Exception Local Answer :=
     outcome := fun _ l =>
       .determined { women := womenLand l, men := menLand l }
         [landOrdinary, landTwenty] }
-
-/-- From 3 December 2024: the holders of land in usufruct. -/
-def landFarm : Exception Local Answer :=
-  { name := "land-in-usufruct"
-    summary := "A holder of land in usufruct, or a relative who works it and is entered with the \
-      holder."
-    basis := [schemes2009]
-    applies := fun _ l =>
-      l.standing == .landHolder
-    outcome := fun _ _ => .undetermined [farmScheme] }
-
-/-- From 25 November 2026: the holders of land in usufruct. -/
-def landFarm2026 : Exception Local Answer :=
-  { name := "land-in-usufruct"
-    summary := "A holder of land in usufruct, or a relative who works it and is entered with the \
-      holder."
-    basis := [schemes2026]
-    applies := fun _ l =>
-      l.standing == .landHolder
-    outcome := fun _ _ => .undetermined [farmScheme] }
 
 /-- Until 6 October 2013: the creators and artists of a special scheme. -/
 def artistFirst : Exception Local Answer :=
@@ -1631,6 +2211,223 @@ def artistSeniority : Exception Local Answer :=
       .determined { women := womenSenior l, men := menSenior l }
         [artists, seniority, artistOrdinary, artistTwenty, ordinary, extraordinary, womenScale,
          menScale, yearsScale] }
+
+/-- Until 30 September 2010: the self-employed. -/
+def selfFirst : Exception Local Answer :=
+  { name := "self-employed"
+    summary := "A self-employed worker, a trabajador por cuenta propia."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .selfEmployed
+    outcome := fun _ _ => .undetermined [selfBefore] }
+
+/-- From 1 October 2010 to 17 September 2021: the self-employed. -/
+def selfScheme : Exception Local Answer :=
+  { name := "self-employed"
+    summary := "A self-employed worker, a trabajador por cuenta propia."
+    basis :=
+      [selfWho, selfOrdinary, selfTwenty]
+    applies := fun _ l =>
+      l.standing == .selfEmployed
+    outcome := fun _ l =>
+      .determined { women := womenSelf l, men := menSelf l }
+        [selfWho, selfOrdinary, selfTwenty] }
+
+/-- Until 10 December 2012: the members of non-agricultural cooperatives. -/
+def partnerFirst : Exception Local Answer :=
+  { name := "non-farm-cooperative"
+    summary := "A member of a non-agricultural cooperative."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .cooperativePartner
+    outcome := fun _ _ => .undetermined [partnerBefore] }
+
+/-- From 11 December 2012 to 17 September 2021: the members of non-agricultural cooperatives. -/
+def partnerScheme : Exception Local Answer :=
+  { name := "non-farm-cooperative"
+    summary := "A member of a non-agricultural cooperative."
+    basis :=
+      [partnerWho, partnerOrdinary, partnerTwenty]
+    applies := fun _ l =>
+      l.standing == .cooperativePartner
+    outcome := fun _ l =>
+      .determined { women := womenPartner l, men := menPartner l }
+        [partnerWho, partnerOrdinary, partnerTwenty] }
+
+/-- Until 17 September 2021: the partners of private companies. -/
+def companyFirst : Exception Local Answer :=
+  { name := "company-partner"
+    summary := "A partner of a private company."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      (l.standing == .companyPartner || l.standing == .largePartner)
+    outcome := fun _ l =>
+      if l.standing == .largePartner then .undetermined [largeBefore]
+      else .undetermined [companyBefore] }
+
+/-- From 18 September 2021 to 24 November 2026: the partners of larger private companies. -/
+def largeFirst : Exception Local Answer :=
+  { name := "company-partner"
+    summary := "A partner of a private company with more than one hundred workers."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .largePartner
+    outcome := fun _ _ => .undetermined [largeBefore] }
+
+/-- Until 17 September 2024: the holders of local development projects. -/
+def projectFirst : Exception Local Answer :=
+  { name := "local-project"
+    summary := "The holder of a local development project."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .projectHolder
+    outcome := fun _ _ => .undetermined [projectBefore] }
+
+/-- From 18 September 2021 to 17 September 2024: the private sector, in one scheme. -/
+def private2021 : Exception Local Answer :=
+  { name := "private-sector"
+    summary := "A self-employed worker, a member of a non-agricultural cooperative or a partner \
+      of a private micro, small or medium-sized company."
+    basis :=
+      [private2021Who, private2021Ordinary, private2021Twenty]
+    applies := fun _ l =>
+      (l.standing == .selfEmployed || l.standing == .cooperativePartner ||
+        l.standing == .companyPartner)
+    outcome := fun _ l =>
+      .determined { women := womenPrivate2021 l, men := menPrivate2021 l }
+        [private2021Who, private2021Ordinary, private2021Twenty] }
+
+/-- From 18 September 2024 to 24 November 2026: the private sector, in one scheme. -/
+def private2024 : Exception Local Answer :=
+  { name := "private-sector"
+    summary := "A self-employed worker, a member of a non-agricultural cooperative or a partner \
+      of a private micro, small or medium-sized company, or the holder of a local development \
+      project."
+    basis :=
+      [privateWho, privateOrdinary, privateTwenty]
+    applies := fun _ l =>
+      (l.standing == .selfEmployed || l.standing == .cooperativePartner ||
+        l.standing == .companyPartner || l.standing == .projectHolder)
+    outcome := fun _ l =>
+      .determined { women := womenPrivate l, men := menPrivate l }
+        [privateWho, privateOrdinary, privateTwenty] }
+
+/-- From 25 November 2026: the private sector, in one scheme. -/
+def private2026 : Exception Local Answer :=
+  { name := "private-sector"
+    summary := "A self-employed worker, a member of a non-agricultural cooperative, a partner of \
+      a private company, or the holder of a local development project."
+    basis :=
+      [private2026Who, privateOrdinary, privateTwenty]
+    applies := fun _ l =>
+      (l.standing == .selfEmployed || l.standing == .cooperativePartner ||
+        l.standing == .companyPartner || l.standing == .largePartner ||
+        l.standing == .projectHolder)
+    outcome := fun _ l =>
+      .determined { women := womenPrivate l, men := menPrivate l }
+        [private2026Who, privateOrdinary, privateTwenty] }
+
+/-- Until 8 July 2020: the seafarers. -/
+def seaFirst : Exception Local Answer :=
+  { name := "seafarer"
+    summary := "A seafarer whom the company Selecmar contracts out, in the special scheme of \
+      seafarers."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .seafarer
+    outcome := fun _ _ => .undetermined [seaBefore] }
+
+/-- From 9 July 2020: the seafarers. -/
+def seaScheme : Exception Local Answer :=
+  { name := "seafarer"
+    summary := "A seafarer whom the company Selecmar contracts out, in the special scheme of \
+      seafarers."
+    basis :=
+      [seaWho, seaOrdinary, seaTwenty]
+    applies := fun _ l =>
+      l.standing == .seafarer
+    outcome := fun _ l =>
+      .determined { women := womenSea l, men := menSea l }
+        [seaWho, seaOrdinary, seaTwenty] }
+
+/-- Until 5 February 2018: the members of the basic units of production. -/
+def unitFirst : Exception Local Answer :=
+  { name := "basic-unit-member"
+    summary := "A member of a basic unit of cooperative production, a Unidad Básica de Producción \
+      Cooperativa."
+    basis := [covered, schemes2009]
+    applies := fun _ l =>
+      l.standing == .unitMember
+    outcome := fun _ _ => .undetermined [unitBefore] }
+
+/-- From 6 February 2018 to 24 April 2021: the members of the basic units of production. -/
+def unitScheme : Exception Local Answer :=
+  { name := "basic-unit-member"
+    summary := "A member of a basic unit of cooperative production, a Unidad Básica de Producción \
+      Cooperativa."
+    basis :=
+      [unitWho, unitOrdinary, unitTwenty]
+    applies := fun _ l =>
+      l.standing == .unitMember
+    outcome := fun _ l =>
+      .determined { women := womenUnit l, men := menUnit l }
+        [unitWho, unitOrdinary, unitTwenty] }
+
+/-- From 25 April 2021 to 2 December 2024: the members of the basic units of production. -/
+def unitScheme2021 : Exception Local Answer :=
+  { name := "basic-unit-member"
+    summary := "A member of a basic unit of cooperative production, a Unidad Básica de Producción \
+      Cooperativa."
+    basis :=
+      [unit2021Who, unit2021Ordinary, unit2021Twenty]
+    applies := fun _ l =>
+      l.standing == .unitMember
+    outcome := fun _ l =>
+      .determined { women := womenUnit2021 l, men := menUnit2021 l }
+        [unit2021Who, unit2021Ordinary, unit2021Twenty] }
+
+/-- Until 2 December 2024: the other producers of the farming sector. -/
+def producerFirst : Exception Local Answer :=
+  { name := "farm-producer"
+    summary := "Another producer of the farming and forestry sector, such as an owner of land."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .farmProducer
+    outcome := fun _ _ => .undetermined [producerBefore] }
+
+/-- Until 2 December 2024: a file still open on the next day. -/
+def fileFirst : Exception Local Answer :=
+  { name := "farm-file"
+    summary := "A producer whose pension file was open when Decreto-Ley 80/2023 came into force."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .farmFile
+    outcome := fun _ _ => .undetermined [fileScheme] }
+
+/-- From 3 December 2024: a file open on that day keeps the rules it began under. -/
+def fileOpen : Exception Local Answer :=
+  { name := "farm-file"
+    summary := "A producer whose pension file was open when Decreto-Ley 80/2023 came into force."
+    basis := [farmWho, farmFiles]
+    applies := fun _ l =>
+      l.standing == .farmFile
+    outcome := fun _ _ => .undetermined [fileScheme] }
+
+/-- From 3 December 2024: the farming and forestry sector, in one scheme. -/
+def farmSector : Exception Local Answer :=
+  { name := "farming-sector"
+    summary := "A producer of the farming and forestry sector: a member of a cooperative or a \
+      basic unit of production, a holder or owner of land, or another whom article 1 of \
+      Decreto-Ley 80/2023 names."
+    basis :=
+      [farmWho, farmOrdinary, farmTwenty, farmMonths]
+    applies := fun _ l =>
+      (l.standing == .cooperativeMember || l.standing == .cooperativeFounder ||
+        l.standing == .landHolder || l.standing == .unitMember ||
+        l.standing == .farmProducer)
+    outcome := fun _ l =>
+      .determined { women := womenFarm l, men := menFarm l }
+        [farmWho, farmOrdinary, farmTwenty, farmMonths] }
 
 /-- The professionals insured under the Ley No. 1165 of 1964. -/
 def professional : Exception Local Answer :=
@@ -1715,12 +2512,31 @@ def beforeRegulation : Rule Local Answer :=
             [ordinary, acquired, gradual, gradualRules, regulator] }
     exceptions :=
       [lateStart2009, shortCareer2009, heavyCareer2009, heavyLate2009, special2009, coopFirst,
-       landFirst, artistFirst, seniorityFirst, professional, openFile, foreigner] }
+       landFirst, artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst,
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
+       openFile, foreigner] }
 
-/-- From 24 April 2009 to 30 September 2012: with Decreto 283/2009. -/
+/-- From 24 April 2009 to 30 September 2010: with Decreto 283/2009. -/
 def withRegulation : Rule Local Answer :=
   { inForce :=
       { start := { year := 2009, month := 4, day := 24 }
+        stop := some { year := 2010, month := 9, day := 30 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
+       artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst, projectFirst,
+       seaFirst, unitFirst, producerFirst, fileFirst, professional, openFile, foreigner] }
+
+/-- From 1 October 2010 to 30 September 2012: with Decreto-Ley 278/2010. -/
+def withSelfEmployed : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2010, month := 10, day := 1 }
         stop := some { year := 2012, month := 9, day := 30 } }
     general :=
       { name := "old-age-pension"
@@ -1730,13 +2546,33 @@ def withRegulation : Rule Local Answer :=
           .determined { women := women.outcome l.born, men := men.outcome l.born }
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
-      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst,
-       landFirst, artistFirst, seniorityFirst, professional, openFile, foreigner] }
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
+       artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
+       openFile, foreigner] }
 
-/-- From 1 October 2012 to 6 October 2013: with Decretos-Leyes 297 and 298 of 2012. -/
+/-- From 1 October to 10 December 2012: with Decretos-Leyes 297 and 298 of 2012. -/
 def withFarmSchemes : Rule Local Answer :=
   { inForce :=
       { start := { year := 2012, month := 10, day := 1 }
+        stop := some { year := 2012, month := 12, day := 10 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
+       openFile, foreigner] }
+
+/-- From 11 December 2012 to 6 October 2013: with Decreto-Ley 306/2012. -/
+def withPartners : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2012, month := 12, day := 11 }
         stop := some { year := 2013, month := 10, day := 6 } }
     general :=
       { name := "old-age-pension"
@@ -1746,8 +2582,10 @@ def withFarmSchemes : Rule Local Answer :=
           .determined { women := women.outcome l.born, men := men.outcome l.born }
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
-      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember,
-       landUser, artistFirst, seniorityFirst, professional, openFile, foreigner] }
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistFirst, seniorityFirst, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
+       openFile, foreigner] }
 
 /-- From 7 October 2013 to 17 June 2014: with Decreto-Ley 312/2013. -/
 def withArtists : Rule Local Answer :=
@@ -1762,13 +2600,120 @@ def withArtists : Rule Local Answer :=
           .determined { women := women.outcome l.born, men := men.outcome l.born }
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
-      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember,
-       landUser, artistScheme, artistSeniority, professional, openFile, foreigner] }
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
+       openFile, foreigner] }
 
-/-- From 18 June 2014 to 2 December 2024: with the definition of worker of Ley 116/2013. -/
+/-- From 18 June 2014 to 5 February 2018: with the definition of worker of Ley 116/2013. -/
 def underLey116 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2014, month := 6, day := 18 }
+        stop := some { year := 2018, month := 2, day := 5 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
+       openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 6 February 2018 to 8 July 2020: with Decreto-Ley 351/2017. -/
+def withUnits : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2018, month := 2, day := 6 }
+        stop := some { year := 2020, month := 7, day := 8 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaFirst, unitScheme, producerFirst, fileFirst, professional,
+       openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 9 July 2020 to 24 April 2021: with Decreto-Ley 382/2019. -/
+def withSeafarers : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2020, month := 7, day := 9 }
+        stop := some { year := 2021, month := 4, day := 24 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaScheme, unitScheme, producerFirst, fileFirst, professional,
+       openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 25 April to 17 September 2021: with Decreto-Ley 5/2020. -/
+def withNewUnits : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 4, day := 25 }
+        stop := some { year := 2021, month := 9, day := 17 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
+       projectFirst, seaScheme, unitScheme2021, producerFirst, fileFirst, professional,
+       openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 18 September 2021 to 17 September 2024: with Decreto-Ley 48/2021. -/
+def withPrivateSector : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 9, day := 18 }
+        stop := some { year := 2024, month := 9, day := 17 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, private2021, largeFirst, projectFirst, seaScheme,
+       unitScheme2021, producerFirst, fileFirst, professional, openFile, foreigner,
+       resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 18 September to 2 December 2024: with Decreto-Ley 92/2024. -/
+def withProjects : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2024, month := 9, day := 18 }
         stop := some { year := 2024, month := 12, day := 2 } }
     general :=
       { name := "old-age-pension"
@@ -1778,14 +2723,16 @@ def underLey116 : Rule Local Answer :=
           .determined { women := women.outcome l.born, men := men.outcome l.born }
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
-      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember,
-       landUser, artistScheme, artistSeniority, professional, openFile, foreigner, resident]
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, private2024, largeFirst, seaScheme,
+       unitScheme2021, producerFirst, fileFirst, professional, openFile, foreigner,
+       resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
 
-/-- From 3 December 2024 to 24 September 2026: Decretos-Leyes 297 and 298 are repealed. -/
-def afterFarmSchemes : Rule Local Answer :=
+/-- From 3 December 2024 to 24 September 2026: with Decreto-Ley 80/2023. -/
+def withFarmSector : Rule Local Answer :=
   { inForce :=
       { start := { year := 2024, month := 12, day := 3 }
         stop := some { year := 2026, month := 9, day := 24 } }
@@ -1797,8 +2744,9 @@ def afterFarmSchemes : Rule Local Answer :=
           .determined { women := women.outcome l.born, men := men.outcome l.born }
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
-      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFarm,
-       landFarm, artistScheme, artistSeniority, professional, openFile, foreigner, resident]
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
+       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, professional,
+       openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -1816,10 +2764,11 @@ def underLey189 : Rule Local Answer :=
           .determined { women := women.outcome l.born, men := men.outcome l.born }
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
-      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFarm,
-       landFarm, artistScheme, artistSeniority, professional, openFile, foreigner] }
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
+       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, professional,
+       openFile, foreigner] }
 
-/-- From 25 November 2026: with the new list of special schemes. -/
+/-- From 25 November 2026: with the new lists of the special schemes. -/
 def sinceNovember2026 : Rule Local Answer :=
   { inForce := { start := { year := 2026, month := 11, day := 25 } }
     general :=
@@ -1830,8 +2779,9 @@ def sinceNovember2026 : Rule Local Answer :=
           .determined { women := women.outcome l.born, men := men.outcome l.born }
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
-      [lateStart, shortCareer, heavyCareer, heavyLate, special2026, coopFarm2026,
-       landFarm2026, artistScheme, artistSeniority, professional, openFile, foreigner] }
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2026, farmSector, artistScheme,
+       artistSeniority, private2026, seaScheme, fileOpen, professional, openFile,
+       foreigner] }
 
 /-- Cuba's pension-age cell. The standard person is in no exception. -/
 def cell : Cell topic :=
@@ -1839,9 +2789,11 @@ def cell : Cell topic :=
     covers := { start := { year := 2009, month := 1, day := 22 } }
     Local := Local
     fromStandard := fun f _ =>
-      { born := f.born, careerStart := f.careerStart, work := .normal, standing := .common }
+      { born := f.born, careerStart := f.careerStart, work := .normal, standing := .common
+        fieldwork := false }
     versions :=
-      [beforeRegulation, withRegulation, withFarmSchemes, withArtists, underLey116,
-       afterFarmSchemes, underLey189, sinceNovember2026] }
+      [beforeRegulation, withRegulation, withSelfEmployed, withFarmSchemes, withPartners,
+       withArtists, underLey116, withUnits, withSeafarers, withNewUnits, withPrivateSector,
+       withProjects, withFarmSector, underLey189, sinceNovember2026] }
 
 end OWL.World.CU.Cells.LaborPensionAge
