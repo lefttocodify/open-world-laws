@@ -5,7 +5,7 @@ import OWL.Topics.Gov.Judiciary.ApexCourt.V1
 
 Four facts, beyond the topic's standard question: which body makes the election, how a lay judge's
 seat came to be filled, how a professional judge came to the election, and whether a disciplinary
-proceeding began before the Ley 140/2021.
+proceeding or a revocation began before the Ley 140/2021.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryApexCourt
@@ -46,20 +46,33 @@ inductive Entry where
   68.2), from the courts or from outside them. -/
   | direct
   /-- From a lower court, as a professional judge who already sits there, and not by the exception
-  above. Until 31 December 2021 the law can be read to ask the competition of them or not (Ley No.
-  82/1997, article 42.5). From 1 January 2022 a promotion starts from the competition too (Ley
-  140/2021, articles 68.1 and 83), and this value changes nothing. -/
+  above. In January 1998 the law can be read to ask the competition of them or not (Ley No. 82/1997,
+  article 42.5). From 2 February 1998 a promotion needs a competition too (Reglamento of that law,
+  articles 93.1 and 98.2; Ley 140/2021, articles 68.1 and 83), and this value changes nothing. -/
   | sitting
   deriving DecidableEq, Repr
 
-/-- When the disciplinary proceeding against a judge began, where there is one. It matters only from
-1 January 2022 (Ley 140/2021, second transitional provision). -/
+/-- When the disciplinary proceeding against a judge, or the proceeding to revoke them, began, where
+there is one. It matters only from 1 January 2022 (Ley 140/2021, second transitional provision). -/
 inductive Began where
   /-- There is none, or it began under the law of the day. -/
   | current
-  /-- It was «iniciado con anterioridad» to 1 January 2022 and has not ended. A proceeding to revoke
-  a judge is not one of these. -/
+  /-- A disciplinary proceeding, to correct a judge and not to revoke them, that began before 1
+  January 2022 and has not ended. -/
   | proceeding
+  /-- A proceeding to revoke a judge, outside the Sala de lo Militar, that began before 1 January
+  2022 and has not ended. -/
+  | revocation
+  /-- The same against a judge of the Sala de lo Militar. -/
+  | military
+  /-- A disciplinary proceeding against a judge of that chamber that began from 1 to 31 January 2022
+  and has not ended. It matters only from 1 February 2022 (Ley No. 146/2021, second transitional
+  provision). -/
+  | januaryProceeding
+  /-- A proceeding to revoke a judge of that chamber, or the Vice-President who heads the Dirección
+  de Tribunales Militares, that began on those days and has not ended. It matters from the same
+  day. -/
+  | januaryRevocation
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
@@ -70,7 +83,7 @@ structure Local where
   lay : Lay
   /-- How a professional judge came to the election. -/
   entry : Entry
-  /-- When the disciplinary proceeding began, where there is one. -/
+  /-- When the disciplinary proceeding or the revocation began, where there is one. -/
   began : Began
   deriving DecidableEq, Repr
 

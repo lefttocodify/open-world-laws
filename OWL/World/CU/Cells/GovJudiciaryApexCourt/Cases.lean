@@ -6,7 +6,8 @@ import OWL.World.CU.Cells.GovJudiciaryApexCourt.Encoding
 Each case is a theorem that the kernel checks. The routes come in this order: the court's President,
 the Vice-Presidents, the chamber presidents and other professional judges, the Sala de lo Militar's
 professional judges, the lay judges, and the Sala de lo Militar's lay judges. From 1 January 2022
-the law has no rule of its own for the Sala de lo Militar, and four routes are left.
+the law has no rule of its own for the Sala de lo Militar, and four routes are left. From 19 January
+2022 the presidents of chamber and section have a route of their own after the Vice-Presidents'.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryApexCourt
@@ -16,11 +17,23 @@ open OWL OWL.Topics.Gov.Judiciary.ApexCourt.V1
 /-- The first day of the Ley No. 82/1997. -/
 def firstOf82 : Date := { year := 1998, month := 1, day := 1 }
 
+/-- The day before the Reglamento of the Ley No. 82/1997 was published. -/
+def lastWithoutRegulation : Date := { year := 1998, month := 2, day := 1 }
+
+/-- The first day of the Reglamento of the Ley No. 82/1997. -/
+def firstOfRegulation : Date := { year := 1998, month := 2, day := 2 }
+
 /-- The day before the Decreto-Ley No. 195/1999 came into force. -/
 def lastBefore195 : Date := { year := 1999, month := 12, day := 24 }
 
 /-- The first day of the Decreto-Ley No. 195/1999. -/
 def firstOf195 : Date := { year := 1999, month := 12, day := 25 }
+
+/-- The day before the Ley No. 97/2002 came into force. -/
+def lastBeforeMilitaryLaw : Date := { year := 2003, month := 5, day := 8 }
+
+/-- The first day of the Ley No. 97/2002. -/
+def firstOfMilitaryLaw : Date := { year := 2003, month := 5, day := 9 }
 
 /-- The day before the Constitution of 2019. -/
 def lastBeforeConstitution : Date := { year := 2019, month := 4, day := 9 }
@@ -40,8 +53,29 @@ def lastOf82 : Date := { year := 2021, month := 12, day := 31 }
 /-- The first day of the Ley 140/2021. -/
 def firstOf140 : Date := { year := 2022, month := 1, day := 1 }
 
+/-- The day before the Reglamento of the Ley 140/2021. -/
+def lastBeforeRules : Date := { year := 2022, month := 1, day := 18 }
+
+/-- The first day of the Reglamento of the Ley 140/2021. -/
+def firstOfRules : Date := { year := 2022, month := 1, day := 19 }
+
+/-- The day before the Ley No. 146/2021, on the military courts. -/
+def lastBefore146 : Date := { year := 2022, month := 1, day := 31 }
+
+/-- The first day of the Ley No. 146/2021. -/
+def firstOf146 : Date := { year := 2022, month := 2, day := 1 }
+
+/-- The day before the regulation of the Ley No. 146. -/
+def lastBefore426 : Date := { year := 2022, month := 6, day := 12 }
+
+/-- The first day of the regulation of the Ley No. 146. -/
+def firstOf426 : Date := { year := 2022, month := 6, day := 13 }
+
 /-- A day in 2026. -/
 def day2026 : Date := { year := 2026, month := 12, day := 1 }
+
+/-- The examining board holds the competition. -/
+def examined : Step := .examination (.other "tribunal examinador")
 
 /-- The routes on a day, for the standard question. -/
 def routesOn : Date → Option (Option (List Route)) :=
@@ -145,15 +179,88 @@ def earlierProceedingBetweenSessions : Local :=
 def earlierProceedingExceptional : Local :=
   { elector := .exceptional, lay := .ordinary, entry := .competition, began := .proceeding }
 
+/-- A revocation begun before 1 January 2022. -/
+def earlierCase : Local :=
+  { elector := .assembly, lay := .ordinary, entry := .competition, began := .revocation }
+
+/-- The same, with the Consejo de Estado as elector. -/
+def earlierCaseBetweenSessions : Local :=
+  { elector := .council, lay := .ordinary, entry := .competition, began := .revocation }
+
+/-- The same, in an exceptional situation. -/
+def earlierCaseExceptional : Local :=
+  { elector := .exceptional, lay := .ordinary, entry := .competition, began := .revocation }
+
+/-- A revocation begun before 1 January 2022 against a judge of the Sala de lo Militar. -/
+def earlierMilitaryCase : Local :=
+  { elector := .assembly, lay := .ordinary, entry := .competition, began := .military }
+
+/-- The same, with the Consejo de Estado as elector. -/
+def earlierMilitaryCaseBetweenSessions : Local :=
+  { elector := .council, lay := .ordinary, entry := .competition, began := .military }
+
+/-- A disciplinary proceeding begun in January 2022 against a judge of the Sala de lo Militar. -/
+def januaryProceeding : Local :=
+  { elector := .assembly, lay := .ordinary, entry := .competition, began := .januaryProceeding }
+
+/-- A revocation begun in January 2022 against such a judge, or the Vice-President who heads the
+military courts. -/
+def januaryCase : Local :=
+  { elector := .assembly, lay := .ordinary, entry := .competition, began := .januaryRevocation }
+
+/-- The same, with the Consejo de Estado as elector. -/
+def januaryCaseBetweenSessions : Local :=
+  { elector := .council, lay := .ordinary, entry := .competition, began := .januaryRevocation }
+
+/-- The Minister of the armed forces is heard before the proposal. -/
+def minister : Step := .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias")
+
+/-- The ministry is heard before the Consejo de Gobierno decides. -/
+def ministry : Step := .consultation (.other "Ministerio de las Fuerzas Armadas Revolucionarias")
+
+/-- The ways to remove a judge that each route gives, open points included. -/
+def removesWith : Date → Local → Option (Option (List (Outcome (List Removal)))) :=
+  fun d l =>
+    (routesWith d l).map (fun o => o.map (fun rs => rs.map (fun r => r.appointment.remove)))
+
 /-- Five years, with no limit on serving again. -/
 def fiveYears : Option Tenure := some { term := some { count := 5, unit := .year } }
 
-/-- Today the President of the Republic proposes the court's President, the court's President the
-Vice-Presidents, and the national commission the lay judges; any jurist who qualifies may sit the
-competition for the other magistrates. -/
-theorem who_proposes_today :
-    (cell.standard day2026).1 = "elected-by-assembly" ∧
-    moversOn day2026 =
+/-- A simple majority of the votes cast in the court's Consejo de Gobierno, with all its members. -/
+def approved : Step :=
+  .vote .judicialCouncil
+    [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
+    [{ share := { num := 1, den := 1 }, base := .allMembers, bound := .atLeast }]
+
+/-- The Comisión de Cuadros of the court evaluates or is heard. -/
+def evaluated : Step := .consultation (.other "Comisión de Cuadros del Tribunal Supremo Popular")
+
+/-- The court's President proposes or asks. -/
+def asked : Step := .initiative [.actor (.other "Presidente del Tribunal Supremo Popular")]
+
+/-- The court's President is heard. -/
+def heard : Step := .consultation (.other "Presidente del Tribunal Supremo Popular")
+
+/-- The union is heard. -/
+def union : Step := .consultation (.other "organización sindical")
+
+/-- The Assembly votes, by more than half of the valid votes. -/
+def assembly : Step :=
+  .vote .legislature
+    [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
+    [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]
+
+/-- The Consejo de Estado votes, by more than half of its members. -/
+def council : Step :=
+  .vote (.other "Consejo de Estado")
+    [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]
+
+/-- From 1 to 18 January 2022 the President of the Republic proposes the court's President, the
+court's President the Vice-Presidents, and the national commission the lay judges; any jurist who
+qualifies may sit the competition for the other magistrates. -/
+theorem who_proposes_before_the_regulation :
+    (cell.standard lastBeforeRules).1 = "elected-by-assembly" ∧
+    moversOn lastBeforeRules =
       some (some
         [some (.only [.actor .headOfState]),
          some (.only [.actor (.other "Presidente del Tribunal Supremo Popular")]),
@@ -161,10 +268,10 @@ theorem who_proposes_today :
          some (.only [.actor (.other "Comisión Nacional de Candidatura")])]) := by
   and_intros <;> rfl
 
-/-- Today the Assembly elects every judge, and the court's Consejo de Gobierno first approves the
-proposals for all the magistrates but the President. -/
-theorem the_assembly_elects_today :
-    stepsWith day2026 ordinaryDay =
+/-- From 1 to 18 January 2022 the Assembly elects every judge, and the court's Consejo de Gobierno
+first approves the proposals for all the magistrates but the President. -/
+theorem the_assembly_elects_before_the_regulation :
+    stepsWith lastBeforeRules ordinaryDay =
       some (some
         [some [.elect .legislature],
          some [.vote .judicialCouncil
@@ -175,17 +282,17 @@ theorem the_assembly_elects_today :
          some [.elect .legislature]]) := by
   and_intros <;> rfl
 
-/-- Today the court's President and the other magistrates have no term, and the lay judges serve
-five years. -/
-theorem the_terms_today :
-    termsWith day2026 ordinaryDay = some (some [some {}, some {}, some {}, fiveYears]) := by
+/-- From 1 to 18 January 2022 the court's President and the other magistrates have no term, and the
+lay judges serve five years. -/
+theorem the_terms_before_the_regulation :
+    termsWith lastBeforeRules ordinaryDay = some (some [some {}, some {}, some {}, fiveYears]) := by
   and_intros <;> rfl
 
-/-- Today the law fixes one President, and leaves the number of all the other judges to the court's
-Consejo de Gobierno. -/
-theorem the_seats_today :
-    seatsOn day2026 = some (some [some (.exactly 1), none, none, none]) ∧
-    (routesOn day2026).map (fun o => o.map (fun rs => rs.map (fun r => r.seats))) =
+/-- From 1 to 18 January 2022 the law fixes one President, and leaves the number of all the other
+judges to the court's Consejo de Gobierno. -/
+theorem the_seats_before_the_regulation :
+    seatsOn lastBeforeRules = some (some [some (.exactly 1), none, none, none]) ∧
+    (routesOn lastBeforeRules).map (fun o => o.map (fun rs => rs.map (fun r => r.seats))) =
       some (some
         [.determined (.exactly 1) [t27],
          .delegated (.body .judicialCouncil) [t29posts, t27],
@@ -193,31 +300,20 @@ theorem the_seats_today :
          .delegated (.body .judicialCouncil) [t35, t29posts]]) := by
   and_intros <;> rfl
 
-/-- Today only the Assembly removes the court's President, for a cause the law lists: at the
-proposal of the President of the Republic, on its own motion after hearing the court's President, or
-when the court's Consejo de Gobierno promotes it. -/
-theorem how_the_president_is_removed_today :
-    president2022.appointment.remove.value? = some
-      [.forCause
-        [.initiative [.actor .headOfState],
-         .vote .legislature
-          [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
-          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
-       .forCause
-        [.consultation (.other "Presidente del Tribunal Supremo Popular"),
-         .vote .legislature
-          [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
-          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
-       .forCause
-        [.consultation (.other "organización sindical"),
-         .initiative [.actor .judicialCouncil],
-         .vote .legislature
-          [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
-          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]] := by
+/-- From 1 to 18 January 2022 the removal of the court's President is left to a person, whoever
+elects the other judges. It is the one point that the standard answer leaves open. -/
+theorem how_the_president_is_removed_before_the_regulation :
+    (president2022 ordinaryDay).appointment.remove = .undetermined [chiefRemoval] ∧
+    (president2022 betweenSessions).appointment.remove = .undetermined [chiefRemoval] ∧
+    (president2022 earlierProceeding).appointment.remove = .undetermined [chiefRemoval] ∧
+    routesOn lastBeforeRules = some (some (bench2022 ordinaryDay)) ∧
+    humanPoints (cell.standard lastBeforeRules).2 = [chiefRemoval] ∧
+    isPartial (cell.standard lastBeforeRules).2 = false := by
   and_intros <;> rfl
 
-/-- Today the Assembly or, between its sessions, the Consejo de Estado removes a lay judge. -/
-theorem how_a_lay_judge_is_removed_today :
+/-- From 1 to 18 January 2022 the Assembly or, between its sessions, the Consejo de Estado removes a
+lay judge. -/
+theorem how_a_lay_judge_is_removed_before_the_regulation :
     (lay2022 ordinaryDay).appointment.remove.value? = some
       [.forCause
         [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
@@ -235,10 +331,10 @@ theorem how_a_lay_judge_is_removed_today :
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]] := by
   and_intros <;> rfl
 
-/-- Today a chamber president or another magistrate can be revoked in the six ways open for a
-Vice-President, or moved down for good by the court's Consejo de Gobierno. -/
-theorem how_a_magistrate_is_removed_today :
-    vice2022.appointment.remove.value? = some
+/-- From 1 to 18 January 2022 a chamber president or another magistrate can be revoked in the six
+ways open for a Vice-President, or moved down for good by the court's Consejo de Gobierno. -/
+theorem how_a_magistrate_is_removed_before_the_regulation :
+    (vice2022 ordinaryDay).appointment.remove.value? = some
       [.forCause
         [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
          .vote .legislature
@@ -312,11 +408,11 @@ theorem how_a_magistrate_is_removed_today :
           [{ share := { num := 1, den := 1 }, base := .allMembers, bound := .atLeast }]]] := by
   and_intros <;> rfl
 
-/-- Since 1 January 2022, between the Assembly's sessions, the Consejo de Estado elects every judge
-but the court's President. -/
-theorem the_council_elects_between_sessions_today :
-    (cell.fire day2026 betweenSessions).1 = "elected-by-council" ∧
-    stepsWith day2026 betweenSessions =
+/-- From 1 to 18 January 2022, between the Assembly's sessions, the Consejo de Estado elects every
+judge but the court's President. -/
+theorem the_council_elects_between_sessions_before_the_regulation :
+    (cell.fire lastBeforeRules betweenSessions).1 = "elected-by-council" ∧
+    stepsWith lastBeforeRules betweenSessions =
       some (some
         [some [.elect .legislature],
          some [.vote .judicialCouncil
@@ -325,7 +421,8 @@ theorem the_council_elects_between_sessions_today :
             .elect (.other "Consejo de Estado")],
          some competitionSteps2022ByCouncil,
          some [.elect (.other "Consejo de Estado")]]) ∧
-    termsWith day2026 betweenSessions = some (some [some {}, some {}, some {}, fiveYears]) := by
+    termsWith lastBeforeRules betweenSessions =
+      some (some [some {}, some {}, some {}, fiveYears]) := by
   and_intros <;> rfl
 
 /-- A lay judge in office on 1 January 2022 stays until replaced, so the length turns on a day that
@@ -339,10 +436,10 @@ theorem a_lay_judge_held_over_since_2022 :
       some (some [some {}, some {}, some {}, none]) := by
   and_intros <;> rfl
 
-/-- Since 1 January 2022 a lay judge elected to a vacancy serves five years like any other. -/
+/-- From 1 to 18 January 2022 a lay judge elected to a vacancy serves five years like any other. -/
 theorem a_vacancy_since_2022 :
-    (cell.fire day2026 toVacancy).1 = "elected-by-assembly" ∧
-    termsWith day2026 toVacancy = some (some [some {}, some {}, some {}, fiveYears]) := by
+    (cell.fire lastBeforeRules toVacancy).1 = "elected-by-assembly" ∧
+    termsWith lastBeforeRules toVacancy = some (some [some {}, some {}, some {}, fiveYears]) := by
   and_intros <;> rfl
 
 /-- On its first day the Ley No. 82 has six ways to fill the bench: the president of the Consejo de
@@ -403,15 +500,36 @@ theorem how_judges_were_removed_until_2019 :
   and_intros <;> rfl
 
 /-- Until 24 December 1999 the number of lay judges is left to a person; from the next day the
-Decreto-Ley No. 195 gives it to the court's Consejo de Gobierno. -/
+Decreto-Ley No. 195 gives it to the court's Consejo de Gobierno. From 9 May 2003 the general
+staff of the armed forces sets the number of judges of the Sala de lo Militar, by the Ley No.
+97/2002. -/
 theorem the_number_of_lay_judges_changes_hands_on_25_december_1999 :
     (cell.standard lastBefore195).1 = "elected-by-assembly" ∧
     (cell.standard firstOf195).1 = "elected-by-assembly" ∧
     (lay1998 ordinaryDay).seats = .undetermined [layNumber] ∧
-    routesOn lastBefore195 = some (some (bench1998 ordinaryDay)) ∧
+    routesOn lastBefore195 = some (some (benchRegulated ordinaryDay)) ∧
     (lay1999 ordinaryDay).seats = .delegated (.body .judicialCouncil) [e23] ∧
     routesOn firstOf195 = some (some (bench1999 ordinaryDay)) ∧
-    routesOn lastBeforeConstitution = some (some (bench1999 ordinaryDay)) := by
+    routesOn lastBeforeMilitaryLaw = some (some (bench1999 ordinaryDay)) ∧
+    (cell.standard firstOfMilitaryLaw).1 = "elected-by-assembly" ∧
+    routesOn firstOfMilitaryLaw = some (some (bench2003 ordinaryDay)) ∧
+    (military2003 ordinaryDay).seats =
+      .delegated
+        (.body (.other "Estado Mayor General de las Fuerzas Armadas Revolucionarias"))
+        [m12] ∧
+(militaryLay2003 ordinaryDay).seats =
+      .delegated
+        (.body (.other "Estado Mayor General de las Fuerzas Armadas Revolucionarias"))
+        [m12] ∧
+    (military2003 ordinaryDay).appointment.remove =
+      .undetermined [militaryRemoval2003, militaryRules] ∧
+    seatsOn firstOfMilitaryLaw = some (some [some (.exactly 1), none, none, none, none, none]) ∧
+    (cell.fire firstOfMilitaryLaw withoutCompetition).1 = "without-competition" ∧
+    (cell.fire firstOfMilitaryLaw toVacancy).1 = "lay-vacancy" ∧
+    (cell.fire firstOfMilitaryLaw heldOver).1 = "lay-held-over" ∧
+    (cell.fire firstOfMilitaryLaw exceptionalDay).1 = "exceptional-situation" ∧
+    stepsWith firstOfMilitaryLaw fromLowerCourt = stepsWith firstOfMilitaryLaw ordinaryDay ∧
+    routesOn lastBeforeConstitution = some (some (bench2003 ordinaryDay)) := by
   and_intros <;> rfl
 
 /-- Until 31 December 2021 a lay judge elected to a vacancy serves what is left of the mandate,
@@ -486,16 +604,16 @@ theorem the_council_elects_from_10_april_2019 :
       some (some
         [some [.elect .legislature],
          some [.elect (.other "Consejo de Estado")],
-         some competitionSteps1998ByCouncil,
-         some jointSteps1998ByCouncil,
+         some competitionStepsRegulatedByCouncil,
+         some jointStepsRegulatedByCouncil,
          some [.elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")]]) ∧
     stepsWith firstOf131 betweenSessions =
       some (some
         [some [.elect .legislature],
          some [.elect (.other "Consejo de Estado")],
-         some competitionSteps1998ByCouncil,
-         some jointSteps1998ByCouncil,
+         some competitionStepsRegulatedByCouncil,
+         some jointStepsRegulatedByCouncil,
          some [.elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")]]) := by
   and_intros <;> rfl
@@ -514,11 +632,11 @@ theorem ratification_between_sessions_is_left_to_a_person :
       some (some [.determined [] [c109president], .undetermined [ratificationSince2020],
         .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
         .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
-    confirmsWith day2026 betweenSessions =
+    confirmsWith lastBeforeRules betweenSessions =
       some (some [.determined [] [t79president], .undetermined [ratificationSince2020],
         .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
-    confirmsWith day2026 earlierProceedingBetweenSessions =
-      confirmsWith day2026 betweenSessions := by
+    confirmsWith lastBeforeRules earlierProceedingBetweenSessions =
+      confirmsWith lastBeforeRules betweenSessions := by
   and_intros <;> rfl
 
 /-- Where the Assembly elects no other body confirms, before and after the Constitution of 2019. -/
@@ -533,7 +651,7 @@ theorem no_ratification_where_the_assembly_elects :
       some (some [.determined [] [c109president], .determined [] [c149],
         .determined [] [c149], .determined [] [c149], .determined [] [c149],
         .determined [] [c149]]) ∧
-    confirmsWith day2026 ordinaryDay =
+    confirmsWith lastBeforeRules ordinaryDay =
       some (some [.determined [] [t79president], .determined [] [t79judges],
         .determined [] [t79judges], .determined [] [t126]]) := by
   and_intros <;> rfl
@@ -622,7 +740,7 @@ theorem the_law_changes_on_1_january_2022 :
     (cell.standard firstOf140).1 = "elected-by-assembly" ∧
     routesOn firstOf140 = some (some (bench2022 ordinaryDay)) ∧
     vice2020.appointment.nominate = .undetermined [viceProposer] ∧
-    vice2022.appointment.nominate.value? =
+    (vice2022 ordinaryDay).appointment.nominate.value? =
       some (.only [.actor (.other "Presidente del Tribunal Supremo Popular")]) := by
   and_intros <;> rfl
 
@@ -641,8 +759,8 @@ theorem an_exceptional_situation :
     (cell.fire firstOf131 exceptionalDay).1 = "exceptional-situation" ∧
     (cell.fire firstOf131 exceptionalDay).2.value?.map (·.routes) =
       some (.undetermined [situation2020, specialRules2019]) ∧
-    (cell.fire day2026 exceptionalDay).1 = "exceptional-situation" ∧
-    (cell.fire day2026 exceptionalDay).2.value?.map (·.routes) =
+    (cell.fire lastBeforeRules exceptionalDay).1 = "exceptional-situation" ∧
+    (cell.fire lastBeforeRules exceptionalDay).2.value?.map (·.routes) =
       some (.undetermined [situation2022, specialRules2019]) := by
   and_intros <;> rfl
 
@@ -657,7 +775,7 @@ theorem the_competition_and_the_steps_after_it :
     jointSteps1998 =
       [.examination .judicialCouncil, .decision .judicialCouncil, jointMoves, .elect .legislature] ∧
     competitionSteps2022 =
-      [.examination .judicialCouncil, courtVote,
+      [examined, courtVote,
        .initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
        .elect .legislature] := by
   and_intros <;> rfl
@@ -670,13 +788,13 @@ theorem a_judge_without_the_competition :
     (cell.fire firstOfConstitution withoutCompetition).1 = "without-competition" ∧
     (cell.fire firstOf131 withoutCompetition).1 = "without-competition" ∧
     (cell.fire lastOf82 withoutCompetition).1 = "without-competition" ∧
-    (cell.fire day2026 withoutCompetition).1 = "without-competition" ∧
+    (cell.fire lastBeforeRules withoutCompetition).1 = "without-competition" ∧
     (cell.fire firstOf82 ordinaryDay).1 = "elected-by-assembly" ∧
     (cell.fire firstOf195 ordinaryDay).1 = "elected-by-assembly" ∧
     (cell.fire firstOfConstitution ordinaryDay).1 = "elected-by-assembly" ∧
     (cell.fire firstOf131 ordinaryDay).1 = "elected-by-assembly" ∧
     (cell.fire lastOf82 ordinaryDay).1 = "elected-by-assembly" ∧
-    (cell.fire day2026 ordinaryDay).1 = "elected-by-assembly" := by
+    (cell.fire lastBeforeRules ordinaryDay).1 = "elected-by-assembly" := by
   and_intros <;> rfl
 
 /-- Without the competition only the court's President proposes, or for the Sala de lo Militar that
@@ -691,7 +809,7 @@ theorem who_proposes_without_the_competition :
       some (.only [.actor (.other "Presidente del Tribunal Supremo Popular")]) ∧
     (judges2022 withoutCompetition).appointment.appoint.value? =
       some [courtVote, .elect .legislature] ∧
-    stepsWith day2026 withoutCompetition =
+    stepsWith lastBeforeRules withoutCompetition =
       some (some
         [some [.elect .legislature],
          some [.vote .judicialCouncil
@@ -709,16 +827,16 @@ theorem who_proposes_without_the_competition :
 -/
 theorem without_the_competition_between_sessions :
     (cell.fire firstOfConstitution directBetweenSessions).1 = "elected-by-council" ∧
-    (cell.fire day2026 directBetweenSessions).1 = "elected-by-council" ∧
+    (cell.fire lastBeforeRules directBetweenSessions).1 = "elected-by-council" ∧
     stepsWith firstOfConstitution directBetweenSessions =
       some (some
         [some [.elect .legislature],
          some [.elect (.other "Consejo de Estado")],
-         some [.decision .judicialCouncil, .elect (.other "Consejo de Estado")],
-         some [.decision .judicialCouncil, .elect (.other "Consejo de Estado")],
+         some [courtVote, .elect (.other "Consejo de Estado")],
+         some [courtVote, .elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")]]) ∧
-    stepsWith day2026 directBetweenSessions =
+    stepsWith lastBeforeRules directBetweenSessions =
       some (some
         [some [.elect .legislature],
          some [.vote .judicialCouncil
@@ -732,10 +850,10 @@ theorem without_the_competition_between_sessions :
          some [.elect (.other "Consejo de Estado")]]) := by
   and_intros <;> rfl
 
-/-- Until 31 December 2021 whether a judge of a lower court sits the competition to be elected to
-this one is left to a person, and with it who may put the name forward and by what steps. The other
-routes stay as they are. -/
-theorem a_judge_of_a_lower_court_until_2021 :
+/-- In January 1998 whether a judge of a lower court sits the competition to be elected to this one
+is left to a person, and with it who may put the name forward and by what steps. The other routes
+stay as they are. -/
+theorem a_judge_of_a_lower_court_in_january_1998 :
     (cell.fire firstOf82 fromLowerCourt).1 = "sitting-judge" ∧
     routesWith firstOf82 fromLowerCourt = some (some (bench1998 fromLowerCourt)) ∧
     (judges1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
@@ -746,34 +864,45 @@ theorem a_judge_of_a_lower_court_until_2021 :
       some (some
         [some [.elect .legislature], some [.elect .legislature], none, none,
          some [.elect .legislature], some [.elect .legislature]]) ∧
-    (cell.fire firstOf195 fromLowerCourt).1 = "sitting-judge" ∧
-    stepsWith firstOf195 fromLowerCourt = stepsWith firstOf82 fromLowerCourt ∧
-    (cell.fire firstOfConstitution fromLowerCourt).1 = "sitting-judge" ∧
-    stepsWith firstOfConstitution fromLowerCourt = stepsWith firstOf82 fromLowerCourt ∧
-    (cell.fire firstOf131 fromLowerCourt).1 = "sitting-judge" ∧
-    stepsWith firstOf131 fromLowerCourt = stepsWith firstOf82 fromLowerCourt ∧
-    (cell.fire lastOf82 fromLowerCourt).1 = "sitting-judge" ∧
-    (judges2020 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
-    (military2020 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] := by
-  and_intros <;> rfl
-
-/-- Between sessions the same point is open in the branch of the Consejo de Estado; an exceptional
-situation goes before it; and it does not hide the term of a lay judge elected to a vacancy. -/
-theorem a_judge_of_a_lower_court_beside_the_other_facts :
-    (cell.fire lastBeforeConstitution fromLowerCourtBetweenSessions).1 = "sitting-judge" ∧
-    (cell.fire firstOfConstitution fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
-    stepsWith firstOfConstitution fromLowerCourtBetweenSessions =
-      some (some
-        [some [.elect .legislature], some [.elect (.other "Consejo de Estado")], none, none,
-         some [.elect (.other "Consejo de Estado")],
-         some [.elect (.other "Consejo de Estado")]]) ∧
-    (cell.fire lastOf82 fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
-    stepsWith lastOf82 fromLowerCourtBetweenSessions =
-      stepsWith firstOfConstitution fromLowerCourtBetweenSessions ∧
+    (cell.fire lastWithoutRegulation fromLowerCourt).1 = "sitting-judge" ∧
     (cell.fire firstOf82 fromLowerCourtExceptional).1 = "exceptional-situation" ∧
     (cell.fire firstOf82 fromLowerCourtAndVacancy).1 = "sitting-judge" ∧
     termsWith firstOf82 fromLowerCourtAndVacancy =
       some (some [some {}, some {}, some {}, some {}, none, none]) := by
+  and_intros <;> rfl
+
+/-- From 2 February 1998 the Reglamento of the Ley No. 82 asks a competition of every promotion, so
+that judge has the general answer, and the court's Consejo de Gobierno approves by a vote. -/
+theorem the_regulation_of_1998 :
+    (cell.standard firstOfRegulation).1 = "elected-by-assembly" ∧
+    routesOn firstOfRegulation = some (some (benchRegulated ordinaryDay)) ∧
+    competitionStepsRegulated =
+      [examined,
+       .vote .judicialCouncil
+        [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
+        [{ share := { num := 1, den := 1 }, base := .allMembers, bound := .atLeast }],
+       .initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
+       .elect .legislature] ∧
+    stepsWith firstOfRegulation ordinaryDay =
+      some (some
+        [some [.elect .legislature], some [.elect .legislature], some competitionStepsRegulated,
+         some jointStepsRegulated, some [.elect .legislature], some [.elect .legislature]]) ∧
+    (cell.fire firstOfRegulation fromLowerCourt).1 = "elected-by-assembly" ∧
+    stepsWith firstOfRegulation fromLowerCourt = stepsWith firstOfRegulation ordinaryDay ∧
+    (judgesRegulated fromLowerCourt).appointment.nominate.value? = some .application ∧
+    stepsWith firstOf195 fromLowerCourt = stepsWith firstOfRegulation ordinaryDay ∧
+    stepsWith firstOfConstitution fromLowerCourt = stepsWith firstOfRegulation ordinaryDay ∧
+    (cell.fire lastOf82 fromLowerCourt).1 = "elected-by-assembly" ∧
+    stepsWith lastOf82 fromLowerCourt = stepsWith firstOfRegulation ordinaryDay ∧
+    (cell.fire lastOf82 fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
+    stepsWith lastOf82 fromLowerCourtBetweenSessions = stepsWith lastOf82 betweenSessions ∧
+    (cell.fire firstOfRegulation withoutCompetition).1 = "without-competition" ∧
+    (judgesRegulated withoutCompetition).appointment.appoint.value? =
+      some [courtVote, .elect .legislature] ∧
+    (cell.fire firstOfRegulation toVacancy).1 = "lay-vacancy" ∧
+    (cell.fire firstOfRegulation fromLowerCourtAndVacancy).1 = "lay-vacancy" ∧
+    (cell.fire firstOfRegulation heldOver).1 = "lay-held-over" ∧
+    (cell.fire firstOfRegulation exceptionalDay).1 = "exceptional-situation" := by
   and_intros <;> rfl
 
 /-- From 1 January 2022 the promotion of a judge to this court starts from the competition too, so
@@ -782,8 +911,9 @@ theorem a_judge_of_a_lower_court_since_2022 :
     (cell.fire firstOf140 fromLowerCourt).1 = "elected-by-assembly" ∧
     stepsWith firstOf140 fromLowerCourt = stepsWith firstOf140 ordinaryDay ∧
     (judges2022 fromLowerCourt).appointment.nominate.value? = some .application ∧
-    (cell.fire day2026 fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
-    stepsWith day2026 fromLowerCourtBetweenSessions = stepsWith day2026 betweenSessions ∧
+    (cell.fire lastBeforeRules fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
+    stepsWith lastBeforeRules fromLowerCourtBetweenSessions =
+      stepsWith lastBeforeRules betweenSessions ∧
     (cell.fire firstOf140 fromLowerCourtAndHeldOver).1 = "lay-held-over" ∧
     termsWith firstOf140 fromLowerCourtAndHeldOver =
       some (some [some {}, some {}, some {}, none]) := by
@@ -808,6 +938,324 @@ theorem the_earlier_proceeding_beside_the_other_facts :
       some (some (benchProceedingByCouncil earlierProceedingBetweenSessions)) ∧
     (cell.fire firstOf140 earlierProceedingExceptional).1 = "exceptional-situation" ∧
     (cell.fire lastOf82 earlierProceeding).1 = "elected-by-assembly" := by
+  and_intros <;> rfl
+
+/-- From 1 to 18 January 2022, in a revocation begun before that year, every removal is left to a
+person, and how the judges are chosen and serve stays as on any other day. -/
+theorem a_revocation_begun_before_2022 :
+    (cell.fire firstOf140 earlierCase).1 = "earlier-revocation" ∧
+    removesWith firstOf140 earlierCase = some (some
+      [.undetermined [chiefRemoval, earlierRevocation],
+       .undetermined [earlierRevocation],
+       .undetermined [earlierRevocation],
+       .undetermined [earlierRevocation]]) ∧
+    stepsWith firstOf140 earlierCase = stepsWith firstOf140 ordinaryDay ∧
+    termsWith firstOf140 earlierCase = termsWith firstOf140 ordinaryDay ∧
+    (cell.fire firstOf140 earlierCaseBetweenSessions).1 = "earlier-revocation" ∧
+    removesWith lastBeforeRules earlierCaseBetweenSessions = removesWith firstOf140 earlierCase ∧
+    stepsWith firstOf140 earlierCaseBetweenSessions = stepsWith firstOf140 betweenSessions ∧
+    (cell.fire firstOf140 earlierCaseExceptional).1 = "exceptional-situation" ∧
+    (cell.fire lastOf82 earlierCase).1 = "elected-by-assembly" ∧
+    routesWith lastOf82 earlierCase = routesOn lastOf82 := by
+  and_intros <;> rfl
+
+/-- From 19 to 31 January 2022 five routes fill the bench, and the Comisión de Cuadros evaluates
+  each
+proposal of a magistrate before the elector has it, but not that of the court's President or of a
+lay judge. -/
+theorem who_is_elected_in_late_january_2022 :
+    (cell.standard lastBefore146).1 = "elected-by-assembly" ∧
+    (cell.standard firstOfRules).1 = "elected-by-assembly" ∧
+    routesOn firstOfRules = some (some (benchRules ordinaryDay)) ∧
+    moversOn lastBefore146 =
+      some (some
+        [some (.only [.actor .headOfState]),
+         some (.only [.actor (.other "Presidente del Tribunal Supremo Popular")]),
+         some .application, some .application,
+         some (.only [.actor (.other "Comisión Nacional de Candidatura")])]) ∧
+    stepsWith lastBefore146 ordinaryDay =
+      some (some
+        [some [.elect .legislature], some [approved, evaluated, .elect .legislature],
+         some [examined, approved, evaluated, asked, .elect .legislature],
+         some [examined, approved, evaluated, asked, .elect .legislature],
+         some [.elect .legislature]]) ∧
+    seatsOn lastBefore146 = some (some [some (.exactly 1), none, none, none, none]) ∧
+    termsWith lastBefore146 ordinaryDay =
+      some (some [some {}, some {}, some {}, some {}, fiveYears]) := by
+  and_intros <;> rfl
+
+/-- On those days the Consejo de Gobierno decides to ask for the revocation of a magistrate, then
+  the
+court's President sends the request. The Comisión de Cuadros is heard first on a Vice-President or
+a chamber or section president, but not where that President goes straight to the council. The last
+two ways of the third and fourth routes are the definitive demotion. -/
+theorem how_a_magistrate_is_removed_in_late_january_2022 :
+    removalsOn lastBefore146 = some (some
+      [none,
+       some
+        [.forCause [heard, assembly], .forCause [evaluated, approved, asked, assembly],
+         .forCause [approved, asked, assembly], .forCause [union, approved, asked, assembly],
+         .forCause [heard, council], .forCause [evaluated, approved, asked, council],
+         .forCause [approved, asked, council], .forCause [union, approved, asked, council]],
+       some
+        [.forCause [heard, assembly], .forCause [evaluated, approved, asked, assembly],
+         .forCause [approved, asked, assembly], .forCause [union, approved, asked, assembly],
+         .forCause [heard, council], .forCause [evaluated, approved, asked, council],
+         .forCause [approved, asked, council], .forCause [union, approved, asked, council],
+         .forCause [evaluated, asked, .consultation .legislature, approved],
+         .forCause [evaluated, asked, .consultation (.other "Consejo de Estado"), approved]],
+       some
+        [.forCause [heard, assembly], .forCause [approved, asked, assembly],
+         .forCause [union, approved, asked, assembly], .forCause [heard, council],
+         .forCause [approved, asked, council], .forCause [union, approved, asked, council],
+         .forCause [asked, .consultation .legislature, approved],
+         .forCause [asked, .consultation (.other "Consejo de Estado"), approved]],
+       some
+        [.forCause [asked, assembly], .forCause [heard, assembly], .forCause [asked, council]]]) ∧
+    humanPoints (cell.standard lastBefore146).2 = [chiefRemovalByRules] ∧
+    isPartial (cell.standard lastBefore146).2 = false := by
+  and_intros <;> rfl
+
+/-- On those days, between sessions, without the competition, for a judge of a lower court and for
+  a lay
+judge held over, the branches are those of the days before, with the commission's evaluation. -/
+theorem the_other_facts_in_late_january_2022 :
+    (cell.fire lastBefore146 betweenSessions).1 = "elected-by-council" ∧
+    stepsWith lastBefore146 betweenSessions =
+      some (some
+        [some [.elect .legislature],
+         some [approved, evaluated, .elect (.other "Consejo de Estado")],
+         some [examined, approved, evaluated, asked,
+           .elect (.other "Consejo de Estado")],
+         some [examined, approved, evaluated, asked,
+           .elect (.other "Consejo de Estado")],
+         some [.elect (.other "Consejo de Estado")]]) ∧
+    confirmsWith lastBefore146 betweenSessions =
+      some (some [.determined [] [t79president], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020]]) ∧
+    (cell.fire lastBefore146 withoutCompetition).1 = "without-competition" ∧
+    stepsWith lastBefore146 withoutCompetition =
+      some (some
+        [some [.elect .legislature], some [approved, evaluated, .elect .legislature],
+         some [approved, evaluated, .elect .legislature],
+         some [approved, evaluated, .elect .legislature], some [.elect .legislature]]) ∧
+    (cell.fire lastBefore146 fromLowerCourt).1 = "elected-by-assembly" ∧
+    stepsWith lastBefore146 fromLowerCourt = stepsWith lastBefore146 ordinaryDay ∧
+    (cell.fire lastBefore146 heldOver).1 = "lay-held-over" ∧
+    termsWith lastBefore146 heldOver =
+      some (some [some {}, some {}, some {}, some {}, none]) ∧
+    (cell.fire lastBefore146 exceptionalDay).1 = "exceptional-situation" ∧
+    (cell.fire lastBefore146 exceptionalDay).2.value?.map (·.routes) =
+      some (.undetermined [situation2022, specialRules2019]) := by
+  and_intros <;> rfl
+
+/-- From 19 January 2022 a disciplinary proceeding begun before that year still ends in no
+demotion, and a revocation begun since follows the Ley 140 with its Reglamento. -/
+theorem an_earlier_proceeding_since_the_regulation :
+    (cell.fire firstOfRules earlierProceeding).1 = "earlier-proceeding" ∧
+    (chamberRules earlierProceeding).appointment.remove.value? = some directorRemovals ∧
+    (judgesRules earlierProceeding).appointment.remove.value? = some magistrateRemovals ∧
+    (viceRules earlierProceeding).appointment.remove.value? = some directorRemovals ∧
+    routesWith firstOfRules earlierProceedingBetweenSessions =
+      some (some (benchRules earlierProceedingBetweenSessions)) := by
+  and_intros <;> rfl
+
+/-- From 19 January 2022 a revocation begun before that year goes on under the Ley No. 82: the ways
+are those of 31 December 2021, and the court's President has the two of that day. How the judges are
+chosen stays as on any other day. -/
+theorem a_revocation_begun_earlier_goes_on_under_the_law_of_1997 :
+    (cell.fire firstOfRules earlierCase).1 = "earlier-revocation" ∧
+    routesWith firstOfRules earlierCase = some (some (benchRules earlierCase)) ∧
+    (presidentRules earlierCase).appointment.remove.value? = some
+      [.forCause [.initiative [.actor .headOfState], assembly], .forCause [heard, assembly]] ∧
+    (viceRules earlierCase).appointment.remove.value? = some
+      [.forCause [asked, assembly], .forCause [heard, assembly], .forCause [asked, council],
+       .forCause [heard, council]] ∧
+    (chamberRules earlierCase).appointment.remove.value? =
+      (judges2020 ordinaryDay).appointment.remove.value? ∧
+    (judgesRules earlierCase).appointment.remove.value? =
+      (judges2020 ordinaryDay).appointment.remove.value? ∧
+    (layRules earlierCase).appointment.remove.value? =
+      (lay2020 ordinaryDay).appointment.remove.value? ∧
+    (judgesRules earlierCase).appointment.appoint =
+      (judgesRules ordinaryDay).appointment.appoint ∧
+    (cell.fire firstOfRules earlierCaseBetweenSessions).1 = "earlier-revocation" ∧
+    (cell.fire firstOfRules earlierCaseExceptional).1 = "exceptional-situation" := by
+  and_intros <;> rfl
+
+/-- Where such a revocation is against a judge of the Sala de lo Militar, professional or lay, the
+Minister's part is left open again, with the gap on the law of the military courts. The rest of the
+bench is as in any other. Until 31 December 2021 the fact changes nothing. -/
+theorem a_revocation_begun_earlier_in_the_military_chamber :
+    (cell.fire firstOfRules earlierMilitaryCase).1 = "earlier-revocation" ∧
+    removesWith firstOfRules earlierMilitaryCase = some (some
+      [(presidentRules earlierCase).appointment.remove, (viceRules earlierCase).appointment.remove,
+       .undetermined [militaryRemoval2003, militaryRules],
+       .undetermined [militaryRemoval2003, militaryRules],
+       .undetermined [militaryRemoval2003, militaryRules]]) ∧
+    stepsWith firstOfRules earlierMilitaryCase = stepsWith firstOfRules ordinaryDay ∧
+    (cell.fire firstOf140 earlierMilitaryCase).1 = "earlier-revocation" ∧
+    removesWith firstOf140 earlierMilitaryCase = some (some
+      [.undetermined [chiefRemoval, earlierRevocation], .undetermined [earlierRevocation],
+       .undetermined [earlierRevocation, militaryRemoval2003, militaryRules],
+       .undetermined [earlierRevocation, militaryRemoval2003, militaryRules]]) ∧
+    removesWith lastBeforeRules earlierMilitaryCaseBetweenSessions =
+      removesWith firstOf140 earlierMilitaryCase ∧
+    routesWith lastOf82 earlierMilitaryCase = routesOn lastOf82 := by
+  and_intros <;> rfl
+
+/-- Today eight routes fill the bench: the Vice-President who heads the military courts, and the
+magistrates and the lay judges of the Sala de lo Militar, have routes of their own since 1 February
+2022. The court and the ministry of the armed forces set the seats of that chamber together. -/
+theorem who_is_elected_today :
+    (cell.standard day2026).1 = "elected-by-assembly" ∧
+    (cell.standard firstOf146).1 = "elected-by-assembly" ∧
+    routesOn firstOf146 = some (some (bench146 ordinaryDay)) ∧
+    routesOn lastBefore426 = some (some (bench146 ordinaryDay)) ∧
+    routesOn firstOf426 = some (some (bench426 ordinaryDay)) ∧
+    moversOn day2026 =
+      some (some
+        [some (.only [.actor .headOfState]),
+         some (.only [.actor (.other "Presidente del Tribunal Supremo Popular")]),
+         some (.only [.actor (.other "Presidente del Tribunal Supremo Popular")]),
+         some .application, some .application,
+         some (.only [.actor (.other "Presidente del Tribunal Supremo Popular")]),
+         some (.only [.actor (.other "Comisión Nacional de Candidatura")]),
+         some (.only [.actor (.other
+           "comisiones de candidaturas de los ministerios de las Fuerzas Armadas Revolucionarias \
+             y del Interior")])]) ∧
+    stepsWith day2026 ordinaryDay =
+      some (some
+        [some [.elect .legislature], some [approved, evaluated, .elect .legislature],
+         some [approved, evaluated, minister, .elect .legislature],
+         some [examined, approved, evaluated, asked, .elect .legislature],
+         some [examined, approved, evaluated, asked, .elect .legislature],
+         some [approved, evaluated, minister, .elect .legislature],
+         some [.elect .legislature], some [.elect .legislature]]) ∧
+    stepsWith firstOf146 ordinaryDay = stepsWith day2026 ordinaryDay ∧
+    seatsOn day2026 = some (some
+      [some (.exactly 1), none, some (.exactly 1), none, none, none, none, none]) ∧
+    (militaryJudges426 ordinaryDay).seats = .delegated (.body (.other
+      "Tribunal Supremo Popular, de conjunto con el Ministerio de las Fuerzas Armadas \
+        Revolucionarias")) [b24, b24seats] ∧
+    (militaryLayRules ordinaryDay).seats = (militaryJudges146 ordinaryDay).seats ∧
+    termsWith day2026 ordinaryDay =
+      some (some [some {}, some {}, some {}, some {}, some {}, some {}, fiveYears, fiveYears]) := by
+  and_intros <;> rfl
+
+/-- Today the ministry of the armed forces is heard before the Consejo de Gobierno decides to ask
+  for
+the revocation of that Vice-President or of a magistrate of the Sala de lo Militar. The last two
+  ways
+of the sixth route are the definitive demotion. -/
+theorem how_a_judge_of_the_military_chamber_is_removed_today :
+    (militaryVice426 ordinaryDay).appointment.remove.value? = some
+      [.forCause [heard, assembly], .forCause [ministry, approved, asked, assembly],
+       .forCause [union, ministry, approved, asked, assembly], .forCause [heard, council],
+       .forCause [ministry, approved, asked, council],
+       .forCause [union, ministry, approved, asked, council]] ∧
+    (militaryJudges426 ordinaryDay).appointment.remove.value? = some
+      [.forCause [heard, assembly], .forCause [ministry, approved, asked, assembly],
+       .forCause [union, ministry, approved, asked, assembly], .forCause [heard, council],
+       .forCause [ministry, approved, asked, council],
+       .forCause [union, ministry, approved, asked, council],
+       .forCause [asked, .consultation .legislature, ministry, approved],
+       .forCause [asked, .consultation (.other "Consejo de Estado"), ministry, approved]] ∧
+    (militaryLayRules ordinaryDay).appointment.remove.value? = some
+      [.forCause [asked, assembly], .forCause [heard, assembly], .forCause [asked, council]] ∧
+    (chamberOrdinary ordinaryDay).appointment.remove.value? = some chamberRemovals ∧
+    (judgesOrdinary ordinaryDay).appointment.remove.value? = some judgeRemovals ∧
+    humanPoints (cell.standard day2026).2 = [chiefRemovalByRules] ∧
+    isPartial (cell.standard day2026).2 = false := by
+  and_intros <;> rfl
+
+/-- From 1 February to 12 June 2022 what the coordination with the ministry is in a removal is left
+to a person, for that Vice-President and for the magistrates of that chamber. -/
+theorem the_part_of_the_ministry_until_the_regulation :
+    removesWith firstOf146 ordinaryDay = some (some
+      [.undetermined [chiefRemovalByRules], (viceRules ordinaryDay).appointment.remove,
+       .undetermined [coordination], (chamberRules ordinaryDay).appointment.remove,
+       (judgesRules ordinaryDay).appointment.remove, .undetermined [coordination],
+       (layRules ordinaryDay).appointment.remove,
+       (militaryLayRules ordinaryDay).appointment.remove]) ∧
+    removesWith lastBefore426 ordinaryDay = removesWith firstOf146 ordinaryDay ∧
+    humanPoints (cell.standard firstOf146).2 =
+      [chiefRemovalByRules, coordination, coordination] := by
+  and_intros <;> rfl
+
+/-- Today, the other facts: between sessions, without the competition, for a judge of a lower court,
+for a lay judge held over and in an exceptional situation. No competition is asked for the Sala de
+  lo
+Militar, so its steps are the same with it or without it. -/
+theorem the_other_facts_today :
+    (cell.fire day2026 betweenSessions).1 = "elected-by-council" ∧
+    (cell.fire firstOf146 betweenSessions).1 = "elected-by-council" ∧
+    stepsWith firstOf146 betweenSessions = stepsWith day2026 betweenSessions ∧
+    stepsWith day2026 betweenSessions =
+      some (some
+        [some [.elect .legislature],
+         some [approved, evaluated, .elect (.other "Consejo de Estado")],
+         some [approved, evaluated, minister, .elect (.other "Consejo de Estado")],
+         some [examined, approved, evaluated, asked, .elect (.other "Consejo de Estado")],
+         some [examined, approved, evaluated, asked, .elect (.other "Consejo de Estado")],
+         some [approved, evaluated, minister, .elect (.other "Consejo de Estado")],
+         some [.elect (.other "Consejo de Estado")],
+         some [.elect (.other "Consejo de Estado")]]) ∧
+    confirmsWith day2026 betweenSessions =
+      some (some [.determined [] [t79president], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
+    (cell.fire day2026 withoutCompetition).1 = "without-competition" ∧
+    (cell.fire firstOf146 withoutCompetition).1 = "without-competition" ∧
+    (chamberOrdinary withoutCompetition).appointment.appoint.value? =
+      some [approved, evaluated, .elect .legislature] ∧
+    (militaryJudges426 withoutCompetition).appointment =
+      (militaryJudges426 ordinaryDay).appointment ∧
+    (cell.fire day2026 fromLowerCourt).1 = "elected-by-assembly" ∧
+    stepsWith day2026 fromLowerCourt = stepsWith day2026 ordinaryDay ∧
+    (cell.fire day2026 heldOver).1 = "lay-held-over" ∧
+    (cell.fire firstOf146 heldOver).1 = "lay-held-over" ∧
+    termsWith day2026 heldOver =
+      some (some [some {}, some {}, some {}, some {}, some {}, some {}, none, none]) ∧
+    termsWith day2026 toVacancy = termsWith day2026 ordinaryDay ∧
+    (cell.fire day2026 exceptionalDay).1 = "exceptional-situation" ∧
+    (cell.fire day2026 exceptionalDay).2.value?.map (·.routes) =
+      some (.undetermined [situation2022, specialRules2019]) := by
+  and_intros <;> rfl
+
+/-- What was begun before the Ley No. 146 goes on under the law of its day. Under which law a
+revocation begun in January 2022 goes on is left to a person. -/
+theorem what_was_begun_before_the_law_on_the_military_courts :
+    (cell.fire firstOf146 januaryCase).1 = "earlier-revocation" ∧
+    (militaryVice146 januaryCase).appointment.remove = .undetermined [januaryRevocation,
+      coordination] ∧
+    (militaryJudges146 januaryCase).appointment.remove = .undetermined [januaryRevocation,
+      coordination] ∧
+    (cell.fire day2026 januaryCase).1 = "earlier-revocation" ∧
+    removesWith day2026 januaryCase = some (some
+      [.undetermined [chiefRemovalByRules], (viceRules ordinaryDay).appointment.remove,
+       .undetermined [januaryRevocation], (chamberRules ordinaryDay).appointment.remove,
+       (judgesRules ordinaryDay).appointment.remove, .undetermined [januaryRevocation],
+       (layRules ordinaryDay).appointment.remove,
+       (militaryLayRules ordinaryDay).appointment.remove]) ∧
+    (cell.fire day2026 januaryProceeding).1 = "earlier-proceeding" ∧
+    (militaryJudges426 januaryProceeding).appointment.remove.value? = some januaryRemovals ∧
+    (cell.fire day2026 earlierProceeding).1 = "earlier-proceeding" ∧
+    (militaryJudges426 earlierProceeding).appointment.remove.value? = some militaryRevocations ∧
+    (cell.fire firstOf146 earlierProceeding).1 = "earlier-proceeding" ∧
+    (cell.fire day2026 earlierMilitaryCase).1 = "earlier-revocation" ∧
+    (militaryJudges426 earlierMilitaryCase).appointment.remove = .undetermined
+      [militaryRemoval2003, militaryRules] ∧
+    (militaryLayRules earlierMilitaryCase).appointment.remove = .undetermined
+      [militaryRemoval2003, militaryRules] ∧
+    (judgesOrdinary earlierMilitaryCase).appointment.remove.value? = some judgeRemovals ∧
+    (militaryVice426 earlierCase).appointment.remove.value? = some removals2020 ∧
+    (cell.fire lastBefore146 januaryCase).1 = "elected-by-assembly" ∧
+    routesWith lastBefore146 januaryCase = routesOn lastBefore146 ∧
+    (cell.fire lastBefore146 januaryCaseBetweenSessions).1 = "elected-by-council" ∧
+    (cell.fire lastBeforeRules januaryCaseBetweenSessions).1 = "elected-by-council" := by
   and_intros <;> rfl
 
 /-- The cell says nothing before 1 January 1998. -/
