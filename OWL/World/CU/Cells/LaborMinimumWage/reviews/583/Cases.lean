@@ -64,21 +64,6 @@ theorem r583_day_before_coverage :
     (cell.standard { year := 2014, month := 6, day := 17 }).1 = "outside-coverage" := by
   and_intros <;> rfl
 
-/-- Ley 116, articles 110 and 113: a minimum is owed and the Council of Ministers sets it; no text
-held states its figure then. -/
-theorem r583_first_day_no_figure :
-    (cell.standard { year := 2014, month := 6, day := 18 }).2.isDetermined = false ∧
-    (cell.standard { year := 2014, month := 6, day := 18 }).2.stops.any
-        (fun b => b.isOpen) = true := by
-  and_intros <;> rfl
-
-/-- The same in January 2019: the resolution of 2005 is not held. -/
-theorem r583_2019_no_figure :
-    (cell.standard { year := 2019, month := 1, day := 1 }).2.isDetermined = false ∧
-    (cell.standard { year := 2019, month := 1, day := 1 }).2.stops.any
-        (fun b => b.isOpen) = true := by
-  and_intros <;> rfl
-
 /-- Resolución 29/2020, item Primero: 2100 pesos a month. -/
 theorem r583_standard_2021 :
     (cell.standard { year := 2021, month := 1, day := 1 }).2.value?.map (fun a => a.rate) =

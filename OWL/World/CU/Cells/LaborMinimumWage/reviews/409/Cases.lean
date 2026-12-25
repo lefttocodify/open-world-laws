@@ -108,11 +108,6 @@ theorem r409_day_before_is_outside :
     (cell.standard r409_eve).1 = "outside-coverage" := by
   and_intros <;> rfl
 
-/-- The mirror holds no figure for the minimum wage before 2021. -/
-theorem r409_rate_before_2021_is_not_held :
-    isPartial (cell.standard r409_in2020).2 = true := by
-  and_intros <;> rfl
-
 /-- Item Segundo of Resolution 14 of 2026: 16.84 pesos an hour for a wage earned by the hour. -/
 theorem r409_hourly_first_day :
     (cell.fire r409_first3210
@@ -217,27 +212,6 @@ theorem r409_unlisted_new :
       { week := .fortyFour, hourly := false, regime := .unlistedForeigner }).2.value? = none := by
   and_intros <;> rfl
 
-/-- Before Law 118 the mirror holds no rule for such a post and no figure for the person. -/
-theorem r409_post_first_day :
-    (cell.fire r409_firstDay
-      { week := .fortyFour, hourly := false,
-        regime := .foreignInvestmentPost }).2.value? = none ∧
-    isPartial (cell.fire r409_firstDay
-      { week := .fortyFour, hourly := false,
-        regime := .foreignInvestmentPost }).2 = true := by
-  and_intros <;> rfl
-
-/-- Still so on 27 June 2014. The mirror counts Law 118 to 28 June from
-the day a chamber of commerce gave: no official text states it. -/
-theorem r409_post_before_law_118 :
-    (cell.fire r409_beforeInvest
-      { week := .fortyFour, hourly := false,
-        regime := .foreignInvestmentPost }).2.value? = none ∧
-    isPartial (cell.fire r409_beforeInvest
-      { week := .fortyFour, hourly := false,
-        regime := .foreignInvestmentPost }).2 = true := by
-  and_intros <;> rfl
-
 /-- Article 28.2 of Law 118 leaves the labour regime, rights and obligations of these workers to the
 bodies of the enterprise or the parties: no figure, and nothing the text leaves open. -/
 theorem r409_post_first_day_of_law_118 :
@@ -308,16 +282,6 @@ theorem r409_post_first_new_day :
       (cell.fire r409_firstNew
       { week := .fortyFour, hourly := false,
         regime := .foreignInvestment }).2.value? := by
-  and_intros <;> rfl
-
-/-- Before Resolution 25 of 2019 the mirror holds no figure for a budgeted unit either. -/
-theorem r409_budgeted_before_the_scale :
-    (cell.fire r409_beforeScale
-      { week := .fortyFour, hourly := false,
-        regime := .budgetedUnit }).2.value? = none ∧
-    isPartial (cell.fire r409_beforeScale
-      { week := .fortyFour, hourly := false,
-        regime := .budgetedUnit }).2 = true := by
   and_intros <;> rfl
 
 /-- Item Primero of Resolution 25 of 2019: the first group of the scale of the budgeted units is 400
