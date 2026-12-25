@@ -134,21 +134,20 @@ theorem first_president_serves_the_rest_of_the_mandate :
       (·.limit)) = some (.undetermined [shortCounts]) := by
   and_intros <;> rfl
 
-/-- A replacement's term and limit are left to a person in each version, and wait for no law since
-the Ley No. 136/2020. -/
+/-- A replacement's term and limit are left to a person in each version. -/
 theorem replacement_is_open :
     (cell.fire early2019 { holding := .replacement, brokenService := false }).1 =
       "replacement-president" ∧
     ((cell.fire early2019 { holding := .replacement, brokenService := false }).2.value?.map
-      (·.term)) = some (.undetermined [replacementLength, lawBefore2019]) ∧
+      (·.term)) = some (.undetermined [replacementLength]) ∧
     ((cell.fire early2019 { holding := .replacement, brokenService := false }).2.value?.map
-      (·.limit)) = some (.undetermined [shortCounts, lawBefore2019]) ∧
+      (·.limit)) = some (.undetermined [shortCounts]) ∧
     (cell.fire day2020 { holding := .replacement, brokenService := false }).1 =
       "replacement-president" ∧
     ((cell.fire day2020 { holding := .replacement, brokenService := false }).2.value?.map
-      (·.term)) = some (.undetermined [replacementElectoral, lawBefore2020]) ∧
+      (·.term)) = some (.undetermined [replacementElectoral]) ∧
     ((cell.fire day2020 { holding := .replacement, brokenService := false }).2.value?.map
-      (·.limit)) = some (.undetermined [shortCounts, lawBefore2020]) ∧
+      (·.limit)) = some (.undetermined [shortCounts]) ∧
     (cell.fire day2026 { holding := .replacement, brokenService := false }).1 =
       "replacement-president" ∧
     ((cell.fire day2026 { holding := .replacement, brokenService := false }).2.value?.map
@@ -186,21 +185,42 @@ theorem interim_for_180_days_at_most :
     (cell.fire early2019 { holding := .interim, brokenService := false }).1 =
       "interim-president" ∧
     ((cell.fire early2019 { holding := .interim, brokenService := false }).2.value?.map
-      (·.term)) = some (.undetermined [untilElection, lawBefore2019]) ∧
+      (·.term)) = some (.undetermined [untilElection]) ∧
     ((cell.fire early2019 { holding := .interim, brokenService := false }).2.value?.map
-      (·.limit)) = some (.undetermined [interimCounts, lawBefore2019]) ∧
+      (·.limit)) = some (.undetermined [interimCounts]) ∧
     (cell.fire lastBefore136 { holding := .interim, brokenService := false }).1 =
       "interim-president" ∧
     ((cell.fire lastBefore136 { holding := .interim, brokenService := false }).2.value?.map
-      (·.term)) = some (.undetermined [untilElection, lawBefore2020]) ∧
+      (·.term)) = some (.undetermined [untilElection]) ∧
     ((cell.fire lastBefore136 { holding := .interim, brokenService := false }).2.value?.map
-      (·.limit)) = some (.undetermined [interimCounts, lawBefore2020]) ∧
+      (·.limit)) = some (.undetermined [interimCounts]) ∧
     (cell.fire firstOf136 { holding := .interim, brokenService := false }).1 =
       "interim-president" ∧
     ((cell.fire firstOf136 { holding := .interim, brokenService := false }).2.value?.map
       (·.term)) = some (.undetermined [interimMaximum]) ∧
     ((cell.fire firstOf136 { holding := .interim, brokenService := false }).2.value?.map
       (·.limit)) = some (.undetermined [interimCounts]) := by
+  and_intros <;> rfl
+
+/-- Before the Ley No. 136/2020 too, the answers for a replacement and for the interim holder wait
+for no law: what is open is left to a person. -/
+theorem vacancy_waits_for_no_law :
+    isPartial (cell.fire early2019 { holding := .replacement, brokenService := false }).2 =
+      false ∧
+    isPartial (cell.fire lastBefore127 { holding := .replacement, brokenService := false }).2 =
+      false ∧
+    isPartial (cell.fire firstOf127 { holding := .replacement, brokenService := false }).2 =
+      false ∧
+    isPartial (cell.fire lastBefore136 { holding := .replacement, brokenService := false }).2 =
+      false ∧
+    isPartial (cell.fire early2019 { holding := .interim, brokenService := false }).2 =
+      false ∧
+    isPartial (cell.fire lastBefore127 { holding := .interim, brokenService := false }).2 =
+      false ∧
+    isPartial (cell.fire firstOf127 { holding := .interim, brokenService := false }).2 =
+      false ∧
+    isPartial (cell.fire lastBefore136 { holding := .interim, brokenService := false }).2 =
+      false := by
   and_intros <;> rfl
 
 /-- A person in two classes at once is answered by the branch for how they hold the office, and the
@@ -213,7 +233,7 @@ theorem break_stays_open_in_every_class_1 :
     (cell.fire early2019 { holding := .replacement, brokenService := true }).1 =
       "replacement-president" ∧
     ((cell.fire early2019 { holding := .replacement, brokenService := true }).2.value?.map
-      (·.limit)) = some (.undetermined [shortCounts, afterBreak, lawBefore2019]) ∧
+      (·.limit)) = some (.undetermined [shortCounts, afterBreak]) ∧
     (cell.fire early2019 { holding := .keptOn, brokenService := true }).1 =
       "kept-on" ∧
     ((cell.fire early2019 { holding := .keptOn, brokenService := true }).2.value?.map
@@ -221,7 +241,7 @@ theorem break_stays_open_in_every_class_1 :
     (cell.fire early2019 { holding := .interim, brokenService := true }).1 =
       "interim-president" ∧
     ((cell.fire early2019 { holding := .interim, brokenService := true }).2.value?.map
-      (·.limit)) = some (.undetermined [interimCounts, afterBreak, lawBefore2019]) := by
+      (·.limit)) = some (.undetermined [interimCounts, afterBreak]) := by
   and_intros <;> rfl
 
 /-- A person in two classes at once is answered by the branch for how they hold the office, and the
@@ -234,7 +254,7 @@ theorem break_stays_open_in_every_class_2 :
     (cell.fire day2020 { holding := .replacement, brokenService := true }).1 =
       "replacement-president" ∧
     ((cell.fire day2020 { holding := .replacement, brokenService := true }).2.value?.map
-      (·.limit)) = some (.undetermined [shortCounts, returnAfterBreak, lawBefore2020]) ∧
+      (·.limit)) = some (.undetermined [shortCounts, returnAfterBreak]) ∧
     (cell.fire day2020 { holding := .keptOn, brokenService := true }).1 =
       "kept-on" ∧
     ((cell.fire day2020 { holding := .keptOn, brokenService := true }).2.value?.map
@@ -242,7 +262,7 @@ theorem break_stays_open_in_every_class_2 :
     (cell.fire day2020 { holding := .interim, brokenService := true }).1 =
       "interim-president" ∧
     ((cell.fire day2020 { holding := .interim, brokenService := true }).2.value?.map
-      (·.limit)) = some (.undetermined [interimCounts, returnAfterBreak, lawBefore2020]) := by
+      (·.limit)) = some (.undetermined [interimCounts, returnAfterBreak]) := by
   and_intros <;> rfl
 
 /-- A person in two classes at once is answered by the branch for how they hold the office, and the
