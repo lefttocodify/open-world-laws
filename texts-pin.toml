@@ -1,6 +1,6 @@
 # texts-pin.toml: the commit of the text mirror that every check reads.
 schema = "texts-pin/1"
 repo = "lefttocodify/open-world-texts"
-commit = "41303571cead3fe098a55b82ed5168987cc4c111"
-manifest_sha256 = "6062f7960c60d54c709067c5a2ef838ad7ea09fb563898bb6bca49474c8a9bfd"
-pinned_at = "2026-12-25T03:43:33Z"
+commit = "1ce210c26b544b0ff2639213c1130153c4553120"
+manifest_sha256 = "c1d7e8bcae7b5e9ebcee254a23e01891104a92f3d8b4d114410ac4e54f036fbc"
+pinned_at = "2026-12-25T05:08:25Z"
