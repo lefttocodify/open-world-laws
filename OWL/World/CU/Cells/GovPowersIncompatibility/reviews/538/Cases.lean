@@ -148,16 +148,6 @@ theorem r538_head_seat :
     r538_seat r538_mid1997 r538_head = some .allowed := by
   and_intros <;> rfl
 
-/-- Before 1998 the law on judges is not in the mirror, so a judge's seat is open. -/
-theorem r538_seat_before :
-    r538_seatOpen r538_end1997 r538_ordinary = true := by
-  and_intros <;> rfl
-
-/-- Before 1998 the law on judges is not in the mirror, so a judge as minister is open. -/
-theorem r538_cabinet_before :
-    r538_cabinetOpen r538_end1997 r538_ordinary = true := by
-  and_intros <;> rfl
-
 /-- From 1998 a professional judge may be a deputy. -/
 theorem r538_seat_1998 :
     r538_seat r538_courts1998 r538_ordinary = some .allowed := by

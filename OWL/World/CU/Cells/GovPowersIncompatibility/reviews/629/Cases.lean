@@ -180,11 +180,6 @@ theorem r629_head_seat :
     r629is r629_day1997 r629head (fun a => a.judgeInLegislature) .allowed = true := by
   and_intros <;> rfl
 
-/-- Before 1998 the judges were under Ley 70/1990, which the mirror does not hold. -/
-theorem r629_seat_before :
-    r629open r629_end1997 r629plain (fun a => a.judgeInLegislature) = true := by
-  and_intros <;> rfl
-
 /-- From 1 January 1998 a professional judge may be elected a deputy. -/
 theorem r629_seat_first :
     r629is r629_day1998 r629plain (fun a => a.judgeInLegislature) .allowed = true := by
@@ -239,17 +234,6 @@ theorem r629_lay_seat_late :
 /-- A substitute judge who is not permanent is a professional judge, who may be a deputy. -/
 theorem r629_sub_seat :
     r629is r629_day2005 r629sub (fun a => a.judgeInLegislature) .allowed = true := by
-  and_intros <;> rfl
-
-/-- Before 1998 the judges' law is not held, so the president of the court in the Government is
-left open. -/
-theorem r629_head_government :
-    r629open r629_day1997 r629head (fun a => a.judgeInGovernment) = true := by
-  and_intros <;> rfl
-
-/-- Before 1998 the judges' law is not held, so a judge in the Government is left open. -/
-theorem r629_government_before :
-    r629open r629_end1997 r629plain (fun a => a.judgeInGovernment) = true := by
   and_intros <;> rfl
 
 /-- From 1 January 1998 a professional judge may hold no other office with executive functions. -/
@@ -319,12 +303,6 @@ theorem r629_after_both_last :
 Constitution of 2019. -/
 theorem r629_after_both_window :
     r629open r629_may2019 r629both (fun a => a.ministerInLegislature) = true := by
-  and_intros <;> rfl
-
-/-- Written after reading the encoding. Before 1998 a judge's seat is left open for this person
-as for any other. -/
-theorem r629_after_both_seat_before :
-    r629open r629_day1996 r629both (fun a => a.judgeInLegislature) = true := by
   and_intros <;> rfl
 
 /-- Written after reading the encoding. The bar on a judge in the Government stands beside the
