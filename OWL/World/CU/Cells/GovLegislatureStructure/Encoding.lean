@@ -8,8 +8,9 @@ with the power to make laws, and article 104 makes it up of deputies, so there i
 Article 105 has it elected for five years, and article 11 of Ley 72/1992 and then article 12 of Ley
 127/2019 say so of the deputies. Article 209 leaves the number of deputies to the law. Until 12 July
 2019 article 14 of Ley 72/1992 counts them by the inhabitants of each municipality, and from 13 July
-2019 article 21 of Ley 127/2019 does, with other figures. No text in the mirror gives which
-municipalities there are, or their inhabitants.
+2019 article 21 of Ley 127/2019 does, with other figures. Ley 110/2010 says that there are 168
+municipalities, and lists those of five provinces. No text in the mirror lists those of the other
+ten, or gives the inhabitants of any.
 
 Three classes have branches of their own. The first special provision of the Constitution keeps the
 deputies of the IX Legislatura in office, and from 13 July 2019 their number is still that of the
@@ -147,6 +148,15 @@ def c166 : Cite :=
       provincias y municipios; su número, límites y denominación se establecen en la \
       ley." }
 
+/-- Ley 110/2010, article 1, which gives article 1 of Ley 1304/1976 these words: how many
+municipalities there are. -/
+def d1 : Cite :=
+  { source := "CU", provision := "go-2010-ex23-ley-110/articulo-1", version := "2010-09-02"
+    language := "es"
+    quote := "El territorio nacional, para los fines político-administrativos, se divide en \
+      quince provincias y en ciento sesenta y ocho municipios, incluyendo el municipio especial \
+      Isla de la Juventud" }
+
 /-- Ley 127/2019, article 12: the deputies are elected for five years. -/
 def l12 : Cite :=
   { source := "CU", provision := "goc-2019-735-o60/articulo-12", version := "2019-07-13"
@@ -220,11 +230,14 @@ def n55 : Cite :=
     language := "es"
     quote := "Vencimiento del término por el que fue elegido" }
 
-/-- Under Ley 72/1992: which municipalities there were. -/
+/-- Under Ley 72/1992: which municipalities there were in ten of the fifteen provinces. -/
 def divisions : Blocker :=
-  .gap "the law that fixes the number, limits and names of the municipalities, so far as it was in \
-    force on each day from 2 November 1992 to 12 July 2019, and which the text mirror does not \
-    hold: article 14 of Ley 72/1992 counts the deputies municipality by municipality"
+  .gap "the articles of Ley 1304/1976 that list the municipalities of the provinces of Villa \
+    Clara, Cienfuegos, Sancti Spíritus, Ciego de Ávila, Camagüey, Las Tunas, Holguín, Granma, \
+    Santiago de Cuba and Guantánamo, as they were in force on each day until 12 July 2019, and \
+    which the text mirror does not hold: Ley 110/2010 gives the country 168 municipalities and \
+    lists only those of the other five provinces, and article 14 of Ley 72/1992 counts the \
+    deputies municipality by municipality"
 
 /-- Under Ley 72/1992: the population of each municipality. -/
 def population : Blocker :=
@@ -243,11 +256,14 @@ def remainder1992 : Blocker :=
       lets a vacant seat wait for the next general elections, which can be read to end \
       every deputy's time with the Assembly's."
 
-/-- From Ley 127/2019: which municipalities there are. -/
+/-- From Ley 127/2019: which municipalities there are in ten of the fifteen provinces. -/
 def municipalities : Blocker :=
-  .gap "the law that fixes the number, limits and names of the municipalities, under article 166 \
-    of the Constitution, for each day from 13 July 2019, and which the text mirror does not \
-    hold: article 21 of Ley 127/2019 counts the deputies municipality by municipality"
+  .gap "the articles of Ley 1304/1976 that list the municipalities of the provinces of Villa \
+    Clara, Cienfuegos, Sancti Spíritus, Ciego de Ávila, Camagüey, Las Tunas, Holguín, Granma, \
+    Santiago de Cuba and Guantánamo, as they were in force on each day from 13 July 2019, under \
+    article 166 of the Constitution, and which the text mirror does not hold: Ley 110/2010 gives \
+    the country 168 municipalities and lists only those of the other five provinces, and article \
+    21 of Ley 127/2019 counts the deputies municipality by municipality"
 
 /-- From Ley 127/2019: the population of each municipality. -/
 def inhabitants : Blocker :=
@@ -342,13 +358,14 @@ def extended2019 : Exception Local Answer :=
   { name := "extended-period"
     summary := "An Assembly that has extended its period, for exceptional circumstances that \
       prevent the normal holding of the elections."
-    basis := [c103, c104, c105, c209, e11, e14, c105more, c210, c210vacant, e100, e125, e125wait,
-      e153]
+    basis := [c103, c104, c105, c209, e11, e14, d1, c105more, c210, c210vacant, e100, e125,
+      e125wait, e153]
     applies := fun _ l => l.extended
     outcome := fun _ l =>
       .determined
         (assembly (prolonged remainder1992 l))
-        [c103, c104, c105, c209, e11, e14, c105more, c210, c210vacant, e100, e125, e125wait, e153] }
+        [c103, c104, c105, c209, e11, e14, d1, c105more, c210, c210vacant, e100, e125, e125wait,
+          e153] }
 
 /-- A deputy elected to a seat left unfilled or vacant, in an ordinary period, before Ley 127/2019.
 -/
@@ -356,12 +373,13 @@ def vacancy2019 : Exception Local Answer :=
   { name := "vacant-seat"
     summary := "A deputy elected to a seat that the general election left unfilled or that fell \
       vacant."
-    basis := [c103, c104, c105, c209, e11, e14, c210, c210vacant, e100, e125, e125wait, e153]
+    basis := [c103, c104, c105, c209, e11, e14, d1, c210, c210vacant, e100, e125, e125wait,
+      e153]
     applies := fun _ l => !l.extended && l.vacancy
     outcome := fun _ _ =>
       .determined
         (assembly (.undetermined [remainder1992]))
-        [c103, c104, c105, c209, e11, e14, c210, c210vacant, e100, e125, e125wait, e153] }
+        [c103, c104, c105, c209, e11, e14, d1, c210, c210vacant, e100, e125, e125wait, e153] }
 
 /-- The IX Legislatura, from Ley 127/2019, which changes how the deputies are counted. It comes
 before the other classes, whose blockers its term lists where they apply. -/
@@ -369,81 +387,82 @@ def ninthLaw : Exception Local Answer :=
   { name := "ninth-legislature"
     summary := "The IX Legislatura, whose deputies were in office when the Constitution came \
       into force, and were counted by the law before Ley 127/2019."
-    basis := [c103, c104, sp1, r3, c105more, l12, c210, c210vacant, l189, l211, l211wait, l232]
+    basis := [c103, c104, d1, sp1, r3, c105more, l12, c210, c210vacant, l189, l211, l211wait,
+      l232]
     applies := fun _ l => l.ninth
     outcome := fun _ l =>
       .determined
         (assembly (inherited mandate remainder l))
-        [c103, c104, sp1, r3, c105more, l12, c210, c210vacant, l189, l211, l211wait, l232] }
+        [c103, c104, d1, sp1, r3, c105more, l12, c210, c210vacant, l189, l211, l211wait, l232] }
 
 /-- An Assembly that has extended its own period under article 105, from Ley 127/2019. -/
 def extendedLaw : Exception Local Answer :=
   { name := "extended-period"
     summary := "An Assembly that has extended its period, for exceptional circumstances that \
       prevent the normal holding of the elections."
-    basis := [c103, c104, c105, c209, c166, l12, l21, l21two, c105more, c210, c210vacant, l189,
-      l211, l211wait, l232]
+    basis := [c103, c104, c105, c209, c166, d1, l12, l21, l21two, c105more, c210, c210vacant,
+      l189, l211, l211wait, l232]
     applies := fun _ l => !l.ninth && l.extended
     outcome := fun _ l =>
       .determined
         (counted (prolonged remainder l))
-        [c103, c104, c105, c209, c166, l12, l21, l21two, c105more, c210, c210vacant, l189, l211,
-          l211wait, l232] }
+        [c103, c104, c105, c209, c166, d1, l12, l21, l21two, c105more, c210, c210vacant, l189,
+          l211, l211wait, l232] }
 
 /-- A deputy elected to a seat left unfilled or vacant, in an ordinary period, from Ley 127/2019. -/
 def vacancyLaw : Exception Local Answer :=
   { name := "vacant-seat"
     summary := "A deputy elected to a seat that the general election left unfilled or that fell \
       vacant."
-    basis := [c103, c104, c105, c209, c166, l12, l21, l21two, c210, c210vacant, l189, l211,
+    basis := [c103, c104, c105, c209, c166, d1, l12, l21, l21two, c210, c210vacant, l189, l211,
       l211wait, l232]
     applies := fun _ l => !l.ninth && !l.extended && l.vacancy
     outcome := fun _ _ =>
       .determined
         (counted (.undetermined [remainder]))
-        [c103, c104, c105, c209, c166, l12, l21, l21two, c210, c210vacant, l189, l211, l211wait,
-          l232] }
+        [c103, c104, c105, c209, c166, d1, l12, l21, l21two, c210, c210vacant, l189, l211,
+          l211wait, l232] }
 
 /-- The IX Legislatura, from Ley 131/2019, whose article 9 takes the place of the rules of 1996. -/
 def ninth2020 : Exception Local Answer :=
   { name := "ninth-legislature"
     summary := "The IX Legislatura, whose deputies were in office when the Constitution came \
       into force, and were counted by the law before Ley 127/2019."
-    basis := [c103, c104, sp1, n9, n9order, c105more, l12, c210, c210vacant, l189, l211, l211wait,
-      l232, n55]
+    basis := [c103, c104, d1, sp1, n9, n9order, c105more, l12, c210, c210vacant, l189, l211,
+      l211wait, l232, n55]
     applies := fun _ l => l.ninth
     outcome := fun _ l =>
       .determined
         (assembly (inherited mandate2020 remainder2020 l))
-        [c103, c104, sp1, n9, n9order, c105more, l12, c210, c210vacant, l189, l211, l211wait,
-          l232, n55] }
+        [c103, c104, d1, sp1, n9, n9order, c105more, l12, c210, c210vacant, l189, l211,
+          l211wait, l232, n55] }
 
 /-- An Assembly that has extended its own period under article 105, from Ley 131/2019. -/
 def extended2020 : Exception Local Answer :=
   { name := "extended-period"
     summary := "An Assembly that has extended its period, for exceptional circumstances that \
       prevent the normal holding of the elections."
-    basis := [c103, c104, c105, c209, c166, l12, l21, l21two, n9, c105more, c210, c210vacant,
-      l189, l211, l211wait, l232, n55]
+    basis := [c103, c104, c105, c209, c166, d1, l12, l21, l21two, n9, c105more, c210,
+      c210vacant, l189, l211, l211wait, l232, n55]
     applies := fun _ l => !l.ninth && l.extended
     outcome := fun _ l =>
       .determined
         (counted (prolonged remainder2020 l))
-        [c103, c104, c105, c209, c166, l12, l21, l21two, n9, c105more, c210, c210vacant, l189,
-          l211, l211wait, l232, n55] }
+        [c103, c104, c105, c209, c166, d1, l12, l21, l21two, n9, c105more, c210, c210vacant,
+          l189, l211, l211wait, l232, n55] }
 
 /-- A deputy elected to a seat left unfilled or vacant, in an ordinary period, from Ley 131/2019. -/
 def vacancy2020 : Exception Local Answer :=
   { name := "vacant-seat"
     summary := "A deputy elected to a seat that the general election left unfilled or that fell \
       vacant."
-    basis := [c103, c104, c105, c209, c166, l12, l21, l21two, n9, c210, c210vacant, l189, l211,
-      l211wait, l232, n55]
+    basis := [c103, c104, c105, c209, c166, d1, l12, l21, l21two, n9, c210, c210vacant, l189,
+      l211, l211wait, l232, n55]
     applies := fun _ l => !l.ninth && !l.extended && l.vacancy
     outcome := fun _ _ =>
       .determined
         (counted (.undetermined [remainder2020]))
-        [c103, c104, c105, c209, c166, l12, l21, l21two, n9, c210, c210vacant, l189, l211,
+        [c103, c104, c105, c209, c166, d1, l12, l21, l21two, n9, c210, c210vacant, l189, l211,
           l211wait, l232, n55] }
 
 /-- The rule from 10 April 2019, when the Constitution came into force. The IX Legislatura has the
@@ -456,10 +475,10 @@ def since2019 : Rule Local Answer :=
       { name := "asamblea-nacional"
         summary := "The Asamblea Nacional del Poder Popular in its ordinary period, under Ley \
           72/1992."
-        basis := [c103, c104, c105, c209, e11, e14]
+        basis := [c103, c104, c105, c209, e11, e14, d1]
         outcome := fun _ _ =>
           .determined (assembly years)
-            [c103, c104, c105, c209, e11, e14] }
+            [c103, c104, c105, c209, e11, e14, d1] }
     exceptions := [extended2019, vacancy2019] }
 
 /-- The rule from 13 July 2019, when Ley 127/2019 came into force. -/
@@ -471,10 +490,10 @@ def sinceLaw : Rule Local Answer :=
       { name := "asamblea-nacional"
         summary := "The Asamblea Nacional del Poder Popular in its ordinary period, under Ley \
           127/2019."
-        basis := [c103, c104, c105, c209, c166, l12, l21, l21two]
+        basis := [c103, c104, c105, c209, c166, d1, l12, l21, l21two]
         outcome := fun _ _ =>
           .determined (counted deputies)
-            [c103, c104, c105, c209, c166, l12, l21, l21two] }
+            [c103, c104, c105, c209, c166, d1, l12, l21, l21two] }
     exceptions := [ninthLaw, extendedLaw, vacancyLaw] }
 
 /-- The rule from 16 January 2020, when Ley 131/2019 came into force and repealed the rules of 1996.
@@ -486,10 +505,10 @@ def since2020 : Rule Local Answer :=
       { name := "asamblea-nacional"
         summary := "The Asamblea Nacional del Poder Popular in its ordinary period, under Ley \
           127/2019 and Ley 131/2019."
-        basis := [c103, c104, c105, c209, c166, l12, l21, l21two, n9]
+        basis := [c103, c104, c105, c209, c166, d1, l12, l21, l21two, n9]
         outcome := fun _ _ =>
           .determined (counted legislature)
-            [c103, c104, c105, c209, c166, l12, l21, l21two, n9] }
+            [c103, c104, c105, c209, c166, d1, l12, l21, l21two, n9] }
     exceptions := [ninth2020, extended2020, vacancy2020] }
 
 /-- Cuba's structure of the legislature cell. The standard question is in no exception. -/
