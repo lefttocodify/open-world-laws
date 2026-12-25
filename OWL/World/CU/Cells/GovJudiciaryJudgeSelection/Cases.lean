@@ -1191,8 +1191,9 @@ theorem how_the_military_vice_president_is_chosen :
     (cell.fire day2026 militaryViceExceptional).1 = "exceptional-situation" := by
   and_intros <;> rfl
 
-/-- The part of the ministry in the removal of that vice-president is left to a person until 12 June
-2022. From the next day it is heard before the Governing Council decides to ask for the removal. -/
+/-- The part of the ministry in the removal of that vice-president is left to a person until 12
+June 2022. From the next day whether a loss of capacity is still a ground to revoke is left to a
+person. -/
 theorem how_the_military_vice_president_is_removed :
     (cell.fire lastBeforeMilitaryLaw militaryVice).2.value?.map (·.remove.value?) =
       (cell.fire lastBeforeMilitaryLaw supremeVice).2.value?.map (·.remove.value?) ∧
@@ -1200,23 +1201,10 @@ theorem how_the_military_vice_president_is_removed :
       [coordination]) ∧
     (cell.fire lastBeforeMilitaryRules militaryVice).2.value?.map (·.remove) = some (.undetermined
       [coordination]) ∧
-    (cell.fire firstOfMilitaryRules militaryVice).2.value?.map (·.remove.value?) = some (some
-      [.forCause [.consultation (.other "Presidente del Tribunal Supremo Popular"), .vote
-      .legislature [overHalfOfValid] [overHalfOfAll]], .forCause [.consultation (.other
-      "Ministerio de las Fuerzas Armadas Revolucionarias"), approved, .initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .vote .legislature [overHalfOfValid]
-      [overHalfOfAll]], .forCause [.consultation (.other "organización sindical"), .consultation
-      (.other "Ministerio de las Fuerzas Armadas Revolucionarias"), approved, .initiative [.actor
-      (.other "Presidente del Tribunal Supremo Popular")], .vote .legislature [overHalfOfValid]
-      [overHalfOfAll]], .forCause [.consultation (.other
-      "Presidente del Tribunal Supremo Popular"), .vote (.other "Consejo de Estado")
-      [overHalfOfAll]], .forCause [.consultation (.other
-      "Ministerio de las Fuerzas Armadas Revolucionarias"), approved, .initiative [.actor (.other
-      "Presidente del Tribunal Supremo Popular")], .vote (.other "Consejo de Estado")
-      [overHalfOfAll]], .forCause [.consultation (.other "organización sindical"), .consultation
-      (.other "Ministerio de las Fuerzas Armadas Revolucionarias"), approved, .initiative [.actor
-      (.other "Presidente del Tribunal Supremo Popular")], .vote (.other "Consejo de Estado")
-      [overHalfOfAll]]]) ∧
+    (cell.fire firstOfMilitaryRules militaryVice).2.value?.map (·.remove) = some (.undetermined
+      [capacity]) ∧
+    (cell.fire day2026 militaryViceRecess).2.value?.map (·.remove) = some (.undetermined
+      [capacity]) ∧
     (cell.fire firstOfMilitaryLaw supremeVice).2.value?.map (·.remove.value?) =
       (cell.fire firstOfRules supremeVice).2.value?.map (·.remove.value?) := by
   and_intros <;> rfl
@@ -1233,7 +1221,7 @@ theorem an_earlier_removal_of_the_military_vice_president :
     (cell.fire firstOfMilitaryLaw militaryViceJanuary).2.value?.map (·.remove) = some
       (.undetermined [januaryRevocation, coordination]) ∧
     (cell.fire firstOfMilitaryRules militaryViceJanuary).2.value?.map (·.remove) = some
-      (.undetermined [januaryRevocation]) := by
+      (.undetermined [januaryRevocation, capacity]) := by
   and_intros <;> rfl
 
 /-- That fact changes nothing else: how the judge is chosen and serves, the days before 2022, and an
