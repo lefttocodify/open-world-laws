@@ -1,0 +1,359 @@
+# Review 489 of Cuba's election management body cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:gov.elections.management-body"
+assignment = 489
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "f3cc52f443fee762a897a1f67fee2571368f961e"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-19"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-20"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-21"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-163"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-101-de-1992"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-9"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-25"
+version = "1995-02-24"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-109"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-122"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-211"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-212"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-213"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-218"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/disposicion-transitoria-primera"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-34"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-35"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-36"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-227"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-228"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-229"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-231"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-transitoria-primera"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-236"
+version = "2020-01-16"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-308"
+version = "2020-01-16"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-163"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "It has the Council of State designate the national commission of a referendum, which is not a general election, so it adds no class to the question."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1995-o1-ley-75/articulo-9"
+version = "1995-02-24"
+found_by = "reviewer"
+why = "It names the exceptional situations; the encoding cites article 25 of the same law for what the Defence Council then does."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-229"
+version = "2019-07-13"
+found_by = "reviewer"
+why = "It has a vacancy filled by the same procedure as the first election, which gives that member no different answer."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-16"
+version = "1992-11-02"
+found_by = "author"
+why = "It sets up the commissions to organise, direct and validate the elections, which is who runs them; it bears on the body and the reader did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-22"
+version = "1992-11-02"
+found_by = "author"
+why = "It gives the national commission's functions, which bear on which body runs the elections."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-32"
+version = "1992-11-02"
+found_by = "author"
+why = "It has a member who is nominated relieved by whoever designated them, which bears on how members are removed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-123"
+version = "1992-11-02"
+found_by = "author"
+why = "It has the municipal commissions count and proclaim, which bears on which body declares the result."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-89"
+version = "1992-07-13"
+found_by = "author"
+why = "It gives the majority by which the Council of State decides, which bears on the step of the designation."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-110"
+version = "2019-04-10"
+found_by = "author"
+why = "It gives the Assembly's majority and quorum, which bear on the step of the election."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-120"
+version = "2019-04-10"
+found_by = "author"
+why = "It submits the Council of State's agreements to ratification, which bears on whether an election between sessions needs approval."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-123"
+version = "2019-04-10"
+found_by = "author"
+why = "It gives the majority by which the Council of State decides."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-214"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the make-up and designation of the electoral authorities to the law, which bears on the answer before Ley 127."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-27"
+version = "2019-07-13"
+found_by = "author"
+why = "It gives the members a term of five years, which bears on the term and which the reader's search missed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-51"
+version = "2019-07-13"
+found_by = "author"
+why = "It has the municipal councils proclaim the deputies once the national one validates them, which bears on which body runs the elections."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-18"
+version = "2020-01-16"
+found_by = "author"
+why = "It gives the Assembly's majority, which bears on the step of the election."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-20"
+version = "2020-01-16"
+found_by = "author"
+why = "It has the Assembly elect the members, as article 109 of the Constitution does."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-21"
+version = "2020-01-16"
+found_by = "author"
+why = "It has the Assembly revoke those it elected, which bears on removal."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-22"
+version = "2020-01-16"
+found_by = "author"
+why = "It has the Assembly elect and revoke by secret vote, which bears on both steps."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-108"
+version = "2020-01-16"
+found_by = "author"
+why = "It counts the majority of an Assembly vote, which bears on the threshold of the step."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-188"
+version = "2020-01-16"
+found_by = "author"
+why = "It submits the Council of State's agreements to ratification, which bears on whether an election between sessions needs approval."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-262"
+version = "2020-01-16"
+found_by = "author"
+why = "It has the Council of State decide by agreements, which bears on the same point."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-23"
+version = "2020-12-24"
+found_by = "author"
+why = "It has the President propose the Council's president, as article 128 of the Constitution does."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-933-o89/articulo-24"
+version = "2020-12-24"
+found_by = "author"
+why = "It has the President propose the vice president and the secretary, which bears on who starts their revocation and on who elects them."
+
+[[mismatches]]
+case = "r489_founding_law"
+statement = "r489on r489_law r489founding (r489routes (fun l => l.all (fun r => r489councils r && r489byassembly r))) = true"
+date = "2019-07-13"
+facts = "The election of the first Consejo Electoral Nacional."
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case asked for the head of state or of government as proposer. The provision names the President of the Councils of State and of Ministers, and the cell writes that office by its own title, as the words allow."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-transitoria-primera"
+version = "2019-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r489_founding_autumn"
+statement = "r489on r489_autumn r489founding (r489routes (fun l => l.all (fun r => r489councils r && r489byassembly r))) = true"
+date = "2019-12-01"
+facts = "The election of the first Consejo Electoral Nacional."
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "The case asked for the head of state or of government as proposer. The provision names the President of the Councils of State and of Ministers, and the cell writes that office by its own title, as the words allow."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/disposicion-transitoria-primera"
+version = "2019-07-13"
+language = "es"
