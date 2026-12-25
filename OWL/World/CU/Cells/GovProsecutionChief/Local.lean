@@ -4,8 +4,8 @@ import OWL.Topics.Gov.Prosecution.Chief.V1
 # Cuba's chief prosecutor: local facts
 
 Whether an exceptional or disaster situation lasts, and when the Fiscal General in office was
-elected: before the reform of the Constitution on 13 July 1992, from then until the Ley No. 83 of
-1997 came into force, or since.
+elected: before the Decreto-Ley No. 67 of 19 April 1983, from then to the reform of the Constitution
+on 13 July 1992, from then until the Ley No. 83 of 1997 came into force, or since.
 -/
 
 namespace OWL.World.CU.Cells.GovProsecutionChief
@@ -19,9 +19,13 @@ inductive Holder where
   31 December 1997, and in office on the day asked about. Until 31 December 1997 the answer is that
   of `elected`. -/
   | keptSince1992
-  /-- Chosen before 13 July 1992, under the Ley No. 4 of 1977, and in office on the day asked about.
-  Until 12 July 1992 the answer is that of `elected`. -/
+  /-- Chosen from 19 April 1983, the first day of the Decreto-Ley No. 67, to 12 July 1992, under the
+  Ley No. 4 of 1977, and in office on the day asked about. Until 12 July 1992 the answer is that of
+  `elected`. -/
   | keptBefore1992
+  /-- Chosen before 19 April 1983, under the Ley No. 4 of 1977 alone, and in office on the day asked
+  about. Until 18 April 1983 the answer is that of `elected`. -/
+  | keptBefore1983
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
