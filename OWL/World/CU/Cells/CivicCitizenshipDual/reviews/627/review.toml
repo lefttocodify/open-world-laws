@@ -256,3 +256,15 @@ jurisdiction = "CU"
 provision = "go-1944-na112-decreto-358/articulo-33"
 version = "1944-03-03"
 language = "es"
+
+[[superseded]]
+case = "r627_after_nat_old"
+statement = "r627_nat r627_first .ordinary = none ∧ r627_nat r627_oldlast .ordinary = none"
+reason = "The mirror now holds the regulation of the civil registry law, Resolución 249/2015, in force from 4 January 2016 to 15 September 2026. Its article 138 has every foreign national who asks for Cuban citizenship declare that they give up the one they have. So the answer on 9 April 2019 is determined, and is that they must. The part of the case on 13 July 1992 still holds, and the cell's own cases have it."
+pull_request = 660
+
+[[superseded]]
+case = "r627_after_child_old"
+statement = "r627_nat r627_first .child = none ∧ r627_nat r627_oldlast .child = none"
+reason = "The mirror now holds the regulation of the civil registry law, Resolución 249/2015, in force from 4 January 2016 to 15 September 2026. Its article 138 has every foreign national who asks for Cuban citizenship declare that they give up the one they have. So the answer on 9 April 2019 is determined, and is that they must. The part of the case on 13 July 1992 still holds, and the cell's own cases have it."
+pull_request = 660

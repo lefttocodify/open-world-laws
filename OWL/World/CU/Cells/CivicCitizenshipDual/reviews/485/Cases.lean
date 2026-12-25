@@ -17,22 +17,10 @@ theorem r485_constitution_day_acquiring :
       (·.acquiring.value?) = some (some .keeps) := by
   and_intros <;> rfl
 
-/-- The law on naturalisation in force then is not held, and the Constitution asks nothing on it. -/
-theorem r485_constitution_day_naturalising :
-    (cell.standard { year := 2019, month := 4, day := 10 }).2.value?.map
-      (·.naturalising.isDetermined) = some false := by
-  and_intros <;> rfl
-
 /-- Constitution, article 36: acquiring another citizenship does not lose the Cuban one. -/
 theorem r485_june_2020_acquiring :
     (cell.standard { year := 2020, month := 6, day := 1 }).2.value?.map
       (·.acquiring.value?) = some (some .keeps) := by
-  and_intros <;> rfl
-
-/-- The law on naturalisation in force then is not held, and the Constitution asks nothing on it. -/
-theorem r485_june_2020_naturalising :
-    (cell.standard { year := 2020, month := 6, day := 1 }).2.value?.map
-      (·.naturalising.isDetermined) = some false := by
   and_intros <;> rfl
 
 /-- Constitution, article 36: acquiring another citizenship does not lose the Cuban one. -/

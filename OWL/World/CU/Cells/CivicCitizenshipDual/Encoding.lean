@@ -5,21 +5,25 @@ import OWL.World.CU.Cells.CivicCitizenshipDual.Local
 
 What becomes of a Cuban citizen who acquires another citizenship changes with the Constitution. The
 cell covers from 13 July 1992, the first day on which the text mirror holds article 32 of the
-Constitution of 1976, in three versions:
+Constitution of 1976, in five versions:
 
-- Until 9 April 2019 that citizen loses the Cuban one: article 32 says so.
-- From 10 April 2019 that citizen keeps it: article 36 of the Constitution of 2019 says so.
+- Until 9 April 2019 that citizen loses the Cuban one: article 32 says so. These days are two
+  versions, divided on 4 January 2016.
+- From 10 April 2019 that citizen keeps it: article 36 of the Constitution of 2019 says so. A new
+  version starts on 16 September 2026, with the Ley 180 of 2025 on the civil registry.
 - From 1 November 2026 article 14 of Ley 172/2024, the Ley de Ciudadanía, repeats it, and the lists
   of that law settle the two other parts. No requirement of naturalisation is to give up another
   citizenship, and no cause of loss or deprivation is to hold one from birth.
 
-Until 31 October 2026 the two other parts stay open. The Decreto 358 of 1944, the Reglamento de
-Ciudadanía, asks only the husband or wife of a Cuban to give up another citizenship. What the law on
-the civil registry asked of the others is not in the text mirror. Whether one who held another
-citizenship from birth had to choose is left to a person.
+Whether a foreign national who is naturalised gives up another citizenship changes on other days.
+From 4 January 2016 to 15 September 2026 they do: article 138 of Resolución 249 of 2015, the
+regulation of the Ley 51 of 1985 on the civil registry, has every applicant declare it. Before and
+after, until 31 October 2026, only the husband or wife of a Cuban surely does, by the Decreto 358 of
+1944, the Reglamento de Ciudadanía. For the others the point is open.
 
-Three persons get another answer until that day, each an exception on the fact `standing`, whose
-values exclude one another.
+Until 31 October 2026 whether one who held another citizenship from birth had to choose is left to a
+person. Up to three persons get another answer until that day, each an exception on the fact
+`standing`, whose values exclude one another.
 -/
 
 namespace OWL.World.CU.Cells.CivicCitizenshipDual
@@ -74,6 +78,27 @@ def r33 : Cite :=
     quote := "el Ministro de Estado declarará perdida la ciudadanía cubana, por ministerio de la \
       Constitución, de quien hubiere aceptado otra ciudadanía o del naturalizado que tuviere \
       doble ciudadanía, sin que haya recurso alguno contra esta resolución." }
+
+/-- Ley 51/1985, seventh special provision: before whom a foreign national gives up a citizenship.
+-/ def s7 : Cite :=
+  { source := "CU", provision := "go-1985-o50-ley-51/disposicion-especial-septima"
+    version := "1986-01-01", language := "es"
+    quote := "La renuncia de la ciudadanía que hagan los extranjeros y el juramento respecto a la \
+      adquisición de la ciudadanía cubana, se hará ante el registrador del estado civil \
+      correspondiente a su domicilio en Cuba." }
+
+/-- Resolución 249/2015, article 138: every applicant declares that they give up the other
+citizenship. -/
+def g138 : Cite :=
+  { source := "CU", provision := "go-2015-ex38-resolucion-249/articulo-138"
+    version := "2016-01-04", language := "es"
+    quote := "ARTÍCULO 138.- La persona interesada en adquirir la ciudadanía cubana presentará, \
+      ante el registrador, escrito de solicitud que contendrá, además de los requisitos \
+      establecidos en el artículo 59 de este Reglamento, los particulares siguientes: a) Fecha y \
+      lugar de su arribo a Cuba; b) nombre, apellidos y ciudadanía del cónyuge; c) nombres y \
+      apellidos de los hijos cubanos; y d) declaración de su renuncia a la ciudadanía que posee y \
+      su intención de obtener la cubana y de que acatará la Constitución de la República de Cuba y \
+      sus leyes." }
 
 /-- Constitution, article 36: acquiring another citizenship does not entail losing the Cuban one.
 -/
@@ -184,19 +209,41 @@ def deprivations : Cite :=
       sociales de la República de Cuba, siempre que así se considere por la Autoridad de \
       Ciudadanía correspondiente." }
 
-/-- What the law on the civil registry asked of a foreign national who was naturalised. -/
+/-- Until 3 January 2016, whether the civil registry law asked every applicant for a renunciation.
+-/ def asked : Blocker :=
+  .human s7 "La renuncia de la ciudadanía que hagan los extranjeros"
+    "Whether every foreign national who was naturalised had to give up another citizenship, from \
+    13 July 1992 to 3 January 2016. The seventh special provision of the Ley 51 of 1985 says \
+    before whom a foreign national gives up their citizenship and takes the oath to acquire the \
+    Cuban one. It can be read as asking both acts of everyone who becomes Cuban, and then all of \
+    them had to. Or it can be read as saying only where these acts are done when another rule asks \
+    for them, and then it adds nothing to the Decreto 358 of 1944, whose article 8 asks the \
+    husband or wife of a Cuban to give up the other citizenship and does not ask it of a resident."
+
+/-- What the regulation of the civil registry law asked, until 3 January 2016. -/
 def renouncing : Blocker :=
-  .gap "the seventh special provision of the Ley 51 of 15 July 1985, 'Del Registro del Estado \
-    Civil', so far as it was in force from 13 July 1992 to 31 October 2026, and which the text \
-    mirror does not hold: whether a foreign national who became Cuban by naturalisation had to \
-    give up another citizenship before the registry"
+  .gap "the Resolución 157 of 25 December 1985 of the Ministerio de Justicia, the regulation of \
+    the Ley 51 of 1985 on the civil registry, so far as it was in force from 13 July 1992 to 3 \
+    January 2016, and which the text mirror does not hold: whether it had every foreign national \
+    who asked for Cuban citizenship give up another one, as article 138 of Resolución 249 of 2015, \
+    which took its place, does"
+
+/-- What the declaration of intent held once the Ley 51 of 1985 and its regulation were repealed. -/
+def intent : Blocker :=
+  .gap "the Decreto 504 of 9 March 1938, on whose terms article 37 of the Decreto 358 of 1944 has \
+    the civil registrars draw up the entries of a recovered citizenship, and any other rule on the \
+    declaration of intent of article 8 a) of the Decreto 358, so far as in force from 16 September \
+    to 31 October 2026, and which the text mirror does not hold: whether a foreign national gave \
+    up another citizenship in that declaration, once the Ley 180 of 2025 and Resolución 61 of 2026 \
+    had repealed the rule that asked for it"
 
 /-- What the decree asked of the child of a parent who became Cuban by naturalisation. -/
 def childhood : Blocker :=
   .gap "article 16 of the Decreto 358, 'Reglamento de Ciudadanía', of 4 February 1944, in the \
     wording that the Decreto 1815 of 1944 gave it, so far as it was in force from 13 July 1992 to \
-    31 October 2026, and which the text mirror records as not held: whether the child of a parent \
-    who became Cuban by naturalisation had to show that they had no other citizenship"
+    3 January 2016 and from 16 September to 31 October 2026, and which the text mirror records as \
+    not held: whether the child of a parent who became Cuban by naturalisation had to show that \
+    they had no other citizenship"
 
 /-- Until 9 April 2019, whether another citizenship held from birth could be kept. -/
 def admitted : Blocker :=
@@ -217,8 +264,9 @@ def causes : Blocker :=
     the law, and the law held for those days is article 33 of the Decreto 358 of 1944. It can be \
     read as the list of causes: it names one who accepted another citizenship and the naturalised \
     Cuban with two, so this person keeps both. Or it can be read as a procedure for causes that \
-    the Constitution of 1940 set, and then no law in force listed the causes, and no written rule \
-    says whether this person has to choose."
+    the Constitution of 1940 set, and then no law held lists the causes, and no written rule read \
+    says whether this person has to choose. The Ley 51 of 1985, on the civil registry, does not \
+    settle it: it enters a loss on the document that causes it, and names no cause."
 
 /-- Until 31 October 2026, whether a Cuban by naturalisation could keep the citizenship they had
 from birth. -/
@@ -232,7 +280,7 @@ def kept : Blocker :=
     article 32 of that of 1976 and article 36 of that of 2019 speak only of acquiring another \
     citizenship, which this person does not do."
 
-/-- Until 9 April 2019, the husband or wife of a Cuban gives up the other citizenship first. -/
+/-- Until 3 January 2016, the husband or wife of a Cuban gives up the other citizenship first. -/
 def spouse1992 : Exception Local Answer :=
   { name := "spouse-of-a-cuban"
     summary := "A foreign national naturalised as the husband or wife of a Cuban, under the \
@@ -246,55 +294,120 @@ def spouse1992 : Exception Local Answer :=
           fromBirth := .undetermined [admitted] }
         [c32, r8b] }
 
-/-- Until 9 April 2019, the child of a parent who became Cuban by naturalisation. -/
+/-- Until 3 January 2016, the child of a parent who became Cuban by naturalisation. -/
 def child1992 : Exception Local Answer :=
   { name := "child-of-a-naturalised-parent"
     summary := "A person born abroad who is naturalised because a parent was while they were under \
       age, under the Constitution of 1976."
-    basis := [c32, r8g]
+    basis := [c32, r8g, s7]
     applies := fun _ l => l.standing == .child
     outcome := fun _ _ =>
       .determined
         { acquiring := .determined .loses [c32]
-          naturalising := .undetermined [childhood, renouncing]
+          naturalising := .undetermined [childhood, asked, renouncing]
           fromBirth := .undetermined [admitted] }
         [c32, r8g] }
 
-/-- Until 9 April 2019, a Cuban by naturalisation with a citizenship from birth. -/
+/-- Until 3 January 2016, a Cuban by naturalisation with a citizenship from birth. -/
 def naturalised1992 : Exception Local Answer :=
   { name := "naturalised-citizen"
     summary := "A Cuban by naturalisation who still holds the citizenship they had from birth, \
       under the Constitution of 1976."
-    basis := [c32, c30, r8a, r33]
+    basis := [c32, c30, r8a, s7, r33]
     applies := fun _ l => l.standing == .naturalised
     outcome := fun _ _ =>
       .determined
         { acquiring := .determined .loses [c32]
-          naturalising := .undetermined [renouncing]
+          naturalising := .undetermined [asked, renouncing]
           fromBirth := .undetermined [kept] }
         [c32, r33] }
 
-/-- From 13 July 1992 to 9 April 2019: the Constitution of 1976 takes the citizenship of one who
-acquires another. -/
+/-- From 13 July 1992 to 3 January 2016: the Constitution of 1976 takes the citizenship of one who
+acquires another. What was asked of one who is naturalised is open. -/
 def underOldConstitution : Rule Local Answer :=
   { inForce :=
       { start := { year := 1992, month := 7, day := 13 }
-        stop := some { year := 2019, month := 4, day := 9 } }
+        stop := some { year := 2016, month := 1, day := 3 } }
     general :=
       { name := "lost-under-the-constitution-of-1976"
         summary := "Any other citizen or applicant, under the Constitution of 1976."
-        basis := [c32, c30, r8a]
+        basis := [c32, c30, r8a, s7]
         outcome := fun _ _ =>
           .determined
             { acquiring := .determined .loses [c32]
-              naturalising := .undetermined [renouncing]
+              naturalising := .undetermined [asked, renouncing]
               fromBirth := .undetermined [admitted] }
             [c32] }
     exceptions := [spouse1992, child1992, naturalised1992] }
 
-/-- From 10 April 2019 to 31 October 2026, the husband or wife of a Cuban gives up the other
+/-- From 4 January 2016 to 9 April 2019, a Cuban by naturalisation with a citizenship from birth. -/
+def naturalised2016 : Exception Local Answer :=
+  { name := "naturalised-citizen"
+    summary := "A Cuban by naturalisation who still holds the citizenship they had from birth, \
+      under the Constitution of 1976."
+    basis := [c32, c30, s7, g138, r33]
+    applies := fun _ l => l.standing == .naturalised
+    outcome := fun _ _ =>
+      .determined
+        { acquiring := .determined .loses [c32]
+          naturalising := .determined true [s7, g138]
+          fromBirth := .undetermined [kept] }
+        [c32, s7, g138, r33] }
+
+/-- From 4 January 2016 to 9 April 2019: the same, and every foreign national who is naturalised
+gives up the other citizenship. -/
+def underOldRegulation : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2016, month := 1, day := 4 }
+        stop := some { year := 2019, month := 4, day := 9 } }
+    general :=
+      { name := "lost-under-the-constitution-of-1976"
+        summary := "Any other citizen or applicant, under the Constitution of 1976."
+        basis := [c32, c30, s7, g138]
+        outcome := fun _ _ =>
+          .determined
+            { acquiring := .determined .loses [c32]
+              naturalising := .determined true [s7, g138]
+              fromBirth := .undetermined [admitted] }
+            [c32, s7, g138] }
+    exceptions := [naturalised2016] }
+
+/-- From 10 April 2019 to 15 September 2026, a Cuban by naturalisation with a citizenship from
+birth. -/
+def naturalised2019 : Exception Local Answer :=
+  { name := "naturalised-citizen"
+    summary := "A Cuban by naturalisation who still holds the citizenship they had from birth, \
+      before Ley 172/2024 came into force."
+    basis := [c36, c35, c38, s7, g138, r33]
+    applies := fun _ l => l.standing == .naturalised
+    outcome := fun _ _ =>
+      .determined
+        { acquiring := .determined .keeps [c36]
+          naturalising := .determined true [c35, s7, g138]
+          fromBirth := .undetermined [kept] }
+        [c36, c35, s7, g138, r33] }
+
+/-- From 10 April 2019 to 15 September 2026: the Constitution keeps the citizenship of one who
+acquires another, and every foreign national who is naturalised gives up the other one. -/
+def underConstitution : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2019, month := 4, day := 10 }
+        stop := some { year := 2026, month := 9, day := 15 } }
+    general :=
+      { name := "kept-by-the-constitution"
+        summary := "Any other citizen or applicant, before Ley 172/2024 came into force."
+        basis := [c36, c35, c38, s7, g138, r33]
+        outcome := fun _ _ =>
+          .determined
+            { acquiring := .determined .keeps [c36]
+              naturalising := .determined true [c35, s7, g138]
+              fromBirth := .undetermined [causes] }
+            [c36, c35, s7, g138] }
+    exceptions := [naturalised2019] }
+
+/-- From 16 September to 31 October 2026, the husband or wife of a Cuban gives up the other
 citizenship first. -/
-def spouse2019 : Exception Local Answer :=
+def spouse2026 : Exception Local Answer :=
   { name := "spouse-of-a-cuban"
     summary := "A foreign national naturalised as the husband or wife of a Cuban, before Ley \
       172/2024 came into force."
@@ -307,9 +420,9 @@ def spouse2019 : Exception Local Answer :=
           fromBirth := .undetermined [causes] }
         [c36, c35, r8b] }
 
-/-- From 10 April 2019 to 31 October 2026, the child of a parent who became Cuban by naturalisation.
+/-- From 16 September to 31 October 2026, the child of a parent who became Cuban by naturalisation.
 -/
-def child2019 : Exception Local Answer :=
+def child2026 : Exception Local Answer :=
   { name := "child-of-a-naturalised-parent"
     summary := "A person born abroad who is naturalised because a parent was while they were under \
       age, before Ley 172/2024 came into force."
@@ -318,13 +431,13 @@ def child2019 : Exception Local Answer :=
     outcome := fun _ _ =>
       .determined
         { acquiring := .determined .keeps [c36]
-          naturalising := .undetermined [childhood, renouncing]
+          naturalising := .undetermined [childhood, intent]
           fromBirth := .undetermined [causes] }
         [c36, r8g] }
 
-/-- From 10 April 2019 to 31 October 2026, a Cuban by naturalisation with a citizenship from birth.
+/-- From 16 September to 31 October 2026, a Cuban by naturalisation with a citizenship from birth.
 -/
-def naturalised2019 : Exception Local Answer :=
+def naturalised2026 : Exception Local Answer :=
   { name := "naturalised-citizen"
     summary := "A Cuban by naturalisation who still holds the citizenship they had from birth, \
       before Ley 172/2024 came into force."
@@ -333,15 +446,15 @@ def naturalised2019 : Exception Local Answer :=
     outcome := fun _ _ =>
       .determined
         { acquiring := .determined .keeps [c36]
-          naturalising := .undetermined [renouncing]
+          naturalising := .undetermined [intent]
           fromBirth := .undetermined [kept] }
         [c36, r33] }
 
-/-- From 10 April 2019 to 31 October 2026: the Constitution keeps the citizenship of one who
-acquires another. -/
-def underConstitution : Rule Local Answer :=
+/-- From 16 September to 31 October 2026: the Constitution keeps the citizenship of one who
+acquires another, and the rule that had every applicant give up the other one is repealed. -/
+def underRegistryLaw : Rule Local Answer :=
   { inForce :=
-      { start := { year := 2019, month := 4, day := 10 }
+      { start := { year := 2026, month := 9, day := 16 }
         stop := some { year := 2026, month := 10, day := 31 } }
     general :=
       { name := "kept-by-the-constitution"
@@ -350,10 +463,10 @@ def underConstitution : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined
             { acquiring := .determined .keeps [c36]
-              naturalising := .undetermined [renouncing]
+              naturalising := .undetermined [intent]
               fromBirth := .undetermined [causes] }
             [c36] }
-    exceptions := [spouse2019, child2019, naturalised2019] }
+    exceptions := [spouse2026, child2026, naturalised2026] }
 
 /-- From 1 November 2026: Ley 172/2024 settles the three parts. -/
 def underCitizenshipLaw : Rule Local Answer :=
@@ -375,6 +488,8 @@ def cell : Cell topic :=
     covers := { start := { year := 1992, month := 7, day := 13 } }
     Local := Local
     fromStandard := fun _ _ => { standing := .ordinary }
-    versions := [underOldConstitution, underConstitution, underCitizenshipLaw] }
+    versions :=
+      [underOldConstitution, underOldRegulation, underConstitution, underRegistryLaw,
+        underCitizenshipLaw] }
 
 end OWL.World.CU.Cells.CivicCitizenshipDual
