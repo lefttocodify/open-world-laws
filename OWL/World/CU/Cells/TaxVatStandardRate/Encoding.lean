@@ -8,13 +8,16 @@ services. Its first final provision lets only the budget law of the year change 
 bases and the payers, and the text mirror holds the budget law of every year from 2013 to 2026.
 Those for 2021 to 2026 charge both taxes at 10 per cent on retail goods and on services to the
 population. Those for 2013 to 2020 leave the rates of retail in Cuban pesos to the minister of
-finance, whose rules the mirror does not hold, so the standard rate of those years is a gap. From
-2027 no budget law is held.
+finance. The six yearly resolutions that are known to set them were not found in the Gazette and the
+mirror does not hold them, so the standard rate of those years is a gap. From 2027 no budget law is
+held.
 
 The exceptions are the sales to which the budget law of the year or Ley 113/2012 itself gives a
 rate, those until 2020 to which no text gives one, those on which the tax is not applied in 2013 or
 2014, those through digital channels in 2022 and 2023, those in foreign currency in 2025 and 2026,
-those not made to the population, and the self-employed under the simplified regime. Reduced rates
+those not made to the population, farm products and the sales of state suppliers to those who
+provide catering, for which the minister has rules that are held, and the self-employed under the
+simplified regime. Reduced rates
 and exemptions are left out by the topic, those of Ley 118/2014, on foreign investment, among them.
 The cell's date is the day of the sale.
 -/
@@ -1057,13 +1060,374 @@ def stages : Cite :=
       la comercialización mayorista de bienes, tendrá una aplicación gradual en los cinco (5) \
       años posteriores a la fecha de entrada en vigor de esta Ley." }
 
+/-- Ley 113/2012, article 375: the budget law of the year regulates the tax on sales of farm
+products. -/
+def farmLaw : Cite :=
+  { source := "CU", provision := "go-2012-o53-ley-113/articulo-375"
+    version := "2013-01-01", language := "es"
+    quote := "La reglamentación de los tipos impositivos y los sujetos obligados al pago de los \
+      impuestos sobre las Ventas por la comercialización de productos agropecuarios, se realiza \
+      a través de la Ley del Presupuesto del Estado del año que corresponda." }
+
+/-- Ley 114/2012, the budget law for 2013, article 58 a): the earlier rules kept in force, those on
+farm products among them. -/
+def farmKept2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/articulo-58"
+    version := "2013-01-01", language := "es"
+    quote := "de los productos que se comercializan en la red minorista estatal en pesos cubanos \
+      (CUP), incluyendo la comercialización de productos agropecuarios" }
+
+/-- Resolución 41/1997, item Cuarto a): 25 per cent on industrial goods that are not food, sold at
+free prices. -/
+def freeGoods : Cite :=
+  { source := "CU", provision := "go-1997-o33-resolucion-41/cuarto"
+    version := "1997-10-01", language := "es"
+    quote := "Veinte y cinco por ciento (25 %), en los casos de ventas liberadas de productos \
+      industriales no alimenticios." }
+
+/-- Resolución 41/1997, item Cuarto b): 20 per cent on food sold at free prices. -/
+def freeFood : Cite :=
+  { source := "CU", provision := "go-1997-o33-resolucion-41/cuarto"
+    version := "1997-10-01", language := "es"
+    quote := "Veinte por ciento (20 %), en los casos de ventas liberadas de productos \
+      alimenticios en su estado natural o elaborados." }
+
+/-- Resolución 41/1997, item Segundo: the sales that it taxes. -/
+def freeSales : Cite :=
+  { source := "CU", provision := "go-1997-o33-resolucion-41/segundo"
+    version := "1997-10-01", language := "es"
+    quote := "El hecho imponible del impuesto a que se contrae la presente Resolución, está \
+      constituido por las ventas liberadas, en pesos cubanos, que realicen los sujetos de éste \
+      en la red de comercio minorista, así como a otras entidades, siempre que en todos los \
+      casos los bienes estén destinados al uso y consumo final." }
+
+/-- Resolución 345/2015, item Primero: in 2015 the tax on wholesale is for legal persons whose
+wholesale goes at once to final consumption. -/
+def bulkScope2015 : Cite :=
+  { source := "CU", provision := "go-2015-o34-resolucion-345/primero"
+    version := "2015-08-06", language := "es"
+    quote := "El Impuesto sobre las Ventas por la comercialización de bienes de forma mayorista \
+      durante el año 2015 se aplica, de conformidad con lo establecido en los artículos 132 al \
+      137 de la Ley No. 113 “Del Sistema Tributario”, a las personas jurídicas, que realizan \
+      comercio mayorista de bienes con destino inmediato al consumo final de las mercancías." }
+
+/-- Resolución 345/2015, item Primero, second paragraph: in 2015 the others do not pay it. -/
+def bulkFree2015 : Cite :=
+  { source := "CU", provision := "go-2015-o34-resolucion-345/primero"
+    version := "2015-08-06", language := "es"
+    quote := "Se exonera del pago de este Impuesto durante el año 2015, a las personas jurídicas \
+      que no realicen la comercialización mayorista con destino inmediato al consumo final de \
+      las mercancías." }
+
+/-- Resolución 345/2015, item Cuarto: in the rules on wholesale, cooperatives outside agriculture
+have the 10 per cent of the budget law. -/
+def coopBulk2015 : Cite :=
+  { source := "CU", provision := "go-2015-o34-resolucion-345/cuarto"
+    version := "2015-08-06", language := "es"
+    quote := "Las cooperativas no agropecuarias aplican el Impuesto sobre las Ventas de \
+      conformidad con lo establecido en el artículo 81 de la Ley No. 119, con un tipo impositivo \
+      del diez por ciento (10 %)." }
+
+/-- Resolución 345/2015, item Décimo: it applies to operations from 1 January 2015. -/
+def since2015 : Cite :=
+  { source := "CU", provision := "go-2015-o34-resolucion-345/decimo"
+    version := "2015-08-06", language := "es"
+    quote := "La presente Resolución se aplica con carácter general a las operaciones realizadas \
+      a partir del 1ro. de enero de 2015." }
+
+/-- Resolución 434/2017, item Primero: 35 per cent on what state suppliers sell to self-employed
+caterers. -/
+def caterer35 : Cite :=
+  { source := "CU", provision := "goc-2017-516-o24/primero"
+    version := "2017-07-10", language := "es"
+    quote := "Los proveedores estatales de bienes destinados al uso y consumo de los \
+      trabajadores por cuenta propia autorizados a ejercer la actividad de servicios \
+      gastronómicos, para el cálculo del Impuesto sobre las Ventas, aplican un tipo impositivo \
+      del treinta y cinco por ciento (35 %) por las ventas a estas formas de gestión no \
+      estatal." }
+
+/-- Resolución 434/2017, item Segundo: 50 per cent on what the provincial food company sells to
+them. -/
+def caterer50 : Cite :=
+  { source := "CU", provision := "goc-2017-516-o24/segundo"
+    version := "2017-07-10", language := "es"
+    quote := "Las ventas de bienes que realice la Empresa Provincial de la Industria Alimentaria \
+      a los trabajadores por cuenta propia autorizados a ejercer la actividad de servicios \
+      gastronómicos, están gravadas con el Impuesto sobre las Ventas del cincuenta por ciento \
+      (50 %) por la comercialización con estas formas de gestión no estatal." }
+
+/-- Resolución 434/2017, item Sexto: its first day, and the operations from 1 January 2017. -/
+def catererSince : Cite :=
+  { source := "CU", provision := "goc-2017-516-o24/sexto"
+    version := "2017-07-10", language := "es"
+    quote := "La presente Resolución entra en vigor a los siete (7) días hábiles posteriores a \
+      la fecha de su firma y se aplica a las operaciones realizadas a partir del 1ro. de enero \
+      de 2017, para los proveedores estatales de bienes destinados al uso y consumo de los \
+      trabajadores por cuenta propia autorizados a ejercer la actividad de servicios \
+      gastronómicos." }
+
+/-- Resolución 124/2016, item Decimoséptimo: state sellers to catering cooperatives pay the tax as
+the ministry provides. -/
+def coopSeller2016 : Cite :=
+  { source := "CU", provision := "goc-2016-408-ex12/decimoseptimo"
+    version := "2016-05-02", language := "es"
+    quote := "Se exceptúan de lo dispuesto en el Apartado anterior los vendedores estatales de \
+      insumos, materias primas, medios de trabajo, partes, piezas y equipos de trabajo o \
+      tecnológicos a las cooperativas no agropecuarias de servicios gastronómicos, los que \
+      aportan el Impuesto sobre las Ventas, de conformidad con lo que a tales efectos disponga \
+      este Ministerio." }
+
+/-- Resolución 361/2019, item Sexto: the same. -/
+def coopSeller2019 : Cite :=
+  { source := "CU", provision := "goc-2019-748-o63/sexto"
+    version := "2019-10-29", language := "es"
+    quote := "Se exceptúan de lo dispuesto en el párrafo anterior las entidades estatales que \
+      venden a las cooperativas no agropecuarias de servicios gastronómicos; dichas entidades \
+      aportan el Impuesto sobre las Ventas, de conformidad con lo dispuesto por este \
+      Ministerio." }
+
+/-- Resolución 86/2018, item Primero: 5 per cent on the retail of farm products in Artemisa and
+Mayabeque. -/
+def west5 : Cite :=
+  { source := "CU", provision := "goc-2018-625-o32/primero"
+    version := "2018-10-03", language := "es"
+    quote := "Aplicar el Impuesto sobre las Ventas a las formas de comercialización minorista de \
+      productos agropecuarios en las provincias de Artemisa y de Mayabeque con un tipo \
+      impositivo del cinco por ciento, con excepción de las cooperativas no agropecuarias y los \
+      trabajadores por cuenta propia que pagan este tributo de conformidad con lo dispuesto en \
+      la legislación tributaria para estos contribuyentes." }
+
+/-- Resolución 86/2018, item Cuarto: the same rate for who sells in the farm markets. -/
+def west5Market : Cite :=
+  { source := "CU", provision := "goc-2018-625-o32/cuarto"
+    version := "2018-10-03", language := "es"
+    quote := "calculado al aplicar un tipo impositivo del cinco por ciento (5 %) sobre el total \
+      de las ventas realizadas cada día" }
+
+/-- Resolución 86/2018, item Segundo: 70 per cent on some goods of the Acopio companies. -/
+def acopio70 : Cite :=
+  { source := "CU", provision := "goc-2018-625-o32/segundo"
+    version := "2018-10-03", language := "es"
+    quote := "La comercialización minorista de estos está gravada con un tipo impositivo del \
+      setenta por ciento (70 %) a los adquiridos de forma mayoristas a las empresas de los \
+      grupos empresariales Comercializador de Alimentos y Comercializador de Productos \
+      Industriales, por las entidades de la Unión de Empresas Combinado Avícola Nacional, así \
+      como las producciones de las industrias nacionales y locales." }
+
+/-- Resolución 86/2018, item Segundo: the companies to which that rate applies. -/
+def acopioSeller : Cite :=
+  { source := "CU", provision := "goc-2018-625-o32/segundo"
+    version := "2018-10-03", language := "es"
+    quote := "Las empresas subordinadas a la Unión Nacional de Acopio, sin perjuicio de lo que \
+      por la presente Resolución se dispone, aplican para el pago del Impuesto sobre las Ventas \
+      lo regulado por este ministerio para determinadas nomenclaturas de productos, con carácter \
+      específico." }
+
+/-- Resolución 21/2021, item Primero: 10 per cent on the retail of farm products. -/
+def farm2021 : Cite :=
+  { source := "CU", provision := "goc-2021-195-o19/primero"
+    version := "2021-02-19", language := "es"
+    quote := "Aplicar el Impuesto sobre las Ventas minoristas con un tipo impositivo del diez \
+      por ciento (10%) a las personas naturales y jurídicas que comercialicen productos \
+      agropecuarios de forma minorista en mercados agropecuarios" }
+
+/-- Resolución 16/2022, item Primero: 10 per cent on the retail of farm products. -/
+def farm2022 : Cite :=
+  { source := "CU", provision := "goc-2022-123-o13/primero"
+    version := "2022-02-07", language := "es"
+    quote := "Aplicar el Impuesto sobre las ventas minoristas con un tipo impositivo del diez \
+      por ciento (10 %) a las personas naturales y jurídicas que comercialicen productos \
+      agropecuarios de forma minorista en mercados agropecuarios" }
+
+/-- Resolución 305/2023, item Primero: 10 per cent on the retail of farm products. -/
+def farm2024 : Cite :=
+  { source := "CU", provision := "goc-2024-14-o5/primero"
+    version := "2024-01-16", language := "es"
+    quote := "Aplicar el Impuesto sobre las Ventas minoristas con un tipo impositivo del diez \
+      por ciento (10 %) a las personas naturales y jurídicas que comercialicen productos \
+      agropecuarios de forma minorista en mercados agropecuarios" }
+
+/-- Resolución 18/2025, item Primero: 10 per cent on the retail of farm products. -/
+def farm2025 : Cite :=
+  { source := "CU", provision := "goc-2025-31-o8/primero"
+    version := "2025-02-05", language := "es"
+    quote := "Aplicar el Impuesto sobre las Ventas minoristas con un tipo impositivo del diez \
+      por ciento (10 %) a las personas naturales y jurídicas que comercialicen productos \
+      agropecuarios de forma minorista en mercados agropecuarios" }
+
+/-- Resolución 348/2025, item Primero: 10 per cent on the retail of farm products. -/
+def farm2026 : Cite :=
+  { source := "CU", provision := "goc-2025-596-o99/primero"
+    version := "2026-01-01", language := "es"
+    quote := "Aplicar el Impuesto sobre las Ventas minoristas con un tipo impositivo del diez \
+      por ciento (10 %) a las personas naturales y jurídicas que comercialicen productos \
+      agropecuarios de forma minorista en mercados agropecuarios" }
+
+/-- Resolución 16/2022, its only final provision: it takes effect for the operations of 2022. -/
+def farmSince2022 : Cite :=
+  { source := "CU", provision := "goc-2022-123-o13/disposicion-final-unica"
+    version := "2022-02-07", language := "es"
+    quote := "La presente Resolución entra en vigor a los cinco días posteriores a la fecha de \
+      su firma y surte efecto para las operaciones realizadas en el año fiscal 2022." }
+
+/-- Resolución 18/2025, its only final provision: it applies to operations from 1 January 2025. -/
+def farmSince2025 : Cite :=
+  { source := "CU", provision := "goc-2025-31-o8/disposicion-final-unica"
+    version := "2025-02-05", language := "es"
+    quote := "se aplica a las operaciones realizadas a partir del 1 de enero de 2025" }
+
+/-- Ley 77/1995, article 38: the taxes that joint ventures and the parties to contracts of
+international economic association pay. -/
+def ventureTaxes : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-38"
+    version := "1995-09-06", language := "es"
+    quote := "Las empresas mixtas, los inversionistas extranjeros y los inversionistas \
+      nacionales partes en contratos de asociación económica internacional, están sujetos al \
+      pago de las obligaciones fiscales siguientes:" }
+
+/-- Ley 77/1995, article 9: they pay the taxes of its special regime until their authorised term
+ends. -/
+def ventureTerm : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-9"
+    version := "1995-09-06", language := "es"
+    quote := "Las empresas mixtas y las partes en los contratos de asociación económica \
+      internacional, pagan los impuestos que figuran en el régimen especial que dispone esta \
+      Ley, hasta el vencimiento del término por el que fueron autorizadas." }
+
+/-- Ley 118/2014, first transitional provision: the benefits of the earlier laws go on. -/
+def ventureKeep : Cite :=
+  { source := "CU", provision := "go-2014-ex20-ley-118/disposicion-transitoria-primera"
+    version := "2014-06-28", language := "es"
+    quote := "Los beneficios concedidos al amparo del Decreto-Ley No. 50 “Sobre asociación \
+      económica entre entidades cubanas y extranjeras”, de 15 de febrero de 1982 y de la Ley No. \
+      77 “Ley de la Inversión Extranjera”, de 5 de septiembre de 1995, se mantienen durante todo \
+      el plazo de vigencia de la asociación económica internacional o de la empresa de capital \
+      totalmente extranjero." }
+
+/-- Ley 118/2014, first transitional provision: it applies from then on to those that exist. -/
+def ventureNext : Cite :=
+  { source := "CU", provision := "go-2014-ex20-ley-118/disposicion-transitoria-primera"
+    version := "2014-06-28", language := "es"
+    quote := "Esta Ley es de aplicación en lo sucesivo a las asociaciones económicas \
+      internacionales, a las empresas de capital totalmente extranjero existentes y a las que \
+      están en operaciones a la fecha de su entrada en vigor." }
+
+/-- Ley 114/2012, the budget law for 2013, second special provision: the special regime of Ley
+77/1995 is ratified. -/
+def ventureRegime2013 : Cite :=
+  { source := "CU", provision := "go-2012-ex56-ley-114/disposicion-especial-segunda"
+    version := "2013-01-01", language := "es"
+    quote := "Se ratifica el Régimen Especial Tributario previsto en la Ley No. 77 “De la \
+      Inversión Extranjera”, de fecha 5 de septiembre de 1995." }
+
+/-- Ley 117/2013, the budget law for 2014, second special provision: the special regimes of foreign
+investment apply. -/
+def ventureRegime2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex5-ley-117/disposicion-especial-segunda"
+    version := "2014-01-01", language := "es"
+    quote := "Para la inversión extranjera y los negocios que se desarrollen en la Zona Especial \
+      de Desarrollo del Mariel se aplican los regímenes especiales de tributación previstos en \
+      la legislación vigente a tales efectos." }
+
+/-- Resolución 350/2021, item Segundo b): the tax on sales or services of micro, small and medium
+companies. -/
+def smallTen : Cite :=
+  { source := "CU", provision := "goc-2021-793-o94/segundo"
+    version := "2021-09-18", language := "es"
+    quote := "Impuesto sobre las ventas minoristas o los servicios a la población, aplicando un \
+      tipo impositivo del 10 %, sobre el total de los ingresos mensuales obtenidos por el \
+      desarrollo de su actividad." }
+
+/-- Whether the sale is of goods, of any kind. -/
+def wares : Local → Bool := fun l => !(l.supply == .service || l.supply == .catering)
+
+/-- Whether the seller is a legal person of the State. -/
+def state : Local → Bool := fun l =>
+  l.seller == .company || l.seller == .tourism || l.seller == .attended || l.seller == .commerce
+
+/-- Whether the sale is of farm products, retail and in Cuban pesos, by a seller that is no
+cooperative outside agriculture and pays no single quota. -/
+def farmed : Local → Bool := fun l =>
+  (l.supply == .farm || l.supply == .farmWest) && l.money == .pesos && !l.wholesale &&
+    !(l.seller == .cooperative) && !l.simplified
+
 /-- The rules of the minister on the rates, until 2020. -/
 def ministerial : Blocker :=
-  .gap "the rules of the Ministro de Finanzas y Precios on the rates of the taxes on sales and on \
-    services, for each day from 1 January 2013 to 31 December 2020, which the text mirror does \
-    not hold: those that the budget law of each year, from Ley 114/2012 to Ley 130/2019, has the \
-    minister make for retail in Cuban pesos, and from 2017 for services in Cuban pesos, and the \
-    earlier ones that each of those laws keeps in force"
+  .gap "the rules of the Ministro de Finanzas y Precios on the rates of the taxes on sales and \
+    on services, for each day from 1 January 2013 to 31 December 2020, which the text mirror \
+    does not hold: those that the budget law of each year, from Ley 114/2012 to Ley 130/2019, \
+    has the minister make for retail in Cuban pesos, and from 2017 for services in Cuban pesos. \
+    Six are known, Resoluciones 17/2015 for 2015, 104/2016 for 2016, 10/2017, of 11 January \
+    2017, for 2017, 19/2018, of 24 January 2018, for 2018, 35/2019 for 2019 and 31/2020, of 13 \
+    January 2020, for 2020. For 2013 and 2014 none was found. Nor does the mirror hold \
+    Resoluciones 442 of 24 October 2013 and 237 of 20 April 2017, which Resolución 3/2021 \
+    repeals together with Resolución 41/1997, or the other earlier rules that each of those laws \
+    keeps in force"
+
+/-- Until 2020, whether the rates of Resolución 41/1997 still govern the sale. -/
+def freePrices : Blocker :=
+  .human freeSales "ventas liberadas, en pesos cubanos"
+    "For goods, Resolución 41/1997 gives 25 per cent for industrial products that are not food \
+    and 20 per cent for food, where legal persons sell them at free prices. It stands until 14 \
+    January 2021, and the law of each year keeps earlier rules in force, from 2014 for products \
+    whose tax was not regulated under Ley 113/2012. Either those rates govern the sale, or a \
+    rule made under that law has taken their place for the product."
+
+/-- In 2013, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2013 : Blocker :=
+  .human minister2013 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
+
+/-- In 2014, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2014 : Blocker :=
+  .human minister2014 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
+
+/-- In 2015, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2015 : Blocker :=
+  .human minister2015 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
+
+/-- In 2016, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2016 : Blocker :=
+  .human minister2016 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
+
+/-- In 2017, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2017 : Blocker :=
+  .human minister2017 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
+
+/-- In 2018, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2018 : Blocker :=
+  .human minister2018 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
+
+/-- In 2019, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2019 : Blocker :=
+  .human minister2019 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
+
+/-- In 2020, whether any of the rates that the minister sets is a standard one. -/
+def oneRate2020 : Blocker :=
+  .human minister2020 "los tipos impositivos"
+    "The law lets the minister set rates, in the plural, and the earlier rule of the minister \
+    that is held gives each kind of goods its own. Where the rates differ by goods or by seller, \
+    no text held says which is the standard one, or that one is."
 
 /-- Whether the minister set another rate than that of Ley 113/2012 for sales in Cuban pesos. -/
 def overTen : Blocker :=
@@ -1071,7 +1435,137 @@ def overTen : Blocker :=
     pesos another rate than the 10 per cent of articles 138, 149 and 151 of Ley 113/2012, which \
     the text mirror does not hold: for goods sold retail, for each day from 1 January 2015 to 31 \
     December 2020, and for services, for each day from 1 January 2017 to 31 December 2020. The \
-    budget laws of those years let the minister regulate the rates"
+    budget laws of those years let the minister regulate the rates, and none of the resolutions \
+    known to do so is held: Resoluciones 17/2015 for 2015, 104/2016 for 2016, 10/2017, of 11 \
+    January 2017, for 2017, 19/2018, of 24 January 2018, for 2018, 35/2019 for 2019 and 31/2020, \
+    of 13 January 2020, for 2020"
+
+/-- Until 27 June 2014, whether joint ventures and the parties to contracts of association pay these
+taxes. -/
+def ventureList : Blocker :=
+  .human ventureTaxes "están sujetos al pago de las obligaciones fiscales siguientes"
+    "Article 9 of Ley 77/1995 has these sellers pay the taxes of its special regime, and article \
+    38 lists them. Neither the tax on sales nor that on services is among them. The budget law \
+    of the year keeps their special regime. Either the list is closed and they pay neither tax, \
+    or Ley 113/2012, which is later and charges sales and services in general, reaches them as \
+    it does other companies."
+
+/-- From 28 June 2014, whether the special regime of Ley 77/1995 goes on for these sellers. -/
+def ventureAfter : Blocker :=
+  .human ventureKeep "Los beneficios concedidos al amparo"
+    "Article 9 of Ley 77/1995 had these sellers pay the taxes of its special regime until their \
+    authorised term ends, and its list names neither the tax on sales nor that on services. Ley \
+    118/2014, which replaces that law, applies to them from then on and keeps the benefits \
+    already granted. Either that regime is such a benefit and they pay neither tax, or the tax \
+    law now reaches them, with the reductions of articles 37 and 38 of Ley 118/2014 where they \
+    apply."
+
+/-- The rules on farm products until Resolución 21/2021. -/
+def farmRules : Blocker :=
+  .gap "Resoluciones 22 of 28 September 1994, 244 of 21 May 2002 and 166 of 15 June 2006 of the \
+    Ministerio de Finanzas y Precios, which Resolución 21/2021, on the tax on sales of farm \
+    products, repeals and the text mirror does not hold, and any other rule of that ministry on \
+    the rate for farm products, for each day from 1 January 2013 to 18 February 2021"
+
+/-- Whether a natural person who sells farm products is self-employed. -/
+def farmSeller : Blocker :=
+  .fact "whether the natural person who sells the farm products is a self-employed worker, whom \
+    item Primero of Resolución 86/2018 leaves out of its 5 per cent"
+
+/-- From 1 January to 18 February 2021, farm products and the rate of the budget law. -/
+def exceptFarm : Blocker :=
+  .human general2021 "salvo las excepciones establecidas en la legislación vigente"
+    "The budget law gives legal persons 10 per cent on retail, save for the exceptions in the \
+    legislation in force, and the earlier rules on farm products stood until 18 February 2021. \
+    Either their rates were such exceptions, or the 10 per cent took their place."
+
+/-- From 1 January to 18 February 2021, the rates of Resolución 86/2018 and the rate of the budget
+law. -/
+def exceptWest : Blocker :=
+  .human general2021 "salvo las excepciones establecidas en la legislación vigente"
+    "The budget law gives legal persons 10 per cent on retail, save for the exceptions in the \
+    legislation in force, and Resolución 86/2018 stood until 18 February 2021, with 5 per cent \
+    for farm products in the two provinces and 70 per cent for the goods of the Acopio companies \
+    that it names. Either its rates were such exceptions, or the 10 per cent took their place."
+
+/-- From 1 January to 9 July 2017, the sales of the provincial food company to self-employed
+caterers. -/
+def foodBefore : Blocker :=
+  .human catererSince "para los proveedores estatales de bienes"
+    "Resolución 434/2017 is in force from 10 July 2017 and applies to the operations of state \
+    suppliers from 1 January 2017. It gives those suppliers 35 per cent in item Primero and this \
+    company 50 per cent in item Segundo. Either the company is one of the suppliers of the \
+    clause, with 50 or with 35 per cent from 1 January, or its rate starts on 10 July and the \
+    earlier rules, which are not held, govern until then."
+
+/-- What the ministry provides on the sales of state entities to catering cooperatives. -/
+def coopSupplier : Blocker :=
+  .gap "the rule of the Ministerio de Finanzas y Precios on the rate that state entities pay for \
+    what they sell to cooperatives outside agriculture that provide catering, for each day from \
+    2 May 2016 to 17 September 2021, to which Resoluciones 124/2016 and 361/2019 refer and which \
+    the text mirror does not hold"
+
+/-- From 18 September 2021 to 31 December 2022, the other sales of small companies. -/
+def smallOther : Blocker :=
+  .human smallTen "sobre el total de los ingresos mensuales"
+    "Resolución 350/2021 names the tax of these companies as that on retail sales or services to \
+    the population, and takes the 10 per cent on the whole of their monthly income. Either their \
+    wholesale, and their services not provided to the population, bear the 10 per cent as part \
+    of that income, or the tax does not reach them."
+
+/-- In 2021, the rates of Resolución 434/2017 and the rate of the budget law. -/
+def catererAfter2021 : Blocker :=
+  .human general2021 "salvo las excepciones establecidas en la legislación vigente"
+    "Resolución 434/2017 gives state suppliers 35 per cent, and the provincial food company 50 \
+    per cent, on what they sell to self-employed caterers, and no text held repeals it. Its \
+    rates rest on the budget laws of 2017 to 2020, which let the minister set them. Either they \
+    are exceptions in the legislation in force, or the budget law of the year has taken their \
+    place, with 10 per cent for retail."
+
+/-- In 2022, the rates of Resolución 434/2017 and the rate of the budget law. -/
+def catererAfter2022 : Blocker :=
+  .human general2022 "salvo las excepciones establecidas en la legislación vigente"
+    "Resolución 434/2017 gives state suppliers 35 per cent, and the provincial food company 50 \
+    per cent, on what they sell to self-employed caterers, and no text held repeals it. Its \
+    rates rest on the budget laws of 2017 to 2020, which let the minister set them. Either they \
+    are exceptions in the legislation in force, or the budget law of the year has taken their \
+    place, with 10 per cent for retail."
+
+/-- In 2023, the rates of Resolución 434/2017 and the rate of the budget law. -/
+def catererAfter2023 : Blocker :=
+  .human general2023 "salvo las excepciones establecidas en la legislación vigente"
+    "Resolución 434/2017 gives state suppliers 35 per cent, and the provincial food company 50 \
+    per cent, on what they sell to self-employed caterers, and no text held repeals it. Its \
+    rates rest on the budget laws of 2017 to 2020, which let the minister set them. Either they \
+    are exceptions in the legislation in force, or the budget law of the year has taken their \
+    place, with 10 per cent for retail."
+
+/-- In 2024, the rates of Resolución 434/2017 and the rate of the budget law. -/
+def catererAfter2024 : Blocker :=
+  .human general2024 "salvo las excepciones establecidas en la legislación vigente"
+    "Resolución 434/2017 gives state suppliers 35 per cent, and the provincial food company 50 \
+    per cent, on what they sell to self-employed caterers, and no text held repeals it. Its \
+    rates rest on the budget laws of 2017 to 2020, which let the minister set them. Either they \
+    are exceptions in the legislation in force, or the budget law of the year has taken their \
+    place, with 10 per cent for retail."
+
+/-- In 2025, the rates of Resolución 434/2017 and the rate of the budget law. -/
+def catererAfter2025 : Blocker :=
+  .human general2025 "salvo las excepciones establecidas en la legislación vigente"
+    "Resolución 434/2017 gives state suppliers 35 per cent, and the provincial food company 50 \
+    per cent, on what they sell to self-employed caterers, and no text held repeals it. Its \
+    rates rest on the budget laws of 2017 to 2020, which let the minister set them. Either they \
+    are exceptions in the legislation in force, or the budget law of the year has taken their \
+    place, with 10 per cent for retail."
+
+/-- In 2026, the rates of Resolución 434/2017 and the rate of the budget law. -/
+def catererAfter2026 : Blocker :=
+  .human general2026 "salvo las excepciones establecidas en la legislación vigente"
+    "Resolución 434/2017 gives state suppliers 35 per cent, and the provincial food company 50 \
+    per cent, on what they sell to self-employed caterers, and no text held repeals it. Its \
+    rates rest on the budget laws of 2017 to 2020, which let the minister set them. Either they \
+    are exceptions in the legislation in force, or the budget law of the year has taken their \
+    place, with 10 per cent for retail."
 
 /-- In 2013, cooperatives outside agriculture and the sales to which the tax is not applied. -/
 def coopTwo2013 : Blocker :=
@@ -1087,14 +1581,6 @@ def coopTwo2014 : Blocker :=
     "Article 66 names no kind of sale, and the first special provision says that the tax on \
     wholesale is not applied in the year. By one reading the cooperative pays the 10 per cent \
     that the law gives it in an article of its own; by the other, it pays none on wholesale."
-
-/-- In 2015, cooperatives outside agriculture and wholesale. -/
-def coopTwo2015 : Blocker :=
-  .human coop2015 "Las cooperativas no agropecuarias"
-    "Article 81 names no kind of sale, and article 80 sets a general rate of 2 per cent on \
-    wholesale and names no kind of seller. By one reading the cooperative pays the 10 per cent \
-    that the law gives it in an article of its own; by the other, it pays 2 per cent on \
-    wholesale."
 
 /-- Until 2020, whether sales to which no text gives a rate are taxed, and at what rate. -/
 def unrated : Blocker :=
@@ -1304,7 +1790,7 @@ def suspend2013 : Exception Local Answer :=
       the budget law says that the tax is not applied in the year."
     basis := [suspended2013, suspendedGoods2013, term2013, salesTax, stages]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && !(l.seller == .cooperative) && (l.wholesale ||
+      !l.simplified && wares l && !(l.seller == .cooperative) && (l.wholesale ||
         (l.money == .convertible && !(l.seller == .person)))
     outcome := fun _ _ =>
       .notApplicable "The first special provision of Ley 114/2012 says that the tax on sales is \
@@ -1319,7 +1805,7 @@ def suspend2014 : Exception Local Answer :=
       the year."
     basis := [suspended2014, suspendedGoods2014, term2014, salesTax, stages]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && !(l.seller == .cooperative) && l.wholesale
+      !l.simplified && wares l && !(l.seller == .cooperative) && l.wholesale
     outcome := fun _ _ =>
       .notApplicable "The first special provision of Ley 117/2013 says that the tax on wholesale \
         of goods is not applied in 2014."
@@ -1332,7 +1818,7 @@ def coopTwoRules2013 : Exception Local Answer :=
       pesos."
     basis := [coop2013, suspended2013, suspendedGoods2013, term2013]
     applies := fun _ l =>
-      !l.simplified && l.seller == .cooperative && l.supply == .goods && (l.wholesale ||
+      !l.simplified && l.seller == .cooperative && wares l && (l.wholesale ||
         l.money == .convertible)
     outcome := fun _ _ =>
       .undetermined [coopTwo2013] }
@@ -1343,19 +1829,9 @@ def coopTwoRules2014 : Exception Local Answer :=
     summary := "Goods sold wholesale by a cooperative outside agriculture."
     basis := [coop2014, suspended2014, suspendedGoods2014, term2014]
     applies := fun _ l =>
-      !l.simplified && l.seller == .cooperative && l.supply == .goods && l.wholesale
+      !l.simplified && l.seller == .cooperative && wares l && l.wholesale
     outcome := fun _ _ =>
       .undetermined [coopTwo2014] }
-
-/-- In 2015, wholesale by cooperatives outside agriculture. -/
-def coopTwoRules2015 : Exception Local Answer :=
-  { name := "cooperative-two-rules"
-    summary := "Goods sold wholesale by a cooperative outside agriculture."
-    basis := [coop2015, bulk2015, wholesaleRate, term2015]
-    applies := fun _ l =>
-      !l.simplified && l.seller == .cooperative && l.supply == .goods && l.wholesale
-    outcome := fun _ _ =>
-      .undetermined [coopTwo2015] }
 
 /-- In 2013, cooperatives outside agriculture: 10 per cent. -/
 def coopTen2013 : Exception Local Answer :=
@@ -1364,7 +1840,7 @@ def coopTen2013 : Exception Local Answer :=
       convertible pesos."
     basis := [coop2013, term2013, salesTax]
     applies := fun _ l =>
-      !l.simplified && l.seller == .cooperative && l.supply == .goods && !l.wholesale &&
+      !l.simplified && l.seller == .cooperative && wares l && !l.wholesale &&
         !(l.money == .convertible)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
@@ -1376,7 +1852,7 @@ def coopTen2014 : Exception Local Answer :=
     summary := "Goods sold retail, or a service, by a cooperative outside agriculture."
     basis := [coop2014, term2014, salesTax, servicesTax]
     applies := fun _ l =>
-      !l.simplified && l.seller == .cooperative && !(l.supply == .goods && l.wholesale)
+      !l.simplified && l.seller == .cooperative && !(wares l && l.wholesale)
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
         [coop2014, term2014, salesTax, servicesTax] }
@@ -1384,13 +1860,13 @@ def coopTen2014 : Exception Local Answer :=
 /-- In 2015, cooperatives outside agriculture: 10 per cent. -/
 def coopTen2015 : Exception Local Answer :=
   { name := "cooperative"
-    summary := "Goods sold retail, or a service, by a cooperative outside agriculture."
-    basis := [coop2015, term2015, salesTax, servicesTax]
+    summary := "A sale or a service of a cooperative outside agriculture."
+    basis := [coop2015, coopBulk2015, since2015, term2015, salesTax, servicesTax]
     applies := fun _ l =>
-      !l.simplified && l.seller == .cooperative && !(l.supply == .goods && l.wholesale)
+      !l.simplified && l.seller == .cooperative
     outcome := fun _ _ =>
       .determined { rate := { num := 10, den := 100 } }
-        [coop2015, term2015, salesTax, servicesTax] }
+        [coop2015, coopBulk2015, since2015, term2015, salesTax, servicesTax] }
 
 /-- In 2016, cooperatives outside agriculture: 10 per cent. -/
 def coopTen2016 : Exception Local Answer :=
@@ -1646,15 +2122,29 @@ def convertibleOther2020 : Exception Local Answer :=
 /-- In 2015, wholesale of goods: 2 per cent. -/
 def wholesale2015 : Exception Local Answer :=
   { name := "wholesale"
-    summary := "Goods sold wholesale by a legal person other than a cooperative outside \
-      agriculture."
-    basis := [bulk2015, term2015, wholesaleRate, salesTax]
+    summary := "Goods sold wholesale, for immediate final consumption, by a legal person other \
+      than a cooperative outside agriculture."
+    basis := [bulk2015, bulkScope2015, since2015, term2015, wholesaleRate, salesTax]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+      !l.simplified && wares l && l.wholesale && l.direct && !(l.seller == .person) &&
         !(l.seller == .cooperative)
     outcome := fun _ _ =>
       .determined { rate := { num := 2, den := 100 } }
-        [bulk2015, term2015, wholesaleRate] }
+        [bulk2015, bulkScope2015, since2015, term2015, wholesaleRate] }
+
+/-- In 2015, wholesale that does not go at once to final consumption. -/
+def wholesaleOther2015 : Exception Local Answer :=
+  { name := "wholesale-other-sale"
+    summary := "Goods sold wholesale by a legal person other than a cooperative outside \
+      agriculture, where they do not go at once to final consumption."
+    basis := [bulkFree2015, bulkScope2015, since2015, bulk2015, term2015]
+    applies := fun _ l =>
+      !l.simplified && wares l && l.wholesale && !l.direct && !(l.seller == .person) &&
+        !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .notApplicable "Resolución 345/2015 applies the tax on wholesale in 2015 only where the \
+        goods go at once to final consumption, and says that other legal persons do not pay it."
+        [bulkFree2015, bulkScope2015, since2015] }
 
 /-- In 2016, wholesale of goods: 2 per cent. -/
 def wholesale2016 : Exception Local Answer :=
@@ -1662,7 +2152,7 @@ def wholesale2016 : Exception Local Answer :=
     summary := "Goods sold wholesale by a company, for immediate final consumption."
     basis := [bulk2016, term2016, wholesaleRate, salesTax]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+      !l.simplified && wares l && l.wholesale && l.direct && (l.seller == .company ||
         l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
         l.seller == .small)
     outcome := fun _ _ =>
@@ -1676,7 +2166,7 @@ def wholesaleOther2016 : Exception Local Answer :=
       association, or by a company where they do not go at once to final consumption."
     basis := [bulk2016, term2016, wholesaleRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+      !l.simplified && wares l && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
         || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
@@ -1688,7 +2178,7 @@ def wholesale2017 : Exception Local Answer :=
     summary := "Goods sold wholesale by a company, for immediate final consumption."
     basis := [bulk2017, term2017, wholesaleRate, salesTax]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+      !l.simplified && wares l && l.wholesale && l.direct && (l.seller == .company ||
         l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
         l.seller == .small)
     outcome := fun _ _ =>
@@ -1702,7 +2192,7 @@ def wholesaleOther2017 : Exception Local Answer :=
       association, or by a company where they do not go at once to final consumption."
     basis := [bulk2017, term2017, wholesaleRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+      !l.simplified && wares l && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
         || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
@@ -1714,7 +2204,7 @@ def wholesale2018 : Exception Local Answer :=
     summary := "Goods sold wholesale by a company, for immediate final consumption."
     basis := [bulk2018, term2018, wholesaleRate, salesTax]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+      !l.simplified && wares l && l.wholesale && l.direct && (l.seller == .company ||
         l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
         l.seller == .small)
     outcome := fun _ _ =>
@@ -1728,7 +2218,7 @@ def wholesaleOther2018 : Exception Local Answer :=
       association, or by a company where they do not go at once to final consumption."
     basis := [bulk2018, term2018, wholesaleRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+      !l.simplified && wares l && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
         || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
@@ -1740,7 +2230,7 @@ def wholesale2019 : Exception Local Answer :=
     summary := "Goods sold wholesale by a company, for immediate final consumption."
     basis := [bulk2019, term2019, wholesaleRate, salesTax]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+      !l.simplified && wares l && l.wholesale && l.direct && (l.seller == .company ||
         l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
         l.seller == .small)
     outcome := fun _ _ =>
@@ -1754,7 +2244,7 @@ def wholesaleOther2019 : Exception Local Answer :=
       association, or by a company where they do not go at once to final consumption."
     basis := [bulk2019, term2019, wholesaleRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+      !l.simplified && wares l && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
         || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
@@ -1766,7 +2256,7 @@ def wholesale2020 : Exception Local Answer :=
     summary := "Goods sold wholesale by a company, for immediate final consumption."
     basis := [bulk2020, term2020, wholesaleRate, salesTax]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && l.direct && (l.seller == .company ||
+      !l.simplified && wares l && l.wholesale && l.direct && (l.seller == .company ||
         l.seller == .tourism || l.seller == .attended || l.seller == .commerce ||
         l.seller == .small)
     outcome := fun _ _ =>
@@ -1780,7 +2270,7 @@ def wholesaleOther2020 : Exception Local Answer :=
       association, or by a company where they do not go at once to final consumption."
     basis := [bulk2020, term2020, wholesaleRate, stages]
     applies := fun _ l =>
-      !l.simplified && l.supply == .goods && l.wholesale && !(l.seller == .person) &&
+      !l.simplified && wares l && l.wholesale && !(l.seller == .person) &&
         !(l.seller == .cooperative) && !(l.direct && (l.seller == .company || l.seller == .tourism
         || l.seller == .attended || l.seller == .commerce || l.seller == .small))
     outcome := fun _ _ =>
@@ -1842,7 +2332,7 @@ def lawTen2013 : Exception Local Answer :=
       convertible pesos, or catering."
     basis := [personGoods, personServices, cateringRate, convertibleServices, onlyBudget, term2013]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale)) ||
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale)) ||
         (!(l.seller == .person) && (l.supply == .catering || (l.supply == .service &&
         l.money == .convertible && !l.wholesale))))
     outcome := fun _ _ =>
@@ -1857,7 +2347,7 @@ def lawTen2014 : Exception Local Answer :=
       other rate: retail or a service by a natural person, or catering."
     basis := [personGoods, personServices, cateringRate, onlyBudget, term2014]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale)) ||
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale)) ||
         (!(l.seller == .person) && !(l.seller == .cooperative) && l.supply == .catering &&
         !(l.money == .convertible && !l.wholesale)))
     outcome := fun _ _ =>
@@ -1872,8 +2362,8 @@ def lawTen2015 : Exception Local Answer :=
       or catering."
     basis := [personGoods, personServices, cateringRate, onlyBudget, term2015]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
-        !(l.supply == .goods && l.money == .pesos)) || (!(l.seller == .person) &&
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale) &&
+        !(wares l && l.money == .pesos)) || (!(l.seller == .person) &&
         !(l.seller == .cooperative) && l.supply == .catering && !(l.money == .convertible &&
         !l.wholesale)))
     outcome := fun _ _ =>
@@ -1888,7 +2378,7 @@ def lawOrMinister2015 : Exception Local Answer :=
       cent, and the budget law lets the minister regulate the rates."
     basis := [personGoods, sold2015, minister2015, term2015, onlyBudget]
     applies := fun _ l =>
-      !l.simplified && l.money == .pesos && l.seller == .person && l.supply == .goods &&
+      !l.simplified && l.money == .pesos && l.seller == .person && wares l &&
         !l.wholesale
     outcome := fun _ _ =>
       .undetermined [overTen] }
@@ -1901,8 +2391,8 @@ def lawTen2016 : Exception Local Answer :=
       or catering."
     basis := [personGoods, personServices, cateringRate, onlyBudget, term2016]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
-        !(l.supply == .goods && l.money == .pesos)) || (!(l.seller == .person) &&
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale) &&
+        !(wares l && l.money == .pesos)) || (!(l.seller == .person) &&
         !(l.seller == .cooperative) && l.supply == .catering && !(l.money == .convertible &&
         !l.wholesale)))
     outcome := fun _ _ =>
@@ -1917,7 +2407,7 @@ def lawOrMinister2016 : Exception Local Answer :=
       cent, and the budget law lets the minister regulate the rates."
     basis := [personGoods, sold2016, minister2016, term2016, onlyBudget]
     applies := fun _ l =>
-      !l.simplified && l.money == .pesos && l.seller == .person && l.supply == .goods &&
+      !l.simplified && l.money == .pesos && l.seller == .person && wares l &&
         !l.wholesale
     outcome := fun _ _ =>
       .undetermined [overTen] }
@@ -1930,7 +2420,7 @@ def lawTen2017 : Exception Local Answer :=
       person, or catering in such money by an entity with no other rule."
     basis := [personGoods, personServices, cateringRate, onlyBudget, term2017]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale) &&
         !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
         !(l.money == .convertible && !l.wholesale)))
@@ -1948,7 +2438,7 @@ def lawOrMinister2017 : Exception Local Answer :=
     basis := [personGoods, personServices, cateringRate, sold2017, minister2017, term2017,
         onlyBudget]
     applies := fun _ l =>
-      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(wares l &&
         l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering))
     outcome := fun _ _ =>
@@ -1962,7 +2452,7 @@ def lawTen2018 : Exception Local Answer :=
       person, or catering in such money by an entity with no other rule."
     basis := [personGoods, personServices, cateringRate, onlyBudget, term2018]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale) &&
         !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
         !(l.money == .convertible && !l.wholesale)))
@@ -1980,7 +2470,7 @@ def lawOrMinister2018 : Exception Local Answer :=
     basis := [personGoods, personServices, cateringRate, sold2018, minister2018, term2018,
         onlyBudget]
     applies := fun _ l =>
-      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(wares l &&
         l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering))
     outcome := fun _ _ =>
@@ -1994,7 +2484,7 @@ def lawTen2019 : Exception Local Answer :=
       person, or catering in such money by an entity with no other rule."
     basis := [personGoods, personServices, cateringRate, onlyBudget, term2019]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale) &&
         !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
         !(l.money == .convertible && !l.wholesale)))
@@ -2012,7 +2502,7 @@ def lawOrMinister2019 : Exception Local Answer :=
     basis := [personGoods, personServices, cateringRate, sold2019, minister2019, term2019,
         onlyBudget]
     applies := fun _ l =>
-      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(wares l &&
         l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering))
     outcome := fun _ _ =>
@@ -2026,7 +2516,7 @@ def lawTen2020 : Exception Local Answer :=
       person, or catering in such money by an entity with no other rule."
     basis := [personGoods, personServices, cateringRate, onlyBudget, term2020]
     applies := fun _ l =>
-      !l.simplified && ((l.seller == .person && !(l.supply == .goods && l.wholesale) &&
+      !l.simplified && ((l.seller == .person && !(wares l && l.wholesale) &&
         !(l.money == .pesos)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering && !(l.money == .pesos) &&
         !(l.money == .convertible && !l.wholesale)))
@@ -2044,7 +2534,7 @@ def lawOrMinister2020 : Exception Local Answer :=
     basis := [personGoods, personServices, cateringRate, sold2020, minister2020, term2020,
         onlyBudget]
     applies := fun _ l =>
-      !l.simplified && l.money == .pesos && ((l.seller == .person && !(l.supply == .goods &&
+      !l.simplified && l.money == .pesos && ((l.seller == .person && !(wares l &&
         l.wholesale)) || (!(l.seller == .person) && !(l.seller == .cooperative) &&
         !(l.seller == .commerce) && l.supply == .catering))
     outcome := fun _ _ =>
@@ -2060,7 +2550,7 @@ def noRate2013 : Exception Local Answer :=
     basis := [scope2013, salesTax, servicesTax, minrules2013, term2013, gradual, onlyBudget]
     applies := fun _ l =>
       !l.simplified && (!(l.seller == .person) && ((l.supply == .service &&
-        !(l.money == .convertible && !l.wholesale)) || (l.supply == .goods && !l.wholesale &&
+        !(l.money == .convertible && !l.wholesale)) || (wares l && !l.wholesale &&
         l.money == .foreign && !(l.seller == .cooperative))))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
@@ -2075,7 +2565,7 @@ def noRate2014 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && (!(l.seller == .person) && !(l.seller == .cooperative) &&
         ((l.supply == .service && !(l.money == .convertible && !l.wholesale)) ||
-        (l.supply == .goods && !l.wholesale && l.money == .foreign)))
+        (wares l && !l.wholesale && l.money == .foreign)))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
 
@@ -2090,8 +2580,8 @@ def noRate2015 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
         ((l.supply == .service && !(l.money == .convertible && !l.wholesale)) ||
-        (l.supply == .goods && !l.wholesale && l.money == .foreign))) || (l.seller == .person &&
-        l.supply == .goods && l.wholesale))
+        (wares l && !l.wholesale && l.money == .foreign))) || (l.seller == .person &&
+        wares l && l.wholesale))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
 
@@ -2106,8 +2596,8 @@ def noRate2016 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
         ((l.supply == .service && !(l.money == .convertible && !l.wholesale)) ||
-        (l.supply == .goods && !l.wholesale && l.money == .foreign))) || (l.seller == .person &&
-        l.supply == .goods && l.wholesale))
+        (wares l && !l.wholesale && l.money == .foreign))) || (l.seller == .person &&
+        wares l && l.wholesale))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
 
@@ -2121,8 +2611,8 @@ def noRate2017 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
         ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
-        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
-        (l.seller == .person && l.supply == .goods && l.wholesale))
+        !l.wholesale)) || (wares l && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && wares l && l.wholesale))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
 
@@ -2136,8 +2626,8 @@ def noRate2018 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
         ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
-        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
-        (l.seller == .person && l.supply == .goods && l.wholesale))
+        !l.wholesale)) || (wares l && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && wares l && l.wholesale))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
 
@@ -2151,8 +2641,8 @@ def noRate2019 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
         ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
-        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
-        (l.seller == .person && l.supply == .goods && l.wholesale))
+        !l.wholesale)) || (wares l && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && wares l && l.wholesale))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
 
@@ -2166,8 +2656,8 @@ def noRate2020 : Exception Local Answer :=
     applies := fun _ l =>
       !l.simplified && ((!(l.seller == .person) && !(l.seller == .cooperative) &&
         ((l.supply == .service && !(l.money == .pesos) && !(l.money == .convertible &&
-        !l.wholesale)) || (l.supply == .goods && !l.wholesale && l.money == .foreign))) ||
-        (l.seller == .person && l.supply == .goods && l.wholesale))
+        !l.wholesale)) || (wares l && !l.wholesale && l.money == .foreign))) ||
+        (l.seller == .person && wares l && l.wholesale))
     outcome := fun _ _ =>
       .undetermined [unrated, unratedRules] }
 
@@ -2195,8 +2685,8 @@ def digitalIn2023 : Exception Local Answer :=
     outcome := fun _ _ =>
       .delegated (.body .minister) [digitalRate2023, digital2023] }
 
-/-- In 2021, sales that are neither retail nor to the population, by legal persons whose whole sales
-are not taxed. -/
+/-- From 1 January to 17 September 2021, sales that are neither retail nor to the population, by
+legal persons whose whole sales are not taxed. -/
 def beyond2021 : Exception Local Answer :=
   { name := "not-to-the-population"
     summary := "Goods sold wholesale, or a service not provided to the population, by a legal \
@@ -2204,6 +2694,19 @@ def beyond2021 : Exception Local Answer :=
     basis := [scope2021, servicesTax, general2021, term2021]
     applies := fun _ l =>
       !l.simplified && l.wholesale && !(l.seller == .person) && !(l.seller == .cooperative)
+    outcome := fun _ _ =>
+      .undetermined [beyondPublic, beyondRules] }
+
+/-- From 18 September to 31 December 2021, sales that are neither retail nor to the population, by
+legal persons whose whole sales are not taxed. -/
+def beyondLate2021 : Exception Local Answer :=
+  { name := "not-to-the-population"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a legal \
+      person whose whole sales the budget law does not tax."
+    basis := [scope2021, servicesTax, general2021, term2021]
+    applies := fun _ l =>
+      !l.simplified && l.wholesale && !(l.seller == .person) && !(l.seller == .cooperative) &&
+        !(l.seller == .small)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
 
@@ -2216,7 +2719,7 @@ def beyond2022 : Exception Local Answer :=
     basis := [scope2021, servicesTax, general2022, associative2022, term2022]
     applies := fun _ l =>
       !l.simplified && !l.digital && l.wholesale && !(l.seller == .person) &&
-        !(l.seller == .cooperative)
+        !(l.seller == .cooperative) && !(l.seller == .small)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
 
@@ -2252,8 +2755,8 @@ def tenAfter : Exception Local Answer :=
       person, or of a service by an entity to the population."
     basis := [personGoods2021, personServices2021, entityServices2021, onlyBudget]
     applies := fun _ l =>
-      ((l.seller == .person && (!(l.supply == .goods) || !l.wholesale)) ||
-          (!(l.seller == .person) && !(l.supply == .goods) && !l.wholesale))
+      ((l.seller == .person && (!(wares l) || !l.wholesale)) ||
+          (!(l.seller == .person) && !(wares l) && !l.wholesale))
     outcome := fun _ _ =>
       .undetermined [budgets2027] }
 
@@ -2291,7 +2794,7 @@ def foreignIn2025 : Exception Local Answer :=
       no article of its own for the sale."
     basis := [foreign2025, term2025]
     applies := fun _ l =>
-      l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
+      l.money == .foreign && (!(wares l) || !l.wholesale) &&
         !(l.seller == .cooperative || l.seller == .small || l.seller == .person ||
           (l.seller == .association && !l.wholesale))
     outcome := fun _ _ =>
@@ -2305,7 +2808,7 @@ def foreignOwn2025 : Exception Local Answer :=
       agriculture, a micro, small or medium company, a natural person or an association."
     basis := [foreign2025, total2025, person2025, associative2025, term2025]
     applies := fun _ l =>
-      l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
+      l.money == .foreign && (!(wares l) || !l.wholesale) &&
         (l.seller == .cooperative || l.seller == .small || l.seller == .person ||
           (l.seller == .association && !l.wholesale))
     outcome := fun _ _ =>
@@ -2319,7 +2822,7 @@ def beyond2025 : Exception Local Answer :=
       person whose whole sales the budget law does not tax."
     basis := [scope2021, servicesTax, general2025, associative2025, term2025]
     applies := fun _ l =>
-      l.wholesale && !(l.money == .foreign && (!(l.supply == .goods) || !l.wholesale)) &&
+      l.wholesale && !(l.money == .foreign && (!(wares l) || !l.wholesale)) &&
         !(l.seller == .cooperative || l.seller == .small || l.seller == .person)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
@@ -2332,7 +2835,7 @@ def foreignIn2026 : Exception Local Answer :=
       no article of its own for the sale."
     basis := [foreign2026, term2026]
     applies := fun _ l =>
-      l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
+      l.money == .foreign && (!(wares l) || !l.wholesale) &&
         !(l.seller == .cooperative || l.seller == .small || l.seller == .project ||
           l.seller == .person ||
           (l.seller == .association && !l.wholesale))
@@ -2348,7 +2851,7 @@ def foreignOwn2026 : Exception Local Answer :=
       person or an association."
     basis := [foreign2026, total2026, person2026, associative2026, term2026]
     applies := fun _ l =>
-      l.money == .foreign && (!(l.supply == .goods) || !l.wholesale) &&
+      l.money == .foreign && (!(wares l) || !l.wholesale) &&
         (l.seller == .cooperative || l.seller == .small || l.seller == .project ||
           l.seller == .person ||
           (l.seller == .association && !l.wholesale))
@@ -2363,11 +2866,545 @@ def beyond2026 : Exception Local Answer :=
       person whose whole sales the budget law does not tax."
     basis := [scope2021, servicesTax, general2026, associative2026, term2026]
     applies := fun _ l =>
-      l.wholesale && !(l.money == .foreign && (!(l.supply == .goods) || !l.wholesale)) &&
+      l.wholesale && !(l.money == .foreign && (!(wares l) || !l.wholesale)) &&
         !(l.seller == .cooperative || l.seller == .small || l.seller == .project ||
           l.seller == .person)
     outcome := fun _ _ =>
       .undetermined [beyondPublic, beyondRules] }
+
+/-- In 2013, farm products: the rules of the ministry are not held. -/
+def farm2013Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farmLaw, farmKept2013, minister2013, minrules2013, term2013]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- In 2014, farm products: the rules of the ministry are not held. -/
+def farm2014Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farmLaw, minister2014, minrules2014, term2014]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- In 2015, farm products: the rules of the ministry are not held. -/
+def farm2015Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farmLaw, minister2015, minrules2015, term2015]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- In 2016, farm products: the rules of the ministry are not held. -/
+def farm2016Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farmLaw, minister2016, minrules2016, term2016]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- In 2017, farm products: the rules of the ministry are not held. -/
+def farm2017Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farmLaw, minister2017, minrules2017, term2017]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- In 2018, farm products: the rules of the ministry are not held. -/
+def farm2018Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture, outside the rule on Artemisa and Mayabeque where that \
+      rule stands."
+    basis := [farmLaw, minister2018, minrules2018, term2018]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- In 2019, farm products: the rules of the ministry are not held. -/
+def farm2019Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture, outside the rule on Artemisa and Mayabeque where that \
+      rule stands."
+    basis := [farmLaw, minister2019, minrules2019, term2019]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- In 2020, farm products: the rules of the ministry are not held. -/
+def farm2020Open : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture, outside the rule on Artemisa and Mayabeque where that \
+      rule stands."
+    basis := [farmLaw, minister2020, minrules2020, term2020]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ => .undetermined [farmRules] }
+
+/-- From 3 October 2018 to 31 December 2020, farm products in Artemisa and Mayabeque: 5 per cent. -/
+def farmLaterWest : Exception Local Answer :=
+  { name := "farm-products-artemisa-mayabeque"
+    summary := "Farm products sold retail in Cuban pesos in the provinces of Artemisa and \
+      Mayabeque by a legal person other than a cooperative outside agriculture."
+    basis := [west5, west5Market, farmLaw, salesTax]
+    applies := fun _ l => farmed l && l.supply == .farmWest && !(l.seller == .person)
+    outcome := fun _ _ =>
+      .determined { rate := { num := 5, den := 100 } }
+        [west5, west5Market, salesTax] }
+
+/-- From 3 October 2018 to 31 December 2020, farm products sold by natural persons in Artemisa and
+Mayabeque. -/
+def farmPersonWest : Exception Local Answer :=
+  { name := "farm-products-of-a-natural-person"
+    summary := "Farm products sold retail in Cuban pesos in the provinces of Artemisa and \
+      Mayabeque by a natural person: 5 per cent, or, for a self-employed worker, the rate of the \
+      tax law for these workers."
+    basis := [west5, west5Market, farmLaw, personGoods]
+    applies := fun _ l => farmed l && l.supply == .farmWest && l.seller == .person
+    outcome := fun _ _ => .undetermined [farmSeller, overTen] }
+
+/-- From 3 October 2018 to 31 December 2020, some goods of the Acopio companies: 70 per cent. -/
+def acopioSale : Exception Local Answer :=
+  { name := "acopio-companies"
+    summary := "Goods that a company subordinate to the Unión Nacional de Acopio sells retail in \
+      Cuban pesos and that item Segundo of Resolución 86/2018 names."
+    basis := [acopio70, acopioSeller, salesTax]
+    applies := fun _ l => l.supply == .acopio && state l && l.money == .pesos && !l.wholesale
+    outcome := fun _ _ =>
+      .determined { rate := { num := 70, den := 100 } }
+        [acopio70, acopioSeller, salesTax] }
+
+/-- From 1 January to 18 February 2021, farm products sold by legal persons. -/
+def farmStart2021 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "Farm products sold retail in Cuban pesos by a legal person other than a \
+      cooperative outside agriculture, outside the provinces of Artemisa and Mayabeque."
+    basis := [farmLaw, general2021, term2021]
+    applies := fun _ l => farmed l && l.supply == .farm && !(l.seller == .person)
+    outcome := fun _ _ => .undetermined [exceptFarm, farmRules] }
+
+/-- From 1 January to 18 February 2021, farm products sold by legal persons in Artemisa and
+Mayabeque. -/
+def westStart2021 : Exception Local Answer :=
+  { name := "farm-products-artemisa-mayabeque"
+    summary := "Farm products sold retail in Cuban pesos in the provinces of Artemisa and \
+      Mayabeque by a legal person other than a cooperative outside agriculture."
+    basis := [west5, farmLaw, general2021, term2021]
+    applies := fun _ l => farmed l && l.supply == .farmWest && !(l.seller == .person)
+    outcome := fun _ _ => .undetermined [exceptWest] }
+
+/-- From 1 January to 18 February 2021, some goods of the Acopio companies. -/
+def acopioStart2021 : Exception Local Answer :=
+  { name := "acopio-companies"
+    summary := "Goods that a company subordinate to the Unión Nacional de Acopio sells retail in \
+      Cuban pesos and that item Segundo of Resolución 86/2018 names."
+    basis := [acopio70, acopioSeller, general2021, term2021]
+    applies := fun _ l => l.supply == .acopio && state l && l.money == .pesos && !l.wholesale
+    outcome := fun _ _ => .undetermined [exceptWest] }
+
+/-- From 19 February to 31 December 2021, farm products: 10 per cent. -/
+def farmTen2021 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farm2021, general2021, person2021, term2021]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [farm2021, general2021, person2021, term2021] }
+
+/-- In 2022, farm products: 10 per cent. -/
+def farmTen2022 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farm2022, farmSince2022, general2022, person2022, term2022]
+    applies := fun _ l => farmed l && !l.digital
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [farm2022, farmSince2022, general2022, person2022, term2022] }
+
+/-- In 2023, farm products: 10 per cent. -/
+def farmTen2023 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farm2021, general2023, person2023, term2023]
+    applies := fun _ l => farmed l && !l.digital
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [farm2021, general2023, person2023, term2023] }
+
+/-- From 1 January to 17 September 2024, farm products: 10 per cent. -/
+def farmTenEarly2024 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farm2021, general2024, person2024, term2024]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [farm2021, general2024, person2024, term2024] }
+
+/-- From 18 September to 31 December 2024, farm products: 10 per cent. -/
+def farmTenLate2024 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farm2024, general2024, person2024, term2024]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [farm2024, general2024, person2024, term2024] }
+
+/-- In 2025, farm products: 10 per cent. -/
+def farmTen2025 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farm2025, farmSince2025, general2025, person2025, term2025]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [farm2025, farmSince2025, general2025, person2025, term2025] }
+
+/-- In 2026, farm products: 10 per cent. -/
+def farmTen2026 : Exception Local Answer :=
+  { name := "farm-products"
+    summary := "A sale of farm products, retail and in Cuban pesos, by a seller other than a \
+      cooperative outside agriculture."
+    basis := [farm2026, general2026, person2026, term2026]
+    applies := fun _ l => farmed l
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [farm2026, general2026, person2026, term2026] }
+
+/-- From 2017 to 2020, sales of state suppliers to self-employed caterers: 35 per cent. -/
+def catererSale : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier sells in Cuban pesos, for their use and consumption, \
+      to a self-employed worker authorised to provide catering."
+    basis := [caterer35, catererSince, salesTax]
+    applies := fun _ l => l.supply == .caterer && state l && l.money == .pesos
+    outcome := fun _ _ =>
+      .determined { rate := { num := 35, den := 100 } }
+        [caterer35, catererSince, salesTax] }
+
+/-- From 1 January to 9 July 2017, sales of the provincial food company to self-employed caterers.
+-/
+def foodSaleOpen : Exception Local Answer :=
+  { name := "food-company-sale-to-caterer"
+    summary := "Goods that the Empresa Provincial de la Industria Alimentaria sells in Cuban \
+      pesos to a self-employed worker authorised to provide catering."
+    basis := [caterer50, caterer35, catererSince, salesTax]
+    applies := fun _ l => l.supply == .foodCompany && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [foodBefore] }
+
+/-- From 10 July 2017 to 31 December 2020, sales of the provincial food company to self-employed
+caterers: 50 per cent. -/
+def foodSale : Exception Local Answer :=
+  { name := "food-company-sale-to-caterer"
+    summary := "Goods that the Empresa Provincial de la Industria Alimentaria sells in Cuban \
+      pesos to a self-employed worker authorised to provide catering."
+    basis := [caterer50, salesTax]
+    applies := fun _ l => l.supply == .foodCompany && state l && l.money == .pesos
+    outcome := fun _ _ =>
+      .determined { rate := { num := 50, den := 100 } }
+        [caterer50, salesTax] }
+
+/-- In 2021, sales of state suppliers and of the provincial food company to self-employed caterers.
+-/
+def catererSale2021 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [caterer35, caterer50, general2021, term2021]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [catererAfter2021] }
+
+/-- In 2022, sales of state suppliers and of the provincial food company to self-employed caterers.
+-/
+def catererSale2022 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [caterer35, caterer50, general2022, term2022]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos &&
+        !l.digital
+    outcome := fun _ _ => .undetermined [catererAfter2022] }
+
+/-- In 2023, sales of state suppliers and of the provincial food company to self-employed caterers.
+-/
+def catererSale2023 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [caterer35, caterer50, general2023, term2023]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos &&
+        !l.digital
+    outcome := fun _ _ => .undetermined [catererAfter2023] }
+
+/-- In 2024, sales of state suppliers and of the provincial food company to self-employed caterers.
+-/
+def catererSale2024 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [caterer35, caterer50, general2024, term2024]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [catererAfter2024] }
+
+/-- In 2025, sales of state suppliers and of the provincial food company to self-employed caterers.
+-/
+def catererSale2025 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [caterer35, caterer50, general2025, term2025]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [catererAfter2025] }
+
+/-- In 2026, sales of state suppliers and of the provincial food company to self-employed caterers.
+-/
+def catererSale2026 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [caterer35, caterer50, general2026, term2026]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [catererAfter2026] }
+
+/-- From 2 May 2016 to 28 October 2019, sales of state entities to catering cooperatives. -/
+def coopSale2016 : Exception Local Answer :=
+  { name := "sale-to-catering-cooperative"
+    summary := "Supplies, raw materials, parts or equipment that a state entity sells in Cuban \
+      pesos to a cooperative outside agriculture that provides catering."
+    basis := [coopSeller2016, salesTax]
+    applies := fun _ l => l.supply == .coopCaterer && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [coopSupplier] }
+
+/-- From 29 October 2019 to 17 September 2021, sales of state entities to catering cooperatives. -/
+def coopSale2019 : Exception Local Answer :=
+  { name := "sale-to-catering-cooperative"
+    summary := "Supplies, raw materials, parts or equipment that a state entity sells in Cuban \
+      pesos to a cooperative outside agriculture that provides catering."
+    basis := [coopSeller2019, salesTax]
+    applies := fun _ l => l.supply == .coopCaterer && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [coopSupplier] }
+
+/-- From 18 September to 31 December 2021, the wholesale and other services of small companies. -/
+def smallLate2021 : Exception Local Answer :=
+  { name := "small-company-other-sale"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a micro, \
+      small or medium company."
+    basis := [smallTen, general2021, scope2021, term2021]
+    applies := fun _ l => !l.simplified && l.wholesale && l.seller == .small
+    outcome := fun _ _ => .undetermined [smallOther] }
+
+/-- In 2022, the wholesale and other services of small companies. -/
+def small2022 : Exception Local Answer :=
+  { name := "small-company-other-sale"
+    summary := "Goods sold wholesale, or a service not provided to the population, by a micro, \
+      small or medium company."
+    basis := [smallTen, general2022, scope2021, term2022]
+    applies := fun _ l => !l.simplified && !l.digital && l.wholesale && l.seller == .small
+    outcome := fun _ _ => .undetermined [smallOther] }
+
+/-- In 2013, joint ventures and the parties to contracts of association. -/
+def venture2013 : Exception Local Answer :=
+  { name := "earlier-foreign-investment"
+    summary := "A sale or a service of a joint venture, or of a party to a contract of \
+      international economic association."
+    basis := [ventureTaxes, ventureTerm, ventureRegime2013, salesTax, servicesTax, term2013]
+    applies := fun _ l => l.seller == .venture
+    outcome := fun _ _ => .undetermined [ventureList] }
+
+/-- From 1 January to 27 June 2014, joint ventures and the parties to contracts of association. -/
+def venture2014 : Exception Local Answer :=
+  { name := "earlier-foreign-investment"
+    summary := "A sale or a service of a joint venture, or of a party to a contract of \
+      international economic association."
+    basis := [ventureTaxes, ventureTerm, ventureRegime2014, salesTax, servicesTax, term2014]
+    applies := fun _ l => l.seller == .venture
+    outcome := fun _ _ => .undetermined [ventureList] }
+
+/-- From 28 June 2014, joint ventures and the parties to contracts of association from before that
+day. -/
+def ventureLater : Exception Local Answer :=
+  { name := "earlier-foreign-investment"
+    summary := "A sale or a service of a joint venture, or of a party to a contract of \
+      international economic association, from before 28 June 2014."
+    basis := [ventureKeep, ventureNext, salesTax, servicesTax]
+    applies := fun _ l => l.seller == .venture
+    outcome := fun _ _ => .undetermined [ventureAfter] }
+
+/-- Farm products have a rule of their own, by article 375. -/
+def farmOverLaw : Precedence :=
+  { prevails := "farm-products", over := "rate-in-ley-113", basis := [farmLaw] }
+
+/-- Farm products have a rule of their own, by article 375. -/
+def farmOverMinister : Precedence :=
+  { prevails := "farm-products", over := "rate-in-ley-113-or-of-the-minister", basis := [farmLaw] }
+
+/-- The rule on two provinces comes before the one on farm products in general. -/
+def westOverFarm : Precedence :=
+  { prevails := "farm-products-artemisa-mayabeque", over := "farm-products", basis := [west5] }
+
+/-- The same, for natural persons. -/
+def westPersonOverFarm : Precedence :=
+  { prevails := "farm-products-of-a-natural-person", over := "farm-products", basis := [west5] }
+
+/-- The same, over the rate of the tax law for natural persons. -/
+def westPersonOverMinister : Precedence :=
+  { prevails := "farm-products-of-a-natural-person", over := "rate-in-ley-113-or-of-the-minister",
+    basis := [west5] }
+
+/-- What state suppliers sell to self-employed caterers has a rule of its own. -/
+def catererOverBulk : Precedence :=
+  { prevails := "sale-to-self-employed-caterer", over := "wholesale", basis := [caterer35] }
+
+/-- What state suppliers sell to self-employed caterers has a rule of its own. -/
+def catererOverOther : Precedence :=
+  { prevails := "sale-to-self-employed-caterer", over := "wholesale-other-sale",
+    basis := [caterer35] }
+
+/-- What the provincial food company sells to them has a rule of its own. -/
+def foodOverBulk : Precedence :=
+  { prevails := "food-company-sale-to-caterer", over := "wholesale", basis := [caterer50] }
+
+/-- What the provincial food company sells to them has a rule of its own. -/
+def foodOverOther : Precedence :=
+  { prevails := "food-company-sale-to-caterer", over := "wholesale-other-sale",
+    basis := [caterer50] }
+
+/-- What state entities sell to catering cooperatives has a rule of its own. -/
+def coopCatererOverBulk : Precedence :=
+  { prevails := "sale-to-catering-cooperative", over := "wholesale", basis := [coopSeller2016] }
+
+/-- What state entities sell to catering cooperatives has a rule of its own. -/
+def coopCatererOverOther : Precedence :=
+  { prevails := "sale-to-catering-cooperative", over := "wholesale-other-sale",
+    basis := [coopSeller2016] }
+
+/-- What state entities sell to catering cooperatives has a rule of its own. -/
+def coopCatererLateOverBulk : Precedence :=
+  { prevails := "sale-to-catering-cooperative", over := "wholesale", basis := [coopSeller2019] }
+
+/-- What state entities sell to catering cooperatives has a rule of its own. -/
+def coopCatererLateOverOther : Precedence :=
+  { prevails := "sale-to-catering-cooperative", over := "wholesale-other-sale",
+    basis := [coopSeller2019] }
+
+/-- What state suppliers sell to self-employed caterers has a rule of its own. -/
+def catererOverPublic : Precedence :=
+  { prevails := "sale-to-self-employed-caterer", over := "not-to-the-population",
+    basis := [caterer35] }
+
+/-- What state entities sell to catering cooperatives has a rule of its own. -/
+def coopCatererOverPublic : Precedence :=
+  { prevails := "sale-to-catering-cooperative", over := "not-to-the-population",
+    basis := [coopSeller2019] }
+
+/-- The budget law applies the tax to nobody on these sales. -/
+def suspendedOverVenture2013 : Precedence :=
+  { prevails := "not-applied-in-the-year", over := "earlier-foreign-investment",
+    basis := [suspended2013] }
+
+/-- The budget law applies the tax to nobody on these sales. -/
+def suspendedOverVenture2014 : Precedence :=
+  { prevails := "not-applied-in-the-year", over := "earlier-foreign-investment",
+    basis := [suspended2014] }
+
+/-- The special regime of foreign investment comes before the rules for sellers in general. -/
+def ventureOverLaw : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "rate-in-ley-113", basis := [ventureTaxes] }
+
+/-- The special regime of foreign investment comes before the rules for sellers in general. -/
+def ventureOverNone : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "no-rate-in-the-text",
+    basis := [ventureTaxes] }
+
+/-- The special regime of foreign investment comes before the rules for sellers in general. -/
+def ventureOverFarm : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "farm-products", basis := [ventureTaxes] }
+
+/-- The special regime of foreign investment comes before the rules for sellers in general. -/
+def ventureOverConvertible : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "convertible-pesos-other-seller",
+    basis := [ventureTaxes] }
+
+/-- Resolución 345/2015 has nobody pay the tax on these sales. -/
+def exemptOverVenture2015 : Precedence :=
+  { prevails := "wholesale-other-sale", over := "earlier-foreign-investment",
+    basis := [bulkFree2015] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverConvertible : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "convertible-pesos-other-seller",
+    basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverLaw : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "rate-in-ley-113", basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverMinister : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "rate-in-ley-113-or-of-the-minister",
+    basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverNone : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "no-rate-in-the-text",
+    basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverFarm : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "farm-products", basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverWest : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "farm-products-artemisa-mayabeque",
+    basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverBulk : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "wholesale", basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverOther : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "wholesale-other-sale",
+    basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverDigital : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "digital-channels", basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverForeign : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "foreign-currency", basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverPublic : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "not-to-the-population",
+    basis := [ventureKeep] }
 
 /-- In 2013, the year of Ley 114/2012: the rates in Cuban pesos are the minister's. -/
 def in2013 : Rule Local Answer :=
@@ -2376,25 +3413,48 @@ def in2013 : Rule Local Answer :=
     general :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person."
-        basis := [salesTax, servicesTax, force2013, kept, sold2013, minister2013,
-            minrules2013, term2013, gradual, onlyBudget]
+        basis := [salesTax, servicesTax, force2013, kept, sold2013, minister2013, minrules2013,
+            term2013, gradual, onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
-    exceptions := [quotaEarly, suspend2013, coopTwoRules2013, coopTen2013, lawTen2013, noRate2013] }
+          .undetermined [ministerial, freePrices, oneRate2013] }
+    exceptions := [quotaEarly, suspend2013, coopTwoRules2013, coopTen2013, lawTen2013, noRate2013,
+      farm2013Open, venture2013]
+    precedence := [farmOverLaw, suspendedOverVenture2013, ventureOverLaw, ventureOverNone,
+      ventureOverFarm] }
 
-/-- In 2014, the year of Ley 117/2013: the rates in Cuban pesos are the minister's. -/
-def in2014 : Rule Local Answer :=
+/-- From 1 January to 27 June 2014, in the year of Ley 117/2013 and with Ley 77/1995 in force: the
+rates in Cuban pesos are the minister's. -/
+def early2014 : Rule Local Answer :=
   { inForce := { start := { year := 2014, month := 1, day := 1 },
+                 stop := some { year := 2014, month := 6, day := 27 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person."
+        basis := [salesTax, servicesTax, minister2014, minrules2014, term2014, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
+        outcome := fun _ _ =>
+          .undetermined [ministerial, freePrices, oneRate2014] }
+    exceptions := [quotaEarly, suspend2014, coopTwoRules2014, coopTen2014, convertible2014,
+      convertibleOther2014, lawTen2014, noRate2014, farm2014Open, venture2014]
+    precedence := [farmOverLaw, suspendedOverVenture2014, ventureOverLaw, ventureOverNone,
+      ventureOverFarm, ventureOverConvertible] }
+
+/-- From 28 June to 31 December 2014, with Ley 118/2014 in force: the rates in Cuban pesos are the
+minister's. -/
+def late2014 : Rule Local Answer :=
+  { inForce := { start := { year := 2014, month := 6, day := 28 },
                  stop := some { year := 2014, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person."
         basis := [salesTax, servicesTax, minister2014, minrules2014, term2014, gradual,
-            onlyBudget]
+            onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
+          .undetermined [ministerial, freePrices, oneRate2014] }
     exceptions := [quotaEarly, suspend2014, coopTwoRules2014, coopTen2014, convertible2014,
-      convertibleOther2014, lawTen2014, noRate2014] }
+      convertibleOther2014, lawTen2014, noRate2014, farm2014Open, ventureLater]
+    precedence := [farmOverLaw, suspendedOverVenture2014, laterOverConvertible, laterOverLaw,
+      laterOverNone, laterOverFarm] }
 
 /-- In 2015, the year of Ley 119/2014: the rates in Cuban pesos are the minister's. -/
 def in2015 : Rule Local Answer :=
@@ -2403,71 +3463,173 @@ def in2015 : Rule Local Answer :=
     general :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person."
-        basis := [salesTax, servicesTax, sold2015, minister2015, minrules2015, term2015,
-            gradual, onlyBudget]
+        basis := [salesTax, servicesTax, sold2015, minister2015, minrules2015, term2015, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
-    exceptions := [quotaEarly, coopTwoRules2015, coopTen2015, convertible2015, convertibleOther2015,
-      wholesale2015, lawTen2015, lawOrMinister2015, noRate2015] }
+          .undetermined [ministerial, freePrices, oneRate2015] }
+    exceptions := [quotaEarly, coopTen2015, convertible2015, convertibleOther2015, wholesale2015,
+      lawTen2015, lawOrMinister2015, noRate2015, wholesaleOther2015, farm2015Open, ventureLater]
+    precedence := [farmOverMinister, exemptOverVenture2015, laterOverConvertible, laterOverLaw,
+      laterOverMinister, laterOverNone, laterOverFarm, laterOverBulk] }
 
-/-- In 2016, the year of Ley 120/2015: the rates in Cuban pesos are the minister's. -/
-def in2016 : Rule Local Answer :=
+/-- From 1 January to 1 May 2016, in the year of Ley 120/2015: the rates in Cuban pesos are the
+minister's. -/
+def early2016 : Rule Local Answer :=
   { inForce := { start := { year := 2016, month := 1, day := 1 },
+                 stop := some { year := 2016, month := 5, day := 1 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person."
+        basis := [salesTax, servicesTax, sold2016, minister2016, minrules2016, term2016, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
+        outcome := fun _ _ =>
+          .undetermined [ministerial, freePrices, oneRate2016] }
+    exceptions := [quotaEarly, coopTen2016, convertible2016, convertibleOther2016, wholesale2016,
+      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016, farm2016Open, ventureLater]
+    precedence := [farmOverMinister, laterOverConvertible, laterOverLaw, laterOverMinister,
+      laterOverNone, laterOverFarm, laterOverBulk, laterOverOther] }
+
+/-- From 2 May to 31 December 2016, with Resolución 124/2016 in force: the rates in Cuban pesos are
+the minister's. -/
+def late2016 : Rule Local Answer :=
+  { inForce := { start := { year := 2016, month := 5, day := 2 },
                  stop := some { year := 2016, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person."
-        basis := [salesTax, servicesTax, sold2016, minister2016, minrules2016, term2016,
-            gradual, onlyBudget]
+        basis := [salesTax, servicesTax, sold2016, minister2016, minrules2016, term2016, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
+          .undetermined [ministerial, freePrices, oneRate2016] }
     exceptions := [quotaEarly, coopTen2016, convertible2016, convertibleOther2016, wholesale2016,
-      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016] }
+      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016, farm2016Open, coopSale2016,
+      ventureLater]
+    precedence := [farmOverMinister, coopCatererOverBulk, coopCatererOverOther,
+      laterOverConvertible, laterOverLaw, laterOverMinister, laterOverNone, laterOverFarm,
+      laterOverBulk, laterOverOther] }
 
-/-- In 2017, the year of Ley 122/2016: the rates in Cuban pesos are the minister's. -/
-def in2017 : Rule Local Answer :=
+/-- From 1 January to 9 July 2017, in the year of Ley 122/2016: the rates in Cuban pesos are the
+minister's. -/
+def early2017 : Rule Local Answer :=
   { inForce := { start := { year := 2017, month := 1, day := 1 },
+                 stop := some { year := 2017, month := 7, day := 9 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
+          Cuban pesos."
+        basis := [salesTax, servicesTax, sold2017, minister2017, minrules2017, term2017, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
+        outcome := fun _ _ =>
+          .undetermined [ministerial, freePrices, oneRate2017] }
+    exceptions := [quotaEarly, coopTen2017, convertible2017, convertibleOther2017, wholesale2017,
+      wholesaleOther2017, gastronomic2017, lawTen2017, lawOrMinister2017, noRate2017, farm2017Open,
+      coopSale2016, catererSale, foodSaleOpen, ventureLater]
+    precedence := [farmOverMinister, coopCatererOverBulk, coopCatererOverOther, catererOverBulk,
+      catererOverOther, foodOverBulk, foodOverOther, laterOverConvertible, laterOverLaw,
+      laterOverMinister, laterOverNone, laterOverFarm, laterOverBulk, laterOverOther] }
+
+/-- From 10 July to 31 December 2017, with Resolución 434/2017 in force: the rates in Cuban pesos
+are the minister's. -/
+def late2017 : Rule Local Answer :=
+  { inForce := { start := { year := 2017, month := 7, day := 10 },
                  stop := some { year := 2017, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
           Cuban pesos."
-        basis := [salesTax, servicesTax, sold2017, minister2017, minrules2017, term2017,
-            gradual, onlyBudget]
+        basis := [salesTax, servicesTax, sold2017, minister2017, minrules2017, term2017, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
+          .undetermined [ministerial, freePrices, oneRate2017] }
     exceptions := [quotaEarly, coopTen2017, convertible2017, convertibleOther2017, wholesale2017,
-      wholesaleOther2017, gastronomic2017, lawTen2017, lawOrMinister2017, noRate2017] }
+      wholesaleOther2017, gastronomic2017, lawTen2017, lawOrMinister2017, noRate2017, farm2017Open,
+      coopSale2016, catererSale, foodSale, ventureLater]
+    precedence := [farmOverMinister, coopCatererOverBulk, coopCatererOverOther, catererOverBulk,
+      catererOverOther, foodOverBulk, foodOverOther, laterOverConvertible, laterOverLaw,
+      laterOverMinister, laterOverNone, laterOverFarm, laterOverBulk, laterOverOther] }
 
-/-- In 2018, the year of Ley 125/2017: the rates in Cuban pesos are the minister's. -/
-def in2018 : Rule Local Answer :=
+/-- From 1 January to 2 October 2018, in the year of Ley 125/2017: the rates in Cuban pesos are the
+minister's. -/
+def early2018 : Rule Local Answer :=
   { inForce := { start := { year := 2018, month := 1, day := 1 },
+                 stop := some { year := 2018, month := 10, day := 2 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
+          Cuban pesos."
+        basis := [salesTax, servicesTax, sold2018, minister2018, minrules2018, term2018, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
+        outcome := fun _ _ =>
+          .undetermined [ministerial, freePrices, oneRate2018] }
+    exceptions := [quotaEarly, coopTen2018, convertible2018, convertibleOther2018, wholesale2018,
+      wholesaleOther2018, gastronomic2018, lawTen2018, lawOrMinister2018, noRate2018, farm2018Open,
+      coopSale2016, catererSale, foodSale, ventureLater]
+    precedence := [farmOverMinister, coopCatererOverBulk, coopCatererOverOther, catererOverBulk,
+      catererOverOther, foodOverBulk, foodOverOther, laterOverConvertible, laterOverLaw,
+      laterOverMinister, laterOverNone, laterOverFarm, laterOverBulk, laterOverOther] }
+
+/-- From 3 October to 31 December 2018, with Resolución 86/2018 in force: the rates in Cuban pesos
+are the minister's. -/
+def late2018 : Rule Local Answer :=
+  { inForce := { start := { year := 2018, month := 10, day := 3 },
                  stop := some { year := 2018, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
           Cuban pesos."
-        basis := [salesTax, servicesTax, sold2018, minister2018, minrules2018, term2018,
-            gradual, onlyBudget]
+        basis := [salesTax, servicesTax, sold2018, minister2018, minrules2018, term2018, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
+          .undetermined [ministerial, freePrices, oneRate2018] }
     exceptions := [quotaEarly, coopTen2018, convertible2018, convertibleOther2018, wholesale2018,
-      wholesaleOther2018, gastronomic2018, lawTen2018, lawOrMinister2018, noRate2018] }
+      wholesaleOther2018, gastronomic2018, lawTen2018, lawOrMinister2018, noRate2018, farm2018Open,
+      farmLaterWest, farmPersonWest, acopioSale, coopSale2016, catererSale, foodSale, ventureLater]
+    precedence := [farmOverMinister, westOverFarm, westPersonOverFarm, westPersonOverMinister,
+      coopCatererOverBulk, coopCatererOverOther, catererOverBulk, catererOverOther, foodOverBulk,
+      foodOverOther, laterOverConvertible, laterOverLaw, laterOverMinister, laterOverNone,
+      laterOverFarm, laterOverWest, laterOverBulk, laterOverOther] }
 
-/-- In 2019, the year of Ley 126/2018: the rates in Cuban pesos are the minister's. -/
-def in2019 : Rule Local Answer :=
+/-- From 1 January to 28 October 2019, in the year of Ley 126/2018: the rates in Cuban pesos are the
+minister's. -/
+def early2019 : Rule Local Answer :=
   { inForce := { start := { year := 2019, month := 1, day := 1 },
+                 stop := some { year := 2019, month := 10, day := 28 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
+          Cuban pesos."
+        basis := [salesTax, servicesTax, sold2019, minister2019, minrules2019, term2019, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
+        outcome := fun _ _ =>
+          .undetermined [ministerial, freePrices, oneRate2019] }
+    exceptions := [quotaEarly, coopTen2019, convertible2019, convertibleOther2019, wholesale2019,
+      wholesaleOther2019, gastronomic2019, lawTen2019, lawOrMinister2019, noRate2019, farm2019Open,
+      farmLaterWest, farmPersonWest, acopioSale, coopSale2016, catererSale, foodSale, ventureLater]
+    precedence := [farmOverMinister, westOverFarm, westPersonOverFarm, westPersonOverMinister,
+      coopCatererOverBulk, coopCatererOverOther, catererOverBulk, catererOverOther, foodOverBulk,
+      foodOverOther, laterOverConvertible, laterOverLaw, laterOverMinister, laterOverNone,
+      laterOverFarm, laterOverWest, laterOverBulk, laterOverOther] }
+
+/-- From 29 October to 31 December 2019, with Resolución 361/2019 in force: the rates in Cuban pesos
+are the minister's. -/
+def late2019 : Rule Local Answer :=
+  { inForce := { start := { year := 2019, month := 10, day := 29 },
                  stop := some { year := 2019, month := 12, day := 31 } }
     general :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
           Cuban pesos."
-        basis := [salesTax, servicesTax, sold2019, minister2019, minrules2019, term2019,
-            gradual, onlyBudget]
+        basis := [salesTax, servicesTax, sold2019, minister2019, minrules2019, term2019, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
+          .undetermined [ministerial, freePrices, oneRate2019] }
     exceptions := [quotaEarly, coopTen2019, convertible2019, convertibleOther2019, wholesale2019,
-      wholesaleOther2019, gastronomic2019, lawTen2019, lawOrMinister2019, noRate2019] }
+      wholesaleOther2019, gastronomic2019, lawTen2019, lawOrMinister2019, noRate2019, farm2019Open,
+      farmLaterWest, farmPersonWest, acopioSale, coopSale2019, catererSale, foodSale, ventureLater]
+    precedence := [farmOverMinister, westOverFarm, westPersonOverFarm, westPersonOverMinister,
+      coopCatererLateOverBulk, coopCatererLateOverOther, catererOverBulk, catererOverOther,
+      foodOverBulk, foodOverOther, laterOverConvertible, laterOverLaw, laterOverMinister,
+      laterOverNone, laterOverFarm, laterOverWest, laterOverBulk, laterOverOther] }
 
 /-- In 2020, the year of Ley 130/2019: the rates in Cuban pesos are the minister's. -/
 def in2020 : Rule Local Answer :=
@@ -2477,16 +3639,39 @@ def in2020 : Rule Local Answer :=
       { name := "rate-of-the-minister"
         summary := "Goods sold retail in Cuban pesos by a legal person, or a service of one in \
           Cuban pesos."
-        basis := [salesTax, servicesTax, sold2020, minister2020, minrules2020, term2020,
-            gradual, onlyBudget]
+        basis := [salesTax, servicesTax, sold2020, minister2020, minrules2020, term2020, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
         outcome := fun _ _ =>
-          .undetermined [ministerial] }
+          .undetermined [ministerial, freePrices, oneRate2020] }
     exceptions := [quotaEarly, coopTen2020, convertible2020, convertibleOther2020, wholesale2020,
-      wholesaleOther2020, gastronomic2020, lawTen2020, lawOrMinister2020, noRate2020] }
+      wholesaleOther2020, gastronomic2020, lawTen2020, lawOrMinister2020, noRate2020, farm2020Open,
+      farmLaterWest, farmPersonWest, acopioSale, coopSale2019, catererSale, foodSale, ventureLater]
+    precedence := [farmOverMinister, westOverFarm, westPersonOverFarm, westPersonOverMinister,
+      coopCatererLateOverBulk, coopCatererLateOverOther, catererOverBulk, catererOverOther,
+      foodOverBulk, foodOverOther, laterOverConvertible, laterOverLaw, laterOverMinister,
+      laterOverNone, laterOverFarm, laterOverWest, laterOverBulk, laterOverOther] }
 
-/-- From 1 January to 17 September 2021, in the year of Ley 137/2020: 10 per cent. -/
+/-- From 1 January to 18 February 2021, in the year of Ley 137/2020: 10 per cent. -/
 def early2021 : Rule Local Answer :=
   { inForce := { start := { year := 2021, month := 1, day := 1 },
+                 stop := some { year := 2021, month := 2, day := 18 } }
+    general :=
+      { name := "general-rate"
+        summary := "Retail goods, or a service to the population, by a legal person, whatever the \
+          currency; and every sale to which the budget law gives the same rate."
+        basis := [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase,
+            total2021, person2021]
+        outcome := fun _ _ =>
+          .determined { rate := { num := 10, den := 100 } }
+            [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] }
+    exceptions := [quotaEarly, beyond2021, farmStart2021, westStart2021, acopioStart2021,
+      catererSale2021, coopSale2019, ventureLater]
+    precedence := [catererOverPublic, coopCatererOverPublic, laterOverFarm, laterOverWest,
+      laterOverPublic] }
+
+/-- From 19 February to 17 September 2021, with Resolución 21/2021 in force: 10 per cent. -/
+def middle2021 : Rule Local Answer :=
+  { inForce := { start := { year := 2021, month := 2, day := 19 },
                  stop := some { year := 2021, month := 9, day := 17 } }
     general :=
       { name := "general-rate"
@@ -2497,7 +3682,8 @@ def early2021 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [quotaEarly, beyond2021] }
+    exceptions := [quotaEarly, beyond2021, farmTen2021, catererSale2021, coopSale2019, ventureLater]
+    precedence := [catererOverPublic, coopCatererOverPublic, laterOverFarm, laterOverPublic] }
 
 /-- From 18 September to 31 December 2021, with article 60 of Ley 113/2012 in its second wording: 10
 per cent. -/
@@ -2513,7 +3699,9 @@ def late2021 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [quotaLate, beyond2021] }
+    exceptions := [quotaLate, beyondLate2021, smallLate2021, farmTen2021, catererSale2021,
+      ventureLater]
+    precedence := [catererOverPublic, laterOverFarm, laterOverPublic] }
 
 /-- In 2022, the year of Ley 144/2021: 10 per cent. -/
 def in2022 : Rule Local Answer :=
@@ -2528,7 +3716,9 @@ def in2022 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2022, term2022, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [quotaLate, digitalIn2022, beyond2022] }
+    exceptions := [quotaLate, digitalIn2022, beyond2022, small2022, farmTen2022, catererSale2022,
+      ventureLater]
+    precedence := [catererOverPublic, laterOverFarm, laterOverDigital, laterOverPublic] }
 
 /-- In 2023, the year of Ley 157/2022: 10 per cent. -/
 def in2023 : Rule Local Answer :=
@@ -2543,7 +3733,8 @@ def in2023 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2023, term2023, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [quota2023, digitalIn2023, beyond2023] }
+    exceptions := [quota2023, digitalIn2023, beyond2023, farmTen2023, catererSale2023, ventureLater]
+    precedence := [catererOverPublic, laterOverFarm, laterOverDigital, laterOverPublic] }
 
 /-- From 1 January to 17 September 2024, in the year of its budget law: 10 per cent, with the
 simplified regime still in force. -/
@@ -2559,7 +3750,8 @@ def early2024 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [quota2024, beyondEarly2024] }
+    exceptions := [quota2024, beyondEarly2024, farmTenEarly2024, catererSale2024, ventureLater]
+    precedence := [catererOverPublic, laterOverFarm, laterOverPublic] }
 
 /-- From 18 September to 31 December 2024, in the year of its budget law: 10 per cent, with the
 simplified regime over. -/
@@ -2575,7 +3767,8 @@ def late2024 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2024, term2024, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [beyondLate2024] }
+    exceptions := [beyondLate2024, farmTenLate2024, catererSale2024, ventureLater]
+    precedence := [catererOverPublic, laterOverFarm, laterOverPublic] }
 
 /-- In 2025, the year of its budget law: 10 per cent. -/
 def in2025 : Rule Local Answer :=
@@ -2590,7 +3783,9 @@ def in2025 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2025, term2025, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [foreignIn2025, foreignOwn2025, beyond2025] }
+    exceptions := [foreignIn2025, foreignOwn2025, beyond2025, farmTen2025, catererSale2025,
+      ventureLater]
+    precedence := [catererOverPublic, laterOverFarm, laterOverForeign, laterOverPublic] }
 
 /-- In 2026, the year of its budget law: 10 per cent. -/
 def in2026 : Rule Local Answer :=
@@ -2605,7 +3800,9 @@ def in2026 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { rate := { num := 10, den := 100 } }
             [general2026, term2026, salesTax, servicesTax, salesBase, servicesBase] }
-    exceptions := [foreignIn2026, foreignOwn2026, beyond2026] }
+    exceptions := [foreignIn2026, foreignOwn2026, beyond2026, farmTen2026, catererSale2026,
+      ventureLater]
+    precedence := [catererOverPublic, laterOverFarm, laterOverForeign, laterOverPublic] }
 
 /-- From 1 January 2027: no budget law is held. -/
 def from2027 : Rule Local Answer :=
@@ -2617,7 +3814,8 @@ def from2027 : Rule Local Answer :=
         basis := [salesTax, servicesTax, scope2021, onlyBudget]
         outcome := fun _ _ =>
           .undetermined [budgets2027] }
-    exceptions := [tenAfter] }
+    exceptions := [tenAfter, ventureLater]
+    precedence := [laterOverLaw] }
 
 /-- Cuba's standard rate of consumption tax cell. The standard sale is of goods, retail, in Cuban
 pesos, by a legal person. -/
@@ -2628,7 +3826,8 @@ def cell : Cell topic :=
     fromStandard := fun _ _ =>
       { seller := .company, supply := .goods, money := .pesos, wholesale := false,
         direct := false, digital := false, simplified := false }
-    versions := [in2013, in2014, in2015, in2016, in2017, in2018, in2019, in2020, early2021,
-      late2021, in2022, in2023, early2024, late2024, in2025, in2026, from2027] }
+    versions := [in2013, early2014, late2014, in2015, early2016, late2016, early2017, late2017,
+      early2018, late2018, early2019, late2019, in2020, early2021, middle2021, late2021, in2022,
+      in2023, early2024, late2024, in2025, in2026, from2027] }
 
 end OWL.World.CU.Cells.TaxVatStandardRate
