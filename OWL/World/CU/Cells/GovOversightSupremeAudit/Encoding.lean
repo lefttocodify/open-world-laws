@@ -3,15 +3,17 @@ import OWL.World.CU.Cells.GovOversightSupremeAudit.Local
 /-!
 # Cuba's supreme audit body: the encoding
 
-The body is the Contraloría General de la República, and its head the Contralor General. The Ley
-No. 107 of 2009 creates it: the National Assembly or, failing it, the Consejo de Estado elects the
-head, on the proposal of that council's president and for no fixed term. From 10 April 2019 the
-Constitution has the National Assembly alone elect and revoke the head, on the proposal of the
-President of the Republic, and lets the Consejo de Estado only suspend. The Ley No. 131/2019 changes
-how the Assembly's votes are counted, and the Ley No. 136/2020 has the body account to the President
-of the Republic. From 30 May 2023 the Ley 158/2022 replaces the law of 2009: it repeats who elects,
-says nothing of a term, and names those the body reports to. Whom the body reported to between the
-Constitution and that law, and what holds during an exceptional situation, are left to a person.
+The body is the Contraloría General de la República, and its head the Contralor General. The Ley No.
+107 of 2009 creates it: the National Assembly or, failing it, the Consejo de Estado elects the head,
+on the proposal of that council's president and for no fixed term. The Constitution of 1976, in
+force until 9 April 2019, makes that president the head of state, and has the council decide by the
+majority of its members. From 10 April 2019 the Constitution of 2019 has the National Assembly alone
+elect and revoke the head, on the proposal of the President of the Republic, and lets the Consejo de
+Estado only suspend. The Ley No. 131/2019 changes how the Assembly's votes are counted, and the Ley
+No. 136/2020 has the body account to the President of the Republic. From 30 May 2023 the Ley
+158/2022 replaces the law of 2009: it repeats who elects, says nothing of a term, and names those
+the body reports to. Whom the body reported to between the Constitution and that law, and what holds
+during an exceptional situation, are left to a person.
 -/
 
 namespace OWL.World.CU.Cells.GovOversightSupremeAudit
@@ -22,11 +24,26 @@ open OWL OWL.Topics.Gov.Oversight.SupremeAudit.V1
 158/2022, and for what. Declared with `abbrev`, so that the proofs that a branch and an answer rest
 on something see through the name to the list. -/
 abbrev termSearches : List String :=
-  ["text mirror, CU at 54cce84, goc-2023-181-o21, every provision, read in full: término, \
+  ["text mirror, CU at 1ce210c, goc-2023-181-o21, every provision, read in full: término, \
     período, mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 54cce84, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+   "text mirror, CU at 1ce210c, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
     provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
     consecutivos, each for one that names the Contralor General"]
+
+/-- Constitution of 1976, article 74 of the print since 1992, `articulo-72` in the mirror: the
+president of the Consejo de Estado is the head of state. -/
+def e74 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1992-07-13", language := "es"
+    quote := "El Presidente del Consejo de Estado es jefe de Estado y jefe de Gobierno." }
+
+/-- Constitution of 1976, article 91 of the print since 1992, `articulo-89` in the mirror: how the
+Consejo de Estado decides. -/
+def e91 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-89"
+    version := "1992-07-13", language := "es"
+    quote := "Todas las decisiones del Consejo de Estado son adoptadas por el voto favorable de la \
+      mayoría simple de sus integrantes." }
 
 /-- Reglamento of the National Assembly of 1996, article 47: the Assembly sits with more than half
 of all the deputies. -/
@@ -338,28 +355,30 @@ def s2special : Cite :=
 /-- Whom the body reports to beside the Assembly, from the Constitution to the Ley No. 136/2020. -/
 def recipients2019 : Blocker :=
   .human l33 "Presidente del Consejo de Estado"
-    "Whom the Contraloría General reports to beside the National Assembly, to which article 162 of \
-    the Constitution has it account. The Ley No. 107 was not yet repealed, and has it report also \
-    to the Consejo de Estado (article 5) and to that council's president (article 33 d). But it \
-    was written for a body under that council, and article 161 of the Constitution puts the body \
-    under the President of the Republic. On one reading the words of the law still hold, and the \
-    council's president is the one of article 121, who presides over the Assembly. On the other, \
-    what was owed to the council and its president passed, with the subordination, to the \
-    President of the Republic."
+    "Whom the Contraloría General reports to beside the National Assembly, to which article 162 \
+    of the Constitution has it account. The Ley No. 107 was not yet repealed, and has it report \
+    also to the Consejo de Estado (article 5) and to that council's president (article 33 d). But \
+    it was written for a body under that council, and article 161 of the Constitution puts the \
+    body under the President of the Republic. On one reading the words of the law still hold, and \
+    the council's president is the one of article 121, who presides over the Assembly. On the \
+    other, what was owed to the council and its president passed, with the subordination, to the \
+    President of the Republic, who is the head of state, as that president was until 9 April 2019 \
+    by article 74 of the Constitution of 1976."
 
 /-- Whom the body reports to beside the Assembly and the President of the Republic, from the Ley No.
 136/2020 to the Ley 158/2022. -/
 def recipients2020 : Blocker :=
   .human l33 "Presidente del Consejo de Estado"
-    "Whom the Contraloría General reports to beside the National Assembly, to which article 162 of \
-    the Constitution has it account, and the President of the Republic, to whom article 57 of the \
-    Ley No. 136/2020 does. The Ley No. 107 was not yet repealed, and has it report also to the \
-    Consejo de Estado (article 5) and to that council's president (article 33 d). But it was \
-    written for a body under that council, and article 161 of the Constitution puts the body under \
-    the President of the Republic. On one reading the words of the law still hold, and the \
+    "Whom the Contraloría General reports to beside the National Assembly, to which article 162 \
+    of the Constitution has it account, and the President of the Republic, to whom article 57 of \
+    the Ley No. 136/2020 does. The Ley No. 107 was not yet repealed, and has it report also to \
+    the Consejo de Estado (article 5) and to that council's president (article 33 d). But it was \
+    written for a body under that council, and article 161 of the Constitution puts the body \
+    under the President of the Republic. On one reading the words of the law still hold, and the \
     council's president is the one of article 121, who presides over the Assembly. On the other, \
     what was owed to the council and its president passed, with the subordination, to the \
-    President of the Republic."
+    President of the Republic, who is the head of state, as that president was until 9 April 2019 \
+    by article 74 of the Constitution of 1976."
 
 /-- The head and the reports during an exceptional situation, under the Ley No. 107 alone. -/
 def situation : Blocker :=
@@ -439,33 +458,32 @@ def assemblyVote : Step := .vote .legislature [halfOfVotes] [halfOfMembers]
 /-- The Assembly votes to revoke, by the majority of the Ley No. 131/2019 and with its quorum. -/
 def assemblyVoteSince2020 : Step := .vote .legislature [halfOfValid] [halfOfMembers]
 
-/-- The president of the Consejo de Estado puts the matter forward. -/
-def councilPresidentMoves : Step := .initiative [.actor (.other "Presidente del Consejo de Estado")]
+/-- The Consejo de Estado votes to revoke, by more than half of its members. -/
+def councilVote : Step := .vote (.other "Consejo de Estado") [halfOfMembers]
 
-/-- The President of the Republic proposes. -/
+/-- The head of state proposes: until 9 April 2019 the president of the Consejo de Estado, and then
+the President of the Republic. -/
 def presidentMoves : Step := .initiative [.actor .headOfState]
 
 /-- The Contralor General elected by the Assembly, under the Ley No. 107 alone. -/
 def byAssembly2009 : Appointment :=
-  { nominate := .determined (.only [.actor (.other "Presidente del Consejo de Estado")]) [l40]
+  { nominate := .determined (.only [.actor .headOfState]) [l40, e74]
     appoint := .determined [.elect .legislature] [l40]
     confirm := .determined [] [l40]
     term := .determined {} [l40]
     remove := .determined
-      [.atWill [councilPresidentMoves, assemblyVote],
-       .atWill [councilPresidentMoves, .decision (.other "Consejo de Estado")]]
-      [l46, l46decides, r52, r47] }
+      [.atWill [presidentMoves, assemblyVote], .atWill [presidentMoves, councilVote]]
+      [l46, l46decides, e74, r52, r47, e91] }
 
 /-- The Contralor General elected by the Consejo de Estado, under the Ley No. 107 alone. -/
 def byCouncil2009 : Appointment :=
-  { nominate := .determined (.only [.actor (.other "Presidente del Consejo de Estado")]) [l40]
+  { nominate := .determined (.only [.actor .headOfState]) [l40, e74]
     appoint := .determined [.elect (.other "Consejo de Estado")] [l40]
     confirm := .determined [] [l40]
     term := .determined {} [l40]
     remove := .determined
-      [.atWill [councilPresidentMoves, assemblyVote],
-       .atWill [councilPresidentMoves, .decision (.other "Consejo de Estado")]]
-      [l46, l46decides, r52, r47] }
+      [.atWill [presidentMoves, assemblyVote], .atWill [presidentMoves, councilVote]]
+      [l46, l46decides, e74, r52, r47, e91] }
 
 /-- The Contralor General under the Constitution, while the Ley No. 107 still gives the tenure. -/
 def byAssembly2019 : Appointment :=
@@ -498,15 +516,15 @@ def byAssembly2023 : Appointment :=
 def council2009 : Exception Local Answer :=
   { name := "elected-by-council"
     summary := "The Consejo de Estado elects the head, failing the National Assembly."
-    basis := [l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52]
+    basis := [e74, e91, l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52]
     applies := fun _ l => l.setting == .council
     outcome := fun _ _ =>
       .determined
         { appointment := byCouncil2009
           reports := .determined
-            [.legislature, .other "Consejo de Estado", .other "Presidente del Consejo de Estado"]
-            [l5, l5yearly, l33] }
-        [l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52] }
+            [.legislature, .other "Consejo de Estado", .headOfState]
+            [l5, l5yearly, l33, e74] }
+        [e74, e91, l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52] }
 
 /-- An exceptional situation, under the Ley No. 107 alone. -/
 def exceptional2009 : Exception Local Answer :=
@@ -577,7 +595,7 @@ def exceptional2023 : Exception Local Answer :=
           reports := .undetermined [situation2023, specialRules2019] }
         [c160, c218, n236, s2special, s9, s44, s52] }
 
-/-- From 1 August 2009 to 9 April 2019: the Ley No. 107 alone. -/
+/-- From 1 August 2009 to 9 April 2019: the Ley No. 107, with the Constitution of 1976. -/
 def underLaw107 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2009, month := 8, day := 1 }
@@ -585,15 +603,14 @@ def underLaw107 : Rule Local Answer :=
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the head, on an ordinary day."
-        basis := [l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52]
+        basis := [e74, e91, l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52]
         outcome := fun _ _ =>
           .determined
             { appointment := byAssembly2009
               reports := .determined
-                [.legislature, .other "Consejo de Estado",
-                 .other "Presidente del Consejo de Estado"]
-                [l5, l5yearly, l33] }
-            [l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52] }
+                [.legislature, .other "Consejo de Estado", .headOfState]
+                [l5, l5yearly, l33, e74] }
+            [e74, e91, l1, l4, l5, l5yearly, l33, l40, l46, l46decides, r47, r52] }
     exceptions := [council2009, exceptional2009] }
 
 /-- From 10 April 2019 to 15 January 2020: the Constitution, with the Ley No. 107. -/
