@@ -43,3 +43,9 @@ name = "Food and Agriculture Organization of the United Nations, FAOLEX"
 tier = "secondary"
 domains = ["faolex.fao.org"]
 licence = "cu-ley-154-2022-art-9"
+
+[[publishers]]
+name = "Directorio Cubano"
+tier = "secondary"
+domains = ["www.directoriocubano.com"]
+licence = "cu-ley-154-2022-art-9"
