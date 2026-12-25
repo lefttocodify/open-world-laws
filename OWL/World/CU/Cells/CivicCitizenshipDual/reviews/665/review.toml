@@ -1,0 +1,217 @@
+# Review 665 of Cuba's dual citizenship cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.citizenship.dual"
+assignment = 665
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "8f7a6cff973c9812ffaa16b6fa1eebfbb96eeb39"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-8"
+version = "1961-01-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-9"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-33"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1985-o50-ley-51/disposicion-especial-septima"
+version = "1986-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex38-resolucion-249/articulo-138"
+version = "2016-01-04"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-35"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-36"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-14"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-17"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-36"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-38"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-52"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-55"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-9"
+version = "1944-03-03"
+found_by = "reviewer"
+why = "The documents asked of a resident, none about another citizenship. The cell notes it and rests no citation on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+found_by = "reviewer"
+why = "It repeals the Decreto 358. The cell notes it and dates its last version by the mirror, without citing it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-30"
+version = "1992-07-13"
+found_by = "author"
+why = "Naturalisation follows what the law establishes. I did not list it; no answer turns on it alone."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-38"
+version = "2019-04-10"
+found_by = "author"
+why = "Deprivation only for causes set by law, on which the cell rests the open point from birth. I read it and did not list it."
+
+[[mismatches]]
+case = "r665_naturalising_1992"
+statement = "r665naturalising { year := 1992, month := 7, day := 13 } r665ordinary = some (some true)"
+date = "1992-07-13"
+facts = "{ standing := .ordinary }"
+expected = "some (some true)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The case was wrong to read the ban on dual citizenship as settled for a resident. Its first sentence can be read alone or with the loss on acquiring that it draws, and article 8 a) of the Decreto 358 asks no renunciation."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r665_birth_2019"
+statement = "r665birth { year := 2019, month := 4, day := 10 } r665ordinary = some (some true)"
+date = "2019-04-10"
+facts = "{ standing := .ordinary }"
+expected = "some (some true)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The case was wrong to take article 36 as settling it: it speaks of acquiring. The topic answers from a list of causes of loss, and whether article 33 of the Decreto 358 was one on those days is open."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-36"
+version = "2019-04-10"
+language = "es"
+
+[[mismatches]]
+case = "r665_child_1992"
+statement = "r665naturalising { year := 1992, month := 7, day := 13 } r665child = some (some true)"
+date = "1992-07-13"
+facts = "{ standing := .child }"
+expected = "some (some true)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The case was wrong, as for a resident. The documents of article 16 of the Decreto 358 are not held for those days either."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-32"
+version = "1992-07-13"
+language = "es"
+
+[[mismatches]]
+case = "r665_naturalised_birth_1992"
+statement = "r665birth { year := 1992, month := 7, day := 13 } r665naturalised = some (some false)"
+date = "1992-07-13"
+facts = "{ standing := .naturalised }"
+expected = "some (some false)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The case was wrong to treat article 33 as surely in force. It has the loss declared by force of a Constitution that the mirror does not hold, and the later texts can be read as leaving this person no such cause."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-33"
+version = "1944-03-03"
+language = "es"
+
+[[mismatches]]
+case = "r665_naturalised_birth_old"
+statement = "r665birth { year := 2019, month := 4, day := 9 } r665naturalised = some (some false)"
+date = "2019-04-09"
+facts = "{ standing := .naturalised }"
+expected = "some (some false)"
+answered = "some none"
+ending = "withdrawn"
+reason = "The case was wrong to treat article 33 as surely in force. It has the loss declared by force of a Constitution that the mirror does not hold, and the later texts can be read as leaving this person no such cause."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-33"
+version = "1944-03-03"
+language = "es"
