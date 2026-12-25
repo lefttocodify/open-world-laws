@@ -854,4 +854,4 @@ why = "Dates the budget law of the year, which its branches rest on."
 case = "r653_wholesale_2015"
 statement = "r653_is { year := 2015, month := 1, day := 1 } (r653_bulk .company false) { num := 2, den := 100 } = true"
 reason = "The mirror now holds Resolución 345/2015, which applies the tax on wholesale in 2015 only where the goods go at once to final consumption, and says that other legal persons do not pay it. It applies to operations from 1 January 2015. The case is of wholesale that does not go at once to final consumption."
-pull_request = 0
+pull_request = 719
