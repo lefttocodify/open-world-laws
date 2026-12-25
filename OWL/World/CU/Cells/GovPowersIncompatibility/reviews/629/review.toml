@@ -291,22 +291,22 @@ why = "It limits a lay judge's service to thirty days a year, which one reading 
 case = "r629_seat_before"
 statement = "r629open r629_end1997 r629plain (fun a => a.judgeInLegislature) = true"
 reason = "The Ley No. 70 of 1990, the law on the courts from 1 January 1991 to 31 December 1997, is now in the mirror. Its article 49.1 says that the judges may be elected deputies, so a judge's seat in the Assembly is allowed on this day, and no missing text stops it."
-pull_request = 0
+pull_request = 687
 
 [[superseded]]
 case = "r629_head_government"
 statement = "r629open r629_day1997 r629head (fun a => a.judgeInGovernment) = true"
 reason = "The Ley No. 70 of 1990, the law on the courts from 1 January 1991 to 31 December 1997, is now in the mirror. Its article 49.1 bars a professional judge from any other post with authority or an executive function, and by article 16.1 the president of the Tribunal Supremo Popular is one of those judges, so that place is barred on this day, and no missing text stops it."
-pull_request = 0
+pull_request = 687
 
 [[superseded]]
 case = "r629_government_before"
 statement = "r629open r629_end1997 r629plain (fun a => a.judgeInGovernment) = true"
 reason = "The Ley No. 70 of 1990, the law on the courts from 1 January 1991 to 31 December 1997, is now in the mirror. Its article 49.1 bars a professional judge from any other post with authority or an executive function, so a judge's place in the Government is barred on this day, and no missing text stops it."
-pull_request = 0
+pull_request = 687
 
 [[superseded]]
 case = "r629_after_both_seat_before"
 statement = "r629open r629_day1996 r629both (fun a => a.judgeInLegislature) = true"
 reason = "The Ley No. 70 of 1990, the law on the courts from 1 January 1991 to 31 December 1997, is now in the mirror. Its article 49.1 says that the judges may be elected deputies, so a judge's seat in the Assembly is allowed on this day, and no missing text stops it."
-pull_request = 0
+pull_request = 687
