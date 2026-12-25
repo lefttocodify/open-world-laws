@@ -1,0 +1,130 @@
+# Review 625 of Cuba's residence for naturalisation cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.citizenship.naturalisation"
+assignment = 625
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "b8e21a0516ed63f0dbb3035705ee539650a4109d"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-28"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-30"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-31"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-8"
+version = "1961-01-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-9"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-10"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-11"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/articulo-12"
+version = "1961-01-23"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1944-na112-decreto-358/disposicion-transitoria-y-final-primera"
+version = "1944-03-03"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-33"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-35"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-128"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-2"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-36"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-37"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-38"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/articulo-40"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-tercera"
+version = "2026-11-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-291-o39/disposicion-final-cuarta"
+version = "2026-11-01"
+language = "es"
