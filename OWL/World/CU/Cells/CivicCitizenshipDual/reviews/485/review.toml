@@ -82,3 +82,9 @@ provision = "goc-2026-291-o39/articulo-17"
 version = "2026-11-01"
 found_by = "author"
 why = "It speaks of citizens who hold other citizenships, which supports keeping both from birth; the reading did not list it."
+
+[[superseded]]
+case = "r485_day_before_coverage"
+statement = "(cell.standard { year := 2019, month := 4, day := 9 }).1 = \"outside-coverage\""
+reason = "The cell now starts on 13 July 1992, the first day on which the mirror holds article 32 of the Constitution of 1976. So 9 April 2019 is inside it, and that article takes the Cuban citizenship of one who acquires another."
+pull_request = 618
