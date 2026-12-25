@@ -103,7 +103,8 @@ def coGross : Local :=
   { kind := .grossIncome, resources := false, exemptYears := false, unit := false
     cane := false, tied := false }
 
-/-- A new small company in its time of exoneration. -/
+/-- A new cooperative outside agriculture, or from 18 September 2021 a new small company, in its
+time of exemption. -/
 def coSmall : Local :=
   { kind := .newSmall, resources := false, exemptYears := false, unit := false
     cane := false, tied := false }
@@ -116,6 +117,11 @@ def coRegistering : Local :=
 /-- A cooperative outside agriculture. -/
 def coWorkers : Local :=
   { kind := .workerCoop, resources := false, exemptYears := false, unit := false
+    cane := false, tied := false }
+
+/-- A cooperative outside agriculture with capped prices and a reduction in the tax. -/
+def coCapped : Local :=
+  { kind := .cappedCoop, resources := false, exemptYears := false, unit := false
     cane := false, tied := false }
 
 /-- A CPA with most of its income from its farm products. -/
@@ -1592,30 +1598,51 @@ theorem natural_resources :
     (cell.fire june2027 coOrdinaryMine).2 = .undetermined [budgets2027, council] := by
   and_intros <;> rfl
 
-/-- What exonerated new small companies and cooperatives until 17 September 2021 is not held. Ley
-157/2022 has them keep the exemption of 2021 in 2023, and from 2024 a company has the general rate.
--/
+/-- What exempted new cooperatives until 1 May 2016 is not held. Resoluciones 124/2016 and 361/2019
+exempt them until 17 September 2021. Ley 157/2022 has new companies and cooperatives keep the
+exemption of 2021 in 2023, and from 2024 a company has the general rate. -/
 theorem new_small_company :
-    (cell.fire june2013 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2013 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire march2014 coSmall).1 = "new-small-company" ∧
-    (cell.fire march2014 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire october2014 coSmall).1 = "new-small-company" ∧
-    (cell.fire october2014 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire june2015 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2015 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire june2016 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2016 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire june2017 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2017 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire june2018 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2018 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire june2019 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2019 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire june2020 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2020 coSmall).2 = .undetermined [newCompanies] ∧
-    (cell.fire june2021 coSmall).1 = "new-small-company" ∧
-    (cell.fire june2021 coSmall).2 = .undetermined [newCompanies] ∧
+    cell.fire june2013 coSmall = ("new-small-company", .undetermined [newCompanies]) ∧
+    cell.fire march2014 coSmall = ("new-small-company", .undetermined [newCompanies]) ∧
+    cell.fire october2014 coSmall = ("new-small-company", .undetermined [newCompanies]) ∧
+    cell.fire june2015 coSmall = ("new-small-company", .undetermined [newCompanies]) ∧
+    cell.fire { year := 2016, month := 5, day := 1 } coSmall =
+      ("new-small-company", .undetermined [newCompanies]) ∧
+    cell.fire { year := 2016, month := 5, day := 2 } coSmall =
+      ("new-small-company", .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2016, general2016]) ∧
+    cell.fire june2017 coSmall =
+      ("new-small-company", .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2016, general2017]) ∧
+    cell.fire june2018 coSmall =
+      ("new-small-company", .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2016, general2018]) ∧
+    cell.fire { year := 2019, month := 10, day := 28 } coSmall =
+      ("new-small-company", .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2016, general2019]) ∧
+    cell.fire { year := 2019, month := 10, day := 29 } coSmall =
+      ("new-small-company", .notApplicable "Item Trigésimo of Resolución 361/2019 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2019, general2019]) ∧
+    cell.fire june2020 coSmall =
+      ("new-small-company", .notApplicable "Item Trigésimo of Resolución 361/2019 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2019, general2020]) ∧
+    cell.fire june2021 coSmall =
+      ("new-small-company", .notApplicable "Item Trigésimo of Resolución 361/2019 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2019, general2021]) ∧
     (cell.fire june2022 coSmall).1 = "new-small-company" ∧
     (cell.fire june2023 coSmall) =
       ("new-small-company", .notApplicable "The third special provision of Ley 157/2022 has \
@@ -1629,7 +1656,10 @@ theorem new_small_company :
 /-- On each side of 18 September 2021, the first day of Resoluciones 348 and 350 of 2021. -/
 theorem new_small_company_in_september_2021 :
     cell.fire { year := 2021, month := 9, day := 17 } coSmall =
-      ("new-small-company", .undetermined [newCompanies]) ∧
+      ("new-small-company", .notApplicable "Item Trigésimo of Resolución 361/2019 exempts it from \
+        the tax on profits for the month in which it registers as a taxpayer and the next six, so \
+        that no rate of the tax falls on it."
+        [firstCoop2019, general2021]) ∧
     cell.fire { year := 2021, month := 9, day := 18 } coSmall =
       ("new-small-company", .notApplicable "Item Undécimo of Resolución 350/2021, for \
         companies, and item Vigesimoctavo of Resolución 348/2021, for cooperatives, exempt it \
@@ -1645,11 +1675,13 @@ theorem new_small_company_in_september_2021 :
     (cell.standard { year := 2021, month := 9, day := 18 }).2.value? = some pct35 := by
   and_intros <;> rfl
 
-/-- A small company in the month of its registration: as a new one until the end of 2022, at the
-general rate in 2023, and exempt for that month from 1 January 2024, by Resolución 306/2023. -/
+/-- A small company in the month of its registration: at the general rate until 17 September 2021
+and in 2023, as a new one between, and exempt for that month from 1 January 2024, by Resolución
+306/2023. -/
 theorem company_in_its_first_month :
-    cell.fire june2021 coRegistering =
-      ("new-small-company", .undetermined [newCompanies]) ∧
+    (cell.fire june2013 coRegistering).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 9, day := 17 } coRegistering).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 9, day := 18 } coRegistering).1 = "new-small-company" ∧
     (cell.fire june2022 coRegistering).1 = "new-small-company" ∧
     (cell.fire { year := 2023, month := 12, day := 31 } coRegistering).1 = "general-rate" ∧
     cell.fire { year := 2024, month := 1, day := 1 } coRegistering =
@@ -1747,6 +1779,70 @@ theorem exoneration_by_years :
     (cell.fire { year := 2026, month := 1, day := 1 } coFarmUnit).1 =
       "agricultural-cooperative" ∧
     (cell.fire june2026 coMixedUnit).2.value? = some pct175 := by
+  and_intros <;> rfl
+
+/-- The rates until 1 May 2016 are those of the rest of the year. -/
+theorem rates_until_may_2016 :
+    (cell.standard { year := 2016, month := 5, day := 1 }).1 = "general-rate" ∧
+    (cell.standard { year := 2016, month := 5, day := 1 }).2.value? = some pct35 ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coAbroad).1 = "no-establishment" ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coAbroad).2.value? = some pct4 ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coState).1 = "state-farm" ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coState).2.value? = some pct175 ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coMixed).1 = "cooperative-with-other-income" ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coMixed).2.value? = some pct175 ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coJoint).1 = "international-association" ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coJoint).2.value? = some pct15 := by
+  and_intros <;> rfl
+
+/-- The rates from 29 October 2019 are those of the rest of the year. -/
+theorem rates_from_october_2019 :
+    (cell.standard { year := 2019, month := 10, day := 29 }).1 = "general-rate" ∧
+    (cell.standard { year := 2019, month := 10, day := 29 }).2.value? = some pct35 ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coAbroad).1 = "no-establishment" ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coAbroad).2.value? = some pct4 ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coState).1 = "state-farm" ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coState).2.value? = some pct175 ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coMixed).1 =
+      "cooperative-with-other-income" ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coMixed).2.value? = some pct175 ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coJoint).1 = "international-association" ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coJoint).2.value? = some pct15 ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coCredit).1 =
+      "credit-and-services-cooperative" ∧
+    (cell.fire { year := 2019, month := 10, day := 29 } coCredit).2.value? = some pct175 := by
+  and_intros <;> rfl
+
+/-- From 2 May 2016 to 17 September 2021 the ministry could reduce the tax of cooperatives with
+capped prices, up to 10 per cent. On the other days they are with the other cooperatives. -/
+theorem cooperative_with_capped_prices :
+    (cell.fire june2013 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire march2014 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire october2014 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire june2015 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire { year := 2021, month := 9, day := 18 } coCapped).1 =
+      "non-agricultural-cooperative" ∧
+    (cell.fire june2022 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire june2023 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire june2024 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire june2025 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire june2026 coCapped).1 = "non-agricultural-cooperative" ∧
+    (cell.fire june2027 coCapped).1 = "non-agricultural-cooperative" ∧
+    cell.fire { year := 2016, month := 5, day := 2 } coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reduction]) ∧
+    cell.fire june2017 coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reduction]) ∧
+    cell.fire june2018 coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reduction]) ∧
+    cell.fire { year := 2019, month := 10, day := 28 } coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reduction]) ∧
+    cell.fire { year := 2019, month := 10, day := 29 } coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reduction]) ∧
+    cell.fire june2020 coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reduction]) ∧
+    cell.fire { year := 2021, month := 9, day := 17 } coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reduction]) := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.TaxCorporateIncomeRate

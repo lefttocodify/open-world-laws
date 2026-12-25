@@ -14,10 +14,12 @@ The cell's date is a day of the year in which the company makes the profit. The 
 kinds of company to which Ley 113/2012 gives a rate of its own, or none; the joint ventures and the
 parties to contracts of association, by Ley 77/1995, on foreign investment, until 27 June 2014 and
 by Ley 118/2014 from the next day, and the companies that keep the benefits of the law before it;
-the new small companies and cooperatives outside agriculture that Resoluciones 350/2021 and 348/2021
-exempt in their first months, until 2023; the small companies in the month of their registration, by
-Resolución 306/2023, from 2024; and the agricultural cooperatives that a budget law exonerates for a
-year.
+the new cooperatives outside agriculture that Resoluciones 124/2016, 361/2019 and 348/2021 exempt in
+their first months, from 2 May 2016 to 2023, and the new small companies that Resolución 350/2021
+exempts from 18 September 2021; the cooperatives with capped prices whose tax the ministry of
+finance could reduce, from 2 May 2016 to 17 September 2021; the small companies in the month of
+their registration, by Resolución 306/2023, from 2024; and the agricultural cooperatives that a
+budget law exonerates for a year.
 -/
 
 namespace OWL.World.CU.Cells.TaxCorporateIncomeRate
@@ -869,6 +871,70 @@ def newKept : Cite :=
       constituyeron al amparo de estos beneficios, continúan en su disfrute hasta que se agote el \
       plazo en que fueron concedidos." }
 
+/-- Resolución 124/2016, item Undécimo: cooperatives that start are exempt for the month of their
+registration and the next six. -/
+def firstCoop2016 : Cite :=
+  { source := "CU", provision := "goc-2016-408-ex12/decimoprimero"
+    version := "2016-05-02", language := "es"
+    quote := "Se eximen del pago de las obligaciones tributarias por concepto de impuestos sobre \
+      Utilidades, sobre las Ventas, sobre los Servicios, por la Utilización de la Fuerza de \
+      Trabajo y la Contribución Territorial para el Desarrollo Local, correspondientes al mes en \
+      que formalizan su inscripción en el Registro de Contribuyentes de la Oficina Nacional de \
+      Administración Tributaria, y a los seis (6) meses siguientes a ese período, a las \
+      cooperativas no agropecuarias que se inicien en el ejercicio de la actividad." }
+
+/-- Resolución 124/2016, item Trigésimo Cuarto: in force from 2 May 2016. -/
+def firstCoopDay2016 : Cite :=
+  { source := "CU", provision := "goc-2016-408-ex12/trigesimocuarto"
+    version := "2016-05-02", language := "es"
+    quote := "Esta Resolución entra en vigor el 2 de mayo de 2016." }
+
+/-- Resolución 124/2016, item Trigésimo Tercero: it repeals the resolution of 2012 before it. -/
+def beforeCoop2016 : Cite :=
+  { source := "CU", provision := "goc-2016-408-ex12/trigesimotercero"
+    version := "2016-05-02", language := "es"
+    quote := "Derogar la Resolución No. 427, de 4 de diciembre de 2012, dictada por quien \
+      resuelve." }
+
+/-- Resolución 361/2019, item Trigésimo: cooperatives that start are exempt for the month of their
+registration and the next six. -/
+def firstCoop2019 : Cite :=
+  { source := "CU", provision := "goc-2019-748-o63/trigesimo"
+    version := "2019-10-29", language := "es"
+    quote := "A las cooperativas no agropecuarias que se inicien en el ejercicio de la actividad \
+      se les eximen del pago de las obligaciones tributarias por concepto de impuestos sobre \
+      Utilidades, sobre las Ventas, sobre los Servicios, por la Utilización de la Fuerza de \
+      Trabajo y la Contribución Territorial para el Desarrollo Local, correspondientes al mes en \
+      que formalizan su inscripción en el Registro de Contribuyentes de la Oficina Nacional de \
+      Administración Tributaria, y los seis (6) meses siguientes a ese período." }
+
+/-- Resolución 361/2019, first final provision: in force 60 days from its publication. -/
+def firstCoopDay2019 : Cite :=
+  { source := "CU", provision := "goc-2019-748-o63/disposicion-final-primera"
+    version := "2019-10-29", language := "es"
+    quote := "Lo dispuesto en la presente Resolución entra en vigor a los sesenta (60) días \
+      contados a partir de la fecha de su publicación en la Gaceta Oficial de la República." }
+
+/-- Resolución 124/2016, item Octavo: a reduction for cooperatives with capped prices. -/
+def capped2016 : Cite :=
+  { source := "CU", provision := "goc-2016-408-ex12/octavo"
+    version := "2016-05-02", language := "es"
+    quote := "A las cooperativas no agropecuarias de servicios gastronómicos personales y \
+      técnicos de uso doméstico, para cuyos productos o servicios se aprueben precios máximos, \
+      por participar en programas priorizados o en los que resulte de interés estatal, en el \
+      pago del Impuesto sobre las Utilidades, este Organismo les aplica una bonificación de \
+      hasta el diez (10) por ciento." }
+
+/-- Resolución 361/2019, item Vigésimo Octavo: a reduction for cooperatives with capped prices. -/
+def capped2019 : Cite :=
+  { source := "CU", provision := "goc-2019-748-o63/vigesimoctavo"
+    version := "2019-10-29", language := "es"
+    quote := "Las cooperativas no agropecuarias de servicios gastronómicos personales y \
+      técnicos de uso doméstico, para cuyos productos o servicios se aprueben precios máximos, \
+      por participar en programas priorizados o en los que resulte de interés estatal, el \
+      Ministerio de Finanzas y Precios en el pago del Impuesto sobre las Utilidades, les aplica \
+      una bonificación de hasta el diez (10) por ciento." }
+
 /-- Resolución 350/2021, item Undécimo: small companies are exempt in their first six months. -/
 def firstCompany : Cite :=
   { source := "CU", provision := "goc-2021-793-o94/decimoprimero"
@@ -988,14 +1054,12 @@ def keptRate : Blocker :=
     company pays by Ley 118: 15 per cent, by article 36.1, after the eight years of exemption of \
     article 36.2, or the general rate, where article 43.1 takes its contract out."
 
-/-- What came before Resoluciones 348 and 350 of 2021 for new cooperatives and small companies. -/
+/-- What came before Resolución 124/2016 for new cooperatives. -/
 def newCompanies : Blocker :=
-  .gap "the rules that exonerated from the tax on profits, for days from 1 January 2013 to 17 \
-    September 2021, new cooperatives outside agriculture, or new small companies, if any did: \
-    Resolución 361 of 9 August 2019 and Resolución 356 of 26 November 2020 of the Ministerio de \
-    Finanzas y Precios, which the first final provision of Resolución 348/2021, on these \
-    cooperatives, repeals, and those before them. The text mirror holds none, nor a text that \
-    says what they set"
+  .gap "Resolución 427 of 4 December 2012 of the Ministerio de Finanzas y Precios, which item \
+    Trigésimo Tercero of Resolución 124/2016, on cooperatives outside agriculture, repeals, and \
+    any other rule that exempted new ones from the tax on profits for days from 1 January 2013 to \
+    1 May 2016: the text mirror does not hold it, nor a text that says what it set"
 
 /-- What was granted to the company by itself, while Ley 77 was in force. -/
 def investBefore : Blocker :=
@@ -1013,6 +1077,13 @@ def coopForm : Blocker :=
     of members. The bands are of the profit for each member, so they start at another profit of \
     the company for each number of members, and the topic's schedule goes by the profit of the \
     company."
+
+/-- What the ministry took off the tax of a cooperative with capped prices. -/
+def reduction : Blocker :=
+  .gap "the decision by which the Ministerio de Finanzas y Precios applied to the cooperative, for \
+    days from 2 May 2016 to 17 September 2021, a reduction of up to 10 per cent in the tax on \
+    profits, by item Octavo of Resolución 124/2016 or item Vigésimo Octavo of Resolución \
+    361/2019: neither gives a figure but that ceiling, and the text mirror holds no such decision"
 
 /-- The scale of agricultural cooperatives, which the cell cannot write. -/
 def farmForm : Blocker :=
@@ -1146,10 +1217,9 @@ def grossY2013 : Exception Local Answer :=
 /-- In 2013, new small companies, by a provision that is not held. -/
 def smallY2013 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2013]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the time for which it was exempt, if any."
+    basis := [beforeCoop2016, general2013]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1158,7 +1228,7 @@ def coopY2013 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2013]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -1282,10 +1352,9 @@ def grossH2014 : Exception Local Answer :=
 /-- From 1 January to 27 June 2014, new small companies, by a provision that is not held. -/
 def smallH2014 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2014]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the time for which it was exempt, if any."
+    basis := [beforeCoop2016, general2014]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1294,7 +1363,7 @@ def coopH2014 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2014, coop2014]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -1452,10 +1521,9 @@ def grossY2014 : Exception Local Answer :=
 /-- From 28 June to 31 December 2014, new small companies, by a provision that is not held. -/
 def smallY2014 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2014]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the time for which it was exempt, if any."
+    basis := [beforeCoop2016, general2014]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1464,7 +1532,7 @@ def coopY2014 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2014, coop2014]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -1620,10 +1688,9 @@ def grossY2015 : Exception Local Answer :=
 /-- In 2015, new small companies, by a provision that is not held. -/
 def smallY2015 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2015]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the time for which it was exempt, if any."
+    basis := [beforeCoop2016, general2015]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
 
@@ -1632,7 +1699,7 @@ def coopY2015 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2015, coop2015]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -1779,12 +1846,23 @@ def grossY2016 : Exception Local Answer :=
 /-- In 2016, new small companies, by a provision that is not held. -/
 def smallY2016 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2016]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the time for which it was exempt, if any."
+    basis := [beforeCoop2016, general2016]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
       .undetermined [newCompanies] }
+
+/-- From 2 May 2016, new cooperatives outside agriculture in their first months. -/
+def smallLate2016 : Exception Local Answer :=
+  { name := "new-small-company"
+    summary := "A new cooperative outside agriculture, in the months for which it is exempt."
+    basis := [firstCoop2016, firstCoopDay2016, general2016]
+    applies := fun _ l => l.kind == .newSmall
+    outcome := fun _ _ =>
+      .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from the tax on profits for \
+        the month in which it registers as a taxpayer and the next six, so that no rate of the \
+        tax falls on it."
+        [firstCoop2016, general2016] }
 
 /-- In 2016, cooperatives outside agriculture. -/
 def coopY2016 : Exception Local Answer :=
@@ -1794,6 +1872,25 @@ def coopY2016 : Exception Local Answer :=
     applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2016, until 1 May, cooperatives outside agriculture. -/
+def coopEarly2016 : Exception Local Answer :=
+  { name := "non-agricultural-cooperative"
+    summary := "A cooperative outside agriculture."
+    basis := [coopBase, coopScale, coopTotal, general2016, coop2016]
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm] }
+
+/-- In 2016, from 2 May, cooperatives outside agriculture with capped prices. -/
+def cappedY2016 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, to which the ministry applied a reduction."
+    basis := [capped2016, coopBase, coopScale, coopTotal, general2016, coop2016]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reduction] }
 
 /-- In 2016, agricultural cooperatives, by the scale. -/
 def farmY2016 : Exception Local Answer :=
@@ -1935,15 +2032,17 @@ def grossY2017 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
-/-- In 2017, new small companies, by a provision that is not held. -/
+/-- In 2017, new cooperatives outside agriculture in their first months. -/
 def smallY2017 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2017]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the months for which it is exempt."
+    basis := [firstCoop2016, firstCoopDay2016, general2017]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
-      .undetermined [newCompanies] }
+      .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from the tax on profits for \
+        the month in which it registers as a taxpayer and the next six, so that no rate of the \
+        tax falls on it."
+        [firstCoop2016, general2017] }
 
 /-- In 2017, cooperatives outside agriculture. -/
 def coopY2017 : Exception Local Answer :=
@@ -1953,6 +2052,16 @@ def coopY2017 : Exception Local Answer :=
     applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2017, cooperatives outside agriculture with capped prices. -/
+def cappedY2017 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, to which the ministry applied a reduction."
+    basis := [capped2016, coopBase, coopScale, coopTotal, general2017]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reduction] }
 
 /-- In 2017, agricultural cooperatives, by the scale. -/
 def farmY2017 : Exception Local Answer :=
@@ -2094,15 +2203,17 @@ def grossY2018 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
-/-- In 2018, new small companies, by a provision that is not held. -/
+/-- In 2018, new cooperatives outside agriculture in their first months. -/
 def smallY2018 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2018]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the months for which it is exempt."
+    basis := [firstCoop2016, firstCoopDay2016, general2018]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
-      .undetermined [newCompanies] }
+      .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from the tax on profits for \
+        the month in which it registers as a taxpayer and the next six, so that no rate of the \
+        tax falls on it."
+        [firstCoop2016, general2018] }
 
 /-- In 2018, cooperatives outside agriculture. -/
 def coopY2018 : Exception Local Answer :=
@@ -2112,6 +2223,16 @@ def coopY2018 : Exception Local Answer :=
     applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2018, cooperatives outside agriculture with capped prices. -/
+def cappedY2018 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, to which the ministry applied a reduction."
+    basis := [capped2016, coopBase, coopScale, coopTotal, general2018]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reduction] }
 
 /-- In 2018, agricultural cooperatives, by the scale. -/
 def farmY2018 : Exception Local Answer :=
@@ -2251,15 +2372,29 @@ def grossY2019 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
-/-- In 2019, new small companies, by a provision that is not held. -/
+/-- In 2019, until 28 October, new cooperatives outside agriculture in their first months. -/
 def smallY2019 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2019]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the months for which it is exempt."
+    basis := [firstCoop2016, firstCoopDay2016, general2019]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
-      .undetermined [newCompanies] }
+      .notApplicable "Item Undécimo of Resolución 124/2016 exempts it from the tax on profits for \
+        the month in which it registers as a taxpayer and the next six, so that no rate of the \
+        tax falls on it."
+        [firstCoop2016, general2019] }
+
+/-- From 29 October 2019, new cooperatives outside agriculture in their first months. -/
+def smallLate2019 : Exception Local Answer :=
+  { name := "new-small-company"
+    summary := "A new cooperative outside agriculture, in the months for which it is exempt."
+    basis := [firstCoop2019, firstCoopDay2019, general2019]
+    applies := fun _ l => l.kind == .newSmall
+    outcome := fun _ _ =>
+      .notApplicable "Item Trigésimo of Resolución 361/2019 exempts it from the tax on profits \
+        for the month in which it registers as a taxpayer and the next six, so that no rate of \
+        the tax falls on it."
+        [firstCoop2019, general2019] }
 
 /-- In 2019, cooperatives outside agriculture. -/
 def coopY2019 : Exception Local Answer :=
@@ -2269,6 +2404,26 @@ def coopY2019 : Exception Local Answer :=
     applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2019, until 28 October, cooperatives outside agriculture with capped prices. -/
+def cappedY2019 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, to which the ministry applied a reduction."
+    basis := [capped2016, coopBase, coopScale, coopTotal, general2019]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reduction] }
+
+/-- In 2019, from 29 October, cooperatives outside agriculture with capped prices. -/
+def cappedLate2019 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, to which the ministry applied a reduction."
+    basis := [capped2019, coopBase, coopScale, coopTotal, general2019]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reduction] }
 
 /-- In 2019, agricultural cooperatives, by the scale. -/
 def farmY2019 : Exception Local Answer :=
@@ -2408,15 +2563,17 @@ def grossY2020 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
-/-- In 2020, new small companies, by a provision that is not held. -/
+/-- In 2020, new cooperatives outside agriculture in their first months. -/
 def smallY2020 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2020]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the months for which it is exempt."
+    basis := [firstCoop2019, firstCoopDay2019, general2020]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
-      .undetermined [newCompanies] }
+      .notApplicable "Item Trigésimo of Resolución 361/2019 exempts it from the tax on profits \
+        for the month in which it registers as a taxpayer and the next six, so that no rate of \
+        the tax falls on it."
+        [firstCoop2019, general2020] }
 
 /-- In 2020, cooperatives outside agriculture. -/
 def coopY2020 : Exception Local Answer :=
@@ -2426,6 +2583,16 @@ def coopY2020 : Exception Local Answer :=
     applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2020, cooperatives outside agriculture with capped prices. -/
+def cappedY2020 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, to which the ministry applied a reduction."
+    basis := [capped2019, coopBase, coopScale, coopTotal, general2020]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reduction] }
 
 /-- In 2020, agricultural cooperatives, by the scale. -/
 def farmY2020 : Exception Local Answer :=
@@ -2565,15 +2732,17 @@ def grossY2021 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [grossForm] }
 
-/-- Until 17 September 2021, new small companies, by a provision that is not held. -/
+/-- In 2021, until 17 September, new cooperatives outside agriculture in their first months. -/
 def smallY2021 : Exception Local Answer :=
   { name := "new-small-company"
-    summary := "A new micro, small or medium company or cooperative outside agriculture, in the \
-      time for which it was exonerated."
-    basis := [newFree, newKept, general2021]
-    applies := fun _ l => l.kind == .newSmall || l.kind == .registering
+    summary := "A new cooperative outside agriculture, in the months for which it is exempt."
+    basis := [firstCoop2019, firstCoopDay2019, general2021]
+    applies := fun _ l => l.kind == .newSmall
     outcome := fun _ _ =>
-      .undetermined [newCompanies] }
+      .notApplicable "Item Trigésimo of Resolución 361/2019 exempts it from the tax on profits \
+        for the month in which it registers as a taxpayer and the next six, so that no rate of \
+        the tax falls on it."
+        [firstCoop2019, general2021] }
 
 /-- From 18 September 2021, new small companies and cooperatives in their first months. -/
 def smallLate2021 : Exception Local Answer :=
@@ -2597,6 +2766,25 @@ def coopY2021 : Exception Local Answer :=
     applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2021, from 18 September, cooperatives outside agriculture. -/
+def coopLate2021 : Exception Local Answer :=
+  { name := "non-agricultural-cooperative"
+    summary := "A cooperative outside agriculture."
+    basis := [coopBase, coopScale, coopTotal, general2021]
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm] }
+
+/-- In 2021, until 17 September, cooperatives outside agriculture with capped prices. -/
+def cappedY2021 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, to which the ministry applied a reduction."
+    basis := [capped2019, coopBase, coopScale, coopTotal, general2021]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reduction] }
 
 /-- In 2021, agricultural cooperatives, by the scale. -/
 def farmY2021 : Exception Local Answer :=
@@ -2755,7 +2943,7 @@ def coopY2022 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2022]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -2916,7 +3104,7 @@ def coopY2023 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2023]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -3103,7 +3291,7 @@ def coopY2024 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2024]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -3247,7 +3435,7 @@ def coopY2025 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2025]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -3391,7 +3579,7 @@ def coopY2026 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2026]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
@@ -3535,7 +3723,7 @@ def coopLater : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, onlyBudget]
-    applies := fun _ l => l.kind == .workerCoop
+    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
     outcome := fun _ _ =>
       .undetermined [budgets2027, coopForm] }
 
@@ -3648,10 +3836,26 @@ def in2015 : Rule Local Answer :=
       [exemptY2015, earlierY2015, beforeY2015, freshY2015, jointY2015, nonresY2015, grossY2015,
        smallY2015, coopY2015, farmY2015, unitY2015, mixedY2015, creditY2015, stateY2015, resY2015] }
 
-/-- In 2016: 35 per cent, by Ley 120/2015. -/
-def in2016 : Rule Local Answer :=
+/-- In 2016, until 1 May: 35 per cent, by Ley 120/2015. -/
+def early2016 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2016, month := 1, day := 1 }
+        stop := some { year := 2016, month := 5, day := 1 } }
+    general :=
+      { name := "general-rate"
+        summary := "A company of no kind that the law treats apart."
+        basis := [general2016, term2016, ceiling, payers]
+        outcome := fun _ _ =>
+          .determined pct35 [general2016, term2016, ceiling, payers] }
+    exceptions :=
+      [exemptY2016, earlierY2016, beforeY2016, freshY2016, jointY2016, nonresY2016, grossY2016,
+       smallY2016, coopEarly2016, farmY2016, unitY2016, mixedY2016, creditY2016, stateY2016,
+       resY2016] }
+
+/-- In 2016, from 2 May: 35 per cent, by Ley 120/2015. -/
+def late2016 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2016, month := 5, day := 2 }
         stop := some { year := 2016, month := 12, day := 31 } }
     general :=
       { name := "general-rate"
@@ -3661,7 +3865,8 @@ def in2016 : Rule Local Answer :=
           .determined pct35 [general2016, term2016, ceiling, payers] }
     exceptions :=
       [exemptY2016, earlierY2016, beforeY2016, freshY2016, jointY2016, nonresY2016, grossY2016,
-       smallY2016, coopY2016, farmY2016, unitY2016, mixedY2016, creditY2016, stateY2016, resY2016] }
+       smallLate2016, coopY2016, cappedY2016, farmY2016, unitY2016, mixedY2016, creditY2016,
+       stateY2016, resY2016] }
 
 /-- In 2017: 35 per cent, by Ley 122/2016. -/
 def in2017 : Rule Local Answer :=
@@ -3676,7 +3881,8 @@ def in2017 : Rule Local Answer :=
           .determined pct35 [general2017, term2017, ceiling, payers] }
     exceptions :=
       [exemptY2017, earlierY2017, beforeY2017, freshY2017, jointY2017, nonresY2017, grossY2017,
-       smallY2017, coopY2017, farmY2017, unitY2017, mixedY2017, creditY2017, stateY2017, resY2017] }
+       smallY2017, coopY2017, cappedY2017, farmY2017, unitY2017, mixedY2017, creditY2017,
+       stateY2017, resY2017] }
 
 /-- In 2018: 35 per cent, by Ley 125/2017. -/
 def in2018 : Rule Local Answer :=
@@ -3691,12 +3897,29 @@ def in2018 : Rule Local Answer :=
           .determined pct35 [general2018, term2018, ceiling, payers] }
     exceptions :=
       [exemptY2018, earlierY2018, beforeY2018, freshY2018, jointY2018, nonresY2018, grossY2018,
-       smallY2018, coopY2018, farmY2018, unitY2018, mixedY2018, creditY2018, stateY2018, resY2018] }
+       smallY2018, coopY2018, cappedY2018, farmY2018, unitY2018, mixedY2018, creditY2018,
+       stateY2018, resY2018] }
 
-/-- In 2019: 35 per cent, by Ley 126/2018. -/
-def in2019 : Rule Local Answer :=
+/-- In 2019, until 28 October: 35 per cent, by Ley 126/2018. -/
+def early2019 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2019, month := 1, day := 1 }
+        stop := some { year := 2019, month := 10, day := 28 } }
+    general :=
+      { name := "general-rate"
+        summary := "A company of no kind that the law treats apart."
+        basis := [general2019, term2019, ceiling, payers]
+        outcome := fun _ _ =>
+          .determined pct35 [general2019, term2019, ceiling, payers] }
+    exceptions :=
+      [exemptY2019, earlierY2019, beforeY2019, freshY2019, jointY2019, nonresY2019, grossY2019,
+       smallY2019, coopY2019, cappedY2019, farmY2019, unitY2019, mixedY2019, creditY2019,
+       stateY2019, resY2019] }
+
+/-- In 2019, from 29 October: 35 per cent, by Ley 126/2018. -/
+def late2019 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2019, month := 10, day := 29 }
         stop := some { year := 2019, month := 12, day := 31 } }
     general :=
       { name := "general-rate"
@@ -3706,7 +3929,8 @@ def in2019 : Rule Local Answer :=
           .determined pct35 [general2019, term2019, ceiling, payers] }
     exceptions :=
       [exemptY2019, earlierY2019, beforeY2019, freshY2019, jointY2019, nonresY2019, grossY2019,
-       smallY2019, coopY2019, farmY2019, unitY2019, mixedY2019, creditY2019, stateY2019, resY2019] }
+       smallLate2019, coopY2019, cappedLate2019, farmY2019, unitY2019, mixedY2019, creditY2019,
+       stateY2019, resY2019] }
 
 /-- In 2020: 35 per cent, by Ley 130/2019. -/
 def in2020 : Rule Local Answer :=
@@ -3721,7 +3945,8 @@ def in2020 : Rule Local Answer :=
           .determined pct35 [general2020, term2020, ceiling, payers] }
     exceptions :=
       [exemptY2020, earlierY2020, beforeY2020, freshY2020, jointY2020, nonresY2020, grossY2020,
-       smallY2020, coopY2020, farmY2020, unitY2020, mixedY2020, creditY2020, stateY2020, resY2020] }
+       smallY2020, coopY2020, cappedY2020, farmY2020, unitY2020, mixedY2020, creditY2020,
+       stateY2020, resY2020] }
 
 /-- In 2021, until 17 September: 35 per cent, by Ley 137/2020. -/
 def early2021 : Rule Local Answer :=
@@ -3736,7 +3961,8 @@ def early2021 : Rule Local Answer :=
           .determined pct35 [general2021, term2021, ceiling, payers] }
     exceptions :=
       [exemptY2021, earlierY2021, beforeY2021, freshY2021, jointY2021, nonresY2021, grossY2021,
-       smallY2021, coopY2021, farmY2021, unitY2021, mixedY2021, creditY2021, stateY2021, resY2021] }
+       smallY2021, coopY2021, cappedY2021, farmY2021, unitY2021, mixedY2021, creditY2021,
+       stateY2021, resY2021] }
 
 /-- In 2021, from 18 September: 35 per cent, by Ley 137/2020. -/
 def late2021 : Rule Local Answer :=
@@ -3751,7 +3977,7 @@ def late2021 : Rule Local Answer :=
           .determined pct35 [general2021, term2021, ceiling, payers] }
     exceptions :=
       [exemptY2021, earlierY2021, beforeY2021, freshY2021, jointY2021, nonresY2021, grossY2021,
-       smallLate2021, coopY2021, farmY2021, unitY2021, mixedY2021, creditY2021, stateY2021,
+       smallLate2021, coopLate2021, farmY2021, unitY2021, mixedY2021, creditY2021, stateY2021,
        resY2021] }
 
 /-- In 2022: 35 per cent, by Ley 144/2021. -/
@@ -3854,7 +4080,7 @@ def cell : Cell topic :=
       { kind := .ordinary, resources := false, exemptYears := false, unit := false
         cane := false, tied := false }
     versions :=
-      [in2013, early2014, late2014, in2015, in2016, in2017, in2018, in2019, in2020, early2021,
-       late2021, in2022, in2023, in2024, in2025, in2026, from2027] }
+      [in2013, early2014, late2014, in2015, early2016, late2016, in2017, in2018, early2019,
+       late2019, in2020, early2021, late2021, in2022, in2023, in2024, in2025, in2026, from2027] }
 
 end OWL.World.CU.Cells.TaxCorporateIncomeRate
