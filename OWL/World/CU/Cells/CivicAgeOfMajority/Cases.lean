@@ -13,10 +13,10 @@ open OWL OWL.Topics.Civic.AgeOfMajority.V1
 /-- The first day of the Civil Code, and of the cell. -/
 def firstDay : Date := { year := 1988, month := 4, day := 12 }
 
-/-- The last day before the mirror holds the Constitution of 1976. -/
+/-- The last day of the Constitution of 1976 before the reform of 1992. -/
 def beforeReform : Date := { year := 1992, month := 7, day := 12 }
 
-/-- The first day on which the mirror holds the Constitution of 1976. -/
+/-- The first day of the Constitution of 1976 as reformed in 1992. -/
 def reformDay : Date := { year := 1992, month := 7, day := 13 }
 
 /-- The last day of the Constitution of 1976. -/
@@ -176,15 +176,15 @@ theorem stateless_resident_is_eighteen :
       .determined { age := { years := 18 } } [cc12stateless, cc29full] := by
   and_intros <;> rfl
 
-/-- A Cuban citizen with another citizenship: the Constitution of 2019 and the Ley de Ciudadanía
-each change what is open. -/
+/-- A Cuban citizen with another citizenship: the reform of 1992, the Constitution of 2019 and
+the Ley de Ciudadanía each change what is open. -/
 theorem dual_citizen_changes_with_the_law :
     (cell.fire firstDay { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire firstDay { standing := .dual }).2 =
-      .undetermined [severalStates, earlierConstitution, citizenship] ∧
+      .undetermined [notNamed, citizenship] ∧
     (cell.fire beforeReform { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire beforeReform { standing := .dual }).2 =
-      .undetermined [severalStates, earlierConstitution, citizenship] ∧
+      .undetermined [notNamed, citizenship] ∧
     (cell.fire reformDay { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire reformDay { standing := .dual }).2 = .undetermined [notAdmitted, citizenship] ∧
     (cell.fire lastOfEarlierConstitution { standing := .dual }).1 = "dual-citizen" ∧
