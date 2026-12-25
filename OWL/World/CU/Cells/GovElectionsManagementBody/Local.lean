@@ -21,7 +21,10 @@ inductive Setting where
   provision). -/
   | founding
   /-- While one of the «situaciones excepcionales y de desastre» lasts, in which the Consejo de
-  Defensa Nacional takes on the powers of the organs of the State (Constitution, article 218). -/
+  Defensa Nacional takes on the powers of the organs of the State (Constitution, article 218).
+  Until 9 April 2019, while a «situación excepcional» lasts, in which that council directs the
+  country: a state of war or a war, a general mobilisation or a state of emergency (Constitution of
+  1976, article 101, and Ley No. 75, article 9). -/
   | exceptional
   deriving DecidableEq, Repr
 

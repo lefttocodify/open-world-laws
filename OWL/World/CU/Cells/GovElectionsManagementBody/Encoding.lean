@@ -5,7 +5,8 @@ import OWL.World.CU.Cells.GovElectionsManagementBody.Local
 
 Until 9 April 2019 the electoral commissions of the Ley No. 72 of 1992 run the elections, with the
 Comisión Electoral Nacional at their head. The Consejo de Estado designates its seventeen members
-when it calls elections, and it ceases when its work is done. The Constitution of 2019 gives the
+by a vote when it calls elections, and it ceases when its work is done; no text held says who
+proposes them, and how they may be removed is left to a person. The Constitution of 2019 gives the
 elections to a permanent organ, the Consejo Electoral Nacional, whose members the National Assembly
 or, between its sessions, the Consejo de Estado elects and revokes. The Ley Electoral, in force from
 13 July 2019, gives it twenty-one members for five years: a president, a vice-president and a
@@ -60,6 +61,13 @@ def l22 : Cite :=
       Poder Popular, practicar el escrutinio nacional en los casos de referendos y los cómputos \
       en las elecciones e informar los resultados al Consejo de Estado" }
 
+/-- Ley No. 72, article 32: whoever designated a member relieves them if they are nominated as a
+candidate. -/
+def l32 : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-32"
+    version := "1992-11-02", language := "es"
+    quote := "este debe ser relevado en esas funciones por quien lo designó" }
+
 /-- Ley No. 72, article 123: the municipal commissions make the final count and proclaim the
 deputies. -/
 def l123 : Cite :=
@@ -68,6 +76,30 @@ def l123 : Cite :=
     quote := "las Comisiones Electorales Municipales realizan el cómputo final de la votación y \
       proclaman los Delegados a las Asambleas Provinciales y los Diputados a la Asamblea Nacional \
       del Poder Popular que han resultado electos" }
+
+/-- Constitution of 1976, article 91 of the print since 1992: the Consejo de Estado decides by a
+simple majority of its members. -/
+def e91 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-89"
+    version := "1992-07-13", language := "es"
+    quote := "Todas las decisiones del Consejo de Estado son adoptadas por el voto favorable de \
+      la mayoría simple de sus integrantes." }
+
+/-- Constitution of 1976, article 101 of the print since 1992: the Consejo de Defensa Nacional
+directs the country in a war or an emergency. -/
+def e101 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-101-de-1992"
+    version := "1992-07-13", language := "es"
+    quote := "se constituye y prepara desde tiempo de paz para dirigir el país en las \
+      condiciones de estado de guerra, durante la guerra, la movilización general o el \
+      estado de emergencia. La ley regula su organización y funciones." }
+
+/-- Ley No. 75, article 25: the Consejo de Defensa Nacional during the exceptional situations. -/
+def d25 : Cite :=
+  { source := "CU", provision := "go-1995-o1-ley-75/articulo-25"
+    version := "1995-02-24", language := "es"
+    quote := "El Consejo de Defensa Nacional durante las situaciones excepcionales es el máximo \
+      órgano de poder estatal y político" }
 
 /-- Constitution, article 109 g): the National Assembly elects the members of the council. -/
 def c109 : Cite :=
@@ -359,13 +391,27 @@ def p24 : Cite :=
       elección, suspensión o revocación del Vicepresidente y Secretario del Consejo Electoral \
       Nacional, según corresponda" }
 
-/-- The Constitution in force until 9 April 2019, which the mirror does not hold. -/
-def constitution1976 : Blocker :=
-  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
-    which the first final provision of the Constitution repeals, so far as it was in force from 2 \
-    November 1992 to 9 April 2019, and which the text mirror does not hold: whether it says who \
-    proposes the members of the Comisión Electoral Nacional to the Consejo de Estado, and how the \
-    Consejo de Estado may remove them"
+/-- The Consejo de Estado's own rules until 9 April 2019, which the mirror does not hold. -/
+def ownRules : Blocker :=
+  .gap "the rules of its own that article 90 p) of the Constitution of 1976 has the Consejo de \
+    Estado approve, among them its agreement of 20 August 2018, Reglamento de funcionamiento \
+    interno del Consejo de Estado, which the second final provision of the Ley No. 131/2019 \
+    repeals, so far as each was in force from 2 November 1992 to 9 April 2019, and which the text \
+    mirror does not hold: whether they say who proposes the members of the Comisión Electoral \
+    Nacional to the Consejo de Estado, and how the Consejo de Estado may remove them"
+
+/-- How the members of the national commission may be removed. -/
+def relief : Blocker :=
+  .human l32 "debe ser relevado en esas funciones por quien lo designó"
+    "Whether the Consejo de Estado may remove a member of the Comisión Electoral Nacional for any \
+    reason. Article 32 of the Ley No. 72 has whoever designated a member relieve them when they \
+    are nominated as a candidate, and gives no other cause. On one reading the body that \
+    designates may also relieve for other reasons, as article 22 e) has the national commission \
+    replace the members of the provincial commissions, whom it designates, when that is called \
+    for. On the other that cause is the only one, since no article gives the Consejo de Estado \
+    such a power over the national commission. The Constitution of 1976 does not settle it: \
+    article 90 names no such power, and article 68 c) lets those who are elected be revoked at \
+    any time, and these members are designated."
 
 /-- How long a member of the national commission serves, which the answer has no form for. -/
 def untilDone : Blocker :=
@@ -409,6 +455,65 @@ def recessElectorSince136 : Blocker :=
     sessions, without setting these two apart. But articles 36.2 and 227.1 of the Ley Electoral \
     name the Assembly alone for them, and articles 231.2 and 231.3 have the Assembly elect a new \
     one at its next session, so the election can also be read to wait for that session."
+
+/-- Who runs the elections in a war or an emergency, before the Ley No. 75. -/
+def runner1992 : Blocker :=
+  .human e101 "dirigir el país en las condiciones de estado de guerra"
+    "Whether the electoral commissions still run the elections in a state of war, a war, a \
+    general mobilisation or a state of emergency. The Consejo de Defensa Nacional then directs the \
+    country, so it can be read to direct the elections too. But article 16 of the Ley No. 72 gives \
+    them to the commissions with no exception, and article 101 of the Constitution of 1976 leaves \
+    that council's functions to the law, so they can also be read to stay with the commissions."
+
+/-- Who designates and removes the members in a war or an emergency, before the Ley No. 75. -/
+def elector1992 : Blocker :=
+  .human e101 "dirigir el país en las condiciones de estado de guerra"
+    "Whether the Consejo de Defensa Nacional designates and removes the members of the Comisión \
+    Electoral Nacional in a state of war, a war, a general mobilisation or a state of emergency. \
+    It then directs the country, so it can be read to hold the Consejo de Estado's power to \
+    designate them. But article 21 of the Ley No. 72 names the Consejo de Estado alone, and no \
+    article of the Constitution of 1976 says that the Consejo de Estado ceases its functions, so \
+    the power can also be read to stay with it."
+
+/-- Who runs the elections during an exceptional situation, from the Ley No. 75 to the Constitution
+of 2019. -/
+def runner1995 : Blocker :=
+  .human d25 "es el máximo órgano de poder estatal y político"
+    "Whether the electoral commissions still run the elections during an exceptional situation. \
+    The Consejo de Defensa Nacional is then the highest organ of state and political power, so it \
+    can be read to direct the elections too. But article 16 of the Ley No. 72 gives them to the \
+    commissions with no exception, and the Ley No. 75 does not name them, so they can also be read \
+    to stay with the commissions."
+
+/-- Who designates and removes the members during an exceptional situation, from the Ley No. 75 to
+the Constitution of 2019. -/
+def elector1995 : Blocker :=
+  .human d25 "es el máximo órgano de poder estatal y político"
+    "Whether the Consejo de Defensa Nacional designates and removes the members of the Comisión \
+    Electoral Nacional during an exceptional situation. It is then the highest organ of state and \
+    political power, so it can be read to hold the Consejo de Estado's power to designate them. \
+    But article 21 of the Ley No. 72 names the Consejo de Estado alone, and articles 16, 19 and 22 \
+    of the Ley No. 75 have the Consejo de Estado go on acting in such a situation, so the power \
+    can also be read to stay with it."
+
+/-- The law on such situations before the Ley No. 75, which the mirror does not hold. -/
+def specialRules1992 : Blocker :=
+  .gap "the law that regulated the organisation and functions of the Consejo de Defensa \
+    Nacional, which article 101 of the Constitution of 1976 calls for, and the one on the \
+    state of emergency, which its article 67 calls for, so far as each was in force from 2 \
+    November 1992 to 23 February 1995: whether they say who runs the elections, and who proposes, \
+    designates and removes the members of the Comisión Electoral Nacional, during such a \
+    situation, and which the text mirror does not hold"
+
+/-- The special rules for exceptional situations from the Ley No. 75 to 9 April 2019, which the
+mirror does not hold. -/
+def specialRules1995 : Blocker :=
+  .gap "the Reglamento del Consejo de Defensa Nacional, which article 27 of the Ley No. 75, \
+    De la Defensa Nacional, has the Consejo de Estado approve, and any other special \
+    legislation for exceptional situations that article 13 of that law refers to, so far as \
+    each was in force from 24 February 1995 to 9 April 2019: whether they say who runs the \
+    elections, and who proposes, designates and removes the members of the Comisión Electoral \
+    Nacional, during such a situation, and which the text mirror does not hold"
 
 /-- Who runs the elections during an exceptional or disaster situation. -/
 def runner : Blocker :=
@@ -487,11 +592,31 @@ def presidentMoves : Step := .initiative [.actor .headOfState]
 def commission : Route :=
   { seats := .determined (.exactly 17) [l20]
     appointment :=
-      { nominate := .undetermined [constitution1976]
-        appoint := .determined [.decision (.other "Consejo de Estado")] [l21]
+      { nominate := .undetermined [ownRules]
+        appoint := .determined [councilVote] [l21, e91]
         confirm := .determined [] [l21]
         term := .undetermined [untilDone]
-        remove := .undetermined [constitution1976] } }
+        remove := .undetermined [relief, ownRules] } }
+
+/-- The same seats in a war or an emergency, before the Ley No. 75. -/
+def commissionSituation1992 : Route :=
+  { seats := .determined (.exactly 17) [l20]
+    appointment :=
+      { nominate := .undetermined [ownRules, specialRules1992]
+        appoint := .undetermined [elector1992, specialRules1992]
+        confirm := .undetermined [elector1992, specialRules1992]
+        term := .undetermined [untilDone]
+        remove := .undetermined [elector1992, specialRules1992, relief, ownRules] } }
+
+/-- The same seats during an exceptional situation, from the Ley No. 75 on. -/
+def commissionSituation1995 : Route :=
+  { seats := .determined (.exactly 17) [l20]
+    appointment :=
+      { nominate := .undetermined [ownRules, specialRules1995]
+        appoint := .undetermined [elector1995, specialRules1995]
+        confirm := .undetermined [elector1995, specialRules1995]
+        term := .undetermined [untilDone]
+        remove := .undetermined [elector1995, specialRules1995, relief, ownRules] } }
 
 /-- Under the Constitution alone, the council's president. -/
 def chair2019 : Route :=
@@ -951,6 +1076,30 @@ def vocalesSituationLaw131 : Route :=
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .undetermined [electorSince2020, councilRules] } }
 
+/-- A war, a general mobilisation or an emergency, before the Ley No. 75. -/
+def situation1992 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "A war, a general mobilisation or a state of emergency lasts."
+    basis := [l16, l20, l21, e101]
+    applies := fun _ l => l.setting == .exceptional
+    outcome := fun _ _ =>
+      .determined
+        { body := .undetermined [runner1992, specialRules1992]
+          routes := .determined [commissionSituation1992] [l20, l21] }
+        [l16, l20, l21, e101] }
+
+/-- An exceptional situation, under the Ley No. 75. -/
+def situation1995 : Exception Local Answer :=
+  { name := "exceptional-situation"
+    summary := "An exceptional situation of the Ley de la Defensa Nacional has been declared."
+    basis := [l16, l20, l21, e101, d25]
+    applies := fun _ l => l.setting == .exceptional
+    outcome := fun _ _ =>
+      .determined
+        { body := .undetermined [runner1995, specialRules1995]
+          routes := .determined [commissionSituation1995] [l20, l21] }
+        [l16, l20, l21, e101, d25] }
+
 /-- Members elected between two sessions of the Assembly, under the Constitution alone. -/
 def recess2019 : Exception Local Answer :=
   { name := "between-sessions"
@@ -1106,22 +1255,42 @@ def situationLaw131 : Exception Local Answer :=
             [e36, c218, n236] }
         [c211, c212, c213elected, c218, e27, e36, e36chairs, e36others, n236] }
 
-/-- From the Ley No. 72 to the day before the Constitution of 2019. -/
+/-- From the Ley No. 72 to the day before the Ley No. 75. -/
 def underLaw72 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1992, month := 11, day := 2 }
-        stop := some { year := 2019, month := 4, day := 9 } }
+        stop := some { year := 1995, month := 2, day := 23 } }
     general :=
       { name := "national-commission"
-        summary := "The general elections to the National Assembly, run by the electoral \
-          commissions."
-        basis := [l16, l20, l21, l22, l123]
+        summary := "The general elections to the National Assembly, on an ordinary day, run by the \
+          electoral commissions."
+        basis := [l16, l20, l21, l22, l123, e91]
         outcome := fun _ _ =>
           .determined
             { body := .determined .electionBody [l16, l22, l123]
               routes := .determined [commission]
                 [l20, l21] }
-            [l16, l20, l21, l22, l123] } }
+            [l16, l20, l21, l22, l123, e91] }
+    exceptions := [situation1992] }
+
+/-- From the Ley No. 75 to the day before the Constitution of 2019. That law changes
+only what is said of the exceptional situations. -/
+def underLaw75 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 1995, month := 2, day := 24 }
+        stop := some { year := 2019, month := 4, day := 9 } }
+    general :=
+      { name := "national-commission"
+        summary := "The general elections to the National Assembly, on an ordinary day, run by the \
+          electoral commissions."
+        basis := [l16, l20, l21, l22, l123, e91]
+        outcome := fun _ _ =>
+          .determined
+            { body := .determined .electionBody [l16, l22, l123]
+              routes := .determined [commission]
+                [l20, l21] }
+            [l16, l20, l21, l22, l123, e91] }
+    exceptions := [situation1995] }
 
 /-- From the Constitution to the day before the Ley Electoral of 2019. -/
 def underConstitution : Rule Local Answer :=
@@ -1215,6 +1384,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1992, month := 11, day := 2 } }
     Local := Local
     fromStandard := fun _ _ => { setting := .session }
-    versions := [underLaw72, underConstitution, underLaw127, underLaw131, sinceLaw136] }
+    versions := [underLaw72, underLaw75, underConstitution, underLaw127, underLaw131, sinceLaw136] }
 
 end OWL.World.CU.Cells.GovElectionsManagementBody
