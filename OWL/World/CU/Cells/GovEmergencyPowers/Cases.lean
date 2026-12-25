@@ -31,6 +31,12 @@ def lastBefore136 : Date := { year := 2020, month := 12, day := 23 }
 /-- The first day of the Ley No. 136/2020. -/
 def firstOf136 : Date := { year := 2020, month := 12, day := 24 }
 
+/-- The day before the Directiva 1/2022 came into force. -/
+def lastBeforeDirective : Date := { year := 2023, month := 1, day := 18 }
+
+/-- The first day of the Directiva 1/2022. -/
+def firstOfDirective : Date := { year := 2023, month := 1, day := 19 }
+
 /-- The day before the Ley No. 178/2025 came into force. -/
 def lastBefore178 : Date := { year := 2026, month := 1, day := 27 }
 
@@ -486,31 +492,76 @@ theorem disaster_on_the_first_day_of_law_136 :
 
 /-- The President of the Republic declares a disaster situation. Its length, its extension and its
 rights wait for a law that the text mirror does not hold. -/
-theorem disaster_on_the_first_day_of_law_178 :
-    (cell.fire firstOf178 relief).1 = "disaster-situation" ∧
-    ((cell.fire firstOf178 relief).2.value?.map (·.declare)) =
+theorem disaster_on_the_day_before_the_directive :
+    (cell.fire lastBeforeDirective relief).1 = "disaster-situation" ∧
+    ((cell.fire lastBeforeDirective relief).2.value?.map (·.declare)) =
       some (.determined [.decision .headOfState] [c128, c125, n235, p61, c223]) ∧
-    ((cell.fire firstOf178 relief).2.value?.map (·.lasts)) =
+    ((cell.fire lastBeforeDirective relief).2.value?.map (·.lasts)) =
       some (.undetermined [disasterTime]) ∧
-    ((cell.fire firstOf178 relief).2.value?.map (·.renew)) =
+    ((cell.fire lastBeforeDirective relief).2.value?.map (·.renew)) =
       some (.undetermined [disasterTime]) ∧
-    ((cell.fire firstOf178 relief).2.value?.map (·.longest)) =
+    ((cell.fire lastBeforeDirective relief).2.value?.map (·.longest)) =
       some (.undetermined [disasterTime]) ∧
-    ((cell.fire firstOf178 relief).2.value?.map (·.rights)) =
+    ((cell.fire lastBeforeDirective relief).2.value?.map (·.rights)) =
       some (.undetermined [disasterRights]) := by
   and_intros <;> rfl
 
-/-- The President of the Republic declares a disaster situation. Its length, its extension and its
-rights wait for a law that the text mirror does not hold. -/
+/-- From the Directiva 1/2022 a person has to say whether it stands for the law on disasters, so
+whether a proposal is needed, and the rest waits for that point and for the texts not held. -/
+theorem disaster_on_the_first_day_of_the_directive :
+    (cell.fire firstOfDirective relief).1 = "disaster-situation" ∧
+    ((cell.fire firstOfDirective relief).2.value?.map (·.declare)) =
+      some (.undetermined [proposal]) ∧
+    ((cell.fire firstOfDirective relief).2.value?.map (·.lasts)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire firstOfDirective relief).2.value?.map (·.renew)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire firstOfDirective relief).2.value?.map (·.longest)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire firstOfDirective relief).2.value?.map (·.rights)) =
+      some (.undetermined [directiveRights, disasterRights2023]) := by
+  and_intros <;> rfl
+
+/-- The Directiva 1/2022 changes nothing for a state of emergency or a general mobilisation. -/
+theorem the_directive_is_on_disasters_alone :
+    (cell.standard firstOfDirective).1 = "state-of-emergency" ∧
+    ((cell.standard firstOfDirective).2.value?.map (·.declare)) =
+      some (.determined [.decision .headOfState] [c128, c125, n235, p61]) ∧
+    (cell.standard firstOfDirective).2 = (cell.standard lastBeforeDirective).2 ∧
+    (cell.fire firstOfDirective mobilised).1 = "general-mobilisation" ∧
+    ((cell.fire firstOfDirective mobilised).2.value?.map (·.declare)) =
+      some (.determined [.decision .headOfState] [c128, c125, n235, p61]) ∧
+    (cell.fire firstOfDirective mobilised).2 = (cell.fire lastBeforeDirective mobilised).2 := by
+  and_intros <;> rfl
+
+/-- The same from the Ley No. 178/2025, for an adult. -/
+theorem disaster_on_the_first_day_of_law_178 :
+    (cell.fire firstOf178 relief).1 = "disaster-situation" ∧
+    ((cell.fire firstOf178 relief).2.value?.map (·.declare)) =
+      some (.undetermined [proposal]) ∧
+    ((cell.fire firstOf178 relief).2.value?.map (·.lasts)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire firstOf178 relief).2.value?.map (·.renew)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire firstOf178 relief).2.value?.map (·.longest)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire firstOf178 relief).2.value?.map (·.rights)) =
+      some (.undetermined [directiveRights, disasterRights2023]) := by
+  and_intros <;> rfl
+
+/-- The same in December 2026. -/
 theorem disaster_on_a_day_in_december_2026 :
     (cell.fire today relief).1 = "disaster-situation" ∧
     ((cell.fire today relief).2.value?.map (·.declare)) =
-      some (.determined [.decision .headOfState] [c128, c125, n235, p61, c223]) ∧
-    ((cell.fire today relief).2.value?.map (·.lasts)) = some (.undetermined [disasterTime]) ∧
-    ((cell.fire today relief).2.value?.map (·.renew)) = some (.undetermined [disasterTime]) ∧
-    ((cell.fire today relief).2.value?.map (·.longest)) = some (.undetermined [disasterTime]) ∧
+      some (.undetermined [proposal]) ∧
+    ((cell.fire today relief).2.value?.map (·.lasts)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire today relief).2.value?.map (·.renew)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
+    ((cell.fire today relief).2.value?.map (·.longest)) =
+      some (.undetermined [directiveTime, disasterTime2023]) ∧
     ((cell.fire today relief).2.value?.map (·.rights)) =
-      some (.undetermined [disasterRights]) := by
+      some (.undetermined [directiveRights, disasterRights2023]) := by
   and_intros <;> rfl
 
 /-- The Ley No. 178/2025 leaves what an emergency may do to the rights of a person under eighteen
@@ -587,21 +638,21 @@ theorem persons_in_a_mobilisation :
       some (.undetermined [movement, children, foreigners]) := by
   and_intros <;> rfl
 
-/-- In a disaster situation the same points join the gap for its law. -/
+/-- In a disaster situation the same points join those on the directive and its gap. -/
 theorem persons_in_a_disaster :
     (cell.fire today reliefMinor).1 = "disaster-situation" ∧
     ((cell.fire lastBefore178 reliefMinor).2.value?.map (·.rights)) =
-      some (.undetermined [disasterRights]) ∧
+      some (.undetermined [directiveRights, disasterRights2023]) ∧
     ((cell.fire firstOf178 reliefMinor).2.value?.map (·.rights)) =
-      some (.undetermined [disasterRights, children]) ∧
+      some (.undetermined [directiveRights, disasterRights2023, children]) ∧
     ((cell.fire today reliefMinor).2.value?.map (·.rights)) =
-      some (.undetermined [disasterRights, children]) ∧
+      some (.undetermined [directiveRights, disasterRights2023, children]) ∧
     ((cell.fire lastBefore173 reliefAlien).2.value?.map (·.rights)) =
-      some (.undetermined [disasterRights]) ∧
+      some (.undetermined [directiveRights, disasterRights2023]) ∧
     ((cell.fire today reliefAlien).2.value?.map (·.rights)) =
-      some (.undetermined [disasterRights, foreigners]) ∧
+      some (.undetermined [directiveRights, disasterRights2023, foreigners]) ∧
     ((cell.fire today reliefBoth).2.value?.map (·.rights)) =
-      some (.undetermined [disasterRights, children, foreigners]) := by
+      some (.undetermined [directiveRights, disasterRights2023, children, foreigners]) := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.GovEmergencyPowers
