@@ -215,9 +215,6 @@ def januaryCaseBetweenSessions : Local :=
 /-- The Minister of the armed forces is heard before the proposal. -/
 def minister : Step := .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias")
 
-/-- The ministry is heard before the Consejo de Gobierno decides. -/
-def ministry : Step := .consultation (.other "Ministerio de las Fuerzas Armadas Revolucionarias")
-
 /-- The ways to remove a judge that each route gives, open points included. -/
 def removesWith : Date → Local → Option (Option (List (Outcome (List Removal)))) :=
   fun d l =>
@@ -960,9 +957,8 @@ theorem a_revocation_begun_before_2022 :
   and_intros <;> rfl
 
 /-- From 19 to 31 January 2022 five routes fill the bench, and the Comisión de Cuadros evaluates
-  each
-proposal of a magistrate before the elector has it, but not that of the court's President or of a
-lay judge. -/
+each proposal of a magistrate before the elector has it, but not that of the court's President or
+of a lay judge. -/
 theorem who_is_elected_in_late_january_2022 :
     (cell.standard lastBefore146).1 = "elected-by-assembly" ∧
     (cell.standard firstOfRules).1 = "elected-by-assembly" ∧
@@ -985,10 +981,9 @@ theorem who_is_elected_in_late_january_2022 :
   and_intros <;> rfl
 
 /-- On those days the Consejo de Gobierno decides to ask for the revocation of a magistrate, then
-  the
-court's President sends the request. The Comisión de Cuadros is heard first on a Vice-President or
-a chamber or section president, but not where that President goes straight to the council. The last
-two ways of the third and fourth routes are the definitive demotion. -/
+the court's President sends the request. The Comisión de Cuadros is heard first on a Vice-President
+or a chamber or section president, but not where that President goes straight to the council. The
+last two ways of the third and fourth routes are the definitive demotion. -/
 theorem how_a_magistrate_is_removed_in_late_january_2022 :
     removalsOn lastBefore146 = some (some
       [none,
@@ -1017,8 +1012,8 @@ theorem how_a_magistrate_is_removed_in_late_january_2022 :
   and_intros <;> rfl
 
 /-- On those days, between sessions, without the competition, for a judge of a lower court and for
-  a lay
-judge held over, the branches are those of the days before, with the commission's evaluation. -/
+a lay judge held over, the branches are those of the days before, with the commission's evaluation.
+-/
 theorem the_other_facts_in_late_january_2022 :
     (cell.fire lastBefore146 betweenSessions).1 = "elected-by-council" ∧
     stepsWith lastBefore146 betweenSessions =
@@ -1144,29 +1139,18 @@ theorem who_is_elected_today :
       some (some [some {}, some {}, some {}, some {}, some {}, some {}, fiveYears, fiveYears]) := by
   and_intros <;> rfl
 
-/-- Today the ministry of the armed forces is heard before the Consejo de Gobierno decides to ask
-  for
-the revocation of that Vice-President or of a magistrate of the Sala de lo Militar. The last two
-  ways
-of the sixth route are the definitive demotion. -/
+/-- Today the removal of that Vice-President and of a magistrate of the Sala de lo Militar is left
+to a person: whether the Consejo de Gobierno may still promote it for a loss of capacity. The lay
+judges of the chamber are removed as the others. -/
 theorem how_a_judge_of_the_military_chamber_is_removed_today :
-    (militaryVice426 ordinaryDay).appointment.remove.value? = some
-      [.forCause [heard, assembly], .forCause [ministry, approved, asked, assembly],
-       .forCause [union, ministry, approved, asked, assembly], .forCause [heard, council],
-       .forCause [ministry, approved, asked, council],
-       .forCause [union, ministry, approved, asked, council]] ∧
-    (militaryJudges426 ordinaryDay).appointment.remove.value? = some
-      [.forCause [heard, assembly], .forCause [ministry, approved, asked, assembly],
-       .forCause [union, ministry, approved, asked, assembly], .forCause [heard, council],
-       .forCause [ministry, approved, asked, council],
-       .forCause [union, ministry, approved, asked, council],
-       .forCause [asked, .consultation .legislature, ministry, approved],
-       .forCause [asked, .consultation (.other "Consejo de Estado"), ministry, approved]] ∧
+    (militaryVice426 ordinaryDay).appointment.remove = .undetermined [capacity] ∧
+    (militaryJudges426 ordinaryDay).appointment.remove = .undetermined [capacity] ∧
+    (militaryVice426 betweenSessions).appointment.remove = .undetermined [capacity] ∧
     (militaryLayRules ordinaryDay).appointment.remove.value? = some
       [.forCause [asked, assembly], .forCause [heard, assembly], .forCause [asked, council]] ∧
     (chamberOrdinary ordinaryDay).appointment.remove.value? = some chamberRemovals ∧
     (judgesOrdinary ordinaryDay).appointment.remove.value? = some judgeRemovals ∧
-    humanPoints (cell.standard day2026).2 = [chiefRemovalByRules] ∧
+    humanPoints (cell.standard day2026).2 = [chiefRemovalByRules, capacity, capacity] ∧
     isPartial (cell.standard day2026).2 = false := by
   and_intros <;> rfl
 
@@ -1184,10 +1168,9 @@ theorem the_part_of_the_ministry_until_the_regulation :
       [chiefRemovalByRules, coordination, coordination] := by
   and_intros <;> rfl
 
-/-- Today, the other facts: between sessions, without the competition, for a judge of a lower court,
-for a lay judge held over and in an exceptional situation. No competition is asked for the Sala de
-  lo
-Militar, so its steps are the same with it or without it. -/
+/-- Today, the other facts: between sessions, without the competition, for a judge of a lower
+court, for a lay judge held over and in an exceptional situation. No competition is asked for the
+Sala de lo Militar, so its steps are the same with it or without it. -/
 theorem the_other_facts_today :
     (cell.fire day2026 betweenSessions).1 = "elected-by-council" ∧
     (cell.fire firstOf146 betweenSessions).1 = "elected-by-council" ∧
@@ -1236,14 +1219,14 @@ theorem what_was_begun_before_the_law_on_the_military_courts :
     (cell.fire day2026 januaryCase).1 = "earlier-revocation" ∧
     removesWith day2026 januaryCase = some (some
       [.undetermined [chiefRemovalByRules], (viceRules ordinaryDay).appointment.remove,
-       .undetermined [januaryRevocation], (chamberRules ordinaryDay).appointment.remove,
-       (judgesRules ordinaryDay).appointment.remove, .undetermined [januaryRevocation],
+       .undetermined [januaryRevocation, capacity], (chamberRules ordinaryDay).appointment.remove,
+       (judgesRules ordinaryDay).appointment.remove, .undetermined [januaryRevocation, capacity],
        (layRules ordinaryDay).appointment.remove,
        (militaryLayRules ordinaryDay).appointment.remove]) ∧
     (cell.fire day2026 januaryProceeding).1 = "earlier-proceeding" ∧
-    (militaryJudges426 januaryProceeding).appointment.remove.value? = some januaryRemovals ∧
+    (militaryJudges426 januaryProceeding).appointment.remove = .undetermined [capacity] ∧
     (cell.fire day2026 earlierProceeding).1 = "earlier-proceeding" ∧
-    (militaryJudges426 earlierProceeding).appointment.remove.value? = some militaryRevocations ∧
+    (militaryJudges426 earlierProceeding).appointment.remove = .undetermined [capacity] ∧
     (cell.fire firstOf146 earlierProceeding).1 = "earlier-proceeding" ∧
     (cell.fire day2026 earlierMilitaryCase).1 = "earlier-revocation" ∧
     (militaryJudges426 earlierMilitaryCase).appointment.remove = .undetermined
