@@ -17,10 +17,13 @@ inductive Seller where
   /-- A legal person of none of the kinds below, such as a state company. -/
   | company
   /-- A company of the ministry of tourism, of the office of the historian of Havana, of the
-  business group of the armed forces or of the PALCO group, or one that they attend to. The budget
-  laws for 2014 to 2020 name them for sales in convertible pesos. From 2021 they are as `company`.
-  -/
+  business group of the armed forces or of the PALCO group. The budget laws for 2014 to 2020 name
+  them for sales in convertible pesos. From 2021 they are as `company`. -/
   | tourism
+  /-- A company that one of those four bodies attends to, "atendidas", and that is not of it. The
+  budget laws for 2015 to 2020 name them with the others, and that for 2014 does not. From 2021 they
+  are as `company`. -/
+  | attended
   /-- A company subordinate to the business groups of commerce and catering, "comercio y
   gastronomía". The budget laws for 2017 to 2020 name them for catering. In the other years they
   are as `company`. -/
