@@ -64,3 +64,71 @@ official text states the day. The cases on 31 October and 1 November rest on it.
 38 cases were written from the text alone: the standard applicant on the first day, around the
 Constitution of 2019, around Ley 172 and today; the spouse, the parent and the classes of the
 earlier texts; and the day before the cell starts.
+One case, `r625_after_partner_law`, was written after reading the encoding: the partner of a Cuban
+by birth has two years from 1 November 2026. The reader's search had missed the provision that
+settles it, the thirty-sixth final provision of the Código de las Familias, so this reading had
+left the point open. All 39 cases in `Cases.lean` hold.
+
+## Mismatches
+
+None.
+
+## Citations
+
+Each of the cell's 20 citations quotes words that are in its snapshot at the pin, compared by
+script. Each supports the part of the rule that rests on it.
+
+## Classes
+
+Until 31 October 2026:
+
+- any other applicant: five years; `continuous-residence`;
+- husband or wife of a Cuban, no child of the marriage: two years; `spouse-of-a-cuban`;
+- the same with a child of the marriage: no written period; `child-of-the-marriage`;
+- a foreign woman married to a Cuban before 10 October 1940: a gap;
+  `married-before-october-1940`;
+- born abroad to a parent naturalised during the childhood, a minor or of age: a gap;
+  `child-of-a-naturalised-parent`;
+- one whom an organ of the State makes or recognises as a citizen: no written period;
+  `state-decides`;
+- the registered partner of a Cuban, from 27 September 2022: left to a person;
+  `registered-partner`;
+- those of article 8 c), number 1, and d) to f), on claims and states of 1901 or before: no
+  branch. The cell's notes say that no new applicant could meet them. A person born before 1899
+  who never asked for the paper of article 8 d) or e) would be over 93 on the first day of the
+  cell. The reader does not take this as a class that a case could turn on.
+
+From 1 November 2026:
+
+- any other applicant: five years as a permanent resident; `permanent-residence`;
+- spouse, mother or father of a Cuban by birth: two years; `spouse-or-parent`;
+- registered partner of a Cuban by birth: two years; `registered-partner`;
+- a minor adopted abroad: left to a person, the two years being the parents'; `adopted-minor`;
+- a minor child of a naturalised citizen: left to a person; `minor-child`;
+- a case of article 40: no written period; `president-decides`.
+
+## Mutants
+
+`owl review --mutants` found 23 places to change and tried 8. A case noticed each.
+
+## After reading the encoding
+
+Two points for a maintainer to judge. Neither is recorded as a fault, since the cell picks no
+reading and says why.
+
+- The child of a naturalised parent is left as a gap. Article 8 g) of the Decreto 358 asks no
+  period, and article 16, as first published, asked only that the applicant live habitually in
+  Cuba. SOURCES.md says that the change of 1944 that the mirror lacks is to item 4 of article 16,
+  on the birth certificate. On that, `noRule` could be argued, as the cell answers the other
+  classes that the decree gives no period.
+- The women married before 10 October 1940 are left as a gap, on the ground that no list of
+  changes settles that the provision was still in force. The same limit of search holds for
+  article 8, which the cell applies.
+
+## Not checked
+
+- The quotes were compared with the mirror's text, not with the Gazette's files or the scans of
+  the Decreto 358.
+- The cell's searches were not run again in full.
+- The two articles that the cell's notes quote on the Decreto 358 were not read.
+- The Decreto 1815/1944, the Ley 51 of 1985 and rules below the law are not in the mirror.
