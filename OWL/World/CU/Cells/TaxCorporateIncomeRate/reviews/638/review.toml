@@ -1,0 +1,678 @@
+# Review 638 of Cuba's corporate income tax rate cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:tax.corporate-income-rate"
+assignment = 638
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "167eb252f3652ea2cc3172446292bd75a4b24a73"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-6"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-70"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-73"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-97"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-98"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-101"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-105"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-106"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-108"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-109"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-111"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/anexo-1"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-369"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-371"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-372"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-segunda"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/articulo-52"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/articulo-53"
+version = "2013-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-61"
+version = "2014-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-36"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-43"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-44"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-transitoria-primera"
+version = "2014-06-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-74"
+version = "2015-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-80"
+version = "2016-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-82"
+version = "2017-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-80"
+version = "2018-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-81"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-82"
+version = "2019-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-82"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-83"
+version = "2020-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-73"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-74"
+version = "2021-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-73"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-74"
+version = "2022-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-71"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-72"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/disposicion-especial-tercera"
+version = "2023-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-71"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-72"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/disposicion-especial-tercera"
+version = "2024-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-69"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-70"
+version = "2025-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-53"
+version = "2026-01-01"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-54"
+version = "2026-01-01"
+language = "es"
+
+[[mismatches]]
+case = "r638_general_2014_not_fixed"
+statement = "r638_none { year := 2014, month := 1, day := 1 } (r638_co .ordinary) = true"
+date = "2014-01-01"
+facts = "{ kind := .ordinary, resources := false, exemptYears := false, unit := false, cane := false, tied := true }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Law 117 article 59 applies thirty-five per cent in general for 2014, and article 97 of Law 113 is only the ceiling. My search read only sentences that name the tax and missed it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-97"
+version = "2013-01-01"
+language = "es"
+
+[[mismatches]]
+case = "r638_general_2018_not_fixed"
+statement = "r638_none { year := 2018, month := 12, day := 31 } (r638_co .ordinary) = true"
+date = "2018-12-31"
+facts = "{ kind := .ordinary, resources := false, exemptYears := false, unit := false, cane := false, tied := true }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Law 125 article 79 applies thirty-five per cent in general for 2018. My search read only sentences that name the tax and missed it."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-97"
+version = "2013-01-01"
+language = "es"
+
+[[mismatches]]
+case = "r638_other_credit_coop_2015"
+statement = "r638_none { year := 2015, month := 1, day := 1 } (r638_co .otherCreditCoop) = true"
+date = "2015-01-01"
+facts = "{ kind := .otherCreditCoop, resources := false, exemptYears := false, unit := false, cane := false, tied := true }"
+expected = "true"
+answered = "false"
+ending = "withdrawn"
+reason = "Law 119 article 72 applies thirty-five per cent in general for 2015, which article 371 of Law 113 carries to this cooperative."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-97"
+version = "2013-01-01"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-6"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "It makes the budget law one of the sources of the tax; the cell rests the same point on the first final provision."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-70"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "It says on which income Cuban and foreign legal persons pay, and sets no rate; the cell quotes article 68 for who pays."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-105"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "It sends every legal person in agriculture to the special regime, which bears on private farm companies; the cell's notes take it up and no citation quotes it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-segunda"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "It lets the finance ministry grant exemptions and reductions, and sets no rate, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/articulo-44"
+version = "2014-06-28"
+found_by = "reviewer"
+why = "Wholly foreign companies pay by the legislation in force, which gives them the general answer, as the cell's notes say."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/disposicion-especial-tercera"
+version = "2024-01-01"
+found_by = "reviewer"
+why = "It ends the exoneration of new small companies from 2024; the cell's notes quote it and no branch rests on it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/articulo-46"
+version = "2013-01-01"
+found_by = "author"
+why = "It applies the taxes of Law 113 in 2013 and sets no rate of its own."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/disposicion-especial-segunda"
+version = "2013-01-01"
+found_by = "author"
+why = "It keeps the special regime of Law 77 for 2013, which bears on companies with benefits of the earlier law."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-68"
+version = "2013-01-01"
+found_by = "author"
+why = "It sets up the tax on legal persons and gives no rate."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-100"
+version = "2013-01-01"
+found_by = "author"
+why = "It has those in a special regime apply that regime's rate."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-110"
+version = "2013-01-01"
+found_by = "author"
+why = "It gives the base of the tax on gross income, beside articles 109 and 111 that my list holds."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-366"
+version = "2013-01-01"
+found_by = "author"
+why = "It says which farm producers are in the special regime, beside articles 369 to 372 that my list holds in part."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-370"
+version = "2013-01-01"
+found_by = "author"
+why = "It gives how the total tax of a cooperative is reckoned from the amount per member."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-primera"
+version = "2013-01-01"
+found_by = "author"
+why = "It lets only the budget law of the year change the rates, which bears on every year from 2027."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-septima"
+version = "2013-01-01"
+found_by = "author"
+why = "It dates the law's start, the cell's first day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex20-ley-118/disposicion-final-tercera"
+version = "2014-06-28"
+found_by = "author"
+why = "It dates the start of Law 118 and names no day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-52"
+version = "2014-01-01"
+found_by = "author"
+why = "It applies the taxes of Law 113 in 2014 and sets no rate of its own."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-59"
+version = "2014-01-01"
+found_by = "author"
+why = "It sets the general rate of 35 per cent for 2014, which my search missed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-60"
+version = "2014-01-01"
+found_by = "author"
+why = "It has cooperatives outside farming pay by Law 113."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-64"
+version = "2015-01-01"
+found_by = "author"
+why = "It applies the taxes of Law 113 in 2015 and sets no rate of its own."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-72"
+version = "2015-01-01"
+found_by = "author"
+why = "It sets the general rate of 35 per cent for 2015, which my search missed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-73"
+version = "2015-01-01"
+found_by = "author"
+why = "It has cooperatives outside farming pay by Law 113."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/articulo-76"
+version = "2015-01-01"
+found_by = "author"
+why = "It has farm cooperatives pay by Law 113 on the income of 2015."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-71"
+version = "2016-01-01"
+found_by = "author"
+why = "It applies the taxes of Law 113 in 2016 and sets no rate of its own."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-78"
+version = "2016-01-01"
+found_by = "author"
+why = "It sets the general rate of 35 per cent for 2016, which my search missed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-79"
+version = "2016-01-01"
+found_by = "author"
+why = "It has cooperatives outside farming pay by Law 113."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/articulo-82"
+version = "2016-01-01"
+found_by = "author"
+why = "It has farm cooperatives pay on the income of 2016."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-75"
+version = "2017-01-01"
+found_by = "author"
+why = "It applies the taxes of Law 113 in 2017 and sets no rate of its own."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-81"
+version = "2017-01-01"
+found_by = "author"
+why = "It sets the general rate of 35 per cent for 2017, which my search missed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/articulo-84"
+version = "2017-01-01"
+found_by = "author"
+why = "It has farm cooperatives pay on the income of 2017."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-79"
+version = "2018-01-01"
+found_by = "author"
+why = "It sets the general rate of 35 per cent for 2018, which my search missed."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/articulo-82"
+version = "2018-01-01"
+found_by = "author"
+why = "It has farm and credit cooperatives pay by Law 113 on the income of 2018."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/disposicion-final-segunda"
+version = "2018-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2018."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/articulo-84"
+version = "2019-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2019."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/disposicion-final-segunda"
+version = "2019-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2019."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/articulo-85"
+version = "2020-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2020."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/disposicion-final-septima"
+version = "2020-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2020."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-76"
+version = "2021-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2021."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/disposicion-final-septima"
+version = "2021-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2021."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-76"
+version = "2022-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2022."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/disposicion-final-octava"
+version = "2022-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2022."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-74"
+version = "2023-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2023."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/disposicion-final-septima"
+version = "2023-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2023."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-74"
+version = "2024-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2023."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/disposicion-final-septima"
+version = "2024-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2024."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-72"
+version = "2025-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2024."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/disposicion-final-septima"
+version = "2025-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2025."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-56"
+version = "2026-01-01"
+found_by = "author"
+why = "It has the cooperatives not exonerated pay by Law 113 on the income of 2025."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/disposicion-final-sexta"
+version = "2026-01-01"
+found_by = "author"
+why = "It keeps the law to the year 2026."
