@@ -22,11 +22,15 @@ inductive Person where
   | primeMinister
   /-- A lay judge: «juez lego». -/
   | layJudge
-  /-- A professional judge elected as a «suplente no permanente», under the Ley No. 82 of 1997. -/
+  /-- A professional judge elected as a «suplente no permanente», under the Ley No. 70 of 1990 or
+  the Ley No. 82 of 1997. -/
   | substituteJudge
-  /-- Until 31 December 1997, the president of the Tribunal Supremo Popular, whom the Reglamento of
-  the National Assembly of 1996 names. -/
+  /-- From 27 December 1996 to 31 December 1997, the president of the Tribunal Supremo Popular, whom
+  the Reglamento of the National Assembly of 1996 names. -/
   | courtHead
+  /-- A judge of the courts from before the Ley No. 4 of 1977, which went on until the judges
+  elected under that law took office. -/
+  | earlierCourt
   deriving DecidableEq, Repr
 
 /-- What this jurisdiction's rule turns on, beyond the standard question. -/
