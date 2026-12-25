@@ -11,7 +11,6 @@ commit = "09b965606fc35e6397cdc57f6a22281ab092f4b4"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -626,3 +625,227 @@ jurisdiction = "CU"
 provision = "goc-2025-594-o99/articulo-67"
 version = "2026-01-01"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-136"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "How rates are expressed; it states none. The cell's notes list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-153"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "Exempts raw materials and exports, which the question's standard sale leaves out. The cell's notes list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-160"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "The budget law updates the rates each year; no branch needs it, since the first final provision is cited for that."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-especial-tercera"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "Exempts a new self-employed worker's first months, an exemption the question leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-segunda"
+version = "2013-01-01"
+found_by = "reviewer"
+why = "The minister's power to grant exemptions and reductions; it sets no rate itself."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-783-ex68/articulo-1"
+version = "2021-01-01"
+found_by = "reviewer"
+why = "The article that gives articles 133, 138, 149 and 150 their wordings, which the cell cites as worded."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-783-ex68/disposicion-final-primera"
+version = "2021-01-01"
+found_by = "reviewer"
+why = "Repeals articles 137, 139 and 151; the cell's notes say so and its versions from 2021 cite none of them."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/articulo-85"
+version = "2021-01-01"
+found_by = "reviewer"
+why = "Exonerations of particular goods and services, which the question's standard sale leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/articulo-86"
+version = "2022-01-01"
+found_by = "reviewer"
+why = "Exonerations of particular goods and services, which the question's standard sale leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/articulo-85"
+version = "2023-01-01"
+found_by = "reviewer"
+why = "Exonerations of particular goods and services, which the question's standard sale leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/articulo-84"
+version = "2024-01-01"
+found_by = "reviewer"
+why = "Exonerations of particular goods and services, which the question's standard sale leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/articulo-83"
+version = "2025-01-01"
+found_by = "reviewer"
+why = "Exonerations of particular goods and services, which the question's standard sale leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/articulo-67"
+version = "2026-01-01"
+found_by = "reviewer"
+why = "Exonerations of particular goods and services, which the question's standard sale leaves out."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-135"
+version = "2013-01-01"
+found_by = "author"
+why = "The base of the tax on sales, which the rate is a share of."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-148"
+version = "2013-01-01"
+found_by = "author"
+why = "The base of the tax on services."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/articulo-60"
+version = "2021-09-18"
+found_by = "author"
+why = "The later wording of the simplified regime's article; I listed the first."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-primera"
+version = "2013-01-01"
+found_by = "author"
+why = "Only the budget law of the year changes the rates."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-o53-ley-113/disposicion-final-septima"
+version = "2013-01-01"
+found_by = "author"
+why = "The day the law enters into force, the cell's first day."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2012-ex56-ley-114/disposicion-final-segunda"
+version = "2013-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2014-ex5-ley-117/articulo-1"
+version = "2014-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2015-ex1-ley-119/disposicion-final-tercera"
+version = "2015-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-18-ex1/disposicion-final-tercera"
+version = "2016-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2016-1058-ex47/disposicion-final-tercera"
+version = "2017-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2017-901-o48/disposicion-final-segunda"
+version = "2018-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-01-ex1/disposicion-final-segunda"
+version = "2019-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-15-ex4/disposicion-final-septima"
+version = "2020-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2021-09-ex2/disposicion-final-septima"
+version = "2021-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-14-ex1/disposicion-final-octava"
+version = "2022-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2022-1172-ex88/disposicion-final-septima"
+version = "2023-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2023-1056-o126/disposicion-final-septima"
+version = "2024-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2024-713-o127/disposicion-final-septima"
+version = "2025-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2025-594-o99/disposicion-final-sexta"
+version = "2026-01-01"
+found_by = "author"
+why = "Dates the budget law of the year, which its branches rest on."
