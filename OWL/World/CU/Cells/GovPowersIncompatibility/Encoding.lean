@@ -15,16 +15,44 @@ the Ley 189 repealed article 63.1. The mirror holds no wording of article 63 fro
 judge's seat in the Assembly is a gap, and a judge's place in the Government is left to a person.
 
 A lay judge is under no ban in any text read. Before 1998 the judges' part waits for the Ley No. 70
-of 1990, but for the president of the Tribunal Supremo Popular, whom the rules of the Assembly name
-among those who may be deputies. Before 10 April 2019 the part of the President of the two councils
-waits for the Constitution of 1976. The mirror holds neither of those two laws. Those who stayed in
-both offices after that day, until the bodies of the new Constitution took their place, are left to
-a person, with the same gap.
+of 1990, which the mirror does not hold, but for the president of the Tribunal Supremo Popular, whom
+the rules of the Assembly name among those who may be deputies.
+
+The Constitution of 1976, as reformed in 1992, has the president of the Consejo de Estado elected
+from among the deputies, and makes that person president of the Consejo de Ministros too. No text
+says whether the seat has to be kept while in office, so that point is left to a person. It is left
+to a person too for those who stayed in both offices after 10 April 2019, until the bodies of the
+new Constitution took their place.
 -/
 
 namespace OWL.World.CU.Cells.GovPowersIncompatibility
 
 open OWL OWL.Topics.Gov.Powers.Incompatibility.V1
+
+/-- Constitution of 1976, article 74 of the print since 1992, `articulo-72` in the mirror: the
+Consejo de Estado and its President are elected from among the deputies. -/
+def e74 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72", version := "1992-07-13"
+    language := "es"
+    quote := "La Asamblea Nacional del Poder Popular elige, de entre sus diputados, al Consejo de \
+      Estado, integrado por un Presidente, un Primer Vicepresidente, cinco Vicepresidentes, un \
+      Secretario y veintitrés miembros más." }
+
+/-- Constitution of 1976, article 74 of the print since 1992: the President of the Consejo de Estado
+is the head of Government. -/
+def e74head : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72", version := "1992-07-13"
+    language := "es"
+    quote := "El Presidente del Consejo de Estado es jefe de Estado y jefe de Gobierno." }
+
+/-- Constitution of 1976, article 96 of the print since 1992, `articulo-94` in the mirror: the head
+of Government is the President of the Consejo de Ministros. -/
+def e96 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-94", version := "1992-07-13"
+    language := "es"
+    quote := "El Consejo de Ministros está integrado por el Jefe de Estado y de Gobierno, que es \
+      su Presidente, el Primer Vicepresidente, los Vicepresidentes, los Ministros, el Secretario \
+      y los demás miembros que determine la ley." }
 
 /-- Ley No. 72/1992, article 143: the President and the First Vice President of the Consejo de
 Estado are chosen among the deputies. -/
@@ -189,21 +217,18 @@ def w5 : Cite :=
     quote := "el Apartado 1 del artículo 63 de la Ley 140 “De los tribunales de justicia”, de 28 \
       de octubre de 2021" }
 
-/-- The Constitution of 1976, which the mirror does not hold. -/
-def constitution1976 : Blocker :=
-  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, \
-    which the first final provision of the Constitution repeals, so far as it was in force from 27 \
-    December 1996 to 9 April 2019, and which the text mirror does not hold: whether it says that \
-    the President and the First Vice President of the Consejo de Estado hold the same offices in \
-    the Consejo de Ministros, and whether each has to be a deputy while in office"
-
-/-- The Constitution of 1976, under which the holders of both offices in April 2019 had taken them.
--/
-def elected1976 : Blocker :=
-  .gap "the Constitution of 24 February 1976, as drafted by the reforms of 1978, 1992 and 2002, in \
-    force until 9 April 2019, under which those who still held both offices from 10 April 2019 had \
-    taken them, and which the text mirror does not hold: whether each had to be a deputy to take \
-    the offices, and to keep them"
+/-- Whether the holder of an office in both councils has to stay a deputy, until 9 April 2019. -/
+def kept : Blocker :=
+  .human e74 "elige, de entre sus diputados, al Consejo de Estado"
+    "Whether a member of the Government whose office is also one of the Consejo de Estado has to \
+    be a deputy while in office. The article, number 74 in the print since 1992, has them elected \
+    from among the deputies, and so has article 10 f) of the Ley No. 72. On one reading they have \
+    to keep the seat: the Consejo de Estado is made up of deputies and is the organ of the \
+    Assembly that represents it between sessions, by article 89 of that print. On the other the \
+    seat is asked for at the election only, and they may be deputies or not after it: no text \
+    held says that one of them who stops being a deputy loses the office. From 23 September 1999 \
+    article 50 of the Ley No. 89, which its articles 54 and 56 apply to the Consejo de Estado, \
+    has the Assembly take up the removal of the seat apart from the removal from the office."
 
 /-- The law on the courts before the Ley No. 82, which the mirror does not hold. -/
 def law70 : Blocker :=
@@ -224,38 +249,45 @@ def article63 : Blocker :=
 def held : Blocker :=
   .human c107 "elige, de entre sus diputados, al Consejo de Estado"
     "Whether the President or the First Vice President of both councils, while still in office \
-    after 10 April 2019, had to be a deputy. On one reading each had to be: the members of the \
-    Consejo de Estado come from among the deputies, by this article and by the electoral laws, \
-    article 10 f) of the Ley No. 72 and then article 11 e) of the Ley No. 127. On the other the \
-    article is about the council that the second transitional provision has the Assembly elect, no \
-    text says what those kept in the old offices had to be, and each might be a deputy as any \
-    member of the Consejo de Ministros."
+    after 10 April 2019, had to be a deputy. They had been elected from among the deputies, by \
+    article 74 of the Constitution of 1976. On one reading each had to keep the seat: the members \
+    of the Consejo de Estado come from among the deputies, by that article, by this one and by \
+    the electoral laws, article 10 f) of the Ley No. 72 and then article 11 e) of the Ley No. \
+    127. On the other those texts ask for the seat at the election only, and this one is about \
+    the council that the second transitional provision has the Assembly elect: no text says what \
+    those kept in the old offices had to be, or that one who stopped being a deputy lost the \
+    office, and each might be a deputy as any member of the Consejo de Ministros."
 
 /-- What a substitute judge may hold between the periods of service. -/
 def sittings : Blocker :=
   .human j62substitute "recesan en esas actividades durante el período en que desempeñan de manera \
     efectiva las funciones judiciales"
-    "Whether a professional judge who is a non-permanent substitute may be a member of the Consejo \
-    de Ministros. On one reading the judge may, and only pauses that work while serving as a \
-    judge: the ban of the same article runs during the effective exercise of the functions, and \
-    the sentence lets a substitute keep a post elsewhere. On the other the judge may not: the \
-    sentence keeps only the tie with the body the substitute comes from, and the ban on posts with \
-    authority covers every professional judge."
+    "Whether a professional judge who is a non-permanent substitute may be a member of the \
+    Consejo de Ministros. On one reading the judge may, and only pauses that work while serving \
+    as a judge: the ban of the same article runs during the effective exercise of the functions, \
+    and the sentence lets a substitute keep a post elsewhere. From 15 April 2000 article 13 of \
+    the Decreto-Ley No. 196, and from 17 June 2021 article 59 of the Decreto Presidencial 280, \
+    also ask for the express leave of the body that designated the minister, if the work as a \
+    judge is a paid post of its own. On the other the judge may not: the sentence keeps only the \
+    tie with the body the substitute comes from, and the ban on posts with authority covers every \
+    professional judge."
 
 /-- Whether a judge may join the Government since the ban was repealed. -/
 def leave : Blocker :=
   .human w58 "requieren la autorización expresa del presidente del Tribunal Supremo Popular"
     "Whether a magistrate or professional judge may be a member of the Consejo de Ministros. The \
-    Ley 189 repeals the ban on posts with authority or an executive function, and asks for express \
-    leave for any other paid post. On one reading a judge may hold both offices with that leave, \
-    which the text leaves to the president of the Tribunal Supremo Popular and for which it sets \
-    no standard. On the other a judge who becomes a minister loses the first office, since article \
-    90.1 e) of the Ley 140 ends the functions of a judge who passes for good to other functions."
+    Ley 189 repeals the ban on posts with authority or an executive function, and asks for \
+    express leave for any other paid post. On one reading a judge may hold both offices with that \
+    leave, which the text leaves to the president of the Tribunal Supremo Popular and for which \
+    it sets no standard, and with that of the body that designated the minister, which article \
+    58.2 of the same law and article 59.2 of the Decreto Presidencial 280 ask of directors. On \
+    the other a judge who becomes a minister loses the first office, since article 90.1 e) of the \
+    Ley 140 ends the functions of a judge who passes for good to other functions."
 
 /-- Where the law was searched for a rule on a lay judge, and for what. Declared with `abbrev`, so
 that the proofs that an answer rests on something see through the name to the list. -/
 abbrev searches : List String :=
-  ["text mirror, CU at 4946b5e, all 57 norms, every provision and wording: incompatib, simultáne, \
+  ["text mirror, CU at 1ce210c, all 102 norms, every provision and wording: incompatib, simultáne, \
     otro cargo, otros cargos, otro empleo, más de un cargo, dos cargos, doble condición, cargo \
     ejecutivo, cargos administrativos, cargo profesional, pluriempleo, juez, jueces, juez lego, \
     jueces legos, magistrad, diputad, ministr, Primer Ministro, miembros del Consejo de Ministros, \
@@ -266,14 +298,14 @@ def bothCouncils1996 : Exception Local Answer :=
   { name := "both-councils"
     summary := "A member of the Government whose office is also one of the Consejo de Estado: the \
       President of both councils."
-    basis := [e143, d124]
+    basis := [e74, e74head, e96, e143, d124]
     applies := fun _ l => l.person == .bothCouncils
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1976]
+        { ministerInLegislature := .undetermined [kept]
           judgeInLegislature := .undetermined [law70]
           judgeInGovernment := .undetermined [law70] }
-        [e143, d124] }
+        [e74, e74head, e96, e143, d124] }
 
 /-- The president of the Tribunal Supremo Popular, before the Ley No. 82. -/
 def president1996 : Exception Local Answer :=
@@ -310,14 +342,14 @@ def bothCouncils1998 : Exception Local Answer :=
   { name := "both-councils"
     summary := "A member of the Government whose office is also one of the Consejo de Estado: the \
       President of both councils."
-    basis := [j62two, j62one, e143, d124]
+    basis := [j62two, j62one, e74, e74head, e96, e143, d124]
     applies := fun _ l => l.person == .bothCouncils
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1976]
+        { ministerInLegislature := .undetermined [kept]
           judgeInLegislature := .determined .allowed [j62two]
           judgeInGovernment := .determined .barred [j62one] }
-        [j62two, j62one, e143, d124] }
+        [j62two, j62one, e74, e74head, e96, e143, d124] }
 
 /-- A lay judge, under the Ley No. 82 and the Reglamento of 1996. -/
 def lay1998 : Exception Local Answer :=
@@ -370,14 +402,14 @@ def bothCouncils2010 : Exception Local Answer :=
   { name := "both-councils"
     summary := "A member of the Government whose office is also one of the Consejo de Estado: the \
       President or the First Vice President of both councils."
-    basis := [j62two, j62one, m3, e143, m4]
+    basis := [j62two, j62one, m3, e74, e74head, e96, e143, m4]
     applies := fun _ l => l.person == .bothCouncils
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1976]
+        { ministerInLegislature := .undetermined [kept]
           judgeInLegislature := .determined .allowed [j62two]
           judgeInGovernment := .determined .barred [j62one, m3] }
-        [j62two, j62one, m3, e143, m4] }
+        [j62two, j62one, m3, e74, e74head, e96, e143, m4] }
 
 /-- Under the Decreto-Ley No. 272, until the Constitution of 2019. -/
 def under272 : Rule Local Answer :=
@@ -417,14 +449,14 @@ def bothCouncils2019 : Exception Local Answer :=
     summary := "A member of the Government who still holds an office that is also one of the \
       Consejo de Estado, until the bodies of the Constitution of 2019 take their place: the \
       President or the First Vice President of both councils."
-    basis := [j62two, j62one, c133, c107, c2, d124, m4]
+    basis := [j62two, j62one, c133, c107, c2, e74, d124, m4]
     applies := fun _ l => l.person == .bothCouncils
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [held, elected1976]
+        { ministerInLegislature := .undetermined [held]
           judgeInLegislature := .determined .allowed [j62two]
           judgeInGovernment := .determined .barred [j62one, c133] }
-        [j62two, j62one, c133, c107, c2, d124, m4] }
+        [j62two, j62one, c133, c107, c2, e74, d124, m4] }
 
 /-- From the Constitution of 2019 until the Ley No. 131. -/
 def since2019 : Rule Local Answer :=
