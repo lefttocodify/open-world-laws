@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:civic.citizenship.naturalisation",
-  "level": "L2",
-  "revision": 1,
-  "texts_commit": "99c5e1ad62969368fd1937a6aa279d5df4532f3d",
-  "last_checked": "2026-12-25T00:01:40Z",
+  "level": "L1",
+  "revision": 2,
+  "texts_commit": "1ce210c26b544b0ff2639213c1130153c4553120",
+  "last_checked": "2026-12-25T06:49:39Z",
   "review_due": null,
   "revisions": [
     {
@@ -15,6 +15,159 @@
       "level": "L2",
       "correction": null,
       "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-35",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/articulo-306",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/disposicion-final-trigesimosexta",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-36",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-37",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-38",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-40",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
+    },
+    {
+      "revision": 2,
+      "commit": "54d68b4d16bbc0d997a14b73b5d7e0cbce70deff",
+      "merged_at": "2026-12-25T06:49:39Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "The answers change on these days, because the mirror now holds the Decreto 358/1944 and the Constitution of 1976:\n\n- **From 13 July 1992 to 9 April 2019** the cell gave no answer, as those days were outside it. **From 10 April 2019 to 31 October 2026** it was undetermined. On all these days naturalisation now asks five years of continuous residence.\n- **On the same days** the husband or wife of a Cuban needs two years after the wedding. No written period applies to one with a child of that marriage, nor to one whose case an organ of the State decides.\n- **On the same days** two classes stay without an answer, each for want of a text: the child of a naturalised parent, and a foreign woman married to a Cuban before 10 October 1940.\n- **From 27 September 2022 to 31 October 2026** the period of a registered partner is left to a person. Before that it is five years.\n\nNothing changes from 1 November 2026.",
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1944-na112-decreto-358/articulo-10",
+          "version": "1944-03-03",
+          "language": "es",
+          "publisher": "University of Florida, George A. Smathers Libraries",
+          "tier": "secondary",
+          "fetched_at": "2026-12-25T03:46:59Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1944-na112-decreto-358/articulo-8",
+          "version": "1961-01-23",
+          "language": "es",
+          "publisher": "University of Florida, George A. Smathers Libraries",
+          "tier": "secondary",
+          "fetched_at": "2026-12-25T03:10:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1944-na112-decreto-358/disposicion-transitoria-y-final-primera",
+          "version": "1944-03-03",
+          "language": "es",
+          "publisher": "University of Florida, George A. Smathers Libraries",
+          "tier": "secondary",
+          "fetched_at": "2026-12-25T03:47:32Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1976-es2-constitucion-p3/articulo-30",
+          "version": "1992-07-13",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-27T14:55:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
         {
           "jurisdiction": "CU",
           "provision": "goc-2019-406-ex5/articulo-35",
@@ -133,6 +286,19 @@
       "commit": "8de1aacb6eec0540eb618072f10efa973b4835e9",
       "agent": "Claude Code",
       "model": "Claude Sonnet 5.6",
+      "date": "2026-12-25",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 2,
+      "commit": "54d68b4d16bbc0d997a14b73b5d7e0cbce70deff",
+      "agent": null,
+      "model": "Claude Opus 5.6",
       "date": "2026-12-25",
       "withdrawn": null
     }
