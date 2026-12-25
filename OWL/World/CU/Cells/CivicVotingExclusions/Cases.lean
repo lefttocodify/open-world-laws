@@ -25,8 +25,9 @@ theorem the_vote_is_qualified_from_10_april_2019 :
 
 /-- Until 12 July 2019 everyone sentenced to imprisonment is left out, in prison or out of it, since
 the Penal Code of 1987 joins the loss of the vote to the sentence. Whether a sentence in its place
-does the same is left open, and so is who lives abroad and is still a permanent resident. -/
-theorem seven_groups_until_12_july_2019 :
+does the same is left open. Whoever has emigrated is left out, and whether any other citizen abroad
+is still a permanent resident is for a person to say. -/
+theorem eight_groups_until_12_july_2019 :
     (cell.standard { year := 2019, month := 7, day := 12 }).1 = "citizens-over-sixteen" ∧
     (cell.standard { year := 2019, month := 7, day := 12 }).2.value?.map (·.effective.value?) =
       some (some
@@ -42,14 +43,27 @@ theorem seven_groups_until_12_july_2019 :
              { group := .convicted,
                condition := .determined .byCourt [c205b, l7ch, k37loss, k37extend] },
              { group := .underGuardianship, condition := .determined .all [c205a, l7a] },
-             { group := .abroad, condition := .undetermined [migration] },
+             { group := .other "los ciudadanos cubanos emigrados",
+               condition := .determined .all [c205c, l6b, l6r, m9out, d48, r7, v28] },
+             { group := .abroad, condition := .undetermined [permanent] },
              { group := .other "los que no cumplan con los requisitos de residencia en el país \
                  previstos en la ley",
                condition := .determined .all [c205c, l6b] }] }) := by
   and_intros <;> rfl
 
-/-- From 13 July 2019, under the electoral law of 2019 and the Penal Code of 1987, the groups are
-the same, with the residence told by article 9.2 of the new law. -/
+/-- What is left open for the standard citizen until 12 July 2019 is three points, each for a
+person, and the last is the permanent residence of a citizen abroad. -/
+theorem three_points_are_open_until_12_july_2019 :
+    (cell.standard { year := 2019, month := 4, day := 10 }).2.value?.map blockersOf =
+      some [disqualified, replaced, permanent] ∧
+    (cell.standard { year := 2019, month := 7, day := 12 }).2.value?.map blockersOf =
+      some [disqualified, replaced, permanent] ∧
+    (cell.standard { year := 2019, month := 7, day := 13 }).2.value?.map blockersOf =
+      some [replaced, residence] := by
+  and_intros <;> rfl
+
+/-- From 13 July 2019, under the electoral law of 2019 and the Penal Code of 1987, the residence is
+told by article 9.2 of the new law, and the emigrated are no longer a group of their own. -/
 theorem seven_groups_from_13_july_2019 :
     (cell.standard { year := 2019, month := 7, day := 13 }).1 = "citizens-over-sixteen" ∧
     (cell.standard { year := 2019, month := 7, day := 13 }).2.value?.map (·.headline) =
@@ -193,7 +207,9 @@ theorem the_code_of_1979_takes_the_vote_until_12_july_2019 :
              { group := .convicted,
                condition := .determined .byCourt [c205b, l7ch, k3, q37loss, q37extend] },
              { group := .underGuardianship, condition := .determined .all [c205a, l7a] },
-             { group := .abroad, condition := .undetermined [migration] },
+             { group := .other "los ciudadanos cubanos emigrados",
+               condition := .determined .all [c205c, l6b, l6r, m9out, d48, r7, v28] },
+             { group := .abroad, condition := .undetermined [permanent] },
              { group := .other "los que no cumplan con los requisitos de residencia en el país \
                  previstos en la ley",
                condition := .determined .all [c205c, l6b] }] }) := by

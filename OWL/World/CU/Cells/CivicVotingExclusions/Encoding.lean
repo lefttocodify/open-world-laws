@@ -28,9 +28,11 @@ it, so that class is a gap in every version.
 
 A citizen without two years of effective residence before the election has no vote. Whether a
 citizen who lives abroad still has that residence turns on presence or on acts that show a will to
-stay, so it is left to a person. Until 12 July 2019 the law asks for permanent residence instead.
-The Ley No. 1312 of 1976, on migration, does not say when a citizen abroad keeps it, and its
-regulation is not in the mirror.
+stay, so it is left to a person. Until 12 July 2019 the law asks for permanent residence instead,
+and does not say what that is. A citizen who has emigrated, as the Ley No. 1312 of 1976 on migration
+defines it, is without it on every reading, so the cell lists them as a group of their own. For the
+other citizens abroad the law on migration and its regulation, the Decreto No. 26 of 1978, do not
+settle the point, and it is left to a person.
 -/
 
 namespace OWL.World.CU.Cells.CivicVotingExclusions
@@ -72,6 +74,13 @@ def l6b : Cite :=
     language := "es"
     quote := "ser residente permanente en el país por un período no menor de dos (2) años antes de \
       las elecciones" }
+
+/-- Ley 72/1992, article 6 b): entry in the register of electors, at the place of the domicile. -/
+def l6r : Cite :=
+  { source := "CU", provision := "go-1992-ex9-ley-72/articulo-6", version := "1992-11-02"
+    language := "es"
+    quote := "estar inscripto en el Registro de Electores del Municipio y en la relación \
+      correspondiente a la circunscripción electoral del lugar donde tiene fijado su domicilio" }
 
 /-- Ley 72/1992, article 7 a): those a court has declared without mental capacity. -/
 def l7a : Cite :=
@@ -311,6 +320,58 @@ def m9 : Cite :=
       nacional que requieren viajar al extranjero por asuntos particulares, a los autorizados a \
       residir en el exterior y a los emigrados." }
 
+/-- Ley 1312/1976, article 9.2: when a citizen has emigrated. -/
+def m9out : Cite :=
+  { source := "CU", provision := "go-1976-o19-ley-1312/articulo-9", version := "2013-01-14"
+    language := "es"
+    quote := "Se considera que un ciudadano cubano ha emigrado, cuando viaja al exterior por \
+      asuntos particulares y permanece de forma ininterrumpida por un término superior a los 24 \
+      meses sin la autorización correspondiente, así como cuando se domicilia en el exterior sin \
+      cumplir las regulaciones migratorias vigentes." }
+
+/-- Decreto 26/1978, article 40 a) and b): a longer stay abroad, and residence abroad. -/
+def d40 : Cite :=
+  { source := "CU", provision := "go-1978-o25-decreto-26/articulo-40", version := "2015-08-27"
+    language := "es"
+    quote := "a) Extender la permanencia en el exterior por un tiempo superior a 24 meses, cuando \
+      por causas justificadas se ven imposibilitados de regresar al país en ese término. b) \
+      Residencia en el Exterior, cuando requieren residir fuera del país de forma indefinida por \
+      mantener una unión matrimonial, formalizada o no, con ciudadanos extranjeros o por otras \
+      situaciones familiares y humanitarias excepcionales." }
+
+/-- Decreto 26/1978, article 47: the visits to Cuba of the emigrated and of those with residence
+abroad. -/
+def d47 : Cite :=
+  { source := "CU", provision := "go-1978-o25-decreto-26/articulo-47", version := "2013-01-14"
+    language := "es"
+    quote := "Los ciudadanos cubanos emigrados pueden permanecer hasta 90 días en sus visitas a \
+      Cuba. 2. Los ciudadanos cubanos con residencia en el exterior pueden permanecer hasta 180 \
+      días en sus visitas a Cuba." }
+
+/-- Decreto 26/1978, article 48.1: the emigrated ask to establish their residence in the country. -/
+def d48 : Cite :=
+  { source := "CU", provision := "go-1978-o25-decreto-26/articulo-48", version := "2013-01-14"
+    language := "es"
+    quote := "Los ciudadanos cubanos emigrados que pretenden establecer su residencia en el \
+      territorio nacional lo solicitan ante las representaciones diplomáticas o consulares" }
+
+/-- Decreto-Ley 248/2007, article 7: whose domicile the register of addresses holds. Its article 16
+has the register of electors brought up to date from it. -/
+def r7 : Cite :=
+  { source := "CU", provision := "go-2007-ex32-decreto-ley-248/articulo-7", version := "2007-07-02"
+    language := "es"
+    quote := "el Registro de Direcciones contiene los datos relativos al domicilio, según el lugar \
+      de residencia, de: a) Los ciudadanos cubanos que residen en el territorio nacional; b) los \
+      ciudadanos cubanos que se encuentran eventualmente fuera del territorio nacional, en \
+      correspondencia con lo previsto en la legislación migratoria vigente;" }
+
+/-- Ley 59/1987, article 28.3: the domicile of a person is the one in the official register. -/
+def v28 : Cite :=
+  { source := "CU", provision := "go-1987-ex9-ley-59/articulo-28", version := "1988-04-12"
+    language := "es"
+    quote := "El domicilio de las personas naturales es el que como tal consta en el registro \
+      oficial correspondiente." }
+
 /-- The penal law before the code of 1979, as it goes on being applied to an offence committed while
 it was in force, which the mirror does not hold. -/
 def code1936 : Blocker :=
@@ -320,16 +381,19 @@ def code1936 : Blocker :=
     a later law is more favourable, and which the text mirror does not hold: which of their \
     sentences took the vote"
 
-/-- The regulation of the migration law, in force until 31 October 2026, which the mirror does not
-hold. -/
-def migration : Blocker :=
-  .gap "the Decreto No. 26 of 19 July 1978, «Reglamento de la Ley de Migración», in force until 31 \
-    October 2026, which the text mirror does not hold: when a citizen who lives abroad is still a \
-    permanent resident of the country, as article 6 b) of the Ley No. 72 of 1992 asks. The law it \
-    regulates, the Ley No. 1312 of 1976, does not say so: its article 9 sets apart the citizens \
-    who reside in the national territory, those authorised to reside abroad and those who have \
-    emigrated, says nothing of permanent residence, and leaves to the regulation when a stay \
-    abroad of more than 24 months is authorised"
+/-- Until 12 July 2019, whether a citizen who lives abroad and has not emigrated is still a
+permanent resident of the country. -/
+def permanent : Blocker :=
+  .human l6b "ser residente permanente en el país"
+    "The Ley No. 72 of 1992 does not say when a citizen abroad is still a permanent resident, nor \
+    whether it follows the law on migration. That law and its regulation, the Decreto No. 26 of \
+    1978, use the name of permanent resident only for foreigners. If the electoral law follows \
+    them, a citizen abroad for up to 24 months, or for longer with an extension, has not emigrated \
+    and is still a resident. One who holds the residence abroad of article 40 b) is set apart \
+    from the residents of the national territory, but the decree also calls that residence a \
+    category of travel, and has only the emigrated ask to establish their residence again. If the \
+    words have a sense of their own, what counts is where the person has a lasting home, whatever \
+    their papers say."
 
 /-- Until 12 July 2019, whether article 205 b) covers those whom article 7 c) of the Ley No. 72
 leaves out. -/
@@ -371,32 +435,36 @@ def residence : Blocker :=
 /-- Where the law was searched for a provision that leaves the armed forces or the police out of
 the vote, and for what. -/
 abbrev forcesSearches : List String :=
-  ["text mirror, CU at 4ed072f, the 86 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 1ce210c, the 102 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: instituciones \
     armadas, institutos armados, Fuerzas Armadas, militar, policía, Ministerio del Interior"]
 
 /-- Where the law was searched for a provision that leaves naturalised citizens out of the vote,
 and for what. -/
 abbrev naturalisedSearches : List String :=
-  ["text mirror, CU at 4ed072f, the 86 norms, every provision and wording: naturaliza"]
+  ["text mirror, CU at 1ce210c, the 102 norms, every provision and wording: naturaliza"]
 
 /-- Where the law was searched for a provision that leaves ministers of religion out of the vote,
 and for what. -/
 abbrev clergySearches : List String :=
-  ["text mirror, CU at 4ed072f, the 86 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 1ce210c, the 102 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: religi, culto, \
     sacerdo, iglesia, clérig"]
 
 /-- Where the law was searched for a provision that leaves those who cannot read and write out of
 the vote, and for what. -/
 abbrev readSearches : List String :=
-  ["text mirror, CU at 4ed072f, the 86 norms, every provision and wording that has sufragio, \
+  ["text mirror, CU at 1ce210c, the 102 norms, every provision and wording that has sufragio, \
     elector, voto, votar, votación, elección, elegir, referendo or plebiscito: analfabet, \
     alfabetiz, leer, escribir, nivel de instrucción"]
 
 /-- The group of article 205 c), which the checklist does not name. -/
 def nonresident : Group :=
   .other "los que no cumplan con los requisitos de residencia en el país previstos en la ley"
+
+/-- The citizens who have emigrated, in the words of article 48.1 of the Decreto No. 26 of 1978. -/
+def emigrated : Group :=
+  .other "los ciudadanos cubanos emigrados"
 
 /-- The group of article 7 c) of the Ley No. 72, which the checklist does not name. -/
 def subsidiary : Group :=
@@ -507,7 +575,8 @@ def oldest1992 : Exception Local Answer :=
   { name := "code-of-1979"
     summary := "A citizen sentenced for an offence to which the Penal Code of 1979 still applies."
     basis :=
-      [c205, l6b, l7a, l7b, l7c, l7ch, k3, q28, q32, q33, q37loss, q37always, q37extend, m9]
+      [c205, l6b, l6r, l7a, l7b, l7c, l7ch, k3, q28, q32, q33, q37loss, q37always, q37extend, m9,
+        m9out, d40, d47, d48, r7, v28]
     applies := fun _ l => l.code == .of1979
     outcome := fun _ _ =>
       .determined
@@ -526,10 +595,15 @@ def oldest1992 : Exception Local Answer :=
                      condition :=
                        .determined .byCourt [c205b, l7ch, k3, q37loss, q37extend] },
                    { group := .underGuardianship, condition := .determined .all [c205a, l7a] },
-                   { group := .abroad, condition := .undetermined [migration] },
+                   { group := emigrated,
+                     condition :=
+                       .determined .all [c205c, l6b, l6r, m9out, d48, r7, v28] },
+                   { group := .abroad, condition := .undetermined [permanent] },
                    { group := nonresident, condition := .determined .all [c205c, l6b] }] }
-              [c205, l6b, l7a, l7b, l7c, l7ch, k3, q28, q32, q33, q37loss, q37always, q37extend] }
-        [c205, l6b, l7a, l7b, l7c, l7ch, k3, q28, q32, q33, q37loss, q37always, q37extend] }
+              [c205, l6b, l6r, l7a, l7b, l7c, l7ch, k3, q28, q32, q33, q37loss, q37always,
+                q37extend, m9out, d48, r7, v28] }
+        [c205, l6b, l6r, l7a, l7b, l7c, l7ch, k3, q28, q32, q33, q37loss, q37always, q37extend,
+          m9out, d48, r7, v28] }
 
 /-- Those sentenced for an offence to which the Código de Defensa Social of 1936 still applies,
 under the electoral law of 1992: whether their sentence takes the vote is for that code. -/
@@ -549,7 +623,9 @@ def fromConstitution : Rule Local Answer :=
       { name := "citizens-over-sixteen"
         summary := "Any citizen of voting age, under the Constitution, the electoral law of 1992 \
           and the Penal Code of 1987."
-        basis := [c205, l6b, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend, m9]
+        basis :=
+          [c205, l6b, l6r, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend, m9, m9out, d40,
+            d47, d48, r7, v28]
         outcome := fun _ _ =>
           .determined
             { headline := .determined .qualified [c205]
@@ -566,10 +642,15 @@ def fromConstitution : Rule Local Answer :=
                          condition := .determined .byCourt [c205b, l7ch, k37loss, k37extend] },
                        { group := .underGuardianship,
                          condition := .determined .all [c205a, l7a] },
-                       { group := .abroad, condition := .undetermined [migration] },
+                       { group := emigrated,
+                         condition :=
+                           .determined .all [c205c, l6b, l6r, m9out, d48, r7, v28] },
+                       { group := .abroad, condition := .undetermined [permanent] },
                        { group := nonresident, condition := .determined .all [c205c, l6b] }] }
-                  [c205, l6b, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend] }
-            [c205, l6b, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend] }
+                  [c205, l6b, l6r, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend, m9out,
+                    d48, r7, v28] }
+            [c205, l6b, l6r, l7a, l7b, l7c, l7ch, k32, k37loss, k37always, k37extend, m9out, d48,
+              r7, v28] }
     exceptions := [oldest1992, first1992] }
 
 /-- Those sentenced for an offence to which the Penal Code of 1979 still applies, under the
