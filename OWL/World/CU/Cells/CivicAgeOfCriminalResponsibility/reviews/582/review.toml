@@ -1,0 +1,82 @@
+# Review 582 of Cuba's age of criminal responsibility cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.age-of-criminal-responsibility"
+assignment = 582
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "2b27c30847ffeddcc97dfb31192d93f7ada7b49f"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+unmatched = []
+mismatches = []
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/articulo-16"
+version = "1997-08-25"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/articulo-17"
+version = "1988-04-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1987-es3-ley-62/disposicion-final-tercera"
+version = "1988-04-30"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-17"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/articulo-18"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/disposicion-final-primera"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2022-861-o93/disposicion-final-segunda"
+version = "2022-11-29"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-93"
+version = "2026-01-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-94"
+version = "2026-01-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-95"
+version = "2026-01-28"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2026-128-o11/articulo-170"
+version = "2026-01-28"
+language = "es"
