@@ -26,22 +26,38 @@ I found in the mirror no act that states the number of deputies of any legislatu
 
 ## Cases
 
-18 cases, written from the text and `Local.lean` alone, and type-checked against a stand-in cell
-before they were committed. No case states how long a deputy serves who was elected to a seat left
-vacant: the texts give the legislature five years and do not say it in words for that deputy.
+18 cases, written from the text and `Local.lean` alone, type-checked against a stand-in cell and
+committed before the cell's `Encoding.lean`, `Cases.lean` and `NOTES.md` were opened. All 18 hold.
+They cover the single chamber, the five years on each side of each version, that no number of
+seats is fixed, the IX Legislatura, an extended period and a seat filled later. No case states how
+long a deputy serves who was elected to a seat left vacant: the texts give the legislature five
+years and do not say it in words for that deputy. The mutation check changed eight of the 16
+places it found, and the cases caught all eight.
 
 ## Mismatches
 
-Not yet run against the cell.
+None.
 
 ## Citations
 
-Not yet read.
+The quotes of the cell's 28 citations are in their snapshots. I read them against the branches and
+found each to support what rests on it.
 
 ## Classes
 
-Not yet compared with the encoding.
+- A deputy in the ordinary case: five years, no number of seats, one chamber, by the general branch
+  `asamblea-nacional`.
+- The IX Legislatura: `ninth-legislature` from 13 July 2019, with the general answer before that.
+- An Assembly that has extended its period: `extended-period`, the term left to a person.
+- A deputy elected to a seat left unfilled or vacant: `vacant-seat`, the term left to a person, as
+  my own reading also left it open.
+- Deputies who are in more than one of these: the first branch that applies, with the blockers of
+  the others in its term.
+- No provision found gives any other deputy another term or the legislature another chamber.
 
 ## Not checked
 
-Not yet.
+The mirror does not hold the lists of the municipalities of ten provinces, their inhabitants, or
+Law 37 of 1982 on how a deputy leaves office. The texts of 1992 and 1996 are transcriptions of
+scans, which I did not compare with the page images. I did not compare the 2019 Constitution with
+the edition of November 2025, which the mirror does not hold.
