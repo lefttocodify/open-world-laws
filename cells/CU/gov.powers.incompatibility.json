@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:gov.powers.incompatibility",
-  "level": "L1",
+  "level": "L2",
   "revision": 4,
-  "texts_commit": "1ce210c26b544b0ff2639213c1130153c4553120",
-  "last_checked": "2026-12-25T07:28:22Z",
+  "texts_commit": "619b271da5fa56e9b8fbca73838b90fac8565a14",
+  "last_checked": "2026-12-25T09:47:43Z",
   "review_due": null,
   "revisions": [
     {
@@ -684,7 +684,7 @@
       "commit": "88a18ee85d148d77a5d0c3dfeeb23e0ebf6f66a5",
       "merged_at": "2026-12-25T07:28:22Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": "No determined answer changes, and no undetermined one becomes determined. For a lay judge, two answers go from `noRule` to undetermined:\n\n- whether the lay judge may be a member of the Government, from 1 January 1998 on: a point left to a person;\n- whether the lay judge may be a deputy, from 1 January 2022 on: a point left to a person, and from 25 September 2026 also a missing text, the wording of article 63 of the Ley 140 after the repeal.\n\nA lay judge's seat in the Assembly stays allowed from 1 January 1998 to 31 December 2021. The place of a non-permanent substitute judge in the Government stays undetermined from 1 January 1998 to 31 December 2021, and its question now names article 66 of the Ley No. 82.",
       "sources": [
         {
@@ -1043,6 +1043,19 @@
       "commit": "88a18ee85d148d77a5d0c3dfeeb23e0ebf6f66a5",
       "agent": null,
       "model": "Claude Opus 5.6",
+      "date": "2026-12-25",
+      "withdrawn": null
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 4,
+      "commit": "50033cf794210c9440c29f120c97ab728913f408",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
       "date": "2026-12-25",
       "withdrawn": null
     }
