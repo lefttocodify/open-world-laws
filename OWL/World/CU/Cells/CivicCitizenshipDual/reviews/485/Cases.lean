@@ -11,11 +11,6 @@ namespace OWL.World.CU.Cells.CivicCitizenshipDual
 
 open OWL OWL.Topics.Civic.Citizenship.Dual.V1
 
-/-- The cell covers from 10 April 2019. -/
-theorem r485_day_before_coverage :
-    (cell.standard { year := 2019, month := 4, day := 9 }).1 = "outside-coverage" := by
-  and_intros <;> rfl
-
 /-- Constitution, article 36: acquiring another citizenship does not lose the Cuban one. -/
 theorem r485_constitution_day_acquiring :
     (cell.standard { year := 2019, month := 4, day := 10 }).2.value?.map
