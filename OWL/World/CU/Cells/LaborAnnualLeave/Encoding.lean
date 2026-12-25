@@ -7,13 +7,19 @@ Both labour codes give a month of paid annual leave, of thirty calendar days, fo
 months of effective work: article 101 of Ley 116/2013 until 24 September 2026, and article 238 of
 Ley 189/2026 since. Who works less has leave in proportion. Until 24 September 2026 an employer
 who is a natural person had to guarantee seven days only. Who stays at work instead of the leave,
-by agreement, keeps a least rest of seven days, and of fifteen under Ley 189/2026. Other norms,
-which the text mirror does not hold, govern the two armed ministries and, under Ley 189/2026,
-prisoners, seafarers with foreign shipowners and those who work abroad. Ley 116/2013 governs the
-work of Cubans and permanent residents only, and Ley 189/2026 that of Cubans and of foreigners under
-five migratory classifications. No norm read gives a leave to the foreigners whom each leaves out.
-From 28 June 2014 to 24 September 2026, Ley 118/2014 lets the companies of foreign investment set
-the labour rules of those who hold some of their posts.
+by agreement, keeps a least rest of seven days, and of fifteen under Ley 189/2026.
+
+Prisoners who work have the same month by a norm of their own, Decreto-Ley 81/2023, from 17 March
+2024. Before that day the texts leave their leave open. Other norms, which the text mirror does not
+hold, govern the two armed ministries, the prisoners whom the ministry of the armed forces rules,
+seafarers with foreign shipowners, on some days the staff supplied to foreign entities, and, under
+Ley 189/2026, those who work abroad.
+
+Ley 116/2013 governs the work of Cubans and permanent residents only, and Ley 189/2026 that of
+Cubans and of foreigners under five migratory classifications. No norm read gives a leave to the
+foreigners whom each leaves out. Until 24 September 2026 the laws on foreign investment let the
+companies set the labour rules of those who hold some of their posts, and the regulations on work
+there put the leave under the general legislation: which prevails is left to a person.
 -/
 
 namespace OWL.World.CU.Cells.LaborAnnualLeave
@@ -141,6 +147,202 @@ def posts2014 : Cite :=
       algunos puestos de trabajo de carácter técnico, se desempeñen por personas no residentes \
       permanentes en el país y en esos casos determinar el régimen laboral a aplicar así como los \
       derechos y obligaciones de esos trabajadores." }
+
+/-- Ley 77/1995, article 31.2: who sets the labour rules of the same posts before Ley 118/2014. -/
+def posts1995 : Cite :=
+  { source := "CU", provision := "go-1995-ex3-ley-77/articulo-31"
+    version := "1995-09-06", language := "es"
+    quote := "No obstante, los órganos de dirección y administración de las empresas mixtas o de \
+      las empresas de capital totalmente extranjero o las partes en los contratos de asociación \
+      económica internacional, pueden decidir que determinados cargos de dirección superior o \
+      algunos puestos de trabajo de carácter técnico se desempeñen por personas no residentes \
+      permanentes en el país y, en esos casos, determinar el régimen laboral a aplicar y los \
+      derechos y obligaciones de esos trabajadores." }
+
+/-- Ley 116/2013, article 8: the Code holds in foreign companies' branches, with the adaptations of
+other norms. -/
+def branches2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex29-ley-116/articulo-8"
+    version := "2014-06-18", language := "es"
+    quote := "En las modalidades de la inversión extranjera, sucursales y agentes de sociedades \
+      mercantiles extranjeras radicadas en Cuba se cumple en materia de trabajo, lo establecido \
+      en este Código y su legislación complementaria, con las adecuaciones que establezca la Ley \
+      de la Inversión Extranjera y las disposiciones legales a tales efectos." }
+
+/-- Resolución 16/2014, article 2: under foreign investment the general legislation governs the
+leave. -/
+def leave2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex20-resolucion-16/articulo-2"
+    version := "2014-06-28", language := "es"
+    quote := "vacaciones anuales pagadas, trabajo extraordinario, pago de los días de \
+      conmemoración nacional, oficial, feriados y de receso adicional retribuido, la seguridad y \
+      salud en el trabajo y las acciones de control, se rigen por la legislación de aplicación \
+      general vigente en la materia" }
+
+/-- Resolución 16/2014, article 3 c): it counts the holders of those posts among the persons hired.
+-/
+def hired2014 : Cite :=
+  { source := "CU", provision := "go-2014-ex20-resolucion-16/articulo-3"
+    version := "2014-06-28", language := "es"
+    quote := "así como a los extranjeros no residentes permanentes en el país que se contratan \
+      para cubrir determinados cargos de dirección superior o de carácter técnico de alta \
+      especialización" }
+
+/-- Resolución 14/2018, article 2: under foreign investment the general legislation governs the
+leave. -/
+def leave2018 : Cite :=
+  { source := "CU", provision := "goc-2018-503-ex38/articulo-2"
+    version := "2018-09-01", language := "es"
+    quote := "vacaciones anuales pagadas, trabajo extraordinario, pago de los días de \
+      conmemoración nacional, oficial, feriados y de receso adicional retribuido, la seguridad y \
+      salud en el trabajo y las acciones de control, se rigen por la legislación de aplicación \
+      general vigente en la materia" }
+
+/-- Resolución 14/2018, article 3 c): it counts the holders of those posts among the persons hired.
+-/
+def hired2018 : Cite :=
+  { source := "CU", provision := "goc-2018-503-ex38/articulo-3"
+    version := "2018-09-01", language := "es"
+    quote := "así como los extranjeros no residentes permanentes en el país que se contratan \
+      para cubrir determinados cargos de dirección superior o de carácter técnico de alta \
+      especialización" }
+
+/-- Resolución 33/2020, article 2: under foreign investment the general legislation governs the
+leave. -/
+def leave2021 : Cite :=
+  { source := "CU", provision := "goc-2020-798-ex69/articulo-2"
+    version := "2021-01-01", language := "es"
+    quote := "vacaciones anuales pagadas, trabajo extraordinario, pago de los días de \
+      conmemoración nacional, oficial, feriados y de receso adicional retribuido, la seguridad y \
+      salud en el trabajo y las acciones de control, se rigen por la legislación de aplicación \
+      general vigente en la materia" }
+
+/-- Resolución 33/2020, article 3 c): it counts the holders of those posts among the persons hired.
+-/
+def hired2021 : Cite :=
+  { source := "CU", provision := "goc-2020-798-ex69/articulo-3"
+    version := "2021-01-01", language := "es"
+    quote := "así como los extranjeros no residentes permanentes en el país que se contratan \
+      para cubrir determinados cargos de dirección superior o de carácter técnico de alta \
+      especialización" }
+
+/-- Resolución 56/2026, article 1.2: under foreign investment the general legislation governs the
+leave. -/
+def leave2026 : Cite :=
+  { source := "CU", provision := "goc-2026-489-o73/articulo-1"
+    version := "2026-09-03", language := "es"
+    quote := "vacaciones anuales pagadas, trabajo extraordinario, pago de los días de \
+      conmemoración nacional, oficial, feriados y de receso adicional retribuido, la seguridad y \
+      salud en el trabajo, la disciplina de trabajo, solución de conflictos de trabajo, \
+      convenios colectivos de trabajo, reglamento disciplinario interno, seguridad social y las \
+      acciones de control se rigen por la legislación general vigente en la materia" }
+
+/-- Resolución 56/2026, article 3: it speaks of the foreigners who hold those posts. -/
+def hired2026 : Cite :=
+  { source := "CU", provision := "goc-2026-489-o73/articulo-3"
+    version := "2026-09-03", language := "es"
+    quote := "Los extranjeros con la clasificación migratoria de residente temporal, residente \
+      de inmobiliaria, residente humanitario autorizados a integrar los órganos de dirección y \
+      administración de las modalidades de la inversión extranjera o algunos puestos de trabajo \
+      de carácter técnico de alta especialización" }
+
+/-- Resolución 467/2019, article 4: seafarers hired by a foreign shipowner count as employed abroad.
+-/
+def sailor2020 : Cite :=
+  { source := "CU", provision := "goc-2020-482-o48/articulo-4"
+    version := "2020-07-09", language := "es"
+    quote := "Los marinos contratados por EL EMPLEADOR, se consideran como trabajadores \
+      asalariados en el exterior" }
+
+/-- Resolución 467/2019, article 19: their leave is taken in Cuba. It states no length. -/
+def sailing2020 : Cite :=
+  { source := "CU", provision := "goc-2020-482-o48/articulo-19"
+    version := "2020-07-09", language := "es"
+    quote := "las vacaciones de los marinos se disfrutan en el territorio de la República de \
+      Cuba, y que EL EMPLEADOR se compromete a no disuadirlo ni establecer ningún acuerdo para \
+      que este renuncie a su disfrute" }
+
+/-- Resolución 467/2019, first final provision: who sets the rules on their work and rest. -/
+def procedure2020 : Cite :=
+  { source := "CU", provision := "goc-2020-482-o48/disposicion-final-primera"
+    version := "2020-07-09", language := "es"
+    quote := "El Director General del Grupo Empresarial de Transporte Marítimo Portuario, GEMAR, \
+      dicta el procedimiento para la selección y permanencia de la Gente de Mar en el Registro \
+      de Datos de la Empresa SELECMAR y sobre las condiciones laborales, régimen de trabajo y \
+      descanso" }
+
+/-- Ley 62/1987, article 31.1 c): the rest of prisoners. -/
+def prison1999 : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-31"
+    version := "1999-03-15", language := "es"
+    quote := "se les facilita el reposo diario normal y un día de descanso semanal" }
+
+/-- Ley 62/1987, article 31.1 a): prisoners are paid for the work they do. -/
+def paid1999 : Cite :=
+  { source := "CU", provision := "go-1987-es3-ley-62/articulo-31"
+    version := "1999-03-15", language := "es"
+    quote := "se les remunera por el trabajo socialmente útil que realizan" }
+
+/-- Ley 152/2022, article 109 a): the rights of the labour code for a prisoner who works. -/
+def prison2022 : Cite :=
+  { source := "CU", provision := "goc-2022-862-o94/articulo-109"
+    version := "2022-11-29", language := "es"
+    quote := "Los derechos y deberes que establece el Código del Trabajo, la Ley de Seguridad \
+      Social y demás disposiciones, en lo que resulte de aplicación" }
+
+/-- Decreto-Ley 81/2023, article 1: whose work it governs. -/
+def scope2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/articulo-1"
+    version := "2024-03-17", language := "es"
+    quote := "Este Decreto-Ley tiene como objeto establecer el régimen laboral especial \
+      aplicable a las personas naturales cubanas o extranjeras, que cumplen sanciones penales en \
+      los establecimientos penitenciarios, en lo adelante personas privadas de libertad, que se \
+      incorporan al trabajo dentro o fuera de dichos establecimientos durante la sanción penal o \
+      medida cautelar de prisión provisional impuesta." }
+
+/-- Decreto-Ley 81/2023, article 29.1: a month of thirty calendar days for prisoners who work. -/
+def month2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/articulo-29"
+    version := "2024-03-17", language := "es"
+    quote := "Las personas privadas de libertad tienen derecho al disfrute de un mes de \
+      vacaciones anuales pagadas por cada once meses de trabajo efectivo, para reposar la fatiga \
+      laboral que produce el trabajo; el mes de vacaciones se considera de treinta días \
+      naturales." }
+
+/-- Decreto-Ley 81/2023, article 29.2: leave in proportion for fewer months of work. -/
+def share2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/articulo-29"
+    version := "2024-03-17", language := "es"
+    quote := "Si no labora once meses, tiene derecho a vacaciones pagadas de duración \
+      proporcional a los días efectivamente laborados." }
+
+/-- Decreto-Ley 81/2023, article 4: the general legislation governs their work and rest where it is
+not opposed. -/
+def general2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/articulo-4"
+    version := "2024-03-17", language := "es"
+    quote := "el régimen de trabajo y descanso, trabajo extraordinario, tratamiento laboral y \
+      salarial en los días de conmemoración nacional, oficial, feriados, de receso adicional \
+      retribuido, disciplina, seguridad y salud en el trabajo, seguridad social y maternidad de \
+      la persona privada de libertad se rigen por la legislación de aplicación general, en lo \
+      que no se opongan a las adecuaciones previstas en este Decreto-Ley." }
+
+/-- Decreto-Ley 81/2023, article 32.2: their leave is granted by periods of seven days, away from
+work. -/
+def grant2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/articulo-32"
+    version := "2024-03-17", language := "es"
+    quote := "Las vacaciones se otorgan por períodos de siete días, en cuyo caso la persona \
+      privada de libertad no asiste al trabajo, para que el descanso sea efectivo" }
+
+/-- Decreto-Ley 81/2023, only special provision: the ministry of the armed forces adapts it. -/
+def forces2024 : Cite :=
+  { source := "CU", provision := "goc-2024-19-o6/disposicion-especial-unica"
+    version := "2024-03-17", language := "es"
+    quote := "El Ministerio de las Fuerzas Armadas Revolucionarias a partir de sus \
+      particularidades, adecua lo dispuesto en este Decreto-Ley y aprueba las disposiciones \
+      normativas aplicables a los militares y a las personas civiles privadas de libertad que \
+      trabajan dentro o fuera de los establecimientos penitenciarios." }
 
 /-- Ley 189/2026, article 3.1: the Code applies to Cuban workers. -/
 def scope2026 : Cite :=
@@ -298,26 +500,53 @@ def armedGap2014 : Blocker :=
     fourth final provision of Ley 116/2013, which the text mirror does not hold: whether they \
     set a paid annual leave of their own, and how long"
 
-/-- From 18 to 27 June 2014: the leave of foreigners who are not permanent residents. -/
-def firstDaysGap : Blocker :=
-  .gap "the written law on the paid annual leave of a foreigner or stateless person who is not a \
-    permanent resident in Cuba, with or without a work permit. Articles 4 and 9 a) of Ley 116/2013 \
-    limit the Code to Cubans and permanent residents. Its article 79 and articles 107 and 224 a) \
-    of Decreto 326/2014 speak of the work permit of these persons, and state no leave. Ley \
-    118/2014, on foreign investment, is held from 28 June 2014. The law before it, Ley 77 of 1995, \
-    and the norms on migration and on foreigners of those days are not in the text mirror: whether \
-    any gives a paid annual leave, and how long"
-
-/-- From 28 June 2014 to 24 September 2026: the same leave, outside the posts of article 28.2 of
-Ley 118/2014. -/
+/-- Until 24 September 2026: the leave of foreigners who are not permanent residents, outside the
+posts of foreign investment. -/
 def residentGap : Blocker :=
   .gap "the written law on the paid annual leave of a foreigner or stateless person who is not a \
-    permanent resident in Cuba, with or without a work permit. Articles 4 and 9 a) of Ley 116/2013 \
-    limit the Code to Cubans and permanent residents. Its article 79 and articles 107 and 224 a) \
-    of Decreto 326/2014 speak of the work permit of these persons, and state no leave. Article 28 \
-    of Ley 118/2014, on foreign investment, states none either, and leaves the labour rules of \
-    some posts to the companies. Its Reglamento and the norms on migration and on foreigners of \
-    those days are not in the text mirror: whether any gives a paid annual leave, and how long"
+    permanent resident in Cuba, with or without a work permit. Articles 4 and 9 a) of Ley \
+    116/2013 limit the Code to Cubans and permanent residents, and no other norm read states a \
+    leave for these persons. The law on foreigners of those days, Ley 1313 of 1976, and any \
+    regulation of it are not in the text mirror: whether they give a paid annual leave, and \
+    how long"
+
+/-- From 18 to 27 June 2014: the leave of the holders of the posts of foreign investment. -/
+def postGap : Blocker :=
+  .gap "Resolución 23 of 24 October 2003 of the Ministro de Trabajo y Seguridad Social, which \
+    Resolución 16/2014, on work under foreign investment, repeals from 28 June 2014, and which \
+    is not in the text mirror. Article 31.2 of Ley 77/1995 leaves the labour rules of these \
+    posts to the bodies of the company or to the parties to the contract, and article 37 lets \
+    the ministry complete the law: whether that resolution puts the leave of these persons \
+    under the general legislation, as Resolución 16/2014 does"
+
+/-- From 28 June 2014 to 24 September 2026: the leave of the holders of the posts of foreign
+investment. -/
+def postOpen : Blocker :=
+  .human posts2014 "determinar el régimen laboral a aplicar"
+    "Two readings stand. By article 28.2 of Ley 118/2014 the bodies of the company, or the \
+    parties to the contract, set the whole labour regime of these persons, the leave among it, \
+    and the law states no least leave. The regulations on work under foreign investment put the \
+    leave there under the general legislation, and speak of the holders of these posts among \
+    those hired: then the month of thirty calendar days of article 101 of Ley 116/2013 is their \
+    least leave, although article 9 a) of that Code leaves them out of its workers. A person has \
+    to decide whether the regulations bind the bodies of the company."
+
+/-- From 18 June 2014 to 28 September 2015: the rules on staff supplied to foreign entities. -/
+def staffGap2014 : Blocker :=
+  .gap "Resolución 33 of 30 May 2007 of the Ministro de Trabajo y Seguridad Social, on the labour \
+    regime of the staff hired to serve in branches of foreign companies, which Resolución \
+    20/2015 repeals and which is not in the text mirror. Article 8 of Ley 116/2013 applies the \
+    Code there with the adaptations of other norms: whether that resolution sets another paid \
+    annual leave, and how long"
+
+/-- From 31 May 2021 to 24 September 2026: the rules on staff supplied to foreign entities. -/
+def staffGap2021 : Blocker :=
+  .gap "Resolución 61 of 31 May 2021 of the Ministro de Trabajo y Seguridad Social, which \
+    Resolución 62/2026 repeals by name, and whose text was not found. Article 8 of Ley \
+    116/2013 applies the Code to these workers with the adaptations of other norms. Resolución \
+    20/2015 before it, and Resolución 62/2026 after it, put the leave under the general \
+    legislation: whether Resolución 61/2021 did so too, or set another paid annual leave, and \
+    how long"
 
 /-- The two ministries' labour rules, under Ley 189/2026. -/
 def armedGap2026 : Blocker :=
@@ -329,23 +558,72 @@ def armedGap2026 : Blocker :=
 /-- From 25 September 2026: the leave of foreigners whom the Code does not list. -/
 def unlistedGap : Blocker :=
   .gap "the written law on the paid annual leave of a foreigner or stateless person whose \
-    migratory classification is none of the five that article 3.2 of Ley 189/2026 lists. Article 3 \
-    applies the Code to Cubans and to foreigners under those five, and names no others. Ley \
-    118/2014, on foreign investment, states no leave. Its Reglamento, and the norms on migration \
-    and on foreigners before 1 November 2026, are not in the text mirror: whether any gives a paid \
-    annual leave, and how long"
+    migratory classification is none of the five that article 3.2 of Ley 189/2026 lists. \
+    Article 3 applies the Code to Cubans and to foreigners under those five, and no norm read \
+    states a leave for the others. Two norms are not in the text mirror: until 31 October 2026 \
+    the law on foreigners, Ley 1313 of 1976, with any regulation of it; and from 1 November \
+    2026 the regulation that the first final provision of the Ley de Extranjería of 2026 \
+    orders: whether they give a paid annual leave, and how long"
 
-/-- The special regime of prisoners' work. -/
-def prisonGap : Blocker :=
-  .gap "the specific norm on the work of persons deprived of liberty, to which article 447.1 of \
-    Ley 189/2026 leaves their special relation of work, and which the text mirror does not \
-    hold: whether it gives a paid annual leave, and how long"
+/-- From 18 June 2014 to 28 November 2022: the leave of prisoners who work. -/
+def prisonOpen1999 : Blocker :=
+  .human prison1999 "el reposo diario normal y un día de descanso semanal"
+    "Two readings stand. The Penal Code of 1987 lists what a prisoner who works has: pay, a daily \
+    rest and a weekly day of rest, and no annual leave; read as the whole of it, it gives none. \
+    Article 9 a) of Ley 116/2013 counts as a worker any Cuban or permanent resident who works \
+    for pay under another, and no provision of that Code leaves prisoners out: then they have \
+    the month of thirty calendar days of its article 101. A person has to decide which holds."
 
-/-- The specific rules on seafarers with foreign shipowners. -/
+/-- From 29 November 2022 to 16 March 2024: the leave of prisoners who work. -/
+def prisonOpen2022 : Blocker :=
+  .human prison2022 "en lo que resulte de aplicación"
+    "Article 109 a) of Ley 152/2022 gives a prisoner who works the rights of the labour code so \
+    far as they are applicable, and does not say which are. If the paid annual leave is among \
+    them, it is the month of thirty calendar days of article 101 of Ley 116/2013. The Decreto- \
+    Ley 81/2023 gives that month in its own words only from 17 March 2024. A person has to \
+    decide whether the leave was applicable before."
+
+/-- A proportion of the month, under Decreto-Ley 81/2023, which the cell does not write. -/
+def prisonShare : Blocker :=
+  .human share2024 "proporcional a los días efectivamente laborados"
+    "The text gives the answer: the month of thirty calendar days for eleven months of work, in \
+    proportion to the days worked. That is one length for each number of days, and a cell writes \
+    a length only as a literal. Core has no kind for an answer the text gives and a cell cannot \
+    write, so `human` stands in for it."
+
+/-- Whether a prisoner may be kept at work instead of the leave. -/
+def prisonKept : Blocker :=
+  .human general2024 "en lo que no se opongan a las adecuaciones previstas en este Decreto-Ley"
+    "The labour codes let a worker be kept at work, by agreement, with a least rest of seven days \
+    and, from 25 September 2026, of fifteen. Two readings stand. The general legislation governs \
+    the regime of work and rest of prisoners, so that least rest is theirs too. Or Decreto-Ley \
+    81/2023 opposes it: its article 29 gives the month, its article 32.2 has the prisoner not go \
+    to work in the days of leave, so that the rest is effective, and no article speaks of \
+    staying at work: then the month holds whole. A person has to decide."
+
+/-- The rules of the ministry of the armed forces on prisoners who work. -/
+def prisonForcesGap : Blocker :=
+  .gap "the norms by which the Ministerio de las Fuerzas Armadas Revolucionarias adapts Decreto- \
+    Ley 81/2023 for the military and the civilians deprived of liberty who work, under its \
+    only special provision, and which the text mirror does not hold: whether they set a paid \
+    annual leave other than the month of article 29, and how long"
+
+/-- From 18 June 2014 to 8 July 2020: the rules on seafarers with foreign shipowners. -/
+def seaGap2014 : Blocker :=
+  .gap "Resolución 114 of 7 April 2009 and Resolución 408 of 7 October 2011 of the Ministro del \
+    Transporte, which Resolución 467/2019, on hiring seafarers for foreign shipowners, repeals \
+    and which are not in the text mirror. Article 4 of Ley 116/2013 applies the Code to \
+    employers established in the national territory: whether those resolutions give these \
+    seafarers a paid annual leave, and how long"
+
+/-- From 9 July 2020: the rules that complete Resolución 467/2019. -/
 def seaGap : Blocker :=
-  .gap "the specific norms on seafarers who serve on ships of foreign owners or operators, to \
-    which article 449.1 of Ley 189/2026 leaves their relation of work, and which the text \
-    mirror does not hold: whether they give a paid annual leave, and how long"
+  .gap "the rules on the paid annual leave of seafarers who serve on ships of foreign owners or \
+    operators, beyond Resolución 467/2019, which has the leave taken in Cuba and the contract \
+    state its pay, and gives no length. Its first final provision orders a procedure of the \
+    director of the group GEMAR on their regime of work and rest, and its articles 17, 20.2 \
+    and 21 refer to the international conventions on seafarers. The text mirror holds neither: \
+    whether they give a least paid annual leave, and how long"
 
 /-- The specific rules on work abroad. -/
 def abroadGap : Blocker :=
@@ -360,9 +638,21 @@ def fewer2014 : Exception Local Answer :=
       work eleven months."
     basis := [share2014, month2014]
     applies := fun _ l =>
-      l.underElevenMonths && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      l.underElevenMonths &&
+        (l.regime == .ordinary || l.regime == .naturalPerson || l.regime == .workingAbroad)
+    outcome := fun _ _ => .undetermined [part2014] }
+
+/-- The same, from 29 September 2015 to 30 May 2021, when the general legislation governs the
+leave of the staff supplied to foreign entities. -/
+def fewer2015 : Exception Local Answer :=
+  { name := "under-eleven-months"
+    summary := "The worker, by the nature of the activity or for other circumstances, does not \
+      work eleven months."
+    basis := [share2014, month2014]
+    applies := fun _ l =>
+      l.underElevenMonths &&
+        (l.regime == .ordinary || l.regime == .naturalPerson || l.regime == .workingAbroad ||
+          l.regime == .foreignEntityStaff)
     outcome := fun _ _ => .undetermined [part2014] }
 
 /-- Ley 116/2013: a worker kept at work rests seven days a year at least. -/
@@ -372,9 +662,21 @@ def atWork2014 : Exception Local Answer :=
       stays at work and is paid the leave and the wage at the same time."
     basis := [kept2014, calendar2014]
     applies := fun _ l =>
-      l.keptAtWork && !(l.regime == .armedInstitutions) &&
-        !(l.regime == .notPermanentResident) && !(l.regime == .unlistedForeigner) &&
-        !(l.regime == .foreignInvestmentPost)
+      l.keptAtWork &&
+        (l.regime == .ordinary || l.regime == .naturalPerson || l.regime == .workingAbroad)
+    outcome := fun _ _ =>
+      .determined { leave := { count := 7, unit := .day } } [kept2014, calendar2014] }
+
+/-- The same, on the days when it reaches the staff supplied to foreign entities. -/
+def atWork2015 : Exception Local Answer :=
+  { name := "kept-at-work"
+    summary := "In exceptional circumstances the employer and the worker agree that the worker \
+      stays at work and is paid the leave and the wage at the same time."
+    basis := [kept2014, calendar2014]
+    applies := fun _ l =>
+      l.keptAtWork &&
+        (l.regime == .ordinary || l.regime == .naturalPerson || l.regime == .workingAbroad ||
+          l.regime == .foreignEntityStaff)
     outcome := fun _ _ =>
       .determined { leave := { count := 7, unit := .day } } [kept2014, calendar2014] }
 
@@ -397,42 +699,166 @@ def forces2014 : Exception Local Answer :=
     applies := fun _ l => l.regime == .armedInstitutions
     outcome := fun _ _ => .undetermined [armedGap2014] }
 
-/-- From 18 to 27 June 2014: foreigners who are not permanent residents, outside Ley 116/2013. -/
-def residentFirst : Exception Local Answer :=
-  { name := "not-permanent-resident"
-    summary := "A foreigner or stateless person who is not a permanent resident in Cuba, with or \
-      without a work permit."
-    basis := [scope2014, worker2014, permit2014, employ2014, unpermitted2014]
-    applies := fun _ l =>
-      l.regime == .notPermanentResident || l.regime == .unlistedForeigner ||
-        l.regime == .foreignInvestmentPost
-    outcome := fun _ _ => .undetermined [firstDaysGap] }
-
-/-- From 28 June 2014 to 24 September 2026: the same persons, outside the posts of article 28.2 of
-Ley 118/2014. -/
+/-- Until 24 September 2026: foreigners who are not permanent residents, outside Ley 116/2013. -/
 def resident2014 : Exception Local Answer :=
   { name := "not-permanent-resident"
-    summary := "A foreigner or stateless person who is not a permanent resident in Cuba, with or \
-      without a work permit, who holds no post under article 28.2 of Ley 118/2014."
+    summary := "A foreigner or stateless person who is not a permanent resident in Cuba, with \
+      or without a work permit, who holds no post of foreign investment under article 31.2 of \
+      Ley 77/1995 or article 28.2 of Ley 118/2014."
     basis := [scope2014, worker2014, permit2014, employ2014, unpermitted2014]
     applies := fun _ l =>
       l.regime == .notPermanentResident || l.regime == .unlistedForeigner
     outcome := fun _ _ => .undetermined [residentGap] }
 
-/-- From 28 June 2014 to 24 September 2026: the posts of article 28.2 of Ley 118/2014. -/
-def investmentPost : Exception Local Answer :=
+/-- From 18 to 27 June 2014: the posts of article 31.2 of Ley 77/1995. -/
+def post1995 : Exception Local Answer :=
   { name := "foreign-investment-post"
     summary := "A person who is not a permanent resident in Cuba and holds a senior management \
-      post or a technical post that the governing bodies of a joint venture or of a wholly foreign \
-      company, or the parties to an international economic association contract, decided to give \
-      to such a person."
-    basis := [posts2014]
+      post or a technical post that the governing bodies of a joint venture or of a wholly \
+      foreign company, or the parties to an international economic association contract, decided \
+      to give to such a person."
+    basis := [posts1995]
     applies := fun _ l => l.regime == .foreignInvestmentPost
+    outcome := fun _ _ => .undetermined [postGap] }
+
+/-- From 28 June 2014 to 31 August 2018: the posts of article 28.2 of Ley 118/2014, with
+Resolución 16/2014. -/
+def post2014 : Exception Local Answer :=
+  { name := "foreign-investment-post"
+    summary := "A person who is not a permanent resident in Cuba and holds a senior management \
+      post or a technical post that the governing bodies of a joint venture or of a wholly \
+      foreign company, or the parties to an international economic association contract, decided \
+      to give to such a person."
+    basis := [posts2014, leave2014, hired2014]
+    applies := fun _ l => l.regime == .foreignInvestmentPost
+    outcome := fun _ _ => .undetermined [postOpen] }
+
+/-- From 1 September 2018 to 31 December 2020: the posts of article 28.2 of Ley 118/2014, with
+Resolución 14/2018. -/
+def post2018 : Exception Local Answer :=
+  { name := "foreign-investment-post"
+    summary := "A person who is not a permanent resident in Cuba and holds a senior management \
+      post or a technical post that the governing bodies of a joint venture or of a wholly \
+      foreign company, or the parties to an international economic association contract, decided \
+      to give to such a person."
+    basis := [posts2014, leave2018, hired2018]
+    applies := fun _ l => l.regime == .foreignInvestmentPost
+    outcome := fun _ _ => .undetermined [postOpen] }
+
+/-- From 1 January 2021 to 2 September 2026: the posts of article 28.2 of Ley 118/2014, with
+Resolución 33/2020. -/
+def post2021 : Exception Local Answer :=
+  { name := "foreign-investment-post"
+    summary := "A person who is not a permanent resident in Cuba and holds a senior management \
+      post or a technical post that the governing bodies of a joint venture or of a wholly \
+      foreign company, or the parties to an international economic association contract, decided \
+      to give to such a person."
+    basis := [posts2014, leave2021, hired2021]
+    applies := fun _ l => l.regime == .foreignInvestmentPost
+    outcome := fun _ _ => .undetermined [postOpen] }
+
+/-- From 3 to 24 September 2026: the posts of article 28.2 of Ley 118/2014, with
+Resolución 56/2026. -/
+def post2026 : Exception Local Answer :=
+  { name := "foreign-investment-post"
+    summary := "A person who is not a permanent resident in Cuba and holds a senior management \
+      post or a technical post that the governing bodies of a joint venture or of a wholly \
+      foreign company, or the parties to an international economic association contract, decided \
+      to give to such a person."
+    basis := [posts2014, leave2026, hired2026]
+    applies := fun _ l => l.regime == .foreignInvestmentPost
+    outcome := fun _ _ => .undetermined [postOpen] }
+
+/-- From 18 June 2014 to 28 September 2015: staff supplied to foreign entities. -/
+def staff2014 : Exception Local Answer :=
+  { name := "foreign-entity-staff"
+    summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
+      a foreign company, representation, branch or institution established in Cuba, outside \
+      foreign investment."
+    basis := [branches2014]
+    applies := fun _ l => l.regime == .foreignEntityStaff
+    outcome := fun _ _ => .undetermined [staffGap2014] }
+
+/-- From 31 May 2021 to 24 September 2026: staff supplied to foreign entities. -/
+def staff2021 : Exception Local Answer :=
+  { name := "foreign-entity-staff"
+    summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
+      a foreign company, representation, branch or institution established in Cuba, outside \
+      foreign investment."
+    basis := [branches2014]
+    applies := fun _ l => l.regime == .foreignEntityStaff
+    outcome := fun _ _ => .undetermined [staffGap2021] }
+
+/-- From 18 June 2014 to 8 July 2020: seafarers on ships of foreign owners. -/
+def sea2014 : Exception Local Answer :=
+  { name := "seafarer"
+    summary := "A seafarer who serves on a ship of a foreign owner or operator."
+    basis := [scope2014]
+    applies := fun _ l => l.regime == .seafarer
+    outcome := fun _ _ => .undetermined [seaGap2014] }
+
+/-- From 9 July 2020 to 24 September 2026: seafarers on ships of foreign owners. -/
+def sea2020 : Exception Local Answer :=
+  { name := "seafarer"
+    summary := "A seafarer who serves on a ship of a foreign owner or operator."
+    basis := [sailor2020, sailing2020, procedure2020]
+    applies := fun _ l => l.regime == .seafarer
+    outcome := fun _ _ => .undetermined [seaGap] }
+
+/-- From 18 June 2014 to 28 November 2022: prisoners who work. -/
+def prisoner1999 : Exception Local Answer :=
+  { name := "prisoner"
+    summary := "A person deprived of liberty who works."
+    basis := [paid1999, prison1999, worker2014]
+    applies := fun _ l =>
+      l.regime == .prisoner || l.regime == .armedForcesPrisoner
+    outcome := fun _ _ => .undetermined [prisonOpen1999] }
+
+/-- From 29 November 2022 to 16 March 2024: prisoners who work. -/
+def prisoner2022 : Exception Local Answer :=
+  { name := "prisoner"
+    summary := "A person deprived of liberty who works."
+    basis := [prison2022, month2014]
+    applies := fun _ l =>
+      l.regime == .prisoner || l.regime == .armedForcesPrisoner
+    outcome := fun _ _ => .undetermined [prisonOpen2022] }
+
+/-- From 17 March 2024 to 24 September 2026: prisoners who work, under Decreto-Ley 81/2023. -/
+def prisoner2024 : Exception Local Answer :=
+  { name := "prisoner"
+    summary := "A person deprived of liberty who works eleven months in the year and is not \
+      kept at work."
+    basis := [scope2024, month2024]
+    applies := fun _ l =>
+      l.regime == .prisoner && !l.underElevenMonths && !l.keptAtWork
     outcome := fun _ _ =>
-      .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
-          o de las empresas de capital totalmente extranjero o las partes en los contratos de \
-          asociación económica internacional"))
-        [posts2014] }
+      .determined { leave := { count := 30, unit := .day } } [month2024] }
+
+/-- From 17 March 2024: prisoners who work less than eleven months. -/
+def prisonerFewer : Exception Local Answer :=
+  { name := "prisoner-under-eleven-months"
+    summary := "A person deprived of liberty who does not work eleven months."
+    basis := [share2024, month2024]
+    applies := fun _ l => l.regime == .prisoner && l.underElevenMonths
+    outcome := fun _ _ => .undetermined [prisonShare] }
+
+/-- From 17 March 2024: prisoners kept at work instead of the leave. -/
+def prisonerKept : Exception Local Answer :=
+  { name := "prisoner-kept-at-work"
+    summary := "A person deprived of liberty who agrees to stay at work and be paid the leave \
+      and the wage at the same time."
+    basis := [month2024, general2024, grant2024]
+    applies := fun _ l => l.regime == .prisoner && l.keptAtWork
+    outcome := fun _ _ => .undetermined [prisonKept] }
+
+/-- From 17 March 2024: prisoners whom the ministry of the armed forces rules. -/
+def prisonerForces : Exception Local Answer :=
+  { name := "armed-forces-prisoner"
+    summary := "A person deprived of liberty who works, military or civilian, to whom the norms \
+      that the ministry of the armed forces approves for them apply."
+    basis := [forces2024]
+    applies := fun _ l => l.regime == .armedForcesPrisoner
+    outcome := fun _ _ => .undetermined [prisonForcesGap] }
 
 /-- Article 74 c) sets its seven days with no condition on the time worked, while its item b), on
 pay, sets one, so it prevails over the proportion of article 101. -/
@@ -446,32 +872,113 @@ def personOverKept : Precedence :=
   { prevails := "natural-person-employer", over := "kept-at-work"
     basis := [minimum2014, floor2014] }
 
-/-- From 18 to 27 June 2014: Ley 116/2013, before Ley 118/2014. -/
-def firstDays : Rule Local Answer :=
+/-- Ley 116/2013: the month of leave, the general branch until 24 September 2026. -/
+def common : Branch Local Answer :=
+  { name := "month-of-leave"
+    summary := "A worker who works eleven months in the year."
+    basis := [month2014]
+    outcome := fun _ _ =>
+      .determined { leave := { count := 30, unit := .day } } [month2014] }
+
+/-- From 18 June 2014 to 27 June 2014: Ley 116/2013, with Ley 77/1995 on foreign investment. -/
+def fromCode : Rule Local Answer :=
   { inForce :=
       { start := { year := 2014, month := 6, day := 18 }
         stop := some { year := 2014, month := 6, day := 27 } }
-    general :=
-      { name := "month-of-leave"
-        summary := "A worker who works eleven months in the year."
-        basis := [month2014]
-        outcome := fun _ _ =>
-          .determined { leave := { count := 30, unit := .day } } [month2014] }
-    exceptions := [fewer2014, atWork2014, person2014, forces2014, residentFirst]
+    general := common
+    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014, post1995,
+        staff2014, sea2014, prisoner1999]
     precedence := [personOverFewer, personOverKept] }
 
-/-- From 28 June 2014 to 24 September 2026: Ley 116/2013, with Ley 118/2014. -/
-def underLey116 : Rule Local Answer :=
+/-- From 28 June 2014 to 28 September 2015: with Ley 118/2014 and Resolución 16/2014. -/
+def fromLey118 : Rule Local Answer :=
   { inForce :=
       { start := { year := 2014, month := 6, day := 28 }
+        stop := some { year := 2015, month := 9, day := 28 } }
+    general := common
+    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014, post2014,
+        staff2014, sea2014, prisoner1999]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 29 September 2015 to 31 August 2018: with Resolución 20/2015, on the staff of foreign
+entities. -/
+def fromStaff : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2015, month := 9, day := 29 }
+        stop := some { year := 2018, month := 8, day := 31 } }
+    general := common
+    exceptions := [fewer2015, atWork2015, person2014, forces2014, resident2014, post2014, sea2014,
+        prisoner1999]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 1 September 2018 to 8 July 2020: with Resolución 14/2018, on foreign investment. -/
+def fromPosts : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2018, month := 9, day := 1 }
+        stop := some { year := 2020, month := 7, day := 8 } }
+    general := common
+    exceptions := [fewer2015, atWork2015, person2014, forces2014, resident2014, post2018, sea2014,
+        prisoner1999]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 9 July 2020 to 31 December 2020: with Resolución 467/2019, on seafarers. -/
+def fromSea : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2020, month := 7, day := 9 }
+        stop := some { year := 2020, month := 12, day := 31 } }
+    general := common
+    exceptions := [fewer2015, atWork2015, person2014, forces2014, resident2014, post2018, sea2020,
+        prisoner1999]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 1 January 2021 to 30 May 2021: with Resolución 33/2020, on foreign investment. -/
+def fromPay : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 1, day := 1 }
+        stop := some { year := 2021, month := 5, day := 30 } }
+    general := common
+    exceptions := [fewer2015, atWork2015, person2014, forces2014, resident2014, post2021, sea2020,
+        prisoner1999]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 31 May 2021 to 28 November 2022: with Resolución 61/2021, whose text was not found. -/
+def fromUnread : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 5, day := 31 }
+        stop := some { year := 2022, month := 11, day := 28 } }
+    general := common
+    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014, post2021,
+        staff2021, sea2020, prisoner1999]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 29 November 2022 to 16 March 2024: with Ley 152/2022, on the execution of sentences. -/
+def fromPrison : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2022, month := 11, day := 29 }
+        stop := some { year := 2024, month := 3, day := 16 } }
+    general := common
+    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014, post2021,
+        staff2021, sea2020, prisoner2022]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 17 March 2024 to 2 September 2026: with Decreto-Ley 81/2023, on the work of prisoners. -/
+def fromInmates : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2024, month := 3, day := 17 }
+        stop := some { year := 2026, month := 9, day := 2 } }
+    general := common
+    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014, post2021,
+        staff2021, sea2020, prisoner2024, prisonerFewer, prisonerKept, prisonerForces]
+    precedence := [personOverFewer, personOverKept] }
+
+/-- From 3 September 2026 to 24 September 2026: with Resolución 56/2026, on foreign investment. -/
+def fromInvestment : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2026, month := 9, day := 3 }
         stop := some { year := 2026, month := 9, day := 24 } }
-    general :=
-      { name := "month-of-leave"
-        summary := "A worker who works eleven months in the year."
-        basis := [month2014]
-        outcome := fun _ _ =>
-          .determined { leave := { count := 30, unit := .day } } [month2014] }
-    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014, investmentPost]
+    general := common
+    exceptions := [fewer2014, atWork2014, person2014, forces2014, resident2014, post2026,
+        staff2021, sea2020, prisoner2024, prisonerFewer, prisonerKept, prisonerForces]
     precedence := [personOverFewer, personOverKept] }
 
 /-- Ley 189/2026: fewer than eleven months of work give leave in proportion. -/
@@ -483,7 +990,8 @@ def fewer2026 : Exception Local Answer :=
     applies := fun _ l =>
       l.underElevenMonths && !l.partTime &&
         (l.regime == .ordinary || l.regime == .naturalPerson ||
-          l.regime == .notPermanentResident || l.regime == .foreignInvestmentPost)
+          l.regime == .notPermanentResident || l.regime == .foreignInvestmentPost ||
+          l.regime == .foreignEntityStaff)
     outcome := fun _ _ => .undetermined [part2026] }
 
 /-- Ley 189/2026: part-time work gives leave in proportion. -/
@@ -493,7 +1001,8 @@ def part2026Leave : Exception Local Answer :=
     basis := [partial2026, month2026, thirty2026]
     applies := fun _ l =>
       l.partTime && (l.regime == .ordinary || l.regime == .naturalPerson ||
-          l.regime == .notPermanentResident || l.regime == .foreignInvestmentPost)
+          l.regime == .notPermanentResident || l.regime == .foreignInvestmentPost ||
+          l.regime == .foreignEntityStaff)
     outcome := fun _ _ => .undetermined [hours2026] }
 
 /-- Ley 189/2026: a worker kept at work rests fifteen days a year at least. -/
@@ -504,7 +1013,8 @@ def atWork2026 : Exception Local Answer :=
     basis := [kept2026, rest2026, calendar2026]
     applies := fun _ l =>
       l.keptAtWork && (l.regime == .ordinary || l.regime == .naturalPerson ||
-          l.regime == .notPermanentResident || l.regime == .foreignInvestmentPost)
+          l.regime == .notPermanentResident || l.regime == .foreignInvestmentPost ||
+          l.regime == .foreignEntityStaff)
     outcome := fun _ _ =>
       .determined { leave := { count := 15, unit := .day } } [kept2026, rest2026, calendar2026] }
 
@@ -517,19 +1027,22 @@ def forces2026 : Exception Local Answer :=
     applies := fun _ l => l.regime == .armedInstitutions
     outcome := fun _ _ => .undetermined [armedGap2026] }
 
-/-- Ley 189/2026: prisoners who work. -/
+/-- Ley 189/2026: prisoners who work, whose specific norm is Decreto-Ley 81/2023. -/
 def prisoners : Exception Local Answer :=
   { name := "prisoner"
-    summary := "A person deprived of liberty who works."
-    basis := [prison2026, prisonNorm2026]
-    applies := fun _ l => l.regime == .prisoner
-    outcome := fun _ _ => .undetermined [prisonGap] }
+    summary := "A person deprived of liberty who works eleven months in the year and is not \
+      kept at work."
+    basis := [prison2026, prisonNorm2026, month2024]
+    applies := fun _ l =>
+      l.regime == .prisoner && !l.underElevenMonths && !l.keptAtWork
+    outcome := fun _ _ =>
+      .determined { leave := { count := 30, unit := .day } } [prisonNorm2026, month2024] }
 
 /-- Ley 189/2026: seafarers on ships of foreign owners. -/
 def seafarers : Exception Local Answer :=
   { name := "seafarer"
     summary := "A seafarer who serves on a ship of a foreign owner or operator."
-    basis := [sea2026]
+    basis := [sea2026, sailor2020, sailing2020, procedure2020]
     applies := fun _ l => l.regime == .seafarer
     outcome := fun _ _ => .undetermined [seaGap] }
 
@@ -561,8 +1074,8 @@ def underLey189 : Rule Local Answer :=
         outcome := fun _ _ =>
           .determined { leave := { count := 30, unit := .day } } [month2026, thirty2026] }
     exceptions :=
-      [fewer2026, part2026Leave, atWork2026, forces2026, prisoners, seafarers, abroad,
-        unlisted2026] }
+      [fewer2026, part2026Leave, atWork2026, forces2026, prisoners, prisonerFewer, prisonerKept,
+        prisonerForces, seafarers, abroad, unlisted2026] }
 
 /-- Cuba's annual-leave cell. The standard worker is in no exception. -/
 def cell : Cell topic :=
@@ -571,6 +1084,8 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ =>
       { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .ordinary }
-    versions := [firstDays, underLey116, underLey189] }
+    versions :=
+      [fromCode, fromLey118, fromStaff, fromPosts, fromSea, fromPay, fromUnread, fromPrison,
+        fromInmates, fromInvestment, underLey189] }
 
 end OWL.World.CU.Cells.LaborAnnualLeave

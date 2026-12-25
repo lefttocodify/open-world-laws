@@ -20,13 +20,23 @@ inductive Regime where
   Revolucionarias and the Ministerio del Interior, reservists in their Servicio Militar Activo
   among them. -/
   | armedInstitutions
-  /-- Work of a person deprived of liberty. -/
+  /-- Work of a person deprived of liberty, outside `armedForcesPrisoner`. -/
   | prisoner
+  /-- Work of a person deprived of liberty, military or civilian, to whom the norms that the
+  Ministerio de las Fuerzas Armadas Revolucionarias approves under the only special provision of
+  Decreto-Ley 81/2023 apply. It is set apart from 17 March 2024. Before, the cell answers for it as
+  for `prisoner`. -/
+  | armedForcesPrisoner
   /-- Service on a ship of a foreign owner or operator. -/
   | seafarer
   /-- Work in another country under a cooperation agreement, a contract for the export of services
   or the like. -/
   | workingAbroad
+  /-- Work of a Cuban or a permanent resident whom a Cuban employing entity hires to serve in a
+  foreign company, representation, branch or institution established in Cuba, outside foreign
+  investment. It is set apart from 18 June 2014 to 28 September 2015 and from 31 May 2021 to 24
+  September 2026. On the other days the cell answers for it as for the common regime. -/
+  | foreignEntityStaff
   /-- Work of a foreigner or stateless person who is not a permanent resident in Cuba, with or
   without a work permit and whatever the employer, outside the posts of `foreignInvestmentPost`. It
   is set apart until 24 September 2026; from the next day the cell answers for it as for the common
@@ -38,11 +48,11 @@ inductive Regime where
   | unlistedForeigner
   /-- Work of a person who is not a permanent resident in Cuba, in a senior management post or a
   technical post of a joint venture, a wholly foreign company or an international economic
-  association contract that article 28.2 of Ley 118/2014 lets those bodies or parties give to such
-  a person. It is set apart from 28 June 2014 to 24 September 2026. Before, the cell answers for it
-  as for `notPermanentResident`. From 25 September 2026 it answers as for the common regime, for a
-  person under one of the classifications that article 3.2 of Ley 189/2026 lists; who is under none
-  has `unlistedForeigner` from that day. -/
+  association contract that article 31.2 of Ley 77/1995, then article 28.2 of Ley 118/2014, lets
+  those bodies or parties give to such a person. It is set apart until 24 September 2026. From the
+  next day the cell answers for it as for the common regime, for a person under one of the
+  classifications that article 3.2 of Ley 189/2026 lists; who is under none has `unlistedForeigner`
+  from that day. -/
   | foreignInvestmentPost
   deriving DecidableEq, Repr
 

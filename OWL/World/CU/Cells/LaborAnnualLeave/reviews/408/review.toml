@@ -349,3 +349,39 @@ jurisdiction = "CU"
 provision = "goc-2026-540-o78/articulo-55"
 version = "2026-09-25"
 language = "es"
+
+[[superseded]]
+case = "r408_post_first_day_of_law_118"
+statement = "(cell.fire r408_invest { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.isDetermined = false ∧ (cell.fire r408_invest { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.stops = []"
+reason = "The mirror now holds the regulations on work under foreign investment, the first of them Resolución 16/2014, from 28 June 2014. They put the paid annual leave there under the general legislation and speak of the holders of these posts among those hired, while article 28.2 of Ley 118/2014 lets the bodies of the company set their whole labour regime. The text does not say which prevails, so the cell now leaves the point to a person, and the answer has a human blocker."
+pull_request = 0
+
+[[superseded]]
+case = "r408_post_in_2020"
+statement = "(cell.fire r408_in2020 { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.isDetermined = false ∧ (cell.fire r408_in2020 { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.stops = []"
+reason = "The mirror now holds the regulations on work under foreign investment, among them Resolución 14/2018, in force on 1 June 2020. They put the paid annual leave there under the general legislation and speak of the holders of these posts among those hired, while article 28.2 of Ley 118/2014 lets the bodies of the company set their whole labour regime. The text does not say which prevails, so the cell now leaves the point to a person, and the answer has a human blocker."
+pull_request = 0
+
+[[superseded]]
+case = "r408_post_kept_2020"
+statement = "(cell.fire r408_in2020 { underElevenMonths := false, partTime := false, keptAtWork := true, regime := .foreignInvestmentPost }).2.isDetermined = false ∧ (cell.fire r408_in2020 { underElevenMonths := false, partTime := false, keptAtWork := true, regime := .foreignInvestmentPost }).2.stops = []"
+reason = "The mirror now holds the regulations on work under foreign investment, among them Resolución 14/2018, in force on 1 June 2020. They put the paid annual leave there under the general legislation and speak of the holders of these posts among those hired, while article 28.2 of Ley 118/2014 lets the bodies of the company set their whole labour regime. The text does not say which prevails, so the cell now leaves the point to a person, and the answer has a human blocker."
+pull_request = 0
+
+[[superseded]]
+case = "r408_post_short_year_2020"
+statement = "(cell.fire r408_in2020 { underElevenMonths := true, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.isDetermined = false ∧ (cell.fire r408_in2020 { underElevenMonths := true, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.stops = []"
+reason = "The mirror now holds the regulations on work under foreign investment, among them Resolución 14/2018, in force on 1 June 2020. They put the paid annual leave there under the general legislation and speak of the holders of these posts among those hired, while article 28.2 of Ley 118/2014 lets the bodies of the company set their whole labour regime. The text does not say which prevails, so the cell now leaves the point to a person, and the answer has a human blocker."
+pull_request = 0
+
+[[superseded]]
+case = "r408_post_after_decree_law_128"
+statement = "(cell.fire r408_sep2026 { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.isDetermined = false ∧ (cell.fire r408_sep2026 { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.stops = []"
+reason = "The mirror now holds the regulations on work under foreign investment, among them Resolución 56/2026, from 3 September 2026. They put the paid annual leave there under the general legislation and speak of the holders of these posts among those hired, while article 28.2 of Ley 118/2014 lets the bodies of the company set their whole labour regime. The text does not say which prevails, so the cell now leaves the point to a person, and the answer has a human blocker."
+pull_request = 0
+
+[[superseded]]
+case = "r408_post_last_old_day"
+statement = "(cell.fire r408_lastOld { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.isDetermined = false ∧ (cell.fire r408_lastOld { underElevenMonths := false, partTime := false, keptAtWork := false, regime := .foreignInvestmentPost }).2.stops = []"
+reason = "The mirror now holds the regulations on work under foreign investment, among them Resolución 56/2026, from 3 September 2026. They put the paid annual leave there under the general legislation and speak of the holders of these posts among those hired, while article 28.2 of Ley 118/2014 lets the bodies of the company set their whole labour regime. The text does not say which prevails, so the cell now leaves the point to a person, and the answer has a human blocker."
+pull_request = 0

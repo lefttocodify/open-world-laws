@@ -322,7 +322,8 @@ theorem armed_institutions_come_first_under_ley_189 :
       .undetermined [armedGap2026] := by
   and_intros <;> rfl
 
-/-- A prisoner who works waits for a specific norm from 25 September 2026. -/
+/-- Under Ley 189/2026 a prisoner who works has the month of Decreto-Ley 81/2023, the specific norm
+to which article 447.1 leaves that work. -/
 theorem prisoner_under_ley_189 :
     (cell.fire { year := 2026, month := 9, day := 25 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
@@ -331,31 +332,174 @@ theorem prisoner_under_ley_189 :
     (cell.fire { year := 2026, month := 9, day := 25 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .prisoner }).2 =
-      .undetermined [prisonGap] := by
+      .determined { leave := { count := 30, unit := .day } } [prisonNorm2026, month2024] := by
   and_intros <;> rfl
 
-/-- A prisoner who works has the general answer until 24 September 2026. -/
-theorem prisoner_under_ley_116 :
+/-- On 17 March 2024 Decreto-Ley 81/2023 gives a prisoner who works the month. The day before, the
+text leaves the leave open. -/
+theorem prisoner_on_each_side_of_decreto_ley_81 :
+    (cell.fire { year := 2024, month := 3, day := 16 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner" ∧
+    (cell.fire { year := 2024, month := 3, day := 16 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).2 =
+      .undetermined [prisonOpen2022] ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).2 =
+      .determined { leave := { count := 30, unit := .day } } [month2024] := by
+  and_intros <;> rfl
+
+/-- Until 28 November 2022 the point is what the Penal Code of 1987 lists for prisoners, and from
+the next day which rights of the labour code Ley 152/2022 makes applicable. -/
+theorem prisoner_on_each_side_of_ley_152 :
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner" ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).2 =
+      .undetermined [prisonOpen1999] ∧
+    (cell.fire { year := 2022, month := 11, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).2 =
+      .undetermined [prisonOpen1999] ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).2 =
+      .undetermined [prisonOpen2022] := by
+  and_intros <;> rfl
+
+/-- Before 17 March 2024 the point is open whatever the hours, the months worked or the agreement to
+stay at work. -/
+theorem prisoner_before_the_decree_law_comes_first :
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .prisoner }).1 =
+      "prisoner" ∧
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .prisoner }).2 =
+      .undetermined [prisonOpen1999] := by
+  and_intros <;> rfl
+
+/-- A prisoner who works less than eleven months has leave in proportion, under both codes. -/
+theorem prisoner_with_fewer_months :
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner-under-eleven-months" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .prisoner }).2 =
+      .undetermined [prisonShare] ∧
+    (cell.fire december2026
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner-under-eleven-months" ∧
+    (cell.fire december2026
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .prisoner }).2 =
+      .undetermined [prisonShare] := by
+  and_intros <;> rfl
+
+/-- Whether a prisoner can be kept at work instead of the leave is left to a person, under both
+codes. -/
+theorem prisoner_kept_at_work :
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .prisoner }).1 =
+      "prisoner-kept-at-work" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .prisoner }).2 =
+      .undetermined [prisonKept] ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .prisoner }).1 =
+      "prisoner-kept-at-work" ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .prisoner }).2 =
+      .undetermined [prisonKept] := by
+  and_intros <;> rfl
+
+/-- Decreto-Ley 81/2023 counts the months worked and not the hours of a day, so a prisoner who works
+part-time for eleven months has the month. -/
+theorem prisoner_part_time :
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := true, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner" ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := true, keptAtWork := false
+        regime := .prisoner }).2.value? =
+      some { leave := { count := 30, unit := .day } } := by
+  and_intros <;> rfl
+
+/-- The month of prisoners holds on each side of 3 September 2026 and on the last day of Ley
+116/2013. -/
+theorem prisoner_on_the_last_days :
+    (cell.fire { year := 2026, month := 9, day := 2 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner" ∧
+    (cell.fire { year := 2026, month := 9, day := 2 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).1 =
+      "prisoner" ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .prisoner }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
     (cell.fire { year := 2026, month := 9, day := 24 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .prisoner }).1 =
-      "month-of-leave" ∧
+      "prisoner" ∧
     (cell.fire { year := 2026, month := 9, day := 24 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .prisoner }).2.value? =
       some { leave := { count := 30, unit := .day } } := by
   and_intros <;> rfl
 
-/-- A prisoner who works waits for that norm whatever the hours or the months worked. -/
-theorem prisoner_comes_first :
-    (cell.fire december2026
-      { underElevenMonths := true, partTime := true, keptAtWork := true
-        regime := .prisoner }).1 =
+/-- From 17 March 2024 the prisoners whom the ministry of the armed forces rules wait for its norms,
+whatever their hours or months. Before, they are answered as any prisoner. -/
+theorem prisoner_of_the_armed_forces :
+    (cell.fire { year := 2024, month := 3, day := 16 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedForcesPrisoner }).1 =
       "prisoner" ∧
+    (cell.fire { year := 2024, month := 3, day := 16 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedForcesPrisoner }).2 =
+      .undetermined [prisonOpen2022] ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedForcesPrisoner }).1 =
+      "armed-forces-prisoner" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedForcesPrisoner }).2 =
+      .undetermined [prisonForcesGap] ∧
     (cell.fire december2026
       { underElevenMonths := true, partTime := true, keptAtWork := true
-        regime := .prisoner }).2 =
-      .undetermined [prisonGap] := by
+        regime := .armedForcesPrisoner }).1 =
+      "armed-forces-prisoner" ∧
+    (cell.fire december2026
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .armedForcesPrisoner }).2 =
+      .undetermined [prisonForcesGap] := by
   and_intros <;> rfl
 
 /-- A seafarer with a foreign shipowner waits for a specific norm from 25 September 2026. -/
@@ -370,16 +514,46 @@ theorem seafarer_under_ley_189 :
       .undetermined [seaGap] := by
   and_intros <;> rfl
 
-/-- A seafarer with a foreign shipowner has the general answer until 24 September 2026. -/
-theorem seafarer_under_ley_116 :
-    (cell.fire { year := 2026, month := 9, day := 24 }
+/-- A seafarer with a foreign shipowner waits for norms that the mirror does not hold from the first
+day of the cell. On 9 July 2020 Resolución 467/2019 changes which ones. -/
+theorem seafarer_on_each_side_of_resolucion_467 :
+    (cell.fire { year := 2014, month := 6, day := 18 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .seafarer }).1 =
-      "month-of-leave" ∧
+      "seafarer" ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .seafarer }).2 =
+      .undetermined [seaGap2014] ∧
+    (cell.fire { year := 2020, month := 7, day := 8 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .seafarer }).2 =
+      .undetermined [seaGap2014] ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .seafarer }).1 =
+      "seafarer" ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .seafarer }).2 =
+      .undetermined [seaGap] ∧
     (cell.fire { year := 2026, month := 9, day := 24 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
-        regime := .seafarer }).2.value? =
-      some { leave := { count := 30, unit := .day } } := by
+        regime := .seafarer }).2 =
+      .undetermined [seaGap] := by
+  and_intros <;> rfl
+
+/-- Under Ley 116/2013 those norms come first whatever the hours, the months worked or the agreement
+to stay at work. -/
+theorem seafarer_comes_first_under_ley_116 :
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .seafarer }).1 =
+      "seafarer" ∧
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .seafarer }).2 =
+      .undetermined [seaGap2014] := by
   and_intros <;> rfl
 
 /-- A seafarer with a foreign shipowner waits for that norm whatever the hours or the months
@@ -532,17 +706,17 @@ theorem unlisted_foreigner_comes_first :
       .undetermined [unlistedGap] := by
   and_intros <;> rfl
 
-/-- From 28 June 2014 Ley 118/2014 leaves the labour rules of these posts to the company. The day
-before, the person is one of those whom the Code leaves out. -/
-theorem foreign_investment_post_from_the_first_day_of_ley_118 :
-    (cell.fire { year := 2014, month := 6, day := 27 }
+/-- Until 27 June 2014 the holder of such a post waits for a resolution of 2003. From the next day
+the text leaves open whether the company alone sets the leave. -/
+theorem foreign_investment_post_on_each_side_of_ley_118 :
+    (cell.fire { year := 2014, month := 6, day := 18 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .foreignInvestmentPost }).1 =
-      "not-permanent-resident" ∧
+      "foreign-investment-post" ∧
     (cell.fire { year := 2014, month := 6, day := 27 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .foreignInvestmentPost }).2 =
-      .undetermined [firstDaysGap] ∧
+      .undetermined [postGap] ∧
     (cell.fire { year := 2014, month := 6, day := 28 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .foreignInvestmentPost }).1 =
@@ -550,15 +724,61 @@ theorem foreign_investment_post_from_the_first_day_of_ley_118 :
     (cell.fire { year := 2014, month := 6, day := 28 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .foreignInvestmentPost }).2 =
-      .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
-          o de las empresas de capital totalmente extranjero o las partes en los contratos de \
-          asociación económica internacional"))
-        [posts2014] := by
+      .undetermined [postOpen] := by
   and_intros <;> rfl
 
-/-- On 24 September 2026 the company still sets those rules. From the next day the labour code
-applies to the person, who is under one of its five classifications, and gives the month. -/
+/-- The point stays open under each regulation, until 24 September 2026. From the next day the
+labour code applies to the person, who is under one of its five classifications, and gives the
+month. -/
 theorem foreign_investment_post_on_each_side_of_the_new_code :
+    (cell.fire { year := 2018, month := 8, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2018, month := 8, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .undetermined [postOpen] ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .undetermined [postOpen] ∧
+    (cell.fire { year := 2020, month := 12, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2020, month := 12, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .undetermined [postOpen] ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .undetermined [postOpen] ∧
+    (cell.fire { year := 2026, month := 9, day := 2 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2026, month := 9, day := 2 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .undetermined [postOpen] ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).1 =
+      "foreign-investment-post" ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignInvestmentPost }).2 =
+      .undetermined [postOpen] ∧
     (cell.fire { year := 2026, month := 9, day := 24 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .foreignInvestmentPost }).1 =
@@ -566,10 +786,7 @@ theorem foreign_investment_post_on_each_side_of_the_new_code :
     (cell.fire { year := 2026, month := 9, day := 24 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .foreignInvestmentPost }).2 =
-      .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
-          o de las empresas de capital totalmente extranjero o las partes en los contratos de \
-          asociación económica internacional"))
-        [posts2014] ∧
+      .undetermined [postOpen] ∧
     (cell.fire { year := 2026, month := 9, day := 25 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .foreignInvestmentPost }).1 =
@@ -580,8 +797,7 @@ theorem foreign_investment_post_on_each_side_of_the_new_code :
       some { leave := { count := 30, unit := .day } } := by
   and_intros <;> rfl
 
-/-- The company sets those rules whatever the hours, the months worked or the agreement to stay at
-work. -/
+/-- The point is open whatever the hours, the months worked or the agreement to stay at work. -/
 theorem foreign_investment_post_comes_first_under_ley_118 :
     (cell.fire june2020
       { underElevenMonths := true, partTime := true, keptAtWork := true
@@ -590,10 +806,7 @@ theorem foreign_investment_post_comes_first_under_ley_118 :
     (cell.fire june2020
       { underElevenMonths := true, partTime := true, keptAtWork := true
         regime := .foreignInvestmentPost }).2 =
-      .delegated (.body (.other "órganos de dirección y administración de las empresas mixtas \
-          o de las empresas de capital totalmente extranjero o las partes en los contratos de \
-          asociación económica internacional"))
-        [posts2014] := by
+      .undetermined [postOpen] := by
   and_intros <;> rfl
 
 /-- Under Ley 189/2026 the other exceptions reach the holder of such a post as they reach any
@@ -618,23 +831,27 @@ theorem foreign_investment_post_in_the_exceptions_of_ley_189 :
   and_intros <;> rfl
 
 /-- On each side of 28 June 2014 the other foreigners who are not permanent residents wait for the
-norms that the mirror does not hold, which are not the same ones. -/
+law on foreigners. -/
 theorem not_permanent_resident_on_each_side_of_ley_118 :
-    (cell.fire { year := 2014, month := 6, day := 27 }
+    (cell.fire { year := 2014, month := 6, day := 18 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .notPermanentResident }).1 =
       "not-permanent-resident" ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .notPermanentResident }).2 =
+      .undetermined [residentGap] ∧
     (cell.fire { year := 2014, month := 6, day := 27 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .notPermanentResident }).2 =
-      .undetermined [firstDaysGap] ∧
-    (cell.fire { year := 2014, month := 6, day := 28 }
-      { underElevenMonths := false, partTime := false, keptAtWork := false
-        regime := .notPermanentResident }).1 =
-      "not-permanent-resident" ∧
+      .undetermined [residentGap] ∧
     (cell.fire { year := 2014, month := 6, day := 28 }
       { underElevenMonths := false, partTime := false, keptAtWork := false
         regime := .notPermanentResident }).2 =
+      .undetermined [residentGap] ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .unlistedForeigner }).2 =
       .undetermined [residentGap] := by
   and_intros <;> rfl
 
@@ -672,6 +889,430 @@ theorem standard_worker_on_the_first_day_of_ley_118 :
       .determined { leave := { count := 30, unit := .day } } [month2014] ∧
     (cell.standard { year := 2014, month := 6, day := 28 }).2 =
       .determined { leave := { count := 30, unit := .day } } [month2014] := by
+  and_intros <;> rfl
+
+/-- The staff supplied to foreign entities wait for a resolution that the mirror does not hold until
+28 September 2015, and again from 31 May 2021 to 24 September 2026, whatever the hours or the months
+worked. -/
+theorem foreign_entity_staff_waits :
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "foreign-entity-staff" ∧
+    (cell.fire { year := 2014, month := 6, day := 18 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2 =
+      .undetermined [staffGap2014] ∧
+    (cell.fire { year := 2015, month := 9, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2 =
+      .undetermined [staffGap2014] ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "foreign-entity-staff" ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2 =
+      .undetermined [staffGap2021] ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := true, partTime := true, keptAtWork := true
+        regime := .foreignEntityStaff }).2 =
+      .undetermined [staffGap2021] ∧
+    (cell.fire { year := 2026, month := 9, day := 24 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2 =
+      .undetermined [staffGap2021] := by
+  and_intros <;> rfl
+
+/-- From 29 September 2015 to 30 May 2021, and from 25 September 2026, the same staff have the leave
+of any worker. -/
+theorem foreign_entity_staff_under_the_general_legislation :
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2021, month := 5, day := 30 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2021, month := 5, day := 30 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "under-eleven-months" ∧
+    (cell.fire june2020
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2 =
+      .undetermined [part2014] ∧
+    (cell.fire june2020
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .foreignEntityStaff }).1 =
+      "kept-at-work" ∧
+    (cell.fire june2020
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .foreignEntityStaff }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2026, month := 9, day := 25 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire december2026
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "under-eleven-months" ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := true, keptAtWork := false
+        regime := .foreignEntityStaff }).1 =
+      "part-time" ∧
+    (cell.fire december2026
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .foreignEntityStaff }).2.value? =
+      some { leave := { count := 15, unit := .day } } := by
+  and_intros <;> rfl
+
+/-- On 28 June 2014 the standard worker, the worker kept at work and the worker of a natural person
+have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_ley_118 :
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2014, month := 6, day := 28 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 29 September 2015 the standard worker, the worker kept at work and the worker of a natural
+person have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_staff_rules :
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2015, month := 9, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 1 September 2018 the standard worker, the worker kept at work and the worker of a natural
+person have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_resolucion_14 :
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2018, month := 9, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 9 July 2020 the standard worker, the worker kept at work and the worker of a natural person
+have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_resolucion_467 :
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2020, month := 7, day := 9 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 1 January 2021 the standard worker, the worker kept at work and the worker of a natural
+person have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_resolucion_33 :
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2021, month := 1, day := 1 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 31 May 2021 the standard worker, the worker kept at work and the worker of a natural person
+have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_resolucion_61 :
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2021, month := 5, day := 31 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 29 November 2022 the standard worker, the worker kept at work and the worker of a natural
+person have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_ley_152 :
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2022, month := 11, day := 29 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 17 March 2024 the standard worker, the worker kept at work and the worker of a natural person
+have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_decreto_ley_81 :
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2024, month := 3, day := 17 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
+  and_intros <;> rfl
+
+/-- On 3 September 2026 the standard worker, the worker kept at work and the worker of a natural
+person have the answers they had. -/
+theorem answers_unchanged_on_the_first_day_of_resolucion_56 :
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "month-of-leave" ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 30, unit := .day } } ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).1 =
+      "kept-at-work" ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := true
+        regime := .ordinary }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).1 =
+      "natural-person-employer" ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .naturalPerson }).2.value? =
+      some { leave := { count := 7, unit := .day } } ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := true, partTime := false, keptAtWork := false
+        regime := .ordinary }).1 =
+      "under-eleven-months" ∧
+    (cell.fire { year := 2026, month := 9, day := 3 }
+      { underElevenMonths := false, partTime := false, keptAtWork := false
+        regime := .armedInstitutions }).1 =
+      "armed-institutions" := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.LaborAnnualLeave

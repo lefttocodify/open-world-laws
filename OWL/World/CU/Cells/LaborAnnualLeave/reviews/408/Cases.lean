@@ -236,67 +236,6 @@ theorem r408_post_before_law_118 :
         regime := .foreignInvestmentPost }).2 = true := by
   and_intros <;> rfl
 
-/-- Article 28.2 of Law 118 leaves the labour regime, rights and obligations of these workers to the
-bodies of the enterprise or the parties: no figure, and nothing the text leaves open. -/
-theorem r408_post_first_day_of_law_118 :
-    (cell.fire r408_invest
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.isDetermined = false ∧
-    (cell.fire r408_invest
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.stops = [] := by
-  and_intros <;> rfl
-
-/-- So in 2020. -/
-theorem r408_post_in_2020 :
-    (cell.fire r408_in2020
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.isDetermined = false ∧
-    (cell.fire r408_in2020
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.stops = [] := by
-  and_intros <;> rfl
-
-/-- Where the worker is kept at work, that too is part of the regime the bodies determine. -/
-theorem r408_post_kept_2020 :
-    (cell.fire r408_in2020
-      { underElevenMonths := false, partTime := false, keptAtWork := true,
-        regime := .foreignInvestmentPost }).2.isDetermined = false ∧
-    (cell.fire r408_in2020
-      { underElevenMonths := false, partTime := false, keptAtWork := true,
-        regime := .foreignInvestmentPost }).2.stops = [] := by
-  and_intros <;> rfl
-
-/-- And where the worker does not work eleven months. -/
-theorem r408_post_short_year_2020 :
-    (cell.fire r408_in2020
-      { underElevenMonths := true, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.isDetermined = false ∧
-    (cell.fire r408_in2020
-      { underElevenMonths := true, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.stops = [] := by
-  and_intros <;> rfl
-
-/-- Decree-Law 128 leaves article 28 as it was. -/
-theorem r408_post_after_decree_law_128 :
-    (cell.fire r408_sep2026
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.isDetermined = false ∧
-    (cell.fire r408_sep2026
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.stops = [] := by
-  and_intros <;> rfl
-
-/-- So on the last day of the Code of 2013. -/
-theorem r408_post_last_old_day :
-    (cell.fire r408_lastOld
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.isDetermined = false ∧
-    (cell.fire r408_lastOld
-      { underElevenMonths := false, partTime := false, keptAtWork := false,
-        regime := .foreignInvestmentPost }).2.stops = [] := by
-  and_intros <;> rfl
-
 /-- Articles 3.2 and 7 of the Code of 2026 apply it to them, and adaptations for foreign investment
 may not affect their rights: the common month. -/
 theorem r408_post_first_new_day :
