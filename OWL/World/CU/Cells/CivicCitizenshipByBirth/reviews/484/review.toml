@@ -109,3 +109,27 @@ provision = "goc-2026-291-o39/disposicion-final-tercera"
 version = "2026-11-01"
 found_by = "reviewer"
 why = "It repeals Decreto-Ley 352, and with it the bar on those who acted against the State."
+
+[[superseded]]
+case = "r484_day_before_coverage"
+statement = "(cell.standard { year := 2017, month := 12, day := 31 }).1 = \"outside-coverage\""
+reason = "The cell now starts on 13 July 1992, the first day on which the mirror holds article 29 of the Constitution of 1976. So 31 December 2017 is inside it."
+pull_request = 615
+
+[[superseded]]
+case = "r484_soil_2018"
+statement = "(cell.standard { year := 2018, month := 6, day := 1 }).2.value?.map (·.soil.isDetermined) = some false"
+reason = "The mirror now holds the Constitution of 1976, whose article 29 a) makes birth in Cuba count on a condition about the parents. So the answer is determined."
+pull_request = 615
+
+[[superseded]]
+case = "r484_soil_eve_of_constitution"
+statement = "(cell.standard { year := 2019, month := 4, day := 9 }).2.value?.map (·.soil.isDetermined) = some false"
+reason = "The mirror now holds the Constitution of 1976, in force until 9 April 2019, whose article 29 a) makes birth in Cuba count on a condition about the parents. So the answer is determined."
+pull_request = 615
+
+[[superseded]]
+case = "r484_service_soil_2018"
+statement = "(cell.fire { year := 2018, month := 6, day := 1 } { family := .service }).2.value?.map (·.soil.isDetermined) = some false"
+reason = "The mirror now holds the Constitution of 1976, whose article 29 a) leaves out the children of foreigners in the service of their government or of an international organisation. So the answer is determined, and is that birth in Cuba gives nothing."
+pull_request = 615

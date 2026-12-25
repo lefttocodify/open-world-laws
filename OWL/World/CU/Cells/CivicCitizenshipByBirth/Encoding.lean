@@ -3,26 +3,94 @@ import OWL.World.CU.Cells.CivicCitizenshipByBirth.Local
 /-!
 # Cuba's citizenship by birth: the encoding
 
-The cell covers from 1 January 2018, the first day of Decreto-Ley 352/2017, in three versions:
+The cell covers from 13 July 1992, the first day on which the text mirror holds article 29 of the
+Constitution of 1976, in four versions:
 
-- Until 9 April 2019, Decreto-Ley 352: the child born abroad to a Cuban mother or father acquires
-  citizenship by birth on application. What birth in Cuba gave waits for the Constitution of 1976,
-  which the text mirror does not hold.
-- From 10 April 2019, article 34 of the Constitution as well: birth in Cuba gives citizenship on a
-  condition about the parents' service and residence.
-- From 1 November 2026, Ley 172/2024, the Ley de Ciudadanía, which repeals the decree-law: the same
-  answers, with the requirements for the children of foreigners who are not residents.
+- Until 31 December 2017, article 29: birth in Cuba gives citizenship on a condition about the
+  parents' service and residence. Whether a child born abroad to a Cuban parent had to settle in
+  Cuba, as the Decreto 358 of 1944 says, is left to a person.
+- From 1 January 2018, Decreto-Ley 352/2017 as well: the child born abroad to a Cuban mother or
+  father acquires citizenship by birth on application.
+- From 10 April 2019, article 34 of the Constitution of 2019 in place of article 29, with the same
+  answers.
+- From 1 November 2026, Ley 172/2024, the Ley de Ciudadanía, which repeals the decree and the
+  decree-law: the same answers, with the requirements for the children of foreigners who are not
+  residents.
 
-Four cases get another answer, each an exception on the fact `family`, whose values exclude one
+Five cases get another answer, each an exception on the fact `family`, whose values exclude one
 another: the children of foreigners in the service of their government or of an international
-organisation; until 31 October 2026, those of foreigners who are not permanent residents; those of
-a parent who lost Cuban citizenship; and, until 31 October 2026, those whose application is
-archived for acts against the State.
+organisation; until 31 October 2026, those of foreigners who are not permanent residents; until 31
+December 2017, those of a Cuban on an official mission abroad; those of a parent who lost Cuban
+citizenship; and, from 1 January 2018 to 31 October 2026, those whose application is archived for
+acts against the State.
 -/
 
 namespace OWL.World.CU.Cells.CivicCitizenshipByBirth
 
 open OWL OWL.Topics.Civic.Citizenship.ByBirth.V1
+
+/-- Constitution of 1976, article 29 a): birth in Cuba. -/
+def c29a : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-29"
+    version := "1992-07-13", language := "es"
+    quote := "a) los nacidos en el territorio nacional, con excepción de los hijos de extranjeros \
+      que se encuentren al servicio de su gobierno o de organismos internacionales. La ley \
+      establece los requisitos y las formalidades para el caso de los hijos de los extranjeros \
+      residentes no permanentes en el país;" }
+
+/-- Constitution of 1976, article 29 b): birth abroad to a Cuban on an official mission. -/
+def c29b : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-29"
+    version := "1992-07-13", language := "es"
+    quote := "b) los nacidos en el extranjero de padre o madre cubanos, que se hallen cumpliendo \
+      misión oficial;" }
+
+/-- Constitution of 1976, article 29 c): birth abroad to a Cuban parent. -/
+def c29c : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-29"
+    version := "1992-07-13", language := "es"
+    quote := "c) los nacidos en el extranjero de padre o madre cubanos, previo el cumplimiento de \
+      las formalidades que la ley señala;" }
+
+/-- Constitution of 1976, article 29 ch): birth abroad to a parent who has lost Cuban citizenship.
+-/
+def c29ch : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-29"
+    version := "1992-07-13", language := "es"
+    quote := "ch) los nacidos fuera del territorio nacional, de padre o madre naturales de la \
+      República de Cuba que hayan perdido la ciudadanía cubana, siempre que la reclamen en la \
+      forma que señala la ley;" }
+
+/-- Decreto 358/1944, article 3 a): birth in Cuba. -/
+def r3a : Cite :=
+  { source := "CU", provision := "go-1944-na112-decreto-358/articulo-3", version := "1959-04-24"
+    language := "es"
+    quote := "a) Todos los nacidos en el territorio de la República, con excepción de los hijos de \
+      los extranjeros que se encuentren al servicio de su Gobierno." }
+
+/-- Decreto 358/1944, article 3 b): birth abroad to a Cuban parent. -/
+def r3b : Cite :=
+  { source := "CU", provision := "go-1944-na112-decreto-358/articulo-3", version := "1959-04-24"
+    language := "es"
+    quote := "b) Los nacidos en territorio extranjero, de padre o madre cubanos, por el solo hecho \
+      de avecindarse aquéllos en Cuba." }
+
+/-- Decreto 358/1944, article 3 c): birth abroad to a parent who has lost Cuban citizenship. -/
+def r3c : Cite :=
+  { source := "CU", provision := "go-1944-na112-decreto-358/articulo-3", version := "1959-04-24"
+    language := "es"
+    quote := "c) Los que, habiendo nacido fuera del territorio de la República de padre o madre \
+      natural de Cuba que hubiesen perdido la ciudadanía cubana, reclamen ésta en la forma y con \
+      sujeción a las condiciones que señale la Ley." }
+
+/-- Decreto 358/1944, article 6: the entry in the registry that this child has to show. -/
+def r6 : Cite :=
+  { source := "CU", provision := "go-1944-na112-decreto-358/articulo-6", version := "1944-03-03"
+    language := "es"
+    quote := "una certificación, expedida por el Encargado del Registro Civil correspondiente, de \
+      la inscripción de su derecho a disfrutar de la ciudadanía cubana, expresiva de todas las \
+      circunstancias que se mencionan en los artículos 13 y 35 del Decreto número 504, de fecha 9 \
+      de marzo de 1938." }
 
 /-- Decreto-Ley 352/2017, article 1: the right of those born abroad to a Cuban parent. -/
 def d1 : Cite :=
@@ -165,75 +233,189 @@ def l34stay : Cite :=
     quote := "d) acreditar que residen de forma efectiva en el territorio nacional, durante un \
       término de tres años consecutivos o más anteriores a la fecha de la solicitud." }
 
-/-- The Constitution of 1976, for the days before that of 2019. -/
-def old : Blocker :=
-  .gap "the Constitución de la República de Cuba of 24 February 1976, as the reforms of 1978, 1992 \
-    and 2002 left it, which the first final provision of the Constitution of 2019 repeals, and \
-    which the text mirror does not hold: who was Cuban by birth, from 1 January 2018 to 9 April \
-    2019, among those born in Cuba and those born abroad to a parent who had lost Cuban \
-    citizenship"
+/-- Whether a child born abroad to a Cuban parent had to settle in Cuba, until 31 December 2017. -/
+def settling : Blocker :=
+  .human r3b "por el solo hecho de avecindarse aquéllos en Cuba"
+    "Whether a child born abroad to a Cuban parent had to settle in Cuba to be a citizen by \
+    birth, until 31 December 2017. Article 29 c) of the Constitution of 1976 asks only that the \
+    formalities the law sets be met first. The law was the Decreto 358 of 1944, whose article 3 b) \
+    makes the child a Cuban by settling in Cuba. It can be read as one of those formalities, and \
+    then a child who lives abroad is not a citizen. Or it can be read as a condition from before \
+    the Constitution, which article 29 c) does not name, and then the child is a citizen once the \
+    parents have done the paperwork."
 
-/-- The Decreto 358 of 1944, for the same days. -/
-def oldDecree : Blocker :=
-  .gap "the Decreto 358, 'Reglamento de Ciudadanía', of 4 February 1944, which the third final \
-    provision of Ley 172/2024 repeals, so far as it was in force from 1 January 2018 to 9 April \
-    2019, and which the text mirror does not hold: what it asked of those born in Cuba and of \
-    those born abroad to a parent who had lost Cuban citizenship"
+/-- What the law asked of the children of foreigners who were not permanent residents, under the
+Constitution of 1976. -/
+def stay1976 : Blocker :=
+  .human c29a "La ley establece los requisitos y las formalidades"
+    "Whether a child born in Cuba to foreigners who were not permanent residents was a citizen by \
+    birth, until 9 April 2019. Article 29 a) of the Constitution of 1976 has the law set \
+    requirements for these children, and no provision read sets any. Article 3 a) of the Decreto \
+    358 of 1944 can be read as that law. It makes everyone born in Cuba a Cuban, save the \
+    children of foreigners in the service of their government, and asks nothing about residence. \
+    Or the decree can be read as silent on requirements that came after it, and then the law that \
+    the Constitution announces for these children was never made."
 
-/-- The Decreto 358 of 1944, for the children of foreigners who are not permanent residents. -/
-def decreeSoil : Blocker :=
-  .gap "the Decreto 358, 'Reglamento de Ciudadanía', of 4 February 1944, which the third final \
-    provision of Ley 172/2024 repeals, so far as it was in force from 10 April 2019 to 31 \
-    October 2026, and which the text mirror does not hold: the requirements that article 34 a) of \
-    the Constitution leaves to the law for the children, born in Cuba, of foreigners who are not \
-    permanent residents"
+/-- The same under the Constitution of 2019, until Ley 172/2024. -/
+def stay2019 : Blocker :=
+  .human c34a "La ley establece los requisitos y las formalidades"
+    "Whether a child born in Cuba to foreigners who are not permanent residents was a citizen by \
+    birth, from 10 April 2019 to 31 October 2026. Article 34 a) of the Constitution has the law \
+    set requirements for these children, and no provision read sets any for those days. Article 3 \
+    a) of the Decreto 358 of 1944 can be read as that law. It makes everyone born in Cuba a Cuban, \
+    save the children of foreigners in the service of their government, and asks nothing about \
+    residence. Or the decree can be read as silent on requirements that came after it, and then \
+    these children waited for Ley 172/2024, which sets them."
 
-/-- The Decreto 358 of 1944, for the claim of the child of a parent who lost citizenship. -/
-def decreeClaim : Blocker :=
-  .gap "the Decreto 358, 'Reglamento de Ciudadanía', of 4 February 1944, which the third final \
-    provision of Ley 172/2024 repeals, so far as it was in force from 10 April 2019 to 31 \
-    October 2026, and which the text mirror does not hold: the form in which article 34 d) of the \
-    Constitution has the child, born abroad, of a parent who lost Cuban citizenship claim it"
+/-- The entry in the civil registry by which the child of a parent who lost citizenship claims it.
+-/
+def claim : Blocker :=
+  .gap "the articles 13 and 35 of the Decreto 504 of 9 March 1938, to which article 6 of the \
+    Decreto 358 of 1944 refers, and the Ley 51 of 15 July 1985, 'Del Registro del Estado Civil', \
+    on the entry of the acquisition of Cuban citizenship, so far as each was in force from 13 July \
+    1992 to 31 October 2026, and which the text mirror does not hold: how the child, born abroad, \
+    of a parent who had lost Cuban citizenship claims it, and whether the parents can do so"
 
-/-- Until 9 April 2019, the child of a parent who had lost Cuban citizenship. Decreto-Ley 352 is
-about the children of a Cuban parent, so nothing read answers for this child. -/
-def former2018 : Exception Local Answer :=
+/-- Until 31 December 2017, the child of foreigners in the service of their government or of an
+international organisation gets nothing from birth in Cuba. -/
+def service1992 : Exception Local Answer :=
+  { name := "foreign-service"
+    summary := "A child born in Cuba to foreigners in the service of their government or of an \
+      international organisation, under article 29 a) of the Constitution of 1976."
+    basis := [c29a, c29c, r3b]
+    applies := fun _ l => l.family == .service
+    outcome := fun _ _ =>
+      .determined
+        { soil := .determined .none [c29a]
+          throughMother := .undetermined [settling]
+          throughFather := .undetermined [settling] }
+        [c29a, c29c, r3b] }
+
+/-- Until 31 December 2017, the child of foreigners who are not permanent residents. -/
+def nonresident1992 : Exception Local Answer :=
+  { name := "non-permanent-residents"
+    summary := "A child born in Cuba to foreigners who are not permanent residents, nor in the \
+      service of their government or of an international organisation, under the Constitution of \
+      1976."
+    basis := [c29a, r3a, c29c, r3b]
+    applies := fun _ l => l.family == .nonresident
+    outcome := fun _ _ =>
+      .determined
+        { soil := .undetermined [stay1976]
+          throughMother := .undetermined [settling]
+          throughFather := .undetermined [settling] }
+        [c29a, r3a, c29c, r3b] }
+
+/-- Until 31 December 2017, the child of a Cuban on an official mission is a citizen with no
+formality: article 29 b) sets none. -/
+def mission1992 : Exception Local Answer :=
+  { name := "official-mission"
+    summary := "A child born abroad to a Cuban mother or father who is on an official mission, \
+      under article 29 b) of the Constitution of 1976."
+    basis := [c29a, c29b]
+    applies := fun _ l => l.family == .mission
+    outcome := fun _ _ =>
+      .determined
+        { soil := .determined .conditional [c29a]
+          throughMother := .determined true [c29b]
+          throughFather := .determined true [c29b] }
+        [c29a, c29b] }
+
+/-- Until 9 April 2019, the child of a parent who had lost Cuban citizenship. How the child claims
+it waits for the law on the civil registry. -/
+def former1976 : Exception Local Answer :=
   { name := "former-citizen-parent"
     summary := "A child born abroad whose only parent who was ever Cuban, by birth, has lost that \
-      citizenship, before the Constitution of 2019."
-    basis := [d1]
+      citizenship, under article 29 ch) of the Constitution of 1976."
+    basis := [c29a, c29ch, r3c, r6]
     applies := fun _ l => l.family == .former
-    outcome := fun _ _ => .undetermined [old, oldDecree] }
+    outcome := fun _ _ =>
+      .determined
+        { soil := .determined .conditional [c29a]
+          throughMother := .undetermined [claim]
+          throughFather := .undetermined [claim] }
+        [c29a, c29ch, r3c, r6] }
 
-/-- Until 9 April 2019, an application that is archived for acts against the State. -/
+/-- From 13 July 1992 to 31 December 2017: article 29 of the Constitution of 1976, with the Decreto
+358 of 1944. -/
+def from1992 : Rule Local Answer :=
+  { inForce := { start := { year := 1992, month := 7, day := 13 },
+                 stop := some { year := 2017, month := 12, day := 31 } }
+    general :=
+      { name := "constitution-of-1976"
+        summary := "Any other child, under article 29 of the Constitution of 1976."
+        basis := [c29a, c29c, r3b]
+        outcome := fun _ _ =>
+          .determined
+            { soil := .determined .conditional [c29a]
+              throughMother := .undetermined [settling]
+              throughFather := .undetermined [settling] }
+            [c29a, c29c, r3b] }
+    exceptions := [service1992, nonresident1992, mission1992, former1976] }
+
+/-- From 1 January 2018 to 9 April 2019, the child of foreigners in the service of their government
+or of an international organisation gets nothing from birth in Cuba. -/
+def service2018 : Exception Local Answer :=
+  { name := "foreign-service"
+    summary := "A child born in Cuba to foreigners in the service of their government or of an \
+      international organisation, under article 29 a) of the Constitution of 1976."
+    basis := [c29a, c29c, d1, d4]
+    applies := fun _ l => l.family == .service
+    outcome := fun _ _ =>
+      .determined
+        { soil := .determined .none [c29a]
+          throughMother := .determined true [c29c, d1, d4]
+          throughFather := .determined true [c29c, d1, d4] }
+        [c29a, c29c, d1, d4] }
+
+/-- From 1 January 2018 to 9 April 2019, the child of foreigners who are not permanent residents.
+-/
+def nonresident2018 : Exception Local Answer :=
+  { name := "non-permanent-residents"
+    summary := "A child born in Cuba to foreigners who are not permanent residents, nor in the \
+      service of their government or of an international organisation, under the Constitution of \
+      1976."
+    basis := [c29a, r3a, c29c, d1, d4]
+    applies := fun _ l => l.family == .nonresident
+    outcome := fun _ _ =>
+      .determined
+        { soil := .undetermined [stay1976]
+          throughMother := .determined true [c29c, d1, d4]
+          throughFather := .determined true [c29c, d1, d4] }
+        [c29a, r3a, c29c, d1, d4] }
+
+/-- From 1 January 2018 to 9 April 2019, an application that is archived for acts against the State.
+-/
 def opposed2018 : Exception Local Answer :=
   { name := "archived-application"
     summary := "A child born abroad to a Cuban parent, where the child, that parent or the legal \
       representative acted against the foundations of the State, before the Constitution of 2019."
-    basis := [d1, archive]
+    basis := [c29a, c29c, d1, archive]
     applies := fun _ l => l.family == .opposed
     outcome := fun _ _ =>
       .determined
-        { soil := .undetermined [old, oldDecree]
-          throughMother := .determined false [archive]
-          throughFather := .determined false [archive] }
-        [d1, archive] }
+        { soil := .determined .conditional [c29a]
+          throughMother := .determined false [c29c, archive]
+          throughFather := .determined false [c29c, archive] }
+        [c29a, c29c, d1, archive] }
 
-/-- From 1 January 2018 to 9 April 2019: Decreto-Ley 352/2017, before the Constitution of 2019. -/
+/-- From 1 January 2018 to 9 April 2019: article 29 of the Constitution of 1976, with Decreto-Ley
+352/2017 for those born abroad. -/
 def from2018 : Rule Local Answer :=
   { inForce := { start := { year := 2018, month := 1, day := 1 },
                  stop := some { year := 2019, month := 4, day := 9 } }
     general :=
       { name := "decree-law-352"
-        summary := "Any other child, before the Constitution of 2019."
-        basis := [d1, d4]
+        summary := "Any other child, under article 29 of the Constitution of 1976 and Decreto-Ley \
+          352."
+        basis := [c29a, c29c, d1, d4]
         outcome := fun _ _ =>
           .determined
-            { soil := .undetermined [old, oldDecree]
-              throughMother := .determined true [d1, d4]
-              throughFather := .determined true [d1, d4] }
-            [d1, d4] }
-    exceptions := [former2018, opposed2018] }
+            { soil := .determined .conditional [c29a]
+              throughMother := .determined true [c29c, d1, d4]
+              throughFather := .determined true [c29c, d1, d4] }
+            [c29a, c29c, d1, d4] }
+    exceptions := [service2018, nonresident2018, former1976, opposed2018] }
 
 /-- From 10 April 2019 to 31 October 2026, the child of foreigners in the service of their
 government or of an international organisation gets nothing from birth in Cuba. -/
@@ -251,34 +433,34 @@ def service2019 : Exception Local Answer :=
         [c34a, c34c, d1, d4] }
 
 /-- From 10 April 2019 to 31 October 2026, what the law asked of the child of foreigners who are
-not permanent residents waits for the Decreto 358 of 1944. -/
+not permanent residents is left to a person. -/
 def nonresident2019 : Exception Local Answer :=
   { name := "non-permanent-residents"
     summary := "A child born in Cuba to foreigners who are not permanent residents, nor in the \
       service of their government or of an international organisation."
-    basis := [c34a, c34c, d1, d4]
+    basis := [c34a, r3a, c34c, d1, d4]
     applies := fun _ l => l.family == .nonresident
     outcome := fun _ _ =>
       .determined
-        { soil := .undetermined [decreeSoil]
+        { soil := .undetermined [stay2019]
           throughMother := .determined true [c34c, d1, d4]
           throughFather := .determined true [c34c, d1, d4] }
-        [c34a, c34c, d1, d4] }
+        [c34a, r3a, c34c, d1, d4] }
 
-/-- From 10 April 2019 to 31 October 2026, the form of the claim waits for the Decreto 358 of
-1944. -/
+/-- From 10 April 2019 to 31 October 2026, how the child of a parent who lost Cuban
+citizenship claims it waits for the law on the civil registry. -/
 def former2019 : Exception Local Answer :=
   { name := "former-citizen-parent"
     summary := "A child born abroad whose only parent who was ever Cuban, by birth, has lost that \
       citizenship, under article 34 d) of the Constitution."
-    basis := [c34a, c34d]
+    basis := [c34a, c34d, r3c, r6]
     applies := fun _ l => l.family == .former
     outcome := fun _ _ =>
       .determined
         { soil := .determined .conditional [c34a]
-          throughMother := .undetermined [decreeClaim]
-          throughFather := .undetermined [decreeClaim] }
-        [c34a, c34d] }
+          throughMother := .undetermined [claim]
+          throughFather := .undetermined [claim] }
+        [c34a, c34d, r3c, r6] }
 
 /-- From 10 April 2019 to 31 October 2026, an application that is archived for acts against the
 State. -/
@@ -360,9 +542,9 @@ def from2026 : Rule Local Answer :=
 /-- Cuba's citizenship by birth cell. The standard child is in no exception. -/
 def cell : Cell topic :=
   { jurisdiction := "CU"
-    covers := { start := { year := 2018, month := 1, day := 1 } }
+    covers := { start := { year := 1992, month := 7, day := 13 } }
     Local := Local
     fromStandard := fun _ _ => { family := .ordinary }
-    versions := [from2018, from2019, from2026] }
+    versions := [from1992, from2018, from2019, from2026] }
 
 end OWL.World.CU.Cells.CivicCitizenshipByBirth

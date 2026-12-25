@@ -1,9 +1,10 @@
-# Cuba's citizenship by birth cell. Constitution, article 34; Decreto-Ley 352/2017; and Ley
-# 172/2024, articles 2, 11, 12, 28, 30 and 34.
+# Cuba's citizenship by birth cell. Constitution of 1976, article 29, from the first day on which
+# the mirror holds it, with the Decreto 358 of 1944; Decreto-Ley 352/2017; Constitution of 2019,
+# article 34; and Ley 172/2024, articles 2, 11, 12, 28, 30 and 34.
 schema = "cell-toml/1"
 id = "CU:civic.citizenship.by-birth"
 topic = "civic.citizenship.by-birth"
 topic_version = 1
-covers_from = "2018-01-01"
+covers_from = "1992-07-13"
 languages = ["es"]
 needs = []
