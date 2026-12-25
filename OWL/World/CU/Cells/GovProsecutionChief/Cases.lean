@@ -13,6 +13,12 @@ open OWL OWL.Topics.Gov.Prosecution.Chief.V1
 /-- The first day of the Ley No. 4 of 1977, and of the cell. -/
 def firstOf4 : Date := { year := 1977, month := 8, day := 12 }
 
+/-- The day before the Decreto-Ley No. 67. -/
+def lastBefore67 : Date := { year := 1983, month := 4, day := 18 }
+
+/-- The first day of the Decreto-Ley No. 67. -/
+def firstOf67 : Date := { year := 1983, month := 4, day := 19 }
+
 /-- The day before the reform of the Constitution of 1976. -/
 def lastBeforeReform : Date := { year := 1992, month := 7, day := 12 }
 
@@ -205,13 +211,47 @@ theorem the_head_on_the_first_day :
         [singleCase1977, constitution1977, assemblyRules, reglamento1978]) := by
   and_intros <;> rfl
 
-/-- The Constitution of 1976, held from the reform of 13 July 1992, calls the president of the
-Consejo de Estado head of state, and gives the majority and the quorum by which the Assembly
-revokes. The day before, both wait for its earlier wording. -/
+/-- From 19 April 1983 the Decreto-Ley No. 67 calls the president of the Consejo de Estado, who
+proposes, head of state too. Nothing else changes, and a holder elected before keeps the proposer of
+that day. -/
+theorem the_head_of_state_since_1983 :
+    (cell.standard lastBefore67).1 = "elected-by-assembly" ∧
+    (cell.standard lastBefore67).2.value?.map (·.appointment.nominate) =
+      some (.determined (.only [.actor .headOfGovernment]) [a119]) ∧
+    (cell.standard firstOf67).1 = "elected-by-assembly" ∧
+    (cell.standard firstOf67).2.value?.map (·.appointment.nominate) =
+      some (.determined (.only [.actor .headOfState]) [a119, d7]) ∧
+    (cell.standard firstOf67).2.value?.map (·.appointment.appoint) =
+      some (.determined [.elect .legislature] [a119]) ∧
+    (cell.standard firstOf67).2.value?.map (·.appointment.term) =
+      some (.determined { term := some { count := 5, unit := .year } } [a120]) ∧
+    (cell.standard firstOf67).2.value?.map (·.appointment.remove) =
+      some (.undetermined [majority1977]) ∧
+    (cell.standard firstOf67).2.value?.map (·.general) =
+      some (.undetermined [constitution1977, assemblyRules, reglamento1978]) ∧
+    (cell.fire lastBefore67 { exceptional := false, holder := .keptBefore1983 }).1 =
+      "elected-by-assembly" ∧
+    (cell.fire firstOf67 { exceptional := false, holder := .keptBefore1983 }).1 =
+      "chosen-before-1983" ∧
+    (cell.fire firstOf67 { exceptional := false, holder := .keptBefore1983 }).2.value?.map
+        (·.appointment.nominate) =
+      some (.determined (.only [.actor .headOfGovernment]) [a119]) ∧
+    (cell.fire lastBeforeReform { exceptional := false, holder := .keptBefore1983 }).2.value?.map
+        (·.inCase) =
+      some (.undetermined [singleCase1977, constitution1977, assemblyRules, reglamento1978]) ∧
+    (cell.fire firstOf67 { exceptional := false, holder := .keptBefore1992 }).1 =
+      "elected-by-assembly" ∧
+    (cell.fire firstOf67 { exceptional := true, holder := .elected }).1 =
+      "exceptional-situation" := by
+  and_intros <;> rfl
+
+/-- The Constitution of 1976, held from the reform of 13 July 1992, gives the majority and the
+quorum by which the Assembly revokes. The day before, both wait for its earlier wording. The
+proposer stays the same. -/
 theorem the_reform_of_1992 :
     (cell.standard lastBeforeReform).2.value?.map
         (·.appointment.nominate.value?) =
-      some (some (.only [.actor .headOfGovernment])) ∧
+      some (some (.only [.actor .headOfState])) ∧
     (cell.standard lastBeforeReform).2.value?.map
         (·.appointment.remove) =
       some (.undetermined [majority1977]) ∧
@@ -292,42 +332,50 @@ theorem the_term_ends_with_law_4 :
       some (.noRule termSearches1976 [e129, l34]) := by
   and_intros <;> rfl
 
-/-- Until 31 December 1997 a holder elected before 13 July 1992 was proposed by the office that the
+/-- Until 31 December 1997 a holder elected before 19 April 1983 was proposed by the office that the
 Ley No. 4 calls head of Government, and is removed as any other. One elected since that day is the
 holder of the standard question. -/
-theorem a_holder_chosen_before_the_reform :
-    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1992 }).1 =
-      "chosen-before-1992" ∧
-    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+theorem a_holder_chosen_before_1983 :
+    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1983 }).1 =
+      "chosen-before-1983" ∧
+    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1983 }).2.value?.map
         (·.appointment.nominate) =
       some (.determined (.only [.actor .headOfGovernment]) [a119]) ∧
-    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1983 }).2.value?.map
         (·.appointment.appoint) =
       some (.determined [.elect .legislature] [a119]) ∧
-    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1983 }).2.value?.map
         (·.appointment.remove.value?) =
       some (some [.atWill
         [.initiative [.actor .headOfState],
          .vote .legislature
           [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]]) ∧
-    (cell.fire firstOf75 { exceptional := false, holder := .keptBefore1992 }).1 =
-      "chosen-before-1992" ∧
-    (cell.fire firstOf75 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+    (cell.fire firstOf75 { exceptional := false, holder := .keptBefore1983 }).1 =
+      "chosen-before-1983" ∧
+    (cell.fire firstOf75 { exceptional := false, holder := .keptBefore1983 }).2.value?.map
         (·.appointment.term) =
       some (.determined { term := some { count := 5, unit := .year } } [a120]) ∧
-    (cell.fire lastOf4 { exceptional := false, holder := .keptBefore1992 }).1 =
-      "chosen-before-1992" ∧
-    (cell.fire lastOf4 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+    (cell.fire lastOf4 { exceptional := false, holder := .keptBefore1983 }).1 =
+      "chosen-before-1983" ∧
+    (cell.fire lastOf4 { exceptional := false, holder := .keptBefore1983 }).2.value?.map
         (·.appointment.nominate.value?) =
       some (some (.only [.actor .headOfGovernment])) ∧
-    (cell.fire lastOf4 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+    (cell.fire lastOf4 { exceptional := false, holder := .keptBefore1983 }).2.value?.map
         (·.general) =
       some (.undetermined [assembly1996, reglamento1978]) ∧
-    (cell.fire firstOf4 { exceptional := false, holder := .keptBefore1992 }).1 =
+    (cell.fire firstOf4 { exceptional := false, holder := .keptBefore1983 }).1 =
       "elected-by-assembly" ∧
     (cell.fire lastOf4 { exceptional := false, holder := .keptSince1992 }).1 =
-      "elected-by-assembly" := by
+      "elected-by-assembly" ∧
+    (cell.fire lastOf4 { exceptional := false, holder := .keptBefore1992 }).1 =
+      "elected-by-assembly" ∧
+    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.nominate) =
+      some (.determined (.only [.actor .headOfState]) [a119, d7]) ∧
+    (cell.fire firstOfReform { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.appoint) =
+      some (.determined [.elect .legislature] [a119]) := by
   and_intros <;> rfl
 
 /-- In a war or an emergency before the Ley No. 83, who elects, removes and instructs the Fiscal
@@ -589,7 +637,8 @@ theorem a_holder_kept_on_until_2023 :
   and_intros <;> rfl
 
 /-- A Fiscal General in office on 1 January 1998 and chosen before 13 July 1992 was elected by the
-Assembly too, under the Ley No. 4, on the proposal of the office that it calls head of Government.
+Assembly too, under the Ley No. 4. The proposer was the head of state for one chosen from 19 April
+1983, and for one chosen before, the office that the law calls head of Government.
 From the first to the last day of the Ley No. 83 their term is left to a person, and the Assembly
 removes them. -/
 theorem a_holder_chosen_before_1992 :
@@ -599,6 +648,17 @@ theorem a_holder_chosen_before_1992 :
         (·.appointment.appoint) =
       some (.determined [.elect .legislature] [a119]) ∧
     (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
+        (·.appointment.nominate) =
+      some (.determined (.only [.actor .headOfState]) [a119, d7]) ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1983 }).1 =
+      "kept-on-in-1998" ∧
+    (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1983 }).2.value?.map
+        (·.appointment.nominate) =
+      some (.determined (.only [.actor .headOfGovernment]) [a119]) ∧
+    (cell.fire firstOfConstitution { exceptional := false, holder := .keptBefore1983 }).2.value?.map
+        (·.appointment.nominate) =
+      some (.determined (.only [.actor .headOfGovernment]) [a119]) ∧
+    (cell.fire lastOf83 { exceptional := false, holder := .keptBefore1983 }).2.value?.map
         (·.appointment.nominate) =
       some (.determined (.only [.actor .headOfGovernment]) [a119]) ∧
     (cell.fire firstOf83 { exceptional := false, holder := .keptBefore1992 }).2.value?.map
