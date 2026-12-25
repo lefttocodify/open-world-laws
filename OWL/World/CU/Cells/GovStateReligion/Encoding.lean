@@ -3,10 +3,15 @@ import OWL.World.CU.Cells.GovStateReligion.Local
 /-!
 # Cuba's state religion: the encoding
 
+The Constitution of 1976, as its reform of 1992 left it, separates religious institutions from the
+State and gives citizens access to every office of the State without distinction of religious
+belief. So from 13 July 1992 to 9 April 2019 the State has no religion, and no office may require a
+belief.
+
 Article 15 of the Constitution of 2019 says that the Cuban State is secular and that religious
-institutions are separate from it, so the State has no religion. No provision that the text mirror
-holds requires a belief for any office, and none forbids such a requirement in so many words:
-whether articles 42, 57 and 80 h) forbid it is left to a person.
+institutions are separate from it, so the State has no religion. From then on no provision that the
+text mirror holds requires a belief for any office, and none forbids such a requirement in so many
+words: whether articles 42, 57 and 80 h) forbid it is left to a person.
 
 Articles 147, 188, 207 and 214 leave requirements for offices to the law, so the versions follow
 those laws: Ley 72/1992 and then, from 13 July 2019, Ley 127/2019 on elections; Ley 82/1997 with
@@ -19,13 +24,48 @@ The rules on cuadros, who hold the posts of direction, and on designated officia
 Decretos-Leyes 196 and 197 of 1999, then Decreto-Ley 13/2020 with Decreto Presidencial 208/2021
 from 17 June 2021, and Decreto-Ley 67/2022 from 27 March 2023. None requires a religion. From 2021
 a cuadro has to be identified with the ideology of the Revolution, which the Decreto Presidencial
-explains by political ideas. Those rules let other rules add requirements, and these are not in the
-mirror. Neither are the earlier rules on the municipal assemblies.
+explains by political ideas. Those rules let other rules add requirements and hold cuadros to a code
+of ethics, and none of these is in the mirror. Neither is the Reglamento of 2013 for the municipal
+assemblies of two provinces. The one of 1995 for the others sets no requirement for their Secretary.
 -/
 
 namespace OWL.World.CU.Cells.GovStateReligion
 
 open OWL OWL.Topics.Gov.StateReligion.V1
+
+/-- Constitution of 1976, article 8 as printed since 1992, second paragraph: religious institutions
+are separate from the State, and the different beliefs have equal consideration. -/
+def p8 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-8-de-1992"
+    version := "1992-07-13", language := "es"
+    quote := "En la República de Cuba, las instituciones religiosas están separadas del Estado. \
+      Las distintas creencias y religiones gozan de igual consideración." }
+
+/-- Constitution of 1976, article 42 as printed since 1992, first paragraph: discrimination on
+grounds of religious belief is banned. The mirror's id keeps the number of 1976. -/
+def p42 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-41"
+    version := "1992-07-13", language := "es"
+    quote := "La discriminación por motivo de raza, color de la piel, sexo, origen nacional, \
+      creencias religiosas y cualquier otra lesiva a la dignidad humana está proscrita y es \
+      sancionada por la ley." }
+
+/-- Constitution of 1976, article 43 as printed since 1992, opening words: rights of citizens
+without distinction of religious belief. The mirror's id keeps the number of 1976. -/
+def p43 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-42"
+    version := "1992-07-13", language := "es"
+    quote := "El Estado consagra el derecho conquistado por la Revolución de que los ciudadanos, \
+      sin distinción de raza, color de la piel, sexo, creencias religiosas, origen nacional y \
+      cualquier otra lesiva a la dignidad humana:" }
+
+/-- Constitution of 1976, article 43 as printed since 1992, first of those rights: access to every
+office of the State. -/
+def p43offices : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-42"
+    version := "1992-07-13", language := "es"
+    quote := "tienen acceso, según méritos y capacidades, a todos los cargos y empleos del \
+      Estado, de la Administración Pública y de la producción y prestación de servicios;" }
 
 /-- Constitution, article 15, second paragraph: the State is secular, and religious institutions
 are separate from it. -/
@@ -87,6 +127,13 @@ def e25 : Cite :=
       Mesa del Colegio Electoral se requiere estar en el pleno goce de los derechos civiles y \
       políticos, no ocupar cargos de elección popular y gozar de buen concepto público, según lo \
       establecido en esta Ley." }
+
+/-- Reglamento of the municipal assemblies of 1995, until 15 January 2020, article 7 c): the
+assembly appoints and replaces its Secretary. No article sets a requirement for that officer. -/
+def r7 : Cite :=
+  { source := "CU", provision := "go-1995-ex4-reglamento-p22/articulo-7", version := "1995-09-13"
+    language := "es"
+    quote := "c) designar y sustituir al secretario de la Asamblea;" }
 
 /-- Ley 132/2019, on the municipal assemblies, article 14.1: the President and Vice-President are
 elected under the requirements of the electoral law. -/
@@ -287,9 +334,9 @@ def f7 : Cite :=
 
 /-- Where a requirement of a belief for an office was searched for, and for what. -/
 abbrev searches : List String :=
-  ["text mirror, CU at 4ed072f, every provision of its eighty-six norms: relig, creencia, \
+  ["text mirror, CU at 1ab9e64, every provision of its 172 norms: relig, creencia, \
     confesi, iglesia, católic, culto, laic, Dios, fe, profes, juram, jura, promet",
-   "text mirror, CU at 4ed072f, every provision of the thirty-one norms on public offices, the \
+   "text mirror, CU at 1ab9e64, every provision of the forty-nine norms on public offices, the \
     courts and defence that the notes list, and of Ley 116/2013 and Ley 189/2026: cargo, requisit, \
     se requiere, discrimina, ideolog, ideológ, conciencia"]
 
@@ -322,14 +369,15 @@ which the text mirror does not hold. -/
 def added1999 : Blocker :=
   .gap "the rules that could add a requirement for a post to those of article 12 of the \
     Decreto-Ley 196/1999, on cuadros, and article 7 of the Decreto-Ley 197/1999, on designated \
-    officials, until 16 June 2021: the regulations of organs, bodies and national entities to \
-    which both articles leave further requirements; the Acuerdo 3670 of 29 March 2000 and the \
-    Acuerdo of the Consejo de Estado of 22 July 2010, which the fourth final provision of the \
-    Decreto-Ley 13/2020 repealed; the rules of the ministries of the armed forces and the \
-    interior, under the sixth special provision of the 196 and the second of the 197; the \
-    complementary provisions of the Ministry of Labour, under the second final provision of the \
-    197; and the Reglamento of the Ley 107/2009, to which its article 41.1 e) leaves further \
-    requirements for contralores; none of which the text mirror holds"
+    officials, from 10 April 2019 to 16 June 2021: the regulations of organs, bodies and national \
+    entities to which both articles leave further requirements; the Código de Ética de los \
+    Cuadros del Estado, which article 2 of the 196 has every cuadro commit to; the Acuerdo 3670 \
+    of 29 March 2000 and the Acuerdo of the Consejo de Estado of 22 July 2010, which the fourth \
+    final provision of the Decreto-Ley 13/2020 repealed; the rules of the ministries of the armed \
+    forces and the interior, under the sixth special provision of the 196 and the second of the \
+    197; the complementary provisions of the Ministry of Labour, under the second final provision \
+    of the 197; and the Reglamento of the Ley 107/2009, to which its article 41.1 e) leaves \
+    further requirements for contralores; none of which the text mirror holds"
 
 /-- The rules that could add a requirement for cuadros and designated officials from 17 June 2021 to
 26 March 2023, which the text mirror does not hold. -/
@@ -337,13 +385,14 @@ def added2021 : Blocker :=
   .gap "the rules that could add a requirement for a post to those of article 18 of the \
     Decreto-Ley 13/2020, on cuadros, and article 7 of the Decreto-Ley 197/1999, on designated \
     officials, from 17 June 2021 to 26 March 2023: the internal regulations on cuadros of organs, \
-    national entities and local organs, under article 19 of the 13; the regulations of organs, \
-    bodies and national entities, under article 7 of the 197; the rules of the ministries of the \
-    armed forces and the interior, under the third final provision of the 13 and the second \
-    special provision of the 197; the complementary provisions of the Ministry of Labour, under \
-    the second final provision of the 197; and the Reglamento of the Ley 107/2009, to which its \
-    article 41.1 e) leaves further requirements for contralores; none of which the text mirror \
-    holds"
+    national entities and local organs, under article 19 of the 13; the Código de Ética de los \
+    Cuadros del Estado Cubano, which articles 27 and 28 of the 13 have every cuadro follow; the \
+    regulations of organs, bodies and national entities, under article 7 of the 197; the rules of \
+    the ministries of the armed forces and the interior, under the third final provision of the \
+    13 and the second special provision of the 197; the complementary provisions of the Ministry \
+    of Labour, under the second final provision of the 197; and the Reglamento of the Ley \
+    107/2009, to which its article 41.1 e) leaves further requirements for contralores; none of \
+    which the text mirror holds"
 
 /-- The rules that could add a requirement for cuadros and designated officials from 27 March 2023,
 which the text mirror does not hold. -/
@@ -351,40 +400,63 @@ def added2023 : Blocker :=
   .gap "the rules that could add a requirement for a post to those of article 18 of the \
     Decreto-Ley 13/2020, on cuadros, and article 7 of the Decreto-Ley 67/2022, on officials and \
     other designated workers, from 27 March 2023: the internal regulations on cuadros of organs, \
-    national entities and local organs, under article 19 of the 13; the resolutions of the heads \
-    of the organs of the State, under article 7.3 of the 67; the specific legislation on \
-    designated posts in the courts, the Fiscalía, the Contraloría, the customs and any other body \
-    that the law sets apart, under the second special provision of the 67, beyond the laws on the \
-    first three that the text mirror holds; the rules of the ministries of the armed forces and \
-    the interior, under the third final provision of the 13 and the first of the 67; and, until 29 \
-    May 2023, the Reglamento of the Ley 107/2009, to which its article 41.1 e) leaves further \
-    requirements for contralores; none of which the text mirror holds"
+    national entities and local organs, under article 19 of the 13; the code of ethics that \
+    articles 27 and 28 of the 13 have every cuadro follow, and the Decreto Presidencial 711/2023, \
+    which renamed it from 15 January 2024; the resolutions of the heads of the organs of the \
+    State, under article 7.3 of the 67; the specific legislation on designated posts in the \
+    courts, the Fiscalía, the Contraloría, the customs and any other body that the law sets \
+    apart, under the second special provision of the 67, beyond the laws and regulations on the \
+    first three that the text mirror holds, and with it, from 19 October 2023, the provision of \
+    the Fiscal General that articles 78.1 and 119.2 of the Decreto Presidencial 679/2023 name; \
+    the rules of the ministries of the armed forces and the interior, under the third final \
+    provision of the 13 and the first of the 67; and, until 29 May 2023, the Reglamento of the \
+    Ley 107/2009, to which its article 41.1 e) leaves further requirements for contralores; none \
+    of which the text mirror holds"
 
-/-- The rules on the municipal assemblies in force until 15 January 2020, which the text mirror does
-not hold. -/
-def assemblies1995 : Blocker :=
-  .gap "the requirements for the Secretary of a municipal assembly, which article 188 of the \
-    Constitution leaves to the law, before 16 January 2020: the Reglamento of the municipal \
-    assemblies of 13 September 1995, the one for the provinces of Artemisa and Mayabeque of 4 \
-    October 2013, and the Ley No. 91 of 13 July 2000, De los Consejos Populares, which the first \
-    final provision of the Ley 132/2019 repealed, and which the text mirror does not hold"
+/-- The Reglamento of the municipal assemblies of two provinces, in force until 15 January 2020,
+which the text mirror does not hold. -/
+def assemblies2013 : Blocker :=
+  .gap "the requirements for the Secretary of a municipal assembly in the provinces of Artemisa \
+    and Mayabeque, which article 188 of the Constitution leaves to the law, from 10 April 2019 to \
+    15 January 2020: the Reglamento of the municipal assemblies of those two provinces of 4 \
+    October 2013, which the first final provision of the Ley 132/2019 repealed, and which the \
+    text mirror does not hold"
 
-/-- The rule under the Constitution until the electoral law of 2019: a secular State, and laws on
-elections and on the courts whose requirements name no belief. -/
+/-- The rule under the Constitution of 1976 as reformed in 1992: religious institutions separate
+from the State, and every office of the State open to citizens without distinction of belief. -/
+def underConstitution1976 : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 1992, month := 7, day := 13 }
+        stop := some { year := 2019, month := 4, day := 9 } }
+    general :=
+      { name := "separate-state"
+        summary := "Cuba under the Constitution of 1976 as reformed in 1992, which separates \
+          religious institutions from the State and opens every office to citizens of any belief."
+        basis := [p8, p42, p43, p43offices]
+        searched := searches
+        outcome := fun _ _ =>
+          .determined
+            { religion := .determined none [p8]
+              tests := .determined [] [p43, p43offices, p42] }
+            [p8, p42, p43, p43offices] } }
+
+/-- The rule under the Constitution of 2019 until the electoral law of that year: a secular State,
+and laws on elections and on the courts whose requirements name no belief. -/
 def underOldElectoralLaw : Rule Local Answer :=
   { inForce :=
       { start := { year := 2019, month := 4, day := 10 }
         stop := some { year := 2019, month := 7, day := 12 } }
     general :=
       { name := "secular-state"
-        summary := "Cuba, whose State is secular, until the electoral law of 2019."
-        basis := [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, b12, d7, w2, w5]
+        summary := "Cuba, whose State is secular, from the Constitution of 2019 until the \
+          electoral law of that year."
+        basis := [a15, a42, a57, a80, a80offices, o10, o32, r7, k42, k43, y6, b12, d7, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, labour2013, assemblies1995, added1999] }
-            [a15, a42, a57, a80, a80offices, o10, o32, k42, k43, y6, b12, d7, w2, w5] } }
+              tests := .undetermined [forbidden, labour2013, assemblies2013, added1999] }
+            [a15, a42, a57, a80, a80offices, o10, o32, r7, k42, k43, y6, b12, d7, w2, w5] } }
 
 /-- The rule from the electoral law of 2019, whose requirements for offices name no belief, until
 the law on the municipal assemblies. -/
@@ -396,13 +468,13 @@ def underLey127 : Rule Local Answer :=
       { name := "secular-state-since-ley-127"
         summary := "Cuba, whose State is secular, from the electoral law of 2019 until the law on \
           the municipal assemblies."
-        basis := [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, b12, d7, w2, w5]
+        basis := [a15, a42, a57, a80, a80offices, e11, e25, r7, k42, k43, y6, b12, d7, w2, w5]
         searched := searches
         outcome := fun _ _ =>
           .determined
             { religion := .determined none [a15]
-              tests := .undetermined [forbidden, labour2013, assemblies1995, added1999] }
-            [a15, a42, a57, a80, a80offices, e11, e25, k42, k43, y6, b12, d7, w2, w5] } }
+              tests := .undetermined [forbidden, labour2013, assemblies2013, added1999] }
+            [a15, a42, a57, a80, a80offices, e11, e25, r7, k42, k43, y6, b12, d7, w2, w5] } }
 
 /-- The rule from the law on the municipal assemblies, which states no requirement of its own for
 their officers, until the decree-law on cuadros of 2020. -/
@@ -524,10 +596,10 @@ def underLey189 : Rule Local Answer :=
 /-- Cuba's state-religion cell. -/
 def cell : Cell topic :=
   { jurisdiction := "CU"
-    covers := { start := { year := 2019, month := 4, day := 10 } }
+    covers := { start := { year := 1992, month := 7, day := 13 } }
     Local := Local
     fromStandard := fun _ _ => {}
-    versions := [underOldElectoralLaw, underLey127, underLey132, underDecree13, underLey140,
-      underDecree58, underDecree67, underLey189] }
+    versions := [underConstitution1976, underOldElectoralLaw, underLey127, underLey132,
+      underDecree13, underLey140, underDecree58, underDecree67, underLey189] }
 
 end OWL.World.CU.Cells.GovStateReligion

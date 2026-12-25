@@ -36,11 +36,6 @@ def r611_religion : Date → Option (Option String) :=
 def r611_noneListed : Date → Option Bool :=
   fun d => (r611_at d).map fun a => a.tests.value?.all fun l => !l.any fun _ => true
 
-/-- Before the Constitution of 2019 the cell covers nothing. -/
-theorem r611_nothing_before_2019 :
-    (cell.standard r611_eve).2.isDetermined = false := by
-  and_intros <;> rfl
-
 theorem r611_answer_on_the_first_day :
     (r611_at r611_first).map (fun _ => true) = some true := by
   and_intros <;> rfl
