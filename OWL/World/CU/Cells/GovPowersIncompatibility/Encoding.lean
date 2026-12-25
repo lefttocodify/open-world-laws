@@ -20,14 +20,16 @@ first two laws say it of «los jueces», a name that they give to the lay judges
 says it of them in terms. The Ley No. 70 lets the mandate of a judge be revoked for being proposed
 for other activities, and the two laws after it end the functions of a judge who passes to other
 functions. Whether that keeps a lay judge out of the Government, and since 2022 out of the Assembly,
-is left to a person. Before 1991 no text held bears on a lay judge in the Government.
+is left to a person. Before 1991 no text held settles whether a lay judge might be in the
+Government, and it is a gap.
 
-Before the Reglamento of 1996 the rules of the Assembly are not held, nor is the Constitution of
-1976 before its reform of 1992, so whether a member of the Government might be a deputy is a gap
-until 26 December 1996.
+Before the Reglamento of 1996 the rules of the Assembly are not held, and the Constitution of 1976
+does not say whether a member of the Government might be a deputy, so that is a gap until 26
+December 1996.
 
-The Constitution of 1976, as reformed in 1992, has the president of the Consejo de Estado elected
-from among the deputies, and makes that person president of the Consejo de Ministros too. No text
+The Constitution of 1976, before and after its reform of 1992, has the president of the Consejo de
+Estado elected from among the deputies, and makes that person president of the Consejo de Ministros
+too. No text
 says whether the seat has to be kept while in office, so that point is left to a person. It is left
 to a person too for those who stayed in both offices after 10 April 2019, until the bodies of the
 new Constitution took their place.
@@ -129,6 +131,39 @@ def l54other : Cite :=
   { source := "CU", provision := "go-1990-exe25-ley-70/articulo-54"
     version := "1991-01-01", language := "es"
     quote := "por ser propuesto para desempeñar otras actividades o ser promovido" }
+
+/-- Constitution of 1976, article 72 as first made: the Consejo de Estado and its President are
+elected from among the deputies. -/
+def k72 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72", version := "1976-12-03"
+    language := "es"
+    quote := "La Asamblea Nacional del Poder Popular elige, de entre sus diputados, al Consejo de \
+      Estado, integrado por un Presidente, un Primer Vicepresidente, cinco Vicepresidentes, un \
+      Secretario y veintitrés miembros más." }
+
+/-- Constitution of 1976, article 72 as first made: the President of the Consejo de Estado is the
+head of Government. -/
+def k72head : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72", version := "1976-12-03"
+    language := "es"
+    quote := "El Presidente del Consejo de Estado es jefe de Estado y jefe de Gobierno." }
+
+/-- Constitution of 1976, article 93 as first made: the Consejo de Ministros is the Government. -/
+def k93 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-93"
+    version := "1976-12-03", language := "es"
+    quote := "El Consejo de Ministros es el máximo órgano ejecutivo y administrativo y \
+      constituye el Gobierno de la República." }
+
+/-- Constitution of 1976, article 94 as first made: the head of Government is the President of the
+Consejo de Ministros. -/
+def k94 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-94", version := "1976-12-03"
+    language := "es"
+    quote := "El Consejo de Ministros está integrado por el Jefe de Estado y de Gobierno, que es \
+      su Presidente, el Primer Vicepresidente, los Vicepresidentes, el Presidente de la Junta \
+      Central de Planificación, los Ministros, el Secretario y los demás miembros que determine la \
+      ley." }
 
 /-- Constitution of 1976, article 74 of the print since 1992, `articulo-72` in the mirror: the
 Consejo de Estado and its President are elected from among the deputies. -/
@@ -361,7 +396,21 @@ def w5 : Cite :=
     quote := "el Apartado 1 del artículo 63 de la Ley 140 “De los tribunales de justicia”, de 28 \
       de octubre de 2021" }
 
-/-- Whether the holder of an office in both councils has to stay a deputy, until 9 April 2019. -/
+/-- Whether the president of both councils has to stay a deputy, before the reform of 1992. -/
+def kept1977 : Blocker :=
+  .human k72 "elige, de entre sus diputados, al Consejo de Estado"
+    "Whether the president of the Consejo de Estado, who is also president of the Consejo de \
+    Ministros by article 94, had to be a deputy while in office. The article, number 72 before \
+    the reform of 1992, has that president elected from among the deputies, and so has article 129 \
+    of the Ley No. 37, from 18 September 1982. On one reading the president had to keep the seat: \
+    the Consejo de Estado is made up of deputies and is the organ of the Assembly that represents \
+    it between sessions, by article 87. On the other the seat is asked for at the election only, \
+    and the president might be a deputy or not after it: no text held says that one who stopped \
+    being a deputy lost the office. From 18 September 1982 article 164 of the Ley No. 37 has the \
+    Assembly take up the removal of the seat apart from the removal from the office."
+
+/-- Whether the holder of an office in both councils has to stay a deputy, from the reform of 1992
+to 9 April 2019. -/
 def kept : Blocker :=
   .human e74 "elige, de entre sus diputados, al Consejo de Estado"
     "Whether a member of the Government whose office is also one of the Consejo de Estado has to \
@@ -375,14 +424,6 @@ def kept : Blocker :=
     of the Ley No. 37, and from the next day article 50 of the Ley No. 89, which its articles 54 \
     and 56 apply to the Consejo de Estado, have the Assembly take up the removal of the seat \
     apart from the removal from the office."
-
-/-- The Constitution of 1976 before the reform of 1992. -/
-def constitution1977 : Blocker :=
-  .gap "the Constitution of 24 February 1976 as it stood before the reform of 13 July 1992, so \
-    far as it was in force from 12 August 1977 to 12 July 1992: whether a member of the Consejo \
-    de Ministros might be a deputy, whether the president of the Consejo de Estado and head of \
-    Government had to be one, and whether a lay judge might be a member of the Consejo de \
-    Ministros, and which the text mirror does not hold"
 
 /-- The Assembly's rules before those of 1996. -/
 def assemblyRules : Blocker :=
@@ -398,7 +439,8 @@ def courtRules : Blocker :=
   .gap "the Reglamento de los Tribunales Populares, which article 24 and the sixteenth \
     transitional provision of the Ley No. 4 of 1977 have the Consejo de Gobierno of the Tribunal \
     Supremo Popular adopt, so far as it was in force from 12 August 1977 to 31 December 1990: \
-    whether a lay judge might be a member of the Consejo de Ministros, and which the text mirror \
+    whether a lay judge might be a member of the Consejo de Ministros, on which article 71 of \
+    that law and the Constitution of 1976 as it then stood say nothing, and which the text mirror \
     does not hold"
 
 /-- The law on the courts before the Ley No. 4. -/
@@ -540,19 +582,20 @@ def leave : Blocker :=
     the other a judge who becomes a minister loses the first office, since article 90.1 e) of the \
     Ley 140 ends the functions of a judge who passes for good to other functions."
 
-/-- The president of the Consejo de Estado and head of Government, under the Ley No. 4. -/
+/-- The president of the Consejo de Estado and head of Government, under the Ley No. 4 and the
+Constitution of 1976 as first made. -/
 def bothCouncils1977 : Exception Local Answer :=
   { name := "both-councils"
     summary := "A member of the Government whose office is also one of the Consejo de Estado: \
       the President of both councils."
-    basis := [o71two, o71one, o74]
+    basis := [o71two, o71one, o74, k72, k72head, k93, k94]
     applies := fun _ l => l.person == .bothCouncils
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+        { ministerInLegislature := .undetermined [kept1977, assemblyRules]
           judgeInLegislature := .determined .allowed [o71two]
-          judgeInGovernment := .determined .barred [o71one] }
-        [o71two, o71one, o74] }
+          judgeInGovernment := .determined .barred [o71one, k93] }
+        [o71two, o71one, o74, k72, k72head, k93, k94] }
 
 /-- A lay judge, under the Ley No. 4. -/
 def lay1977 : Exception Local Answer :=
@@ -562,9 +605,9 @@ def lay1977 : Exception Local Answer :=
     applies := fun _ l => l.person == .layJudge
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+        { ministerInLegislature := .undetermined [assemblyRules]
           judgeInLegislature := .determined .allowed [o71two, o9]
-          judgeInGovernment := .undetermined [constitution1977, courtRules] }
+          judgeInGovernment := .undetermined [courtRules] }
         [o71two, o9, o71one] }
 
 /-- A judge of the courts before the Ley No. 4, until the judges elected under it took office. -/
@@ -576,12 +619,12 @@ def earlier1977 : Exception Local Answer :=
     applies := fun _ l => l.person == .earlierCourt
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+        { ministerInLegislature := .undetermined [assemblyRules]
           judgeInLegislature := .undetermined [earlierCourts, law1250]
           judgeInGovernment := .undetermined [earlierCourts, law1250] }
         [o1, o71two, o71one] }
 
-/-- Under the Ley No. 4 of 1977. -/
+/-- Under the Ley No. 4 of 1977 and the Constitution of 1976 as first made. -/
 def under4 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1977, month := 8, day := 12 }
@@ -590,13 +633,13 @@ def under4 : Rule Local Answer :=
       { name := "ministers-and-judges"
         summary := "A member of the Consejo de Ministros, or a professional judge in a \
           permanent post."
-        basis := [o71two, o71one]
+        basis := [o71two, o71one, k93]
         outcome := fun _ _ =>
           .determined
-            { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+            { ministerInLegislature := .undetermined [assemblyRules]
               judgeInLegislature := .determined .allowed [o71two]
-              judgeInGovernment := .determined .barred [o71one] }
-            [o71two, o71one] }
+              judgeInGovernment := .determined .barred [o71one, k93] }
+            [o71two, o71one, k93] }
     exceptions := [bothCouncils1977, lay1977, earlier1977] }
 
 /-- The president of the Consejo de Estado and head of Government, under the Ley No. 70. -/
@@ -604,14 +647,14 @@ def bothCouncils1991 : Exception Local Answer :=
   { name := "both-councils"
     summary := "A member of the Government whose office is also one of the Consejo de Estado: \
       the President of both councils."
-    basis := [l49two, l49one]
+    basis := [l49two, l49one, k72, k72head, k93, k94]
     applies := fun _ l => l.person == .bothCouncils
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+        { ministerInLegislature := .undetermined [kept1977, assemblyRules]
           judgeInLegislature := .determined .allowed [l49two]
-          judgeInGovernment := .determined .barred [l49one] }
-        [l49two, l49one] }
+          judgeInGovernment := .determined .barred [l49one, k93] }
+        [l49two, l49one, k72, k72head, k93, k94] }
 
 /-- A lay judge, under the Ley No. 70, from 1991. -/
 def lay1991 : Exception Local Answer :=
@@ -621,7 +664,7 @@ def lay1991 : Exception Local Answer :=
     applies := fun _ l => l.person == .layJudge
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+        { ministerInLegislature := .undetermined [assemblyRules]
           judgeInLegislature := .determined .allowed [l49two, l8]
           judgeInGovernment := .undetermined [lay70] }
         [l49two, l8, l49one, l54, l54other] }
@@ -634,12 +677,12 @@ def substitute1991 : Exception Local Answer :=
     applies := fun _ l => l.person == .substituteJudge
     outcome := fun _ _ =>
       .determined
-        { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+        { ministerInLegislature := .undetermined [assemblyRules]
           judgeInLegislature := .determined .allowed [l49two]
           judgeInGovernment := .undetermined [sittings70] }
         [l49two, l49one, l49substitute, l54, l54other] }
 
-/-- Under the Ley No. 70, until the Constitution of 1976 was reformed. -/
+/-- Under the Ley No. 70, until the reform of the Constitution of 1976. -/
 def under70 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1991, month := 1, day := 1 }
@@ -648,13 +691,13 @@ def under70 : Rule Local Answer :=
       { name := "ministers-and-judges"
         summary := "A member of the Consejo de Ministros, or a professional judge in a \
           permanent post."
-        basis := [l49two, l49one]
+        basis := [l49two, l49one, k93]
         outcome := fun _ _ =>
           .determined
-            { ministerInLegislature := .undetermined [constitution1977, assemblyRules]
+            { ministerInLegislature := .undetermined [assemblyRules]
               judgeInLegislature := .determined .allowed [l49two]
-              judgeInGovernment := .determined .barred [l49one] }
-            [l49two, l49one] }
+              judgeInGovernment := .determined .barred [l49one, k93] }
+            [l49two, l49one, k93] }
     exceptions := [bothCouncils1991, lay1991, substitute1991] }
 
 /-- The President of the two councils, from the reform of 1992 to the Reglamento of 1996. -/

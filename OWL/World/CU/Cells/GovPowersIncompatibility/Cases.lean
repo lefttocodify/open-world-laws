@@ -212,15 +212,16 @@ theorem first_day_of_the_reglamento :
       some (.determined .barred [l49one, e95]) := by
   and_intros <;> rfl
 
-/-- From the reform of 1992 the Constitution is held, and is no longer part of the gap. -/
+/-- The reform of 1992 changes no answer: the Constitution of 1976 has the same rules before and
+after it, and the Assembly's rules of those days are a gap. -/
 theorem first_day_of_the_reform :
     (cell.standard lastBefore1992).1 = "ministers-and-judges" ∧
     (cell.standard lastBefore1992).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.standard lastBefore1992).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [l49two]) ∧
     (cell.standard lastBefore1992).2.value?.map (·.judgeInGovernment) =
-      some (.determined .barred [l49one]) ∧
+      some (.determined .barred [l49one, k93]) ∧
     (cell.standard firstOf1992).1 = "ministers-and-judges" ∧
     (cell.standard firstOf1992).2.value?.map (·.ministerInLegislature) =
       some (.undetermined [assemblyRules]) ∧
@@ -234,29 +235,29 @@ theorem first_day_of_the_reform :
 theorem first_day_of_70 :
     (cell.standard lastOf4).1 = "ministers-and-judges" ∧
     (cell.standard lastOf4).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.standard lastOf4).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [o71two]) ∧
     (cell.standard lastOf4).2.value?.map (·.judgeInGovernment) =
-      some (.determined .barred [o71one]) ∧
+      some (.determined .barred [o71one, k93]) ∧
     (cell.standard firstOf70).1 = "ministers-and-judges" ∧
     (cell.standard firstOf70).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.standard firstOf70).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [l49two]) ∧
     (cell.standard firstOf70).2.value?.map (·.judgeInGovernment) =
-      some (.determined .barred [l49one]) := by
+      some (.determined .barred [l49one, k93]) := by
   and_intros <;> rfl
 
 /-- The cell's first day, on which a judge may already be a deputy and not a minister. -/
 theorem first_day_of_coverage :
     (cell.standard firstOf4).1 = "ministers-and-judges" ∧
     (cell.standard firstOf4).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.standard firstOf4).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [o71two]) ∧
     (cell.standard firstOf4).2.value?.map (·.judgeInGovernment) =
-      some (.determined .barred [o71one]) := by
+      some (.determined .barred [o71one, k93]) := by
   and_intros <;> rfl
 
 /-- The day before the Ley No. 4 is outside the cell. -/
@@ -270,14 +271,14 @@ under the first, and is left to a person under the second. -/
 theorem lay_judge_before_82 :
     (cell.fire firstOf4 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire firstOf4 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.fire firstOf4 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [o71two, o9]) ∧
     (cell.fire firstOf4 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
-      some (.undetermined [constitution1977, courtRules]) ∧
+      some (.undetermined [courtRules]) ∧
     (cell.fire firstOf70 { person := .layJudge }).1 = "lay-judge" ∧
     (cell.fire firstOf70 { person := .layJudge }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.fire firstOf70 { person := .layJudge }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [l49two, l8]) ∧
     (cell.fire firstOf70 { person := .layJudge }).2.value?.map (·.judgeInGovernment) =
@@ -310,7 +311,7 @@ Government is left to a person. -/
 theorem substitute_judge_before_82 :
     (cell.fire firstOf70 { person := .substituteJudge }).1 = "substitute-judge" ∧
     (cell.fire firstOf70 { person := .substituteJudge }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.fire firstOf70 { person := .substituteJudge }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [l49two]) ∧
     (cell.fire firstOf70 { person := .substituteJudge }).2.value?.map (·.judgeInGovernment) =
@@ -343,7 +344,7 @@ theorem substitute_judge_before_82 :
 theorem judge_of_the_earlier_courts :
     (cell.fire firstOf4 { person := .earlierCourt }).1 = "judge-of-earlier-courts" ∧
     (cell.fire firstOf4 { person := .earlierCourt }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [assemblyRules]) ∧
     (cell.fire firstOf4 { person := .earlierCourt }).2.value?.map (·.judgeInLegislature) =
       some (.undetermined [earlierCourts, law1250]) ∧
     (cell.fire firstOf4 { person := .earlierCourt }).2.value?.map (·.judgeInGovernment) =
@@ -354,18 +355,21 @@ theorem judge_of_the_earlier_courts :
 theorem both_councils_before_1996 :
     (cell.fire firstOf4 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire firstOf4 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [kept1977, assemblyRules]) ∧
     (cell.fire firstOf4 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [o71two]) ∧
     (cell.fire firstOf4 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
-      some (.determined .barred [o71one]) ∧
+      some (.determined .barred [o71one, k93]) ∧
     (cell.fire firstOf70 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire firstOf70 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
-      some (.undetermined [constitution1977, assemblyRules]) ∧
+      some (.undetermined [kept1977, assemblyRules]) ∧
     (cell.fire firstOf70 { person := .bothCouncils }).2.value?.map (·.judgeInLegislature) =
       some (.determined .allowed [l49two]) ∧
     (cell.fire firstOf70 { person := .bothCouncils }).2.value?.map (·.judgeInGovernment) =
-      some (.determined .barred [l49one]) ∧
+      some (.determined .barred [l49one, k93]) ∧
+    (cell.fire lastBefore1992 { person := .bothCouncils }).1 = "both-councils" ∧
+    (cell.fire lastBefore1992 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
+      some (.undetermined [kept1977, assemblyRules]) ∧
     (cell.fire firstOf1992 { person := .bothCouncils }).1 = "both-councils" ∧
     (cell.fire firstOf1992 { person := .bothCouncils }).2.value?.map (·.ministerInLegislature) =
       some (.undetermined [kept, assemblyRules]) ∧
