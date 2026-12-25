@@ -147,11 +147,6 @@ theorem r638_nonresident_2026 :
       { num := 4, den := 100 } = true := by
   and_intros <;> rfl
 
-/-- The law of 1995 on foreign investment is not held. -/
-theorem r638_association_before_ley_118 :
-    r638_none { year := 2013, month := 1, day := 1 } (r638_co .association) = true := by
-  and_intros <;> rfl
-
 /-- Ley 118 article 36.1: fifteen per cent. -/
 theorem r638_association_2015 :
     r638_rate { year := 2015, month := 1, day := 1 } (r638_co .association)

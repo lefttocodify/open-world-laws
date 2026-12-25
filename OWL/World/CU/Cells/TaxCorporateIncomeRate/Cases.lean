@@ -69,9 +69,20 @@ def coExempt : Local :=
   { kind := .exemptBody, resources := false, exemptYears := false, unit := false
     cane := false, tied := false }
 
-/-- A company with the benefits of the law on foreign investment before Ley 118/2014. -/
+/-- A company with a benefit of its own by the law on foreign investment before Ley 118/2014. -/
 def coEarlier : Local :=
   { kind := .earlierForeign, resources := false, exemptYears := false, unit := false
+    cane := false, tied := false }
+
+/-- A joint venture from before Ley 118/2014 with no benefit of its own. -/
+def coOld : Local :=
+  { kind := .earlierAssociation, resources := false, exemptYears := false, unit := false
+    cane := false, tied := false }
+
+/-- A joint venture from before Ley 118/2014 with no benefit of its own, which exploits natural
+resources. -/
+def coOldMine : Local :=
+  { kind := .earlierAssociation, resources := true, exemptYears := false, unit := false
     cane := false, tied := false }
 
 /-- A joint venture whose years of exemption have passed. -/
@@ -146,7 +157,7 @@ def coOrdinaryMine : Local :=
   { kind := .ordinary, resources := true, exemptYears := false, unit := false
     cane := false, tied := false }
 
-/-- A company with the benefits of the earlier law, which exploits natural resources. -/
+/-- A company with a benefit of its own by the earlier law, which exploits natural resources. -/
 def coEarlierMine : Local :=
   { kind := .earlierForeign, resources := true, exemptYears := false, unit := false
     cane := false, tied := false }
@@ -1225,19 +1236,104 @@ theorem joint_venture_without_budget_law :
     (cell.fire june2027 coJointNew).2 = .undetermined [budgets2027] := by
   and_intros <;> rfl
 
-/-- Until 27 June 2014 the law on foreign investment is another, which is not held. Ley 118/2014 is
-held from the next day. -/
+/-- Until 27 June 2014 a joint venture pays the 30 per cent of Ley 77/1995. Ley 118/2014 is held
+from the next day: 15 per cent for one set up from then on, and for an older one a person says
+whether it keeps the 30. -/
 theorem days_ley_118_starts :
     (cell.fire { year := 2014, month := 6, day := 27 } coJoint).1 =
-      "earlier-foreign-investment" ∧
+      "earlier-international-association" ∧
     (cell.fire { year := 2014, month := 6, day := 28 } coJoint).1 =
       "international-association" ∧
-    (cell.fire { year := 2014, month := 6, day := 27 } coJoint).2 =
-      .undetermined [investBefore] ∧
-    (cell.fire { year := 2014, month := 6, day := 28 } coJoint).2.value? = some pct15 := by
+    (cell.fire { year := 2014, month := 6, day := 27 } coJoint).2.value? = some pct30 ∧
+    (cell.fire { year := 2014, month := 6, day := 28 } coJoint).2.value? = some pct15 ∧
+    (cell.fire { year := 2014, month := 6, day := 27 } coOld).2.value? = some pct30 ∧
+    (cell.fire { year := 2014, month := 6, day := 28 } coOld).1 =
+      "earlier-international-association" ∧
+    (cell.fire { year := 2014, month := 6, day := 28 } coOld).2 = .undetermined [keptRate] := by
   and_intros <;> rfl
 
-/-- The benefits of the earlier law go on, and that law is not held. -/
+/-- In 2013 a joint venture pays 30 per cent, by article 39 a) of Ley 77/1995, which the budget law
+of the year ratifies. -/
+theorem joint_venture_in_2013 :
+    (cell.fire june2013 coOld) =
+      ("earlier-international-association", .determined
+        { rates :=
+            { bands :=
+                [{ above := { minor := 0, currency := "CUP" }
+                   rate := { num := 30, den := 100 } }]
+              marginal := false } }
+        [payers77, regime77, rate77, special, general2013, ratified2013]) ∧
+    (cell.fire { year := 2013, month := 1, day := 1 } coJoint).2.value? = some pct30 := by
+  and_intros <;> rfl
+
+/-- The same rate from 1 January to 27 June 2014. -/
+theorem joint_venture_in_early_2014 :
+    (cell.fire march2014 coOld) =
+      ("earlier-international-association", .determined
+        { rates :=
+            { bands :=
+                [{ above := { minor := 0, currency := "CUP" }
+                   rate := { num := 30, den := 100 } }]
+              marginal := false } }
+        [payers77, regime77, rate77, special, general2014]) ∧
+    (cell.fire { year := 2014, month := 1, day := 1 } coJoint).2.value? = some pct30 := by
+  and_intros <;> rfl
+
+/-- A joint venture from before Ley 118/2014, from the day that law is in force. -/
+theorem earlier_joint_venture_under_ley_118 :
+    (cell.fire october2014 coOld).1 = "earlier-international-association" ∧
+    (cell.fire october2014 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2015 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2015 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2016 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2016 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2017 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2017 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2018 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2018 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2019 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2019 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2020 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2020 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2021 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2021 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2022 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2022 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2023 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2023 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2024 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2024 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2025 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2025 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2026 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2026 coOld).2 = .undetermined [keptRate] ∧
+    (cell.fire june2027 coOld).1 = "earlier-international-association" ∧
+    (cell.fire june2027 coOld).2 = .undetermined [budgets2027, keptRate] := by
+  and_intros <;> rfl
+
+/-- The same joint venture, where it exploits natural resources. -/
+theorem earlier_joint_venture_in_resources :
+    (cell.fire june2013 coOldMine).2 = .undetermined [raisedEarlier] ∧
+    (cell.fire june2013 coJointMine).2 = .undetermined [raisedEarlier] ∧
+    (cell.fire march2014 coOldMine).2 = .undetermined [raisedEarlier] ∧
+    (cell.fire march2014 coJointMine).2 = .undetermined [raisedEarlier] ∧
+    (cell.fire october2014 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2015 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2016 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2017 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2018 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2019 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2020 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2021 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2022 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2023 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2024 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2025 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2026 coOldMine).2 = .undetermined [keptRate, raisedEarlier] ∧
+    (cell.fire june2027 coOldMine).2 = .undetermined [budgets2027, keptRate, raisedEarlier] := by
+  and_intros <;> rfl
+
+/-- A benefit of its own by the earlier law goes on, and what granted it is not held. -/
 theorem earlier_foreign_investment :
     (cell.fire june2013 coEarlier).1 = "earlier-foreign-investment" ∧
     (cell.fire june2013 coEarlier).2 = .undetermined [investBefore] ∧
@@ -1275,22 +1371,22 @@ theorem earlier_foreign_investment :
 
 /-- The same company, where it exploits natural resources. -/
 theorem earlier_foreign_investment_in_resources :
-    (cell.fire june2013 coEarlierMine).2 = .undetermined [investBefore, council] ∧
-    (cell.fire march2014 coEarlierMine).2 = .undetermined [investBefore, council] ∧
-    (cell.fire october2014 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2015 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2016 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2017 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2018 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2019 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2020 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2021 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2022 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2023 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2024 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2025 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2026 coEarlierMine).2 = .undetermined [kept, council] ∧
-    (cell.fire june2027 coEarlierMine).2 = .undetermined [budgets2027, kept, council] := by
+    (cell.fire june2013 coEarlierMine).2 = .undetermined [investBefore, raisedEarlier] ∧
+    (cell.fire march2014 coEarlierMine).2 = .undetermined [investBefore, raisedEarlier] ∧
+    (cell.fire october2014 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2015 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2016 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2017 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2018 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2019 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2020 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2021 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2022 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2023 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2024 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2025 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2026 coEarlierMine).2 = .undetermined [kept, raisedEarlier] ∧
+    (cell.fire june2027 coEarlierMine).2 = .undetermined [budgets2027, kept, raisedEarlier] := by
   and_intros <;> rfl
 
 /-- A body that article 101 exempts: no rate falls on it in 2024. -/
