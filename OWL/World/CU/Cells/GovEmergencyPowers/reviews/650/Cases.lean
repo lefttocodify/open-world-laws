@@ -127,12 +127,6 @@ theorem r650_mobilisation_rights_1996 :
       r650_rights { year := 1996, month := 6, day := 1 } r650_emergency := by
   and_intros <;> rfl
 
-/-- Article 128 k) and Ley 136 article 61: the President declares it. -/
-theorem r650_disaster_today :
-    r650_head { year := 2021, month := 6, day := 1 } r650_disaster = true ∧
-    r650_head { year := 2026, month := 12, day := 24 } r650_disaster = true := by
-  and_intros <;> rfl
-
 /-- The code of children does not change who declares. -/
 theorem r650_child_same_declaration :
     r650_head { year := 2026, month := 12, day := 24 } r650_child = true ∧

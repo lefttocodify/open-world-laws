@@ -256,3 +256,9 @@ provision = "goc-2026-128-o11/articulo-18"
 version = "2026-01-28"
 found_by = "author"
 why = "It sets when the rights of children may be limited, which bears on the point left open for them."
+
+[[superseded]]
+case = "r650_disaster_today"
+statement = "r650_head { year := 2021, month := 6, day := 1 } r650_disaster = true ∧ r650_head { year := 2026, month := 12, day := 24 } r650_disaster = true"
+reason = "The mirror now holds the Directiva 1/2022, whose item Tercero has the disaster situation decreed on the proposal of the head of the national staff of civil defence. Whether that is a step of the declaration is left to a person from 19 January 2023. The part on 2021 still holds, and a case of the cell shows it on 18 January 2023."
+pull_request = 0

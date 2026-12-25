@@ -13,6 +13,8 @@ report to the National Assembly. The Constitution of 1976, in force until 9 Apri
 the declaration too, and makes that President the head of state. From 10 April 2019 the Constitution
 gives the declaration to the President of the Republic, and adds a situation of disaster. The Ley
 No. 131/2019 repeats the report, and the Ley No. 136/2020 leaves an extension to "la Ley Especial".
+From 19 January 2023 the Directiva 1/2022 of the Consejo de Defensa Nacional speaks of the disaster
+situation. Whether it can stand for the law that the Constitution calls for is left to a person.
 In 2026 the Ley No. 178/2025, on children, and the Leyes No. 171/2024 and 173/2024, on migration and
 on foreigners, add rules on rights during these situations.
 -/
@@ -213,6 +215,25 @@ def p61more : Cite :=
     quote := "4. Para la extensión del período de vigencia a que se refiere el apartado anterior \
       se actúa conforme a lo que se disponga en la Ley Especial." }
 
+/-- Directiva 1/2022 of the Consejo de Defensa Nacional, item Tercero: who decrees the disaster
+situation, on whose proposal, and what the decree states. -/
+def t3 : Cite :=
+  { source := "CU", provision := "goc-2022-1137-o130/tercero"
+    version := "2023-01-19", language := "es"
+    quote := "El inicio y la terminación de la Situación de Desastre se decreta por el que \
+      suscribe, a propuesta del Jefe del Estado Mayor Nacional de la Defensa Civil, mediante \
+      Resolución, en la que se expresan las causas que la originan, la delimitación del \
+      territorio donde se establece y el plazo de vigencia que tendrá." }
+
+/-- Directiva 1/2022, item Tercero: the rights during a disaster situation. -/
+def t3rights : Cite :=
+  { source := "CU", provision := "goc-2022-1137-o130/tercero"
+    version := "2023-01-19", language := "es"
+    quote := "Durante la vigencia de la Situación de Desastre, el Consejo de Defensa Nacional \
+      adopta disposiciones de carácter general y de obligatorio cumplimiento para todos; puede \
+      regular de manera diferente, y ajustada a las circunstancias del territorio, el ejercicio \
+      de los derechos y deberes consagrados en la Constitución de la República de Cuba" }
+
 /-- Ley 178/2025, article 18.2: when the rights of children and adolescents may be limited. -/
 def k18 : Cite :=
   { source := "CU", provision := "goc-2026-128-o11/articulo-18", version := "2026-01-28"
@@ -314,32 +335,95 @@ def foreigners : Blocker :=
     are those that the law determines for everyone under article 224 of the Constitution, as \
     article 27.1 of the same law puts foreign residents on a par with citizens."
 
-/-- The law on disaster situations, for their length. -/
+/-- The texts on disaster situations before the Directiva 1/2022, for their length. -/
 def disasterTime : Blocker :=
-  .gap "the law on the situations of disaster that article 223 of the Constitution calls for, so \
-    far as it is in force on or after 10 April 2019, and which the text mirror does not hold: how \
-    long one declaration of a disaster situation may last, whether and by whom it is extended, and \
-    for how long in all"
+  .gap "the law on the situations of disaster that article 223 of the Constitution calls for, the \
+    Directiva 1 of the President of the Consejo de Defensa Nacional of 8 April 2010, which the \
+    fourth final provision of the Directiva 1/2022 repeals, and the Reglamento del Consejo de \
+    Defensa Nacional, which article 27 of the Ley No. 75 has the Consejo de Estado approve, so \
+    far as each was in force from 10 April 2019 to 18 January 2023, and which the text mirror \
+    does not hold: how long one declaration of a disaster situation may last, whether and by whom \
+    it is extended, and for how long in all"
 
-/-- The law on disaster situations, for the rights. -/
+/-- The texts on disaster situations before the Directiva 1/2022, for the rights. -/
 def disasterRights : Blocker :=
+  .gap "the law on the situations of disaster that article 223 of the Constitution calls for, the \
+    Directiva 1 of the President of the Consejo de Defensa Nacional of 8 April 2010, which the \
+    fourth final provision of the Directiva 1/2022 repeals, and the Reglamento del Consejo de \
+    Defensa Nacional, which article 27 of the Ley No. 75 has the Consejo de Estado approve, so \
+    far as each was in force from 10 April 2019 to 18 January 2023, and which the text mirror \
+    does not hold: which rights are regulated differently during a disaster situation, under \
+    article 224 of the Constitution"
+
+/-- The law on disaster situations beside the Directiva 1/2022, for their length. -/
+def disasterTime2023 : Blocker :=
   .gap "the law on the situations of disaster that article 223 of the Constitution calls for, so \
-    far as it is in force on or after 10 April 2019, and which the text mirror does not hold: \
-    which rights are regulated differently during a disaster situation, under article 224 of the \
-    Constitution"
+    far as it is in force on or after 19 January 2023, and the Reglamento del Consejo de Defensa \
+    Nacional, which article 27 of the Ley No. 75 has the Consejo de Estado approve, so far as it \
+    is in force on those days, and which the text mirror does not hold: how long one declaration \
+    of a disaster situation may last, whether and by whom it is extended, and for how long in all"
+
+/-- The law on disaster situations beside the Directiva 1/2022, for the rights. -/
+def disasterRights2023 : Blocker :=
+  .gap "the law on the situations of disaster that article 223 of the Constitution calls for, so \
+    far as it is in force on or after 19 January 2023, and the Reglamento del Consejo de Defensa \
+    Nacional, which article 27 of the Ley No. 75 has the Consejo de Estado approve, so far as it \
+    is in force on those days, and which the text mirror does not hold: which rights are \
+    regulated differently during a disaster situation, under article 224 of the Constitution"
+
+/-- Whether the disaster situation needs a proposal, from the Directiva 1/2022. -/
+def proposal : Blocker :=
+  .human t3 "a propuesta del Jefe del Estado Mayor Nacional de la Defensa Civil"
+    "Whether a proposal of the head of the national staff of civil defence is a step of the \
+    declaration. The President of the Republic decides on both readings: article 128 k) of the \
+    Constitution gives the declaration to that office, which presides over the Consejo de Defensa \
+    Nacional by article 219 and so signs the directive. Article 223 leaves to the law how the \
+    situation is set up. On one reading the Directiva 1/2022 stands for that law: it repeats the \
+    words of article 223 on when the situation may be decreed, and binds all who live in the \
+    country. On the other it does not: it is an act of the President of the Consejo de Defensa \
+    Nacional, and not a law of the National Assembly, so the President declares under article 128 \
+    k) with no proposal."
+
+/-- Whether the Directiva 1/2022 settles how long a disaster situation lasts. -/
+def directiveTime : Blocker :=
+  .human t3 "el plazo de vigencia que tendrá"
+    "Whether the directive can stand for the law that article 223 of the Constitution calls for, \
+    on the length and the extension of a disaster situation. On one reading the Directiva 1/2022 \
+    stands for that law: it repeats the words of article 223 on when the situation may be \
+    decreed, and binds all who live in the country. On the other it does not: it is an act of the \
+    President of the Consejo de Defensa Nacional, and not a law of the National Assembly, so the \
+    law is still to be found. On the first reading each decree states its own time, no text sets \
+    a longest one, and the directive says nothing of an extension, which article 61.4 of the Ley \
+    No. 136/2020 leaves to «la Ley Especial». On the second the length, the extension and the \
+    limit are as that law says."
+
+/-- Whether the Directiva 1/2022 settles the rights in a disaster situation. -/
+def directiveRights : Blocker :=
+  .human t3rights "el ejercicio de los derechos y deberes consagrados en la Constitución"
+    "Whether the directive can stand for the law that article 224 of the Constitution has \
+    determine the rights whose exercise is regulated differently in a disaster situation. On one \
+    reading the Directiva 1/2022 stands for that law: it repeats the words of article 223 on when \
+    the situation may be decreed, and binds all who live in the country. On the other it does \
+    not: it is an act of the President of the Consejo de Defensa Nacional, and not a law of the \
+    National Assembly, and article 224 asks for a law that says which rights they are. On the \
+    first reading the exercise of any right of the Constitution may be regulated differently, \
+    since the directive names none and leaves none out. On the second the rights are those that \
+    the law determines."
 
 /-- Where the law before the Constitution of 2019 was searched for a longest time and for an
 extension of a general mobilisation, and for what. -/
 abbrev searches1995 : List String :=
-  ["text mirror, CU at 1ce210c, the Constitution of 1976, Ley 75/1994 and the Reglamento of the \
-    National Assembly of 1996, every provision: situación excepcional, estado de emergencia, \
-    movilización general, prorrog, prórroga, extender, extensión, vigencia, plazo, terminación"]
+  ["text mirror, CU at ce5cb7b, the Constitution of 1976, Ley 75/1994, the Reglamento of the \
+    National Assembly of 1996 and Decreto-Ley 170/1997, every provision: situación excepcional, \
+    estado de emergencia, movilización general, prorrog, prórroga, extender, extensión, vigencia, \
+    plazo, terminación"]
 
 /-- Where the law since the Constitution of 2019 was searched for the same, and for what. -/
 abbrev searches2019 : List String :=
-  ["text mirror, CU at 1ce210c, the Constitution of 2019, Ley 75/1994, Ley 131/2019 and Ley \
-    136/2020, every provision: situación excepcional, situación de desastre, estado de emergencia, \
-    movilización general, prorrog, prórroga, extender, extensión, vigencia, plazo, terminación"]
+  ["text mirror, CU at ce5cb7b, the Constitution of 2019, Ley 75/1994, Decreto-Ley 170/1997, Ley \
+    131/2019, Ley 136/2020 and Directiva 1/2022, every provision: situación excepcional, \
+    situación de desastre, estado de emergencia, movilización general, prorrog, prórroga, \
+    extender, extensión, vigencia, plazo, terminación"]
 
 /-- More than half of all the members. -/
 def halfOfMembers : VoteThreshold :=
@@ -373,17 +457,18 @@ def rightsNovember : Local → Outcome (Among Right) :=
 /-- The rights in a disaster situation, from the Ley No. 178/2025, on children. -/
 def reliefJanuary : Local → Outcome (Among Right) :=
   fun l =>
-    if l.child then .undetermined [disasterRights, children] else .undetermined [disasterRights]
+    if l.child then .undetermined [directiveRights, disasterRights2023, children]
+    else .undetermined [directiveRights, disasterRights2023]
 
 /-- The rights in a disaster situation, from the Ley No. 173/2024, on foreigners. -/
 def reliefNovember : Local → Outcome (Among Right) :=
   fun l =>
     if l.child then
-      (if l.foreigner then .undetermined [disasterRights, children, foreigners]
-        else .undetermined [disasterRights, children])
+      (if l.foreigner then .undetermined [directiveRights, disasterRights2023, children, foreigners]
+        else .undetermined [directiveRights, disasterRights2023, children])
     else
-      (if l.foreigner then .undetermined [disasterRights, foreigners]
-        else .undetermined [disasterRights])
+      (if l.foreigner then .undetermined [directiveRights, disasterRights2023, foreigners]
+        else .undetermined [directiveRights, disasterRights2023])
 
 /-- The Ley No. 75 and the Constitution of 1976, before that of 2019. -/
 def since1995 : Rule Local Answer :=
@@ -513,7 +598,7 @@ def since131 : Rule Local Answer :=
 /-- With the Ley No. 136/2020, on the President of the Republic. -/
 def since136 : Rule Local Answer :=
   { inForce := { start := { year := 2020, month := 12, day := 24 },
-                 stop := some { year := 2026, month := 1, day := 27 } }
+                 stop := some { year := 2023, month := 1, day := 18 } }
     general :=
       { name := "state-of-emergency"
         summary := "A state of emergency, for a grave threat to public order, to security or to \
@@ -560,6 +645,56 @@ def since136 : Rule Local Answer :=
               rights := .undetermined [disasterRights] }
             [c128, c125, n235, p61, c223, c224, p61time, p61more] }] }
 
+/-- With the Directiva 1/2022 of the Consejo de Defensa Nacional, on disasters. -/
+def sinceDirective : Rule Local Answer :=
+  { inForce := { start := { year := 2023, month := 1, day := 19 },
+                 stop := some { year := 2026, month := 1, day := 27 } }
+    general :=
+      { name := "state-of-emergency"
+        summary := "A state of emergency, for a grave threat to public order, to security or to \
+          the State."
+        basis := [c128, c125, n235, p61, c222, c224, l10, l11, l11moves, l11border, l21, l23,
+                  p61time, p61more]
+        searched := searches2019
+        outcome := fun _ _ =>
+          .determined
+            { declare := .determined [.decision .headOfState] [c128, c125, n235, p61]
+              lasts := .noRule searches2019 [c222, l21, p61time]
+              renew := .undetermined [extender, special]
+              longest := .undetermined [special]
+              rights := .undetermined [movement] }
+            [c128, c125, n235, p61, c222, c224, l10, l11, l11moves, l11border, l21, l23, p61time,
+             p61more] }
+    exceptions := [
+      { name := "general-mobilisation"
+        summary := "A general mobilisation, decreed when the defence of the country requires it."
+        basis := [c128, c125, n235, p61, c222, c224, l10, l11, l11moves, l11border, l19, p61time,
+                  p61more]
+        searched := searches2019
+        applies := fun _ l => l.situation == .mobilisation
+        outcome := fun _ _ =>
+          .determined
+            { declare := .determined [.decision .headOfState] [c128, c125, n235, p61]
+              lasts := .noRule searches2019 [c222, l19, p61time]
+              renew := .undetermined [special]
+              longest := .undetermined [special]
+              rights := .undetermined [movement] }
+            [c128, c125, n235, p61, c222, c224, l10, l11, l11moves, l11border, l19, p61time,
+             p61more] },
+      { name := "disaster-situation"
+        summary := "A disaster situation, which the Constitution of 2019 sets apart from the state \
+          of emergency."
+        basis := [c128, c125, n235, p61, c223, c224, p61time, p61more, t3, t3rights]
+        applies := fun _ l => l.situation == .disaster
+        outcome := fun _ _ =>
+          .determined
+            { declare := .undetermined [proposal]
+              lasts := .undetermined [directiveTime, disasterTime2023]
+              renew := .undetermined [directiveTime, disasterTime2023]
+              longest := .undetermined [directiveTime, disasterTime2023]
+              rights := .undetermined [directiveRights, disasterRights2023] }
+            [c128, c125, n235, p61, c223, c224, p61time, p61more, t3, t3rights] }] }
+
 /-- With the Ley No. 178/2025, on children, adolescents and young people. -/
 def since178 : Rule Local Answer :=
   { inForce := { start := { year := 2026, month := 1, day := 28 },
@@ -599,16 +734,16 @@ def since178 : Rule Local Answer :=
       { name := "disaster-situation"
         summary := "A disaster situation, which the Constitution of 2019 sets apart from the state \
           of emergency."
-        basis := [c128, c125, n235, p61, c223, c224, p61time, p61more, k18, k97]
+        basis := [c128, c125, n235, p61, c223, c224, p61time, p61more, t3, t3rights, k18, k97]
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ l =>
           .determined
-            { declare := .determined [.decision .headOfState] [c128, c125, n235, p61, c223]
-              lasts := .undetermined [disasterTime]
-              renew := .undetermined [disasterTime]
-              longest := .undetermined [disasterTime]
+            { declare := .undetermined [proposal]
+              lasts := .undetermined [directiveTime, disasterTime2023]
+              renew := .undetermined [directiveTime, disasterTime2023]
+              longest := .undetermined [directiveTime, disasterTime2023]
               rights := reliefJanuary l }
-            [c128, c125, n235, p61, c223, c224, p61time, p61more, k18, k97] },
+            [c128, c125, n235, p61, c223, c224, p61time, p61more, t3, t3rights, k18, k97] },
       { name := "child"
         summary := "A state of emergency, for a person under eighteen."
         basis := [c128, c125, n235, p61, c222, c224, l10, l11, l11moves, l11border, l21, l23,
@@ -663,16 +798,16 @@ def since173 : Rule Local Answer :=
       { name := "disaster-situation"
         summary := "A disaster situation, which the Constitution of 2019 sets apart from the state \
           of emergency."
-        basis := [c128, c125, n235, p61, c223, c224, p61time, p61more, k18, k97, x5]
+        basis := [c128, c125, n235, p61, c223, c224, p61time, p61more, t3, t3rights, k18, k97, x5]
         applies := fun _ l => l.situation == .disaster
         outcome := fun _ l =>
           .determined
-            { declare := .determined [.decision .headOfState] [c128, c125, n235, p61, c223]
-              lasts := .undetermined [disasterTime]
-              renew := .undetermined [disasterTime]
-              longest := .undetermined [disasterTime]
+            { declare := .undetermined [proposal]
+              lasts := .undetermined [directiveTime, disasterTime2023]
+              renew := .undetermined [directiveTime, disasterTime2023]
+              longest := .undetermined [directiveTime, disasterTime2023]
               rights := reliefNovember l }
-            [c128, c125, n235, p61, c223, c224, p61time, p61more, k18, k97, x5] },
+            [c128, c125, n235, p61, c223, c224, p61time, p61more, t3, t3rights, k18, k97, x5] },
       { name := "child"
         summary := "A state of emergency, for a person under eighteen."
         basis := [c128, c125, n235, p61, c222, c224, l10, l11, l11moves, l11border, l21, l23,
@@ -712,6 +847,6 @@ def cell : Cell topic :=
     covers := { start := { year := 1995, month := 2, day := 24 } }
     Local := Local
     fromStandard := fun _ _ => { situation := .emergency, child := false, foreigner := false }
-    versions := [since1995, since2019, since131, since136, since178, since173] }
+    versions := [since1995, since2019, since131, since136, sinceDirective, since178, since173] }
 
 end OWL.World.CU.Cells.GovEmergencyPowers
