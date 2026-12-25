@@ -264,4 +264,14 @@ theorem r625_uncovered_day :
     (cell.fire r625_uncovered r625_std).1 = "outside-coverage" := by
   and_intros <;> rfl
 
+/-- The partner of a Cuban citizen by birth, in a registered union. -/
+def r625_partner : Local :=
+  { spouse := false, progenitor := false, partner := true, adopted := false, child := false,
+    presidential := false, earlier := .ordinary }
+
+/-- Written after reading: the thirty-sixth final provision of the Código de las Familias
+includes the partner where a norm names the spouse. -/
+theorem r625_after_partner_law : r625_res r625_law r625_partner = some r625_two := by
+  and_intros <;> rfl
+
 end OWL.World.CU.Cells.CivicCitizenshipNaturalisation
