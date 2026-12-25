@@ -40,13 +40,25 @@ def december2020 : Date := { year := 2020, month := 12, day := 1 }
 /-- A day under Decreto-Ley 5/2020, before Decreto-Ley 48/2021. -/
 def june2021 : Date := { year := 2021, month := 6, day := 1 }
 
-/-- A day under Decreto-Ley 48/2021. -/
+/-- A day under Decreto-Ley 48/2021, before Decreto-Ley 57/2021. -/
+def november2021 : Date := { year := 2021, month := 11, day := 1 }
+
+/-- A day under Decreto-Ley 57/2021, before Decreto-Ley 65/2022. -/
+def june2022 : Date := { year := 2022, month := 6, day := 1 }
+
+/-- A day under Decreto-Ley 65/2022, before Decreto-Ley 73/2023. -/
 def june2023 : Date := { year := 2023, month := 6, day := 1 }
+
+/-- A day under Decreto-Ley 73/2023, before Decreto-Ley 92/2024. -/
+def june2024 : Date := { year := 2024, month := 6, day := 1 }
 
 /-- A day under Decreto-Ley 92/2024, before Decreto-Ley 80/2023. -/
 def october2024 : Date := { year := 2024, month := 10, day := 1 }
 
-/-- A day under Decreto-Ley 80/2023 and Ley 116/2013. -/
+/-- A day under Decreto-Ley 80/2023, before Decreto-Ley 85/2024. -/
+def june2025 : Date := { year := 2025, month := 6, day := 1 }
+
+/-- A day under Decreto-Ley 85/2024 and Ley 116/2013. -/
 def june2026 : Date := { year := 2026, month := 6, day := 1 }
 
 /-- A day after Ley 116/2013 and before the new list of special schemes. -/
@@ -144,9 +156,17 @@ theorem standard_person_from_the_regulation :
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2021).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard november2021).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard june2022).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2023).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard june2024).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard october2024).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.standard june2025).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
     ages (cell.standard june2026).2 =
       some [some { years := 65 }, some { years := 60 }] ∧
@@ -164,8 +184,12 @@ theorem standard_person_from_the_regulation :
     (cell.standard june2020).1 = "old-age-pension" ∧
     (cell.standard december2020).1 = "old-age-pension" ∧
     (cell.standard june2021).1 = "old-age-pension" ∧
+    (cell.standard november2021).1 = "old-age-pension" ∧
+    (cell.standard june2022).1 = "old-age-pension" ∧
     (cell.standard june2023).1 = "old-age-pension" ∧
+    (cell.standard june2024).1 = "old-age-pension" ∧
     (cell.standard october2024).1 = "old-age-pension" ∧
+    (cell.standard june2025).1 = "old-age-pension" ∧
     (cell.standard june2026).1 = "old-age-pension" ∧
     (cell.standard october2026).1 = "old-age-pension" ∧
     (cell.standard december2026).1 = "old-age-pension" := by
@@ -943,10 +967,22 @@ theorem short_careers_in_each_version :
     ages (cell.answer june2021
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer november2021
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer june2022
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer june2023
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer june2024
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer october2024
+        { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.answer june2025
         { born := { year := 1960, month := 7, day := 1 }, careerStart := 45 }) =
       some [some { years := 65 }, some { years := 65 }] ∧
     ages (cell.answer june2026
@@ -1339,9 +1375,17 @@ theorem heavy_work_of_the_standard_person :
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2021 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire november2021 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire june2022 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2023 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire june2024 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire october2024 heavy22).2 =
+      some [some { years := 60 }, some { years := 51 }] ∧
+    ages (cell.fire june2025 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
     ages (cell.fire june2026 heavy22).2 =
       some [some { years := 60 }, some { years := 51 }] ∧
@@ -1712,9 +1756,17 @@ theorem heavy_work_with_a_late_start_in_each_version :
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2021 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire november2021 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire june2022 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2023 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire june2024 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire october2024 heavy26).2 =
+      some [some { years := 60 }, some { years := 52 }] ∧
+    ages (cell.fire june2025 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
     ages (cell.fire june2026 heavy26).2 =
       some [some { years := 60 }, some { years := 52 }] ∧
@@ -1740,9 +1792,17 @@ theorem heavy_work_with_a_late_start_in_each_version :
       some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire june2021 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire november2021 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire june2022 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire june2023 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire june2024 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire october2024 heavy31).2 =
+      some [some { years := 61 }, some { years := 57 }] ∧
+    ages (cell.fire june2025 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
     ages (cell.fire june2026 heavy31).2 =
       some [some { years := 61 }, some { years := 57 }] ∧
@@ -3040,6 +3100,192 @@ theorem private_sector_from_2024_2 :
       some [some { years := 65 }, some { years := 60 }] := by
   and_intros <;> rfl
 
+/-- The holder of a local development project under Decreto-Ley 65/2022:
+60 and 65, or after twenty years. -/
+theorem local_projects_1 :
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 65 }] := by
+  and_intros <;> rfl
+
+/-- The holder of a local development project under Decreto-Ley 65/2022:
+60 and 65, or after twenty years. -/
+theorem local_projects_2 :
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 50
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 70 }, some { years := 70 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2023
+      { born := { year := 1943, month := 6, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- A creator in social communication under Decreto-Ley 57/2021:
+60 and 65, or after twenty years. -/
+theorem creators_1 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 65 }] := by
+  and_intros <;> rfl
+
+/-- A creator in social communication under Decreto-Ley 57/2021:
+60 and 65, or after twenty years. -/
+theorem creators_2 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 50
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 70 }, some { years := 70 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1943, month := 6, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- Who contracts individually to work abroad, under Decreto-Ley 85/2024:
+60 and 65, or after twenty years. -/
+theorem work_abroad_1 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 30
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 35
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 36
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 40
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 45
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 65 }] := by
+  and_intros <;> rfl
+
+/-- Who contracts individually to work abroad, under Decreto-Ley 85/2024:
+60 and 65, or after twenty years. -/
+theorem work_abroad_2 :
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 46
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 50
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 70 }, some { years := 70 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 55
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 56
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1943, month := 6, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
 /-- A farm producer under Decreto-Ley 80/2023 who is not linked directly to production:
 60 and 65, or after twenty years. -/
 theorem farming_sector_1 :
@@ -3100,6 +3346,125 @@ theorem farming_sector_2 :
       { born := { year := 1943, month := 6, day := 1 }, careerStart := 22
         work := .normal, standing := .farmProducer, fieldwork := false }).2 =
       some [some { years := 65 }, some { years := 60 }] := by
+  and_intros <;> rfl
+
+/-- Who represents a foreign commercial office. The age is given where the three years in the
+scheme can be met, from 17 August 2026. -/
+theorem foreign_offices_1 :
+    ages (cell.fire december2026
+      { born := { year := 1966, month := 8, day := 16 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1966, month := 8, day := 17 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 8, day := 16 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 8, day := 17 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1966, month := 8, day := 16 }, careerStart := 31
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1966, month := 8, day := 17 }, careerStart := 31
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1966, month := 8, day := 17 }, careerStart := 40
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 8, day := 17 }, careerStart := 36
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, none] := by
+  and_intros <;> rfl
+
+/-- Who represents a foreign commercial office. The age is given where the three years in the
+scheme can be met, from 17 August 2026. -/
+theorem foreign_offices_2 :
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 8, day := 17 }, careerStart := 45
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1965, month := 8, day := 16 }, careerStart := 41
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1965, month := 8, day := 17 }, careerStart := 41
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 61 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 8, day := 16 }, careerStart := 45
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1961, month := 8, day := 17 }, careerStart := 45
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 8, day := 16 }, careerStart := 46
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 8, day := 17 }, careerStart := 46
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1956, month := 8, day := 16 }, careerStart := 50
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [none, none] := by
+  and_intros <;> rfl
+
+/-- Who represents a foreign commercial office. The age is given where the three years in the
+scheme can be met, from 17 August 2026. -/
+theorem foreign_offices_3 :
+    ages (cell.fire december2026
+      { born := { year := 1956, month := 8, day := 17 }, careerStart := 50
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 70 }, some { years := 70 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1951, month := 8, day := 16 }, careerStart := 55
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1951, month := 8, day := 17 }, careerStart := 55
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 31 }, careerStart := 46
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire december2026
+      { born := { year := 1960, month := 9, day := 1 }, careerStart := 46
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 66 }, some { years := 66 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1972, month := 1, day := 1 }, careerStart := 55
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 75 }, some { years := 75 }] ∧
+    ages (cell.fire december2026
+      { born := { year := 1972, month := 1, day := 1 }, careerStart := 56
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [none, none] := by
+  and_intros <;> rfl
+
+/-- The standard person as a representative: whether the pension waits for the three years. -/
+theorem foreign_offices_left_open :
+    blockersOf (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      [officeLeast, officeLeast] ∧
+    blockersOf (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      [officeLeast, officeLeast] := by
   and_intros <;> rfl
 
 /-- Who is linked directly to farm production: nine months of contribution count as a year. The
@@ -3553,10 +3918,26 @@ theorem local_projects_by_day :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "local-project" ∧
-    (cell.fire { year := 2024, month := 9, day := 17 }
+    (cell.fire { year := 2022, month := 11, day := 10 }
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).2 =
       .undetermined [projectBefore] ∧
+    (cell.fire { year := 2022, month := 11, day := 10 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" ∧
+    ages (cell.fire { year := 2022, month := 11, day := 11 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2022, month := 11, day := 11 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" ∧
+    ages (cell.fire { year := 2024, month := 9, day := 17 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
     (cell.fire { year := 2024, month := 9, day := 17 }
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
@@ -3577,6 +3958,138 @@ theorem local_projects_by_day :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "private-sector" := by
+  and_intros <;> rfl
+
+/-- The creators in social communication, on both sides of the first day of Decreto-Ley 57/2021. -/
+theorem creators_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      .undetermined [creatorBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire { year := 2021, month := 12, day := 9 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      .undetermined [creatorBefore] ∧
+    (cell.fire { year := 2021, month := 12, day := 9 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    ages (cell.fire { year := 2021, month := 12, day := 10 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2021, month := 12, day := 10 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" := by
+  and_intros <;> rfl
+
+/-- Those who contract to work abroad, on both sides of each day. -/
+theorem work_abroad_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      .undetermined [abroadBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    (cell.fire { year := 2025, month := 12, day := 15 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      .undetermined [abroadBefore] ∧
+    (cell.fire { year := 2025, month := 12, day := 15 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    ages (cell.fire { year := 2025, month := 12, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2025, month := 12, day := 16 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 24 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The representatives of foreign commercial offices, born in 1970, on both sides of each day. -/
+theorem foreign_offices_by_day :
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      .undetermined [officeBefore] ∧
+    (cell.fire { year := 2009, month := 1, day := 22 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire { year := 2023, month := 8, day := 16 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      .undetermined [officeBefore] ∧
+    (cell.fire { year := 2023, month := 8, day := 16 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    ages (cell.fire { year := 2023, month := 8, day := 17 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2023, month := 8, day := 17 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 24 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 24 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    ages (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 60 }] ∧
+    (cell.fire { year := 2026, month := 11, day := 25 }
+      { born := { year := 1970, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" := by
   and_intros <;> rfl
 
 /-- The seafarers, on both sides of the first day of Decreto-Ley 382/2019. -/
@@ -4004,6 +4517,22 @@ theorem branches_march2009_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_march2009_3 :
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire march2009
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_june2010_1 :
     (cell.fire june2010
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -4073,6 +4602,22 @@ theorem branches_june2010_2 :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2010_3 :
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2010
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
@@ -4148,6 +4693,22 @@ theorem branches_june2011_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_june2011_3 :
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2011
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_november2012_1 :
     (cell.fire november2012
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -4217,6 +4778,22 @@ theorem branches_november2012_2 :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_november2012_3 :
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire november2012
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
@@ -4292,6 +4869,22 @@ theorem branches_june2013_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_june2013_3 :
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2013
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_march2014_1 :
     (cell.fire march2014
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -4361,6 +4954,22 @@ theorem branches_march2014_2 :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_march2014_3 :
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire march2014
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
@@ -4436,6 +5045,22 @@ theorem branches_march2016_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_march2016_3 :
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire march2016
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_june2020_1 :
     (cell.fire june2020
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -4505,6 +5130,22 @@ theorem branches_june2020_2 :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2020_3 :
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
@@ -4580,6 +5221,22 @@ theorem branches_december2020_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_december2020_3 :
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire december2020
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_june2021_1 :
     (cell.fire june2021
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -4649,6 +5306,198 @@ theorem branches_june2021_2 :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2021_3 :
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_november2021_1 :
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_november2021_2 :
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "cooperative-member" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "basic-unit-member" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farm-producer" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_november2021_3 :
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire november2021
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2022_1 :
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2022_2 :
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "cooperative-member" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "basic-unit-member" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farm-producer" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2022_3 :
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2022
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
@@ -4724,6 +5573,110 @@ theorem branches_june2023_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_june2023_3 :
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2023
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2024_1 :
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2024_2 :
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "cooperative-member" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "land-in-usufruct" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "basic-unit-member" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farm-producer" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "local-project" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2024_3 :
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_october2024_1 :
     (cell.fire october2024
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -4793,6 +5746,110 @@ theorem branches_october2024_2 :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "private-sector" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_october2024_3 :
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire october2024
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2025_1 :
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "old-age-pension" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "late-start" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 41
+        work := .normal, standing := .common, fieldwork := false }).1 =
+      "short-career" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 31
+        work := .heavy, standing := .common, fieldwork := false }).1 =
+      "category-ii-late-start" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .actor, standing := .common, fieldwork := false }).1 =
+      "artist-seniority" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .artist, fieldwork := false }).1 =
+      "artist-scheme" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .seafarer, fieldwork := false }).1 =
+      "seafarer" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2025_2 :
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativeMember, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .landHolder, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .unitMember, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .farmProducer, fieldwork := false }).1 =
+      "farming-sector" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .selfEmployed, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .cooperativePartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .companyPartner, fieldwork := false }).1 =
+      "private-sector" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .projectHolder, fieldwork := false }).1 =
+      "private-sector" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_june2025_3 :
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2025
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
@@ -4868,6 +5925,22 @@ theorem branches_june2026_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_june2026_3 :
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire june2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_october2026_1 :
     (cell.fire october2026
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -4940,6 +6013,22 @@ theorem branches_october2026_2 :
   and_intros <;> rfl
 
 /-- The branch of each kind of person on this day. -/
+theorem branches_october2026_3 :
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire october2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
 theorem branches_december2026_1 :
     (cell.fire december2026
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
@@ -5009,6 +6098,22 @@ theorem branches_december2026_2 :
       { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
         work := .normal, standing := .projectHolder, fieldwork := false }).1 =
       "private-sector" := by
+  and_intros <;> rfl
+
+/-- The branch of each kind of person on this day. -/
+theorem branches_december2026_3 :
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .communicator, fieldwork := false }).1 =
+      "communication-creator" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .representative, fieldwork := false }).1 =
+      "office-representative" ∧
+    (cell.fire december2026
+      { born := { year := 1960, month := 7, day := 1 }, careerStart := 22
+        work := .normal, standing := .contractor, fieldwork := false }).1 =
+      "work-abroad" := by
   and_intros <;> rfl
 
 /-- The days of the scheme of artists: a gap before Decreto-Ley 312/2013. -/
@@ -5213,9 +6318,17 @@ theorem special_scheme_is_undetermined :
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2021 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire november2021 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire june2022 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2023 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire june2024 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire october2024 scheme =
+      ("special-scheme", .undetermined [ownSchemes]) ∧
+    cell.fire june2025 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
     cell.fire june2026 scheme =
       ("special-scheme", .undetermined [ownSchemes]) ∧
@@ -5247,9 +6360,17 @@ theorem insured_professional_is_undetermined :
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2021 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire november2021 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire june2022 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2023 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire june2024 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
     cell.fire october2024 insuredPerson =
+      ("insured-professional", .undetermined [insurance]) ∧
+    cell.fire june2025 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
     cell.fire june2026 insuredPerson =
       ("insured-professional", .undetermined [insurance]) ∧
@@ -5281,9 +6402,17 @@ theorem pending_file_is_undetermined :
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2021 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire november2021 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire june2022 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2023 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire june2024 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire october2024 openFile2009 =
+      ("pending-file", .undetermined [earlierLaw]) ∧
+    cell.fire june2025 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
     cell.fire june2026 openFile2009 =
       ("pending-file", .undetermined [earlierLaw]) ∧
@@ -5315,9 +6444,17 @@ theorem foreigner_in_mission_is_undetermined :
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2021 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire november2021 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire june2022 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2023 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire june2024 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire october2024 missionWorker =
+      ("foreigner-in-mission", .undetermined [foreigners]) ∧
+    cell.fire june2025 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧
     cell.fire june2026 missionWorker =
       ("foreigner-in-mission", .undetermined [foreigners]) ∧

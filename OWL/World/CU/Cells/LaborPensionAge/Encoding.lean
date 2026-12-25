@@ -14,8 +14,11 @@ Decree-laws give the ages of the special schemes: the self-employed from 1 Octob
 September 2021 in one scheme with the partners of private companies and of non-agricultural
 cooperatives, which had their own from 11 December 2012; agricultural cooperatives and land in
 usufruct from 1 October 2012, and the basic units of cooperative production from 6 February 2018,
-all three in one scheme of the farming sector from 3 December 2024; artists from 7 October 2013; and
-seafarers from 9 July 2020. Other norms, which the text mirror does not hold, govern the other
+all three in one scheme of the farming sector from 3 December 2024; artists from 7 October 2013, and
+creators in social communication by the same rules from 10 December 2021; seafarers from 9 July
+2020; holders of local development projects from 11 November 2022; those who represent foreign
+commercial offices from 17 August 2023; and those who contract to work abroad from 16 December 2025.
+Other norms, which the text mirror does not hold, govern the other
 special schemes, the insurance of professionals, the files open in 2009 and the earlier ages of
 heavy work.
 -/
@@ -561,6 +564,125 @@ def privateTwenty : Cite :=
       mujer sesenta años de edad o más, y el hombre sesenta y cinco años o más; b) acreditar no \
       menos de veinte años de contribución" }
 
+/-- Decreto-Ley 57/2021, article 2: the creators in social communication. -/
+def creatorWho : Cite :=
+  { source := "CU", provision := "goc-2021-1123-ex103/articulo-2"
+    version := "2021-12-10", language := "es"
+    quote := "Artículo 2. Son sujetos de este Decreto-Ley, los creativos en la esfera de la \
+      Comunicación Social que sean miembros de la Asociación Cubana de Comunicadores Sociales \
+      (ACCS)." }
+
+/-- Decreto-Ley 57/2021, article 4: the rules of Decreto-Ley 312/2013 govern their old age. -/
+def creatorRule : Cite :=
+  { source := "CU", provision := "goc-2021-1123-ex103/articulo-4"
+    version := "2021-12-10", language := "es"
+    quote := "Las cuestiones relativas a la protección del creativo ante la vejez, la invalidez \
+      total, temporal o permanente y, en caso de muerte, a su familia, se rigen por las \
+      disposiciones correspondientes, previstas en el Decreto-Ley 312, “Régimen especial de la \
+      seguridad social de los creadores, artistas, técnicos y personal de apoyo, así como de la \
+      protección especial a los trabajadores asalariados del sector”, de 31 de julio de 2013, con \
+      las adecuaciones previstas en el presente Decreto-Ley." }
+
+/-- Decreto-Ley 65/2022, article 1: holders of projects have the rules of the self-employed. -/
+def projectWho : Cite :=
+  { source := "CU", provision := "goc-2022-961-o103/articulo-1"
+    version := "2022-11-11", language := "es"
+    quote := "Artículo 1. Los titulares de los proyectos de desarrollo local que no son sujetos \
+      del régimen general de seguridad social o de cualquier otro régimen especial, se rigen por \
+      las disposiciones previstas para los trabajadores por cuenta propia en el Decreto-Ley 48 \
+      “Del régimen especial de seguridad social para los trabajadores por cuenta propia, los \
+      socios de las cooperativas no agropecuarias y de las micro, pequeñas y medianas empresas \
+      privadas”, de 6 de agosto de 2021." }
+
+/-- Decreto-Ley 73/2023, article 1: the scheme of who represents a foreign commercial office. -/
+def officeWho : Cite :=
+  { source := "CU", provision := "goc-2023-733-o79/articulo-1"
+    version := "2023-08-17", language := "es"
+    quote := "El presente Decreto-Ley tiene por objeto establecer un régimen especial de \
+      seguridad social, en lo adelante, régimen especial, dirigido a la protección de los \
+      ciudadanos cubanos residentes permanentes en el territorio nacional, que sean designados \
+      representantes de las representaciones comerciales extranjeras en la República de Cuba, en \
+      lo sucesivo, representante, con excepción de los que son sujetos del régimen general de \
+      seguridad social." }
+
+/-- Decreto-Ley 73/2023, article 1, wording of 25 November 2026. -/
+def office2026Who : Cite :=
+  { source := "CU", provision := "goc-2023-733-o79/articulo-1"
+    version := "2026-11-25", language := "es"
+    quote := "El presente Decreto-Ley tiene por objeto establecer un régimen especial de \
+      seguridad social, en lo adelante, régimen especial, dirigido a la protección de los \
+      ciudadanos cubanos residentes permanentes en el territorio nacional, que sean designados \
+      representantes de las representaciones comerciales extranjeras en la República de Cuba, en \
+      lo sucesivo, representante." }
+
+/-- Decreto-Ley 73/2023, article 28: the ordinary pension of these representatives. -/
+def officeOrdinary : Cite :=
+  { source := "CU", provision := "goc-2023-733-o79/articulo-28"
+    version := "2023-08-17", language := "es"
+    quote := "Artículo 28. Para tener derecho a la pensión ordinaria por edad se requiere: a) \
+      Tener las mujeres sesenta años de edad y los hombres sesenta y cinco años; b) acreditar \
+      treinta años de servicios; c) que el representante haya contribuido efectivamente al régimen \
+      especial, como mínimo, en los cinco años anteriores a la fecha en que cumplen los requisitos \
+      de edad y contribución; y d) estar en activo como contribuyente." }
+
+/-- Decreto-Ley 73/2023, article 29: the extraordinary pension of these representatives. -/
+def officeTwenty : Cite :=
+  { source := "CU", provision := "goc-2023-733-o79/articulo-29"
+    version := "2023-08-17", language := "es"
+    quote := "Artículo 29. Para tener derecho a la pensión extraordinaria por edad se requiere: \
+      a) Tener las mujeres sesenta años de edad y los hombres sesenta y cinco años; b) acreditar \
+      veinte años de servicios; c) que el representante haya contribuido efectivamente al régimen \
+      especial, como mínimo, en los tres años anteriores a la fecha en que cumplen los requisitos \
+      de edad y contribución; y d) estar en activo como contribuyente." }
+
+/-- Decreto-Ley 73/2023, sole transitional provision: the first five years. -/
+def officeRise : Cite :=
+  { source := "CU", provision := "goc-2023-733-o79/disposicion-transitoria-unica"
+    version := "2023-08-17", language := "es"
+    quote := "ÚNICA: Los representantes que en el transcurso de los primeros cinco años de \
+      vigencia del presente Decreto-Ley, arriben a la edad de jubilación de sesenta años las \
+      mujeres y sesenta y cinco años los hombres y cumplan el requisito de años de servicios para \
+      obtener la pensión por edad ordinaria o extraordinaria o se incapaciten completamente para \
+      el trabajo, tienen derecho a que se le apliquen las disposiciones establecidas en la Ley de \
+      Seguridad Social, para el cálculo de las pensiones, siempre que se encuentren en activo como \
+      contribuyente al momento de la solicitud; igual derecho se aplica a los beneficiarios en \
+      caso de su fallecimiento." }
+
+/-- Decreto-Ley 85/2024, article 1: the scheme of who contracts individually to work abroad. -/
+def abroadWho : Cite :=
+  { source := "CU", provision := "goc-2025-569-ex89/articulo-1"
+    version := "2025-12-16", language := "es"
+    quote := "Se establece un régimen especial de seguridad social dirigido a la protección de \
+      los trabajadores residentes en el territorio nacional, que de forma individual se contratan \
+      para laborar en el exterior, en lo adelante trabajadores, que no son sujetos del régimen \
+      general de seguridad social o cualquier otro régimen especial." }
+
+/-- Decreto-Ley 85/2024, article 1, wording of 25 November 2026. -/
+def abroad2026Who : Cite :=
+  { source := "CU", provision := "goc-2025-569-ex89/articulo-1"
+    version := "2026-11-25", language := "es"
+    quote := "Se establece un régimen especial de seguridad social dirigido a la protección de \
+      los trabajadores residentes en el territorio nacional, que de forma individual se contratan \
+      para laborar en el exterior, en lo adelante trabajadores." }
+
+/-- Decreto-Ley 85/2024, article 32: the ordinary pension of these workers. -/
+def abroadOrdinary : Cite :=
+  { source := "CU", provision := "goc-2025-569-ex89/articulo-32"
+    version := "2025-12-16", language := "es"
+    quote := "Artículo 32. Para tener derecho a la pensión ordinaria por edad se requiere: a) \
+      Tener las mujeres sesenta años de edad y los hombres sesenta y cinco años; b) acreditar \
+      treinta años de contribución; y c) estar en activo como contribuyente al momento de cumplir \
+      los requisitos de edad y contribución." }
+
+/-- Decreto-Ley 85/2024, article 33: the extraordinary pension of these workers. -/
+def abroadTwenty : Cite :=
+  { source := "CU", provision := "goc-2025-569-ex89/articulo-33"
+    version := "2025-12-16", language := "es"
+    quote := "Artículo 33. Para tener derecho a la pensión extraordinaria por edad se requiere: \
+      a) Tener las mujeres sesenta años de edad y los hombres sesenta y cinco años; b) acreditar \
+      veinte años de contribución; y c) estar en activo como contribuyente al momento de cumplir \
+      los requisitos de edad y contribución." }
+
 /-- Decreto-Ley 80/2023, article 1: the special scheme of the farming and forestry sector. -/
 def farmWho : Cite :=
   { source := "CU", provision := "goc-2024-341-o49/articulo-1"
@@ -1060,13 +1182,37 @@ def insurance : Blocker :=
 def ownSchemes : Blocker :=
   .gap "the specific legislation of these special schemes of social security under Ley 105/2008, \
     which the text mirror does not hold: that of the military and of the combatants of the \
-    Ministry of the Interior, on every day; that of athletes, whom article 3.3 names from 25 \
-    November 2026; the Decreto-Ley 57 of 2021, on creators in social communication, \
-    GOC-2021-1123-EX103, published on 10 December 2021; the Decreto-Ley 73 of 2023, on Cubans who \
-    represent foreign companies, GOC-2023-733-O79, in force from its publication on 17 August \
-    2023; and the Decreto-Ley 85 of 2024, on workers who contract individually to work abroad, \
-    GOC-2025-569-EX89, in force from its publication on 16 December 2025. The age of the pension \
-    in each, and the norms on the same persons before those days"
+    Ministry of the Interior, on every day; and that of athletes, whom article 3.3 names from 25 \
+    November 2026. The age of the pension in each"
+
+/-- The creators in social communication before Decreto-Ley 57/2021. -/
+def creatorBefore : Blocker :=
+  .gap "the norms on the social security of creators in social communication before Decreto-Ley \
+    57/2021, if there were any, which the text mirror does not hold: the ages of the pension until \
+    9 December 2021"
+
+/-- The representatives of foreign commercial offices before Decreto-Ley 73/2023. -/
+def officeBefore : Blocker :=
+  .gap "the norms on the social security of Cubans who represent foreign commercial offices in \
+    Cuba, outside the general scheme, before Decreto-Ley 73/2023, if there were any, which the \
+    text mirror does not hold: the ages of the pension until 16 August 2023"
+
+/-- Those who contract individually to work abroad, before Decreto-Ley 85/2024. -/
+def abroadBefore : Blocker :=
+  .gap "the norms on the social security of those who contract individually to work abroad, \
+    outside the general scheme, before Decreto-Ley 85/2024, if there were any, which the text \
+    mirror does not hold: the ages of the pension until 15 December 2025"
+
+/-- The least time in the scheme for who reaches the age in its first three years. -/
+def officeLeast : Blocker :=
+  .human officeTwenty "como mínimo, en los tres años anteriores a la fecha"
+    "Article 29 of Decreto-Ley 73/2023 asks three years of contribution to this scheme before \
+    the requirements are met, and article 28 five. The scheme starts on 17 August 2023, so who has \
+    the age and the twenty years before 17 August 2026 cannot have the three. The sole \
+    transitional provision gives who reaches the age in the first five years, with the years of \
+    service, a right to the rules of the Ley de Seguridad Social for the calculation, and does not \
+    say whether the least time falls away. Either the pension starts at 60 and 65, or it waits for \
+    the three years."
 
 /-- The self-employed before Decreto-Ley 278/2010. -/
 def selfBefore : Blocker :=
@@ -1093,12 +1239,11 @@ def largeBefore : Blocker :=
     2026, if there were any, which the text mirror does not hold: the ages of the pension until 24 \
     November 2026"
 
-/-- The holders of local development projects before Decreto-Ley 92/2024. -/
+/-- The holders of local development projects before Decreto-Ley 65/2022. -/
 def projectBefore : Blocker :=
-  .gap "the Decreto-Ley 65 of 19 September 2022, on the social security of the holders of local \
-    development projects, GOC-2022-961-O103, which the second final provision of Decreto-Ley \
-    92/2024 repealed, and any norm on them before it, which the text mirror does not hold: the \
-    ages of the pension until 17 September 2024"
+  .gap "the norms on the social security of the holders of local development projects before \
+    Decreto-Ley 65/2022, if there were any, which the text mirror does not hold: the ages of the \
+    pension until 10 November 2022"
 
 /-- The seafarers before Decreto-Ley 382/2019. -/
 def seaBefore : Blocker :=
@@ -1436,6 +1581,46 @@ def reachPrivate : Nat → Outcome Age :=
     else if n == 75 then .determined { years := 75 } [privateTwenty]
     else .undetermined [unwritten]
 
+/-- The same for a representative of a foreign commercial office. -/
+def reachOffice : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [officeTwenty]
+    else if n == 62 then .determined { years := 62 } [officeTwenty]
+    else if n == 63 then .determined { years := 63 } [officeTwenty]
+    else if n == 64 then .determined { years := 64 } [officeTwenty]
+    else if n == 65 then .determined { years := 65 } [officeTwenty]
+    else if n == 66 then .determined { years := 66 } [officeTwenty]
+    else if n == 67 then .determined { years := 67 } [officeTwenty]
+    else if n == 68 then .determined { years := 68 } [officeTwenty]
+    else if n == 69 then .determined { years := 69 } [officeTwenty]
+    else if n == 70 then .determined { years := 70 } [officeTwenty]
+    else if n == 71 then .determined { years := 71 } [officeTwenty]
+    else if n == 72 then .determined { years := 72 } [officeTwenty]
+    else if n == 73 then .determined { years := 73 } [officeTwenty]
+    else if n == 74 then .determined { years := 74 } [officeTwenty]
+    else if n == 75 then .determined { years := 75 } [officeTwenty]
+    else .undetermined [unwritten]
+
+/-- The same for who contracts individually to work abroad. -/
+def reachAbroad : Nat → Outcome Age :=
+  fun n =>
+    if n == 61 then .determined { years := 61 } [abroadTwenty]
+    else if n == 62 then .determined { years := 62 } [abroadTwenty]
+    else if n == 63 then .determined { years := 63 } [abroadTwenty]
+    else if n == 64 then .determined { years := 64 } [abroadTwenty]
+    else if n == 65 then .determined { years := 65 } [abroadTwenty]
+    else if n == 66 then .determined { years := 66 } [abroadTwenty]
+    else if n == 67 then .determined { years := 67 } [abroadTwenty]
+    else if n == 68 then .determined { years := 68 } [abroadTwenty]
+    else if n == 69 then .determined { years := 69 } [abroadTwenty]
+    else if n == 70 then .determined { years := 70 } [abroadTwenty]
+    else if n == 71 then .determined { years := 71 } [abroadTwenty]
+    else if n == 72 then .determined { years := 72 } [abroadTwenty]
+    else if n == 73 then .determined { years := 73 } [abroadTwenty]
+    else if n == 74 then .determined { years := 74 } [abroadTwenty]
+    else if n == 75 then .determined { years := 75 } [abroadTwenty]
+    else .undetermined [unwritten]
+
 /-- The same for the farming sector. -/
 def reachFarm : Nat → Outcome Age :=
   fun n =>
@@ -1768,6 +1953,13 @@ def womenPrivate : Local → Outcome Age :=
     else if l.careerStart < 41 then .determined { years := 60 } [privateTwenty]
     else reachPrivate (l.careerStart + 20)
 
+/-- The woman's age with an individual contract to work abroad. -/
+def womenAbroad : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 31 then .determined { years := 60 } [abroadOrdinary]
+    else if l.careerStart < 41 then .determined { years := 60 } [abroadTwenty]
+    else reachAbroad (l.careerStart + 20)
+
 /-- The man's age as self-employed, by the start of the career. -/
 def menSelf : Local → Outcome Age :=
   fun l =>
@@ -1817,6 +2009,47 @@ def menPrivate : Local → Outcome Age :=
     if l.careerStart < 36 then .determined { years := 65 } [privateOrdinary]
     else if l.careerStart < 46 then .determined { years := 65 } [privateTwenty]
     else reachPrivate (l.careerStart + 20)
+
+/-- The man's age with an individual contract to work abroad. -/
+def menAbroad : Local → Outcome Age :=
+  fun l =>
+    if l.careerStart < 36 then .determined { years := 65 } [abroadOrdinary]
+    else if l.careerStart < 46 then .determined { years := 65 } [abroadTwenty]
+    else reachAbroad (l.careerStart + 20)
+
+/-- Whether a woman has 60 years and twenty of service before 17 August 2026, three years after the
+first day of Decreto-Ley 73/2023. -/
+def womenSoon : Local → Bool :=
+  fun l =>
+    if l.careerStart < 41 then l.born.le { year := 1966, month := 8, day := 16 }
+    else l.born.year + l.careerStart + 20 < 2026 ||
+      l.born.year + l.careerStart + 20 == 2026 &&
+        (l.born.month < 8 || l.born.month == 8 && l.born.day < 17)
+
+/-- The woman's age as a representative of a foreign commercial office. -/
+def womenOffice : Local → Outcome Age :=
+  fun l =>
+    if womenSoon l then .undetermined [officeLeast]
+    else if l.careerStart < 31 then .determined { years := 60 } [officeOrdinary, officeTwenty]
+    else if l.careerStart < 41 then .determined { years := 60 } [officeTwenty]
+    else reachOffice (l.careerStart + 20)
+
+/-- Whether a man has 65 years and twenty of service before 17 August 2026, three years after the
+first day of Decreto-Ley 73/2023. -/
+def menSoon : Local → Bool :=
+  fun l =>
+    if l.careerStart < 46 then l.born.le { year := 1961, month := 8, day := 16 }
+    else l.born.year + l.careerStart + 20 < 2026 ||
+      l.born.year + l.careerStart + 20 == 2026 &&
+        (l.born.month < 8 || l.born.month == 8 && l.born.day < 17)
+
+/-- The man's age as a representative of a foreign commercial office. -/
+def menOffice : Local → Outcome Age :=
+  fun l =>
+    if menSoon l then .undetermined [officeLeast]
+    else if l.careerStart < 36 then .determined { years := 65 } [officeOrdinary, officeTwenty]
+    else if l.careerStart < 46 then .determined { years := 65 } [officeTwenty]
+    else reachOffice (l.careerStart + 20)
 
 /-- Whether the whole career runs from 3 December 2024, the first day of Decreto-Ley 80/2023. -/
 def newCareer : Local → Bool :=
@@ -2274,7 +2507,7 @@ def largeFirst : Exception Local Answer :=
       l.standing == .largePartner
     outcome := fun _ _ => .undetermined [largeBefore] }
 
-/-- Until 17 September 2024: the holders of local development projects. -/
+/-- Until 10 November 2022: the holders of local development projects. -/
 def projectFirst : Exception Local Answer :=
   { name := "local-project"
     summary := "The holder of a local development project."
@@ -2326,6 +2559,113 @@ def private2026 : Exception Local Answer :=
     outcome := fun _ l =>
       .determined { women := womenPrivate l, men := menPrivate l }
         [private2026Who, privateOrdinary, privateTwenty] }
+
+/-- From 11 November 2022 to 17 September 2024: these holders, by the rules of the self-employed. -/
+def projectScheme : Exception Local Answer :=
+  { name := "local-project"
+    summary := "The holder of a local development project."
+    basis :=
+      [projectWho, private2021Ordinary, private2021Twenty]
+    applies := fun _ l =>
+      l.standing == .projectHolder
+    outcome := fun _ l =>
+      .determined { women := womenPrivate2021 l, men := menPrivate2021 l }
+        [projectWho, private2021Ordinary, private2021Twenty] }
+
+/-- Until 9 December 2021: the creators in social communication. -/
+def creatorFirst : Exception Local Answer :=
+  { name := "communication-creator"
+    summary := "A creator in social communication, a creativo en la esfera de la comunicación \
+      social."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .communicator
+    outcome := fun _ _ => .undetermined [creatorBefore] }
+
+/-- From 10 December 2021: the creators in social communication, by the rules on artists. -/
+def creatorScheme : Exception Local Answer :=
+  { name := "communication-creator"
+    summary := "A creator in social communication, a creativo en la esfera de la comunicación \
+      social."
+    basis :=
+      [creatorWho, creatorRule, artistOrdinary, artistTwenty]
+    applies := fun _ l =>
+      l.standing == .communicator
+    outcome := fun _ l =>
+      .determined { women := womenArtist l, men := menArtist l }
+        [creatorWho, creatorRule, artistOrdinary, artistTwenty] }
+
+/-- Until 16 August 2023: the representatives of foreign commercial offices. -/
+def officeFirst : Exception Local Answer :=
+  { name := "office-representative"
+    summary := "A Cuban who represents a foreign commercial office in Cuba, in the special \
+      scheme."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .representative
+    outcome := fun _ _ => .undetermined [officeBefore] }
+
+/-- From 17 August 2023 to 24 November 2026: the representatives of foreign commercial offices. -/
+def officeScheme : Exception Local Answer :=
+  { name := "office-representative"
+    summary := "A Cuban who represents a foreign commercial office in Cuba, in the special \
+      scheme."
+    basis :=
+      [officeWho, officeOrdinary, officeTwenty, officeRise]
+    applies := fun _ l =>
+      l.standing == .representative
+    outcome := fun _ l =>
+      .determined { women := womenOffice l, men := menOffice l }
+        [officeWho, officeOrdinary, officeTwenty, officeRise] }
+
+/-- From 25 November 2026: the representatives of foreign commercial offices. -/
+def officeScheme2026 : Exception Local Answer :=
+  { name := "office-representative"
+    summary := "A Cuban who represents a foreign commercial office in Cuba, in the special \
+      scheme."
+    basis :=
+      [office2026Who, officeOrdinary, officeTwenty, officeRise]
+    applies := fun _ l =>
+      l.standing == .representative
+    outcome := fun _ l =>
+      .determined { women := womenOffice l, men := menOffice l }
+        [office2026Who, officeOrdinary, officeTwenty, officeRise] }
+
+/-- Until 15 December 2025: those who contract individually to work abroad. -/
+def abroadFirst : Exception Local Answer :=
+  { name := "work-abroad"
+    summary := "A worker who lives in Cuba and contracts individually to work abroad, in the \
+      special scheme."
+    basis := [schemes2009]
+    applies := fun _ l =>
+      l.standing == .contractor
+    outcome := fun _ _ => .undetermined [abroadBefore] }
+
+/-- From 16 December 2025 to 24 November 2026: those who contract individually to work abroad. -/
+def abroadScheme : Exception Local Answer :=
+  { name := "work-abroad"
+    summary := "A worker who lives in Cuba and contracts individually to work abroad, in the \
+      special scheme."
+    basis :=
+      [abroadWho, abroadOrdinary, abroadTwenty]
+    applies := fun _ l =>
+      l.standing == .contractor
+    outcome := fun _ l =>
+      .determined { women := womenAbroad l, men := menAbroad l }
+        [abroadWho, abroadOrdinary, abroadTwenty] }
+
+/-- From 25 November 2026: those who contract individually to work abroad. -/
+def abroadScheme2026 : Exception Local Answer :=
+  { name := "work-abroad"
+    summary := "A worker who lives in Cuba and contracts individually to work abroad, in the \
+      special scheme."
+    basis :=
+      [abroad2026Who, abroadOrdinary, abroadTwenty]
+    applies := fun _ l =>
+      l.standing == .contractor
+    outcome := fun _ l =>
+      .determined { women := womenAbroad l, men := menAbroad l }
+        [abroad2026Who, abroadOrdinary, abroadTwenty] }
 
 /-- Until 8 July 2020: the seafarers. -/
 def seaFirst : Exception Local Answer :=
@@ -2513,8 +2853,8 @@ def beforeRegulation : Rule Local Answer :=
     exceptions :=
       [lateStart2009, shortCareer2009, heavyCareer2009, heavyLate2009, special2009, coopFirst,
        landFirst, artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
-       openFile, foreigner] }
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner] }
 
 /-- From 24 April 2009 to 30 September 2010: with Decreto 283/2009. -/
 def withRegulation : Rule Local Answer :=
@@ -2531,7 +2871,8 @@ def withRegulation : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
        artistFirst, seniorityFirst, selfFirst, partnerFirst, companyFirst, projectFirst,
-       seaFirst, unitFirst, producerFirst, fileFirst, professional, openFile, foreigner] }
+       seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst, officeFirst,
+       abroadFirst, professional, openFile, foreigner] }
 
 /-- From 1 October 2010 to 30 September 2012: with Decreto-Ley 278/2010. -/
 def withSelfEmployed : Rule Local Answer :=
@@ -2548,8 +2889,8 @@ def withSelfEmployed : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
        artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
-       openFile, foreigner] }
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner] }
 
 /-- From 1 October to 10 December 2012: with Decretos-Leyes 297 and 298 of 2012. -/
 def withFarmSchemes : Rule Local Answer :=
@@ -2566,8 +2907,8 @@ def withFarmSchemes : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistFirst, seniorityFirst, selfScheme, partnerFirst, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
-       openFile, foreigner] }
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner] }
 
 /-- From 11 December 2012 to 6 October 2013: with Decreto-Ley 306/2012. -/
 def withPartners : Rule Local Answer :=
@@ -2584,8 +2925,8 @@ def withPartners : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistFirst, seniorityFirst, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
-       openFile, foreigner] }
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner] }
 
 /-- From 7 October 2013 to 17 June 2014: with Decreto-Ley 312/2013. -/
 def withArtists : Rule Local Answer :=
@@ -2602,8 +2943,8 @@ def withArtists : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
-       openFile, foreigner] }
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner] }
 
 /-- From 18 June 2014 to 5 February 2018: with the definition of worker of Ley 116/2013. -/
 def underLey116 : Rule Local Answer :=
@@ -2620,8 +2961,8 @@ def underLey116 : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, professional,
-       openFile, foreigner, resident]
+       projectFirst, seaFirst, unitFirst, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -2641,8 +2982,8 @@ def withUnits : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaFirst, unitScheme, producerFirst, fileFirst, professional,
-       openFile, foreigner, resident]
+       projectFirst, seaFirst, unitScheme, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -2662,8 +3003,8 @@ def withSeafarers : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaScheme, unitScheme, producerFirst, fileFirst, professional,
-       openFile, foreigner, resident]
+       projectFirst, seaScheme, unitScheme, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -2683,17 +3024,17 @@ def withNewUnits : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, selfScheme, partnerScheme, companyFirst,
-       projectFirst, seaScheme, unitScheme2021, producerFirst, fileFirst, professional,
-       openFile, foreigner, resident]
+       projectFirst, seaScheme, unitScheme2021, producerFirst, fileFirst, creatorFirst,
+       officeFirst, abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
 
-/-- From 18 September 2021 to 17 September 2024: with Decreto-Ley 48/2021. -/
+/-- From 18 September to 9 December 2021: with Decreto-Ley 48/2021. -/
 def withPrivateSector : Rule Local Answer :=
   { inForce :=
       { start := { year := 2021, month := 9, day := 18 }
-        stop := some { year := 2024, month := 9, day := 17 } }
+        stop := some { year := 2021, month := 12, day := 9 } }
     general :=
       { name := "old-age-pension"
         summary := "A worker in Category I, normal work, who has paid in since 30 or before."
@@ -2704,14 +3045,77 @@ def withPrivateSector : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2021, largeFirst, projectFirst, seaScheme,
-       unitScheme2021, producerFirst, fileFirst, professional, openFile, foreigner,
-       resident]
+       unitScheme2021, producerFirst, fileFirst, creatorFirst, officeFirst, abroadFirst,
+       professional, openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 10 December 2021 to 10 November 2022: with Decreto-Ley 57/2021. -/
+def withCreators : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2021, month := 12, day := 10 }
+        stop := some { year := 2022, month := 11, day := 10 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, private2021, largeFirst, projectFirst, seaScheme,
+       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeFirst,
+       abroadFirst, professional, openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 11 November 2022 to 16 August 2023: with Decreto-Ley 65/2022. -/
+def withProjects : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2022, month := 11, day := 11 }
+        stop := some { year := 2023, month := 8, day := 16 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, private2021, largeFirst, projectScheme, seaScheme,
+       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeFirst,
+       abroadFirst, professional, openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 17 August 2023 to 17 September 2024: with Decreto-Ley 73/2023. -/
+def withOffices : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2023, month := 8, day := 17 }
+        stop := some { year := 2024, month := 9, day := 17 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
+       artistScheme, artistSeniority, private2021, largeFirst, projectScheme, seaScheme,
+       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeScheme,
+       abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
 
 /-- From 18 September to 2 December 2024: with Decreto-Ley 92/2024. -/
-def withProjects : Rule Local Answer :=
+def withNewPrivateSector : Rule Local Answer :=
   { inForce :=
       { start := { year := 2024, month := 9, day := 18 }
         stop := some { year := 2024, month := 12, day := 2 } }
@@ -2725,16 +3129,36 @@ def withProjects : Rule Local Answer :=
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopMember, landUser,
        artistScheme, artistSeniority, private2024, largeFirst, seaScheme,
-       unitScheme2021, producerFirst, fileFirst, professional, openFile, foreigner,
-       resident]
+       unitScheme2021, producerFirst, fileFirst, creatorScheme, officeScheme,
+       abroadFirst, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
 
-/-- From 3 December 2024 to 24 September 2026: with Decreto-Ley 80/2023. -/
+/-- From 3 December 2024 to 15 December 2025: with Decreto-Ley 80/2023. -/
 def withFarmSector : Rule Local Answer :=
   { inForce :=
       { start := { year := 2024, month := 12, day := 3 }
+        stop := some { year := 2025, month := 12, day := 15 } }
+    general :=
+      { name := "old-age-pension"
+        summary := "A worker in Category I, normal work, who has paid in since 30 or before."
+        basis := [ordinary, womenScale, menScale, acquired]
+        outcome := fun _ l =>
+          .determined { women := women.outcome l.born, men := men.outcome l.born }
+            [ordinary, womenScale, menScale, acquired] }
+    exceptions :=
+      [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
+       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, creatorScheme,
+       officeScheme, abroadFirst, professional, openFile, foreigner, resident]
+    precedence :=
+      [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
+       residentOverSeniority] }
+
+/-- From 16 December 2025 to 24 September 2026: with Decreto-Ley 85/2024. -/
+def withWorkAbroad : Rule Local Answer :=
+  { inForce :=
+      { start := { year := 2025, month := 12, day := 16 }
         stop := some { year := 2026, month := 9, day := 24 } }
     general :=
       { name := "old-age-pension"
@@ -2745,8 +3169,8 @@ def withFarmSector : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
-       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, professional,
-       openFile, foreigner, resident]
+       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, creatorScheme,
+       officeScheme, abroadScheme, professional, openFile, foreigner, resident]
     precedence :=
       [residentOverLate, residentOverShort, residentOverHeavy, residentOverHeavyLate,
        residentOverSeniority] }
@@ -2765,8 +3189,8 @@ def underLey189 : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, farmSector, artistScheme,
-       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, professional,
-       openFile, foreigner] }
+       artistSeniority, private2024, largeFirst, seaScheme, fileOpen, creatorScheme,
+       officeScheme, abroadScheme, professional, openFile, foreigner] }
 
 /-- From 25 November 2026: with the new lists of the special schemes. -/
 def sinceNovember2026 : Rule Local Answer :=
@@ -2780,8 +3204,8 @@ def sinceNovember2026 : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2026, farmSector, artistScheme,
-       artistSeniority, private2026, seaScheme, fileOpen, professional, openFile,
-       foreigner] }
+       artistSeniority, private2026, seaScheme, fileOpen, creatorScheme,
+       officeScheme2026, abroadScheme2026, professional, openFile, foreigner] }
 
 /-- Cuba's pension-age cell. The standard person is in no exception. -/
 def cell : Cell topic :=
@@ -2794,6 +3218,7 @@ def cell : Cell topic :=
     versions :=
       [beforeRegulation, withRegulation, withSelfEmployed, withFarmSchemes, withPartners,
        withArtists, underLey116, withUnits, withSeafarers, withNewUnits, withPrivateSector,
-       withProjects, withFarmSector, underLey189, sinceNovember2026] }
+       withCreators, withProjects, withOffices, withNewPrivateSector, withFarmSector,
+       withWorkAbroad, underLey189, sinceNovember2026] }
 
 end OWL.World.CU.Cells.LaborPensionAge
