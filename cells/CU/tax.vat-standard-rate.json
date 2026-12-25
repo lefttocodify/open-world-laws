@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:tax.vat-standard-rate",
-  "level": "L1",
+  "level": "L2",
   "revision": 3,
-  "texts_commit": "1ce210c26b544b0ff2639213c1130153c4553120",
-  "last_checked": "2026-12-25T07:55:10Z",
+  "texts_commit": "619b271da5fa56e9b8fbca73838b90fac8565a14",
+  "last_checked": "2026-12-25T09:46:54Z",
   "review_due": null,
   "revisions": [
     {
@@ -935,7 +935,7 @@
       "commit": "09b965606fc35e6397cdc57f6a22281ab092f4b4",
       "merged_at": "2026-12-25T07:55:10Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": "No answer that was determined changes. These answers were `undetermined` and are now given:\n\n- From 1 January 2021 to 31 December 2023: the standard rate is 10 per cent, for retail goods and for services to the population. The same rate holds for natural persons, for cooperatives outside agriculture on all their sales, for associations on sales to the population, and, in 2023, for small companies on all their sales.\n- From 1 January 2022 to 31 December 2023: the rate of sales through digital channels is `delegated` to the minister, up to 10 per cent.\n- From 1 January 2013 to 31 December 2020: cooperatives outside agriculture pay 10 per cent, on retail goods in 2013 (convertible pesos apart), on retail goods and services in 2014 and 2015, and on every sale from 2016.\n- From 1 January 2014 to 31 December 2020: retail and services to the population in convertible pesos, by the companies of the four bodies the law names and, from 1 January 2015, by those they attend to, pay 10 per cent.\n- Wholesale of goods: `notApplicable` in 2013 and 2014, since the tax is not applied, save by cooperatives; 2 per cent in 2015, by legal persons other than cooperatives; and 2 per cent from 2016 to 2020, by companies for immediate final consumption.\n- In 2013, retail of goods in convertible pesos by entities other than cooperatives: `notApplicable`.\n- From 1 January 2017 to 31 December 2020: catering by the companies of the commerce and catering groups pays 25 per cent.\n- From 1 January 2013 to 31 December 2020: natural persons on retail and services, and other catering, pay the 10 per cent of Ley 113/2012, save in Cuban pesos on retail from 2015 and on services and catering from 2017, and save the catering in convertible pesos of point 3. In 2013, so do services to the population in convertible pesos.\n\nThe standard sale, retail in Cuban pesos, stays `undetermined` from 1 January 2013 to 31 December 2020, with a gap that now names only the minister's rules. The answers from 1 January 2024 do not change, and from 2027 the gap stays.",
       "sources": [
         {
@@ -2385,6 +2385,19 @@
       "commit": "09b965606fc35e6397cdc57f6a22281ab092f4b4",
       "agent": null,
       "model": "Claude Opus 5.6",
+      "date": "2026-12-25",
+      "withdrawn": null
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 3,
+      "commit": "0bcd57fd31ce1e004560a10f3742cfcc6de27e61",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
       "date": "2026-12-25",
       "withdrawn": null
     }
