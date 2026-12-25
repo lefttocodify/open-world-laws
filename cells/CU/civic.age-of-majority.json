@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:civic.age-of-majority",
-  "level": "L2",
-  "revision": 2,
-  "texts_commit": "eb3cb4bed14c32bd59efd3e5e304d56b94ff9c8f",
-  "last_checked": "2026-12-25T02:44:41Z",
+  "level": "L1",
+  "revision": 3,
+  "texts_commit": "1ce210c26b544b0ff2639213c1130153c4553120",
+  "last_checked": "2026-12-25T07:00:05Z",
   "review_due": null,
   "revisions": [
     {
@@ -335,6 +335,260 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "41ac7675246476894bf2300538c3446ea21f1361",
+      "merged_at": "2026-12-25T07:00:05Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": null,
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1976-es2-constitucion-p3/articulo-32",
+          "version": "1992-07-13",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-27T14:55:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-ex9-ley-59/articulo-11",
+          "version": "1988-04-12",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T11:53:41Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-ex9-ley-59/articulo-12",
+          "version": "1988-04-12",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T11:53:41Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-ex9-ley-59/articulo-19",
+          "version": "1988-04-12",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T11:53:41Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-ex9-ley-59/articulo-29",
+          "version": "1988-04-12",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T11:53:41Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-ex9-ley-59/articulo-30",
+          "version": "1988-04-12",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T11:53:41Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-ex9-ley-59/articulo-31",
+          "version": "1988-04-12",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T11:53:41Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1987-ex9-ley-59/articulo-7",
+          "version": "1988-04-12",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T11:53:41Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-100",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-36",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-1071-o138/articulo-565",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-06-05T21:30:18Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-1071-o138/articulo-569",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-06-05T21:30:18Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2021-1071-o138/disposicion-final-primera",
+          "version": "2022-01-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-06-05T21:30:18Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/disposicion-final-primera",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/disposicion-final-vigesimoctava",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/disposicion-final-vigesimotercera",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/disposicion-transitoria-primera",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2022-919-o99/disposicion-transitoria-tercera",
+          "version": "2022-09-27",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-09-22T15:03:05Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-15",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -387,6 +641,19 @@
       "commit": "4e71afa4f1d78e7d014ff9dd575e7048ec5172ba",
       "agent": "Claude Code",
       "model": "Claude Sonnet 5.6",
+      "date": "2026-12-25",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 3,
+      "commit": "41ac7675246476894bf2300538c3446ea21f1361",
+      "agent": null,
+      "model": "Claude Opus 5.6",
       "date": "2026-12-25",
       "withdrawn": null
     }
