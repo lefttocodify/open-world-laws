@@ -155,22 +155,61 @@ theorem a_vacant_seat_under_ley_127 :
       (cell.fire law { assembly := .ordinary, college := true }).2 := by
   and_intros <;> rfl
 
-/-- The deputies in office when Ley 72/1992 came into force: who elected them waits for the law
-before it, whether or not a seat has been filled since. There was no other chamber. -/
+/-- The deputies in office when Ley 72/1992 came into force: the municipal assemblies elected them
+under Ley 37/1982, and their number turns on the municipalities and the inhabitants of that time.
+There was no other chamber. -/
 theorem the_deputies_in_office_in_1992 :
     cell.fire first { assembly := .sitting, college := false } =
       ("deputies-in-office",
         .determined
-          { lower := .undetermined [earlier]
+          { lower := .determined
+              [{ seats := .undetermined [divisions1982, population1982]
+                 selection := .indirect (.other "Asamblea Municipal") }]
+              [et2, efinal, p11, p120, p134, p159]
             upper := .notApplicable "The Asamblea Nacional del Poder Popular is the only body with \
               legislative power, and has a single chamber, made up of deputies." [k70, k71] }
-          [et2, efinal, k70, k71]) ∧
-    blockersOf (cell.fire first { assembly := .sitting, college := false }).2 = [earlier] ∧
-    cell.fire before2010 { assembly := .sitting, college := true } =
+          [et2, efinal, p11, p120, p134, p159, k70, k71, k136, e153]) ∧
+    blockersOf (cell.fire first { assembly := .sitting, college := false }).2 =
+      [divisions1982, population1982] ∧
+    cell.fire before2010 { assembly := .sitting, college := false } =
       cell.fire first { assembly := .sitting, college := false } ∧
     (cell.fire map { assembly := .sitting, college := false }).1 = "deputies-in-office" ∧
-    cell.fire before2019 { assembly := .sitting, college := true } =
+    cell.fire before2019 { assembly := .sitting, college := false } =
       cell.fire first { assembly := .sitting, college := false } := by
+  and_intros <;> rfl
+
+/-- A seat among those deputies that fell vacant from 2 November 1992: the municipal assembly, as an
+electoral college, fills it under article 153 of Ley 72/1992, and the other seats keep their
+answer. -/
+theorem a_vacant_seat_among_the_deputies_of_1992 :
+    (cell.fire first { assembly := .sitting, college := true }).1 = "deputies-in-office" ∧
+    (cell.fire first { assembly := .sitting, college := true }).2.value?.map (·.lower) =
+      some (.determined
+        [{ seats := .undetermined [divisions1982, population1982, filled1992]
+           selection := .indirect (.other "Asamblea Municipal") },
+          { seats := .undetermined [filled1992], selection := .indirect .electoralCollege }]
+        [et2, efinal, p11, p120, p134, p159, k136, e153]) ∧
+    cell.fire before2019 { assembly := .sitting, college := true } =
+      cell.fire first { assembly := .sitting, college := true } := by
+  and_intros <;> rfl
+
+/-- An Assembly that the voters elected, in which a municipal assembly recalled a deputy and elected
+another by article 159 of Ley 37/1982: whether it could is left to a person. A seat that a college
+filled besides adds its own fact. There was no other chamber. -/
+theorem a_successor_of_a_recalled_deputy :
+    (cell.fire first { assembly := .recalled, college := false }).1 = "recalled-deputy" ∧
+    blockersOf (cell.fire first { assembly := .recalled, college := false }).2 =
+      [successor, divisions, population] ∧
+    (cell.fire first { assembly := .recalled, college := false }).2.value?.map (·.upper) =
+      (cell.standard first).2.value?.map (·.upper) ∧
+    (cell.fire first { assembly := .recalled, college := true }).1 = "recalled-deputy" ∧
+    blockersOf (cell.fire first { assembly := .recalled, college := true }).2 =
+      [successor, divisions, population, filled] ∧
+    (cell.fire map { assembly := .recalled, college := false }).1 = "recalled-deputy" ∧
+    blockersOf (cell.fire map { assembly := .recalled, college := false }).2 =
+      [successor, divisions2010, fullEffect, population] ∧
+    blockersOf (cell.fire before2019 { assembly := .recalled, college := true }).2 =
+      [successor, divisions2010, fullEffect, population, filled] := by
   and_intros <;> rfl
 
 /-- The IX Legislatura has the standard answer until 12 July 2019. From 13 July 2019 its deputies
@@ -183,19 +222,21 @@ theorem the_ninth_legislature :
     (cell.fire law { assembly := .ninth, college := false }).2.value?.map (·.lower) =
       some (.determined
         [{ seats := .undetermined [divisions2010, fullEffect, population], selection := .direct }]
-        [c104, special, n1, nt1]) := by
+        [c104, special, e14, n1, nt1]) := by
   and_intros <;> rfl
 
 /-- A vacant seat of the IX Legislatura that the municipal delegates fill: `vacant-seat` until 12
-July 2019, and then the branch of the IX Legislatura, with the college's seats. -/
+July 2019, and then the branch of the IX Legislatura, with the college's seats. From that day it
+cites both laws, since the seat may have been filled under either. -/
 theorem a_vacant_seat_in_the_ninth_legislature :
     (cell.fire eve { assembly := .ninth, college := true }).1 = "vacant-seat" ∧
     (cell.fire law { assembly := .ninth, college := true }).1 = "ninth-legislature" ∧
-    lower law { assembly := .ninth, college := true } =
-      some (some
+    (cell.fire law { assembly := .ninth, college := true }).2.value?.map (·.lower) =
+      some (.determined
         [{ seats := .undetermined [divisions2010, fullEffect, population, filled]
            selection := .direct },
-          { seats := .undetermined [filled], selection := .indirect .electoralCollege }]) := by
+          { seats := .undetermined [filled], selection := .indirect .electoralCollege }]
+        [c104, special, c210, e14, e125, e153, l232, n1, nt1]) := by
   and_intros <;> rfl
 
 end OWL.World.CU.Cells.GovLegislatureSelection
