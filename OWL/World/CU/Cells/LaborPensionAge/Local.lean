@@ -31,8 +31,12 @@ inductive Standing where
   | tobaccoHolder
   /-- The same for land in usufruct for other crops or activities. -/
   | landHolder
-  /-- A creator of plastic or applied arts, music, literature or audiovisual works who is in the
-  special scheme of creators and artists. A salaried artist of the general scheme is `common`. -/
+  /-- A creator of plastic or applied arts who is in the special scheme of those creators or, from 4
+  February 2010, in that of creators and artists. Until 3 February 2010 the age that the cell gives
+  is for a person who has contributed to the scheme for the least time that it asks. -/
+  | plasticArtist
+  /-- A creator of music, literature or audiovisual works who is in the special scheme of creators
+  and artists. A salaried artist of the general scheme is `common`. -/
   | artist
   /-- An artist or a member of the support staff who is not a creator nor a salaried worker, and
   whom an authorised entity represents, as article 1 b) of Decreto-Ley 312/2013 says. -/
@@ -105,8 +109,9 @@ inductive Standing where
   /-- A person insured under the Ley No. 1165 of 1964, on professionals, which the Ley No. 105
   keeps in force. -/
   | insuredProfessional
-  /-- A person whose pension file was open and being dealt with when the Ley No. 105 came into
-  force. -/
+  /-- A person whose file for a pension by age was open and being dealt with when the Ley No. 105
+  came into force, on 22 January 2009, begun under the general law before it, the Ley No. 24 of
+  1979. -/
   | pendingFile
   /-- A worker who is not Cuban, in a diplomatic or consular mission, an international body or a
   foreign company in Cuba, or sent to work abroad. -/
