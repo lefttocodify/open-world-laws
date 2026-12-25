@@ -1,0 +1,297 @@
+# Review 639 of Cuba's independent candidacy cell, under the contract review/1, which
+# tools/schemas/README.md describes.
+schema = "review/1"
+cell = "CU:civic.candidacy.independent"
+assignment = 639
+kind = "cross-read"
+model = "Claude Code (Claude Sonnet 5.6)"
+commit = "167eb252f3652ea2cc3172446292bd75a4b24a73"
+# The three lists start empty. To fill one, delete its line below and write a table for
+# each item at the end of the file, as tools/schemas/examples/review.toml does: each
+# provision your own search found, written before you open the cell's Encoding.lean,
+# Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
+# which owl review --score drafts.
+# A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-68"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-69"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-72"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-136"
+version = "1992-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-8"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-10"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-68"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-86"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-88"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-92"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-96"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-125"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-153"
+version = "1992-11-02"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-103"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-125"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-126"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-207"
+version = "2019-04-10"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-11"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-153"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-180"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-185"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-196"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-211"
+version = "2019-07-13"
+language = "es"
+
+[[provisions]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-232"
+version = "2019-07-13"
+language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-96"
+version = "1992-11-02"
+found_by = "reviewer"
+why = "How the municipal assembly nominates, by more than half of those present, and how it may leave a proposal out. The cell cites article 92 for both, and notes article 96."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1976-es2-constitucion-p3/articulo-140"
+version = "1992-07-13"
+found_by = "author"
+why = "The law says how a vacant seat is filled. The cell uses it for the college; I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-14"
+version = "1992-11-02"
+found_by = "author"
+why = "Deputies are elected by the voters of the municipality. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-22"
+version = "1992-11-02"
+found_by = "author"
+why = "The national electoral commission checks the requirements. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-87"
+version = "1992-11-02"
+found_by = "author"
+why = "The national candidacy commission prepares the proposals. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-91"
+version = "1992-11-02"
+found_by = "author"
+why = "What the commissions record of each person proposed. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-104"
+version = "2019-04-10"
+found_by = "author"
+why = "Deputies are elected by the voters. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-210"
+version = "2019-04-10"
+found_by = "author"
+why = "The law says how a vacant seat is filled. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-166"
+version = "2019-07-13"
+found_by = "author"
+why = "The functions of the national candidacy commission. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-177"
+version = "2019-07-13"
+found_by = "author"
+why = "The qualities the commissions weigh, on which the cell rests their judgment. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-183"
+version = "2019-07-13"
+found_by = "author"
+why = "The national commission chooses among the proposals. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-186"
+version = "2019-07-13"
+found_by = "author"
+why = "The commission sends the municipal commissions its proposals. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-191"
+version = "2019-07-13"
+found_by = "author"
+why = "The municipal delegates may reject a proposal. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-21"
+version = "2019-07-13"
+found_by = "author"
+why = "Who may be elected. I did not list it."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-35"
+version = "2019-07-13"
+found_by = "author"
+why = "The electoral council checks the requirements. I did not list it."
+
+[[mismatches]]
+case = "r639_college_1995"
+statement = "(cell.fire date { college := true }).2.value?.map (fun a => a.lowerChamber.value?.map (fun s => Same.same s .partyOnly)) = some false"
+date = "1995-06-01"
+facts = "{ college := true }"
+expected = "some (some false)"
+answered = "some none: notApplicable for the lower chamber, since the voters do not elect this seat"
+ending = "withdrawn"
+reason = "The case was wrong on the topic's own words: where the voters do not elect the office, the field is notApplicable. The municipal delegates fill this seat as an electoral college, and the voters cast no vote."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-125"
+version = "1992-11-02"
+language = "es"
+
+[[mismatches]]
+case = "r639_college_2026"
+statement = "(cell.fire date { college := true }).2.value?.map (fun a => a.lowerChamber.value?.map (fun s => Same.same s .partyOnly)) = some false"
+date = "2026-12-24"
+facts = "{ college := true }"
+expected = "some (some false)"
+answered = "some none: notApplicable for the lower chamber, since the voters do not elect this seat"
+ending = "withdrawn"
+reason = "The case was wrong on the topic's own words: where the voters do not elect the office, the field is notApplicable. The municipal delegates fill this seat as an electoral college, and the voters cast no vote."
+pull_request = 0
+
+[mismatches.provision]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-211"
+version = "2019-07-13"
+language = "es"
