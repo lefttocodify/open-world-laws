@@ -11,7 +11,6 @@ commit = "8f75285dc772b6be745570719ee29295f71a27f1"
 # provision your own search found, written before you open the cell's Encoding.lean,
 # Cases.lean and NOTES.md; each provision that only one side found; and each mismatch,
 # which owl review --score drafts.
-unmatched = []
 mismatches = []
 # A refresh or an amendment adds [[superseded]] here after the merge, never the reviewer.
 
@@ -128,3 +127,52 @@ jurisdiction = "CU"
 provision = "goc-2020-49-ex6/articulo-55"
 version = "2020-01-16"
 language = "es"
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-102"
+version = "2019-04-10"
+found_by = "reviewer"
+why = "It makes the Assembly the supreme organ of state power; the cell's notes quote it and rest the single chamber on articles 103 and 104."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2020-49-ex6/articulo-8"
+version = "2020-01-16"
+found_by = "reviewer"
+why = "It repeats that deputies are elected in the proportion the Electoral Law sets, and adds no figure."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-1992-ex9-ley-72/articulo-100"
+version = "1992-11-02"
+found_by = "author"
+why = "It has the deputies elected every five years on one day, which bears on how long a by-elected deputy serves."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-ex23-ley-110/articulo-1"
+version = "2010-09-02"
+found_by = "author"
+why = "It fixes 168 municipalities, the units by which the deputies are counted."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "go-2010-ex23-ley-110/disposicion-transitoria-primera"
+version = "2010-09-02"
+found_by = "author"
+why = "It puts off the day the new division is fully in force, which bears on which municipalities are counted."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-406-ex5/articulo-166"
+version = "2019-04-10"
+found_by = "author"
+why = "It leaves the number of municipalities to a law."
+
+[[unmatched]]
+jurisdiction = "CU"
+provision = "goc-2019-735-o60/articulo-189"
+version = "2019-07-13"
+found_by = "author"
+why = "It has the deputies elected every five years on one day, which bears on how long a by-elected deputy serves."
