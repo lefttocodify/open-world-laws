@@ -266,10 +266,10 @@ pull_request = 620
 case = "r538_seat_before"
 statement = "r538_seatOpen r538_end1997 r538_ordinary = true"
 reason = "The Ley No. 70 of 1990, the law on the courts from 1 January 1991 to 31 December 1997, is now in the mirror. Its article 49.1 says that the judges may be elected deputies, so a judge's seat in the Assembly is allowed on this day, and no missing text stops it."
-pull_request = 0
+pull_request = 687
 
 [[superseded]]
 case = "r538_cabinet_before"
 statement = "r538_cabinetOpen r538_end1997 r538_ordinary = true"
 reason = "The Ley No. 70 of 1990, the law on the courts from 1 January 1991 to 31 December 1997, is now in the mirror. Its article 49.1 bars a professional judge from any other post with authority or an executive function, so a judge's place in the Government is barred on this day, and no missing text stops it."
-pull_request = 0
+pull_request = 687
