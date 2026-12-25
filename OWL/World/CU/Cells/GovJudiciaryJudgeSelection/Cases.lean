@@ -101,6 +101,21 @@ def island : Local :=
   { post := .island, direct := false, recess := false,
     exceptional := false }
 
+/-- The head of the special court of Isla de la Juventud. -/
+def islandHead : Local :=
+  { post := .islandHead, direct := false, recess := false,
+    exceptional := false }
+
+/-- The head of that court, chosen without the competition. -/
+def islandHeadDirect : Local :=
+  { post := .islandHead, direct := true, recess := false,
+    exceptional := false }
+
+/-- The head of that court, during an exceptional situation. -/
+def islandHeadExceptional : Local :=
+  { post := .islandHead, direct := false, recess := false,
+    exceptional := true }
+
 /-- A judge of the Supreme Court. -/
 def supreme : Local :=
   { post := .supreme, direct := false, recess := false,
@@ -424,7 +439,7 @@ theorem the_head_of_a_provincial_court :
 
 /-- The Municipal Assembly of Isla de la Juventud elects its judges until 2021, also while who
 elects the others is a gap and under the agreement of 2020. From 2022 they are chosen as any other
-judge. -/
+judge, but for the heads of the island's court. -/
 theorem a_judge_of_the_island :
     (cell.fire firstOf82 island).1 = "island-judge" ∧
     (cell.fire firstOf82 island).2.value?.map (·.nominate.value?) = some (some (.application)) ∧
@@ -450,6 +465,42 @@ theorem a_judge_of_the_island :
       "Asamblea Municipal del Poder Popular")]) ∧
     isPartial (cell.fire lastOf82 island).2 = false ∧
     (cell.fire firstOf140 island).1 = "professional-judge" := by
+  and_intros <;> rfl
+
+/-- The heads of the island's court are elected as its judges until 2021. From 2022 the rules of the
+provincial courts apply to that court, so its heads are chosen and removed as those of a provincial
+court: the President of the Supreme Court proposes them, after hearing the court's council. -/
+theorem the_head_of_the_islands_court :
+    (cell.fire firstOf82 islandHead).1 = "island-judge" ∧
+    (cell.fire firstOfConstitution islandHead).1 = "island-judge" ∧
+    (cell.fire firstOf127 islandHead).1 = "island-judge" ∧
+    (cell.fire firstOf131 islandHead).1 = "island-judge" ∧
+    (cell.fire firstOfAgreement islandHead).1 = "island-judge" ∧
+    (cell.fire lastOf82 islandHead).1 = "island-judge" ∧
+    (cell.fire lastOf82 islandHead).2.value?.map (·.nominate.value?) = some (some
+      (.application)) ∧
+    (cell.fire lastOf82 islandHead).2.value?.map (·.appoint.value?) = some (some [.examination
+      .judicialCouncil, .decision .judicialCouncil, .initiative [.actor (.other
+      "Presidente del Tribunal Supremo Popular")], .elect (.other
+      "Asamblea Municipal del Poder Popular")]) ∧
+    (cell.fire firstOf140 islandHead).1 = "island-head" ∧
+    (cell.fire firstOf140 islandHead).2.value?.map (·.nominate.value?) = some (some
+      (.application)) ∧
+    (cell.fire firstOf140 islandHead).2.value?.map (·.appoint.value?) = some (some
+      [.examination .judicialCouncil, .consultation (.other
+      "Consejo de Gobierno del Tribunal Provincial Popular"), .initiative [.actor (.other
+      "Presidente del Tribunal Supremo Popular")], .elect .judicialCouncil]) ∧
+    (cell.fire firstOf140 islandHead).2.value?.map (·.confirm.value?) = some (some []) ∧
+    (cell.fire firstOf140 islandHead).2.value?.map (·.term.value?) = some (some {}) ∧
+    (cell.fire firstOf140 islandHead).2.value?.map (·.remove.value?) =
+      (cell.fire firstOf140 provincialHead).2.value?.map (·.remove.value?) ∧
+    (cell.fire firstOf140 islandHeadDirect).1 = "island-head" ∧
+    (cell.fire firstOf140 islandHeadDirect).2.value?.map (·.nominate.value?) = some (some
+      (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])) ∧
+    (cell.fire firstOf140 islandHeadDirect).2.value?.map (·.appoint.value?) = some (some
+      [.consultation (.other "Consejo de Gobierno del Tribunal Provincial Popular"), .elect
+      .judicialCouncil]) ∧
+    (cell.fire firstOf140 islandHeadExceptional).1 = "exceptional-situation" := by
   and_intros <;> rfl
 
 /-- The Municipal Assembly decides by a simple majority of the votes, under the Constitution of 1976

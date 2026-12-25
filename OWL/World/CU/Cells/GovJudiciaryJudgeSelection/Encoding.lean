@@ -12,10 +12,10 @@ those judges is a gap. From 25 March 2020 the Acuerdo No. 24/2020 has the provin
 and remove them. From 1 January 2022, under the Ley No. 140/2021, the Governing Council of the
 Supreme Court elects them. The exceptions are the judges chosen without the competition, those of
 the provincial courts and of Isla de la Juventud while they are elected in another way, the heads
-of the provincial courts, the judges, vice-presidents and President of the Supreme Court, and an
-exceptional or disaster situation. Whether the National Assembly must ratify the judges of the
-Supreme Court whom the Consejo de Estado elects between its sessions, from 10 April 2019, is left
-to a person.
+of the provincial courts and, from 2022, of the island's special court, the judges, vice-presidents
+and President of the Supreme Court, and an exceptional or disaster situation. Whether the National
+Assembly must ratify the judges of the Supreme Court whom the Consejo de Estado elects between its
+sessions, from 10 April 2019, is left to a person.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryJudgeSelection
@@ -520,6 +520,15 @@ def j29decides : Cite :=
       presidentes de sala o sección y jueces profesionales de los tribunales provinciales y \
       municipales populares" }
 
+/-- Ley No. 140/2021, article 37.3: the rules of the provincial courts apply to the special court of
+Isla de la Juventud. -/
+def j37 : Cite :=
+  { source := "CU", provision := "goc-2021-1070-o137/articulo-37"
+    version := "2022-01-01", language := "es"
+    quote := "en el municipio especial de Isla de la Juventud, existe un Tribunal Especial \
+      Popular, al que son aplicables las disposiciones establecidas para el Tribunal Provincial \
+      Popular, en lo pertinente." }
+
 /-- Ley No. 140/2021, article 68.1: entry starts, as a rule, from the competitions. -/
 def j68 : Cite :=
   { source := "CU", provision := "goc-2021-1070-o137/articulo-68"
@@ -902,7 +911,7 @@ def island1998 : Exception Local Answer :=
     summary := "The judge sits in the courts of Isla de la Juventud."
     basis := [h108, a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears,
        h126]
-    applies := fun _ l => !l.exceptional && l.post == .island
+    applies := fun _ l => !l.exceptional && (l.post == .island || l.post == .islandHead)
     outcome := fun _ l =>
       .determined
         { nominate :=
@@ -1116,7 +1125,7 @@ def islandConstitution : Exception Local Answer :=
     summary := "The judge sits in the courts of Isla de la Juventud."
     basis := [a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears,
        c149law, c150, c155, c190]
-    applies := fun _ l => !l.exceptional && l.post == .island
+    applies := fun _ l => !l.exceptional && (l.post == .island || l.post == .islandHead)
     outcome := fun _ l =>
       .determined
         { nominate :=
@@ -1350,7 +1359,7 @@ def islandGovernors : Exception Local Answer :=
     summary := "The judge sits in the courts of Isla de la Juventud."
     basis := [a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears,
        c149law, c150, c155, c190]
-    applies := fun _ l => !l.exceptional && l.post == .island
+    applies := fun _ l => !l.exceptional && (l.post == .island || l.post == .islandHead)
     outcome := fun _ l =>
       .determined
         { nominate :=
@@ -1574,7 +1583,7 @@ def island2020 : Exception Local Answer :=
     summary := "The judge sits in the courts of Isla de la Juventud."
     basis := [a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears,
        c149law, c150, c155, m44, m60]
-    applies := fun _ l => !l.exceptional && l.post == .island
+    applies := fun _ l => !l.exceptional && (l.post == .island || l.post == .islandHead)
     outcome := fun _ l =>
       .determined
         { nominate :=
@@ -1814,7 +1823,7 @@ def islandAgreement : Exception Local Answer :=
     summary := "The judge sits in the courts of Isla de la Juventud."
     basis := [a19, a20, a42, a42direct, a46island, a48, a52, a67, a67decides, a67hears,
        c149law, c150, c155, m44, m60]
-    applies := fun _ l => !l.exceptional && l.post == .island
+    applies := fun _ l => !l.exceptional && (l.post == .island || l.post == .islandHead)
     outcome := fun _ l =>
       .determined
         { nominate :=
@@ -2039,6 +2048,40 @@ def head2022 : Exception Local Answer :=
         [c149law, c150, c155, j11, j28, j29decides, j68, j68direct, j69, j74, j77,
          j77hears, j78, j80heads, j80hears, j120, j120hears] }
 
+/-- The president or a vice-president of the special court of Isla de la Juventud, from
+2022. -/
+def islandHead2022 : Exception Local Answer :=
+  { name := "island-head"
+    summary := "The judge is the president or a vice-president of the special court of Isla de la \
+      Juventud."
+    basis := [c149law, c150, c155, j11, j28, j29decides, j37, j68, j68direct, j69, j74,
+       j77, j77hears, j78, j80heads, j80hears, j120, j120hears]
+    applies := fun _ l => !l.exceptional && l.post == .islandHead
+    outcome := fun _ l =>
+      .determined
+        { nominate :=
+            if l.direct then
+              .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
+                [j37, j68direct, j80heads]
+            else
+              .determined .application [j68, j69]
+          appoint :=
+            if l.direct then
+              .determined [.consultation provincialCouncil, .elect .judicialCouncil]
+                [c149law, j37, j68direct, j80heads, j80hears]
+            else
+              .determined [.examination .judicialCouncil, .consultation provincialCouncil,
+                presidentProposes, .elect .judicialCouncil]
+                [c149law, j37, j68, j69, j80heads, j80hears]
+          confirm := .determined [] [j37, j80heads]
+          term := .determined {} [c150, j74, j78]
+          remove := .determined [.forCause [hearsPresident, hearsProvince, councilVotes],
+             .forCause [presidentProposes, councilVotes],
+             .forCause [hearsPresident, hearsProvince, hearsUnion, councilVotes]]
+              [c150, c155, j11, j28, j29decides, j37, j77, j77hears, j120, j120hears] }
+        [c149law, c150, c155, j11, j28, j29decides, j37, j68, j68direct, j69, j74,
+         j77, j77hears, j78, j80heads, j80hears, j120, j120hears] }
+
 /-- A judge of the Supreme Court, from 2022. -/
 def supreme2022 : Exception Local Answer :=
   { name := "supreme-judge"
@@ -2190,7 +2233,8 @@ def sinceLaw140 : Rule Local Answer :=
                   [c150, c155, j11, j28, j29decides, j77, j77hears, j120, j120hears] }
             [c149law, c150, c155, j11, j28, j29decides, j68, j74, j77, j77hears,
              j78, j80, j120, j120hears] }
-    exceptions := [direct2022, head2022, supreme2022, vice2022, president2022, exceptional2022] }
+    exceptions := [direct2022, head2022, islandHead2022, supreme2022, vice2022, president2022,
+      exceptional2022] }
 
 /-- Cuba's judge selection cell. The standard judge sits in a municipal court and enters by the
 competition, while the National Assembly is in session. -/

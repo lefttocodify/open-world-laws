@@ -17,8 +17,12 @@ inductive Post where
   | provincial
   /-- The president or a vice-president of a Tribunal Provincial Popular. -/
   | provincialHead
-  /-- A judge of the courts of the special municipality of Isla de la Juventud. -/
+  /-- A judge of the courts of the special municipality of Isla de la Juventud, or the president of
+  one of their chambers. -/
   | island
+  /-- The president or a vice-president of the special court of Isla de la Juventud, the Tribunal
+  Especial Popular. -/
+  | islandHead
   /-- A judge of the Tribunal Supremo Popular, called «magistrado» from 2019, or the president of
   one of its chambers, other than the military one. -/
   | supreme
