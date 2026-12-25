@@ -13,10 +13,22 @@ open OWL OWL.Topics.Gov.Powers.Confidence.V1
 /-- The first day of the Decreto-Ley No. 67. -/
 def firstOf67 : Date := { year := 1983, month := 4, day := 19 }
 
-/-- The day before the mirror's first wording of the Constitution of 1976. -/
+/-- The first day of the articles of the Constitution of 1976 on the Assembly and the Government. -/
+def firstOfFirstWording : Date := { year := 1976, month := 12, day := 3 }
+
+/-- The day before the Ley No. 37. -/
+def lastBefore37 : Date := { year := 1982, month := 9, day := 17 }
+
+/-- The first day of the Ley No. 37. -/
+def firstOf37 : Date := { year := 1982, month := 9, day := 18 }
+
+/-- The day before the Decreto-Ley No. 67. -/
+def lastBefore67 : Date := { year := 1983, month := 4, day := 18 }
+
+/-- The day before the reform of the Constitution of 1976. -/
 def lastBeforeReform : Date := { year := 1992, month := 7, day := 12 }
 
-/-- The first day on which the mirror holds the Constitution of 1976. -/
+/-- The first day of the Constitution of 1976 as reformed. -/
 def firstOf1976 : Date := { year := 1992, month := 7, day := 13 }
 
 /-- The day before the Ley No. 75. -/
@@ -138,24 +150,63 @@ theorem the_motion_cites_law_134 :
         [m65, m78, c128, c125, c109revoke, n21, n22, c110, n18, n108, c110quorum]) := by
   and_intros <;> rfl
 
-/-- Before the reform of 1992 the motion and what follows are gaps, for the Constitution of 1976 is
-not held as it then stood. An exceptional situation gives no other answer. -/
+/-- Under the first wording of the Constitution of 1976 a revoked Government leaves office, and who
+may propose to revoke it is left to a person, with gaps for the laws and rules not held. -/
+theorem under_the_first_wording :
+    (cell.standard firstOfFirstWording).1 = "revocation" ∧
+    (cell.standard firstOfFirstWording).2.value? =
+      some
+        { motion := .undetermined [movers1976, law1305, law1323, rules1976]
+          follows := .determined .resign [k73revoke] } ∧
+    (cell.standard lastBefore37).1 = "revocation" ∧
+    (cell.standard lastBefore37).2.value? =
+      some
+        { motion := .undetermined [movers1976, law1305, law1323, rules1976]
+          follows := .determined .resign [k73revoke] } := by
+  and_intros <;> rfl
+
+/-- From 18 September 1982 the Ley No. 37 settles a part of who may propose, and from 19 April 1983
+the Decreto-Ley No. 67 stands beside it. -/
 theorem before_the_reform_of_1992 :
+    (cell.standard firstOf37).1 = "revocation" ∧
+    (cell.standard firstOf37).2.value? =
+      some
+        { motion := .undetermined [movers1982, law1323, rules1982, sessions1983]
+          follows := .determined .resign [k73revoke] } ∧
+    (cell.standard lastBefore67).1 = "revocation" ∧
+    (cell.standard lastBefore67).2.value? =
+      some
+        { motion := .undetermined [movers1982, law1323, rules1982, sessions1983]
+          follows := .determined .resign [k73revoke] } ∧
     (cell.standard firstOf67).1 = "revocation" ∧
     (cell.standard firstOf67).2.value? =
       some
-        { motion := .undetermined [constitution1983, rules1982, sessions1983]
-          follows := .undetermined [constitution1983] } ∧
+        { motion := .undetermined [movers1983, rules1982, sessions1983]
+          follows := .determined .resign [k73revoke] } ∧
     (cell.standard lastBeforeReform).1 = "revocation" ∧
     (cell.standard lastBeforeReform).2.value? =
       some
-        { motion := .undetermined [constitution1983, rules1982, sessions1983]
-          follows := .undetermined [constitution1983] } ∧
+        { motion := .undetermined [movers1983, rules1982, sessions1983]
+          follows := .determined .resign [k73revoke] } := by
+  and_intros <;> rfl
+
+/-- In a war or an emergency before the reform of 1992 the answer is that of an ordinary day. -/
+theorem a_war_before_1992_changes_nothing :
+    (cell.fire firstOfFirstWording { exceptional := true }).1 = "revocation" ∧
+    (cell.fire firstOfFirstWording { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined [movers1976, law1305, law1323, rules1976]
+          follows := .determined .resign [k73revoke] } ∧
+    (cell.fire firstOf37 { exceptional := true }).1 = "revocation" ∧
+    (cell.fire firstOf37 { exceptional := true }).2.value? =
+      some
+        { motion := .undetermined [movers1982, law1323, rules1982, sessions1983]
+          follows := .determined .resign [k73revoke] } ∧
     (cell.fire firstOf67 { exceptional := true }).1 = "revocation" ∧
     (cell.fire firstOf67 { exceptional := true }).2.value? =
       some
-        { motion := .undetermined [constitution1983, rules1982, sessions1983]
-          follows := .undetermined [constitution1983] } := by
+        { motion := .undetermined [movers1983, rules1982, sessions1983]
+          follows := .determined .resign [k73revoke] } := by
   and_intros <;> rfl
 
 /-- Under the Constitution of 1976 a revoked Government leaves office, and who may propose to revoke
@@ -217,10 +268,10 @@ theorem law_89_settles_a_part :
       some (some .resign) := by
   and_intros <;> rfl
 
-/-- The day before the Decreto-Ley No. 67 is outside the cell. -/
+/-- The day before the first wording of the Constitution of 1976 is outside the cell. -/
 theorem the_day_before_is_outside :
-    (cell.standard { year := 1983, month := 4, day := 18 }).1 = "outside-coverage" ∧
-    isPartial (cell.standard { year := 1983, month := 4, day := 18 }).2 = true := by
+    (cell.standard { year := 1976, month := 12, day := 2 }).1 = "outside-coverage" ∧
+    isPartial (cell.standard { year := 1976, month := 12, day := 2 }).2 = true := by
   and_intros <;> rfl
 
 /-- During a war or an emergency before the Ley No. 75, and during an exceptional situation under
