@@ -8097,8 +8097,8 @@ theorem tobacco_of_2007_2 :
       some [none, none] := by
   and_intros <;> rfl
 
-/-- The three years of contribution cannot be complete before 29 December 2010: on both sides of
-each edge. -/
+/-- The three years of contribution cannot be complete before 29 December 2010, nor perhaps
+before 29 December 2011: on both sides of each edge. -/
 theorem tobacco_of_2007_by_birth_1 :
     ages (cell.fire june2011
       { born := { year := 1955, month := 12, day := 28 }, careerStart := 22
@@ -8107,7 +8107,7 @@ theorem tobacco_of_2007_by_birth_1 :
     ages (cell.fire june2011
       { born := { year := 1955, month := 12, day := 29 }, careerStart := 22
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 60 }, some { years := 55 }] ∧
+      some [some { years := 60 }, none] ∧
     ages (cell.fire june2011
       { born := { year := 1950, month := 12, day := 28 }, careerStart := 22
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
@@ -8115,7 +8115,7 @@ theorem tobacco_of_2007_by_birth_1 :
     ages (cell.fire june2011
       { born := { year := 1950, month := 12, day := 29 }, careerStart := 22
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 60 }, none] ∧
+      some [none, none] ∧
     ages (cell.fire june2011
       { born := { year := 1955, month := 12, day := 28 }, careerStart := 30
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
@@ -8123,7 +8123,7 @@ theorem tobacco_of_2007_by_birth_1 :
     ages (cell.fire june2011
       { born := { year := 1955, month := 12, day := 29 }, careerStart := 30
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 60 }, some { years := 55 }] ∧
+      some [some { years := 60 }, none] ∧
     ages (cell.fire june2011
       { born := { year := 1950, month := 12, day := 28 }, careerStart := 35
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
@@ -8131,11 +8131,11 @@ theorem tobacco_of_2007_by_birth_1 :
     ages (cell.fire june2011
       { born := { year := 1950, month := 12, day := 29 }, careerStart := 35
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 60 }, some { years := 60 }] := by
+      some [none, none] := by
   and_intros <;> rfl
 
-/-- The three years of contribution cannot be complete before 29 December 2010: on both sides of
-each edge. -/
+/-- The three years of contribution cannot be complete before 29 December 2010, nor perhaps
+before 29 December 2011: on both sides of each edge. -/
 theorem tobacco_of_2007_by_birth_2 :
     ages (cell.fire june2011
       { born := { year := 1954, month := 11, day := 30 }, careerStart := 31
@@ -8148,7 +8148,7 @@ theorem tobacco_of_2007_by_birth_2 :
     ages (cell.fire june2011
       { born := { year := 1954, month := 12, day := 29 }, careerStart := 31
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 60 }, some { years := 56 }] ∧
+      some [some { years := 60 }, none] ∧
     ages (cell.fire june2011
       { born := { year := 1949, month := 11, day := 30 }, careerStart := 36
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
@@ -8160,7 +8160,7 @@ theorem tobacco_of_2007_by_birth_2 :
     ages (cell.fire june2011
       { born := { year := 1949, month := 12, day := 29 }, careerStart := 36
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 61 }, some { years := 61 }] ∧
+      some [none, none] ∧
     ages (cell.fire june2011
       { born := { year := 1945, month := 11, day := 30 }, careerStart := 40
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
@@ -8171,21 +8171,21 @@ theorem tobacco_of_2007_by_birth_2 :
       some [none, none] := by
   and_intros <;> rfl
 
-/-- The three years of contribution cannot be complete before 29 December 2010: on both sides of
-each edge. -/
+/-- The three years of contribution cannot be complete before 29 December 2010, nor perhaps
+before 29 December 2011: on both sides of each edge. -/
 theorem tobacco_of_2007_by_birth_3 :
     ages (cell.fire june2011
       { born := { year := 1945, month := 12, day := 29 }, careerStart := 40
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 65 }, some { years := 65 }] ∧
+      some [none, none] ∧
     ages (cell.fire june2011
       { born := { year := 1955, month := 1, day := 1 }, careerStart := 31
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 60 }, some { years := 56 }] ∧
+      some [some { years := 60 }, none] ∧
     ages (cell.fire june2011
       { born := { year := 1950, month := 1, day := 1 }, careerStart := 36
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
-      some [some { years := 61 }, some { years := 61 }] ∧
+      some [none, none] ∧
     ages (cell.fire june2011
       { born := { year := 1953, month := 12, day := 31 }, careerStart := 31
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
@@ -8193,7 +8193,93 @@ theorem tobacco_of_2007_by_birth_3 :
     ages (cell.fire june2011
       { born := { year := 1948, month := 12, day := 31 }, careerStart := 36
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1956, month := 12, day := 28 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1956, month := 12, day := 29 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 55 }] ∧
+    ages (cell.fire june2011
+      { born := { year := 1951, month := 12, day := 28 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
       some [none, none] := by
+  and_intros <;> rfl
+
+/-- The three years of contribution cannot be complete before 29 December 2010, nor perhaps
+before 29 December 2011: on both sides of each edge. -/
+theorem tobacco_of_2007_by_birth_4 :
+    ages (cell.fire june2011
+      { born := { year := 1951, month := 12, day := 29 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1956, month := 12, day := 28 }, careerStart := 30
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1956, month := 12, day := 29 }, careerStart := 30
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 55 }] ∧
+    ages (cell.fire june2011
+      { born := { year := 1951, month := 12, day := 28 }, careerStart := 35
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1951, month := 12, day := 29 }, careerStart := 35
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 60 }] ∧
+    ages (cell.fire june2011
+      { born := { year := 1955, month := 11, day := 30 }, careerStart := 31
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1955, month := 12, day := 28 }, careerStart := 31
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1955, month := 12, day := 29 }, careerStart := 31
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 56 }] := by
+  and_intros <;> rfl
+
+/-- The three years of contribution cannot be complete before 29 December 2010, nor perhaps
+before 29 December 2011: on both sides of each edge. -/
+theorem tobacco_of_2007_by_birth_5 :
+    ages (cell.fire june2011
+      { born := { year := 1950, month := 11, day := 30 }, careerStart := 36
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1950, month := 12, day := 28 }, careerStart := 36
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1950, month := 12, day := 29 }, careerStart := 36
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 61 }, some { years := 61 }] ∧
+    ages (cell.fire june2011
+      { born := { year := 1946, month := 11, day := 30 }, careerStart := 40
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1946, month := 12, day := 28 }, careerStart := 40
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [none, none] ∧
+    ages (cell.fire june2011
+      { born := { year := 1946, month := 12, day := 29 }, careerStart := 40
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 65 }, some { years := 65 }] ∧
+    ages (cell.fire june2011
+      { born := { year := 1956, month := 1, day := 1 }, careerStart := 31
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 60 }, some { years := 56 }] ∧
+    ages (cell.fire june2011
+      { born := { year := 1951, month := 1, day := 1 }, careerStart := 36
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      some [some { years := 61 }, some { years := 61 }] := by
   and_intros <;> rfl
 
 /-- What the answer waits for where the three years come last. -/
@@ -8206,6 +8292,42 @@ theorem tobacco_of_2007_waits :
       { born := { year := 1955, month := 12, day := 28 }, careerStart := 22
         work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
       [landYears] := by
+  and_intros <;> rfl
+
+/-- Whether who already held land could join before 29 December 2008 is left to a person. -/
+theorem tobacco_of_2007_from_the_first_year :
+    blockersOf (cell.fire june2011
+      { born := { year := 1955, month := 12, day := 29 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [landFirstYear] ∧
+    blockersOf (cell.fire june2011
+      { born := { year := 1956, month := 12, day := 28 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [landFirstYear] ∧
+    blockersOf (cell.fire june2011
+      { born := { year := 1956, month := 12, day := 29 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [] ∧
+    blockersOf (cell.fire june2011
+      { born := { year := 1950, month := 12, day := 29 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [landFirstYear, landYears] ∧
+    blockersOf (cell.fire june2011
+      { born := { year := 1951, month := 12, day := 28 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [landFirstYear, landYears] ∧
+    blockersOf (cell.fire june2011
+      { born := { year := 1951, month := 12, day := 29 }, careerStart := 22
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [landYears] ∧
+    blockersOf (cell.fire march2009
+      { born := { year := 1955, month := 12, day := 28 }, careerStart := 31
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [landFirstYear] ∧
+    blockersOf (cell.fire march2009
+      { born := { year := 1955, month := 12, day := 29 }, careerStart := 31
+        work := .normal, standing := .tobaccoHolder, fieldwork := false }).2 =
+      [] := by
   and_intros <;> rfl
 
 /-- The same holder under Decreto-Ley 298/2012. -/
