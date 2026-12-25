@@ -5,8 +5,8 @@ import OWL.Topics.Labor.PensionAge.V1
 
 The topic's two facts, the date of birth and the age from which the person has paid in, and the
 facts on which exceptions turn: the kind of work, such as heavy work, which the law calls Category
-II, and a standing that takes the person, or may take the person, out of the common rules of the
-general scheme.
+II, a standing that takes the person, or may take the person, out of the common rules of the general
+scheme, and work linked directly to farm production.
 -/
 
 namespace OWL.World.CU.Cells.LaborPensionAge
@@ -27,8 +27,35 @@ inductive Standing where
   /-- A creator, an artist or a member of their support staff who is in the special scheme of
   artists. A salaried artist of the general scheme is `common`. -/
   | artist
-  /-- A person whom another special scheme protects, set up by legislation of its own, such as the
-  military or the self-employed. -/
+  /-- A self-employed worker, a «trabajador por cuenta propia» who is in the special scheme. -/
+  | selfEmployed
+  /-- A member of a non-agricultural cooperative. -/
+  | cooperativePartner
+  /-- A partner of a private micro, small or medium-sized company. -/
+  | companyPartner
+  /-- A partner of a private company with more than one hundred workers. -/
+  | largePartner
+  /-- The holder of a local development project. -/
+  | projectHolder
+  /-- A seafarer whom the company Selecmar contracts to a foreign shipowner under a contract of
+  services. -/
+  | seafarer
+  /-- A member of a basic unit of cooperative production, a Unidad Básica de Producción
+  Cooperativa. -/
+  | unitMember
+  /-- Another producer of the farming and forestry sector whom article 1 of Decreto-Ley 80/2023
+  names and who is not a member, a founder or a holder above: an owner of land, a relative who works
+  it, a producer without land, a member of a cooperative of credit and services in collective tasks,
+  a hired farm worker or a manager of farm labour. A hired worker whom the general scheme protects
+  is `common`. -/
+  | farmProducer
+  /-- A member of a cooperative or of a basic unit of production, or a holder of land, whose pension
+  file was being dealt with when Decreto-Ley 80/2023 came into force, on 3 December 2024. -/
+  | farmFile
+  /-- A person whom a special scheme protects whose legislation the text mirror does not hold: the
+  military, a combatant of the Ministry of the Interior, an athlete, a creator in social
+  communication, a Cuban who represents a foreign company, or a worker who contracts individually
+  to work abroad. -/
   | specialScheme
   /-- A person insured under the Ley No. 1165 of 1964, on professionals, which the Ley No. 105
   keeps in force. -/
@@ -77,6 +104,9 @@ structure Local where
   work : Work
   /-- How the person stands towards the general scheme. -/
   standing : Standing
+  /-- Whether the person is linked directly to farm production. For such a producer, article 14 of
+  Decreto-Ley 80/2023 counts nine months of contribution as a year of service. -/
+  fieldwork : Bool
   deriving DecidableEq, Repr
 
 end OWL.World.CU.Cells.LaborPensionAge
