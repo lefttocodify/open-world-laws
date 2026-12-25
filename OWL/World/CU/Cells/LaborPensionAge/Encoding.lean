@@ -22,8 +22,12 @@ development projects from 11 November 2022; those who represent foreign commerci
 August 2023; and those who contract to work abroad from 16 December 2025. The military from 17
 January 2017, the athletes from 10 March 2021 and the Ministry of the Interior from 1 August 2021
 have a pension by years of service at any age. Other norms, which the text mirror does not hold,
-govern the other special schemes, the insurance of professionals, the files open in 2009 and the
-earlier ages of heavy work.
+govern the other special schemes and the insurance of professionals.
+
+Ley 24/1979, the earlier law, gave the ordinary pension at 55 to a woman and 60 to a man with
+twenty-five years of service, and five years earlier in Category II. It still governs the files open
+on 22 January 2009. Decreto 259/1998 had the creators of plastic and applied arts wait for 65 until
+3 February 2010.
 -/
 
 namespace OWL.World.CU.Cells.LaborPensionAge
@@ -971,6 +975,57 @@ def land2007Others : Cite :=
       presente Decreto-Ley a usufructuarios de tierras para otros cultivos o actividades \
       agropecuarias." }
 
+/-- Ley 24/1979, article 68: the ordinary pension under the earlier law, in both categories. -/
+def earlierOrdinary : Cite :=
+  { source := "CU", provision := "go-1979-o27-ley-24/articulo-68"
+    version := "1980-01-01", language := "es"
+    quote := "Para obtener la pensión ordinaria se requiere: Para los trabajadores de la \
+      categoría I: a) tener los hombres 60 o más años de edad y las mujeres 55 o más años de \
+      edad; b) haber prestado no menos de 25 años de servicios. Para los trabajadores de la \
+      categoría II: a) tener los hombres 55 o más años de edad y las mujeres 50 o más años de \
+      edad; b) haber prestado no menos de 25 años de servicios;" }
+
+/-- Ley 24/1979, article 69: the extraordinary pension under the earlier law, with fifteen years. -/
+def earlierFifteen : Cite :=
+  { source := "CU", provision := "go-1979-o27-ley-24/articulo-69"
+    version := "1980-01-01", language := "es"
+    quote := "Para obtener la pensión extraordinaria se requiere: a) tener los hombres 65 o \
+      más años de edad y las mujeres 60 o más años de edad; b) haber prestado no menos de 15 \
+      años de servicios." }
+
+/-- Decreto 259/1998, article 1: the scheme of the creators of plastic and applied arts. -/
+def plasticWho : Cite :=
+  { source := "CU", provision := "go-1998-o60-decreto-259/articulo-1"
+    version := "1998-12-11", language := "es"
+    quote := "Se establece un régimen de seguridad social obligatorio a favor de los creadores \
+      de obras de artes plásticas y aplicadas, en lo sucesivo creadores artísticos" }
+
+/-- Decreto 259/1998, article 3: from when a creator joins. -/
+def plasticJoin : Cite :=
+  { source := "CU", provision := "go-1998-o60-decreto-259/articulo-3"
+    version := "1998-12-11", language := "es"
+    quote := "La afiliación al régimen se formaliza, para los creadores artísticos en \
+      ejercicio, a partir de la fecha de vigencia de este Decreto y para los que se inicien con \
+      posterioridad, a partir de la fecha de su inscripción en el Registro Nacional del Creador \
+      de Artes Plásticas y Aplicadas." }
+
+/-- Decreto 259/1998, article 21: the pension by age, at one age for women and men. -/
+def plasticOrdinary : Cite :=
+  { source := "CU", provision := "go-1998-o60-decreto-259/articulo-21"
+    version := "1998-12-11", language := "es"
+    quote := "Son requisitos para obtener la pensión por edad: a) tener cumplidos 65 años de \
+      edad; b) acreditar 30 ó más años de servicios prestados; c) estar al día en el pago de las \
+      contribuciones; d) haber contribuido, como mínimo, durante los cinco años inmediatos \
+      anteriores a la solicitud de pensión." }
+
+/-- Decreto 259/1998, fourth final provision: the general scheme for the rest. -/
+def plasticRest : Cite :=
+  { source := "CU", provision := "go-1998-o60-decreto-259/disposicion-final-cuarta"
+    version := "1999-01-08", language := "es"
+    quote := "Será de aplicación a los creadores artísticos, en todo lo que no se oponga a lo \
+      regulado en el presente Decreto, lo establecido en el régimen general de seguridad social \
+      vigente y sus disposiciones complementarias." }
+
 /-- Decreto-Ley 270/2010, article 4: the creators of the special scheme. -/
 def creators2010Who : Cite :=
   { source := "CU", provision := "go-2010-ex8-decreto-ley-270/articulo-4"
@@ -1432,10 +1487,12 @@ def unwritten : Blocker :=
 
 /-- The years of the extraordinary pension for those the scale does not name. -/
 def earlierYears : Blocker :=
-  .gap "the Ley No. 24 of 28 August 1979, on social security, which the fourth final provision of \
-    Ley 105/2008 repealed, and which the text mirror does not hold: the extraordinary pension of \
-    women born before 1949 and men born before 1944, whom the scale of article 29 of Decreto \
-    283/2009 does not name"
+  .human gradualYears "se incrementa gradualmente el requisito mínimo de 15 años de servicios"
+    "Article 29 of Decreto 283/2009 starts the rise with the women born in 1949 and the men born \
+    in 1944, who need fifteen years of service, and names nobody born earlier. Either they still \
+    need the fifteen years of article 69 of Ley 24/1979, as the rise starts from there, or the \
+    twenty of article 23 of Ley 105/2008, which has no exception for them. The two give \
+    different ages for every career left open here."
 
 /-- Whether fifteen years still serve in a cooperative after Decreto-Ley 217/2001. -/
 def earlierCoopYears : Blocker :=
@@ -1450,37 +1507,49 @@ def earlierCoopYears : Blocker :=
 def heavyRise : Blocker :=
   .human gradual "arriben a la edad de jubilación de 55 años las mujeres y 60 años los hombres"
     "The first transitional provision speaks of who reaches 55, a woman, or 60, a man, and does \
-    not name Category II. Either the ages of article 22, item 2, 55 and 60, held at once for heavy \
-    work, or the rise was gradual there too, from the earlier ages of Category II, which no text \
-    read gives, until the regulation set it. The answer is the same on both for a career so late \
-    that the extraordinary pension comes first, from 35 for a woman and 40 for a man."
+    not name Category II, whose ages under article 68 of Ley 24/1979 were 50 and 55, with \
+    twenty-five years of service. Either the ages of article 22, item 2, 55 and 60, held at once \
+    for heavy work, or the rise was gradual there too, from 50 and 55, until the regulation set \
+    it. Who had 50 or 55 years and the twenty-five of service on 22 January 2009 may have kept \
+    that right. The answer is given where all of these agree: for a career so late that the \
+    extraordinary pension comes first, from 35 for a woman and 40 for a man, and for who met the \
+    third transitional provision and completed the twenty-five years at 55 or later, a woman, or \
+    60 or later, a man."
 
-/-- The ages of heavy work under the earlier law. -/
+/-- The age of heavy work for those the scale does not name. -/
 def earlierHeavy : Blocker :=
-  .gap "the Ley No. 24 of 28 August 1979, on social security, which the fourth final provision of \
-    Ley 105/2008 repealed, and which the text mirror does not hold: the age of the pension for \
-    Category II, for women born before 1959 and men born before 1954, whom the scale of article 26 \
-    of Decreto 283/2009 does not name"
+  .human acquired "requisitos anteriores de edad, de 55 años las mujeres y 60 años los hombres"
+    "Article 26 of Decreto 283/2009 starts the scale of Category II with the women born in 1959 \
+    and the men born in 1954. For who was born earlier, article 68 of Ley 24/1979 asked 50 or 55 \
+    years and twenty-five of service, and the third transitional provision of Ley 105/2008 names \
+    55 and 60 alone. Either the earlier ages of Category II still serve them, as the scale \
+    starts from there, or they have those of that provision, or those of article 22, item 2, \
+    with thirty years of service, or the scale of Category I, whose years of birth reach some of \
+    them. The answer is given where all of these agree."
 
-/-- The law that governs the files open on 22 January 2009. -/
-def earlierLaw : Blocker :=
-  .gap "the Ley No. 24 of 28 August 1979, on social security, which the fourth final provision of \
-    Ley 105/2008 repealed, and which the text mirror does not hold: the ages under which it \
-    resolves the pension files that were open when Ley 105/2008 came into force"
+/-- A file open on 22 January 2009 of who did not yet have the requirements. -/
+def openLater : Blocker :=
+  .human pending "son resueltos conforme a la legislación por la que fueron promovidos"
+    "On 22 January 2009 the person did not yet have the age and the years of service of articles \
+    68 and 69 of Ley 24/1979. Either the file, while it is open, gives the pension at the ages \
+    of that law, once the person reaches them, or a file begun without the requirements gives no \
+    right, and the ages are those of Ley 105/2008 for the other workers. The answer is given \
+    where both agree."
 
 /-- The insurance of professionals. -/
 def insurance : Blocker :=
-  .gap "the Ley No. 1165 of 23 September 1964, and the third and fourth additional provisions \
-    that its article 2 added to the Ley No. 1100 of 27 March 1963, which the fourth special \
-    provision of Ley 105/2008 keeps in force, and which the text mirror does not hold: the age of \
-    the old-age pension of the professionals and others they insure"
+  .gap "the articles 2 and 5 of the Ley No. 1165 of 23 September 1964, and the third and fourth \
+    additional provisions that its article 2 added to the Ley No. 1100 of 27 March 1963, which \
+    the fourth special provision of Ley 105/2008 keeps in force, and which the text mirror does \
+    not hold: the age of the old-age pension of the professionals and others they insure, on \
+    every day from 22 January 2009"
 
 /-- The legislation of any other special scheme. -/
 def ownSchemes : Blocker :=
-  .gap "the specific legislation of any special scheme of social security besides those that have \
-    a branch here, which article 5, item g), of Ley 105/2008, and from 25 November 2026 article \
-    3.3, item k), leave room for, which the text mirror does not hold: the age of the pension in \
-    it"
+  .gap "the specific legislation of any special scheme of social security besides those that \
+    have a branch here, which article 5, item g), of Ley 105/2008, and from 25 November 2026 \
+    article 3.3, item k), leave room for, which the text mirror does not hold: the age of the \
+    pension in it, on every day from 22 January 2009"
 
 /-- The military before Decreto-Ley 344/2016. -/
 def militaryBefore : Blocker :=
@@ -1506,8 +1575,8 @@ def athletesBefore : Blocker :=
 def veteranLaw : Blocker :=
   .gap "the Decreto-Ley 91 of 2 December 1985, on the social security of the combatants of the \
     Guerra de Liberación and of the Lucha Clandestina, whose rights the Decretos-Leyes 344/2016 \
-    and 40/2021 let them choose, and which the text mirror does not hold: whether it gives them a \
-    pension by age earlier than the other schemes"
+    and 40/2021 let them choose, and which the text mirror does not hold: whether it gives them \
+    a pension by age earlier than the other schemes, on every day from 22 January 2009"
 
 /-- Whether six months count as a year among the twenty natural years. -/
 def naturalYears : Blocker :=
@@ -1556,9 +1625,11 @@ def officeLeast : Blocker :=
 
 /-- The self-employed before Decreto-Ley 278/2010. -/
 def selfBefore : Blocker :=
-  .gap "the specific legislation that article 5, item f), of Ley 105/2008 names for the \
-    self-employed, before Decreto-Ley 278/2010, if there was any, which the text mirror does not \
-    hold: the ages of the pension until 30 September 2010"
+  .gap "the articles 2 and 5 of the Ley No. 1165 of 23 September 1964, which the ninth final \
+    provision of Ley 24/1979 kept in force for professionals and the self-employed, and any \
+    other specific legislation that article 5, item f), of Ley 105/2008 names for the \
+    self-employed before Decreto-Ley 278/2010, which the text mirror does not hold: the ages of \
+    the pension until 30 September 2010"
 
 /-- The members of non-agricultural cooperatives before Decreto-Ley 306/2012. -/
 def partnerBefore : Blocker :=
@@ -1647,16 +1718,33 @@ def landFirstYear : Blocker :=
     before 29 December 2011, so the pension waits. For who took up the land later, they run from \
     that day."
 
-/-- The norms on artists before Decreto-Ley 270/2010. -/
+/-- The norms on artists before Decreto-Ley 270/2010, but for the creators of plastic arts. -/
 def artistsBefore : Blocker :=
-  .gap "the Decreto No. 132 of 28 March 1986 and the Decreto No. 259 of 7 December 1998, the \
-    second on the creators of plastic and applied arts, both of which the ninth final provision of \
-    Decreto-Ley 270/2010 repealed, and, so far as each was in force, the resolutions No. 2 of 6 \
-    January 1994 and No. 2 of 2 February 2005 of the Minister of Labour and Social Security and \
-    the joint resolutions No. 1 of 19 March 1998 and No. 1 of 8 June 2001, which the ninth final \
-    provision of Decreto-Ley 312/2013 repealed, none of which the text mirror holds: the ages of \
-    the pension of creators and artists, and any pension by years of service, until 3 February \
-    2010"
+  .gap "the Decreto No. 132 of 28 March 1986, which the ninth final provision of Decreto-Ley \
+    270/2010 repealed, and, so far as each was in force, the resolutions No. 2 of 6 January 1994 \
+    and No. 2 of 2 February 2005 of the Minister of Labour and Social Security and the joint \
+    resolutions No. 1 of 19 March 1998 and No. 1 of 8 June 2001, which the ninth final provision \
+    of Decreto-Ley 312/2013 repealed, none of which the text mirror holds: the ages of the \
+    pension of creators of music, literature and audiovisual works and of artists, and any \
+    pension by years of service, until 3 February 2010, and in a file open on 22 January 2009"
+
+/-- Whether the extraordinary pension of the general scheme reached the creators of plastic arts. -/
+def plasticExtra : Blocker :=
+  .human plasticRest "en todo lo que no se oponga a lo regulado en el presente Decreto"
+    "Article 21 of Decreto 259/1998 gives one pension by age, at 65 for women and men, with \
+    thirty years of service, and the general scheme applies in what is not opposed. Either the \
+    extraordinary pension of article 23 of Ley 105/2008, with twenty years of service at 60 for \
+    a woman and 65 for a man, is open to these creators, or article 21 is the only way. The \
+    answer is given where both readings agree: 65 for a man with thirty years of service by \
+    then."
+
+/-- When the five years of contribution to the scheme of 1998 are complete. -/
+def plasticYears : Blocker :=
+  .fact "the day from which the person contributed to the scheme of Decreto 259/1998, in force \
+    from 11 December 1998. Article 21 asks for contributions in the five years just before the \
+    application, and this person turned 65 before 11 December 2003. The sole transitional \
+    provision let who was in the register of creators pay for the time since that entry, so the \
+    day can be earlier than the decree"
 
 /-- The artists who are neither salaried nor creators, before Decreto-Ley 312/2013. -/
 def performersBefore : Blocker :=
@@ -1706,6 +1794,91 @@ def residence : Blocker :=
     permit, with no pension age, or Ley 105/2008 decides alone, whose articles 12 a) and 19 \
     protect salaried workers and every worker with no word on residence, at the ages of articles \
     22 and 23."
+
+/-- The age that Ley 24/1979 gives, as reached by who had it on 22 January 2009. -/
+def reachEarlier : Nat → Outcome Age :=
+  fun n =>
+    if n == 50 then .determined { years := 50 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 51 then .determined { years := 51 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 52 then .determined { years := 52 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 53 then .determined { years := 53 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 54 then .determined { years := 54 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 55 then .determined { years := 55 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 56 then .determined { years := 56 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 57 then .determined { years := 57 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 58 then .determined { years := 58 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 59 then .determined { years := 59 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 60 then .determined { years := 60 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 61 then .determined { years := 61 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 62 then .determined { years := 62 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 63 then .determined { years := 63 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 64 then .determined { years := 64 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 65 then .determined { years := 65 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 66 then .determined { years := 66 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 67 then .determined { years := 67 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 68 then .determined { years := 68 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 69 then .determined { years := 69 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 70 then .determined { years := 70 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 71 then .determined { years := 71 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 72 then .determined { years := 72 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 73 then .determined { years := 73 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 74 then .determined { years := 74 } [pending, earlierOrdinary, earlierFifteen]
+    else if n == 75 then .determined { years := 75 } [pending, earlierOrdinary, earlierFifteen]
+    else .undetermined [unwritten]
+
+/-- The age at which a woman has the requirements of article 68 or 69 of Ley 24/1979. -/
+def womenEarlier : Local → Nat :=
+  fun l =>
+    if l.work == .heavy && l.careerStart < 26 then 50
+    else if l.work != .heavy && l.careerStart < 31 then 55
+    else if l.careerStart < 35 then l.careerStart + 25
+    else if l.careerStart < 46 then 60
+    else l.careerStart + 15
+
+/-- The age at which a man has the requirements of article 68 or 69 of Ley 24/1979. -/
+def menEarlier : Local → Nat :=
+  fun l =>
+    if l.work == .heavy && l.careerStart < 31 then 55
+    else if l.work != .heavy && l.careerStart < 36 then 60
+    else if l.careerStart < 40 then l.careerStart + 25
+    else if l.careerStart < 51 then 65
+    else l.careerStart + 15
+
+/-- The woman's age with a file open on 22 January 2009. -/
+def womenOpen : Local → Outcome Age :=
+  fun l =>
+    if 34 < l.careerStart && l.careerStart < 41 then
+      .determined { years := 60 } [pending, earlierFifteen, extraordinary]
+    else if l.born.year + womenEarlier l < 2009 ||
+        l.born.year + womenEarlier l == 2009 && l.born.month == 1 && l.born.day < 23 then
+      reachEarlier (womenEarlier l)
+    else .undetermined [openLater]
+
+/-- The man's age with a file open on 22 January 2009. -/
+def menOpen : Local → Outcome Age :=
+  fun l =>
+    if 39 < l.careerStart && l.careerStart < 46 then
+      .determined { years := 65 } [pending, earlierFifteen, extraordinary]
+    else if l.born.year + menEarlier l < 2009 ||
+        l.born.year + menEarlier l == 2009 && l.born.month == 1 && l.born.day < 23 then
+      reachEarlier (menEarlier l)
+    else .undetermined [openLater]
+
+/-- The woman's age as a creator of plastic or applied arts under Decreto 259/1998. -/
+def womenPlastic : Local → Outcome Age :=
+  fun l =>
+    if l.born.le { year := 1938, month := 12, day := 10 } then
+      .undetermined [plasticExtra, plasticYears]
+    else .undetermined [plasticExtra]
+
+/-- The man's age as a creator of plastic or applied arts under Decreto 259/1998. -/
+def menPlastic : Local → Outcome Age :=
+  fun l =>
+    if l.born.le { year := 1938, month := 12, day := 10 } then
+      .undetermined [plasticExtra, plasticYears]
+    else if l.careerStart < 36 then
+      .determined { years := 65 } [plasticWho, plasticOrdinary]
+    else .undetermined [plasticExtra]
 
 /-- The age at which the years of the extraordinary pension are reached, after 60 or 65. -/
 def reachTwenty : Nat → Outcome Age :=
@@ -2266,6 +2439,23 @@ def menAsked : Local → Nat :=
     else if l.born.year == 1948 then 19
     else 20
 
+/-- The woman's age with a file open on 22 January 2009, from the regulation. Where article 29 of
+Decreto 283/2009 has the years complete by 60, or asks the fifteen of the earlier law, as for who
+was born in 1949, both readings agree. -/
+def womenOpenRow : Local → Outcome Age :=
+  fun l =>
+    if 40 < l.careerStart && (l.born.year == 1949 || l.careerStart + womenAsked l < 61) then
+      reachEarlier (womenEarlier l)
+    else womenOpen l
+
+/-- The man's age with such a file, from the regulation: the same by 65, or for who was born in
+1944. -/
+def menOpenRow : Local → Outcome Age :=
+  fun l =>
+    if 45 < l.careerStart && (l.born.year == 1944 || l.careerStart + menAsked l < 66) then
+      reachEarlier (menEarlier l)
+    else menOpen l
+
 /-- A woman with a career from 41: the extraordinary pension. -/
 def womenTwenty : Local → Outcome Age :=
   fun l =>
@@ -2294,6 +2484,16 @@ def womenAge : Local → Outcome Age :=
     else if l.careerStart < 41 then .determined { years := 60 } [extraordinary]
     else womenTwenty l
 
+/-- Whether a woman in Category II with a career from 30 to 34 had 55 years or more and twenty-five
+of service on 22 January 2009. Every reading then gives the age at which she had both. -/
+def womenHeavyMet : Local → Bool :=
+  fun l =>
+    l.careerStart == 30 && l.born.le { year := 1954, month := 1, day := 22 } ||
+      l.careerStart == 31 && l.born.le { year := 1953, month := 1, day := 22 } ||
+      l.careerStart == 32 && l.born.le { year := 1952, month := 1, day := 22 } ||
+      l.careerStart == 33 && l.born.le { year := 1951, month := 1, day := 22 } ||
+      l.careerStart == 34 && l.born.le { year := 1950, month := 1, day := 22 }
+
 /-- The woman's age in Category II, from the regulation, with a career from 26 or later. The years
 of the scale are never fewer than twenty-five, so a career from 35 waits for 60 in every year of
 birth. -/
@@ -2301,6 +2501,7 @@ def womenHeavyAge : Local → Outcome Age :=
   fun l =>
     if 40 < l.careerStart then womenTwenty l
     else if 34 < l.careerStart then .determined { years := 60 } [extraordinary]
+    else if womenHeavyMet l then womenAge l
     else if l.born.year < 1959 then .undetermined [earlierHeavy]
     else if l.born.year == 1959 then womenHalves (l.careerStart + 25)
     else if l.born.year == 1960 then womenYears (l.careerStart + 26)
@@ -2351,6 +2552,16 @@ def menAge : Local → Outcome Age :=
     else if l.careerStart < 46 then .determined { years := 65 } [extraordinary]
     else menTwenty l
 
+/-- Whether a man in Category II with a career from 35 to 39 had 60 years or more and twenty-five of
+service on 22 January 2009. Every reading then gives the age at which he had both. -/
+def menHeavyMet : Local → Bool :=
+  fun l =>
+    l.careerStart == 35 && l.born.le { year := 1949, month := 1, day := 22 } ||
+      l.careerStart == 36 && l.born.le { year := 1948, month := 1, day := 22 } ||
+      l.careerStart == 37 && l.born.le { year := 1947, month := 1, day := 22 } ||
+      l.careerStart == 38 && l.born.le { year := 1946, month := 1, day := 22 } ||
+      l.careerStart == 39 && l.born.le { year := 1945, month := 1, day := 22 }
+
 /-- The man's age in Category II, from the regulation, with a career from 26 or later. The years
 of the scale are never fewer than twenty-five, so a career from 40 waits for 65 in every year of
 birth. -/
@@ -2358,6 +2569,7 @@ def menHeavyAge : Local → Outcome Age :=
   fun l =>
     if 45 < l.careerStart then menTwenty l
     else if 39 < l.careerStart then .determined { years := 65 } [extraordinary]
+    else if menHeavyMet l then menAge l
     else if l.born.year < 1954 then .undetermined [earlierHeavy]
     else if l.careerStart < 31 then menHeavy.outcome l.born
     else if l.born.year == 1954 then menHalves (l.careerStart + 25)
@@ -2604,7 +2816,7 @@ def seniorYears : Local → Nat :=
 def womenEarly : Local → Bool :=
   fun l =>
     l.careerStart + seniorYears l < 60 &&
-      (l.standing == .artist || l.standing == .performer ||
+      (l.standing == .artist || l.standing == .plasticArtist || l.standing == .performer ||
         30 < l.careerStart || l.careerStart + seniorYears l < 56 ||
         l.careerStart + seniorYears l == 56 && 1955 < l.born.year ||
         l.careerStart + seniorYears l == 57 && 1957 < l.born.year ||
@@ -2615,7 +2827,7 @@ def womenEarly : Local → Bool :=
 def menEarly : Local → Bool :=
   fun l =>
     l.careerStart + seniorYears l < 65 &&
-      (l.standing == .artist || l.standing == .performer ||
+      (l.standing == .artist || l.standing == .plasticArtist || l.standing == .performer ||
         35 < l.careerStart || l.careerStart + seniorYears l < 61 ||
         l.careerStart + seniorYears l == 61 && 1950 < l.born.year ||
         l.careerStart + seniorYears l == 62 && 1952 < l.born.year ||
@@ -2627,7 +2839,8 @@ def womenSenior : Local → Outcome Age :=
   fun l =>
     if womenEarly l || l.work == .figurant && 40 < l.careerStart then
       reachSeniority (l.careerStart + seniorYears l)
-    else if l.standing == .artist || l.standing == .performer then womenArtist l
+    else if l.standing == .artist || l.standing == .plasticArtist || l.standing == .performer then
+      womenArtist l
     else womenAge l
 
 /-- The man's age as an artist of an activity of article 77. -/
@@ -2636,7 +2849,8 @@ def menSenior : Local → Outcome Age :=
     if l.work == .figurant && l.careerStart < 45 then .undetermined [figurantMan]
     else if menEarly l && l.work != .figurant then
       reachSeniority (l.careerStart + seniorYears l)
-    else if l.standing == .artist || l.standing == .performer then menArtist l
+    else if l.standing == .artist || l.standing == .plasticArtist || l.standing == .performer then
+      menArtist l
     else menAge l
 
 /-- The woman's age before the regulation with a career from 41 or later. -/
@@ -2651,6 +2865,7 @@ def womenTwenty2009 : Local → Outcome Age :=
 def womenHeavy2009 : Local → Outcome Age :=
   fun l =>
     if 34 < l.careerStart then womenTwenty2009 l
+    else if womenHeavyMet l then womenAge l
     else if l.born.le { year := 1966, month := 1, day := 21 } then .undetermined [heavyRise]
     else womenThirty (l.careerStart + 30)
 
@@ -2666,6 +2881,7 @@ def menTwenty2009 : Local → Outcome Age :=
 def menHeavy2009 : Local → Outcome Age :=
   fun l =>
     if 39 < l.careerStart then menTwenty2009 l
+    else if menHeavyMet l then menAge l
     else if l.born.le { year := 1961, month := 1, day := 21 } then .undetermined [heavyRise]
     else if l.careerStart < 31 then .determined { years := 60 } [heavy]
     else menThirty (l.careerStart + 30)
@@ -3146,7 +3362,7 @@ def shortCareer : Exception Local Answer :=
 def heavyCareer : Exception Local Answer :=
   { name := "category-ii"
     summary := "A worker in Category II, heavy work, who has paid in since 25 or before."
-    basis := [heavy, womenHeavyScale, menHeavyScale, heavyShare, repealed]
+    basis := [heavy, womenHeavyScale, menHeavyScale, heavyShare, acquired]
     applies := fun _ l =>
       l.work == .heavy && l.careerStart < 26 &&
         (l.standing == .common || l.standing == .notPermanentResident)
@@ -3167,13 +3383,13 @@ def heavyLate : Exception Local Answer :=
       with the years of service of the scale, or the extraordinary pension at 60 for a woman and \
       65 for a man, or after."
     basis :=
-      [heavy, womenHeavyScale, menHeavyScale, heavyShare, extraordinary, yearsScale]
+      [heavy, womenHeavyScale, menHeavyScale, heavyShare, acquired, extraordinary, yearsScale]
     applies := fun _ l =>
       l.work == .heavy && 25 < l.careerStart &&
         (l.standing == .common || l.standing == .notPermanentResident)
     outcome := fun _ l =>
       .determined { women := womenHeavyAge l, men := menHeavyAge l }
-        [heavy, womenHeavyScale, menHeavyScale, heavyShare, extraordinary, yearsScale] }
+        [heavy, womenHeavyScale, menHeavyScale, heavyShare, acquired, extraordinary, yearsScale] }
 
 /-- Before the regulation: a career from 31 to 40. -/
 def lateStart2009 : Exception Local Answer :=
@@ -3249,13 +3465,13 @@ def heavyLate2009 : Exception Local Answer :=
     summary := "A worker in Category II, heavy work, who has paid in since 26 or later: a woman \
       has fewer than thirty years of service at 55, and from 31 a man has fewer at 60."
     basis :=
-      [heavy, gradual, extraordinary, gradualYears, regulator]
+      [heavy, gradual, acquired, extraordinary, gradualYears, regulator]
     applies := fun _ l =>
       l.work == .heavy && 25 < l.careerStart &&
         (l.standing == .common || l.standing == .notPermanentResident)
     outcome := fun _ l =>
       .determined { women := womenHeavy2009 l, men := menHeavy2009 l }
-        [heavy, gradual, extraordinary, gradualYears, regulator] }
+        [heavy, gradual, acquired, extraordinary, gradualYears, regulator] }
 
 /-- Until 24 November 2026: the special schemes. -/
 def special2009 : Exception Local Answer :=
@@ -3343,10 +3559,22 @@ def landUser : Exception Local Answer :=
       .determined { women := womenLand l, men := menLand l }
         [landOrdinary, landTwenty] }
 
-/-- Until 3 February 2010: the creators and artists of a special scheme. -/
+/-- Until 3 February 2010: the creators of plastic and applied arts, under Decreto 259/1998. -/
+def plasticFirst : Exception Local Answer :=
+  { name := "plastic-artist"
+    summary := "A creator of plastic or applied arts in the special scheme of those creators."
+    basis := [schemes2009, plasticWho, plasticJoin, plasticOrdinary, plasticRest, extraordinary]
+    applies := fun _ l =>
+      l.standing == .plasticArtist
+    outcome := fun _ l =>
+      .determined { women := womenPlastic l, men := menPlastic l }
+        [schemes2009, plasticWho, plasticJoin, plasticOrdinary, plasticRest, extraordinary] }
+
+/-- Until 3 February 2010: the other creators and artists of a special scheme. -/
 def artistFirst : Exception Local Answer :=
   { name := "artist-scheme"
-    summary := "A creator, artist or member of the support staff in a special scheme."
+    summary := "A creator of music, literature or audiovisual works, an artist or a member of the \
+      support staff, in a special scheme."
     basis := [schemes2009]
     applies := fun _ l =>
       (l.standing == .artist || l.standing == .performer)
@@ -3360,7 +3588,7 @@ def creators2010Scheme : Exception Local Answer :=
     basis :=
       [creators2010Who, creators2010, creators2010Rest, extraordinary]
     applies := fun _ l =>
-      l.standing == .artist
+      l.standing == .artist || l.standing == .plasticArtist
     outcome := fun _ l =>
       .determined { women := womenCreator2010 l, men := menCreator2010 l }
         [creators2010Who, creators2010, creators2010Rest, extraordinary] }
@@ -3383,7 +3611,7 @@ def artistScheme : Exception Local Answer :=
     basis :=
       [artistOrdinary, artistTwenty]
     applies := fun _ l =>
-      (l.standing == .artist || l.standing == .performer) &&
+      (l.standing == .artist || l.standing == .plasticArtist || l.standing == .performer) &&
         (l.work == .normal || l.work == .heavy)
     outcome := fun _ l =>
       .determined { women := womenArtist l, men := menArtist l }
@@ -3424,7 +3652,8 @@ def artistSeniority : Exception Local Answer :=
        menScale, yearsScale]
     applies := fun _ l =>
       l.work != .normal && l.work != .heavy &&
-        (l.standing == .artist || l.standing == .performer || l.standing == .common ||
+        (l.standing == .artist || l.standing == .plasticArtist || l.standing == .performer ||
+          l.standing == .common ||
           l.standing == .notPermanentResident)
     outcome := fun _ l =>
       .determined { women := womenSenior l, men := menSenior l }
@@ -3987,13 +4216,31 @@ def professional : Exception Local Answer :=
     applies := fun _ l => l.standing == .insuredProfessional
     outcome := fun _ _ => .undetermined [insurance] }
 
-/-- A pension file open on 22 January 2009. -/
+/-- Before the regulation: a pension file open on 22 January 2009, with the ages of Ley 24/1979,
+under which it was begun. -/
+def openFileFirst : Exception Local Answer :=
+  { name := "pending-file"
+    summary := "A person whose pension file was open when Ley 105/2008 came into force."
+    basis := [pending, repealed, earlierOrdinary, earlierFifteen, extraordinary]
+    applies := fun _ l => l.standing == .pendingFile
+    outcome := fun _ l =>
+      if l.work == .normal || l.work == .heavy then
+        .determined { women := womenOpen l, men := menOpen l }
+          [pending, repealed, earlierOrdinary, earlierFifteen, extraordinary]
+      else .undetermined [artistsBefore] }
+
+/-- From the regulation: a pension file open on 22 January 2009: the ages of Ley
+24/1979, under which it was begun. -/
 def openFile : Exception Local Answer :=
   { name := "pending-file"
     summary := "A person whose pension file was open when Ley 105/2008 came into force."
-    basis := [pending, repealed]
+    basis := [pending, repealed, earlierOrdinary, earlierFifteen, extraordinary, yearsScale]
     applies := fun _ l => l.standing == .pendingFile
-    outcome := fun _ _ => .undetermined [earlierLaw] }
+    outcome := fun _ l =>
+      if l.work == .normal || l.work == .heavy then
+        .determined { women := womenOpenRow l, men := menOpenRow l }
+          [pending, repealed, earlierOrdinary, earlierFifteen, extraordinary, yearsScale]
+      else .undetermined [artistsBefore] }
 
 /-- A worker who is not Cuban, in a mission or abroad. -/
 def foreigner : Exception Local Answer :=
@@ -4062,10 +4309,11 @@ def beforeRegulation : Rule Local Answer :=
             [ordinary, acquired, gradual, gradualRules, regulator] }
     exceptions :=
       [lateStart2009, shortCareer2009, heavyCareer2009, heavyLate2009, special2009, coopFirst,
-       landFirst, landOtherCrops, artistFirst, seniorityFirst, selfFirst, partnerFirst,
+       landFirst, landOtherCrops, plasticFirst, artistFirst, seniorityFirst, selfFirst,
+       partnerFirst,
        companyFirst, projectFirst, seaFirst, unitFirst, producerFirst, fileFirst,
        creatorFirst, officeFirst, abroadFirst, militaryFirst, interiorFirst,
-       athleteFirst, veteranFirst, professional, openFile, foreigner] }
+       athleteFirst, veteranFirst, professional, openFileFirst, foreigner] }
 
 /-- From 24 April 2009 to 3 February 2010: with Decreto 283/2009. -/
 def withRegulation : Rule Local Answer :=
@@ -4081,7 +4329,7 @@ def withRegulation : Rule Local Answer :=
             [ordinary, womenScale, menScale, acquired] }
     exceptions :=
       [lateStart, shortCareer, heavyCareer, heavyLate, special2009, coopFirst, landFirst,
-       landOtherCrops, artistFirst, seniorityFirst, selfFirst, partnerFirst,
+       landOtherCrops, plasticFirst, artistFirst, seniorityFirst, selfFirst, partnerFirst,
        companyFirst, projectFirst, seaFirst, unitFirst, producerFirst, fileFirst,
        creatorFirst, officeFirst, abroadFirst, militaryFirst, interiorFirst,
        athleteFirst, veteranFirst, professional, openFile, foreigner] }
