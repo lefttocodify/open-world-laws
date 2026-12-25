@@ -88,3 +88,15 @@ case = "r485_day_before_coverage"
 statement = "(cell.standard { year := 2019, month := 4, day := 9 }).1 = \"outside-coverage\""
 reason = "The cell now starts on 13 July 1992, the first day on which the mirror holds article 32 of the Constitution of 1976. So 9 April 2019 is inside it, and that article takes the Cuban citizenship of one who acquires another."
 pull_request = 618
+
+[[superseded]]
+case = "r485_constitution_day_naturalising"
+statement = "(cell.standard { year := 2019, month := 4, day := 10 }).2.value?.map (·.naturalising.isDetermined) = some false"
+reason = "The mirror now holds the regulation of the civil registry law, Resolución 249/2015, in force from 4 January 2016 to 15 September 2026. Its article 138 has every foreign national who asks for Cuban citizenship declare that they give up the one they have. So the answer is determined, and is that they must."
+pull_request = 660
+
+[[superseded]]
+case = "r485_june_2020_naturalising"
+statement = "(cell.standard { year := 2020, month := 6, day := 1 }).2.value?.map (·.naturalising.isDetermined) = some false"
+reason = "The mirror now holds the regulation of the civil registry law, Resolución 249/2015, in force from 4 January 2016 to 15 September 2026. Its article 138 has every foreign national who asks for Cuban citizenship declare that they give up the one they have. So the answer is determined, and is that they must."
+pull_request = 660

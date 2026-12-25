@@ -1,6 +1,7 @@
 # Cuba's dual citizenship cell. Constitution of 1976, articles 30 and 32, from the first day on which
-# the mirror holds it; Decreto 358 of 1944, articles 8 and 33; Constitution of 2019, articles 35, 36
-# and 38; and Ley 172/2024, articles 14, 17, 36, 38, 52 and 55.
+# the mirror holds it; Decreto 358 of 1944, articles 8 and 33; Ley 51 of 1985, seventh special
+# provision; Resolución 249/2015, article 138; Constitution of 2019, articles 35, 36 and 38; and Ley
+# 172/2024, articles 14, 17, 36, 38, 52 and 55.
 schema = "cell-toml/1"
 id = "CU:civic.citizenship.dual"
 topic = "civic.citizenship.dual"

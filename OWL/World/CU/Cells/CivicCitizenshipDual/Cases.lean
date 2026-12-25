@@ -13,6 +13,18 @@ open OWL OWL.Topics.Civic.Citizenship.Dual.V1
 /-- The first day of the cell, the first on which the mirror holds the Constitution of 1976. -/
 def start : Date := { year := 1992, month := 7, day := 13 }
 
+/-- The last day for which the regulation of the Ley 51 of 1985 is not held. -/
+def dusk : Date := { year := 2016, month := 1, day := 3 }
+
+/-- The first day of Resolución 249/2015, the regulation of the Ley 51 of 1985. -/
+def dawn : Date := { year := 2016, month := 1, day := 4 }
+
+/-- The last day of the Ley 51 of 1985 and of Resolución 249/2015. -/
+def expiry : Date := { year := 2026, month := 9, day := 15 }
+
+/-- The first day of the Ley 180 of 2025. -/
+def renewal : Date := { year := 2026, month := 9, day := 16 }
+
 /-- The last day of the Constitution of 1976. -/
 def last : Date := { year := 2019, month := 4, day := 9 }
 
@@ -35,7 +47,7 @@ theorem citizen_loses_under_the_constitution_of_1976 :
     (cell.standard start).2 =
       .determined
         { acquiring := .determined .loses [c32]
-          naturalising := .undetermined [renouncing]
+          naturalising := .undetermined [asked, renouncing]
           fromBirth := .undetermined [admitted] }
         [c32] ∧
     (cell.standard last).1 = "lost-under-the-constitution-of-1976" ∧
@@ -72,12 +84,37 @@ theorem both_from_birth_are_kept :
       some (.determined true [losses, deprivations, keeping, several]) := by
   and_intros <;> rfl
 
-/-- Until 31 October 2026 what naturalisation asked of a resident waits for the Ley 51 of 1985. -/
-theorem naturalising_waits_for_the_registry_law :
-    ((cell.standard opening).2.map (·.naturalising)).value? =
-      some (.undetermined [renouncing]) ∧
-    ((cell.standard eve).2.map (·.naturalising)).value? =
-      some (.undetermined [renouncing]) := by
+/-- From 4 January 2016 to 15 September 2026 every foreign national who is naturalised declares that
+they give up the other citizenship, under both Constitutions. -/
+theorem naturalised_renounce_from_4_january_2016 :
+    ((cell.standard dusk).2.map (·.naturalising)).value? =
+      some (.undetermined [asked, renouncing]) ∧
+    (cell.standard dawn).1 = "lost-under-the-constitution-of-1976" ∧
+    (cell.standard dawn).2 =
+      .determined
+        { acquiring := .determined .loses [c32]
+          naturalising := .determined true [s7, g138]
+          fromBirth := .undetermined [admitted] }
+        [c32, s7, g138] ∧
+    ((cell.standard last).2.map (·.naturalising)).value? = some (.determined true [s7, g138]) ∧
+    (cell.standard opening).1 = "kept-by-the-constitution" ∧
+    (cell.standard opening).2 =
+      .determined
+        { acquiring := .determined .keeps [c36]
+          naturalising := .determined true [c35, s7, g138]
+          fromBirth := .undetermined [causes] }
+        [c36, c35, s7, g138] ∧
+    ((cell.standard expiry).2.map (·.naturalising)).value? =
+      some (.determined true [c35, s7, g138]) := by
+  and_intros <;> rfl
+
+/-- From 16 September to 31 October 2026, once that rule is repealed, what a resident declared is a
+gap. -/
+theorem naturalising_after_the_registry_law :
+    (cell.standard renewal).1 = "kept-by-the-constitution" ∧
+    ((cell.standard renewal).2.map (·.acquiring)).value? = some (.determined .keeps [c36]) ∧
+    ((cell.standard renewal).2.map (·.naturalising)).value? = some (.undetermined [intent]) ∧
+    ((cell.standard eve).2.map (·.naturalising)).value? = some (.undetermined [intent]) := by
   and_intros <;> rfl
 
 /-- Until 31 October 2026 another citizenship held from birth is left to a person. -/
@@ -86,8 +123,9 @@ theorem from_birth_is_left_to_a_person :
     ((cell.standard eve).2.map (·.fromBirth)).value? = some (.undetermined [causes]) := by
   and_intros <;> rfl
 
-/-- The husband or wife of a Cuban had to give up the other citizenship first, under both
-Constitutions, and need not from 1 November 2026. -/
+/-- The husband or wife of a Cuban had to give up the other citizenship first by the decree, on the
+days on which no rule for everyone settles it. Between them the rule for everyone gives the same
+answer, and from 1 November 2026 they need not. -/
 theorem spouse_had_to_renounce :
     (cell.fire start { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
     (cell.fire start { standing := .spouse }).2 =
@@ -96,9 +134,11 @@ theorem spouse_had_to_renounce :
           naturalising := .determined true [r8b]
           fromBirth := .undetermined [admitted] }
         [c32, r8b] ∧
-    (cell.fire last { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
-    (cell.fire opening { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
-    (cell.fire opening { standing := .spouse }).2 =
+    (cell.fire dusk { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
+    (cell.fire dawn { standing := .spouse }).2 = (cell.standard dawn).2 ∧
+    (cell.fire expiry { standing := .spouse }).2 = (cell.standard expiry).2 ∧
+    (cell.fire renewal { standing := .spouse }).1 = "spouse-of-a-cuban" ∧
+    (cell.fire renewal { standing := .spouse }).2 =
       .determined
         { acquiring := .determined .keeps [c36]
           naturalising := .determined true [c35, r8b]
@@ -110,41 +150,57 @@ theorem spouse_had_to_renounce :
       some (.determined false [requirements, formalities]) := by
   and_intros <;> rfl
 
-/-- Until 31 October 2026 what was asked of the child of a naturalised parent waits for two texts.
--/
+/-- The child of a naturalised parent gives up the other citizenship from 4 January 2016 to 15
+September 2026, like everyone. Before and after, what was asked of them waits for texts. -/
 theorem child_of_a_naturalised_parent :
     (cell.fire start { standing := .child }).1 = "child-of-a-naturalised-parent" ∧
     (cell.fire start { standing := .child }).2 =
       .determined
         { acquiring := .determined .loses [c32]
-          naturalising := .undetermined [childhood, renouncing]
+          naturalising := .undetermined [childhood, asked, renouncing]
           fromBirth := .undetermined [admitted] }
         [c32, r8g] ∧
-    (cell.fire eve { standing := .child }).1 = "child-of-a-naturalised-parent" ∧
+    (cell.fire dawn { standing := .child }).2 = (cell.standard dawn).2 ∧
+    (cell.fire expiry { standing := .child }).2 = (cell.standard expiry).2 ∧
+    (cell.fire renewal { standing := .child }).1 = "child-of-a-naturalised-parent" ∧
     (cell.fire eve { standing := .child }).2 =
       .determined
         { acquiring := .determined .keeps [c36]
-          naturalising := .undetermined [childhood, renouncing]
+          naturalising := .undetermined [childhood, intent]
           fromBirth := .undetermined [causes] }
         [c36, r8g] ∧
     (cell.fire lawDay { standing := .child }).1 = "kept-by-the-citizenship-law" := by
   and_intros <;> rfl
 
 /-- Until 31 October 2026 whether a naturalised Cuban could keep the citizenship they had from birth
-is left to a person. -/
+is left to a person, in each version. -/
 theorem naturalised_citizen :
     (cell.fire start { standing := .naturalised }).1 = "naturalised-citizen" ∧
     (cell.fire start { standing := .naturalised }).2 =
       .determined
         { acquiring := .determined .loses [c32]
-          naturalising := .undetermined [renouncing]
+          naturalising := .undetermined [asked, renouncing]
           fromBirth := .undetermined [kept] }
         [c32, r33] ∧
+    (cell.fire dawn { standing := .naturalised }).1 = "naturalised-citizen" ∧
+    (cell.fire dawn { standing := .naturalised }).2 =
+      .determined
+        { acquiring := .determined .loses [c32]
+          naturalising := .determined true [s7, g138]
+          fromBirth := .undetermined [kept] }
+        [c32, s7, g138, r33] ∧
+    (cell.fire expiry { standing := .naturalised }).1 = "naturalised-citizen" ∧
+    (cell.fire expiry { standing := .naturalised }).2 =
+      .determined
+        { acquiring := .determined .keeps [c36]
+          naturalising := .determined true [c35, s7, g138]
+          fromBirth := .undetermined [kept] }
+        [c36, c35, s7, g138, r33] ∧
     (cell.fire eve { standing := .naturalised }).1 = "naturalised-citizen" ∧
     (cell.fire eve { standing := .naturalised }).2 =
       .determined
         { acquiring := .determined .keeps [c36]
-          naturalising := .undetermined [renouncing]
+          naturalising := .undetermined [intent]
           fromBirth := .undetermined [kept] }
         [c36, r33] ∧
     (cell.fire lawDay { standing := .naturalised }).1 = "kept-by-the-citizenship-law" := by
@@ -171,7 +227,7 @@ theorem law_starts_on_the_first_of_november :
 /-- A gap and an open point stand in the way until 31 October 2026, and nothing from the day
 after. -/
 theorem blockers_end_with_the_law :
-    blockersOf (cell.standard eve).2 = [renouncing, causes] ∧
+    blockersOf (cell.standard eve).2 = [intent, causes] ∧
     blockersOf (cell.standard lawDay).2 = [] := by
   and_intros <;> rfl
 

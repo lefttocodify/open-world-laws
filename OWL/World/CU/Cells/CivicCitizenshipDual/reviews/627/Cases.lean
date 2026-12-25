@@ -125,17 +125,6 @@ theorem r627_uncovered_day :
     (cell.fire r627_uncovered { standing := .ordinary }).1 = "outside-coverage" := by
   and_intros <;> rfl
 
-/-- Written after reading: whether one naturalised had to give up another is left open before 10
-April 2019. -/
-theorem r627_after_nat_old :
-    r627_nat r627_first .ordinary = none ∧ r627_nat r627_oldlast .ordinary = none := by
-  and_intros <;> rfl
-
-/-- Written after reading: the same for the child of a naturalised parent. -/
-theorem r627_after_child_old :
-    r627_nat r627_first .child = none ∧ r627_nat r627_oldlast .child = none := by
-  and_intros <;> rfl
-
 /-- Written after reading: from 10 April 2019 to 31 October 2026 the choice from birth is left
 open. -/
 theorem r627_after_birth_new :
