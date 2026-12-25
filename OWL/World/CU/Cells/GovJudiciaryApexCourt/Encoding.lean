@@ -10,22 +10,22 @@ Vice-Presidents, and a commission the lay judges. The other professional judges 
 competition, which an examining board holds from 2 February 1998, and the court's President
 proposes them; the Sala de lo Militar has a joint proposal of its own. Whether a judge of a lower
 court must sit that competition too is left to a person in January 1998, before the Reglamento of
-that law settles it. Who holds it in that month waits for the regulation of the law of 1990, which
-is not in the mirror. The professional judges have no term, and the lay judges five years. From 10
-April 2019 the Constitution gives the proposal of the court's President to the President of the
+that law settles it. So is who holds it in that month, since the regulation of the law of 1990 may
+have ended with that law. The professional judges have no term, and the lay judges five years. From
+10 April 2019 the Constitution gives the proposal of the court's President to the President of the
 Republic, and has the Consejo de Estado elect all the other judges between the Assembly's sessions;
 whether the Assembly must ratify those elections is left to a person. The Ley No. 131/2019 says by
 what majorities both bodies vote, and the Ley 140/2021 replaces the law of 1997. Since then whether
-the Consejo de Gobierno may promote the removal of the court's President is left to a person. So
-is, from 1 to 18 January 2022, under which law a revocation begun before that year goes on: from
-the next day the Reglamento of the Ley 140 keeps it under the Ley No. 82. That Reglamento also adds
-the steps of a commission and of the council to a proposal to elect or to revoke a magistrate. From
-1 February 2022 the Ley No. 146/2021 has the Minister of the armed forces heard before the proposal
-of the Vice-President who heads the military courts and of the magistrates of the Sala de lo
-Militar, and has the court and the ministry set the seats of that chamber together. What part the
-ministry has in a removal is left to a person until 12 June 2022. From the next day the regulation
-of that law makes it a hearing, and leaves open whether these judges may still be revoked for a
-loss of capacity.
+the Consejo de Gobierno may promote the removal of the court's President is left to a person. So is,
+from 1 to 18 January 2022, under which law a revocation begun before that year goes on: from the
+next day the Reglamento of the Ley 140 keeps it under the Ley No. 82. That Reglamento also adds the
+steps of a commission and of the council to a proposal to elect or to revoke a magistrate. From 1
+February 2022 the Ley No. 146/2021 has the Minister of the armed forces heard before the proposal of
+the Vice-President who heads the military courts and of the magistrates of the Sala de lo Militar,
+and has the court and the ministry set the seats of that chamber together. What part the ministry
+has in a removal is left to a person until 12 June 2022. From the next day the regulation of that
+law makes it a hearing, and leaves open whether these judges may still be revoked for a loss of
+capacity.
 -/
 
 namespace OWL.World.CU.Cells.GovJudiciaryApexCourt
@@ -322,6 +322,19 @@ def s47rest : Cite :=
     quote := "Las vacantes que ocurran dentro del término del mandato, así como la creación de \
       nuevos cargos de jueces, son cubiertas sólo por el término que reste del período \
       del mandato." }
+
+/-- Ley No. 82/1997, fifth final provision: what it repeals beside the Ley No. 70. -/
+def l5repeals : Cite :=
+  { source := "CU", provision := "go-1997-ex8-ley-82/disposicion-final-quinta"
+    version := "1998-01-01", language := "es"
+    quote := "así como cuantas disposiciones se opongan a lo establecido en la presente Ley" }
+
+/-- Reglamento of the Ley No. 70, Acuerdo No. 5/1991, article 96: who held the competition. -/
+def y96 : Cite :=
+  { source := "CU", provision := "go-1991-ex2-reglamento-p7/articulo-96"
+    version := "1991-02-22", language := "es"
+    quote := "El tribunal examinador constituirá la única autoridad competente para celebrar \
+      los ejercicios de oposición" }
 
 /-- Reglamento of the Ley No. 82, Acuerdo No. 46/1997, article 10: the Governing Council sits with
 all its members. -/
@@ -1220,15 +1233,19 @@ def remainderOf1990 : Blocker :=
   .fact "how much of the five-year mandate was left when the lay judge was elected to the vacancy \
     or to the new post, which is the whole term that article 47.2 of the Ley No. 70/1990 gives"
 
-/-- The regulation of the law before that of 1997, still in force in January 1998. -/
+/-- Whether the regulation of the law before that of 1997 still ruled in January 1998. -/
 def regulationOf1990 : Blocker :=
-  .gap "the Reglamento of the Ley No. 70 of 12 July 1990, de los Tribunales Populares, which the \
-    text mirror does not hold. The first final provision of the Acuerdo No. 46/1997 repeals it \
-    from 2 February 1998, so it may say who held the competition for the professional judges \
-    from 1 January to 1 February 1998, in what it did not oppose the Ley No. 82. The other \
-    steps are not in doubt: the Consejo de Gobierno of the court calls the competition and \
-    approves the candidacy, the court's President proposes, for the Sala de lo Militar together \
-    with the Minister of the armed forces, and the National Assembly elects"
+  .human l5repeals "se opongan a lo establecido en la presente Ley"
+    "Who held the competition for the professional judges from 1 January to 1 February 1998. \
+    Article 42.5 of the Ley No. 82 names only the council that calls it. On one reading the \
+    Reglamento of the Ley No. 70, the Acuerdo No. 5/1991, still ruled in what that law did not \
+    oppose, until the first final provision of the Acuerdo No. 46/1997 repealed it by name on 2 \
+    February 1998: an examining board held it, by article 96. On the other that regulation \
+    fell on 1 January with the law it served, and its board with it, whose members the Minister \
+    of Justice named, and no text says who held it. The other steps are not in doubt: the \
+    Consejo de Gobierno of the court calls the competition and approves the candidacy, the \
+    court's President proposes, for the Sala de lo Militar together with the Minister of the \
+    armed forces, and the National Assembly elects."
 
 /-- How a judge of the Sala de lo Militar is removed under the Ley No. 82. -/
 def militaryRemoval : Blocker :=
@@ -1643,7 +1660,7 @@ def judges1998 : Local → Route :=
                 .determined (.only [.actor (.other "Presidente del Tribunal Supremo Popular")])
                 [l42direct, l45judges, l48, l20]
               else if l.entry == .sitting then
-                .undetermined [sittingJudge, regulationOf1990]
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
@@ -1666,7 +1683,7 @@ def military1998 : Local → Route :=
         { nominate := if l.entry == .direct then
                 .determined jointly [l42direct, l45military, l48, l20]
               else if l.entry == .sitting then
-                .undetermined [sittingJudge, regulationOf1990]
+                .undetermined [sittingJudge]
               else
                 .determined .application [l42]
           appoint := if l.entry == .direct then
@@ -2963,7 +2980,7 @@ def vacancy1998 : Exception Local Answer :=
     summary := "A lay judge is elected to a vacancy, for what is left of the mandate."
     basis := [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes,
        l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
-       k75, k126]
+       k75, k126, l5repeals, y96]
     applies := fun _ l => l.lay == .vacancy && !(l.elector == .exceptional)
       && l.entry == .competition
     outcome := fun _ l =>
@@ -2971,10 +2988,10 @@ def vacancy1998 : Exception Local Answer :=
         { routes := .determined (bench1998 l)
             [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
              r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
-             k75, k126] }
+             k75, k126, l5repeals, y96] }
         [l52vacancy, l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67,
          r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
-         k75, k126] }
+         k75, k126, l5repeals, y96] }
 
 /-- A lay judge elected to a vacancy, from 2 February 1998 to 24 December 1999. -/
 def vacancyRegulated : Exception Local Answer :=
@@ -3002,7 +3019,7 @@ def heldOver1998 : Exception Local Answer :=
     basis := [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
     l49, l52, l52lay, l67causes, l67,
        r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
-       k126]
+       k126, l5repeals, y96]
     applies := fun _ l => (l.lay == .heldOver || l.lay == .heldOverVacancy)
       && !(l.elector == .exceptional)
       && l.entry == .competition
@@ -3012,11 +3029,11 @@ def heldOver1998 : Exception Local Answer :=
             [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military,
             l49, l52, l52lay, l67causes, l67,
              r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
-             k75, k126] }
+             k75, k126, l5repeals, y96] }
         [l2final, s44lay, s44military, s47, s47rest, l17, l45heads, l45judges, l45military, l49,
         l52, l52lay, l67causes, l67, r47,
          r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
-         k126] }
+         k126, l5repeals, y96] }
 
 /-- A lay judge elected under the Ley No. 70 of 1990, from 2 February 1998 to 24 December 1999. -/
 def heldOverRegulated : Exception Local Answer :=
@@ -3400,7 +3417,7 @@ def sitting1998 : Exception Local Answer :=
     basis := [l42entry, l54, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
     l45judges, l45military, l49,
        l52, l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
-       l67hears, l42, l42except, k74, k75, k126]
+       l67hears, l42, l42except, k74, k75, k126, l5repeals, y96]
     applies := fun _ l => l.entry == .sitting && !(l.elector == .exceptional)
     outcome := fun _ l =>
       .determined
@@ -3408,11 +3425,11 @@ def sitting1998 : Exception Local Answer :=
             [l42entry, l54, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
             l45judges, l45military, l49, l52,
              l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20,
-             l67hears, l42, l42except, k74, k75, k126] }
+             l67hears, l42, l42except, k74, k75, k126, l5repeals, y96] }
         [l42entry, l54, l52vacancy, l2final, s44lay, s44military, s47, s47rest, l17, l45heads,
         l45judges, l45military, l49, l52,
          l52lay, l67causes, l67, r47, r52, l12, l1special, l19approves, l19posts, l20, l67hears,
-         l42, l42except, k74, k75, k126] }
+         l42, l42except, k74, k75, k126, l5repeals, y96] }
 
 /-- A professional judge chosen without the competition, in the version of 1999. -/
 def direct1999 : Exception Local Answer :=
@@ -4067,16 +4084,16 @@ def underLaw82 : Rule Local Answer :=
         summary := "The National Assembly elects every judge, on an ordinary day."
         basis := [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
            r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
-           k126]
+           k126, l5repeals, y96]
         outcome := fun _ l =>
           .determined
             { routes := .determined (bench1998 l)
                 [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47,
                  r52, l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74,
-                 k75, k126] }
+                 k75, k126, l5repeals, y96] }
             [l17, l45heads, l45judges, l45military, l49, l52, l52lay, l67causes, l67, r47, r52,
              l12, l1special, l19approves, l19posts, l20, l67hears, l42, l42except, k74, k75,
-             k126] }
+             k126, l5repeals, y96] }
     exceptions := [direct1998, sitting1998, vacancy1998, heldOver1998, exceptional1998] }
 
 /-- From 2 February 1998 to 24 December 1999: the Ley No. 82/1997 with its Reglamento. -/

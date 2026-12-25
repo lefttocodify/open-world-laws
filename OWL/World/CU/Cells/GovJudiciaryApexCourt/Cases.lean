@@ -459,7 +459,7 @@ theorem who_proposed_on_the_first_day :
   and_intros <;> rfl
 
 /-- On its first day the Ley No. 82 has the Assembly elect every judge. For the professional
-judges who sit the competition, who holds it waits for the regulation of the law before. -/
+judges who sit the competition, who holds it is left to a person. -/
 theorem who_elected_on_the_first_day :
     stepsWith firstOf82 ordinaryDay =
       some (some
@@ -910,12 +910,10 @@ stay as they are. -/
 theorem a_judge_of_a_lower_court_in_january_1998 :
     (cell.fire firstOf82 fromLowerCourt).1 = "sitting-judge" ∧
     routesWith firstOf82 fromLowerCourt = some (some (bench1998 fromLowerCourt)) ∧
-    (judges1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge,
-      regulationOf1990] ∧
+    (judges1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
     (judges1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge,
       regulationOf1990] ∧
-    (military1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge,
-      regulationOf1990] ∧
+    (military1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
     (military1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge,
       regulationOf1990] ∧
     stepsWith firstOf82 fromLowerCourt =
