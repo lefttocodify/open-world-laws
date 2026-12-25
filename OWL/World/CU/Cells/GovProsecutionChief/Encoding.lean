@@ -3,30 +3,30 @@ import OWL.World.CU.Cells.GovProsecutionChief.Local
 /-!
 # Cuba's chief prosecutor: the encoding
 
-The service is the Fiscalía General de la República, and its head the Fiscal General. From 12 August
-1977 Book Two of the Ley No. 4 of 1977 has the National Assembly elect the Fiscal General for five
-years and revoke them at any time, on the proposal of the president of the Consejo de Estado, and
-has that council give direct instructions. The law calls that president the head of Government, and
-from 19 April 1983 the Decreto-Ley No. 67 calls the same office head of state too. The Constitution
-of 1976, held from 13 July 1992, says
-the same of the election and the instructions. The Ley No. 83 sets no term. From 1 January
-1998 the Constitution of 1976 and the Ley No. 83 of 1997 have the National Assembly elect and revoke
-the Fiscal General, on the proposal of the president of the Consejo de Estado, who is the head of
-state, and have that council give direct instructions. The Assembly's Reglamento of 1996 speaks of
-instructions of the Assembly too. The law's own Reglamento is in force from 18 December 1998. From
-10 April 2019 the Constitution of 2019 puts the service under the President of the Republic, who now
-proposes, and gives it functional independence. The Ley No. 131/2019 changes how the Assembly's
-votes are counted, and the Ley No. 136/2020 says how the President deals with the service. From 10
-May 2023 the Ley 160/2022 replaces the law of 1997 and its Reglamento, and says nothing of
-instructions from outside. Its own Reglamento, the Decreto Presidencial 679/2023, is in force from
-19 October 2023, and has the Fiscal General receive and carry out indications of the President of
-the Republic. Who gave general instructions before that day, whether the Assembly and the Consejo de
-Estado give them too, whether instructions may concern one case, and what holds during an
-exceptional situation, are left to a person. So is how long a Fiscal General serves who was elected
-for five years and was in office on 1 January 1998.
+The service is the Fiscalía General de la República, and its head the Fiscal General. From 12
+August 1977 to 9 April 2019 the Constitution of 1976 has the National Assembly elect and revoke the
+Fiscal General, and has the Consejo de Estado give direct instructions. Book Two of the Ley No. 4
+of 1977, until 31 December 1997, sets five years, and the Ley No. 83 of 1997 sets no term. Both
+have the president of the Consejo de Estado, who is the head of state, propose. Whether that
+council elects and revokes in the Assembly's place between its sessions is left to a person on all
+those days: the texts name the Assembly alone, have the council represent it between sessions, and
+the council freed one Fiscal General and named another in 2010 and in 2018. The Assembly's
+Reglamento of 1996 speaks of instructions of the Assembly too. The Reglamento of the Ley No. 83 is
+in force from 18 December 1998. From 10 April 2019 the Constitution of 2019 puts the service under
+the President of the Republic, who now proposes, gives it functional independence, and lets the
+Consejo de Estado only suspend its head. The Ley No. 131/2019 changes how the Assembly's votes are
+counted, and the Ley No. 136/2020 says how the President deals with the service. From 10 May 2023
+the Ley 160/2022 replaces the law of 1997 and its Reglamento, and says nothing of instructions from
+outside. Its own Reglamento, the Decreto Presidencial 679/2023, is in force from 19 October 2023,
+and has the Fiscal General receive and carry out indications of the President of the Republic. Who
+gave general instructions before that day, whether the Assembly and the Consejo de Estado give them
+too, whether instructions may concern one case, and what holds during an exceptional situation, are
+left to a person. So is how long a Fiscal General serves who was elected for five years and was in
+office on 1 January 1998.
 
-The mirror's ids for the Constitution of 1976 follow the numbers of 1976. Each citation of it gives
-the number printed since 1992, by which the other texts and the notes call the article.
+The mirror's ids for the Constitution of 1976 follow the numbers of 1976. A citation of its wording
+since the reform of 13 July 1992 gives the number printed since then, by which the other texts and
+the notes call the article. A citation of its first wording gives the number of 1976.
 -/
 
 namespace OWL.World.CU.Cells.GovProsecutionChief
@@ -37,36 +37,36 @@ open OWL OWL.Topics.Gov.Prosecution.Chief.V1
 of 2019, and for what. Declared with `abbrev`, so that the proofs that a branch and an answer rest
 on something see through the name to the list. -/
 abbrev termSearches1976 : List String :=
-  ["text mirror, CU at 9d1d2dd, go-1976-es2-constitucion-p3 and go-1997-ex8-ley-83, every \
+  ["text mirror, CU at 1ab9e64, go-1976-es2-constitucion-p3 and go-1997-ex8-ley-83, every \
     provision, read in full: término, período, mandato, años, edad, sin sujeción, reelección, \
     jubilación",
-   "text mirror, CU at 9d1d2dd, go-1998-o63-acuerdo-p1045, go-1996-o48-reglamento-p758 and \
+   "text mirror, CU at 1ab9e64, go-1998-o63-acuerdo-p1045, go-1996-o48-reglamento-p758 and \
     go-1999-ex4-decreto-ley-196, every provision: término, período, mandato, años, edad, sin \
     sujeción, reelección, jubilación, each for one on the office of the Fiscal General"]
 
 /-- The same, from the Constitution of 2019 to the Ley 160/2022. -/
 abbrev termSearches : List String :=
-  ["text mirror, CU at 9d1d2dd, go-1997-ex8-ley-83, every provision, read in full: término, \
+  ["text mirror, CU at 1ab9e64, go-1997-ex8-ley-83, every provision, read in full: término, \
     período, mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 9d1d2dd, go-1998-o63-acuerdo-p1045, every provision: término, período, \
+   "text mirror, CU at 1ab9e64, go-1998-o63-acuerdo-p1045, every provision: término, período, \
     mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 9d1d2dd, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+   "text mirror, CU at 1ab9e64, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
     provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
     consecutivos, each for one that names the Fiscal General"]
 
 /-- The same, from the Ley 160/2022 to its Reglamento. -/
 abbrev termSearches2023 : List String :=
-  ["text mirror, CU at 9d1d2dd, goc-2023-56-o5, every provision, read in full: término, período, \
+  ["text mirror, CU at 1ab9e64, goc-2023-56-o5, every provision, read in full: término, período, \
     mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 9d1d2dd, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+   "text mirror, CU at 1ab9e64, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
     provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
     consecutivos, each for one that names the Fiscal General"]
 
 /-- The same, since the Reglamento of the Ley 160/2022. -/
 abbrev termSearches679 : List String :=
-  ["text mirror, CU at 9d1d2dd, goc-2023-56-o5 and goc-2023-871-o100, every provision, read in \
+  ["text mirror, CU at 1ab9e64, goc-2023-56-o5 and goc-2023-871-o100, every provision, read in \
     full: término, período, mandato, años, edad, sin sujeción, reelección, jubilación",
-   "text mirror, CU at 9d1d2dd, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
+   "text mirror, CU at 1ab9e64, goc-2019-406-ex5, goc-2020-49-ex6 and goc-2020-933-o89, every \
     provision: por un período, por un término, mandato, sin sujeción, reelección, períodos \
     consecutivos, each for one that names the Fiscal General"]
 
@@ -114,13 +114,80 @@ def a126 : Cite :=
       puede ser revocado en todo tiempo por la Asamblea Nacional del Poder Popular, a \
       propuesta del Presidente del Consejo de Estado y Jefe de Gobierno." }
 
-/-- Decreto-Ley No. 67/1983, article 7: the president of the Consejo de Estado is the head of state.
--/
-def d7 : Cite :=
-  { source := "CU", provision := "go-1983-ex9-decreto-ley-67/articulo-7"
-    version := "1983-04-19", language := "es"
-    quote := "La Asamblea Nacional del Poder Popular elige al Presidente del Consejo de Estado; \
-      que es Jefe de Estado y Jefe de Gobierno." }
+/-- Constitution of 1976, article 72, until the reform of 1992: the president of the Consejo de
+Estado is the head of state. -/
+def k72 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1976-12-03", language := "es"
+    quote := "El Presidente del Consejo de Estado es jefe de Estado y jefe de Gobierno." }
+
+/-- The same article: the council answers to the Assembly and gives account of all it does. -/
+def k72account : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1976-12-03", language := "es"
+    quote := "El Consejo de Estado es responsable ante la Asamblea Nacional del Poder Popular y \
+      le rinde cuenta de todas sus actividades." }
+
+/-- Constitution of 1976, article 73 n), until the reform of 1992: the Assembly elects the Fiscal
+General. -/
+def k73 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-73"
+    version := "1976-12-03", language := "es"
+    quote := "n) elegir al Fiscal General y a los Vicefiscales generales de la República;" }
+
+/-- The same article, o): the Assembly revokes those it elected. -/
+def k73revoke : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-73"
+    version := "1976-12-03", language := "es"
+    quote := "o) revocar la elección o designación de las personas elegidas o designadas por \
+      ella;" }
+
+/-- Constitution of 1976, article 74, until the reform of 1992: the majority of the Assembly. -/
+def k74 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-74"
+    version := "1976-12-03", language := "es"
+    quote := "Las leyes y acuerdos de la Asamblea Nacional del Poder Popular, salvo cuando se \
+      refieran a la reforma de la Constitución, se adoptan por mayoría simple de votos." }
+
+/-- Constitution of 1976, article 77, until the reform of 1992: the quorum of the Assembly. -/
+def k77 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-77"
+    version := "1976-12-03", language := "es"
+    quote := "Para que la Asamblea Nacional del Poder Popular pueda celebrar sesión se requiere \
+      la presencia de más de la mitad del número total de los diputados que la integran." }
+
+/-- Constitution of 1976, article 87, until the reform of 1992: the Consejo de Estado represents
+the Assembly between its sessions. -/
+def k87 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-87"
+    version := "1976-12-03", language := "es"
+    quote := "El Consejo de Estado es el órgano de la Asamblea Nacional del Poder Popular que la \
+      representa entre uno y otro período de sesiones, ejecuta los acuerdos de ésta y cumple las \
+      demás funciones que la Constitución le atribuye." }
+
+/-- Constitution of 1976, article 88 i), until the reform of 1992: the Consejo de Estado instructs
+the Fiscalía. -/
+def k88 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-88"
+    version := "1976-12-03", language := "es"
+    quote := "i) impartir instrucciones a la Fiscalía General de la República;" }
+
+/-- Constitution of 1976, article 131, until the reform of 1992: to whom the Fiscalía is
+subordinate, and who instructs its head. -/
+def k131 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-131"
+    version := "1976-12-03", language := "es"
+    quote := "El Fiscal General de la República recibe instrucciones directas del Consejo de \
+      Estado." }
+
+/-- Constitution of 1976, article 132, until the reform of 1992: the Assembly elects and revokes
+the Fiscal General, and the law sets the term. -/
+def k132 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-132"
+    version := "1976-12-03", language := "es"
+    quote := "El Fiscal General de la República y los vicefiscales generales son elegidos y \
+      pueden ser revocados por la Asamblea Nacional del Poder Popular. La ley fija el término de \
+      la elección." }
 
 /-- Constitution of 1976, article 74 of the print since 1992: the president of the Consejo de Estado
 is the head of state. -/
@@ -167,6 +234,23 @@ def e90 : Cite :=
     version := "1992-07-13", language := "es"
     quote := "impartir instrucciones a la Fiscalía General de la República" }
 
+/-- Constitution of 1976, article 89 of the print since 1992, `articulo-87` in the mirror: the
+Consejo de Estado represents the Assembly between its sessions. -/
+def e89 : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-87"
+    version := "1992-07-13", language := "es"
+    quote := "El Consejo de Estado es el órgano de la Asamblea Nacional del Poder Popular que la \
+      representa entre uno y otro período de sesiones, ejecuta los acuerdos de ésta y cumple las \
+      demás funciones que la Constitución le atribuye." }
+
+/-- Constitution of 1976, article 74 of the print since 1992, `articulo-72` in the mirror: the
+council answers to the Assembly and gives account of all it does. -/
+def e74account : Cite :=
+  { source := "CU", provision := "go-1976-es2-constitucion-p3/articulo-72"
+    version := "1992-07-13", language := "es"
+    quote := "El Consejo de Estado es responsable ante la Asamblea Nacional del Poder Popular y \
+      le rinde cuenta de todas sus actividades." }
+
 /-- Constitution of 1976, article 101 of the print since 1992: the Consejo de Defensa Nacional
 directs the country in a war or an emergency. -/
 def e101 : Cite :=
@@ -206,6 +290,13 @@ def r52 : Cite :=
     version := "1996-12-27", language := "es"
     quote := "las leyes y acuerdos de la Asamblea Nacional del Poder Popular, salvo cuando se \
       refieren a la reforma de la Constitución, se adoptan por mayoría simple de votos" }
+
+/-- Reglamento of the National Assembly of 1996, article 97: the Consejo de Estado reports its
+agreements at each session. -/
+def r97 : Cite :=
+  { source := "CU", provision := "go-1996-o48-reglamento-p758/articulo-97"
+    version := "1996-12-27", language := "es"
+    quote := "en cada período de sesiones dará cuenta de los decretos-leyes y acuerdos adoptados" }
 
 /-- Reglamento of the National Assembly of 1996, article 100: the Fiscalía accounts for the
 agreements or instructions given to it. -/
@@ -609,23 +700,135 @@ def reglamento1978 : Blocker :=
     the Fiscal General, in general or in a particular case, and which the text mirror does \
     not hold"
 
-/-- The Constitution of 1976 before the reform of 1992, on instructions. -/
-def constitution1977 : Blocker :=
-  .gap "the Constitution of 24 February 1976 as it stood before the reform of 13 July 1992, so \
-    far as it was in force from 12 August 1977 to 12 July 1992: whether it has anyone \
-    instruct the Fiscal General beside the Consejo de Estado, which article 108 of the Ley \
-    No. 4 of 1977 names, and whether in a particular case, and which the text mirror does \
-    not hold"
+/-- Whether the Consejo de Estado elects between the Assembly's sessions, until the reform of 1992.
+-/
+def councilElects1977 : Blocker :=
+  .human k87 "la representa entre uno y otro período de sesiones"
+    "Whether the Consejo de Estado could elect the Fiscal General between two sessions of the \
+    National Assembly. On one reading only the Assembly elects: articles 73 n) and 132 of the \
+    Constitution of 1976, by the numbers it then had, and article 119 of the Ley No. 4 of 1977 \
+    name it alone, and article 88 of that Constitution, which lists the powers of the council, \
+    has it replace ministers between sessions and names no election of a prosecutor. On the other \
+    the council elects in its place: article 87 has it represent the Assembly between sessions, \
+    and article 88 q) adds the powers that the Constitution and the laws give it or that the \
+    Assembly entrusts to it. It acted so on this office in 2010 and 2018, under the same words. \
+    No agreement of it on this office or its deputies was found for the days before 13 July 1992. \
+    That the president of the council proposes is not in doubt."
 
-/-- The same Constitution and the Assembly's rules, on the vote that revokes. -/
-def majority1977 : Blocker :=
-  .gap "the Constitution of 24 February 1976 as it stood before the reform of 13 July 1992, so \
-    far as it was in force from 12 August 1977 to 12 July 1992, and the Reglamento of the \
-    National Assembly of 5 August 1982 and any before it, so far as each was in force on \
-    those days: by what majority and with what quorum the Assembly revokes the Fiscal \
-    General, which article 126 of the Ley No. 4 of 1977 has it do at any time, on the \
-    proposal of the president of the Consejo de Estado and head of Government, and which the \
-    text mirror does not hold"
+/-- The same, from the reform of 1992 to the Ley No. 83. -/
+def councilElects1992 : Blocker :=
+  .human e89 "la representa entre uno y otro período de sesiones"
+    "Whether the Consejo de Estado could elect the Fiscal General between two sessions of the \
+    National Assembly. On one reading only the Assembly elects: articles 75 n) and 129 of the \
+    Constitution of 1976 and article 119 of the Ley No. 4 of 1977 name it alone, and article 90 \
+    of that Constitution, which lists the powers of the council, has it replace ministers between \
+    sessions and names no election of a prosecutor. On the other the council elects in its place: \
+    article 89 has it represent the Assembly between sessions, and article 90 q) adds the powers \
+    that the Constitution and the laws give it or that the Assembly entrusts to it. It acted so \
+    on this office in 2010 and 2018, under the same words. For the days before 1998 only its \
+    agreements on Vice Fiscales Generales, of 1995 and 1997, point the same way. That the \
+    president of the council proposes is not in doubt."
+
+/-- The same, from the Ley No. 83 to the Constitution of 2019. -/
+def councilElects : Blocker :=
+  .human e89 "la representa entre uno y otro período de sesiones"
+    "Whether the Consejo de Estado could elect the Fiscal General between two sessions of the \
+    National Assembly. On one reading only the Assembly elects: articles 75 n) and 129 of the \
+    Constitution of 1976 and article 29.1 of the Ley No. 83 name it alone, article 90 of that \
+    Constitution, which lists the powers of the council, has it replace ministers between \
+    sessions and names no election of a prosecutor, and article 39.1 of that law has the council \
+    act for the Assembly on a resignation alone. On the other the council elects in its place: \
+    article 89 has it represent the Assembly between sessions, and article 90 q) adds the powers \
+    that the Constitution and the laws give it or that the Assembly entrusts to it. It acted so: \
+    by agreements of 22 March 2010 and 14 July 2018, on the proposal of its president, it named a \
+    Fiscal General. They invoke the powers conferred on it and name no article. For the years \
+    before 2010 only its agreements on Vice Fiscales Generales point the same way. That the \
+    president of the council proposes is not in doubt."
+
+/-- Whether the Assembly had to approve what the council elected, until the reform of 1992. -/
+def councilReports1977 : Blocker :=
+  .human k72account "le rinde cuenta de todas sus actividades"
+    "Whether the National Assembly had to approve afterwards the election of the Fiscal General \
+    by the Consejo de Estado, if that council could elect. On one reading an account is enough: \
+    article 72 of the Constitution of 1976, by the number it then had, has the council give the \
+    Assembly account of all it does, and no text held asks for a ratification. On the other the \
+    council only acts for the Assembly until it meets, and the election, which articles 73 n) and \
+    132 give to the Assembly, needs its approval to stand."
+
+/-- The same, from the reform of 1992 to the Assembly's Reglamento of 1996. -/
+def councilReports1992 : Blocker :=
+  .human e74account "le rinde cuenta de todas sus actividades"
+    "Whether the National Assembly had to approve afterwards the election of the Fiscal General \
+    by the Consejo de Estado, if that council could elect. On one reading an account is enough: \
+    article 74 of the Constitution of 1976 has the council give the Assembly account of all it \
+    does, and no text held asks for a ratification. On the other the council only acts for the \
+    Assembly until it meets, and the election, which articles 75 n) and 129 give to the Assembly, \
+    needs its approval to stand."
+
+/-- The same, from that Reglamento to the Constitution of 2019. -/
+def councilReports : Blocker :=
+  .human r97 "dará cuenta de los decretos-leyes y acuerdos adoptados"
+    "Whether the National Assembly had to approve afterwards the election of the Fiscal General \
+    by the Consejo de Estado, if that council could elect. On one reading a report is enough: \
+    article 97 of the Reglamento of the Assembly of 1996 has the council report the agreements it \
+    adopted at each session, and no text asks for a ratification. On the other the council only \
+    acts for the Assembly until it meets, and the election, which articles 75 n) and 129 of the \
+    Constitution of 1976 give to the Assembly, needs its approval to stand."
+
+/-- The Assembly's rules before those of 1996, on what the council elected. -/
+def reportRules : Blocker :=
+  .gap "the Reglamento of the National Assembly of 5 August 1982 and its agreement III-60 of 22 \
+    December 1988, which the final provision of the Reglamento of 1996 repeals, and any \
+    Reglamento before them, so far as each was in force from 12 August 1977 to 26 December 1996: \
+    whether the Assembly approved what the Consejo de Estado did between its sessions or only \
+    heard its account, and which the text mirror does not hold"
+
+/-- Whether the Consejo de Estado revokes between the Assembly's sessions, until the reform of
+1992. -/
+def councilRevokes1977 : Blocker :=
+  .human k132 "pueden ser revocados por la Asamblea Nacional del Poder Popular"
+    "Whether the Consejo de Estado could revoke the Fiscal General between two sessions of the \
+    National Assembly. On one reading the Assembly alone revokes: this article and article 73 o) \
+    of the Constitution of 1976, by the numbers it then had, and article 126 of the Ley No. 4 of \
+    1977 name it alone, and article 88 of that Constitution, which lists the powers of the \
+    council, names no revocation of a prosecutor. On the other the council revokes in its place: \
+    article 87 has it represent the Assembly between sessions, and article 88 q) adds the powers \
+    that the Constitution and the laws give it or that the Assembly entrusts to it. It freed the \
+    holders of this office in 2010 and 2018, under the same words. The Assembly's own power is \
+    not in doubt: it may revoke at any time, on the proposal of the president of the council, by \
+    more than half of the votes cast, with more than half of its members present."
+
+/-- The same, from the reform of 1992 to the Ley No. 83. -/
+def councilRevokes1992 : Blocker :=
+  .human e129 "pueden ser revocados por la Asamblea Nacional del Poder Popular"
+    "Whether the Consejo de Estado could revoke the Fiscal General between two sessions of the \
+    National Assembly. On one reading the Assembly alone revokes: this article, number 129 in the \
+    print since 1992, article 75 o) of the Constitution of 1976 and article 126 of the Ley No. 4 \
+    of 1977 name it alone, and article 90 of that Constitution, which lists the powers of the \
+    council, names no revocation of a prosecutor. On the other the council revokes in its place: \
+    article 89 has it represent the Assembly between sessions, and article 90 q) adds the powers \
+    that the Constitution and the laws give it or that the Assembly entrusts to it. It freed a \
+    Vice Fiscal General in 1995, and the holders of this office in 2010 and 2018, under the same \
+    words. The Assembly's own power is not in doubt: it may revoke at any time, on the proposal \
+    of the president of the council, by more than half of the votes cast, with more than half of \
+    its members present."
+
+/-- The same, from the Ley No. 83 to the Constitution of 2019. -/
+def councilRevokes : Blocker :=
+  .human e129 "pueden ser revocados por la Asamblea Nacional del Poder Popular"
+    "Whether the Consejo de Estado could revoke the Fiscal General between two sessions of the \
+    National Assembly. On one reading the Assembly alone revokes: this article, number 129 in the \
+    print since 1992, article 75 o) of the Constitution of 1976 and article 35 of the Ley No. 83 \
+    name it alone, article 90 of that Constitution, which lists the powers of the council, names \
+    no revocation of a prosecutor, and article 39.1 of that law has the council act for the \
+    Assembly on a resignation alone. On the other the council revokes in its place: article 89 \
+    has it represent the Assembly between sessions, and article 90 q) adds the powers that the \
+    Constitution and the laws give it or that the Assembly entrusts to it. It freed the holder of \
+    this office by agreements of 22 March 2010, for health reasons, and 14 July 2018, on the \
+    proposal of its president. They name no article, and do not say that the holder had resigned \
+    or was revoked. The Assembly's own power is not in doubt: it may revoke at any time, on the \
+    proposal of the president of the council, by more than half of the votes cast, with more than \
+    half of its members present."
 
 /-- The Assembly's rules before those of 1996, on instructions. -/
 def assemblyRules : Blocker :=
@@ -648,14 +851,17 @@ def keptTerm : Blocker :=
     as one elected under the Ley No. 83: article 34 lists how prosecutors leave office, and the \
     end of a term is not among the causes."
 
-/-- Whether the instructions of the Ley No. 4 reach a particular case, before the reform of 1992. -/
+/-- Whether the instructions of the Consejo de Estado reach a particular case, before the reform of
+1992. -/
 def singleCase1977 : Blocker :=
-  .human a108 "instrucciones directas y de obligatorio cumplimiento del Consejo de Estado"
-    "Whether the instructions that the Fiscal General receives from the Consejo de Estado may \
-    concern a particular case. On one reading they may: article 108 of the Ley No. 4 of 1977 \
-    calls them direct and of obligatory fulfilment, and sets no limit to what they are about. On \
-    the other the words settle only who instructs and that the instructions bind, and do not say \
-    that a prosecution may be ordered or stopped."
+  .human k88 "impartir instrucciones a la Fiscalía General de la República"
+    "Whether the direct instructions that the Fiscal General receives from the Consejo de Estado \
+    may concern a particular case. On one reading they may: article 88 i) of the Constitution of \
+    1976, by the number it then had, has that council give the Fiscalía instructions with no \
+    limit, just after article 88 h) has it give the courts instructions of a general character, \
+    and article 108 of the Ley No. 4 of 1977 calls them of obligatory fulfilment and sets no \
+    limit either. On the other the words settle only who instructs and that the instructions \
+    bind, and do not say that a prosecution may be ordered or stopped."
 
 /-- The same, from the reform of 1992 to the Ley No. 83. -/
 def singleCase1992 : Blocker :=
@@ -974,11 +1180,12 @@ def situation679 : Blocker :=
 /-- The rules for a war or an emergency before the reform of 1992, which the mirror does not hold.
 -/
 def specialRules1977 : Blocker :=
-  .gap "the Constitution of 24 February 1976 as it stood before the reform of 13 July 1992, so \
-    far as it was in force from 12 August 1977 to 12 July 1992, and any law on a war or an \
-    emergency in force on those days: whether they say who proposes, elects, removes and \
-    instructs the Fiscal General during such a situation, on which the Ley No. 4 of 1977 \
-    says nothing, and which the text mirror does not hold"
+  .gap "any law on a war, a general mobilisation or an emergency in force from 12 August 1977 to \
+    12 July 1992, among them the Leyes No. 1255 of 1973 and No. 1316 and No. 1317 of 1976, which \
+    the second final provision of the Ley No. 75 of 1994 repeals: whether it says who proposes, \
+    elects, removes and instructs the Fiscal General during such a situation, on which the \
+    Constitution of 1976 as it then stood and the Ley No. 4 of 1977 say nothing, and which the \
+    text mirror does not hold"
 
 /-- The law on such situations before the Ley No. 75, which the mirror does not hold. -/
 def specialRules1992 : Blocker :=
@@ -1029,68 +1236,90 @@ def assemblyVoteSince2020 : Step := .vote .legislature [halfOfValid] [halfOfMemb
 the President of the Republic. -/
 def presidentMoves : Step := .initiative [.actor .headOfState]
 
+/-- Five years from the election, by the law that the Constitution of 1976 left it to until 1992. -/
+def fiveYears1977 : Outcome Tenure :=
+  .determined { term := some { count := 5, unit := .year } } [k132, a120]
+
 /-- Five years from the election. -/
 def fiveYears : Outcome Tenure :=
   .determined { term := some { count := 5, unit := .year } } [a120]
 
-/-- The Fiscal General under the Ley No. 4, before the Decreto-Ley No. 67. The law calls the
-president of the Consejo de Estado the head of Government. -/
-def elected1977 : Appointment :=
-  { nominate := .determined (.only [.actor .headOfGovernment]) [a119]
-    appoint := .determined [.elect .legislature] [a119]
-    confirm := .determined [] [a119]
-    term := fiveYears
-    remove := .undetermined [majority1977] }
+/-- Whether the Consejo de Estado elected the holder, between two sessions of the Assembly. -/
+def councilChose : Local → Bool := fun l =>
+  l.holder == .byCouncil || l.holder == .keptByCouncil
 
-/-- The Fiscal General under the Ley No. 4, from the Decreto-Ley No. 67 to the reform of 13 July
-1992, by the day of the election. That decree-law calls the president of the Consejo de Estado head
-of state too. -/
-def elected1983 : Local → Appointment := fun l =>
-  { nominate :=
-      if l.holder == .keptBefore1983 then .determined (.only [.actor .headOfGovernment]) [a119]
-      else .determined (.only [.actor .headOfState]) [a119, d7]
-    appoint := .determined [.elect .legislature] [a119]
-    confirm := .determined [] [a119]
-    term := fiveYears
-    remove := .undetermined [majority1977] }
+/-- Whether the holder was in office on 1 January 1998, under the Ley No. 4. -/
+def keptOn : Local → Bool := fun l =>
+  l.holder == .keptSince1992 || l.holder == .keptBefore1992 || l.holder == .keptByCouncil
 
-/-- The Fiscal General under the Ley No. 4 and the Constitution of 1976, by the day of the election:
-that Constitution is held from 13 July 1992. -/
+/-- The Fiscal General under the Ley No. 4 and the Constitution of 1976 as first made, by who
+elected. -/
+def elected1977 : Local → Appointment := fun l =>
+  { nominate := .determined (.only [.actor .headOfState]) [a119, k72]
+    appoint :=
+      if councilChose l then .undetermined [councilElects1977]
+      else .determined [.elect .legislature] [k73, k132, a119]
+    confirm :=
+      if councilChose l then .undetermined [councilReports1977, reportRules]
+      else .determined [] [k132, a119]
+    term := fiveYears1977
+    remove := .undetermined [councilRevokes1977] }
+
+/-- The Fiscal General under the Ley No. 4 and the Constitution as reformed in 1992, by the day of
+the election and who elected. -/
 def elected1992 : Local → Appointment := fun l =>
   { nominate :=
-      if l.holder == .keptBefore1983 then .determined (.only [.actor .headOfGovernment]) [a119]
-      else if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, d7]
+      if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, k72]
       else .determined (.only [.actor .headOfState]) [a119, e74]
     appoint :=
-      if l.holder == .keptBefore1983 || l.holder == .keptBefore1992 then
-        .determined [.elect .legislature] [a119]
+      if councilChose l then .undetermined [councilElects1992]
+      else if l.holder == .keptBefore1992 then .determined [.elect .legislature] [k73, k132, a119]
       else .determined [.elect .legislature] [e75, e129, a119]
     confirm :=
-      if l.holder == .keptBefore1983 || l.holder == .keptBefore1992 then .determined [] [a119]
+      if councilChose l then .undetermined [councilReports1992, reportRules]
+      else if l.holder == .keptBefore1992 then .determined [] [k132, a119]
       else .determined [] [e129, a119]
     term := fiveYears
-    remove := .determined [.atWill [presidentMoves, assemblyVote]]
-      [a126, e129, e75revoke, e74, e76, e79] }
+    remove := .undetermined [councilRevokes1992] }
+
+/-- The same, since the Assembly's Reglamento of 1996. -/
+def elected1996 : Local → Appointment := fun l =>
+  { nominate :=
+      if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, k72]
+      else .determined (.only [.actor .headOfState]) [a119, e74]
+    appoint :=
+      if councilChose l then .undetermined [councilElects1992]
+      else if l.holder == .keptBefore1992 then .determined [.elect .legislature] [k73, k132, a119]
+      else .determined [.elect .legislature] [e75, e129, a119]
+    confirm :=
+      if councilChose l then .undetermined [councilReports]
+      else if l.holder == .keptBefore1992 then .determined [] [k132, a119]
+      else .determined [] [e129, a119]
+    term := fiveYears
+    remove := .undetermined [councilRevokes1992] }
 
 /-- How long the holder serves until the Constitution of 2019: no term for one elected under the
 Ley No. 83, and a point for a person for one who was in office on its first day. -/
 def term1998 : Local → Outcome Tenure := fun l =>
-  if l.holder == .elected then .noRule termSearches1976 [e129, l34]
-  else .undetermined [keptTerm]
+  if keptOn l then .undetermined [keptTerm]
+  else .noRule termSearches1976 [e129, l34]
 
 /-- The same, from the Constitution of 2019 to the Ley 160/2022. -/
 def term2019 : Local → Outcome Tenure := fun l =>
-  if l.holder == .elected then .noRule termSearches [l34]
-  else .undetermined [keptTerm]
+  if keptOn l then .undetermined [keptTerm]
+  else .noRule termSearches [l34]
 
-/-- The Fiscal General elected by the Assembly, under the Ley No. 83 alone. -/
-def elected1998 : Appointment :=
+/-- The Fiscal General elected under the Ley No. 83, by who elected. -/
+def elected1998 : Local → Appointment := fun l =>
   { nominate := .determined (.only [.actor .headOfState]) [l29, e74]
-    appoint := .determined [.elect .legislature] [e75, e129, l29]
-    confirm := .determined [] [e129, l29]
+    appoint :=
+      if councilChose l then .undetermined [councilElects]
+      else .determined [.elect .legislature] [e75, e129, l29]
+    confirm :=
+      if councilChose l then .undetermined [councilReports]
+      else .determined [] [e129, l29]
     term := .noRule termSearches1976 [e129, l34]
-    remove := .determined [.atWill [presidentMoves, assemblyVote]]
-      [l35, e129, e75revoke, e74, l34, r52, r47] }
+    remove := .undetermined [councilRevokes] }
 
 /-- The Fiscal General under the Constitution, with the Ley No. 83. -/
 def elected2019 : Appointment :=
@@ -1131,31 +1360,32 @@ def elected679 : Appointment :=
 /-- A Fiscal General in office on 1 January 1998, under the Ley No. 83 alone. -/
 def kept1998 : Local → Appointment := fun l =>
   { nominate :=
-      if l.holder == .keptBefore1983 then .determined (.only [.actor .headOfGovernment]) [a119]
-      else if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, d7]
+      if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, k72]
       else .determined (.only [.actor .headOfState]) [a119, e74]
     appoint :=
-      if l.holder == .keptSince1992 then .determined [.elect .legislature] [e75, e129, a119]
-      else .determined [.elect .legislature] [a119]
+      if l.holder == .keptByCouncil then .undetermined [councilElects1992]
+      else if l.holder == .keptBefore1992 then .determined [.elect .legislature] [k73, k132, a119]
+      else .determined [.elect .legislature] [e75, e129, a119]
     confirm :=
-      if l.holder == .keptSince1992 then .determined [] [e129, a119]
-      else .determined [] [a119]
+      if l.holder == .keptByCouncil then .undetermined [councilReports1992, reportRules]
+      else if l.holder == .keptBefore1992 then .determined [] [k132, a119]
+      else .determined [] [e129, a119]
     term := .undetermined [keptTerm]
-    remove := .determined [.atWill [presidentMoves, assemblyVote]]
-      [l35, e129, e75revoke, e74, l34, r52, r47] }
+    remove := .undetermined [councilRevokes] }
 
 /-- A Fiscal General in office since 1 January 1998, under the Constitution. -/
 def kept2019 : Local → Appointment := fun l =>
   { nominate :=
-      if l.holder == .keptBefore1983 then .determined (.only [.actor .headOfGovernment]) [a119]
-      else if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, d7]
+      if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, k72]
       else .determined (.only [.actor .headOfState]) [a119, e74]
     appoint :=
-      if l.holder == .keptSince1992 then .determined [.elect .legislature] [e75, e129, a119]
-      else .determined [.elect .legislature] [a119]
+      if l.holder == .keptByCouncil then .undetermined [councilElects1992]
+      else if l.holder == .keptBefore1992 then .determined [.elect .legislature] [k73, k132, a119]
+      else .determined [.elect .legislature] [e75, e129, a119]
     confirm :=
-      if l.holder == .keptSince1992 then .determined [] [e129, a119]
-      else .determined [] [a119]
+      if l.holder == .keptByCouncil then .undetermined [councilReports1992, reportRules]
+      else if l.holder == .keptBefore1992 then .determined [] [k132, a119]
+      else .determined [] [e129, a119]
     term := .undetermined [keptTerm]
     remove := .determined [.atWill [presidentMoves, assemblyVote]]
       [c109revoke, c158, c122, c128, c110, c110quorum] }
@@ -1163,15 +1393,16 @@ def kept2019 : Local → Appointment := fun l =>
 /-- A Fiscal General in office since 1 January 1998, since the Ley No. 131/2019. -/
 def kept2020 : Local → Appointment := fun l =>
   { nominate :=
-      if l.holder == .keptBefore1983 then .determined (.only [.actor .headOfGovernment]) [a119]
-      else if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, d7]
+      if l.holder == .keptBefore1992 then .determined (.only [.actor .headOfState]) [a119, k72]
       else .determined (.only [.actor .headOfState]) [a119, e74]
     appoint :=
-      if l.holder == .keptSince1992 then .determined [.elect .legislature] [e75, e129, a119]
-      else .determined [.elect .legislature] [a119]
+      if l.holder == .keptByCouncil then .undetermined [councilElects1992]
+      else if l.holder == .keptBefore1992 then .determined [.elect .legislature] [k73, k132, a119]
+      else .determined [.elect .legislature] [e75, e129, a119]
     confirm :=
-      if l.holder == .keptSince1992 then .determined [] [e129, a119]
-      else .determined [] [a119]
+      if l.holder == .keptByCouncil then .undetermined [councilReports1992, reportRules]
+      else if l.holder == .keptBefore1992 then .determined [] [k132, a119]
+      else .determined [] [e129, a119]
     term := .undetermined [keptTerm]
     remove := .determined [.atWill [presidentMoves, assemblyVoteSince2020]]
       [c109revoke, c158, c122, c128, n21, n22, n18, n108, c110quorum] }
@@ -1180,126 +1411,169 @@ def kept2020 : Local → Appointment := fun l =>
 def keptOn1998 : Exception Local Answer :=
   { name := "kept-on-in-1998"
     summary := "The holder was in office on 1 January 1998 and stays in it."
-    basis := [a119, a120, d7, e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l34, l35, r47, r52,
-      r100, l1special]
-    applies := fun _ l => !l.exceptional && l.holder != .elected
+    basis := [a119, a120, k72, k73, k132, e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11,
+      l34, l35, r47, r52, r97, r100, l1special]
+    applies := fun _ l => !l.exceptional && keptOn l
     outcome := fun _ l =>
       .determined
         { appointment := kept1998 l
           inCase := .undetermined
             [assembly1998, singleCase, reglamento1978]
           general := .undetermined [assembly1998, reglamento1978] }
-        [a119, a120, d7, e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l34, l35, r47, r52,
-         r100,
-         l1special] }
+        [a119, a120, k72, k73, k132, e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l34,
+         l35, r47, r52, r97, r100, l1special] }
 
 /-- The same holder, since the Reglamento of the Ley No. 83. -/
 def keptOnSince1998 : Exception Local Answer :=
   { name := "kept-on-in-1998"
     summary := "The holder was in office on 1 January 1998 and stays in it."
-    basis := [a119, a120, d7, e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l34, l35, r47, r52,
-      r100, m17, m22, m51, l1special]
-    applies := fun _ l => !l.exceptional && l.holder != .elected
+    basis := [a119, a120, k72, k73, k132, e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11,
+      l34, l35, r47, r52, r97, r100, m17, m22, m51, l1special]
+    applies := fun _ l => !l.exceptional && keptOn l
     outcome := fun _ l =>
       .determined
         { appointment := kept1998 l
           inCase := .undetermined [assemblySince1998, singleCaseSince1998]
           general := .undetermined [assemblySince1998] }
-        [a119, a120, d7, e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l34, l35, r47, r52,
-         r100,
-         m17, m22, m51, l1special] }
+        [a119, a120, k72, k73, k132, e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l34,
+         l35, r47, r52, r97, r100, m17, m22, m51, l1special] }
 
 /-- The same holder, under the Constitution. -/
 def keptOn2019 : Exception Local Answer :=
   { name := "kept-on-in-1998"
     summary := "The holder was in office on 1 January 1998 and stays in it."
-    basis := [a119, a120, d7, e74, e75, e129, c109revoke, c110, c110quorum, c122, c125, c128, c156,
-      c157, c158, r100, l2, l34, m17, m22, m51, l1special]
-    applies := fun _ l => !l.exceptional && l.holder != .elected
+    basis := [a119, a120, k72, k73, k132, e74, e75, e129, c109revoke, c110, c110quorum, c122,
+      c125, c128, c156, c157, c158, r100, l2, l34, m17, m22, m51, l1special]
+    applies := fun _ l => !l.exceptional && keptOn l
     outcome := fun _ l =>
       .determined
         { appointment := kept2019 l
           inCase := .undetermined [instruct2019, assembly2019, singleCaseSince2019]
           general := .undetermined [instruct2019, assembly2019] }
-        [a119, a120, d7, e74, e75, e129, c109revoke, c110, c110quorum, c122, c125, c128, c156, c157,
-         c158, r100, l2, l34, m17, m22, m51, l1special] }
+        [a119, a120, k72, k73, k132, e74, e75, e129, c109revoke, c110, c110quorum, c122, c125,
+         c128, c156, c157, c158, r100, l2, l34, m17, m22, m51, l1special] }
 
 /-- The same holder, since the Ley No. 131/2019. -/
 def keptOn2020 : Exception Local Answer :=
   { name := "kept-on-in-1998"
     summary := "The holder was in office on 1 January 1998 and stays in it."
-    basis := [a119, a120, d7, e74, e75, e129, c109revoke, c110quorum, c122, c125, c128, c156, c157,
-      c158, n18, n21, n22, n108, n205, n226, n227, n312, l2, l34, m17, m22, m51, l1special]
-    applies := fun _ l => !l.exceptional && l.holder != .elected
+    basis := [a119, a120, k72, k73, k132, e74, e75, e129, c109revoke, c110quorum, c122, c125,
+      c128, c156, c157, c158, n18, n21, n22, n108, n205, n226, n227, n312, l2, l34, m17, m22,
+      m51, l1special]
+    applies := fun _ l => !l.exceptional && keptOn l
     outcome := fun _ l =>
       .determined
         { appointment := kept2020 l
           inCase := .undetermined [instruct2019, assembly2020, singleCaseSince2019]
           general := .undetermined [instruct2019, assembly2020] }
-        [a119, a120, d7, e74, e75, e129, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158,
-         n18, n21, n22, n108, n205, n226, n227, n312, l2, l34, m17, m22, m51, l1special] }
+        [a119, a120, k72, k73, k132, e74, e75, e129, c109revoke, c110quorum, c122, c125, c128,
+         c156, c157, c158, n18, n21, n22, n108, n205, n226, n227, n312, l2, l34, m17, m22, m51,
+         l1special] }
 
 /-- The same holder, since the Ley No. 136/2020. -/
 def keptOn2021 : Exception Local Answer :=
   { name := "kept-on-in-1998"
     summary := "The holder was in office on 1 January 1998 and stays in it."
-    basis := [a119, a120, d7, e74, e75, e129, c109revoke, c110quorum, c122, c125, c128, c156, c157,
-      c158, n18, n21, n22, n108, n205, n226, n227, n312, p24, p105, p106, l2, l34, m17, m22, m51,
-      l1special]
-    applies := fun _ l => !l.exceptional && l.holder != .elected
+    basis := [a119, a120, k72, k73, k132, e74, e75, e129, c109revoke, c110quorum, c122, c125,
+      c128, c156, c157, c158, n18, n21, n22, n108, n205, n226, n227, n312, p24, p105, p106, l2,
+      l34, m17, m22, m51, l1special]
+    applies := fun _ l => !l.exceptional && keptOn l
     outcome := fun _ l =>
       .determined
         { appointment := kept2020 l
           inCase := .undetermined [instruct2020, assembly2020, singleCaseSince2019]
           general := .undetermined [instruct2020, assembly2020] }
-        [a119, a120, d7, e74, e75, e129, c109revoke, c110quorum, c122, c125, c128, c156, c157, c158,
-         n18, n21, n22, n108, n205, n226, n227, n312, p24, p105, p106, l2, l34, m17, m22, m51,
-         l1special] }
+        [a119, a120, k72, k73, k132, e74, e75, e129, c109revoke, c110quorum, c122, c125, c128,
+         c156, c157, c158, n18, n21, n22, n108, n205, n226, n227, n312, p24, p105, p106, l2, l34,
+         m17, m22, m51, l1special] }
 
-/-- A holder elected before the Decreto-Ley No. 67, until the reform of the Constitution. -/
-def older1983 : Exception Local Answer :=
-  { name := "chosen-before-1983"
-    summary := "The holder was elected before 19 April 1983, under the Ley No. 4 alone."
-    basis := [a106, a108, a111, a119, a120, a126]
-    applies := fun _ l => !l.exceptional && l.holder == .keptBefore1983
+/-- The council elected, under the Ley No. 4 and the Constitution as first made. -/
+def council1977 : Exception Local Answer :=
+  { name := "elected-by-council"
+    summary := "The Consejo de Estado elected the Fiscal General, between two sessions of the \
+      National Assembly."
+    basis := [a106, a108, a111, a119, a120, a126, k72, k72account, k73, k73revoke, k74, k77, k87,
+      k88, k131, k132]
+    applies := fun _ l => !l.exceptional && councilChose l
     outcome := fun _ l =>
       .determined
-        { appointment := elected1983 l
-          inCase := .undetermined [singleCase1977, constitution1977, assemblyRules, reglamento1978]
-          general := .undetermined [constitution1977, assemblyRules, reglamento1978] }
-        [a106, a108, a111, a119, a120, a126] }
+        { appointment := elected1977 l
+          inCase := .undetermined [singleCase1977, assemblyRules, reglamento1978]
+          general := .undetermined [assemblyRules, reglamento1978] }
+        [a106, a108, a111, a119, a120, a126, k72, k72account, k73, k73revoke, k74, k77, k87, k88,
+         k131, k132] }
 
-/-- The same holder, from that reform to the Assembly's Reglamento of 1996. -/
-def older1992 : Exception Local Answer :=
-  { name := "chosen-before-1983"
-    summary := "The holder was elected before 19 April 1983, under the Ley No. 4 alone."
-    basis := [a106, a108, a111, a119, a120, a126, e74, e75revoke, e76, e79, e90, e128, e129]
-    applies := fun _ l => !l.exceptional && l.holder == .keptBefore1983
+/-- The same, from the reform of 1992 to the Assembly's Reglamento of 1996. -/
+def council1992 : Exception Local Answer :=
+  { name := "elected-by-council"
+    summary := "The Consejo de Estado elected the Fiscal General, between two sessions of the \
+      National Assembly."
+    basis := [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75,
+      e75revoke, e76, e79, e89, e90, e128, e129]
+    applies := fun _ l => !l.exceptional && councilChose l
     outcome := fun _ l =>
       .determined
         { appointment := elected1992 l
           inCase := .undetermined [singleCase1992, assemblyRules, reglamento1978]
           general := .undetermined [assemblyRules, reglamento1978] }
-        [a106, a108, a111, a119, a120, a126, e74, e75revoke, e76, e79, e90, e128, e129] }
+        [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75, e75revoke,
+         e76, e79, e89, e90, e128, e129] }
 
-/-- The same holder, from that Reglamento to the Ley No. 83. -/
-def older1996 : Exception Local Answer :=
-  { name := "chosen-before-1983"
-    summary := "The holder was elected before 19 April 1983, under the Ley No. 4 alone."
-    basis := [a106, a108, a111, a119, a120, a126, e74, e75revoke, e76, e79, e90, e128, e129, r100]
-    applies := fun _ l => !l.exceptional && l.holder == .keptBefore1983
+/-- The same, from that Reglamento to the Ley No. 83. -/
+def council1996 : Exception Local Answer :=
+  { name := "elected-by-council"
+    summary := "The Consejo de Estado elected the Fiscal General, between two sessions of the \
+      National Assembly."
+    basis := [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75,
+      e75revoke, e76, e79, e89, e90, e128, e129, r97, r100]
+    applies := fun _ l => !l.exceptional && councilChose l
     outcome := fun _ l =>
       .determined
-        { appointment := elected1992 l
+        { appointment := elected1996 l
           inCase := .undetermined [assembly1996, singleCase1992, reglamento1978]
           general := .undetermined [assembly1996, reglamento1978] }
-        [a106, a108, a111, a119, a120, a126, e74, e75revoke, e76, e79, e90, e128, e129, r100] }
+        [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75, e75revoke,
+         e76, e79, e89, e90, e128, e129, r97, r100] }
+
+/-- The same, under the Ley No. 83 alone. -/
+def council1998 : Exception Local Answer :=
+  { name := "elected-by-council"
+    summary := "The Consejo de Estado elected the Fiscal General, between two sessions of the \
+      National Assembly."
+    basis := [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52,
+      r97, r100]
+    searched := termSearches1976
+    applies := fun _ l => !l.exceptional && l.holder == .byCouncil
+    outcome := fun _ l =>
+      .determined
+        { appointment := elected1998 l
+          inCase := .undetermined [assembly1998, singleCase, reglamento1978]
+          general := .undetermined [assembly1998, reglamento1978] }
+        [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52, r97,
+         r100] }
+
+/-- The same, since the Reglamento of the Ley No. 83. -/
+def councilSince1998 : Exception Local Answer :=
+  { name := "elected-by-council"
+    summary := "The Consejo de Estado elected the Fiscal General, between two sessions of the \
+      National Assembly."
+    basis := [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52,
+      r97, r100, m17, m22, m51]
+    searched := termSearches1976
+    applies := fun _ l => !l.exceptional && l.holder == .byCouncil
+    outcome := fun _ l =>
+      .determined
+        { appointment := elected1998 l
+          inCase := .undetermined [assemblySince1998, singleCaseSince1998]
+          general := .undetermined [assemblySince1998] }
+        [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52, r97,
+         r100, m17, m22, m51] }
 
 /-- A war or an emergency, under the Ley No. 4 alone. -/
 def exceptional1977 : Exception Local Answer :=
   { name := "exceptional-situation"
     summary := "A war, a general mobilisation or an emergency lasts in the country."
-    basis := [a106, a108, a111, a119, a120, a126]
+    basis := [a106, a108, a111, a119, a120, a126, k73, k73revoke, k88, k131, k132]
     applies := fun _ l => l.exceptional
     outcome := fun _ _ =>
       .determined
@@ -1307,13 +1581,12 @@ def exceptional1977 : Exception Local Answer :=
             { nominate := .undetermined [specialRules1977]
               appoint := .undetermined [specialRules1977]
               confirm := .undetermined [specialRules1977]
-              term := fiveYears
+              term := fiveYears1977
               remove := .undetermined [specialRules1977] }
           inCase := .undetermined
-            [singleCase1977, constitution1977, assemblyRules, reglamento1978, specialRules1977]
-          general := .undetermined
-            [constitution1977, assemblyRules, reglamento1978, specialRules1977] }
-        [a106, a108, a111, a119, a120, a126] }
+            [singleCase1977, assemblyRules, reglamento1978, specialRules1977]
+          general := .undetermined [assemblyRules, reglamento1978, specialRules1977] }
+        [a106, a108, a111, a119, a120, a126, k73, k73revoke, k88, k131, k132] }
 
 /-- The same, from the reform of 1992 to the Ley No. 75. -/
 def exceptional1992 : Exception Local Answer :=
@@ -1523,41 +1796,25 @@ def exceptional679 : Exception Local Answer :=
         [c156, c157, c218, n205, n226, n227, n312, n236, p24, p105, p106, f2, f10, f15, f21, f22,
          f72, f115, q3, q208, d13] }
 
-/-- From 12 August 1977 to 18 April 1983: the Ley No. 4, with the Constitution of 1976 not held. -/
+/-- From 12 August 1977 to 12 July 1992: the Ley No. 4 with the Constitution of 1976 as first made.
+-/
 def underLaw4 : Rule Local Answer :=
   { inForce :=
       { start := { year := 1977, month := 8, day := 12 }
-        stop := some { year := 1983, month := 4, day := 18 } }
-    general :=
-      { name := "elected-by-assembly"
-        summary := "The National Assembly elects the Fiscal General, on an ordinary day."
-        basis := [a106, a108, a111, a119, a120, a126]
-        outcome := fun _ _ =>
-          .determined
-            { appointment := elected1977
-              inCase := .undetermined
-                [singleCase1977, constitution1977, assemblyRules, reglamento1978]
-              general := .undetermined [constitution1977, assemblyRules, reglamento1978] }
-            [a106, a108, a111, a119, a120, a126] }
-    exceptions := [exceptional1977] }
-
-/-- From 19 April 1983 to 12 July 1992: the Ley No. 4 with the Decreto-Ley No. 67. -/
-def underDecreeLaw67 : Rule Local Answer :=
-  { inForce :=
-      { start := { year := 1983, month := 4, day := 19 }
         stop := some { year := 1992, month := 7, day := 12 } }
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
-        basis := [a106, a108, a111, a119, a120, a126, d7]
+        basis := [a106, a108, a111, a119, a120, a126, k72, k72account, k73, k73revoke, k74, k77,
+          k87, k88, k131, k132]
         outcome := fun _ l =>
           .determined
-            { appointment := elected1983 l
-              inCase := .undetermined
-                [singleCase1977, constitution1977, assemblyRules, reglamento1978]
-              general := .undetermined [constitution1977, assemblyRules, reglamento1978] }
-            [a106, a108, a111, a119, a120, a126, d7] }
-    exceptions := [exceptional1977, older1983] }
+            { appointment := elected1977 l
+              inCase := .undetermined [singleCase1977, assemblyRules, reglamento1978]
+              general := .undetermined [assemblyRules, reglamento1978] }
+            [a106, a108, a111, a119, a120, a126, k72, k72account, k73, k73revoke, k74, k77, k87,
+             k88, k131, k132] }
+    exceptions := [exceptional1977, council1977] }
 
 /-- From 13 July 1992 to 23 February 1995: with the Constitution of 1976 as reformed. -/
 def sinceReform : Rule Local Answer :=
@@ -1567,17 +1824,16 @@ def sinceReform : Rule Local Answer :=
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
-        basis := [a106, a108, a111, a119, a120, a126, d7, e74, e75, e75revoke, e76, e79, e90, e128,
-          e129]
+        basis := [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75,
+          e75revoke, e76, e79, e89, e90, e128, e129]
         outcome := fun _ l =>
           .determined
             { appointment := elected1992 l
-              inCase := .undetermined
-                [singleCase1992, assemblyRules, reglamento1978]
+              inCase := .undetermined [singleCase1992, assemblyRules, reglamento1978]
               general := .undetermined [assemblyRules, reglamento1978] }
-            [a106, a108, a111, a119, a120, a126, d7, e74, e75, e75revoke, e76, e79, e90, e128,
-             e129] }
-    exceptions := [exceptional1992, older1992] }
+            [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75, e75revoke,
+             e76, e79, e89, e90, e128, e129] }
+    exceptions := [exceptional1992, council1992] }
 
 /-- From 24 February 1995 to 26 December 1996: with the Ley No. 75. -/
 def underLaw75 : Rule Local Answer :=
@@ -1587,17 +1843,16 @@ def underLaw75 : Rule Local Answer :=
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
-        basis := [a106, a108, a111, a119, a120, a126, d7, e74, e75, e75revoke, e76, e79, e90, e128,
-          e129]
+        basis := [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75,
+          e75revoke, e76, e79, e89, e90, e128, e129]
         outcome := fun _ l =>
           .determined
             { appointment := elected1992 l
-              inCase := .undetermined
-                [singleCase1992, assemblyRules, reglamento1978]
+              inCase := .undetermined [singleCase1992, assemblyRules, reglamento1978]
               general := .undetermined [assemblyRules, reglamento1978] }
-            [a106, a108, a111, a119, a120, a126, d7, e74, e75, e75revoke, e76, e79, e90, e128,
-             e129] }
-    exceptions := [exceptional1995, older1992] }
+            [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75, e75revoke,
+             e76, e79, e89, e90, e128, e129] }
+    exceptions := [exceptional1995, council1992] }
 
 /-- From 27 December 1996 to 31 December 1997: with the Assembly's Reglamento of 1996. -/
 def sinceReglamento1996 : Rule Local Answer :=
@@ -1607,17 +1862,16 @@ def sinceReglamento1996 : Rule Local Answer :=
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
-        basis := [a106, a108, a111, a119, a120, a126, d7, e74, e75, e75revoke, e76, e79, e90, e128,
-          e129, r100]
+        basis := [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75,
+          e75revoke, e76, e79, e89, e90, e128, e129, r97, r100]
         outcome := fun _ l =>
           .determined
-            { appointment := elected1992 l
-              inCase := .undetermined
-                [assembly1996, singleCase1992, reglamento1978]
+            { appointment := elected1996 l
+              inCase := .undetermined [assembly1996, singleCase1992, reglamento1978]
               general := .undetermined [assembly1996, reglamento1978] }
-            [a106, a108, a111, a119, a120, a126, d7, e74, e75, e75revoke, e76, e79, e90, e128, e129,
-             r100] }
-    exceptions := [exceptional1996, older1996] }
+            [a106, a108, a111, a119, a120, a126, k72, k73, k132, e74, e74account, e75, e75revoke,
+             e76, e79, e89, e90, e128, e129, r97, r100] }
+    exceptions := [exceptional1996, council1996] }
 
 /-- From 1 January to 17 December 1998: the Ley No. 83 before its Reglamento. -/
 def underLaw83 : Rule Local Answer :=
@@ -1627,17 +1881,18 @@ def underLaw83 : Rule Local Answer :=
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
-        basis := [e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52,
-          r100]
+        basis := [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47,
+          r52, r97, r100]
         searched := termSearches1976
-        outcome := fun _ _ =>
+        outcome := fun _ l =>
           .determined
-            { appointment := elected1998
+            { appointment := elected1998 l
               inCase := .undetermined
                 [assembly1998, singleCase, reglamento1978]
               general := .undetermined [assembly1998, reglamento1978] }
-            [e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52, r100] }
-    exceptions := [exceptional1998, keptOn1998] }
+            [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52,
+             r97, r100] }
+    exceptions := [exceptional1998, keptOn1998, council1998] }
 
 /-- From 18 December 1998 to 9 April 2019: the Ley No. 83 with its Reglamento. -/
 def underReglamento : Rule Local Answer :=
@@ -1647,18 +1902,18 @@ def underReglamento : Rule Local Answer :=
     general :=
       { name := "elected-by-assembly"
         summary := "The National Assembly elects the Fiscal General, on an ordinary day."
-        basis := [e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52,
-          r100, m17, m22, m51]
+        basis := [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47,
+          r52, r97, r100, m17, m22, m51]
         searched := termSearches1976
-        outcome := fun _ _ =>
+        outcome := fun _ l =>
           .determined
-            { appointment := elected1998
+            { appointment := elected1998 l
               inCase := .undetermined
                 [assemblySince1998, singleCaseSince1998]
               general := .undetermined [assemblySince1998] }
-            [e74, e75, e75revoke, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52, r100,
-             m17, m22, m51] }
-    exceptions := [exceptionalSince1998, keptOnSince1998] }
+            [e74, e75, e75revoke, e89, e90, e128, e129, l1, l2, l11, l29, l34, l35, r47, r52,
+             r97, r100, m17, m22, m51] }
+    exceptions := [exceptionalSince1998, keptOnSince1998, councilSince1998] }
 
 /-- From 10 April 2019 to 15 January 2020: the Constitution, with the Ley No. 83. -/
 def underConstitution : Rule Local Answer :=
@@ -1769,7 +2024,7 @@ def cell : Cell topic :=
     Local := Local
     fromStandard := fun _ _ => { exceptional := false, holder := .elected }
     versions :=
-      [underLaw4, underDecreeLaw67, sinceReform, underLaw75, sinceReglamento1996, underLaw83,
+      [underLaw4, sinceReform, underLaw75, sinceReglamento1996, underLaw83,
        underReglamento, underConstitution, underLaw131, underLaw136, underLaw160,
        sinceReglamento679] }
 

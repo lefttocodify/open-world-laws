@@ -119,11 +119,6 @@ theorem r518e_no_stated_term_1998 :
       (fun o => (o.value?.bind (fun t => t.term)).map (fun _ => true)) = some none := by
   and_intros <;> rfl
 
-/-- Ley 83, article 35: the Assembly may revoke at any time, on a proposal. -/
-theorem r518e_removal_1998 :
-    (r518e_remove r518e_d1998 r518e_normal).map r518e_oneWay = some true := by
-  and_intros <;> rfl
-
 /-- The Council of State instructs, and the regulation of 1996 names the Assembly's
 instructions too. -/
 theorem r518e_general_1998 :
@@ -236,11 +231,6 @@ theorem r518e_general_in_an_emergency_2021 :
 theorem r518e_kept_holder_election :
     (r518e_appoint r518e_d1998 r518e_kept).map
       (fun o => o.stops.any (fun _ => true) || r518e_elected o) = some true := by
-  and_intros <;> rfl
-
-/-- A holder chosen before 1992 is removed as any other. -/
-theorem r518e_older_holder_removal :
-    (r518e_remove r518e_d1998 r518e_older).map r518e_oneWay = some true := by
   and_intros <;> rfl
 
 /-- And is instructed as any other. -/
