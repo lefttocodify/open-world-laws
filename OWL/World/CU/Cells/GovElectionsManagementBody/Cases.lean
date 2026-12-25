@@ -13,6 +13,12 @@ open OWL OWL.Topics.Gov.Elections.ManagementBody.V1
 /-- The first day of the Ley No. 72 of 1992. -/
 def firstOf72 : Date := { year := 1992, month := 11, day := 2 }
 
+/-- The day before the Ley No. 75 of 1994 came into force. -/
+def lastBefore75 : Date := { year := 1995, month := 2, day := 23 }
+
+/-- The first day of the Ley No. 75. -/
+def firstOf75 : Date := { year := 1995, month := 2, day := 24 }
+
 /-- The day before the Constitution of 2019. -/
 def lastOf72 : Date := { year := 2019, month := 4, day := 9 }
 
@@ -119,7 +125,8 @@ theorem day_before_coverage_is_a_gap :
   and_intros <;> rfl
 
 /-- From 2 November 1992 to 9 April 2019 the electoral commissions run the elections, and the
-Consejo de Estado designates the seventeen members of the national one. -/
+Consejo de Estado designates the seventeen members of the national one, by the vote of more than
+half of all its own members. -/
 theorem a_commission_of_seventeen_until_2019 :
     (cell.standard firstOf72).1 = "national-commission" ∧
     (cell.standard firstOf72).2.value?.map (·.body) =
@@ -128,16 +135,50 @@ theorem a_commission_of_seventeen_until_2019 :
       some (.determined [commission] [l20, l21]) ∧
     commission.seats = .determined (.exactly 17) [l20] ∧
     commission.appointment.appoint =
-      .determined [.decision (.other "Consejo de Estado")] [l21] ∧
+      .determined
+        [.vote (.other "Consejo de Estado")
+          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]
+        [l21, e91] ∧
+    (cell.standard lastBefore75).2 = (cell.standard firstOf72).2 ∧
+    (cell.standard firstOf75).1 = "national-commission" ∧
+    (cell.standard firstOf75).2 = (cell.standard firstOf72).2 ∧
     (cell.standard lastOf72).1 = "national-commission" ∧
     (cell.standard lastOf72).2 = (cell.standard firstOf72).2 := by
   and_intros <;> rfl
 
-/-- Until 9 April 2019 who proposes the members and how they are removed wait for the Constitution
-of 1976, and how long they serve is left to a person. -/
+/-- Until 9 April 2019 who proposes the members waits for the Consejo de Estado's own rules, how
+they are removed is left to a person and waits for those rules too, and how long they serve is left
+to a person. -/
 theorem what_is_open_under_the_law_of_1992 :
-    blockersOf (cell.standard lastOf72).2 = [constitution1976, untilDone, constitution1976] ∧
+    blockersOf (cell.standard lastOf72).2 = [ownRules, untilDone, relief, ownRules] ∧
+    commission.appointment.nominate = .undetermined [ownRules] ∧
+    commission.appointment.remove = .undetermined [relief, ownRules] ∧
     isPartial (cell.standard lastOf72).2 = true := by
+  and_intros <;> rfl
+
+/-- In a war or an emergency before the Ley No. 75, who runs the elections and who designates the
+members rest on article 101 of the Constitution of 1976, and are left to a person. -/
+theorem a_war_or_an_emergency_before_law_75 :
+    (cell.fire firstOf72 { setting := .exceptional }).1 = "exceptional-situation" ∧
+    (cell.fire lastBefore75 { setting := .exceptional }).1 = "exceptional-situation" ∧
+    (cell.fire lastBefore75 { setting := .exceptional }).2.value?.map (·.body) =
+      some (.undetermined [runner1992, specialRules1992]) ∧
+    (cell.fire lastBefore75 { setting := .exceptional }).2.value?.map
+        (fun a => a.routes.value?.map (·.map (·.seats.value?))) =
+      some (some [some (.exactly 17)]) ∧
+    commissionSituation1992.appointment.appoint =
+      .undetermined [elector1992, specialRules1992] := by
+  and_intros <;> rfl
+
+/-- From 24 February 1995 to 9 April 2019 the same points rest on the Ley No. 75. -/
+theorem an_exceptional_situation_under_law_75 :
+    (cell.fire firstOf75 { setting := .exceptional }).1 = "exceptional-situation" ∧
+    (cell.fire firstOf75 { setting := .exceptional }).2.value?.map (·.body) =
+      some (.undetermined [runner1995, specialRules1995]) ∧
+    (cell.fire lastOf72 { setting := .exceptional }).2 =
+      (cell.fire firstOf75 { setting := .exceptional }).2 ∧
+    commissionSituation1995.appointment.appoint =
+      .undetermined [elector1995, specialRules1995] := by
   and_intros <;> rfl
 
 /-- On the Constitution's first day the Assembly elects the members of a council, and the number of
