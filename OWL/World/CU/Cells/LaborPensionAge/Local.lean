@@ -52,10 +52,18 @@ inductive Standing where
   /-- A member of a cooperative or of a basic unit of production, or a holder of land, whose pension
   file was being dealt with when Decreto-Ley 80/2023 came into force, on 3 December 2024. -/
   | farmFile
+  /-- A creator in social communication, a «creativo en la esfera de la comunicación social», who is
+  a member of the Asociación Cubana de Comunicadores Sociales. -/
+  | communicator
+  /-- A Cuban who lives in Cuba and is appointed to represent a foreign commercial office there, in
+  the special scheme. Who the general scheme protects is `common`. The age that the cell gives is
+  for a person who has paid in to the scheme for the least time that it asks. -/
+  | representative
+  /-- A worker who lives in Cuba and contracts individually to work abroad, in the special scheme.
+  Who the general scheme protects is `common`. -/
+  | contractor
   /-- A person whom a special scheme protects whose legislation the text mirror does not hold: the
-  military, a combatant of the Ministry of the Interior, an athlete, a creator in social
-  communication, a Cuban who represents a foreign company, or a worker who contracts individually
-  to work abroad. -/
+  military, a combatant of the Ministry of the Interior or an athlete. -/
   | specialScheme
   /-- A person insured under the Ley No. 1165 of 1964, on professionals, which the Ley No. 105
   keeps in force. -/
