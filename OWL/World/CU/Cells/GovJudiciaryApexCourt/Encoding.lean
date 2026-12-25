@@ -1426,8 +1426,7 @@ def unionHeard : Step := .consultation (.other "organización sindical")
 def boardExamines : Step := .examination (.other "tribunal examinador")
 
 /-- The Minister of the armed forces is heard before the proposal. -/
-def ministerHeard : Step :=
-  .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias")
+def ministerHeard : Step := .consultation .minister
 
 /-- The commission of the court evaluates or is heard. -/
 def commissionHeard : Step :=
@@ -1573,7 +1572,7 @@ def competitionSteps2022ByCouncil : List Step :=
    .elect (.other "Consejo de Estado")]
 
 /-- The Minister of Justice proposed the lay judges under the law of 1990. -/
-def ministerOfJustice : Nomination := .only [.actor (.other "Ministro de Justicia")]
+def ministerOfJustice : Nomination := .only [.actor .minister]
 
 /-- That Minister and the Minister of the armed forces together proposed those of the Sala de lo
 Militar. -/

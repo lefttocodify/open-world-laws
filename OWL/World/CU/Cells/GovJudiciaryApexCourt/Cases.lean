@@ -217,7 +217,7 @@ def januaryCaseBetweenSessions : Local :=
   { elector := .council, lay := .ordinary, entry := .competition, began := .januaryRevocation }
 
 /-- The Minister of the armed forces is heard before the proposal. -/
-def minister : Step := .consultation (.other "Ministro de las Fuerzas Armadas Revolucionarias")
+def minister : Step := .consultation .minister
 
 /-- The ways to remove a judge that each route gives, open points included. -/
 def removesWith : Date → Local → Option (Option (List (Outcome (List Removal)))) :=
@@ -583,7 +583,7 @@ theorem a_lay_judge_of_the_law_of_1990 :
     termsWith lastOf82 heldOver =
       some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) ∧
     (lay1998 heldOver).appointment.nominate =
-      .determined (.only [.actor (.other "Ministro de Justicia")]) [s44lay] ∧
+      .determined (.only [.actor .minister]) [s44lay] ∧
     (militaryLay1998 heldOver).appointment.nominate = .determined ministersJointly [s44military] ∧
     (lay2020 heldOver).appointment.nominate = (lay1998 heldOver).appointment.nominate := by
   and_intros <;> rfl
