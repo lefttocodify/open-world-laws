@@ -20,7 +20,8 @@ with no citizenship who lives in Cuba. -/
 inductive Standing where
   /-- A Cuban citizen in none of the classes below: the standard person. -/
   | citizen
-  /-- A person who is a citizen of one State, other than Cuba. -/
+  /-- A person who is a citizen of one State, other than Cuba. Until 9 April 2019 one who lost the
+  Cuban citizenship by acquiring that one, under article 32 of the Constitution of 1976, is here. -/
   | notCitizen
   /-- A person who is a citizen of two States or more, none of them Cuba. -/
   | several

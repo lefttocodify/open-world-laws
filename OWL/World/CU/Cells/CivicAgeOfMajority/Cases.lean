@@ -13,6 +13,12 @@ open OWL OWL.Topics.Civic.AgeOfMajority.V1
 /-- The first day of the Civil Code, and of the cell. -/
 def firstDay : Date := { year := 1988, month := 4, day := 12 }
 
+/-- The last day before the mirror holds the Constitution of 1976. -/
+def beforeReform : Date := { year := 1992, month := 7, day := 12 }
+
+/-- The first day on which the mirror holds the Constitution of 1976. -/
+def reformDay : Date := { year := 1992, month := 7, day := 13 }
+
 /-- The last day of the Constitution of 1976. -/
 def lastOfEarlierConstitution : Date := { year := 2019, month := 4, day := 9 }
 
@@ -62,6 +68,10 @@ theorem day_before_is_outside :
 
 /-- Eighteen on the last and first days of the versions, each with the words then in force. -/
 theorem eighteen_across_the_versions :
+    (cell.standard beforeReform).1 = "eighteen" ∧
+    (cell.standard beforeReform).2 = .determined eighteen [cc29first, cc29age] ∧
+    (cell.standard reformDay).1 = "eighteen" ∧
+    (cell.standard reformDay).2 = .determined eighteen [cc29first, cc29age] ∧
     (cell.standard lastOfEarlierConstitution).1 = "eighteen" ∧
     (cell.standard lastOfEarlierConstitution).2 = .determined eighteen [cc29first, cc29age] ∧
     (cell.standard constitutionDay).1 = "eighteen" ∧
@@ -171,25 +181,48 @@ each change what is open. -/
 theorem dual_citizen_changes_with_the_law :
     (cell.fire firstDay { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire firstDay { standing := .dual }).2 =
-      .undetermined [severalStates, earlierConstitution, citizenshipRules, citizenship] ∧
+      .undetermined [severalStates, earlierConstitution, citizenship] ∧
+    (cell.fire beforeReform { standing := .dual }).1 = "dual-citizen" ∧
+    (cell.fire beforeReform { standing := .dual }).2 =
+      .undetermined [severalStates, earlierConstitution, citizenship] ∧
+    (cell.fire reformDay { standing := .dual }).1 = "dual-citizen" ∧
+    (cell.fire reformDay { standing := .dual }).2 = .undetermined [notAdmitted, citizenship] ∧
     (cell.fire lastOfEarlierConstitution { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire lastOfEarlierConstitution { standing := .dual }).2 =
-      .undetermined [severalStates, earlierConstitution, citizenshipRules, citizenship] ∧
+      .undetermined [notAdmitted, citizenship] ∧
     (cell.fire constitutionDay { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire constitutionDay { standing := .dual }).2 =
-      .undetermined [cubanAbroad, citizenshipRules, citizenship] ∧
+      .undetermined [cubanAbroad, citizenship] ∧
     (cell.fire processDay { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire processDay { standing := .dual }).2 =
-      .undetermined [cubanAbroad, citizenshipRules, citizenship] ∧
+      .undetermined [cubanAbroad, citizenship] ∧
     (cell.fire familyCodeDay { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire familyCodeDay { standing := .dual }).2 =
-      .undetermined [cubanAbroad, citizenshipRules, citizenship] ∧
+      .undetermined [cubanAbroad, citizenship] ∧
     (cell.fire beforeCitizenshipLaw { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire beforeCitizenshipLaw { standing := .dual }).2 =
-      .undetermined [cubanAbroad, citizenshipRules, citizenship] ∧
+      .undetermined [cubanAbroad, citizenship] ∧
     (cell.fire citizenshipLawDay { standing := .dual }).1 = "dual-citizen" ∧
     (cell.fire citizenshipLawDay { standing := .dual }).2 =
       .undetermined [cubanAbroad, citizenship] := by
+  and_intros <;> rfl
+
+/-- From 13 July 1992 only the class of a Cuban citizen with another citizenship changes. -/
+theorem other_classes_on_the_day_of_1992 :
+    cell.fire reformDay { standing := .notCitizen } =
+      ("not-a-citizen", .undetermined [citizenship]) ∧
+    cell.fire reformDay { standing := .several } =
+      ("several-citizenships", .undetermined [severalStates, citizenship]) ∧
+    cell.fire reformDay { standing := .statelessAbroad } =
+      ("stateless-abroad", .undetermined [statelessElsewhere]) ∧
+    cell.fire reformDay { standing := .early } =
+      ("full-capacity-before-eighteen", .undetermined [marriage]) ∧
+    cell.fire reformDay { standing := .declared } =
+      ("declared-incapable-before", .undetermined [incapable]) ∧
+    cell.fire reformDay { standing := .restricted } =
+      ("restricted-capacity", .undetermined [restriction]) ∧
+    cell.fire reformDay { standing := .statelessResident } =
+      ("stateless-resident", .determined eighteen [cc12stateless, cc29first, cc29age]) := by
   and_intros <;> rfl
 
 /-- A person who married before eighteen had full capacity from then on, until 26 September 2022:
