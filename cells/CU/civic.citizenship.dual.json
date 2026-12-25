@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:civic.citizenship.dual",
-  "level": "L2",
-  "revision": 2,
-  "texts_commit": "1ce210c26b544b0ff2639213c1130153c4553120",
-  "last_checked": "2026-12-25T07:34:53Z",
+  "level": "L1",
+  "revision": 3,
+  "texts_commit": "3b950d5f62933b633717e9a115177a41688d90e1",
+  "last_checked": "2026-12-25T08:36:45Z",
   "review_due": null,
   "revisions": [
     {
@@ -300,6 +300,205 @@
       "sources_commit": null,
       "settles": true,
       "withdrawn": null
+    },
+    {
+      "revision": 3,
+      "commit": "8f7a6cff973c9812ffaa16b6fa1eebfbb96eeb39",
+      "merged_at": "2026-12-25T08:36:45Z",
+      "change": "amendment",
+      "level": "L1",
+      "correction": "The answers change on these days, because the mirror now holds the Ley 51/1985 and Resolución 249/2015:\n\n- **From 4 January 2016 to 15 September 2026** a foreign national who becomes Cuban by naturalisation has to give up their other citizenship, by article 138 of Resolución 249. This was undetermined for everyone but the husband or wife of a Cuban, for whom the answer was already yes and does not change.\n- **From 13 July 1992 to 3 January 2016** and **from 16 September to 31 October 2026** the same part stays undetermined, for the reasons under \"The fix\", and the husband or wife of a Cuban has to give it up, as before.\n\nWhat happens to a Cuban who acquires another citizenship, and whether one held from birth can be kept, do not change on any day. Nothing changes from 1 November 2026.",
+      "sources": [
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1944-na112-decreto-358/articulo-33",
+          "version": "1944-03-03",
+          "language": "es",
+          "publisher": "University of Florida, George A. Smathers Libraries",
+          "tier": "secondary",
+          "fetched_at": "2026-12-25T03:47:12Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1944-na112-decreto-358/articulo-8",
+          "version": "1961-01-23",
+          "language": "es",
+          "publisher": "University of Florida, George A. Smathers Libraries",
+          "tier": "secondary",
+          "fetched_at": "2026-12-25T03:10:03Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1976-es2-constitucion-p3/articulo-30",
+          "version": "1992-07-13",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-27T14:55:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1976-es2-constitucion-p3/articulo-32",
+          "version": "1992-07-13",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2021-08-27T14:55:58Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-1985-o50-ley-51/disposicion-especial-septima",
+          "version": "1986-01-01",
+          "language": "es",
+          "publisher": "Asamblea Nacional del Poder Popular",
+          "tier": "secondary",
+          "fetched_at": "2019-04-10T13:09:00Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "go-2015-ex38-resolucion-249/articulo-138",
+          "version": "2016-01-04",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-08-08T01:22:55Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-35",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-36",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2019-406-ex5/articulo-38",
+          "version": "2019-04-10",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-10-15T00:10:03Z",
+          "requested_by": null
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-14",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-17",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-36",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-38",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-52",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        },
+        {
+          "jurisdiction": "CU",
+          "provision": "goc-2026-291-o39/articulo-55",
+          "version": "2026-11-01",
+          "language": "es",
+          "publisher": "Ministerio de Justicia, Gaceta Oficial de la República de Cuba",
+          "tier": "official",
+          "fetched_at": "2026-11-08T09:28:28Z",
+          "requested_by": {
+            "account_id": 45348184,
+            "login": "rruana"
+          }
+        }
+      ],
+      "sources_commit": null,
+      "settles": true,
+      "withdrawn": null
     }
   ],
   "contributors": [
@@ -352,6 +551,19 @@
       "commit": "8f75285dc772b6be745570719ee29295f71a27f1",
       "agent": "Claude Code",
       "model": "Claude Sonnet 5.6",
+      "date": "2026-12-25",
+      "withdrawn": null
+    },
+    {
+      "role": "fixer",
+      "account": {
+        "account_id": 45348184,
+        "login": "rruana"
+      },
+      "revision": 3,
+      "commit": "8f7a6cff973c9812ffaa16b6fa1eebfbb96eeb39",
+      "agent": null,
+      "model": "Claude Opus 5.6",
       "date": "2026-12-25",
       "withdrawn": null
     }
