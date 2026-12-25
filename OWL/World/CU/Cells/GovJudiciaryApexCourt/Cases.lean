@@ -71,6 +71,11 @@ def termsWith : Date → Local → Option (Option (List (Option Tenure))) :=
   fun d l =>
     (routesWith d l).map (fun o => o.map (fun rs => rs.map (fun r => r.appointment.term.value?)))
 
+/-- Whether another body confirms on each route, for local facts of one's own. -/
+def confirmsWith : Date → Local → Option (Option (List (Outcome (List Step)))) :=
+  fun d l =>
+    (routesWith d l).map (fun o => o.map (fun rs => rs.map (fun r => r.appointment.confirm)))
+
 /-- The ways to remove a judge that each route gives on a day. -/
 def removalsOn : Date → Option (Option (List (Option (List Removal)))) :=
   fun d =>
@@ -103,6 +108,26 @@ def withoutCompetition : Local :=
 /-- The same, with the Consejo de Estado as elector. -/
 def directBetweenSessions : Local :=
   { elector := .council, lay := .ordinary, entry := .direct, began := .current }
+
+/-- A judge of a lower court elected to this one. -/
+def fromLowerCourt : Local :=
+  { elector := .assembly, lay := .ordinary, entry := .sitting, began := .current }
+
+/-- The same, with the Consejo de Estado as elector. -/
+def fromLowerCourtBetweenSessions : Local :=
+  { elector := .council, lay := .ordinary, entry := .sitting, began := .current }
+
+/-- The same, in an exceptional situation. -/
+def fromLowerCourtExceptional : Local :=
+  { elector := .exceptional, lay := .ordinary, entry := .sitting, began := .current }
+
+/-- The same, asked with a lay judge elected to a vacancy. -/
+def fromLowerCourtAndVacancy : Local :=
+  { elector := .assembly, lay := .vacancy, entry := .sitting, began := .current }
+
+/-- The same, asked with a lay judge held over from the law before. -/
+def fromLowerCourtAndHeldOver : Local :=
+  { elector := .assembly, lay := .heldOver, entry := .sitting, began := .current }
 
 /-- A lay judge held over from the law before, with the Consejo de Estado as elector. -/
 def heldOverBetweenSessions : Local :=
@@ -169,8 +194,8 @@ theorem the_seats_today :
   and_intros <;> rfl
 
 /-- Today only the Assembly removes the court's President, for a cause the law lists: at the
-proposal of the President of the Republic, on its own motion, or when the court's Consejo de
-Gobierno promotes it. -/
+proposal of the President of the Republic, on its own motion after hearing the court's President, or
+when the court's Consejo de Gobierno promotes it. -/
 theorem how_the_president_is_removed_today :
     president2022.appointment.remove.value? = some
       [.forCause
@@ -179,7 +204,8 @@ theorem how_the_president_is_removed_today :
           [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
        .forCause
-        [.vote .legislature
+        [.consultation (.other "Presidente del Tribunal Supremo Popular"),
+         .vote .legislature
           [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
           [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
        .forCause
@@ -319,14 +345,15 @@ theorem a_vacancy_since_2022 :
     termsWith day2026 toVacancy = some (some [some {}, some {}, some {}, fiveYears]) := by
   and_intros <;> rfl
 
-/-- On its first day the Ley No. 82 has six ways to fill the bench, with a competition for the
+/-- On its first day the Ley No. 82 has six ways to fill the bench: the president of the Consejo de
+Estado, then the head of state, proposes the first two, with a competition for the other
 professional judges and a joint proposal for the lay judges of the Sala de lo Militar. -/
 theorem who_proposed_on_the_first_day :
     (cell.standard firstOf82).1 = "elected-by-assembly" ∧
     moversOn firstOf82 =
       some (some
-        [some (.only [.actor (.other "Presidente del Consejo de Estado")]),
-         some (.only [.actor (.other "Presidente del Consejo de Estado")]),
+        [some (.only [.actor .headOfState]),
+         some (.only [.actor .headOfState]),
          some .application,
          some .application,
          some commission,
@@ -348,22 +375,18 @@ theorem who_elected_on_the_first_day :
       some (some [some {}, some {}, some {}, some {}, fiveYears, fiveYears]) := by
   and_intros <;> rfl
 
-/-- Until 9 April 2019 the Assembly alone removes, by a simple majority of the votes; for the Sala
-de lo Militar the way is left to a person. -/
+/-- Until 9 April 2019 the Assembly alone removes, by a simple majority of the votes, the court's
+President in the same two ways as the others; for the Sala de lo Militar the way is left to a
+person. -/
 theorem how_judges_were_removed_until_2019 :
     removalsOn lastBeforeConstitution =
       some (some
-        [some presidentRemovals1998,
+        [some removals1998,
          some removals1998,
          some removals1998,
          none,
          some removals1998,
          none]) ∧
-    presidentRemovals1998 =
-      [.forCause
-        [.vote .legislature
-          [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
-          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]] ∧
     removals1998 =
       [.forCause
         [.initiative [.actor (.other "Presidente del Tribunal Supremo Popular")],
@@ -434,16 +457,20 @@ theorem a_lay_judge_of_the_law_of_1990 :
     (militaryLay1998 heldOver).appointment.nominate = .undetermined [lawOf1990] := by
   and_intros <;> rfl
 
-/-- On 10 April 2019 the proposal of the court's President passes from the president of the Consejo
-de Estado to the President of the Republic, and that of the Vice-Presidents is left to a person. -/
+/-- The head of state proposes the court's President before and after 10 April 2019: the president
+of the Consejo de Estado until the day before, and the President of the Republic since. From that
+day who proposes the Vice-Presidents is left to a person. -/
 theorem the_proposal_changes_on_10_april_2019 :
     (cell.standard lastBeforeConstitution).1 = "elected-by-assembly" ∧
     (cell.standard firstOfConstitution).1 = "elected-by-assembly" ∧
-    president1998.appointment.nominate.value? =
-      some (.only [.actor (.other "Presidente del Consejo de Estado")]) ∧
+    president1998.appointment.nominate =
+      .determined (.only [.actor .headOfState]) [l45heads, k74, l42except] ∧
+    vice1998.appointment.nominate =
+      .determined (.only [.actor .headOfState]) [l45heads, k74, l42except] ∧
     routesOn firstOfConstitution = some (some (bench2019 ordinaryDay)) ∧
     routesOn lastBefore131 = some (some (bench2019 ordinaryDay)) ∧
-    president2019.appointment.nominate.value? = some (.only [.actor .headOfState]) ∧
+    president2019.appointment.nominate =
+      .determined (.only [.actor .headOfState]) [c128, c125] ∧
     vice2019.appointment.nominate = .undetermined [viceProposer] := by
   and_intros <;> rfl
 
@@ -471,6 +498,71 @@ theorem the_council_elects_from_10_april_2019 :
          some jointSteps1998ByCouncil,
          some [.elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")]]) := by
+  and_intros <;> rfl
+
+/-- Whether the Assembly must ratify what the Consejo de Estado elects between sessions is left to a
+person from 10 April 2019. The court's President, whom the Assembly elects even then, needs no other
+body. -/
+theorem ratification_between_sessions_is_left_to_a_person :
+    confirmsWith firstOfConstitution betweenSessions =
+      some (some [.determined [] [c109president], .undetermined [ratification],
+        .undetermined [ratification], .undetermined [ratification],
+        .undetermined [ratification], .undetermined [ratification]]) ∧
+    confirmsWith lastBefore131 betweenSessions =
+      confirmsWith firstOfConstitution betweenSessions ∧
+    confirmsWith firstOf131 betweenSessions =
+      some (some [.determined [] [c109president], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
+    confirmsWith day2026 betweenSessions =
+      some (some [.determined [] [t79president], .undetermined [ratificationSince2020],
+        .undetermined [ratificationSince2020], .undetermined [ratificationSince2020]]) ∧
+    confirmsWith day2026 earlierProceedingBetweenSessions =
+      confirmsWith day2026 betweenSessions := by
+  and_intros <;> rfl
+
+/-- Where the Assembly elects no other body confirms, before and after the Constitution of 2019. -/
+theorem no_ratification_where_the_assembly_elects :
+    confirmsWith lastBeforeConstitution ordinaryDay =
+      some (some [.determined [] [l45heads], .determined [] [l45heads],
+        .determined [] [l45judges], .determined [] [l45military], .determined [] [l49],
+        .determined [] [l45military]]) ∧
+    confirmsWith lastBeforeConstitution betweenSessions =
+      confirmsWith lastBeforeConstitution ordinaryDay ∧
+    confirmsWith firstOfConstitution ordinaryDay =
+      some (some [.determined [] [c109president], .determined [] [c149],
+        .determined [] [c149], .determined [] [c149], .determined [] [c149],
+        .determined [] [c149]]) ∧
+    confirmsWith day2026 ordinaryDay =
+      some (some [.determined [] [t79president], .determined [] [t79judges],
+        .determined [] [t79judges], .determined [] [t126]]) := by
+  and_intros <;> rfl
+
+/-- The hearing of the court's President stays when their own removal is at stake and the Assembly
+acts on its own motion. From 10 April 2019 the President of the Republic may also propose it. -/
+theorem how_the_president_is_removed_from_2019 :
+    president2019.appointment.remove.value? = some
+      [.forCause
+        [.initiative [.actor .headOfState],
+         .vote .legislature
+          [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
+          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
+       .forCause
+        [.consultation (.other "Presidente del Tribunal Supremo Popular"),
+         .vote .legislature
+          [{ share := { num := 1, den := 2 }, base := .votesCast, bound := .moreThan }]
+          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]] ∧
+    president2020.appointment.remove.value? = some
+      [.forCause
+        [.initiative [.actor .headOfState],
+         .vote .legislature
+          [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
+          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]],
+       .forCause
+        [.consultation (.other "Presidente del Tribunal Supremo Popular"),
+         .vote .legislature
+          [{ share := { num := 1, den := 2 }, base := .validVotes, bound := .moreThan }]
+          [{ share := { num := 1, den := 2 }, base := .allMembers, bound := .moreThan }]]] := by
   and_intros <;> rfl
 
 /-- From 16 January 2020 the Ley No. 131/2019 counts the Assembly's majority on the valid votes.
@@ -638,6 +730,63 @@ theorem without_the_competition_between_sessions :
               [{ share := { num := 1, den := 1 }, base := .allMembers, bound := .atLeast }],
             .elect (.other "Consejo de Estado")],
          some [.elect (.other "Consejo de Estado")]]) := by
+  and_intros <;> rfl
+
+/-- Until 31 December 2021 whether a judge of a lower court sits the competition to be elected to
+this one is left to a person, and with it who may put the name forward and by what steps. The other
+routes stay as they are. -/
+theorem a_judge_of_a_lower_court_until_2021 :
+    (cell.fire firstOf82 fromLowerCourt).1 = "sitting-judge" ∧
+    routesWith firstOf82 fromLowerCourt = some (some (bench1998 fromLowerCourt)) ∧
+    (judges1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
+    (judges1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge] ∧
+    (military1998 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
+    (military1998 fromLowerCourt).appointment.appoint = .undetermined [sittingJudge] ∧
+    stepsWith firstOf82 fromLowerCourt =
+      some (some
+        [some [.elect .legislature], some [.elect .legislature], none, none,
+         some [.elect .legislature], some [.elect .legislature]]) ∧
+    (cell.fire firstOf195 fromLowerCourt).1 = "sitting-judge" ∧
+    stepsWith firstOf195 fromLowerCourt = stepsWith firstOf82 fromLowerCourt ∧
+    (cell.fire firstOfConstitution fromLowerCourt).1 = "sitting-judge" ∧
+    stepsWith firstOfConstitution fromLowerCourt = stepsWith firstOf82 fromLowerCourt ∧
+    (cell.fire firstOf131 fromLowerCourt).1 = "sitting-judge" ∧
+    stepsWith firstOf131 fromLowerCourt = stepsWith firstOf82 fromLowerCourt ∧
+    (cell.fire lastOf82 fromLowerCourt).1 = "sitting-judge" ∧
+    (judges2020 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] ∧
+    (military2020 fromLowerCourt).appointment.nominate = .undetermined [sittingJudge] := by
+  and_intros <;> rfl
+
+/-- Between sessions the same point is open in the branch of the Consejo de Estado; an exceptional
+situation goes before it; and it does not hide the term of a lay judge elected to a vacancy. -/
+theorem a_judge_of_a_lower_court_beside_the_other_facts :
+    (cell.fire lastBeforeConstitution fromLowerCourtBetweenSessions).1 = "sitting-judge" ∧
+    (cell.fire firstOfConstitution fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
+    stepsWith firstOfConstitution fromLowerCourtBetweenSessions =
+      some (some
+        [some [.elect .legislature], some [.elect (.other "Consejo de Estado")], none, none,
+         some [.elect (.other "Consejo de Estado")],
+         some [.elect (.other "Consejo de Estado")]]) ∧
+    (cell.fire lastOf82 fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
+    stepsWith lastOf82 fromLowerCourtBetweenSessions =
+      stepsWith firstOfConstitution fromLowerCourtBetweenSessions ∧
+    (cell.fire firstOf82 fromLowerCourtExceptional).1 = "exceptional-situation" ∧
+    (cell.fire firstOf82 fromLowerCourtAndVacancy).1 = "sitting-judge" ∧
+    termsWith firstOf82 fromLowerCourtAndVacancy =
+      some (some [some {}, some {}, some {}, some {}, none, none]) := by
+  and_intros <;> rfl
+
+/-- From 1 January 2022 the promotion of a judge to this court starts from the competition too, so
+the general answer holds, and so does that on a lay judge held over. -/
+theorem a_judge_of_a_lower_court_since_2022 :
+    (cell.fire firstOf140 fromLowerCourt).1 = "elected-by-assembly" ∧
+    stepsWith firstOf140 fromLowerCourt = stepsWith firstOf140 ordinaryDay ∧
+    (judges2022 fromLowerCourt).appointment.nominate.value? = some .application ∧
+    (cell.fire day2026 fromLowerCourtBetweenSessions).1 = "elected-by-council" ∧
+    stepsWith day2026 fromLowerCourtBetweenSessions = stepsWith day2026 betweenSessions ∧
+    (cell.fire firstOf140 fromLowerCourtAndHeldOver).1 = "lay-held-over" ∧
+    termsWith firstOf140 fromLowerCourtAndHeldOver =
+      some (some [some {}, some {}, some {}, none]) := by
   and_intros <;> rfl
 
 /-- In a disciplinary proceeding begun before 1 January 2022 no demotion is open, and the ways to
