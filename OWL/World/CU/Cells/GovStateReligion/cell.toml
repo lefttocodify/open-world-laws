@@ -2,8 +2,10 @@
 # on elections, Ley 72/1992, articles 10 and 32, and Ley 127/2019, articles 11 and 25;
 # on the municipal assemblies, Ley 132/2019, article 14; on the courts, Ley 82/1997,
 # articles 42 and 43, Decreto-Ley 195/1999, article 6, and Ley 140/2021, articles 59, 60
-# and 124; and the Labour Codes, Ley 116/2013, articles 2 and 5, and Ley 189/2026,
-# articles 5, 11, 13 and 316.
+# and 124; on cuadros and designated officials, Decreto-Ley 196/1999, article 12,
+# Decreto-Ley 197/1999, article 7, Decreto-Ley 13/2020, article 18, Decreto Presidencial
+# 208/2021, article 21, and Decreto-Ley 67/2022, article 7; and the Labour Codes, Ley
+# 116/2013, articles 2 and 5, and Ley 189/2026, articles 5, 11, 13 and 316.
 schema = "cell-toml/1"
 id = "CU:gov.state-religion"
 topic = "gov.state-religion"
