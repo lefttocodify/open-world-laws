@@ -1,10 +1,10 @@
 {
   "schema": "ledger/1",
   "cell": "CU:gov.emergency-powers",
-  "level": "L1",
+  "level": "L2",
   "revision": 2,
-  "texts_commit": "1ce210c26b544b0ff2639213c1130153c4553120",
-  "last_checked": "2026-12-25T07:26:37Z",
+  "texts_commit": "79e5818f0b8b8f688fb4ec10c0a1319f8b2d8ad6",
+  "last_checked": "2026-12-25T09:28:41Z",
   "review_due": null,
   "revisions": [
     {
@@ -244,7 +244,7 @@
       "commit": "f3cc52f443fee762a897a1f67fee2571368f961e",
       "merged_at": "2026-12-25T07:26:37Z",
       "change": "amendment",
-      "level": "L1",
+      "level": "L2",
       "correction": "From 24 February 1995 to 9 April 2019, three determined answers change:\n\n- who declares a state of emergency: the head of state, and no longer another actor named \"Presidente del Consejo de Estado\";\n- who extends it: the head of state, in place of the same named actor;\n- how a general mobilisation is decreed: by a vote of more than half of the members of the Consejo de Estado, and no longer by a decision with no majority stated.\n\nNo answer changes from 10 April 2019 on.",
       "sources": [
         {
@@ -561,6 +561,19 @@
       "commit": "f3cc52f443fee762a897a1f67fee2571368f961e",
       "agent": null,
       "model": "Claude Opus 5.6",
+      "date": "2026-12-25",
+      "withdrawn": null
+    },
+    {
+      "role": "reviewer",
+      "account": {
+        "account_id": 117197308,
+        "login": "KarlaS99"
+      },
+      "revision": 2,
+      "commit": "6e981664738cd39b7ae1366a80aaf09978bdf3b6",
+      "agent": "Claude Code",
+      "model": "Claude Sonnet 5.6",
       "date": "2026-12-25",
       "withdrawn": null
     }
