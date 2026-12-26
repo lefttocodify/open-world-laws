@@ -1814,13 +1814,19 @@ theorem rates_from_october_2019 :
   and_intros <;> rfl
 
 /-- From 2 May 2016 to 17 September 2021 the ministry could reduce the tax of cooperatives with
-capped prices, up to 10 per cent. On the other days they are with the other cooperatives. -/
+capped prices, up to 10 per cent. Whether it could before is a gap, and from 18 September 2021 they
+are with the other cooperatives. -/
 theorem cooperative_with_capped_prices :
-    (cell.fire june2013 coCapped).1 = "non-agricultural-cooperative" ∧
-    (cell.fire march2014 coCapped).1 = "non-agricultural-cooperative" ∧
-    (cell.fire october2014 coCapped).1 = "non-agricultural-cooperative" ∧
-    (cell.fire june2015 coCapped).1 = "non-agricultural-cooperative" ∧
-    (cell.fire { year := 2016, month := 5, day := 1 } coCapped).1 = "non-agricultural-cooperative" ∧
+    cell.fire june2013 coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reductionBefore]) ∧
+    cell.fire march2014 coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reductionBefore]) ∧
+    cell.fire october2014 coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reductionBefore]) ∧
+    cell.fire june2015 coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reductionBefore]) ∧
+    cell.fire { year := 2016, month := 5, day := 1 } coCapped =
+      ("cooperative-with-capped-prices", .undetermined [coopForm, reductionBefore]) ∧
     (cell.fire { year := 2021, month := 9, day := 18 } coCapped).1 =
       "non-agricultural-cooperative" ∧
     (cell.fire june2022 coCapped).1 = "non-agricultural-cooperative" ∧

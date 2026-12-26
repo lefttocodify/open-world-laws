@@ -73,8 +73,9 @@ inductive Kind where
   /-- A cooperative outside agriculture of catering, or of personal or technical services for the
   home, whose products or services have approved maximum prices, and to which the ministry of
   finance applied a reduction in the tax on profits, as item Octavo of Resolución 124/2016 and item
-  Vigésimo Octavo of Resolución 361/2019 say, from 2 May 2016 to 17 September 2021. For the other
-  days the cell gives it the answer of `workerCoop`. -/
+  Vigésimo Octavo of Resolución 361/2019 say, from 2 May 2016 to 17 September 2021. Until 1 May
+  2016, one whose tax was reduced by a rule before them, if there was one. From 18 September 2021
+  the cell gives it the answer of `workerCoop`. -/
   | cappedCoop
   /-- A cooperativa de producción agropecuaria or unidad básica de producción cooperativa, with at
   least half of its income from selling its farm products. -/

@@ -1061,6 +1061,14 @@ def newCompanies : Blocker :=
     any other rule that exempted new ones from the tax on profits for days from 1 January 2013 to \
     1 May 2016: the text mirror does not hold it, nor a text that says what it set"
 
+/-- What came before Resolución 124/2016 for cooperatives with capped prices. -/
+def reductionBefore : Blocker :=
+  .gap "Resolución 427 of 4 December 2012 of the Ministerio de Finanzas y Precios, which item \
+    Trigésimo Tercero of Resolución 124/2016, on cooperatives outside agriculture, repeals, and \
+    any other rule before the latter, for days from 1 January 2013 to 1 May 2016: whether it let \
+    the ministry reduce the tax on profits of those with capped prices, and by how much. The text \
+    mirror does not hold it, nor a text that says what it set"
+
 /-- What was granted to the company by itself, while Ley 77 was in force. -/
 def investBefore : Blocker :=
   .gap "the rules and decisions that gave the company, for days from 1 January 2013 to 27 June \
@@ -1228,9 +1236,19 @@ def coopY2013 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2013]
-    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
+    applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2013, cooperatives outside agriculture with capped prices. -/
+def cappedY2013 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, whose tax the ministry reduced, if it did."
+    basis := [beforeCoop2016, coopBase, coopScale, coopTotal, general2013]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reductionBefore] }
 
 /-- In 2013, agricultural cooperatives, by the scale. -/
 def farmY2013 : Exception Local Answer :=
@@ -1363,9 +1381,19 @@ def coopH2014 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2014, coop2014]
-    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
+    applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- From 1 January to 27 June 2014, cooperatives outside agriculture with capped prices. -/
+def cappedH2014 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, whose tax the ministry reduced, if it did."
+    basis := [beforeCoop2016, coopBase, coopScale, coopTotal, general2014, coop2014]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reductionBefore] }
 
 /-- From 1 January to 27 June 2014, agricultural cooperatives, by the scale. -/
 def farmH2014 : Exception Local Answer :=
@@ -1532,9 +1560,19 @@ def coopY2014 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2014, coop2014]
-    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
+    applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- From 28 June to 31 December 2014, cooperatives outside agriculture with capped prices. -/
+def cappedY2014 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, whose tax the ministry reduced, if it did."
+    basis := [beforeCoop2016, coopBase, coopScale, coopTotal, general2014, coop2014]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reductionBefore] }
 
 /-- From 28 June to 31 December 2014, agricultural cooperatives, by the scale. -/
 def farmY2014 : Exception Local Answer :=
@@ -1699,9 +1737,19 @@ def coopY2015 : Exception Local Answer :=
   { name := "non-agricultural-cooperative"
     summary := "A cooperative outside agriculture."
     basis := [coopBase, coopScale, coopTotal, general2015, coop2015]
-    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
+    applies := fun _ l => l.kind == .workerCoop
     outcome := fun _ _ =>
       .undetermined [coopForm] }
+
+/-- In 2015, cooperatives outside agriculture with capped prices. -/
+def cappedY2015 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, whose tax the ministry reduced, if it did."
+    basis := [beforeCoop2016, coopBase, coopScale, coopTotal, general2015, coop2015]
+    applies := fun _ l => l.kind == .cappedCoop
+    outcome := fun _ _ =>
+      .undetermined [coopForm, reductionBefore] }
 
 /-- In 2015, agricultural cooperatives, by the scale. -/
 def farmY2015 : Exception Local Answer :=
@@ -1873,14 +1921,15 @@ def coopY2016 : Exception Local Answer :=
     outcome := fun _ _ =>
       .undetermined [coopForm] }
 
-/-- In 2016, until 1 May, cooperatives outside agriculture. -/
-def coopEarly2016 : Exception Local Answer :=
-  { name := "non-agricultural-cooperative"
-    summary := "A cooperative outside agriculture."
-    basis := [coopBase, coopScale, coopTotal, general2016, coop2016]
-    applies := fun _ l => l.kind == .workerCoop || l.kind == .cappedCoop
+/-- In 2016, until 1 May, cooperatives outside agriculture with capped prices. -/
+def cappedEarly2016 : Exception Local Answer :=
+  { name := "cooperative-with-capped-prices"
+    summary := "A cooperative outside agriculture of catering or of personal or technical services \
+      for the home, with capped prices, whose tax the ministry reduced, if it did."
+    basis := [beforeCoop2016, coopBase, coopScale, coopTotal, general2016, coop2016]
+    applies := fun _ l => l.kind == .cappedCoop
     outcome := fun _ _ =>
-      .undetermined [coopForm] }
+      .undetermined [coopForm, reductionBefore] }
 
 /-- In 2016, from 2 May, cooperatives outside agriculture with capped prices. -/
 def cappedY2016 : Exception Local Answer :=
@@ -3789,7 +3838,7 @@ def in2013 : Rule Local Answer :=
           .determined pct35 [general2013, term2013, ceiling, payers, force2013] }
     exceptions :=
       [exemptY2013, earlierY2013, beforeY2013, nonresY2013, grossY2013, smallY2013, coopY2013,
-       farmY2013, unitY2013, mixedY2013, creditY2013, stateY2013, resY2013] }
+       cappedY2013, farmY2013, unitY2013, mixedY2013, creditY2013, stateY2013, resY2013] }
 
 /-- From 1 January to 27 June 2014: 35 per cent, by Ley 117/2013, before Ley 118/2014. -/
 def early2014 : Rule Local Answer :=
@@ -3804,7 +3853,7 @@ def early2014 : Rule Local Answer :=
           .determined pct35 [general2014, term2014, ceiling, payers] }
     exceptions :=
       [exemptH2014, earlierH2014, beforeH2014, nonresH2014, grossH2014, smallH2014, coopH2014,
-       farmH2014, unitH2014, mixedH2014, creditH2014, stateH2014, resH2014] }
+       cappedH2014, farmH2014, unitH2014, mixedH2014, creditH2014, stateH2014, resH2014] }
 
 /-- From 28 June to 31 December 2014: 35 per cent, by Ley 117/2013, and Ley 118/2014 is in force. -/
 def late2014 : Rule Local Answer :=
@@ -3819,7 +3868,8 @@ def late2014 : Rule Local Answer :=
           .determined pct35 [general2014, term2014, ceiling, payers] }
     exceptions :=
       [exemptY2014, earlierY2014, beforeY2014, freshY2014, jointY2014, nonresY2014, grossY2014,
-       smallY2014, coopY2014, farmY2014, unitY2014, mixedY2014, creditY2014, stateY2014, resY2014] }
+       smallY2014, coopY2014, cappedY2014, farmY2014, unitY2014, mixedY2014, creditY2014,
+       stateY2014, resY2014] }
 
 /-- In 2015: 35 per cent, by Ley 119/2014. -/
 def in2015 : Rule Local Answer :=
@@ -3834,7 +3884,8 @@ def in2015 : Rule Local Answer :=
           .determined pct35 [general2015, term2015, ceiling, payers] }
     exceptions :=
       [exemptY2015, earlierY2015, beforeY2015, freshY2015, jointY2015, nonresY2015, grossY2015,
-       smallY2015, coopY2015, farmY2015, unitY2015, mixedY2015, creditY2015, stateY2015, resY2015] }
+       smallY2015, coopY2015, cappedY2015, farmY2015, unitY2015, mixedY2015, creditY2015,
+       stateY2015, resY2015] }
 
 /-- In 2016, until 1 May: 35 per cent, by Ley 120/2015. -/
 def early2016 : Rule Local Answer :=
@@ -3849,8 +3900,8 @@ def early2016 : Rule Local Answer :=
           .determined pct35 [general2016, term2016, ceiling, payers] }
     exceptions :=
       [exemptY2016, earlierY2016, beforeY2016, freshY2016, jointY2016, nonresY2016, grossY2016,
-       smallY2016, coopEarly2016, farmY2016, unitY2016, mixedY2016, creditY2016, stateY2016,
-       resY2016] }
+       smallY2016, coopY2016, cappedEarly2016, farmY2016, unitY2016, mixedY2016, creditY2016,
+       stateY2016, resY2016] }
 
 /-- In 2016, from 2 May: 35 per cent, by Ley 120/2015. -/
 def late2016 : Rule Local Answer :=
