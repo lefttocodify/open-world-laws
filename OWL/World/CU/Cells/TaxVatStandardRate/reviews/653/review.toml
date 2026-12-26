@@ -855,3 +855,9 @@ case = "r653_wholesale_2015"
 statement = "r653_is { year := 2015, month := 1, day := 1 } (r653_bulk .company false) { num := 2, den := 100 } = true"
 reason = "The mirror now holds Resolución 345/2015, which applies the tax on wholesale in 2015 only where the goods go at once to final consumption, and says that other legal persons do not pay it. It applies to operations from 1 January 2015. The case is of wholesale that does not go at once to final consumption."
 pull_request = 719
+
+[[superseded]]
+case = "r653_company_goods_2021"
+statement = "r653_is { year := 2021, month := 1, day := 1 } (r653_goods .company) { num := 10, den := 100 } = true"
+reason = "Article 78 of Ley 137/2020 gives the ten per cent save for the exceptions in the legislation in force, and Resolución 41/1997, with other rates for goods sold at free prices in Cuban pesos, stood until 14 January 2021. The cell now leaves to a person whether it was such an exception, as it does for farm products and the other rules in force on that day. From 15 January 2021 the ten per cent holds."
+pull_request = 719

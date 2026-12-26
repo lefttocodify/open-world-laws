@@ -1166,6 +1166,31 @@ def catererSince : Cite :=
       trabajadores por cuenta propia autorizados a ejercer la actividad de servicios \
       gastronómicos." }
 
+/-- Resolución 434/2017, item Quinto: the rules on the same sales before it. -/
+def catererEarlier : Cite :=
+  { source := "CU", provision := "goc-2017-516-o24/quinto"
+    version := "2017-07-10", language := "es"
+    quote := "Derogar la Resolución No. 159, de 25 de marzo de 2014, y dejar sin aplicación el \
+      último párrafo del Anexo No. 4, de la Resolución No. 20, de 12 de enero de 2016, tal y \
+      como quedó modificada mediante la Resolución No. 135, de 30 de marzo de 2016, todas \
+      dictadas por quien resuelve." }
+
+/-- Resolución 124/2016, item Trigésimo Tercero: the resolution on cooperatives outside agriculture
+before it. -/
+def coopEarlier : Cite :=
+  { source := "CU", provision := "goc-2016-408-ex12/trigesimotercero"
+    version := "2016-05-02", language := "es"
+    quote := "Derogar la Resolución No. 427, de 4 de diciembre de 2012, dictada por quien \
+      resuelve." }
+
+/-- Resolución 3/2021: it repeals Resolución 41/1997 and two more, on 15 January 2021. -/
+def freeEnd : Cite :=
+  { source := "CU", provision := "goc-2021-74-ex4/unico"
+    version := "2021-01-15", language := "es"
+    quote := "Derogar las resoluciones 41, 442 y 237, dictadas por la Ministra de Finanzas y \
+      Precios, de 21 de agosto de 1997, de 24 de octubre de 2013 y de 20 de abril de 2017, \
+      respectivamente." }
+
 /-- Resolución 124/2016, item Decimoséptimo: state sellers to catering cooperatives pay the tax as
 the ministry provides. -/
 def coopSeller2016 : Cite :=
@@ -1487,6 +1512,40 @@ def exceptWest : Blocker :=
     legislation in force, and Resolución 86/2018 stood until 18 February 2021, with 5 per cent \
     for farm products in the two provinces and 70 per cent for the goods of the Acopio companies \
     that it names. Either its rates were such exceptions, or the 10 per cent took their place."
+
+/-- From 1 to 14 January 2021, goods sold at free prices and the rate of the budget law. -/
+def exceptFree : Blocker :=
+  .human general2021 "salvo las excepciones establecidas en la legislación vigente"
+    "The budget law gives legal persons 10 per cent on retail, save for the exceptions in the \
+    legislation in force, and Resolución 41/1997 stood until 14 January 2021, with 25 per cent \
+    for industrial goods that are not food and 20 per cent for food, where legal persons sell \
+    them at free prices in Cuban pesos. Either its rates were such exceptions, or the 10 per \
+    cent took their place."
+
+/-- On the same days, the resolutions that ended with it. -/
+def endedRules : Blocker :=
+  .gap "Resoluciones 442 of 24 October 2013 and 237 of 20 April 2017 of the Ministerio de Finanzas \
+    y Precios, which Resolución 3/2021 repeals on 15 January 2021 together with Resolución \
+    41/1997, and which the text mirror does not hold: whether they set, for days from 1 to 14 \
+    January 2021, a rate for goods that legal persons sell retail in Cuban pesos, and which"
+
+/-- From 25 March 2014 to 9 July 2017, the rules on sales to self-employed caterers before
+Resolución 434/2017. -/
+def catererRules : Blocker :=
+  .gap "Resolución 159 of 25 March 2014 of the Ministerio de Finanzas y Precios, from that day, \
+    and the last paragraph of Anexo 4 of its Resolución 20 of 12 January 2016, from that day, as \
+    Resolución 135 of 30 March 2016 changed it, which item Quinto of Resolución 434/2017 repeals \
+    or leaves without application and the text mirror does not hold: whether they set the rate of \
+    the tax on sales for what state suppliers, the Empresa Provincial de la Industria \
+    Alimentaria among them, sell to self-employed workers who provide catering, and which"
+
+/-- Until 1 May 2016, what state entities pay on their sales to catering cooperatives. -/
+def coopSupplierBefore : Blocker :=
+  .gap "Resolución 427 of 4 December 2012 of the Ministerio de Finanzas y Precios, which item \
+    Trigésimo Tercero of Resolución 124/2016, on cooperatives outside agriculture, repeals, and \
+    any rule of that ministry that it refers to, for each day from 1 January 2013 to 1 May 2016, \
+    which the text mirror does not hold: whether they set the rate of the tax on sales for what \
+    state entities sell to the cooperatives that provide catering, and which"
 
 /-- From 1 January to 9 July 2017, the sales of the provincial food company to self-employed
 caterers. -/
@@ -2989,6 +3048,22 @@ def farmStart2021 : Exception Local Answer :=
     applies := fun _ l => farmed l && l.supply == .farm && !(l.seller == .person)
     outcome := fun _ _ => .undetermined [exceptFarm, farmRules] }
 
+/-- From 1 to 14 January 2021, the sales that Resolución 41/1997 does not reach: 10 per cent. -/
+def tenStart2021 : Exception Local Answer :=
+  { name := "general-rate"
+    summary := "A service to the population, or retail goods in convertible or freely convertible \
+      currency, by a legal person; and every sale of a natural person or of a cooperative outside \
+      agriculture."
+    basis := [general2021, term2021, salesTax, servicesTax, salesBase, servicesBase, total2021,
+      person2021, freeSales]
+    applies := fun _ l =>
+      !l.simplified && (l.seller == .person || l.seller == .cooperative ||
+        (!l.wholesale && (!(wares l) || !(l.money == .pesos))))
+    outcome := fun _ _ =>
+      .determined { rate := { num := 10, den := 100 } }
+        [general2021, total2021, person2021, term2021, salesTax, servicesTax, salesBase,
+          servicesBase] }
+
 /-- From 1 January to 18 February 2021, farm products sold by legal persons in Artemisa and
 Mayabeque. -/
 def westStart2021 : Exception Local Answer :=
@@ -3085,6 +3160,29 @@ def farmTen2026 : Exception Local Answer :=
       .determined { rate := { num := 10, den := 100 } }
         [farm2026, general2026, person2026, term2026] }
 
+/-- From 25 March to 31 December 2014, retail of state suppliers to self-employed caterers. -/
+def catererSale2014 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells retail in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [catererEarlier, minister2014, term2014, salesTax]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos &&
+        !l.wholesale
+    outcome := fun _ _ => .undetermined [catererRules] }
+
+/-- In 2015 and 2016, sales of state suppliers to self-employed caterers, wholesale or not. -/
+def catererSale2015 : Exception Local Answer :=
+  { name := "sale-to-self-employed-caterer"
+    summary := "Goods that a state supplier, or the Empresa Provincial de la Industria \
+      Alimentaria, sells in Cuban pesos to a self-employed worker authorised to provide \
+      catering."
+    basis := [catererEarlier, salesTax]
+    applies := fun _ l =>
+      (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [catererRules] }
+
 /-- From 2017 to 2020, sales of state suppliers to self-employed caterers: 35 per cent. -/
 def catererSale : Exception Local Answer :=
   { name := "sale-to-self-employed-caterer"
@@ -3102,9 +3200,9 @@ def foodSaleOpen : Exception Local Answer :=
   { name := "food-company-sale-to-caterer"
     summary := "Goods that the Empresa Provincial de la Industria Alimentaria sells in Cuban \
       pesos to a self-employed worker authorised to provide catering."
-    basis := [caterer50, caterer35, catererSince, salesTax]
+    basis := [caterer50, caterer35, catererSince, catererEarlier, salesTax]
     applies := fun _ l => l.supply == .foodCompany && state l && l.money == .pesos
-    outcome := fun _ _ => .undetermined [foodBefore] }
+    outcome := fun _ _ => .undetermined [foodBefore, catererRules] }
 
 /-- From 10 July 2017 to 31 December 2020, sales of the provincial food company to self-employed
 caterers: 50 per cent. -/
@@ -3191,6 +3289,26 @@ def catererSale2026 : Exception Local Answer :=
     applies := fun _ l =>
       (l.supply == .caterer || l.supply == .foodCompany) && state l && l.money == .pesos
     outcome := fun _ _ => .undetermined [catererAfter2026] }
+
+/-- In 2013 and 2014, retail of state entities to catering cooperatives. -/
+def coopSale2013 : Exception Local Answer :=
+  { name := "sale-to-catering-cooperative"
+    summary := "Supplies, raw materials, parts or equipment that a state entity sells retail in \
+      Cuban pesos to a cooperative outside agriculture that provides catering."
+    basis := [coopEarlier, coopSeller2016, salesTax]
+    applies := fun _ l =>
+      l.supply == .coopCaterer && state l && l.money == .pesos && !l.wholesale
+    outcome := fun _ _ => .undetermined [coopSupplierBefore] }
+
+/-- From 1 January 2015 to 1 May 2016, sales of state entities to catering cooperatives, wholesale
+or not. -/
+def coopSale2015 : Exception Local Answer :=
+  { name := "sale-to-catering-cooperative"
+    summary := "Supplies, raw materials, parts or equipment that a state entity sells in Cuban \
+      pesos to a cooperative outside agriculture that provides catering."
+    basis := [coopEarlier, coopSeller2016, salesTax]
+    applies := fun _ l => l.supply == .coopCaterer && state l && l.money == .pesos
+    outcome := fun _ _ => .undetermined [coopSupplierBefore] }
 
 /-- From 2 May 2016 to 28 October 2019, sales of state entities to catering cooperatives. -/
 def coopSale2016 : Exception Local Answer :=
@@ -3286,6 +3404,15 @@ def catererOverOther : Precedence :=
   { prevails := "sale-to-self-employed-caterer", over := "wholesale-other-sale",
     basis := [caterer35] }
 
+/-- The rules before that one were on the same sales, so they come first too. -/
+def catererEarlyOverBulk : Precedence :=
+  { prevails := "sale-to-self-employed-caterer", over := "wholesale", basis := [catererEarlier] }
+
+/-- The rules before that one were on the same sales, so they come first too. -/
+def catererEarlyOverOther : Precedence :=
+  { prevails := "sale-to-self-employed-caterer", over := "wholesale-other-sale",
+    basis := [catererEarlier] }
+
 /-- What the provincial food company sells to them has a rule of its own. -/
 def foodOverBulk : Precedence :=
   { prevails := "food-company-sale-to-caterer", over := "wholesale", basis := [caterer50] }
@@ -3294,6 +3421,15 @@ def foodOverBulk : Precedence :=
 def foodOverOther : Precedence :=
   { prevails := "food-company-sale-to-caterer", over := "wholesale-other-sale",
     basis := [caterer50] }
+
+/-- The resolution on cooperatives before that of 2016 comes first too, if it had such a rule. -/
+def coopEarlyOverBulk : Precedence :=
+  { prevails := "sale-to-catering-cooperative", over := "wholesale", basis := [coopEarlier] }
+
+/-- The resolution on cooperatives before that of 2016 comes first too, if it had such a rule. -/
+def coopEarlyOverOther : Precedence :=
+  { prevails := "sale-to-catering-cooperative", over := "wholesale-other-sale",
+    basis := [coopEarlier] }
 
 /-- What state entities sell to catering cooperatives has a rule of its own. -/
 def coopCatererOverBulk : Precedence :=
@@ -3402,6 +3538,10 @@ def laterOverForeign : Precedence :=
   { prevails := "earlier-foreign-investment", over := "foreign-currency", basis := [ventureKeep] }
 
 /-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
+def laterOverGeneral : Precedence :=
+  { prevails := "earlier-foreign-investment", over := "general-rate", basis := [ventureKeep] }
+
+/-- What Ley 118/2014 keeps for these sellers comes before the rules for sellers in general. -/
 def laterOverPublic : Precedence :=
   { prevails := "earlier-foreign-investment", over := "not-to-the-population",
     basis := [ventureKeep] }
@@ -3418,14 +3558,31 @@ def in2013 : Rule Local Answer :=
         outcome := fun _ _ =>
           .undetermined [ministerial, freePrices, oneRate2013] }
     exceptions := [quotaEarly, suspend2013, coopTwoRules2013, coopTen2013, lawTen2013, noRate2013,
-      farm2013Open, venture2013]
+      farm2013Open, coopSale2013, venture2013]
     precedence := [farmOverLaw, suspendedOverVenture2013, ventureOverLaw, ventureOverNone,
       ventureOverFarm] }
 
-/-- From 1 January to 27 June 2014, in the year of Ley 117/2013 and with Ley 77/1995 in force: the
+/-- From 1 January to 24 March 2014, in the year of Ley 117/2013 and with Ley 77/1995 in force: the
 rates in Cuban pesos are the minister's. -/
 def early2014 : Rule Local Answer :=
   { inForce := { start := { year := 2014, month := 1, day := 1 },
+                 stop := some { year := 2014, month := 3, day := 24 } }
+    general :=
+      { name := "rate-of-the-minister"
+        summary := "Goods sold retail in Cuban pesos by a legal person."
+        basis := [salesTax, servicesTax, minister2014, minrules2014, term2014, gradual,
+            onlyBudget, freeSales, freeGoods, freeFood]
+        outcome := fun _ _ =>
+          .undetermined [ministerial, freePrices, oneRate2014] }
+    exceptions := [quotaEarly, suspend2014, coopTwoRules2014, coopTen2014, convertible2014,
+      convertibleOther2014, lawTen2014, noRate2014, farm2014Open, coopSale2013, venture2014]
+    precedence := [farmOverLaw, suspendedOverVenture2014, ventureOverLaw, ventureOverNone,
+      ventureOverFarm, ventureOverConvertible] }
+
+/-- From 25 March to 27 June 2014, with Resolución 159/2014 made and Ley 77/1995 in force: the rates
+in Cuban pesos are the minister's. -/
+def spring2014 : Rule Local Answer :=
+  { inForce := { start := { year := 2014, month := 3, day := 25 },
                  stop := some { year := 2014, month := 6, day := 27 } }
     general :=
       { name := "rate-of-the-minister"
@@ -3435,7 +3592,8 @@ def early2014 : Rule Local Answer :=
         outcome := fun _ _ =>
           .undetermined [ministerial, freePrices, oneRate2014] }
     exceptions := [quotaEarly, suspend2014, coopTwoRules2014, coopTen2014, convertible2014,
-      convertibleOther2014, lawTen2014, noRate2014, farm2014Open, venture2014]
+      convertibleOther2014, lawTen2014, noRate2014, farm2014Open, catererSale2014,
+      coopSale2013, venture2014]
     precedence := [farmOverLaw, suspendedOverVenture2014, ventureOverLaw, ventureOverNone,
       ventureOverFarm, ventureOverConvertible] }
 
@@ -3452,7 +3610,8 @@ def late2014 : Rule Local Answer :=
         outcome := fun _ _ =>
           .undetermined [ministerial, freePrices, oneRate2014] }
     exceptions := [quotaEarly, suspend2014, coopTwoRules2014, coopTen2014, convertible2014,
-      convertibleOther2014, lawTen2014, noRate2014, farm2014Open, ventureLater]
+      convertibleOther2014, lawTen2014, noRate2014, farm2014Open, catererSale2014,
+      coopSale2013, ventureLater]
     precedence := [farmOverLaw, suspendedOverVenture2014, laterOverConvertible, laterOverLaw,
       laterOverNone, laterOverFarm] }
 
@@ -3468,9 +3627,11 @@ def in2015 : Rule Local Answer :=
         outcome := fun _ _ =>
           .undetermined [ministerial, freePrices, oneRate2015] }
     exceptions := [quotaEarly, coopTen2015, convertible2015, convertibleOther2015, wholesale2015,
-      lawTen2015, lawOrMinister2015, noRate2015, wholesaleOther2015, farm2015Open, ventureLater]
-    precedence := [farmOverMinister, exemptOverVenture2015, laterOverConvertible, laterOverLaw,
-      laterOverMinister, laterOverNone, laterOverFarm, laterOverBulk] }
+      lawTen2015, lawOrMinister2015, noRate2015, wholesaleOther2015, farm2015Open, catererSale2015,
+      coopSale2015, ventureLater]
+    precedence := [farmOverMinister, catererEarlyOverBulk, catererEarlyOverOther,
+      coopEarlyOverBulk, coopEarlyOverOther, exemptOverVenture2015, laterOverConvertible,
+      laterOverLaw, laterOverMinister, laterOverNone, laterOverFarm, laterOverBulk] }
 
 /-- From 1 January to 1 May 2016, in the year of Ley 120/2015: the rates in Cuban pesos are the
 minister's. -/
@@ -3485,8 +3646,10 @@ def early2016 : Rule Local Answer :=
         outcome := fun _ _ =>
           .undetermined [ministerial, freePrices, oneRate2016] }
     exceptions := [quotaEarly, coopTen2016, convertible2016, convertibleOther2016, wholesale2016,
-      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016, farm2016Open, ventureLater]
-    precedence := [farmOverMinister, laterOverConvertible, laterOverLaw, laterOverMinister,
+      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016, farm2016Open, catererSale2015,
+      coopSale2015, ventureLater]
+    precedence := [farmOverMinister, catererEarlyOverBulk, catererEarlyOverOther,
+      coopEarlyOverBulk, coopEarlyOverOther, laterOverConvertible, laterOverLaw, laterOverMinister,
       laterOverNone, laterOverFarm, laterOverBulk, laterOverOther] }
 
 /-- From 2 May to 31 December 2016, with Resolución 124/2016 in force: the rates in Cuban pesos are
@@ -3502,9 +3665,10 @@ def late2016 : Rule Local Answer :=
         outcome := fun _ _ =>
           .undetermined [ministerial, freePrices, oneRate2016] }
     exceptions := [quotaEarly, coopTen2016, convertible2016, convertibleOther2016, wholesale2016,
-      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016, farm2016Open, coopSale2016,
-      ventureLater]
-    precedence := [farmOverMinister, coopCatererOverBulk, coopCatererOverOther,
+      wholesaleOther2016, lawTen2016, lawOrMinister2016, noRate2016, farm2016Open, catererSale2015,
+      coopSale2016, ventureLater]
+    precedence := [farmOverMinister, catererEarlyOverBulk, catererEarlyOverOther,
+      coopCatererOverBulk, coopCatererOverOther,
       laterOverConvertible, laterOverLaw, laterOverMinister, laterOverNone, laterOverFarm,
       laterOverBulk, laterOverOther] }
 
@@ -3651,9 +3815,27 @@ def in2020 : Rule Local Answer :=
       foodOverBulk, foodOverOther, laterOverConvertible, laterOverLaw, laterOverMinister,
       laterOverNone, laterOverFarm, laterOverWest, laterOverBulk, laterOverOther] }
 
-/-- From 1 January to 18 February 2021, in the year of Ley 137/2020: 10 per cent. -/
-def early2021 : Rule Local Answer :=
+/-- From 1 to 14 January 2021, with Resolución 41/1997 still in force: whether its rates stand
+beside the 10 per cent is open. -/
+def start2021 : Rule Local Answer :=
   { inForce := { start := { year := 2021, month := 1, day := 1 },
+                 stop := some { year := 2021, month := 1, day := 14 } }
+    general :=
+      { name := "general-rate-or-earlier-rules"
+        summary := "Goods sold retail in Cuban pesos by a legal person other than a cooperative \
+          outside agriculture."
+        basis := [general2021, term2021, freeSales, freeGoods, freeFood, freeEnd, salesTax,
+            salesBase]
+        outcome := fun _ _ =>
+          .undetermined [exceptFree, endedRules] }
+    exceptions := [quotaEarly, tenStart2021, beyond2021, farmStart2021, westStart2021,
+      acopioStart2021, catererSale2021, coopSale2019, ventureLater]
+    precedence := [catererOverPublic, coopCatererOverPublic, laterOverFarm, laterOverWest,
+      laterOverGeneral, laterOverPublic] }
+
+/-- From 15 January to 18 February 2021, in the year of Ley 137/2020: 10 per cent. -/
+def early2021 : Rule Local Answer :=
+  { inForce := { start := { year := 2021, month := 1, day := 15 },
                  stop := some { year := 2021, month := 2, day := 18 } }
     general :=
       { name := "general-rate"
@@ -3826,8 +4008,8 @@ def cell : Cell topic :=
     fromStandard := fun _ _ =>
       { seller := .company, supply := .goods, money := .pesos, wholesale := false,
         direct := false, digital := false, simplified := false }
-    versions := [in2013, early2014, late2014, in2015, early2016, late2016, early2017, late2017,
-      early2018, late2018, early2019, late2019, in2020, early2021, middle2021, late2021, in2022,
-      in2023, early2024, late2024, in2025, in2026, from2027] }
+    versions := [in2013, early2014, spring2014, late2014, in2015, early2016, late2016, early2017,
+      late2017, early2018, late2018, early2019, late2019, in2020, start2021, early2021, middle2021,
+      late2021, in2022, in2023, early2024, late2024, in2025, in2026, from2027] }
 
 end OWL.World.CU.Cells.TaxVatStandardRate

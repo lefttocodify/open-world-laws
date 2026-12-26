@@ -63,15 +63,15 @@ inductive Supply where
   On the others it is as `goods`. -/
   | acopio
   /-- Goods that a state supplier sells, for their use and consumption, to a self-employed worker
-  authorised to provide catering, outside `foodCompany`. It is set apart from 2017 to 2026. On the
-  other days it is as `goods`. -/
+  authorised to provide catering, outside `foodCompany`. It is set apart from 25 March 2014 to the
+  end of 2026, in 2014 only where the sale is retail. On the other days it is as `goods`. -/
   | caterer
   /-- Goods that the Empresa Provincial de la Industria Alimentaria sells to such a worker. It is
   set apart on the same days as `caterer`. -/
   | foodCompany
   /-- Supplies, raw materials, parts or equipment that a state entity sells to a cooperative outside
-  agriculture that provides catering. It is set apart from 2 May 2016 to 17 September 2021. On the
-  other days it is as `goods`. -/
+  agriculture that provides catering. It is set apart until 17 September 2021, in 2013 and 2014
+  only where the sale is retail. On the other days it is as `goods`. -/
   | coopCaterer
   /-- A service that is not catering. -/
   | service

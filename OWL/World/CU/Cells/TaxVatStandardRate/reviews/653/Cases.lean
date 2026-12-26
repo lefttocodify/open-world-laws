@@ -82,12 +82,6 @@ theorem r653_company_goods_2020_last_day :
       (r653_goods .company) = true := by
   and_intros <;> rfl
 
-/-- Ley 137 article 78: legal persons pay ten per cent on retail sales. -/
-theorem r653_company_goods_2021 :
-    r653_is { year := 2021, month := 1, day := 1 } (r653_goods .company)
-      { num := 10, den := 100 } = true := by
-  and_intros <;> rfl
-
 /-- Ley 164 article 76: ten per cent. -/
 theorem r653_company_goods_2024 :
     r653_is { year := 2024, month := 6, day := 1 } (r653_goods .company)

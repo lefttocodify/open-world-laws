@@ -523,13 +523,43 @@ theorem first_day_of_the_cell :
     isPartial (cell.standard { year := 2012, month := 12, day := 31 }).2 = true := by
   and_intros <;> rfl
 
-/-- 10 per cent starts on 1 January 2021, by the budget law of that year. -/
+/-- 10 per cent starts on 1 January 2021, by the budget law of that year. For goods that legal
+persons sell retail in Cuban pesos it is open until 14 January, while Resolución 41/1997 stands. -/
 theorem first_day_of_2021 :
     (cell.standard { year := 2020, month := 12, day := 31 }).2 =
       .undetermined [ministerial, freePrices, oneRate2020] ∧
-    (cell.standard { year := 2021, month := 1, day := 1 }).1 = "general-rate" ∧
-    (cell.standard { year := 2021, month := 1, day := 1 }).2.value? =
+    (cell.standard { year := 2021, month := 1, day := 1 }).1 = "general-rate-or-earlier-rules" ∧
+    (cell.standard { year := 2021, month := 1, day := 1 }).2 =
+      .undetermined [exceptFree, endedRules] ∧
+    (cell.standard { year := 2021, month := 1, day := 14 }).2 =
+      .undetermined [exceptFree, endedRules] ∧
+    (cell.standard { year := 2021, month := 1, day := 15 }).1 = "general-rate" ∧
+    (cell.standard { year := 2021, month := 1, day := 15 }).2.value? =
       some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- From 1 to 14 January 2021 the sales that Resolución 41/1997 does not reach have the 10 per cent,
+and the other classes answer as on the days after. -/
+theorem other_sales_at_the_start_of_2021 :
+    (cell.fire { year := 2021, month := 1, day := 1 } service).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 1 } service).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } catering).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } foreignShop).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } personShop).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } farmPerson).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } coopShop).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } coopBulk).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } assocShop).1 =
+      "general-rate-or-earlier-rules" ∧
+    (cell.fire { year := 2021, month := 1, day := 15 } assocShop).1 = "general-rate" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } bulk).1 = "not-to-the-population" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } acopioShop).1 = "acopio-companies" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } ventureWork).1 =
+      "earlier-foreign-investment" ∧
+    (cell.fire { year := 2021, month := 1, day := 14 } quotaWorker).1 = "simplified-regime" := by
   and_intros <;> rfl
 
 /-- The budget law cited changes on 1 January 2022. -/
@@ -1669,10 +1699,52 @@ theorem farm_products_from_2021 :
     (cell.fire june2027 farmShop).1 = "year-without-budget-law" := by
   and_intros <;> rfl
 
+/-- The classes with 10 per cent in 2014 have it from the first day of the year, before the cut at
+25 March. -/
+theorem other_sales_at_the_start_of_2014 :
+    (cell.fire { year := 2014, month := 1, day := 1 } coopShop).1 = "cooperative" ∧
+    (cell.fire { year := 2014, month := 1, day := 1 } coopShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire { year := 2014, month := 3, day := 24 } tourismShop).1 = "convertible-pesos" ∧
+    (cell.fire { year := 2014, month := 3, day := 24 } tourismShop).2.value? =
+      some { rate := { num := 10, den := 100 } } ∧
+    (cell.fire { year := 2014, month := 3, day := 24 } personShop).1 = "rate-in-ley-113" ∧
+    (cell.fire { year := 2014, month := 3, day := 24 } personShop).2.value? =
+      some { rate := { num := 10, den := 100 } } := by
+  and_intros <;> rfl
+
+/-- Before Resolución 434/2017, from 25 March 2014, the rules on sales to self-employed caterers are
+not held. In 2014 the budget law applies no tax to those that are wholesale. -/
+theorem sales_to_self_employed_caterers_before_2017 :
+    (cell.fire { year := 2014, month := 3, day := 24 } catererGoods).1 = "rate-of-the-minister" ∧
+    (cell.fire { year := 2014, month := 3, day := 25 } catererGoods).1 =
+      "sale-to-self-employed-caterer" ∧
+    (cell.fire { year := 2014, month := 3, day := 25 } catererGoods).2 =
+      .undetermined [catererRules] ∧
+    (cell.fire { year := 2014, month := 12, day := 31 } foodGoods).2 =
+      .undetermined [catererRules] ∧
+    (cell.fire june2014 catererBulk).1 = "not-applied-in-the-year" ∧
+    (cell.fire { year := 2014, month := 12, day := 31 } foodOther).1 = "not-applied-in-the-year" ∧
+    (cell.fire june2015 catererGoods).2 = .undetermined [catererRules] ∧
+    (cell.fire june2015 catererBulk).1 = "sale-to-self-employed-caterer" ∧
+    (cell.fire june2015 catererBulk).2 = .undetermined [catererRules] ∧
+    (cell.fire june2015 catererOther).1 = "sale-to-self-employed-caterer" ∧
+    (cell.fire june2015 foodBulk).2 = .undetermined [catererRules] ∧
+    (cell.fire { year := 2016, month := 1, day := 1 } catererBulk).2 =
+      .undetermined [catererRules] ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } foodOther).2 =
+      .undetermined [catererRules] ∧
+    (cell.fire june2016 catererBulk).2 = .undetermined [catererRules] ∧
+    (cell.fire june2016 foodGoods).2 = .undetermined [catererRules] := by
+  and_intros <;> rfl
+
 /-- Resolución 434/2017 gives state suppliers 35 per cent on what they sell to self-employed
 caterers, from 1 January 2017, wholesale or not. -/
 theorem sales_to_self_employed_caterers :
-    (cell.fire { year := 2016, month := 12, day := 31 } catererGoods).1 = "rate-of-the-minister" ∧
+    (cell.fire { year := 2016, month := 12, day := 31 } catererGoods).1 =
+      "sale-to-self-employed-caterer" ∧
+    (cell.fire { year := 2016, month := 12, day := 31 } catererGoods).2 =
+      .undetermined [catererRules] ∧
     (cell.fire { year := 2017, month := 1, day := 1 } catererGoods).1 =
       "sale-to-self-employed-caterer" ∧
     (cell.fire { year := 2017, month := 1, day := 1 } catererGoods).2.value? =
@@ -1706,7 +1778,7 @@ theorem sales_of_the_provincial_food_company :
     (cell.fire { year := 2017, month := 7, day := 9 } foodGoods).1 =
       "food-company-sale-to-caterer" ∧
     (cell.fire { year := 2017, month := 7, day := 9 } foodGoods).2 =
-      .undetermined [foodBefore] ∧
+      .undetermined [foodBefore, catererRules] ∧
     (cell.fire { year := 2017, month := 7, day := 10 } foodGoods).1 =
       "food-company-sale-to-caterer" ∧
     (cell.fire { year := 2017, month := 7, day := 10 } foodGoods).2.value? =
@@ -1758,10 +1830,27 @@ theorem sales_to_self_employed_caterers_from_2021 :
     (cell.fire june2027 catererGoods).1 = "year-without-budget-law" := by
   and_intros <;> rfl
 
-/-- What state entities pay on sales to catering cooperatives is not held, from 2 May 2016 to 17
-September 2021. -/
+/-- What state entities pay on sales to catering cooperatives is not held until 17 September 2021.
+In 2013 and 2014 the budget law applies no tax to those that are wholesale. -/
 theorem sales_to_catering_cooperatives :
-    (cell.fire { year := 2016, month := 5, day := 1 } coopSupplies).1 = "rate-of-the-minister" ∧
+    (cell.fire { year := 2013, month := 1, day := 1 } coopSupplies).1 =
+      "sale-to-catering-cooperative" ∧
+    (cell.fire { year := 2013, month := 1, day := 1 } coopSupplies).2 =
+      .undetermined [coopSupplierBefore] ∧
+    (cell.fire june2013 coopSuppliesBulk).1 = "not-applied-in-the-year" ∧
+    (cell.fire { year := 2014, month := 1, day := 1 } coopSupplies).2 =
+      .undetermined [coopSupplierBefore] ∧
+    (cell.fire june2014 coopSupplies).2 = .undetermined [coopSupplierBefore] ∧
+    (cell.fire { year := 2014, month := 12, day := 31 } coopSupplies).2 =
+      .undetermined [coopSupplierBefore] ∧
+    (cell.fire { year := 2014, month := 12, day := 31 } coopSuppliesOther).1 =
+      "not-applied-in-the-year" ∧
+    (cell.fire june2015 coopSuppliesBulk).2 = .undetermined [coopSupplierBefore] ∧
+    (cell.fire june2015 coopSuppliesOther).2 = .undetermined [coopSupplierBefore] ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coopSuppliesBulk).2 =
+      .undetermined [coopSupplierBefore] ∧
+    (cell.fire { year := 2016, month := 5, day := 1 } coopSupplies).2 =
+      .undetermined [coopSupplierBefore] ∧
     (cell.fire { year := 2016, month := 5, day := 2 } coopSupplies).1 =
       "sale-to-catering-cooperative" ∧
     (cell.fire { year := 2016, month := 5, day := 2 } coopSupplies).2 =
