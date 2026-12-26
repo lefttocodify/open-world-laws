@@ -314,12 +314,6 @@ theorem r489_after_council_later :
   and_intros <;> rfl
 
 /-- Written after reading: whether an election between sessions needs ratification is left open. -/
-theorem r489_after_ratify_new :
-    r489on r489_new r489recess (r489routes (fun l => l.any
-      (fun r => r.appointment.confirm.value? == none))) = true := by
-  and_intros <;> rfl
-
-/-- Written after reading: whether an election between sessions needs ratification is left open. -/
 theorem r489_after_ratify_later :
     r489on r489_later r489recess (r489routes (fun l => l.any
       (fun r => r.appointment.confirm.value? == none))) = true := by

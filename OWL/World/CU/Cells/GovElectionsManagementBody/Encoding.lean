@@ -13,9 +13,9 @@ July 2019, gives it twenty-one members for five years: a president, a vice-presi
 secretary, whom the President of the Republic proposes, and eighteen others, whom the president of
 the council proposes. The Ley No. 131/2019 and the Ley No. 136/2020 add to who elects between
 sessions and to who proposes, and leave to a person who elects the vice-president and the secretary
-between sessions, as the Ley Electoral does. Whether the Assembly must ratify what the Consejo de
-Estado elects between its sessions is left to a person too. The first council was elected in 2019 on
-another proposal. What holds during an exceptional or disaster situation is left to a person.
+between sessions, as the Ley Electoral does. The Assembly ratifies what the Consejo de Estado elects
+between its sessions. The first council was elected in 2019 on another proposal. What holds during
+an exceptional or disaster situation is left to a person.
 -/
 
 namespace OWL.World.CU.Cells.GovElectionsManagementBody
@@ -370,6 +370,13 @@ def n108 : Cite :=
     quote := "se considera aprobada la propuesta si obtiene el cincuenta (50) por ciento más uno \
       (1) de los votos válidos emitidos por los diputados presentes" }
 
+/-- Ley No. 131/2019, article 181: the Assembly ratifies by its ordinary vote. -/
+def n181 : Cite :=
+  { source := "CU", provision := "goc-2020-49-ex6/articulo-181"
+    version := "2020-01-16", language := "es"
+    quote := "decide en votación ordinaria si ratifica o no los decretos-leyes y acuerdos que se \
+      le sometan" }
+
 /-- Ley No. 131/2019, article 188.1: the Consejo de Estado submits its agreements to the Assembly's
 ratification. -/
 def n188 : Cite :=
@@ -430,6 +437,21 @@ def p24 : Cite :=
       elección, suspensión o revocación del Vicepresidente y Secretario del Consejo Electoral \
       Nacional, según corresponda" }
 
+/-- Acuerdo IX-50 of 2019 of the National Assembly: it ratifies the agreements that the Consejo de
+Estado adopted from 8 July to 13 December 2019. -/
+def ix50 : Cite :=
+  { source := "CU", provision := "goc-2020-25-o2/precepto"
+    version := "2020-01-13", language := "es"
+    quote := "Ratificar los decretos-leyes y acuerdos adoptados por el Consejo de Estado" }
+
+/-- Acuerdo IX-165 of the National Assembly: agreements that release and elect authorities of this
+council are among those of 2022 that it ratifies. -/
+def ix165 : Cite :=
+  { source := "CU", provision := "goc-2023-254-o28/precepto"
+    version := "2023-03-31", language := "es"
+    quote := "cuatro (4) liberando y eligiendo a autoridades electorales del Consejo Electoral \
+      Nacional" }
+
 /-- The Consejo de Estado's own rules until 9 April 2019, which the mirror does not hold. -/
 def ownRules : Blocker :=
   .gap "the rules of its own that article 90 p) of the Constitution of 1976 has the Consejo de \
@@ -470,7 +492,9 @@ def recessElector : Blocker :=
     Constitution lets it fill the posts that the Assembly decides, and of this council sets apart \
     only the president. But articles 36.2 and 227.1 of the Ley Electoral name the Assembly alone \
     for these two, and articles 231.2 and 231.3 have the Assembly elect a new one at its next \
-    session, so the election can also be read to wait for that session."
+    session, so the election can also be read to wait for that session. Whether another body \
+    confirms goes with it: the Assembly ratifies what the Consejo de Estado elects, by article \
+    120 of the Constitution, and no other body decides where the Assembly itself elects."
 
 /-- Who elects the vice-president and the secretary between sessions, from the Ley No. 131/2019 to
 the Ley No. 136/2020. -/
@@ -481,7 +505,9 @@ def recessElectorSince2020 : Blocker :=
     No. 131/2019 has it elect the members of this council then, without setting these two apart. \
     But articles 36.2 and 227.1 of the Ley Electoral name the Assembly alone for them, and \
     articles 231.2 and 231.3 have the Assembly elect a new one at its next session, so the \
-    election can also be read to wait for that session."
+    election can also be read to wait for that session. Whether another body confirms goes with \
+    it: the Assembly ratifies what the Consejo de Estado elects, by article 120 of the \
+    Constitution, and no other body decides where the Assembly itself elects."
 
 /-- Who elects the vice-president and the secretary between sessions, since the Ley No. 136/2020. -/
 def recessElectorSince136 : Blocker :=
@@ -493,32 +519,10 @@ def recessElectorSince136 : Blocker :=
     the Ley No. 131/2019 has the Consejo de Estado elect the members of this council between \
     sessions, without setting these two apart. But articles 36.2 and 227.1 of the Ley Electoral \
     name the Assembly alone for them, and articles 231.2 and 231.3 have the Assembly elect a new \
-    one at its next session, so the election can also be read to wait for that session."
-
-/-- Whether the Assembly must ratify what the Consejo de Estado elects between sessions, on the
-Constitution alone. -/
-def ratification : Blocker :=
-  .human c120 "se someten a la ratificación de la Asamblea Nacional"
-    "Whether the National Assembly must ratify, at its next session, the election of a member of \
-    the Consejo Electoral Nacional by the Consejo de Estado. Article 120 of the Constitution \
-    submits to that ratification the agreements that the Consejo de Estado adopts. On one reading \
-    the election is such an agreement. On the other it stands by itself, since article 122 k) \
-    gives the Consejo de Estado the power to elect between sessions, and of these very elections \
-    says that it reports to the Assembly, «a los efectos que corresponda»."
-
-/-- Whether the Assembly must ratify what the Consejo de Estado elects between sessions, since the
-Ley No. 131/2019. -/
-def ratificationSince2020 : Blocker :=
-  .human n188 "somete a la ratificación de esta los decretos-leyes y acuerdos adoptados"
-    "Whether the National Assembly must ratify, at its next session, the election of a member of \
-    the Consejo Electoral Nacional by the Consejo de Estado. Article 120 of the Constitution and \
-    article 188.1 of the Ley No. 131/2019 submit to that ratification the agreements that the \
-    Consejo de Estado adopts, and article 262.1 of that law has it adopt all its decisions by \
-    decree-laws and agreements. On one reading the election is one of them. On the other it \
-    stands by itself: of these very elections article 122 k) of the Constitution and article \
-    308.5 of the law say only that the Consejo de Estado reports to the Assembly, «a los efectos \
-    que corresponda», while article 258 f) says so in words where a designation by that council \
-    is subject to ratification."
+    one at its next session, so the election can also be read to wait for that session. Whether \
+    another body confirms goes with it: the Assembly ratifies what the Consejo de Estado elects, \
+    by article 120 of the Constitution, and no other body decides where the Assembly itself \
+    elects."
 
 /-- Who runs the elections in a war or an emergency, before the Ley No. 75. -/
 def runner1992 : Blocker :=
@@ -622,11 +626,14 @@ def proposer : Blocker :=
 hold. -/
 def councilRules : Blocker :=
   .gap "the Reglamento del Consejo de Defensa Nacional, which article 27 of the Ley No. 75, De la \
-    Defensa Nacional, has the Consejo de Estado approve, and the law on the situations of \
-    disaster that article 223 of the Constitution calls for, so far as each is in force on or \
-    after 10 April 2019: whether they say who runs the elections, and who proposes, elects and \
-    revokes the members of the Consejo Electoral Nacional, during an exceptional or disaster \
-    situation, and which the text mirror does not hold"
+    Defensa Nacional, has the Consejo de Estado approve; the special legislation for exceptional \
+    situations that article 13 of that law refers to; the laws that articles 219, 222 and 223 of \
+    the Constitution call for, on that council, on the exceptional situations and on the \
+    situations of disaster; and, until 18 January 2023, the Directiva 1 of the President of that \
+    council of 8 April 2010, on the reduction of disasters: so far as each is in force on or \
+    after 10 April 2019 and is not the Ley No. 75, whether they say who runs the elections, and \
+    who proposes, elects and revokes the members of the Consejo Electoral Nacional, during an \
+    exceptional or disaster situation, and which the text mirror does not hold"
 
 /-- More than half of the votes cast: a simple majority of votes. -/
 def halfOfVotes : VoteThreshold :=
@@ -648,6 +655,22 @@ def assemblyVoteSince2020 : Step := .vote .legislature [halfOfValid] [halfOfMemb
 
 /-- The Consejo de Estado votes on one name, by a simple majority of its members. -/
 def councilVote : Step := .vote (.other "Consejo de Estado") [halfOfMembers]
+
+/-- The National Assembly ratifies at its next session what the Consejo de Estado elected. -/
+def ratified2019 : Outcome (List Step) :=
+  .determined [assemblyVote] [c120, c110, c110quorum]
+
+/-- The same, under the Ley Electoral of 2019. -/
+def ratifiedLaw127 : Outcome (List Step) :=
+  .determined [assemblyVote] [c120, ix50, c110, c110quorum]
+
+/-- The same, since the Ley No. 131/2019 says how that Assembly votes. -/
+def ratifiedLaw131 : Outcome (List Step) :=
+  .determined [assemblyVoteSince2020] [c120, n188, n262, n181, ix50, n108, c110quorum]
+
+/-- The same, since the Ley No. 136/2020. -/
+def ratifiedLaw136 : Outcome (List Step) :=
+  .determined [assemblyVoteSince2020] [c120, n188, n262, n181, ix50, ix165, n108, c110quorum]
 
 /-- The President of the Republic proposes. -/
 def presidentMoves : Step := .initiative [.actor .headOfState]
@@ -721,7 +744,7 @@ def deputiesRecess2019 : Route :=
     appointment :=
       { nominate := .delegated (.body .legislature) [c214, transitional1]
         appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c213elected]
-        confirm := .undetermined [ratification]
+        confirm := ratified2019
         term := .delegated (.body .legislature) [c214, transitional1]
         remove := .determined [.atWill [assemblyVote], .atWill [councilVote]]
           [c109revoke, c213elected, c110, c110quorum, c122, c123] } }
@@ -732,7 +755,7 @@ def vocalesRecess2019 : Route :=
     appointment :=
       { nominate := .delegated (.body .legislature) [c214, transitional1]
         appoint := .determined [.elect (.other "Consejo de Estado")] [c122, c213elected]
-        confirm := .undetermined [ratification]
+        confirm := ratified2019
         term := .delegated (.body .legislature) [c214, transitional1]
         remove := .determined [.atWill [assemblyVote], .atWill [councilVote]]
           [c109revoke, c213elected, c110, c110quorum, c122, c123] } }
@@ -812,7 +835,7 @@ def deputiesRecessLaw127 : Route :=
     appointment :=
       { nominate := .determined (.only [.actor .headOfState]) [e36chairs, e227]
         appoint := .undetermined [recessElector]
-        confirm := .undetermined [ratification]
+        confirm := .undetermined [recessElector]
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .determined [.atWill [assemblyVote], .atWill [councilVote]]
           [c109revoke, c213elected, c110, c110quorum, c122, c123] } }
@@ -825,7 +848,7 @@ def vocalesRecessLaw127 : Route :=
           (.only [.actor (.other "presidente del Consejo Electoral Nacional")]) [e36others, e228]
         appoint := .determined [councilVote, .elect (.other "Consejo de Estado")]
           [c122, c213elected, e36others, e228, e228same, e227vote, e227secret, c123]
-        confirm := .undetermined [ratification]
+        confirm := ratifiedLaw127
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .determined [.atWill [assemblyVote], .atWill [councilVote]]
           [c109revoke, c213elected, c110, c110quorum, c122, c123] } }
@@ -914,7 +937,7 @@ def deputiesRecessLaw131 : Route :=
     appointment :=
       { nominate := .determined (.only [.actor .headOfState]) [e36chairs, e227]
         appoint := .undetermined [recessElectorSince2020]
-        confirm := .undetermined [ratificationSince2020]
+        confirm := .undetermined [recessElectorSince2020]
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .determined [.atWill [assemblyVoteSince2020], .atWill [councilVote]]
           [c109revoke, c213elected, n21, n22, n18, n108, c110quorum, c122, c123, n308] } }
@@ -927,7 +950,7 @@ def vocalesRecessLaw131 : Route :=
           (.only [.actor (.other "presidente del Consejo Electoral Nacional")]) [e36others, e228]
         appoint := .determined [councilVote, .elect (.other "Consejo de Estado")]
           [c122, c213elected, e36others, e228, e228same, e227vote, e227secret, c123, n308]
-        confirm := .undetermined [ratificationSince2020]
+        confirm := ratifiedLaw131
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .determined [.atWill [assemblyVoteSince2020], .atWill [councilVote]]
           [c109revoke, c213elected, n21, n22, n18, n108, c110quorum, c122, c123, n308] } }
@@ -1017,7 +1040,7 @@ def deputiesRecessLaw136 : Route :=
     appointment :=
       { nominate := .determined (.only [.actor .headOfState]) [e36chairs, e227, p24]
         appoint := .undetermined [recessElectorSince136]
-        confirm := .undetermined [ratificationSince2020]
+        confirm := .undetermined [recessElectorSince136]
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .determined
           [.atWill [presidentMoves, assemblyVoteSince2020], .atWill [presidentMoves, councilVote]]
@@ -1031,7 +1054,7 @@ def vocalesRecessLaw136 : Route :=
           (.only [.actor (.other "presidente del Consejo Electoral Nacional")]) [e36others, e228]
         appoint := .determined [councilVote, .elect (.other "Consejo de Estado")]
           [c122, c213elected, e36others, e228, e228same, e227vote, e227secret, c123, n308]
-        confirm := .undetermined [ratificationSince2020]
+        confirm := ratifiedLaw136
         term := .determined { term := some { count := 5, unit := .year } } [e27]
         remove := .determined [.atWill [assemblyVoteSince2020], .atWill [councilVote]]
           [c109revoke, c213elected, n21, n22, n18, n108, c110quorum, c122, c123, n308] } }
@@ -1198,7 +1221,7 @@ def recessLaw127 : Exception Local Answer :=
     summary := "The members elected between two sessions of the National Assembly."
     basis := [c109, c109revoke, c110, c110quorum, c120, c122, c122president, c122report, c123, c128,
       c211, c212, c213elected, e27, e34, e35, e36, e36chairs, e36others, e51, e227, e227vote,
-      e227secret, e228, e228same, e231]
+      e227secret, e228, e228same, e231, ix50]
     applies := fun _ l => l.setting == .recess
     outcome := fun _ _ =>
       .determined
@@ -1207,7 +1230,7 @@ def recessLaw127 : Exception Local Answer :=
             [e36, c213elected, c122, c122president] }
         [c109, c109revoke, c110, c110quorum, c120, c122, c122president, c122report, c123, c128,
          c211, c212, c213elected, e27, e34, e35, e36, e36chairs, e36others, e51, e227, e227vote,
-         e227secret, e228, e228same, e231] }
+         e227secret, e228, e228same, e231, ix50] }
 
 /-- The first council, elected in 2019, under the Ley Electoral of 2019. -/
 def firstLaw127 : Exception Local Answer :=
@@ -1230,7 +1253,7 @@ def recessLaw131 : Exception Local Answer :=
     summary := "The members elected between two sessions of the National Assembly."
     basis := [c109, c109revoke, c110quorum, c120, c122, c122president, c122report, c123, c128, c211,
       c212, c213elected, e27, e34, e35, e36, e36chairs, e36others, e51, e227, e227vote, e227secret,
-      e228, e228same, e231, n18, n20, n21, n22, n108, n188, n262, n308, n308report]
+      e228, e228same, e231, n18, n20, n21, n22, n108, n188, n262, n308, n308report, n181, ix50]
     applies := fun _ l => l.setting == .recess
     outcome := fun _ _ =>
       .determined
@@ -1239,7 +1262,8 @@ def recessLaw131 : Exception Local Answer :=
             [e36, c213elected, c122, c122president, n308] }
         [c109, c109revoke, c110quorum, c120, c122, c122president, c122report, c123, c128, c211,
          c212, c213elected, e27, e34, e35, e36, e36chairs, e36others, e51, e227, e227vote,
-         e227secret, e228, e228same, e231, n18, n20, n21, n22, n108, n188, n262, n308, n308report] }
+         e227secret, e228, e228same, e231, n18, n20, n21, n22, n108, n188, n262, n308, n308report,
+         n181, ix50] }
 
 /-- The first council, elected in 2019, since the Ley No. 131/2019. -/
 def firstLaw131 : Exception Local Answer :=
@@ -1263,7 +1287,8 @@ def recessLaw136 : Exception Local Answer :=
     summary := "The members elected between two sessions of the National Assembly."
     basis := [c109, c109revoke, c110quorum, c120, c122, c122president, c122report, c123, c128, c211,
       c212, c213elected, e27, e34, e35, e36, e36chairs, e36others, e51, e227, e227vote, e227secret,
-      e228, e228same, e231, n18, n20, n21, n22, n108, n188, n262, n308, n308report, p23, p24]
+      e228, e228same, e231, n18, n20, n21, n22, n108, n188, n262, n308, n308report, p23, p24, n181,
+      ix50, ix165]
     applies := fun _ l => l.setting == .recess
     outcome := fun _ _ =>
       .determined
@@ -1273,7 +1298,7 @@ def recessLaw136 : Exception Local Answer :=
         [c109, c109revoke, c110quorum, c120, c122, c122president, c122report, c123, c128, c211,
          c212, c213elected, e27, e34, e35, e36, e36chairs, e36others, e51, e227, e227vote,
          e227secret, e228, e228same, e231, n18, n20, n21, n22, n108, n188, n262, n308, n308report,
-         p23, p24] }
+         p23, p24, n181, ix50, ix165] }
 
 /-- The first council, elected in 2019, since the Ley No. 136/2020. -/
 def firstLaw136 : Exception Local Answer :=

@@ -357,3 +357,9 @@ jurisdiction = "CU"
 provision = "goc-2019-735-o60/disposicion-transitoria-primera"
 version = "2019-07-13"
 language = "es"
+
+[[superseded]]
+case = "r489_after_ratify_new"
+statement = "r489on r489_new r489recess (r489routes (fun l => l.any (fun r => r.appointment.confirm.value? == none))) = true"
+reason = "Whether the National Assembly ratifies what the Consejo de Estado elects between sessions was left to a person. The mirror now holds the Acuerdos IX-50 and IX-165, in which it ratifies such agreements, so from 10 April 2019 the cell gives its vote under article 120 of the Constitution."
+pull_request = 721
