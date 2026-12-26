@@ -542,6 +542,15 @@ def supply2026 : Cite :=
     quote := "La remuneración acordada no puede ser inferior al que corresponde a cada cargo en \
       la escala salarial vigente." }
 
+/-- Resolución 56/2026, first special provision: who works in foreign investment keeps the income
+received. -/
+def keepInvestment : Cite :=
+  { source := "CU", provision := "goc-2026-489-o73/disposicion-especial-primera"
+    version := "2026-09-03", language := "es"
+    quote := "Con la entrada en vigor de la presente Resolución, los trabajadores que laboran en \
+      las modalidades de inversión extranjera. no pueden recibir ingresos inferiores a los que \
+      perciben." }
+
 /-- Resolución 20/2015, item Tercero: the norm on the staff of foreign entities before it. -/
 def earlierStaff : Cite :=
   { source := "CU", provision := "go-2015-o40-resolucion-20/tercero"
@@ -571,6 +580,15 @@ def staffFloor : Cite :=
     version := "2026-10-02", language := "es"
     quote := "La remuneración acordada no puede ser inferior a la que corresponda a cada cargo \
       según la escala salarial vigente." }
+
+/-- Resolución 62/2026, first special provision: who works in a foreign commercial representation
+keeps the income received. -/
+def keepStaff : Cite :=
+  { source := "CU", provision := "goc-2026-580-o82/disposicion-especial-primera"
+    version := "2026-10-02", language := "es"
+    quote := "Con la entrada en vigor de la presente, los trabajadores que laboran en las \
+      representaciones comerciales extranjeras, no pueden recibir ingresos inferiores a los que \
+      perciben." }
 
 /-- Resolución 42/2020, item Séptimo: the norms on the zone of Mariel before it. -/
 def zoneRepeal : Cite :=
@@ -802,6 +820,13 @@ def investmentGap : Blocker :=
     is not in the text mirror: whether it sets a least wage for the workers whom an employing \
     entity supplies, and which"
 
+/-- The same days and the same norm, for those whom no employing entity supplies. -/
+def directGap : Blocker :=
+  .gap "Resolución 23 of 24 October 2003 of the Ministro de Trabajo y Seguridad Social, which \
+    Resolución 16/2014, on work under foreign investment, repeals from 28 June 2014, and which \
+    is not in the text mirror: whether it sets a least wage for those who work there and whom no \
+    employing entity supplies, and which"
+
 /-- From 28 June to 30 September 2014: what the least wage of article 14 binds. -/
 def supplyOpen : Blocker :=
   .human supply2014 "se parte de un mínimo"
@@ -851,6 +876,12 @@ def postSupply : Blocker :=
   .fact "the post the worker holds and its group in the wage scale, on which article 7.2 of \
     Resolución 56/2026 makes the least pay of supplied workers turn"
 
+/-- From 3 September 2026, the other half of the floor by post in foreign investment. -/
+def paidInvestment : Blocker :=
+  .fact "what the worker received when Resolución 56/2026 came into force, on 3 September 2026, if \
+    they worked in one of the forms of foreign investment then, under which its first special \
+    provision lets nobody's income fall"
+
 /-- From 29 September 2015 to 30 May 2021, for the staff of foreign entities. -/
 def postStaff : Blocker :=
   .fact "the post the worker holds, since article 22 of Resolución 20/2015 has a least wage for \
@@ -860,6 +891,13 @@ def postStaff : Blocker :=
 def postNow : Blocker :=
   .fact "the post the worker holds and its group in the wage scale, on which article 8.2 of \
     Resolución 62/2026 makes the least pay of supplied staff turn"
+
+/-- On the same days, the other half of the same floor, in commercial representations only. -/
+def paidStaff : Blocker :=
+  .fact "what the worker received when Resolución 62/2026 came into force, on 2 October 2026, if \
+    they worked in a foreign commercial representation then, under which its first special \
+    provision lets nobody's income fall; it does not name the other foreign companies, branches \
+    and institutions"
 
 /-- From 18 June 2014 to 28 September 2015: the rules on staff supplied to foreign entities. -/
 def staffGap2014 : Blocker :=
@@ -1306,7 +1344,16 @@ def supplied2003 : Exception Local Answer :=
     applies := fun _ l => l.regime == .suppliedWorker
     outcome := fun _ _ => .undetermined [investmentGap] }
 
-/-- The same from 28 June to 30 September 2014. -/
+/-- Those whom no employing entity supplies, from 18 to 27 June 2014. -/
+def direct2003 : Exception Local Answer :=
+  { name := "foreign-investment-not-supplied"
+    summary := "A Cuban or a permanent resident who works in one of the forms of foreign \
+      investment and whom no employing entity supplies."
+    basis := [branches2014, earlier2014]
+    applies := fun _ l => l.regime == .foreignInvestment || l.regime == .jointVentureHire
+    outcome := fun _ _ => .undetermined [directGap] }
+
+/-- Supplied workers from 28 June to 30 September 2014. -/
 def supplied2014 : Exception Local Answer :=
   { name := "supplied-worker"
     summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
@@ -1381,19 +1428,19 @@ def suppliedSeptember : Exception Local Answer :=
     summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
       venture or to a wholly foreign company, or who serves under an international economic \
       association contract with a pay agreed for the supply of workers."
-    basis := [supply2026]
+    basis := [supply2026, keepInvestment]
     applies := fun _ l => l.regime == .suppliedWorker
-    outcome := fun _ _ => .undetermined [scaleGap2026, postSupply] }
+    outcome := fun _ _ => .undetermined [scaleGap2026, postSupply, paidInvestment] }
 
 /-- Foreign investment under Ley 189/2026: the scale's wage for the post. -/
 def foreignInvestment : Exception Local Answer :=
   { name := "foreign-investment"
     summary := "The worker serves in one of the forms of foreign investment."
-    basis := [foreign2026]
+    basis := [foreign2026, keepInvestment, zones2026]
     applies := fun _ l =>
       l.regime == .foreignInvestment || l.regime == .foreignInvestmentPost ||
         l.regime == .suppliedWorker || l.regime == .jointVentureHire
-    outcome := fun _ _ => .undetermined [scaleGap2026, post] }
+    outcome := fun _ _ => .undetermined [scaleGap2026, post, paidInvestment] }
 
 /-- Staff supplied to foreign entities, from 18 June 2014 to 28 September 2015. -/
 def staff2014 : Exception Local Answer :=
@@ -1441,9 +1488,9 @@ def staffNow : Exception Local Answer :=
     summary := "A Cuban or a permanent resident whom a Cuban employing entity hires to serve in \
       a foreign company, representation, branch or institution established in Cuba, outside \
       foreign investment."
-    basis := [staffFloor]
+    basis := [staffFloor, keepStaff]
     applies := fun _ l => l.regime == .foreignEntityStaff
-    outcome := fun _ _ => .undetermined [scaleGap2026, postNow] }
+    outcome := fun _ _ => .undetermined [scaleGap2026, postNow, paidStaff] }
 
 /-- The zone of Mariel until 30 November 2020. -/
 def zone2013 : Exception Local Answer :=
@@ -1810,6 +1857,15 @@ def jointOverHourly : Precedence :=
 def jointOverPart : Precedence :=
   { prevails := "joint-venture-hire", over := "part-time", basis := [floor2014] }
 
+/-- Article 8 of Ley 116/2013 applies the Code in foreign investment with the adaptations of other
+norms, so the norm on that work, which is not held, comes before the hourly minimum. -/
+def directOverHourly : Precedence :=
+  { prevails := "foreign-investment-not-supplied", over := "hourly-rate", basis := [branches2014] }
+
+/-- And before the proportion of the monthly one. -/
+def directOverPart : Precedence :=
+  { prevails := "foreign-investment-not-supplied", over := "part-time", basis := [branches2014] }
+
 /-- Item Tercero of Resolución 78/2021 sets a minimum for the zone, so it prevails over the general
 one for part-time work. -/
 def zoneOverPart : Precedence :=
@@ -1875,10 +1931,10 @@ def firstDays : Rule Local Answer :=
     general := monthly2005
     exceptions :=
       [hourlyRate2014, partTime2014, improvement2014, ownSystem2014, armedInstitutions2014,
-       resident2014, investmentPost1995, supplied2003, staff2014, zone2013, seafarer2014,
-       prisoner1999]
+       resident2014, investmentPost1995, supplied2003, direct2003, staff2014, zone2013,
+       seafarer2014, prisoner1999]
     precedence :=
-      [hourlyFirst2005] }
+      [hourlyFirst2005, directOverHourly, directOverPart] }
 
 /-- From 28 June to 30 September 2014: with Ley 118/2014 and Resolución 16/2014. -/
 def since2014 : Rule Local Answer :=
