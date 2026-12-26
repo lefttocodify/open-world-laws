@@ -1536,6 +1536,14 @@ def openLater : Blocker :=
     right, and the ages are those of Ley 105/2008 for the other workers. The answer is given \
     where both agree."
 
+/-- The regulation of the earlier law, on such a file. -/
+def openRules : Blocker :=
+  .gap "the Decreto No. 59 of 25 December 1979, the regulation of Ley 24/1979, which the second \
+    final provision of Decreto 283/2009 repealed on 24 April 2009, and which the text mirror does \
+    not hold: whether a pension file begun without the age or the years of service goes on until \
+    the person has them, on every day from 22 January 2009, since the eleventh transitional \
+    provision of Ley 105/2008 keeps the files then open under the law they were begun under"
+
 /-- The insurance of professionals. -/
 def insurance : Blocker :=
   .gap "the articles 2 and 5 of the Ley No. 1165 of 23 September 1964, and the third and fourth \
@@ -1684,6 +1692,14 @@ def fileScheme : Blocker :=
     ages under each are the answer of this cell on 2 December 2024 for the founder, the member of \
     a cooperative, the holder of land and the member of a basic unit of production. The answer is \
     given where all of them agree"
+
+/-- A file open on 3 December 2024 of who did not yet have the requirements. -/
+def farmLater : Blocker :=
+  .human farmFiles "se rigen por las disposiciones normativas por las que se iniciaron"
+    "On 3 December 2024 the person did not yet have the age and the years of service of all the \
+    rules under which the file can have been begun. Either the file, while it is open, gives the \
+    pension at the ages of its own rules, once the person reaches them, or a file begun without \
+    the requirements gives no right, and the ages are those of Decreto-Ley 80/2023."
 
 /-- Which contributions count at nine months a year in the farming sector. -/
 def farmCount : Blocker :=
@@ -1852,7 +1868,7 @@ def womenOpen : Local → Outcome Age :=
     else if l.born.year + womenEarlier l < 2009 ||
         l.born.year + womenEarlier l == 2009 && l.born.month == 1 && l.born.day < 23 then
       reachEarlier (womenEarlier l)
-    else .undetermined [openLater]
+    else .undetermined [openLater, openRules]
 
 /-- The man's age with a file open on 22 January 2009. -/
 def menOpen : Local → Outcome Age :=
@@ -1862,7 +1878,7 @@ def menOpen : Local → Outcome Age :=
     else if l.born.year + menEarlier l < 2009 ||
         l.born.year + menEarlier l == 2009 && l.born.month == 1 && l.born.day < 23 then
       reachEarlier (menEarlier l)
-    else .undetermined [openLater]
+    else .undetermined [openLater, openRules]
 
 /-- The woman's age as a creator of plastic or applied arts under Decreto 259/1998. -/
 def womenPlastic : Local → Outcome Age :=
@@ -2921,6 +2937,45 @@ def menFile2021 : Local → Outcome Age :=
       .determined { years := 65 }
         [coopOrdinary, coopRise, menScale, landOrdinary, unit2021Ordinary, unit2021Twenty]
     else .undetermined [fileScheme]
+
+/-- Whether the person had not yet reached an age in whole years on 3 December 2024. -/
+def notYet : Local → Nat → Bool :=
+  fun l n =>
+    2024 < l.born.year + n ||
+      l.born.year + n == 2024 && l.born.month == 12 && 3 < l.born.day
+
+/-- Whether a woman with a file open on 3 December 2024 did not yet have the requirements of some
+rules under which it can have been begun, where Decreto-Ley 80/2023 gives another age. -/
+def womenFileWaits : Local → Bool :=
+  fun l =>
+    if l.careerStart < 31 then false
+    else if l.careerStart == 31 then notYet l 61
+    else if l.careerStart < 42 then notYet l 62
+    else notYet l 60 || l.fieldwork && notYet l (l.careerStart + 20) ||
+      l.born.year < 1954 &&
+        notYet l (if l.born.year < 1949 then l.careerStart + 15 else l.careerStart + womenAsked l)
+
+/-- The same for a man. -/
+def menFileWaits : Local → Bool :=
+  fun l =>
+    if l.careerStart < 36 then false
+    else if l.careerStart == 36 then notYet l 66
+    else if l.careerStart < 47 then notYet l 67
+    else notYet l 65 || l.fieldwork && notYet l (l.careerStart + 20) ||
+      l.born.year < 1949 &&
+        notYet l (if l.born.year < 1944 then l.careerStart + 15 else l.careerStart + menAsked l)
+
+/-- The woman's age with a file open on 3 December 2024, from that day. -/
+def womenFileOpen : Local → Outcome Age :=
+  fun l =>
+    if womenFileWaits l then .undetermined [fileScheme, farmLater]
+    else womenFile2021 l
+
+/-- The man's age with a file open on 3 December 2024, from that day. -/
+def menFileOpen : Local → Outcome Age :=
+  fun l =>
+    if menFileWaits l then .undetermined [fileScheme, farmLater]
+    else menFile2021 l
 
 /-- The military: the age and six months at which the last part of a year counts as a whole one. -/
 def reachMilitary : Nat → Outcome Age :=
@@ -3999,7 +4054,7 @@ def fileOpen : Exception Local Answer :=
     applies := fun _ l =>
       l.standing == .farmFile
     outcome := fun _ l =>
-      .determined { women := womenFile2021 l, men := menFile2021 l }
+      .determined { women := womenFileOpen l, men := menFileOpen l }
         [farmWho, farmFiles, coopOrdinary, coopTwenty, coopRise, coopAcquired, coopYears,
          coopFounder, womenScale, menScale, yearsScale, landOrdinary, landTwenty,
          unit2021Ordinary, unit2021Twenty] }
@@ -4227,7 +4282,7 @@ def openFileFirst : Exception Local Answer :=
       if l.work == .normal || l.work == .heavy then
         .determined { women := womenOpen l, men := menOpen l }
           [pending, repealed, earlierOrdinary, earlierFifteen, extraordinary]
-      else .undetermined [artistsBefore] }
+      else .undetermined [artistsBefore, openRules] }
 
 /-- From the regulation: a pension file open on 22 January 2009: the ages of Ley
 24/1979, under which it was begun. -/
@@ -4240,7 +4295,7 @@ def openFile : Exception Local Answer :=
       if l.work == .normal || l.work == .heavy then
         .determined { women := womenOpenRow l, men := menOpenRow l }
           [pending, repealed, earlierOrdinary, earlierFifteen, extraordinary, yearsScale]
-      else .undetermined [artistsBefore] }
+      else .undetermined [artistsBefore, openRules] }
 
 /-- A worker who is not Cuban, in a mission or abroad. -/
 def foreigner : Exception Local Answer :=
