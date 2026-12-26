@@ -414,26 +414,27 @@ theorem supplied_workers_until_2020 :
       ("supplied-worker", .undetermined [average, paidBefore]) := by
   and_intros <;> rfl
 
-/-- From 1 December 2020 the least wage of supplied workers is the scale's for the post. -/
+/-- From 1 December 2020 the least wage of supplied workers is the scale's for the post, and until 2
+September 2026 not less than what they received when Resolución 33/2020 came into force. -/
 theorem supplied_workers_from_2020 :
     cell.fire december2020
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [post2020]) ∧
+      ("supplied-worker", .undetermined [post2020, paidSupply]) ∧
     cell.fire lastScale
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [post2020]) ∧
+      ("supplied-worker", .undetermined [post2020, paidSupply]) ∧
     cell.fire noScale
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [scaleGap2021, post2020]) ∧
+      ("supplied-worker", .undetermined [scaleGap2021, post2020, paidSupply]) ∧
     cell.fire june2026
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [scaleGap2021, post2020]) ∧
+      ("supplied-worker", .undetermined [scaleGap2021, post2020, paidSupply]) ∧
     cell.fire july2026
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [scaleGap2026, post2020]) ∧
+      ("supplied-worker", .undetermined [scaleGap2026, post2020, paidSupply]) ∧
     cell.fire beforeInvestment
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [scaleGap2026, post2020]) ∧
+      ("supplied-worker", .undetermined [scaleGap2026, post2020, paidSupply]) ∧
     cell.fire firstInvestment
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
       ("supplied-worker", .undetermined [scaleGap2026, postSupply]) ∧
@@ -548,16 +549,16 @@ theorem mariel_until_the_regime_of_2021 :
       some { amount := { minor := 210000, currency := "CUP" }, per := .month } ∧
     cell.fire december2020
       { week := .fortyFour, hourly := false, regime := .marielForeign } =
-      ("mariel-zone-foreign-company", .undetermined [postZone]) ∧
+      ("mariel-zone-foreign-company", .undetermined [postZone, paidZone]) ∧
     cell.fire lastScale
       { week := .fortyFour, hourly := false, regime := .marielForeign } =
-      ("mariel-zone-foreign-company", .undetermined [postZone]) ∧
+      ("mariel-zone-foreign-company", .undetermined [postZone, paidZone]) ∧
     cell.fire noScale
       { week := .fortyFour, hourly := false, regime := .marielForeign } =
-      ("mariel-zone-foreign-company", .undetermined [scaleGap2021, postZone]) ∧
+      ("mariel-zone-foreign-company", .undetermined [scaleGap2021, postZone, paidZone]) ∧
     cell.fire beforeZone
       { week := .fortyFour, hourly := false, regime := .marielForeign } =
-      ("mariel-zone-foreign-company", .undetermined [scaleGap2021, postZone]) := by
+      ("mariel-zone-foreign-company", .undetermined [scaleGap2021, postZone, paidZone]) := by
   and_intros <;> rfl
 
 /-- From 1 October 2021 the minimum of the zone is 1.9 times that of the country: 3990 pesos a
