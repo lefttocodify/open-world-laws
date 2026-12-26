@@ -528,6 +528,13 @@ def effectSupply : Cite :=
     quote := "Lo dispuesto en la presente Resolución se aplica a partir del 1ro. de diciembre, \
       con los pagos de salarios que se efectúan en el mes de enero de 2021." }
 
+/-- Resolución 33/2020, only special provision: who works there keeps the income received. -/
+def keepSupply : Cite :=
+  { source := "CU", provision := "goc-2020-798-ex69/disposicion-especial-unica"
+    version := "2021-01-01", language := "es"
+    quote := "A la entrada en vigor de la presente, los trabajadores que laboran en las \
+      entidades de la inversión extranjera, no pueden deteriorar los ingresos que reciben." }
+
 /-- Resolución 56/2026, article 7.2: the same floor. -/
 def supply2026 : Cite :=
   { source := "CU", provision := "goc-2026-489-o73/articulo-7"
@@ -580,6 +587,13 @@ def zoneFloor : Cite :=
     quote := "el salario acordado no puede ser inferior al que corresponde a cada cargo en la \
       escala vigente." }
 
+/-- Resolución 42/2020, item Tercero, second paragraph: who works there keeps the wage received. -/
+def keepZone : Cite :=
+  { source := "CU", provision := "goc-2020-807-ex69/tercero"
+    version := "2021-01-01", language := "es"
+    quote := "A la entrada en vigor de la presente, los trabajadores que laboran en las \
+      entidades de la inversión extranjera, no pueden deteriorar los salarios que reciben." }
+
 /-- Resolución 42/2020, item Octavo: it applies from 1 December, with the wages paid in January
 2021. -/
 def zoneEffect : Cite :=
@@ -587,6 +601,16 @@ def zoneEffect : Cite :=
     version := "2021-01-01", language := "es"
     quote := "Lo dispuesto en la presente Resolución se aplica a partir del 1ro. de diciembre, \
       con los pagos de salarios que se efectúan en el mes de enero de 2021." }
+
+/-- Ley 118/2014, second special provision: in the special development zones that law applies with
+the adaptations of the special norms made for them. -/
+def zoneAdapted : Cite :=
+  { source := "CU", provision := "go-2014-ex20-ley-118/disposicion-especial-segunda"
+    version := "2014-06-28", language := "es"
+    quote := "Las disposiciones de esta Ley, su Reglamento y las normas complementarias, son de \
+      aplicación a la inversión extranjera que se establezca en las zonas especiales de \
+      desarrollo con las adecuaciones que dispongan las normas especiales que para ellas se \
+      dicten y siempre que no se opongan a su funcionamiento." }
 
 /-- Resolución 78/2021, item Primero: to whom the wage regime of the zone applies. -/
 def zoneReach : Cite :=
@@ -807,10 +831,20 @@ def post2020 : Blocker :=
   .fact "the post the worker holds and its group in the wage scale, on which article 12.2 of \
     Resolución 33/2020 makes the least wage of supplied workers turn"
 
+/-- From 1 December 2020 to 2 September 2026, the other half of the same floor. -/
+def paidSupply : Blocker :=
+  .fact "what the worker received when Resolución 33/2020 came into force, if they worked under \
+    foreign investment then, which its only special provision lets nobody lower"
+
 /-- From 1 December 2020 to 30 September 2021, with a foreign concessionaire of the zone. -/
 def postZone : Blocker :=
   .fact "the post the worker holds and its group in the wage scale, on which item Tercero of \
     Resolución 42/2020 makes the least wage turn"
+
+/-- On the same days, the other half of the same floor. -/
+def paidZone : Blocker :=
+  .fact "the wage the worker received when Resolución 42/2020 came into force, if they worked \
+    under foreign investment then, which the second paragraph of its item Tercero lets nobody lower"
 
 /-- From 3 to 24 September 2026, for workers supplied to foreign investment. -/
 def postSupply : Blocker :=
@@ -1317,9 +1351,9 @@ def supplied2020 : Exception Local Answer :=
     summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
       venture or to a wholly foreign company, or who serves under an international economic \
       association contract with a pay agreed for the supply of workers."
-    basis := [supply2021, effectSupply, scale2020]
+    basis := [supply2021, keepSupply, effectSupply, scale2020]
     applies := fun _ l => l.regime == .suppliedWorker
-    outcome := fun _ _ => .undetermined [post2020] }
+    outcome := fun _ _ => .undetermined [post2020, paidSupply] }
 
 /-- The same from 16 September 2021 to 30 June 2026. -/
 def supplied2021 : Exception Local Answer :=
@@ -1327,9 +1361,9 @@ def supplied2021 : Exception Local Answer :=
     summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
       venture or to a wholly foreign company, or who serves under an international economic \
       association contract with a pay agreed for the supply of workers."
-    basis := [supply2021]
+    basis := [supply2021, keepSupply]
     applies := fun _ l => l.regime == .suppliedWorker
-    outcome := fun _ _ => .undetermined [scaleGap2021, post2020] }
+    outcome := fun _ _ => .undetermined [scaleGap2021, post2020, paidSupply] }
 
 /-- The same from 1 July to 2 September 2026. -/
 def suppliedJuly : Exception Local Answer :=
@@ -1337,9 +1371,9 @@ def suppliedJuly : Exception Local Answer :=
     summary := "A Cuban or a permanent resident whom an employing entity supplies to a joint \
       venture or to a wholly foreign company, or who serves under an international economic \
       association contract with a pay agreed for the supply of workers."
-    basis := [supply2021]
+    basis := [supply2021, keepSupply]
     applies := fun _ l => l.regime == .suppliedWorker
-    outcome := fun _ _ => .undetermined [scaleGap2026, post2020] }
+    outcome := fun _ _ => .undetermined [scaleGap2026, post2020, paidSupply] }
 
 /-- The same from 3 to 24 September 2026. -/
 def suppliedSeptember : Exception Local Answer :=
@@ -1425,18 +1459,18 @@ def zoneForeign2020 : Exception Local Answer :=
   { name := "mariel-zone-foreign-company"
     summary := "A Cuban or a permanent resident who works for a foreign concessionaire or user \
       of the Zona Especial de Desarrollo Mariel."
-    basis := [zoneFloor, zoneEffect, scale2020]
+    basis := [zoneFloor, keepZone, zoneEffect, scale2020]
     applies := fun _ l => l.regime == .marielForeign
-    outcome := fun _ _ => .undetermined [postZone] }
+    outcome := fun _ _ => .undetermined [postZone, paidZone] }
 
 /-- The same from 16 to 30 September 2021. -/
 def zoneForeign2021 : Exception Local Answer :=
   { name := "mariel-zone-foreign-company"
     summary := "A Cuban or a permanent resident who works for a foreign concessionaire or user \
       of the Zona Especial de Desarrollo Mariel."
-    basis := [zoneFloor]
+    basis := [zoneFloor, keepZone]
     applies := fun _ l => l.regime == .marielForeign
-    outcome := fun _ _ => .undetermined [scaleGap2021, postZone] }
+    outcome := fun _ _ => .undetermined [scaleGap2021, postZone, paidZone] }
 
 /-- The zone from 1 October 2021 to 30 June 2026: 1.9 times 2100 pesos a month, 3990. -/
 def zone2021 : Exception Local Answer :=
@@ -1444,7 +1478,7 @@ def zone2021 : Exception Local Answer :=
     summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
       Mariel, or for an entity that takes part in building its infrastructure, with a full week \
       of 44 hours."
-    basis := [zoneRate, zoneReach, zoneStart, rate2020]
+    basis := [zoneRate, zoneReach, zoneStart, rate2020, zoneAdapted]
     applies := fun _ l =>
       (l.regime == .mariel || l.regime == .marielForeign) && l.week == .fortyFour
     outcome := fun _ _ =>
@@ -1484,7 +1518,7 @@ def zone2026 : Exception Local Answer :=
     summary := "Whoever works for a concessionaire or a user of the Zona Especial de Desarrollo \
       Mariel, or for an entity that takes part in building its infrastructure, with a full week \
       of 44 hours, who is not paid by an hourly rate."
-    basis := [zoneRate, zoneReach, rate2026]
+    basis := [zoneRate, zoneReach, rate2026, zoneAdapted]
     applies := fun _ l =>
       (l.regime == .mariel || l.regime == .marielForeign) && l.week == .fortyFour && !l.hourly
     outcome := fun _ _ =>
