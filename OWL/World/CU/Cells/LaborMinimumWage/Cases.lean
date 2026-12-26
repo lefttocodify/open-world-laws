@@ -371,6 +371,30 @@ theorem special_education_prevails_over_the_hourly_rate :
       some { rate := { amount := { minor := 321000, currency := "CUP" }, per := .month } } := by
   and_intros <;> rfl
 
+/-- From 18 to 27 June 2014 the norm on work under foreign investment is not held, for those whom no
+employing entity supplies as for the others, whatever the hours. From the next day they have the
+general minimum. -/
+theorem foreign_investment_not_supplied_in_june_2014 :
+    cell.fire firstDay
+      { week := .fortyFour, hourly := false, regime := .foreignInvestment } =
+      ("foreign-investment-not-supplied", .undetermined [directGap]) ∧
+    cell.fire beforeLey118
+      { week := .partTime, hourly := true, regime := .foreignInvestment } =
+      ("foreign-investment-not-supplied", .undetermined [directGap]) ∧
+    cell.fire firstDay
+      { week := .partTime, hourly := false, regime := .jointVentureHire } =
+      ("foreign-investment-not-supplied", .undetermined [directGap]) ∧
+    cell.fire beforeLey118
+      { week := .fortyFour, hourly := true, regime := .jointVentureHire } =
+      ("foreign-investment-not-supplied", .undetermined [directGap]) ∧
+    (cell.fire firstLey118
+      { week := .fortyFour, hourly := false, regime := .foreignInvestment }).1 =
+      "monthly-minimum" ∧
+    (cell.fire firstLey118
+      { week := .fortyFour, hourly := false, regime := .jointVentureHire }).1 =
+      "monthly-minimum" := by
+  and_intros <;> rfl
+
 /-- Foreign investment, for one whom no employing entity supplies: the general minimum under Ley
 116/2013, and the wage of the post under Ley 189/2026. -/
 theorem foreign_investment_on_each_side_of_the_new_code :
@@ -379,10 +403,10 @@ theorem foreign_investment_on_each_side_of_the_new_code :
       "monthly-minimum" ∧
     cell.fire newCode
       { week := .fortyFour, hourly := false, regime := .foreignInvestment } =
-      ("foreign-investment", .undetermined [scaleGap2026, post]) ∧
+      ("foreign-investment", .undetermined [scaleGap2026, post, paidInvestment]) ∧
     cell.fire newCode
       { week := .partTime, hourly := true, regime := .foreignInvestment } =
-      ("foreign-investment", .undetermined [scaleGap2026, post]) := by
+      ("foreign-investment", .undetermined [scaleGap2026, post, paidInvestment]) := by
   and_intros <;> rfl
 
 /-- Workers supplied to foreign investment, from the first day to 30 November 2020: a gap, then two
@@ -414,8 +438,9 @@ theorem supplied_workers_until_2020 :
       ("supplied-worker", .undetermined [average, paidBefore]) := by
   and_intros <;> rfl
 
-/-- From 1 December 2020 the least wage of supplied workers is the scale's for the post, and until 2
-September 2026 not less than what they received when Resolución 33/2020 came into force. -/
+/-- From 1 December 2020 the least wage of supplied workers is the scale's for the post, and not
+less than what they received when Resolución 33/2020, and from 3 September 2026 Resolución 56/2026,
+came into force. -/
 theorem supplied_workers_from_2020 :
     cell.fire december2020
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
@@ -437,13 +462,13 @@ theorem supplied_workers_from_2020 :
       ("supplied-worker", .undetermined [scaleGap2026, post2020, paidSupply]) ∧
     cell.fire firstInvestment
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [scaleGap2026, postSupply]) ∧
+      ("supplied-worker", .undetermined [scaleGap2026, postSupply, paidInvestment]) ∧
     cell.fire lastOldCode
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("supplied-worker", .undetermined [scaleGap2026, postSupply]) ∧
+      ("supplied-worker", .undetermined [scaleGap2026, postSupply, paidInvestment]) ∧
     cell.fire newCode
       { week := .fortyFour, hourly := false, regime := .suppliedWorker } =
-      ("foreign-investment", .undetermined [scaleGap2026, post]) := by
+      ("foreign-investment", .undetermined [scaleGap2026, post, paidInvestment]) := by
   and_intros <;> rfl
 
 /-- The hours and the form of pay change nothing for supplied workers. -/
@@ -526,7 +551,7 @@ theorem staff_of_foreign_entities :
       ("foreign-entity-staff", .undetermined [staffGap2021]) ∧
     cell.fire firstEntities
       { week := .partTime, hourly := true, regime := .foreignEntityStaff } =
-      ("foreign-entity-staff", .undetermined [scaleGap2026, postNow]) := by
+      ("foreign-entity-staff", .undetermined [scaleGap2026, postNow, paidStaff]) := by
   and_intros <;> rfl
 
 /-- The zone of Mariel until 30 September 2021: a gap, then the scale's wage for the post with a
@@ -954,10 +979,10 @@ theorem foreign_investment_post_in_each_version_of_ley_116 :
 theorem foreign_investment_post_on_the_first_day_of_ley_189 :
     cell.fire newCode
       { week := .fortyFour, hourly := false, regime := .foreignInvestmentPost } =
-      ("foreign-investment", .undetermined [scaleGap2026, post]) ∧
+      ("foreign-investment", .undetermined [scaleGap2026, post, paidInvestment]) ∧
     cell.fire newCode
       { week := .partTime, hourly := true, regime := .foreignInvestmentPost } =
-      ("foreign-investment", .undetermined [scaleGap2026, post]) := by
+      ("foreign-investment", .undetermined [scaleGap2026, post, paidInvestment]) := by
   and_intros <;> rfl
 
 /-- The other foreigners who are not permanent residents have the same two readings on each side of

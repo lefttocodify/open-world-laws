@@ -29,8 +29,8 @@ inductive Regime where
   /-- Work in one of the forms of foreign investment, for a worker who is in none of
   `suppliedWorker`, `jointVentureHire`, `foreignInvestmentPost`, `mariel` and `marielForeign`, such
   as one whom the Cuban party to an association contract hires with no pay agreed for the supply of
-  workers. It is set apart from 25 September 2026. Before, the cell answers for it as for the
-  common regime. -/
+  workers. It is set apart until 27 June 2014 and from 25 September 2026. Between the two the cell
+  answers for it as for the common regime. -/
   | foreignInvestment
   /-- Work of a Cuban or a permanent resident whom an employing entity, «entidad empleadora»,
   supplies to a joint venture or to a wholly foreign company, or who serves under an international
@@ -39,9 +39,9 @@ inductive Regime where
   it as for `foreignInvestment`. -/
   | suppliedWorker
   /-- Work of a Cuban or a permanent resident whom a joint venture hires itself, «empresa mixta
-  autorizada a contratar directamente». It is set apart from 1 October 2014 to 30 November 2020. On
-  the other days until 24 September 2026 the cell answers for it as for the common regime, and from
-  the next day as for `foreignInvestment`. -/
+  autorizada a contratar directamente». It is set apart from 1 October 2014 to 30 November 2020.
+  Until 27 June 2014 and from 25 September 2026 the cell answers for it as for `foreignInvestment`,
+  and on the other days as for the common regime. -/
   | jointVentureHire
   /-- Work of a Cuban or a permanent resident whom a Cuban employing entity hires to serve in a
   foreign company, representation, branch or institution established in Cuba, outside foreign
