@@ -26,7 +26,7 @@ RUN python3 -m tarfile --extract /tmp/lean.tar.zst /opt \
     && mv "/opt/lean-${LEAN_VERSION}-linux" /opt/lean
 
 # Stage 2: the toolchain alone, on a slim base.
-FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 LABEL org.opencontainers.image.source="https://github.com/lefttocodify/open-world-laws" \
       org.opencontainers.image.description="The pinned Lean toolchain that builds Open World Laws" \
