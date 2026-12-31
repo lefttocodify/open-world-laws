@@ -9,7 +9,7 @@
 
 # Stage 1: download the toolchain, check its SHA-256 and unpack it. Python 3.14's
 # tarfile reads zstd, so this stage needs nothing else.
-FROM python:3.14-slim-trixie@sha256:38252129834048ebaf378a26f982717f92dc6328708291e8638eb3d9c5940e58 AS fetch
+FROM python:3.15-slim-trixie@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS fetch
 
 ARG LEAN_VERSION=4.36.0
 ARG LEAN_SHA256=2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb
